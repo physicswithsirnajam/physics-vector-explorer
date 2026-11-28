@@ -1,0 +1,193 @@
+{
+  "schema": "psn-nbf-grade11-unit08-independent-first-law-mcq-candidates-v251",
+  "version": "V251",
+  "basis": {
+    "sourceTextbook": "11 Physics Book(10).pdf",
+    "originalSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "visuallyReinspectedSourcePages": [
+      150
+    ],
+    "sourceOriginalQuestionIds": [
+      "MCQ 2",
+      "MCQ 3"
+    ],
+    "sourceOriginalPreservation": "verbatim publisher stems/options remain only in original textbook, never overwritten",
+    "parentReview": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "priorOriginalSourceLedger": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "frameworkLedger": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json"
+  },
+  "intent": "Two new original candidate questions prepared for teacher/independent review; not finalized, not published, not approved answer keys.",
+  "curricularDesignDecision": "Shift V250's classification-only example toward authentic P-11-C-08 First Law heat/work/internal-energy sign usage while retaining an adiabatic and a constant-pressure physical scenario, because process classification alone was not a direct outcome in verified original framework summary.",
+  "candidateCount": 2,
+  "candidates": [
+    {
+      "candidateId": "U08-V251-FL-ADIA-COMPRESSION-01",
+      "replacesOriginalReviewId": "mcq:2",
+      "sourceOriginalPrintedPage": 150,
+      "sourceOriginalStatus": "PRESERVED-UNCHANGED; DISCUSSION-ONLY",
+      "title": "Thermally insulated ideal-gas compression and the First Law",
+      "stem": "A fixed amount of ideal gas is compressed by an external force on a movable piston. The cylinder is thermally insulated, so no heat enters or leaves the gas, and its volume decreases. Taking W_by as the work done BY the gas, which combination correctly describes the process and the change in internal energy of the gas?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Isothermal; ΔU = 0"
+        },
+        {
+          "label": "B",
+          "text": "Isochoric; ΔU > 0"
+        },
+        {
+          "label": "C",
+          "text": "Adiabatic; ΔU > 0"
+        },
+        {
+          "label": "D",
+          "text": "Isobaric; ΔU < 0"
+        }
+      ],
+      "originalWordingCopied": false,
+      "originalAnswerOptionsCopied": false,
+      "scientificModel": {
+        "system": "fixed amount of ideal gas in insulated cylinder",
+        "boundary": "closed; thermally insulated; movable piston",
+        "constraints": [
+          "Q=0",
+          "ΔV<0",
+          "external force performs positive compression work on gas"
+        ],
+        "signConvention": "ΔU=Q−W_by, where Q is heat into gas and W_by is work done by gas",
+        "independentRequiredConclusions": [
+          "W_by<0",
+          "ΔU>0",
+          "process is adiabatic by zero heat exchange",
+          "not isochoric because ΔV<0"
+        ],
+        "counterexampleGuard": "A thermally insulated rigid container could be adiabatic and isochoric; moving-piston compression avoids that original ambiguity."
+      },
+      "candidateAssessment": {
+        "printedSlo": "P-11-C-08",
+        "printedSloDescription": "First law Q, delta U and work sign usage",
+        "printedSloStatus": "Summative",
+        "officialPrintedCognitive": "Knowledge + Understanding + Application",
+        "observedItemDemand": "Application",
+        "directness": "DIRECT FIRST-LAW-CANDIDATE; PENDING HUMAN ITEM-LEVEL AUTHORIZATION"
+      },
+      "independentReview": {
+        "fourDistinctOptions": true,
+        "singleScientificallyDefensibleResultInSpecifiedModel": true,
+        "sourceIndependenceChecked": "PRELIMINARY",
+        "physicsChecked": "PRELIMINARY-FIRST-PASS",
+        "independentSecondReviewer": "PENDING",
+        "teacherSloApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "teacherKeyIncluded": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    },
+    {
+      "candidateId": "U08-V251-FL-ISOBARIC-EXPANSION-02",
+      "replacesOriginalReviewId": "mcq:3",
+      "sourceOriginalPrintedPage": 150,
+      "sourceOriginalStatus": "PRESERVED-UNCHANGED; DISCUSSION-ONLY",
+      "title": "Slow constant-pressure gas expansion and the First Law",
+      "stem": "A fixed amount of ideal gas is heated in a cylinder with a frictionless, freely moving piston carrying a constant load. The gas expands slowly at constant pressure P and its volume increases by ΔV. If Q is heat transferred INTO the gas and W_by is work done BY the gas, which equation correctly gives the change in the gas's internal energy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "ΔU = Q − PΔV"
+        },
+        {
+          "label": "B",
+          "text": "ΔU = Q + PΔV"
+        },
+        {
+          "label": "C",
+          "text": "ΔU = PΔV − Q"
+        },
+        {
+          "label": "D",
+          "text": "ΔU = Q, because pressure remains constant"
+        }
+      ],
+      "originalWordingCopied": false,
+      "originalAnswerOptionsCopied": false,
+      "scientificModel": {
+        "system": "fixed amount of ideal gas in cylinder",
+        "boundary": "closed; freely moving, frictionless piston; constant external load",
+        "constraints": [
+          "P remains constant",
+          "ΔV>0",
+          "quasistatic mechanical expansion",
+          "Q>0"
+        ],
+        "signConvention": "ΔU=Q−W_by; W_by=PΔV>0 for expansion at constant P",
+        "independentRequiredConclusions": [
+          "W_by>0",
+          "ΔU=Q−PΔV",
+          "constant pressure does not imply zero boundary work",
+          "isobaric expansion has nonzero PΔV work"
+        ],
+        "counterexampleGuard": "Avoids human-metabolism/fasting analogy and provides measurable pressure and volume conditions."
+      },
+      "candidateAssessment": {
+        "printedSlo": "P-11-C-08",
+        "printedSloDescription": "First law Q, delta U and work sign usage",
+        "printedSloStatus": "Summative",
+        "officialPrintedCognitive": "Knowledge + Understanding + Application",
+        "observedItemDemand": "Application",
+        "directness": "DIRECT FIRST-LAW-CANDIDATE; PENDING HUMAN ITEM-LEVEL AUTHORIZATION",
+        "supportingOutcomeNotClaimed": "P-11-C-06 (constant-pressure PΔV work) is compatible, but full item mapping remains teacher review."
+      },
+      "independentReview": {
+        "fourDistinctOptions": true,
+        "singleScientificallyDefensibleResultInSpecifiedModel": true,
+        "sourceIndependenceChecked": "PRELIMINARY",
+        "physicsChecked": "PRELIMINARY-FIRST-PASS",
+        "independentSecondReviewer": "PENDING",
+        "teacherSloApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "teacherKeyIncluded": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    }
+  ],
+  "validationExpected": {
+    "sourceOriginalHoldsRemainBlocked": [
+      "mcq:2",
+      "mcq:3"
+    ],
+    "candidateOfficialSlo": "P-11-C-08",
+    "observedLevel": "Application",
+    "candidateReviewerChecks": [
+      "four choices with no repeated choice text",
+      "physical conditions determine a single scientifically defensible option",
+      "First Law and sign convention correctly applied",
+      "publisher original not copied",
+      "SLO/cognitive authorization PENDING",
+      "candidate answers never imported to student bank"
+    ]
+  },
+  "releaseGate": {
+    "candidateKeysApproved": 0,
+    "teacherApprovedCandidates": 0,
+    "studentReleasedCandidates": 0,
+    "originalSourceMcq2And3StillBlocked": true,
+    "allOtherV249SourceHoldsStillBlocked": true,
+    "grade7And8ScoredBankStatus": "not-published",
+    "grade7And8BankCount": 0,
+    "originalUnits1To6PinnedMcqCount": 2250,
+    "originalResourceCatalogCount": 59,
+    "originalPublisherTextCopied": false,
+    "approvedAnswerKeyPublished": false,
+    "teacherSignoff": "PENDING",
+    "ownerReleasePermission": "HOLD"
+  }
+}
