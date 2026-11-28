@@ -1,0 +1,496 @@
+{
+  "schema": "psn-grade11-unit08-v257-five-direct-provisional-mcq-second-review-evidence-no-keys",
+  "version": "V257",
+  "purpose": "Focused evidence packet and adversarial desk QC for 5 direct-provisional Unit 8 independently authored candidates; NOT a human second review or any item approval",
+  "basedOn": {
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "parentV256": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "parentV255": "quality/unit08/unit08-v255-consolidated-ten-source-hold-candidate-register-no-keys.json",
+    "officialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "frameworkEvidenceScope": "V224 original printed official HSSC-I framework manifest; all item-level teacher authorization pending",
+    "independentlyAuthoredCandidateSources": [
+      "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+      "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json"
+    ],
+    "originalTextbookReopenedInV257": false
+  },
+  "counts": {
+    "reviewItems": 5,
+    "verifiedDirectProvisionalItems": 5,
+    "figuresRequiringHumanVisualAccessReview": 2,
+    "mandatoryTextCorrectionsIdentifiedThisDeskPass": 0,
+    "optionalSuggestions": 5,
+    "independentHumanReviewsCompleted": 0,
+    "teacherPhysicsApprovals": 0,
+    "teacherSloApprovals": 0,
+    "approvedStudentKeys": 0,
+    "scoredReleases": 0
+  },
+  "items": [
+    {
+      "originalReviewId": "mcq:2",
+      "candidateId": "U08-V251-FL-ADIA-COMPRESSION-01",
+      "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+      "candidateVersion": "V251",
+      "evidenceProvenance": {
+        "originalPublisherPages": [
+          150
+        ],
+        "sourceDefect": "Multiple nonexclusive process labels apply to shaking liquid in a thermos; heat transfer and fixed volume describe different axes.",
+        "candidateIndependentSource": true,
+        "scientificBasis": "Independent desk consistency check using merged candidate data and reported source audit, not a newly commissioned second human review"
+      },
+      "questionReview": {
+        "stemSnapshot": "A fixed amount of ideal gas is compressed by an external force on a movable piston. The cylinder is thermally insulated, so no heat enters or leaves the gas, and its volume decreases. Taking W_by as the work done BY the gas, which combination correctly describes the process and the change in internal energy of the gas?",
+        "optionSnapshot": [
+          {
+            "label": "A",
+            "text": "Isothermal; ΔU = 0"
+          },
+          {
+            "label": "B",
+            "text": "Isochoric; ΔU > 0"
+          },
+          {
+            "label": "C",
+            "text": "Adiabatic; ΔU > 0"
+          },
+          {
+            "label": "D",
+            "text": "Isobaric; ΔU < 0"
+          }
+        ],
+        "observedDemand": "Application",
+        "physicsReasoning": "First Law with Q=0 and compression gives W_by<0, so ΔU=−W_by>0; compression with nonzero ΔV is not isochoric. The new item tests two conditions together, not publisher's ambiguous shaking-liquid process.",
+        "distractorChallenges": [
+          "An isothermal zero-internal-energy change would require no change in internal energy, inconsistent with adiabatic compression work under this closed ideal-gas model.",
+          "Isochoric cannot describe the stated piston volume decrease.",
+          "Isobaric with negative internal-energy change is not supported; model is specified by heat isolation, not constant pressure."
+        ],
+        "explicitStemSafeguards": [
+          "fixed amount of ideal gas",
+          "compressed by an external force",
+          "thermally insulated",
+          "volume decreases",
+          "work done BY the gas"
+        ],
+        "firstPassScientificPosition": "PLAUSIBLE-SINGLE-ANSWER-REVIEW-ONLY",
+        "reviewerRisk": "LOW-PROVISIONAL",
+        "compulsoryCandidateEditIdentifiedByThisDeskPass": false,
+        "proposedAmendment": {
+          "necessity": "OPTIONAL",
+          "text": "Specify that kinetic and potential energy changes of the gas system are negligible if the teacher wants a fully textbook-style closed-system First Law convention.",
+          "originalMayRemain": true
+        },
+        "independentSecondHumanReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherOptionByOptionApproval": "PENDING"
+      },
+      "figureReview": null,
+      "assessment": {
+        "authenticPrimaryPrintedSlo": "P-11-C-08",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "evidenceClassification": "DIRECT-PROVISIONAL",
+        "directTeacherAuthorization": "PENDING"
+      },
+      "approvalChecks": [
+        "Human review that the gas is closed, no other energy exchanges are implied and piston work is nonzero",
+        "Independent option-by-option adversarial review for exactly one defensible conjunction",
+        "Teacher item-level verification of P-11-C-08 at Application"
+      ],
+      "release": {
+        "publisherOriginalScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "approvedKeyIncluded": false,
+        "studentFacingImport": false,
+        "teacherAnswerKeyApproval": "PENDING",
+        "ownerStudentRelease": "HOLD"
+      }
+    },
+    {
+      "originalReviewId": "mcq:3",
+      "candidateId": "U08-V251-FL-ISOBARIC-EXPANSION-02",
+      "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+      "candidateVersion": "V251",
+      "evidenceProvenance": {
+        "originalPublisherPages": [
+          150
+        ],
+        "sourceDefect": "Fasting in Ramadan provides no thermodynamic boundary or state constraint from which one process class follows.",
+        "candidateIndependentSource": true,
+        "scientificBasis": "Independent desk consistency check using merged candidate data and reported source audit, not a newly commissioned second human review"
+      },
+      "questionReview": {
+        "stemSnapshot": "A fixed amount of ideal gas is heated in a cylinder with a frictionless, freely moving piston carrying a constant load. The gas expands slowly at constant pressure P and its volume increases by ΔV. If Q is heat transferred INTO the gas and W_by is work done BY the gas, which equation correctly gives the change in the gas's internal energy?",
+        "optionSnapshot": [
+          {
+            "label": "A",
+            "text": "ΔU = Q − PΔV"
+          },
+          {
+            "label": "B",
+            "text": "ΔU = Q + PΔV"
+          },
+          {
+            "label": "C",
+            "text": "ΔU = PΔV − Q"
+          },
+          {
+            "label": "D",
+            "text": "ΔU = Q, because pressure remains constant"
+          }
+        ],
+        "observedDemand": "Application",
+        "physicsReasoning": "Quasistatic gas expansion at stated constant pressure P by ΔV>0 yields W_by=PΔV>0. For Q into the system, ΔU=Q−PΔV; a constant-pressure process does not imply zero work or ΔU=Q.",
+        "distractorChallenges": [
+          "Adding PΔV rather than subtracting reverses the sign of work BY the gas.",
+          "Subtracting Q from PΔV reverses the First Law expression.",
+          "Setting ΔU=Q ignores boundary work despite expansion."
+        ],
+        "explicitStemSafeguards": [
+          "frictionless",
+          "freely moving piston",
+          "constant load",
+          "expands slowly at constant pressure P",
+          "heat transferred INTO the gas"
+        ],
+        "firstPassScientificPosition": "PLAUSIBLE-SINGLE-ANSWER-REVIEW-ONLY",
+        "reviewerRisk": "LOW-PROVISIONAL",
+        "compulsoryCandidateEditIdentifiedByThisDeskPass": false,
+        "proposedAmendment": {
+          "necessity": "OPTIONAL",
+          "text": "Consider writing 'gas pressure P' if students might confuse the constant load with external ambient pressure; current stated slow frictionless piston already supports the intended assumption.",
+          "originalMayRemain": true
+        },
+        "independentSecondHumanReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherOptionByOptionApproval": "PENDING"
+      },
+      "figureReview": null,
+      "assessment": {
+        "authenticPrimaryPrintedSlo": "P-11-C-08",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "evidenceClassification": "DIRECT-PROVISIONAL",
+        "directTeacherAuthorization": "PENDING"
+      },
+      "approvalChecks": [
+        "Human review of gas-side versus external pressure equality in a slow frictionless process",
+        "Independent review of work sign and four symbolic responses",
+        "Teacher direct P-11-C-08 Application mapping and teaching notation consistency"
+      ],
+      "release": {
+        "publisherOriginalScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "approvedKeyIncluded": false,
+        "studentFacingImport": false,
+        "teacherAnswerKeyApproval": "PENDING",
+        "ownerStudentRelease": "HOLD"
+      }
+    },
+    {
+      "originalReviewId": "mcq:9",
+      "candidateId": "U08-V252-PV-MAX-WORK-01",
+      "candidateFile": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "candidateVersion": "V252",
+      "evidenceProvenance": {
+        "originalPublisherPages": [
+          151
+        ],
+        "sourceDefect": "Highest work cannot be universally ranked by process name without defining comparable endpoints and permitted paths.",
+        "candidateIndependentSource": true,
+        "scientificBasis": "Independent desk consistency check using merged candidate data and reported source audit, not a newly commissioned second human review"
+      },
+      "questionReview": {
+        "stemSnapshot": "The accompanying independently drawn P–V diagram shows three separate, slow expansions of gas samples from V = 1.0 m³ to V = 3.0 m³. Each expansion takes place at the constant pressure shown for its path. Which path produces the greatest positive work done BY the gas, and what is that work?",
+        "optionSnapshot": [
+          {
+            "label": "A",
+            "text": "Path I; 200 kJ"
+          },
+          {
+            "label": "B",
+            "text": "Path II; 400 kJ"
+          },
+          {
+            "label": "C",
+            "text": "Path III; 600 kJ"
+          },
+          {
+            "label": "D",
+            "text": "All three produce equal work because their volume changes are equal."
+          }
+        ],
+        "observedDemand": "Application",
+        "physicsReasoning": "Three separate isobars over the same ΔV=2 m³ at 100,000, 200,000, and 300,000 Pa give positive work magnitudes 200,000, 400,000 and 600,000 J, respectively. Work corresponds to area below each path, not simply process label.",
+        "distractorChallenges": [
+          "Lowest-pressure isobar has smallest work for this common expansion interval.",
+          "Middle-pressure isobar has intermediate work, not maximum.",
+          "Equal change in volume does not imply equal work if pressure differs."
+        ],
+        "explicitStemSafeguards": [
+          "three separate",
+          "from V = 1.0 m³ to V = 3.0 m³",
+          "constant pressure shown",
+          "positive work done BY"
+        ],
+        "firstPassScientificPosition": "PLAUSIBLE-SINGLE-ANSWER-REVIEW-ONLY",
+        "reviewerRisk": "DIAGRAM-HUMAN-VISUAL-PENDING",
+        "compulsoryCandidateEditIdentifiedByThisDeskPass": false,
+        "proposedAmendment": {
+          "necessity": "OPTIONAL",
+          "text": "A short text-accessible table listing the three pressures and shared ΔV may accompany the diagram if school accessibility review requires nonvisual parity.",
+          "originalMayRemain": true
+        },
+        "independentSecondHumanReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherOptionByOptionApproval": "PENDING"
+      },
+      "figureReview": {
+        "path": "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg",
+        "expectedPascals": [
+          100000,
+          200000,
+          300000
+        ],
+        "volumesCubicMetres": [
+          1,
+          3
+        ],
+        "geometryAndScreenLegibility": "PENDING-HUMAN"
+      },
+      "assessment": {
+        "authenticPrimaryPrintedSlo": "P-11-C-06",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Application",
+        "observedCandidateDemand": "Application",
+        "evidenceClassification": "DIRECT-PROVISIONAL",
+        "directTeacherAuthorization": "PENDING"
+      },
+      "approvalChecks": [
+        "Human zoomed inspection of exact SVG axes/labels/arrow directions at projector and mobile sizes",
+        "Check plotted path I/II/III is mapped respectively to 100/200/300 kPa and x endpoints 1.0 and 3.0 m³",
+        "Verify complete and legible text alternative for students unable to see SVG",
+        "Teacher P-11-C-06 direct Application SLO verification"
+      ],
+      "release": {
+        "publisherOriginalScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "approvedKeyIncluded": false,
+        "studentFacingImport": false,
+        "teacherAnswerKeyApproval": "PENDING",
+        "ownerStudentRelease": "HOLD"
+      }
+    },
+    {
+      "originalReviewId": "mcq:14",
+      "candidateId": "U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01",
+      "candidateFile": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+      "candidateVersion": "V254",
+      "evidenceProvenance": {
+        "originalPublisherPages": [
+          151
+        ],
+        "sourceDefect": "Isothermal P–V figure does not alone guarantee zero internal-energy change for arbitrary real substances.",
+        "candidateIndependentSource": true,
+        "scientificBasis": "Independent desk consistency check using merged candidate data and reported source audit, not a newly commissioned second human review"
+      },
+      "questionReview": {
+        "stemSnapshot": "A fixed amount of ideal gas expands slowly from A to B along the curve in the accompanying independently drawn P–V diagram. The curve satisfies PV = constant. Let Q be heat transferred INTO the gas and W_by the work done BY the gas. Which statement must be true?",
+        "optionSnapshot": [
+          {
+            "label": "A",
+            "text": "ΔU = 0 and Q = W_by"
+          },
+          {
+            "label": "B",
+            "text": "ΔU = 0 and Q = 0"
+          },
+          {
+            "label": "C",
+            "text": "ΔU > 0 and Q = W_by"
+          },
+          {
+            "label": "D",
+            "text": "ΔU < 0 and Q = −W_by"
+          }
+        ],
+        "observedDemand": "Application",
+        "physicsReasoning": "With the fixed amount of ideal gas and PV constant, temperature is unchanged. An ideal gas has U=U(T), so ΔU=0; expanding gas does positive work and its heat input has the same positive magnitude by ΔU=Q−W_by.",
+        "distractorChallenges": [
+          "Zero heat input contradicts positive expansion work while ΔU=0.",
+          "Positive ΔU contradicts fixed-amount ideal-gas isothermal behavior.",
+          "Negative ΔU and negative heat-to-work relation do not fit the given process."
+        ],
+        "explicitStemSafeguards": [
+          "fixed amount of ideal gas",
+          "expands slowly",
+          "PV = constant",
+          "heat transferred INTO",
+          "work done BY"
+        ],
+        "firstPassScientificPosition": "PLAUSIBLE-SINGLE-ANSWER-REVIEW-ONLY",
+        "reviewerRisk": "DIAGRAM-HUMAN-VISUAL-PENDING",
+        "compulsoryCandidateEditIdentifiedByThisDeskPass": false,
+        "proposedAmendment": {
+          "necessity": "OPTIONAL",
+          "text": "Add a short accessible textual rendering of the two plotted endpoints and PV relation for projector/mobile/text-only use; do not alter the original publisher figure.",
+          "originalMayRemain": true
+        },
+        "independentSecondHumanReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherOptionByOptionApproval": "PENDING"
+      },
+      "figureReview": {
+        "path": "quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg",
+        "expectedPoints": [
+          {
+            "point": "A",
+            "v": 1,
+            "p": 400000
+          },
+          {
+            "point": "B",
+            "v": 2,
+            "p": 200000
+          }
+        ],
+        "geometryAndScreenLegibility": "PENDING-HUMAN"
+      },
+      "assessment": {
+        "authenticPrimaryPrintedSlo": "P-11-C-08",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "evidenceClassification": "DIRECT-PROVISIONAL",
+        "directTeacherAuthorization": "PENDING"
+      },
+      "approvalChecks": [
+        "Human visual inspection of SVG curve labels, the A-to-B expansion arrow, pressure and volume numbers, no content overlap/cropping",
+        "Confirm P_A V_A=P_B V_B=400,000 Pa m³ and curve indicates T constant",
+        "Confirm sign and ideal-gas limitation do not get generalized to arbitrary real substances",
+        "Teacher verifies primary P-11-C-08 Application fit and whether secondary P-11-C-10 applies directly"
+      ],
+      "release": {
+        "publisherOriginalScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "approvedKeyIncluded": false,
+        "studentFacingImport": false,
+        "teacherAnswerKeyApproval": "PENDING",
+        "ownerStudentRelease": "HOLD"
+      }
+    },
+    {
+      "originalReviewId": "mcq:15",
+      "candidateId": "U08-V254-FIRST-LAW-PATH-INDEPENDENT-DELTA-U-02",
+      "candidateFile": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+      "candidateVersion": "V254",
+      "evidenceProvenance": {
+        "originalPublisherPages": [
+          151
+        ],
+        "sourceDefect": "Two original response choices may be endpoint/state-like (kinetic energy and gravitational potential energy), undermining a unique analogy to U.",
+        "candidateIndependentSource": true,
+        "scientificBasis": "Independent desk consistency check using merged candidate data and reported source audit, not a newly commissioned second human review"
+      },
+      "questionReview": {
+        "stemSnapshot": "A closed gas system goes from the same initial equilibrium state A to the same final equilibrium state B by either of two different processes. Using the First Law with ΔU = Q − W_by, which quantity MUST have the same value for both processes?",
+        "optionSnapshot": [
+          {
+            "label": "A",
+            "text": "The change in the gas's internal energy, ΔU"
+          },
+          {
+            "label": "B",
+            "text": "The heat transferred into the gas, Q"
+          },
+          {
+            "label": "C",
+            "text": "The boundary work done by the gas, W_by"
+          },
+          {
+            "label": "D",
+            "text": "The highest temperature reached anywhere along the process"
+          }
+        ],
+        "observedDemand": "Understanding",
+        "physicsReasoning": "For the same closed gas system with identical initial and final equilibrium states, ΔU is the same for both paths because U is a state function. Q and W_by may differ while Q−W_by stays equal. Highest intermediate temperature is not fixed solely by endpoints.",
+        "distractorChallenges": [
+          "Heat input varies among processes even with the same ΔU endpoints.",
+          "Boundary work varies with the process/path.",
+          "The maximum temperature experienced along a path need not be fixed by initial and final states."
+        ],
+        "explicitStemSafeguards": [
+          "closed gas system",
+          "same initial equilibrium state",
+          "same final equilibrium state",
+          "two different processes",
+          "MUST have the same value"
+        ],
+        "firstPassScientificPosition": "PLAUSIBLE-SINGLE-ANSWER-REVIEW-ONLY",
+        "reviewerRisk": "LOW-PROVISIONAL",
+        "compulsoryCandidateEditIdentifiedByThisDeskPass": false,
+        "proposedAmendment": {
+          "necessity": "OPTIONAL",
+          "text": "Explicitly say 'the same fixed amount of gas' if desired to reinforce that both paths concern the same system; the current 'a closed gas system' already conveys the intended identity.",
+          "originalMayRemain": true
+        },
+        "independentSecondHumanReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherOptionByOptionApproval": "PENDING"
+      },
+      "figureReview": null,
+      "assessment": {
+        "authenticPrimaryPrintedSlo": "P-11-C-08",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Understanding",
+        "evidenceClassification": "DIRECT-PROVISIONAL",
+        "directTeacherAuthorization": "PENDING"
+      },
+      "approvalChecks": [
+        "Human check that the same system and endpoint equilibrium states are unambiguous",
+        "Construct or review a physically admissible pair of paths where Q and W differ while ΔU matches; the prior bookkeeping illustration alone is not a constructive reachability proof",
+        "Teacher checks whether state-function contrast is a *direct* assessable component of P-11-C-08 at Understanding"
+      ],
+      "release": {
+        "publisherOriginalScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "approvedKeyIncluded": false,
+        "studentFacingImport": false,
+        "teacherAnswerKeyApproval": "PENDING",
+        "ownerStudentRelease": "HOLD"
+      }
+    }
+  ],
+  "blockedOtherFive": {
+    "ids": [
+      "mcq:10",
+      "mcq:11",
+      "mcq:12",
+      "numerical:8.3",
+      "numerical:8.4"
+    ],
+    "reason": "Source/teacher framework holds V256 remain; not included in focused V257 packet and cannot be released",
+    "originalPublisherItemsStillBlocked": true,
+    "independentCandidatesScoredBlocked": true
+  },
+  "releaseGate": {
+    "teacherReviewNeeded": true,
+    "independentSecondReviewerNeeded": true,
+    "graphVisualSignoffNeeded": true,
+    "ownerScoredRelease": "HOLD",
+    "newPublishedKeys": 0,
+    "unit7And8ScoredBankCount": 0,
+    "unit7And8AssessmentStatus": "not-published",
+    "pinnedGrade11Units1To6McqCount": 2250,
+    "portalResourceCount": 59,
+    "studentPageChanges": false,
+    "firebaseOrTeacherRolesChanges": false,
+    "studentGradesChanges": false
+  }
+}
