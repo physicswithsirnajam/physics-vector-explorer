@@ -1,0 +1,204 @@
+{
+  "schema": "psn-grade11-unit08-v267-two-p2-original-short-teacher-physics-caveats-no-approved-solutions",
+  "version": "V267",
+  "scope": "Original source NBF Short Responses 8.3 and 8.4, printed p.152; compulsory science explanation qualifiers, official SLO evidence, unsigned review, no student keys.",
+  "provenances": {
+    "originalNbfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "oldOriginalPrintedSourceReview": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+    "originalV249FiftyItemAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "v264FiftyItemPriority": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "officialFrameworkV224": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousP3ReviewV266": "quality/unit08/unit08-v266-four-p3-originals-teacher-reasoning-no-approved-answers.json",
+    "sourcePdfWasReopenedThisPR": false,
+    "independentSignedTeacherEvidenceProvided": false,
+    "originalPublisherStemsOrOptionsCopied": false
+  },
+  "counts": {
+    "originalShortQuestionsThisBatch": 2,
+    "shortIds": [
+      "short:8.3",
+      "short:8.4"
+    ],
+    "originalCategoryP2Total": 11,
+    "otherP2OriginalsStillWithoutV267Draft": 9,
+    "remainingP0OriginalPublisherSourceHolds": 10,
+    "historicalAlternativeDraftsUnapproved": 14,
+    "approvedOriginalStudentKeys": 0,
+    "signedIndependentHumanReviews": 0
+  },
+  "items": [
+    {
+      "id": "short:8.3",
+      "category": "short",
+      "sourceNumber": "8.3",
+      "publisherPrintedPages": [
+        152
+      ],
+      "sourceTopic": "temperature change in an isolated system",
+      "exactOriginalSourceReview": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalReviewFlag": [
+        "SHORT-8.3"
+      ],
+      "originalNoNewPublisherStemDefect": true,
+      "originalRequiredCompulsorySolutionQualification": true,
+      "v264Queue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "originalPublisherTextPreserved": true,
+      "originalPdfFreshlyReinspectedV267": false,
+      "originalStemTextReproduced": false,
+      "previouslyPublishedSolution": false,
+      "authenticPrintedSloProvisional": {
+        "code": "P-11-C-12",
+        "shortDescription": "Temperature change versus internal energy",
+        "assessment": "Summative",
+        "officialCognitive": "Understanding",
+        "observedDemand": "Understanding",
+        "frameworkPdfPage": 13,
+        "itemDirectSloHumanCertified": false,
+        "possibleComplementaryCode": "P-11-C-11",
+        "complimentaryDoesNotAutomaticallyQualifyObservedDemand": true
+      },
+      "teacherOnlyScientificModel": {
+        "title": "Temperature of an isolated system is not necessarily unchanging",
+        "corePhysics": "An isolated system exchanges neither matter nor energy with its environment, so its total energy is conserved. This is not a universal constraint requiring the temperature of every part, or any chosen measurement of its temperature, to stay fixed. Internal energy redistribution and conversion of internal macroscopic mechanical or chemical energy into thermal energy may change local or measurable temperatures, without energy crossing the outer boundary.",
+        "exactMeaning": [
+          "Specify the complete isolated system boundary: no matter transfer, no external heat transfer and no external work across that boundary.",
+          "Distinguish an isolated equilibrium state with a meaningful uniform temperature from a nonequilibrium assembly whose individual parts may initially have different temperatures.",
+          "Local heat flow between parts INSIDE an isolated boundary may warm one part and cool another without heat crossing the system's outer boundary.",
+          "When a moving paddle or flywheel and the gas are all INSIDE the rigid insulated boundary, internal friction converts organized mechanical energy into disordered internal energy; gas temperature can rise while the total energy of the isolated assembly stays fixed.",
+          "Under the additional restrictions of a simple rigid system in equilibrium with no changes to internal mechanical, chemical, phase or other energy modes, the model may yield no overall temperature change; this requires stating those restrictions rather than assuming them from the word isolated."
+        ],
+        "illustrativeThoughtExperiment": {
+          "scenario": "A perfectly insulated sealed rigid container encloses both gas and a freely spinning paddle. The paddle is already rotating when the complete gas+paddle enclosure is sealed; it slows due to internal friction while the gas warms.",
+          "boundary": "System is the entire sealed container, gas, paddle and its internal energy; no external shaft turns the paddle and no heat crosses the outer wall.",
+          "conservation": "E_total,final = E_total,initial; decreasing internal bulk rotational kinetic energy is balanced by an increase in disordered internal energy of the enclosed contents.",
+          "correctInference": "The temperature of the gas can increase despite zero net transfer of energy across the outer boundary.",
+          "whatItDoesNotShow": "A shaft driven by a motor outside the boundary would do external work and the system would no longer be isolated."
+        },
+        "conditionalEquation": [
+          "ΔE_total,isolated = 0 (no energy crosses the outer boundary)",
+          "For a simple closed system, ΔU = Q_in − W_by when bulk KE/PE change and non-PV work are appropriately accounted for; do not automatically set every subsystem ΔU to zero",
+          "Q_external = 0 and W_external = 0 do not imply each part's ΔU_part = 0"
+        ],
+        "conceptualPitfalls": [
+          "Do not equate 'isolated' with 'isothermal'.",
+          "Do not claim the entire non-equilibrium assembly has one well-defined temperature at all times.",
+          "Distinguish adiabatic (no heat across boundary, work may cross) from isolated (no energy or matter across boundary).",
+          "An internal change of temperature does not violate conservation of the complete system's energy."
+        ],
+        "teacherAnswerCondition": "Requires explicitly stating the boundary and applicable equilibrium/energy-mode assumptions; a bare yes/no about constant temperature is not an adequate approved explanation.",
+        "finalAnswerOrRubric": "NOT-APPROVED"
+      },
+      "independentTeacherReview": {
+        "exactNbfStemAndSubparts": "PENDING",
+        "qualifiedScientificBoundaryAndSignReview": "PENDING",
+        "teacherDirectSummativeSloAndCognitiveReview": "PENDING",
+        "teacherApprovedSourceFaithfulRubric": "PENDING",
+        "studentAnswerRelease": "HOLD",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedMarks": null
+      },
+      "release": {
+        "notApprovedTeacherKey": true,
+        "noPublicAnswer": true,
+        "notScored": true,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.4",
+      "category": "short",
+      "sourceNumber": "8.4",
+      "publisherPrintedPages": [
+        152
+      ],
+      "sourceTopic": "distinguishing heat transfer and work from internal-energy change",
+      "exactOriginalSourceReview": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalReviewFlag": [],
+      "originalNoNewPublisherStemDefect": true,
+      "originalRequiredCompulsorySolutionQualification": true,
+      "v264Queue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "originalPublisherTextPreserved": true,
+      "originalPdfFreshlyReinspectedV267": false,
+      "originalStemTextReproduced": false,
+      "previouslyPublishedSolution": false,
+      "authenticPrintedSloProvisional": {
+        "code": "P-11-C-08",
+        "shortDescription": "First law Q, delta U and work sign usage",
+        "assessment": "Summative",
+        "officialCognitive": "Knowledge + Understanding + Application",
+        "observedDemand": "Understanding",
+        "frameworkPdfPage": 13,
+        "itemDirectSloHumanCertified": false,
+        "possibleComplementaryCode": null,
+        "complimentaryDoesNotAutomaticallyQualifyObservedDemand": true
+      },
+      "teacherOnlyScientificModel": {
+        "title": "Why internal-energy change does not itself identify heat versus work",
+        "corePhysics": "Heat and work are different modes of energy transfer across a system boundary, not separately stored portions of internal energy. Heat transfer is due to a temperature difference; work transfer is associated with generalized forces and corresponding displacements or other non-thermal driving interactions. For a simple closed system with the stated sign convention, ΔU = Q_in − W_by. Knowing only ΔU does not determine the two separate transfers.",
+        "exactMeaning": [
+          "Identify the gas or material as the thermodynamic system and make the boundary explicit.",
+          "Define Q_in > 0 as heat entering the system due to a temperature difference; W_by > 0 as work done by the system on its environment.",
+          "Use ΔU = Q_in − W_by for a closed system with negligible macroscopic kinetic/potential energy changes and no additional unaccounted energy modes.",
+          "A rigid vessel warmed by thermal contact may gain Q_in = +E with W_by = 0 and ΔU = +E.",
+          "A thermally insulated gas compressed by an external piston may have Q_in = 0 and W_by = −E, also ΔU = +E, with E a positive energy magnitude.",
+          "Both scenarios produce the same ΔU yet have distinct boundary energy-transfer mechanisms; observing ΔU alone cannot identify whether heating or compression occurred.",
+          "The textbook shorthand describing 'orderly macroscopic work' and 'disorderly microscopic heat' is a teaching analogy, not a claim that internal energy stores separate reservoirs of Q and W."
+        ],
+        "illustrativeThoughtExperiment": {
+          "comparison": "For any positive energy transfer magnitude E, compare idealized A: rigid vessel in thermal contact with hotter surroundings Q_in=E,W_by=0; B: insulated gas compressed Q_in=0,W_by=−E.",
+          "equivalentStateChange": "Both can be arranged to produce ΔU=+E (although the paths and other state variables may differ).",
+          "caveats": "Closed systems; use consistent work-BY sign convention; pressure-volume work only in the piston model; do not assert the gas reaches the same final complete thermodynamic state unless further conditions are specified."
+        },
+        "conditionalEquation": [
+          "ΔU = Q_in − W_by",
+          "Case A: Q_in = +E; W_by = 0 ⇒ ΔU = +E",
+          "Case B: Q_in = 0; W_by = −E ⇒ ΔU = +E",
+          "From ΔU alone neither Q_in nor W_by is uniquely inferable"
+        ],
+        "conceptualPitfalls": [
+          "Heat and work are boundary transfers, not properties stored in the system.",
+          "A given temperature change or ΔU does not disclose its energy-transfer pathway.",
+          "Work ON gas is −W_by; swapping sign conventions changes the formula and conclusion.",
+          "Do not claim all microscopic collisions are heat transfer or all heating is automatically work-free."
+        ],
+        "teacherAnswerCondition": "An assessed teacher explanation must name the transfer mechanisms and sign convention and explicitly reject inference of Q versus W from ΔU alone.",
+        "finalAnswerOrRubric": "NOT-APPROVED"
+      },
+      "independentTeacherReview": {
+        "exactNbfStemAndSubparts": "PENDING",
+        "qualifiedScientificBoundaryAndSignReview": "PENDING",
+        "teacherDirectSummativeSloAndCognitiveReview": "PENDING",
+        "teacherApprovedSourceFaithfulRubric": "PENDING",
+        "studentAnswerRelease": "HOLD",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedMarks": null
+      },
+      "release": {
+        "notApprovedTeacherKey": true,
+        "noPublicAnswer": true,
+        "notScored": true,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "teacherWorksheet": "quality/unit08/unit08-v267-two-p2-original-short-human-teacher-review.csv",
+  "publication": {
+    "entireOriginalFiftyStillTeacherHeldForScoredUse": true,
+    "noOriginalTextOrOriginalAnswerChange": true,
+    "noTeacherApprovedMarkingSchemes": true,
+    "noTestBuilderImport": true,
+    "noStudentUIOrNavigationChange": true,
+    "noFirebaseOrAuthChange": true,
+    "noScoresChanged": true,
+    "unit7And8Status": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8QuestionBankCount": 0,
+    "protectedOriginalUnits1to6MCQCount": 2250,
+    "protectedResourceCount": 59,
+    "ownerPermission": "HOLD"
+  }
+}
