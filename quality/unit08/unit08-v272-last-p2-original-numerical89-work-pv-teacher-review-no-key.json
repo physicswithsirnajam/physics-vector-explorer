@@ -1,0 +1,192 @@
+{
+  "schema": "psn-grade11-unit08-v272-last-p2-original-numerical89-work-and-pv-human-held",
+  "version": "V272",
+  "purpose": "Last of eleven P2 original end-exercise questions: NBF original Numerical 8.9 must preserve both (a) correctly signed isobaric work and (b) independently proposed, physically accurate pressure-volume diagram. This is teacher-only conditional review, not a released worked answer.",
+  "provenance": {
+    "originalPublisherPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalExercisePage": 153,
+    "textbookDiscussionPages": [
+      138,
+      139,
+      140
+    ],
+    "sourceNumericalOriginalReview": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+    "originalFiftyItemAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalFiftyPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "exactPrintedFBISESloInventory": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "precedingP2Review": "quality/unit08/unit08-v271-two-p2-comprehensive811-numerical81-science-no-keys.json",
+    "originalPdfFreshlyInspected": false,
+    "publisherOriginalQuestionTextReproduced": false,
+    "publisherOriginalFigureCopied": false,
+    "independentTeacherFigureCertification": false
+  },
+  "counts": {
+    "currentOriginalItem": "numerical:8.9",
+    "newOriginalP2Drafts": 1,
+    "priorP2Drafted": [
+      "short:8.3",
+      "short:8.4",
+      "short:8.6",
+      "short:8.11",
+      "comprehensive:8.1",
+      "comprehensive:8.3",
+      "comprehensive:8.6",
+      "comprehensive:8.9",
+      "comprehensive:8.11",
+      "numerical:8.1"
+    ],
+    "cumulativeP2PreliminaryDrafts": 11,
+    "totalP2OriginalItems": 11,
+    "p2StillWithoutPreliminaryDrafts": 0,
+    "p3OriginalPreliminaryDrafts": 8,
+    "originalNbfEndExercises": 50,
+    "originalSourceLevelHeld": 10,
+    "historicalIndependentAlternativeDraftsUnapproved": 14,
+    "approvedOriginalTeacherMarkSchemes": 0,
+    "humanSourceApprovedOriginalSloItems": 0,
+    "originalStudentScoredPublished": 0
+  },
+  "originalItem": {
+    "id": "numerical:8.9",
+    "category": "numerical",
+    "publisherPrintedNumber": "8.9",
+    "printedPages": [
+      153
+    ],
+    "previousSourceReview": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+    "originalTopic": "isobaric work and pressure–volume representation",
+    "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+    "originalSourceFlags": [
+      "NUM-8.9"
+    ],
+    "originalTeacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+    "originalSourceRequiresRepair": false,
+    "originalQualifiedAnswerRequired": true,
+    "originalPresentationCompleteness": "retain BOTH (a) numeric work and (b) an independently validated labeled P–V diagram",
+    "originalPublisherAnswerOnlyForInternalComparison": "1.013 × 10^5 J",
+    "requiredSubparts": [
+      "a",
+      "b"
+    ],
+    "authenticPrintedSloProvisional": {
+      "code": "P-11-C-06",
+      "description": "Constant-pressure P delta V work",
+      "assessment": "Summative",
+      "cognitive": "Application",
+      "printedOfficialFrameworkPage": 13,
+      "observedOriginalCognitiveDemand": "Application",
+      "directSummativeMappingTeacherCertified": false
+    },
+    "teacherOnlyReasoning": {
+      "assumptions": [
+        "Read the original Numerical 8.9 as a gas expanding FROM V_i=1 cubic metre TO V_f=2 cubic metres at constant atmospheric pressure, with work explicitly asked as done BY the gas.",
+        "Use a quasi-static pressure-volume work interpretation with gas pressure balanced to the constant external atmospheric pressure during the idealized process.",
+        "Adopt 1 standard atmosphere approximately 1.013×10^5 pascals (rounded as source printed answer), distinct from exactly 101325 Pa if higher precision is desired.",
+        "Work BY expanding gas is positive W_by=+∫P_ext dV, whereas work done ON the expanding gas equals -W_by under the corresponding boundary convention.",
+        "The shaded geometric area must be bounded by volumes V_i and V_f, from zero pressure up to the constant-pressure line, and point to the right for expanding gas.",
+        "Neither original publisher drawing nor source question full text is copied; the proposed independent SVG must be human-reviewed against actual NBF source before any student use."
+      ],
+      "partA": {
+        "originallyRequested": "calculate work done by gas from 1 m³ to 2 m³ at constant atmospheric pressure",
+        "inputFromSource": {
+          "initialVolumeM3": 1,
+          "finalVolumeM3": 2,
+          "pressureDescription": "constant atmospheric pressure"
+        },
+        "roundedStandardAtmospherePa": 101300,
+        "exactStandardAtmospherePa": 101325,
+        "deltaVolumeM3": 1,
+        "formula": "W_by = ∫(Vi to Vf) P_ext dV = P_ext(Vf−Vi) under constant pressure",
+        "roundedSourceConditionalWorkJ": 101300,
+        "exactAtmosphereAlternativeJ": 101325,
+        "interpretation": "For 1.013×10^5 Pa and ΔV=+1 m³, W_by=+1.013×10^5 J; using 101325 Pa gives +101325 J. Both consistent to documented precision. W_on=−W_by.",
+        "signedSourceTeacherMarkScheme": "PENDING-NOT-APPROVED"
+      },
+      "partB": {
+        "originallyRequested": "represent work done in a PV diagram",
+        "independentTeacherOnlySvgPath": "quality/unit08/unit08-v272-proposed-numerical89-original-isobaric-pv-teacher-only.svg",
+        "svgImageStatus": "INDEPENDENT-PROPOSAL-NEEDS-HUMAN-SOURCE-PHYSICS-AND-ACCESSIBILITY-REVIEW",
+        "originalFigureReproduced": false,
+        "verticalAxis": "P (Pa)",
+        "horizontalAxis": "V (m³)",
+        "sourcePressureLinePa": 101300,
+        "volumeStartM3": 1,
+        "volumeEndM3": 2,
+        "pressureSegment": "horizontal at P=1.013×10^5 Pa",
+        "processArrow": "rightward (positive ΔV)",
+        "positiveWorkArea": "positive shaded rectangle under P(V)=constant from V=1 m³ to V=2 m³ down to P=0",
+        "dimensionalInterpretation": "Pa × m³ = N/m² × m³ = N m = joule",
+        "diagramHumanValidation": "PENDING",
+        "accessibilityHumanValidation": "PENDING",
+        "studentGraphicRelease": "HOLD"
+      },
+      "crossChecks": {
+        "previousReviewDiagramSpec": {
+          "status": "teacher-review specification only; no source diagram copied or public student graphic generated",
+          "horizontalAxis": "V (m³)",
+          "verticalAxis": "P (Pa)",
+          "constantPressureLinePa": 101300,
+          "startVolumeM3": 1,
+          "endVolumeM3": 2,
+          "processArrowDirection": "rightward",
+          "areaRepresentation": "rectangle below horizontal isobar from V=1 m³ to V=2 m³ down to P=0; shaded area equals +1.013×10^5 J",
+          "labels": [
+            "P = 1.013×10^5 Pa",
+            "V₁ = 1 m³",
+            "V₂ = 2 m³",
+            "W_by = PΔV = 1.013×10^5 J"
+          ],
+          "graphicalCompletenessRequired": true
+        },
+        "pressureConstant": true,
+        "volumeChangePositive": true,
+        "workByGasPositive": true,
+        "workOnGasNegative": true,
+        "firstLawNotNeededToEvaluatePdvWork": true,
+        "originalTwoSubpartsBothRequired": true,
+        "originalScientificSloRequiresHumanApproval": true,
+        "noSeparateApprovedPublicAnswer": true
+      }
+    },
+    "humanApprovalGates": {
+      "exactOriginalPublisherStemAndSubparts": "PENDING",
+      "independentWorkArithmeticPrecisionAndSign": "PENDING",
+      "independentDiagramGeometryArrowsAreaAndUnits": "PENDING",
+      "directAuthenticFBISESummativeAndCognitive": "PENDING",
+      "teacherSignedFullBothPartRubricAndFigure": "PENDING",
+      "reviewer": null,
+      "reviewDate": null,
+      "sourceEvidence": null,
+      "approvedMarks": null,
+      "separateOwnerStudentScoredPermission": "HOLD",
+      "pressureBoundaryWorkSignAndPrecision": "PENDING",
+      "svgAccessibilityAndIndependentSourceProvenance": "PENDING"
+    },
+    "release": {
+      "teacherScienceCertified": false,
+      "approvedOriginalAnswerOrRubric": false,
+      "svgReviewedForStudentUse": false,
+      "scoredItemImported": false,
+      "ownerStudentPublication": "HOLD"
+    }
+  },
+  "teacherReviewWorksheet": "quality/unit08/unit08-v272-original-numerical89-eight-gate-human-teacher-review.csv",
+  "proposedSvgPath": "quality/unit08/unit08-v272-proposed-numerical89-original-isobaric-pv-teacher-only.svg",
+  "releaseGuards": {
+    "allOriginal50StillScoredHeld": true,
+    "originalPublisherStemOrFigureUnaltered": true,
+    "independentSvgTeacherOnly": true,
+    "allSourceHeldTenRemainBlocked": true,
+    "allFourteenIndependentAlternativesUnapproved": true,
+    "noApprovedOriginalTeacherMarksOrKeys": true,
+    "noStudentTestBuilderImport": true,
+    "noStudentUiOrNavigationEdit": true,
+    "noFirebaseAuthRolesOrScoresEdit": true,
+    "grade11Units7and8": "planned",
+    "grade11Units7and8Assessments": "not-published",
+    "grade11Units7and8ScoredBankQuestions": 0,
+    "pinnedGrade11Units1to6Mcqs": 2250,
+    "pinnedCatalogResources": 59,
+    "ownerScoredRelease": "HOLD"
+  }
+}

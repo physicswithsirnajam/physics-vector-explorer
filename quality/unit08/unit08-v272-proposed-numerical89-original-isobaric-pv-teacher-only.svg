@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Teacher review — isobaric pressure versus volume diagram for source Numerical 8.9</title>
+  <desc id="diagram-desc">Independent proposed schematic, not copied from NBF: pressure on vertical axis in pascals, volume on horizontal axis in cubic metres; an expanding gas goes from 1 to 2 cubic metres to the right along constant pressure 1.013 times ten to the fifth pascals. A shaded rectangle under that horizontal pressure line between those volumes depicts positive work by the gas of 1.013 times ten to the fifth joules. Teacher approval pending; do not publish as a scored original solution.</desc>
+  <!-- Independently drawn source review asset. Original NBF numerical 8.9 has two subparts.
+       Only original information verified in V248: P=1 atm approx 101300 Pa; V1=1 m3; V2=2 m3.
+       No NBF source figure copied. Source-science/diagram/marking scheme still human PENDING. -->
+  <defs>
+    <marker id="arrow-axis" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 10 6 L 1 11 z" fill="#142b48"/>
+    </marker>
+    <marker id="arrow-process" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 10 5.5 L 1 10 z" fill="#a73e24"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="700" fill="#ffffff"/>
+  <text x="68" y="58" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" fill="#142b48">Isobaric expansion · original Numerical 8.9</text>
+  <text x="68" y="90" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#46576e">Independent teacher-review diagram | both (a) work and (b) shaded P–V area | not a publisher figure</text>
+  <!-- Data-space model: x(V=0)=155, x(V=1)=475, x(V=2)=795 (constant 320 px/m3);
+       y(P=0)=530, y(P=101300 Pa)=290. W_by is positive ∫ from V1 to V2 P dV. -->
+  <line id="volume-axis" x1="155" y1="530" x2="1004" y2="530" stroke="#142b48" stroke-width="4" marker-end="url(#arrow-axis)"/>
+  <line id="pressure-axis" x1="155" y1="530" x2="155" y2="139" stroke="#142b48" stroke-width="4" marker-end="url(#arrow-axis)"/>
+  <text id="volume-axis-label" x="969" y="572" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142b48">V (m³)</text>
+  <text id="pressure-axis-label" x="72" y="137" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142b48">P (Pa)</text>
+  <text id="zero-label" x="139" y="558" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#46576e">0</text>
+  <rect id="positive-work-area" x="475" y="290" width="320" height="240" fill="#c8e9ed" fill-opacity="0.88" stroke="#408a98" stroke-width="1.5"/>
+  <line id="pressure-guide" x1="155" y1="290" x2="475" y2="290" stroke="#7290a6" stroke-width="2" stroke-dasharray="9 7"/>
+  <line id="initial-volume-boundary" x1="475" y1="290" x2="475" y2="530" stroke="#408a98" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <line id="final-volume-boundary" x1="795" y1="290" x2="795" y2="530" stroke="#408a98" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <line id="pressure-level-tick" x1="144" y1="290" x2="166" y2="290" stroke="#142b48" stroke-width="3"/>
+  <text id="pressure-value-label" x="178" y="218" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#142b48">P = 1.013 × 10⁵ Pa (constant)</text>
+  <line id="process-isobar" x1="475" y1="290" x2="795" y2="290" stroke="#a73e24" stroke-width="5" marker-end="url(#arrow-process)"/>
+  <circle id="initial-state" cx="475" cy="290" r="7" fill="#a73e24"/>
+  <circle id="final-state" cx="795" cy="290" r="7" fill="#a73e24"/>
+  <text x="451" y="260" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#a73e24">Initial</text>
+  <text x="819" y="260" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#a73e24">Final</text>
+  <line id="initial-volume-tick" x1="475" y1="523" x2="475" y2="540" stroke="#142b48" stroke-width="3"/>
+  <line id="final-volume-tick" x1="795" y1="523" x2="795" y2="540" stroke="#142b48" stroke-width="3"/>
+  <text id="initial-volume-label" x="475" y="570" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#142b48">V₁ = 1 m³</text>
+  <text id="final-volume-label" x="795" y="570" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#142b48">V₂ = 2 m³</text>
+  <text x="635" y="410" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142b48">Positive work BY the gas</text>
+  <text x="635" y="441" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#142b48">Shaded area = P × (V₂ − V₁)</text>
+  <text id="work-value-label" x="635" y="470" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#142b48">+1.013 × 10⁵ J</text>
+  <text x="68" y="629" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#142b48">W by gas = ∫ P dV = P(V₂ − V₁) = +1.013 × 10⁵ J</text>
+  <text x="68" y="659" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#46576e">Constant-pressure quasi-static expansion · work ON gas has opposite sign · teacher verification PENDING</text>
+</svg>
