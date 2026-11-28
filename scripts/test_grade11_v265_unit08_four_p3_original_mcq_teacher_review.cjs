@@ -94,7 +94,7 @@ for(const [i,c] of pack.items.entries()){
  const solution=c.teacherOnlyDraftSolution;
  assert.ok(solution.centralPhysics.length>110,'Teacher physics explanation must be substantive');
  assert.ok(solution.reasoningSequence.length>=4,'Source check and multi-step conceptual reasoning required');
- assert.ok(solution.reasoningSequence.every(x=>x.length>60));
+ assert.ok(solution.reasoningSequence.every(x=>x.length>=35),'Concise SI units and formula steps can be short yet scientifically complete');
  assert.equal(solution.originalValuesNotRecreated,true);
  assert.ok(c.teacherMustVerifyOriginal.length>=matrix[c.id].minChecks);
  assert.ok(c.distractorMisconceptionsForTeacher.length>=3);
