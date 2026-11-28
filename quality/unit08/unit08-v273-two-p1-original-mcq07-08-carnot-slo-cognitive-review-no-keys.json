@@ -1,0 +1,252 @@
+{
+  "schema": "psn-grade11-unit08-v273-p1-mcq07-08-carnot-cognitive-slo-audit-unapproved",
+  "version": "V273",
+  "purpose": "First two P1 original NBF Unit 8 end MCQs: source-faithful teacher-only conditional Carnot physics and unresolved printed Knowledge versus original Application cognitive mismatch; no source options, answer keys or published items.",
+  "provenance": {
+    "originalNbfSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "printedNbfExercisePage": 151,
+    "originalMcqSourceReview": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+    "originalFiftyItemTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalAllFiftyReadinessAudit": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticPrintedFBISEFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "priorCompletedP2DraftEvidence": "quality/unit08/unit08-v272-last-p2-original-numerical89-work-pv-teacher-review-no-key.json",
+    "originalPublisherPdfReopened": false,
+    "actualAllFourPublisherOptionsVisuallyVerified": false,
+    "independentQualifiedHumanApprovalReceived": false
+  },
+  "counts": {
+    "originalUnit8Total": 50,
+    "originalP1Total": 21,
+    "newOriginalP1McqReviewCount": 2,
+    "originalIds": [
+      "mcq:7",
+      "mcq:8"
+    ],
+    "p1InitialDeskReviewPrepared": 2,
+    "p1StillNeedingAdditionalDeskReview": 19,
+    "p2PreliminaryDraftsPrepared": 11,
+    "p3PreliminaryDraftsPrepared": 8,
+    "p0OriginalSourceHeld": 10,
+    "historicalIndependentAlternativesUnapproved": 14,
+    "originalTeacherKeysApproved": 0,
+    "originalDirectItemSloCognitiveFinalCertifications": 0,
+    "originalOwnerScoredPublications": 0
+  },
+  "items": [
+    {
+      "id": "mcq:7",
+      "originalCategory": "mcq",
+      "originalPrintedNumber": "7",
+      "sourcePrintedPages": [
+        151
+      ],
+      "originalTopic": "Carnot heat input from work output",
+      "sourceOriginalReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "sourceOriginalReviewVersion": "V238",
+      "originalSourceTriage": {
+        "originalExactStemNotReproduced": true,
+        "originalOptionsNotReproduced": true,
+        "originalPublisherPdfFreshlyReinspected": false,
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "previousCompulsoryPublisherRepair": false,
+        "previousCompulsoryTeacherSolutionQualification": false,
+        "previousCompulsorySloCognitiveAdjudication": true,
+        "previousDirectSummativeMatch": "PROVISIONAL-CANDIDATE",
+        "priorReviewMappingStatus": "requires teacher ruling on calculation demand versus printed outcome level",
+        "sourceReason": "The original names a Carnot engine and gives both reservoir temperatures and work output, so the heat-input calculation is defined. However, applying the efficiency relation numerically may exceed the Knowledge-level classification of the closest printed SLO.",
+        "humanExactStemOptionsAnswerAndSourcePageCheck": "PENDING"
+      },
+      "officialPrintedOutcomeCandidate": {
+        "printedCode": "P-11-C-23",
+        "printedDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "assessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "printedFrameworkPage": 14,
+        "observedOriginalCognitive": "Application",
+        "mismatch": "PRINTED-KNOWLEDGE-VS-OBSERVED-APPLICATION",
+        "directOutcomeConceptualLink": "PROVISIONAL",
+        "cognitiveCompliance": "UNRESOLVED-REQUIRES-INDEPENDENT-TEACHER-RULING",
+        "teacherApprovedDirectSummativeAssignment": false,
+        "strictFbiseScoredItemEligibility": "HOLD",
+        "otherOfficialPrintedOutcomeAutoSubstituted": false
+      },
+      "teacherOnlyScienceCrosscheck": {
+        "sourceBoundedScope": "Original MCQ 7 names a Carnot heat engine and supplies reservoir temperatures and work output. Earlier V238 found the physical calculation well-defined but did not reproduce the exact printed numbers, question options or key letter in the published audit.",
+        "conditionalMethod": [
+          "Read the original printed hot and cold reservoir temperatures, work output, all four source options and units directly from NBF exercise p.151 before any final answer review.",
+          "Convert any Celsius source temperature to kelvins using T_K = T_°C + 273.15; hot and cold reservoir temperatures must both be above absolute zero and T_H>T_C.",
+          "For the ideal reversible Carnot model given in the original, η_C=1−T_C/T_H. This is an upper-bound ideal formula; it is not the actual efficiency of an arbitrary irreversible engine.",
+          "With positive work output W_out and positive absorbed heat Q_H, the engine definition η_C=W_out/Q_H gives conditional Q_H=W_out/(1−T_C/T_H). Use the *original* printed W_out and temperatures without inventing numbers.",
+          "Check η_C strictly between zero and one for T_H>T_C>0; Q_H must be greater than W_out in this normal two-reservoir engine; rejected heat Q_C=Q_H−W_out is positive.",
+          "Review the calculation and each printed distractor without publishing a correct option letter or numeric source-answer value in this unsigned P1 adjudication packet."
+        ],
+        "equations": [
+          "T_K=T_°C+273.15 if the original question lists °C",
+          "η_C=1−T_C/T_H (ideal reversible Carnot only, kelvin)",
+          "η_C=W_out/Q_H",
+          "Q_H=W_out/(1−T_C/T_H)",
+          "Q_C,rejected=Q_H−W_out>0 under the two-reservoir engine conditions"
+        ],
+        "sourceNumbersReconstructed": false,
+        "exactPublisherOptionsReproduced": false,
+        "knownNumericalResultFromPublisher": null,
+        "approvedLetter": null,
+        "humanSignoff": "PENDING"
+      },
+      "teacherAdjudicationDecisionOptions": [
+        {
+          "code": "A",
+          "label": "Retain original MCQ as source-linked unscored learning/practice only, until an authentic direct Summative Application level mapping is independently confirmed.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "code": "B",
+          "label": "Approve a direct original printed SLO mapping only if authentic framework cognitive scope and the exact original calculation demand can both be justified with source-specific teacher evidence; never invent a new official cognitive label.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "code": "C",
+          "label": "Exclude the original from strict FBISE-pattern summative assessed bank if cognitive demand does not fit the verified printed outcome; separately author a source-independent and correctly matched future practice or scored candidate under genuine teacher/owner approval.",
+          "teacherDecision": "PENDING"
+        }
+      ],
+      "humanReview": {
+        "exactPublisherStemAndFourOptions": "PENDING",
+        "independentPhysicsAndKelvinCalculation": "PENDING",
+        "directPrintedFBISESummativeConceptMatch": "PENDING",
+        "officialKnowledgeVsApplicationCognitiveDecision": "PENDING",
+        "finalHumanTeacherDispositionAndApproval": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedSloEvidence": null,
+        "approvedCorrectOptionAndRubric": null,
+        "separateOwnerStudentScoredRelease": "HOLD"
+      },
+      "release": {
+        "originalQuestionChanged": false,
+        "correctOptionApproved": false,
+        "teacherKeyPublished": false,
+        "scoredBankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:8",
+      "originalCategory": "mcq",
+      "originalPrintedNumber": "8",
+      "sourcePrintedPages": [
+        151
+      ],
+      "originalTopic": "ratio of Carnot efficiencies at two temperature pairs",
+      "sourceOriginalReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "sourceOriginalReviewVersion": "V238",
+      "originalSourceTriage": {
+        "originalExactStemNotReproduced": true,
+        "originalOptionsNotReproduced": true,
+        "originalPublisherPdfFreshlyReinspected": false,
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "previousCompulsoryPublisherRepair": false,
+        "previousCompulsoryTeacherSolutionQualification": false,
+        "previousCompulsorySloCognitiveAdjudication": true,
+        "previousDirectSummativeMatch": "PROVISIONAL-CANDIDATE",
+        "priorReviewMappingStatus": "requires teacher ruling on two-calculation comparison versus printed outcome level",
+        "sourceReason": "Both temperature pairs define physically ordered hot and cold reservoirs above absolute zero, and the efficiency ratio is calculable. Correct treatment converts all Celsius values, including the negative Celsius value, to positive Kelvin temperatures; applying the formula twice requires teacher confirmation of its cognitive-level fit.",
+        "humanExactStemOptionsAnswerAndSourcePageCheck": "PENDING"
+      },
+      "officialPrintedOutcomeCandidate": {
+        "printedCode": "P-11-C-23",
+        "printedDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "assessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "printedFrameworkPage": 14,
+        "observedOriginalCognitive": "Application",
+        "mismatch": "PRINTED-KNOWLEDGE-VS-OBSERVED-APPLICATION",
+        "directOutcomeConceptualLink": "PROVISIONAL",
+        "cognitiveCompliance": "UNRESOLVED-REQUIRES-INDEPENDENT-TEACHER-RULING",
+        "teacherApprovedDirectSummativeAssignment": false,
+        "strictFbiseScoredItemEligibility": "HOLD",
+        "otherOfficialPrintedOutcomeAutoSubstituted": false
+      },
+      "teacherOnlyScienceCrosscheck": {
+        "sourceBoundedScope": "Original MCQ 8 asks for the ratio of Carnot efficiencies at two distinct hot/cold reservoir pairs. V238 reports one source temperature is negative in degrees Celsius; all four source values and their pairing/order must be rechecked in the actual publisher question, not guessed from the audit.",
+        "conditionalMethod": [
+          "Inspect the exact original printed p.151 MCQ 8, all four choices, the two complete temperature pairs and which efficiency appears in numerator versus denominator of the requested ratio.",
+          "Convert EACH original Celsius source value separately to kelvins using T_K=T_°C+273.15, including the negative Celsius value. A negative Celsius temperature is not automatically a negative absolute temperature.",
+          "Verify both physical pairs independently satisfy 0<T_C<T_H after conversion; never put Celsius directly into the Carnot ratio.",
+          "Evaluate η_1=1−T_C,1/T_H,1 and η_2=1−T_C,2/T_H,2 for two ideal reversible Carnot engines; each efficiency is dimensionless and between zero and one.",
+          "Form the exact ratio in the original question's stated order, η_1/η_2 or η_2/η_1 as actually printed. Do not infer the order or numeric result from the topic summary.",
+          "Independently compare the symbolic/numeric result to original printed options and any rounding rules only when the publisher source is rechecked and approved by a qualified teacher."
+        ],
+        "equations": [
+          "T_i,K=T_i,°C+273.15 for every original hot/cold source temperature",
+          "η_1=1−T_C,1/T_H,1, 0<T_C,1<T_H,1",
+          "η_2=1−T_C,2/T_H,2, 0<T_C,2<T_H,2",
+          "ratio=(η_1/η_2) ONLY IF original source explicitly requests this order",
+          "Efficiency dimensionless; both temperatures in each quotient are kelvin"
+        ],
+        "sourceNumbersReconstructed": false,
+        "exactPublisherOptionsReproduced": false,
+        "knownNumericalResultFromPublisher": null,
+        "approvedLetter": null,
+        "humanSignoff": "PENDING"
+      },
+      "teacherAdjudicationDecisionOptions": [
+        {
+          "code": "A",
+          "label": "Retain original MCQ as source-linked unscored learning/practice only, until an authentic direct Summative Application level mapping is independently confirmed.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "code": "B",
+          "label": "Approve a direct original printed SLO mapping only if authentic framework cognitive scope and the exact original calculation demand can both be justified with source-specific teacher evidence; never invent a new official cognitive label.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "code": "C",
+          "label": "Exclude the original from strict FBISE-pattern summative assessed bank if cognitive demand does not fit the verified printed outcome; separately author a source-independent and correctly matched future practice or scored candidate under genuine teacher/owner approval.",
+          "teacherDecision": "PENDING"
+        }
+      ],
+      "humanReview": {
+        "exactPublisherStemAndFourOptions": "PENDING",
+        "independentPhysicsAndKelvinCalculation": "PENDING",
+        "directPrintedFBISESummativeConceptMatch": "PENDING",
+        "officialKnowledgeVsApplicationCognitiveDecision": "PENDING",
+        "finalHumanTeacherDispositionAndApproval": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedSloEvidence": null,
+        "approvedCorrectOptionAndRubric": null,
+        "separateOwnerStudentScoredRelease": "HOLD"
+      },
+      "release": {
+        "originalQuestionChanged": false,
+        "correctOptionApproved": false,
+        "teacherKeyPublished": false,
+        "scoredBankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "teacherWorksheet": "quality/unit08/unit08-v273-two-p1-original-mcq-carnot-slo-human-review.csv",
+  "guards": {
+    "noOriginalTextOrOptionsAlteration": true,
+    "noDefinitiveCorrectOptionNumbersOrLetters": true,
+    "noAutomaticPrintedSloCognitiveUpgrade": true,
+    "noOriginalItemApprovedForStrictFbiseSummativeScoring": true,
+    "allFiftyOriginalSourceExercisesScoredHeld": true,
+    "tenSourceDefectOriginalsUnchangedAndHeld": true,
+    "fourteenIndependentAlternativesStillUnapproved": true,
+    "noPortalUiOrNavEdit": true,
+    "noStudentTestBuilderQuestionBankImport": true,
+    "noFirebaseAuthRolesOrStudentScoresEdit": true,
+    "unit7And8LearningStatus": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8ScoredBankCount": 0,
+    "pinnedUnit1To6PublicMcqs": 2250,
+    "protectedPortalLearningResources": 59,
+    "ownerRelease": "HOLD"
+  }
+}
