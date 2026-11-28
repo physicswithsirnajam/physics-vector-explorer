@@ -124,16 +124,16 @@ for(const key of ['humanScienceApproved','humanSloApproved','approvedTeacherKeys
 assert.deepEqual(ledger.heldItems.map(x=>x.sourceReviewId),heldIds);
 assert.equal(ledger.heldItems.length,5);
 for(const [index,id] of heldIds.entries()){
- const r=ledger.heldItems[index],v256=v256.items.find(x=>x.sourceReviewId===id),
+ const r=ledger.heldItems[index],prior=v256.items.find(x=>x.sourceReviewId===id),
        held=v250.sourceHolds.find(x=>x.id===id);
- assert.ok(v256&&held);
- assert.equal(r.sourceCategory,v256.category);
- assert.deepEqual(r.sourcePublisherPrintedPages,v256.originalPublisher.printedPages);
+ assert.ok(prior&&held);
+ assert.equal(r.sourceCategory,prior.category);
+ assert.deepEqual(r.sourcePublisherPrintedPages,prior.originalPublisher.printedPages);
  assert.equal(r.sourceDefect,held.originalIssue);
- assert.equal(r.priorNumericalOrDefinitionCandidateId,v256.candidateId);
- assert.equal(r.priorCandidateFile,v256.candidateFile);
+ assert.equal(r.priorNumericalOrDefinitionCandidateId,prior.candidateId);
+ assert.equal(r.priorCandidateFile,prior.candidateFile);
  assert.equal(r.previousAlignmentClass,expectedClasses[index]);
- assert.equal(r.candidateObservedDemand,'Application'===v256.assessment.observedCandidateDemand?'Application':v256.assessment.observedCandidateDemand);
+ assert.equal(r.candidateObservedDemand,prior.assessment.observedCandidateDemand);
  assert.equal(r.originalSourceAsPrinted,'PRESERVED-UNCHANGED-SCORED-BLOCKED');
  assert.equal(r.priorCandidateScored,'BLOCKED');
  assert.equal(r.issue.length>17,true);
