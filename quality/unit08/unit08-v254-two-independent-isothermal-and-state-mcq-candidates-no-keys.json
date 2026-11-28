@@ -1,0 +1,205 @@
+{
+  "schema": "psn-nbf-grade11-unit08-isothermal-and-state-function-mcq-candidates-v254",
+  "version": "V254",
+  "basis": {
+    "originalPdfName": "11 Physics Book(10).pdf",
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "printedPageDirectlyReinspected": [
+      151
+    ],
+    "originalReviewIds": [
+      "mcq:14",
+      "mcq:15"
+    ],
+    "publisherOriginalsPreserved": true,
+    "originalFiftyLedger": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalHoldRemediationPlan": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "officialFrameworkManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousCandidateBatch": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json"
+  },
+  "purpose": "Two independent teacher-only MCQ candidates. Original publisher stems, answer choices and figure remain unchanged and blocked as scored.",
+  "candidateCount": 2,
+  "candidates": [
+    {
+      "candidateId": "U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01",
+      "replacesOriginalReviewId": "mcq:14",
+      "originalSource": {
+        "printedPage": 151,
+        "issue": "Publisher isothermal P–V figure does not specify an ideal-gas model, so a universal zero-internal-energy inference is unjustified.",
+        "preservation": "UNCHANGED; SOURCE-DISCUSSION-ONLY",
+        "publisherStemOptionsOrFigureCopied": false
+      },
+      "title": "Ideal-gas isothermal expansion and the First Law",
+      "stem": "A fixed amount of ideal gas expands slowly from A to B along the curve in the accompanying independently drawn P–V diagram. The curve satisfies PV = constant. Let Q be heat transferred INTO the gas and W_by the work done BY the gas. Which statement must be true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "ΔU = 0 and Q = W_by"
+        },
+        {
+          "label": "B",
+          "text": "ΔU = 0 and Q = 0"
+        },
+        {
+          "label": "C",
+          "text": "ΔU > 0 and Q = W_by"
+        },
+        {
+          "label": "D",
+          "text": "ΔU < 0 and Q = −W_by"
+        }
+      ],
+      "originalIndependentDiagram": {
+        "path": "quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg",
+        "sourceIndependent": true,
+        "teacherApproved": false,
+        "studentPublished": false,
+        "diagramRole": "Required to establish isothermal PV=constant expansion of fixed-mass ideal gas"
+      },
+      "physics": {
+        "system": "fixed amount of ideal gas in closed, quasistatic expansion",
+        "isothermalCondition": "PV constant for fixed n under ideal-gas equation PV=nRT",
+        "initial": {
+          "volumeCubicMetres": 1,
+          "pressurePascals": 400000
+        },
+        "final": {
+          "volumeCubicMetres": 2,
+          "pressurePascals": 200000
+        },
+        "firstLawConvention": "ΔU=Q−W_by; Q into gas positive and work done by gas positive",
+        "idealGasInternalEnergy": "U depends only on T for a fixed ideal-gas amount",
+        "independentlyRequired": [
+          "P_A*V_A=P_B*V_B=400000 J",
+          "T_A=T_B",
+          "ΔU=0",
+          "W_by>0 for expansion",
+          "Q=W_by>0"
+        ],
+        "conditionalWorkFormula": "W_by=P_A V_A ln(V_B/V_A) for quasistatic ideal-gas isothermal expansion",
+        "conditionalWorkJoules": 277258.8722239781,
+        "importantModelLimit": "For arbitrary nonideal substances, an isothermal path need not have ΔU=0. The new stem explicitly specifies fixed ideal gas."
+      },
+      "framework": {
+        "primaryPrintedSlo": "P-11-C-08",
+        "officialPrimaryCognitive": "Knowledge + Understanding + Application",
+        "officialPrimaryAssessment": "Summative",
+        "secondaryPrintedSlo": "P-11-C-10",
+        "officialSecondaryCognitive": "Application",
+        "observedCandidateDemand": "Application",
+        "fit": "DIRECT-PROVISIONAL first-law and graph reasoning, subject to teacher item-level verification",
+        "teacherMappingApproval": "PENDING"
+      },
+      "review": {
+        "candidateScientificUniqueness": "PRELIMINARY",
+        "fourDistinctOptions": true,
+        "secondIndependentReviewer": "PENDING",
+        "teacherScienceSignoff": "PENDING",
+        "teacherApprovedAnswerKey": "NOT-PREPARED"
+      },
+      "release": {
+        "approvedKeyIncluded": false,
+        "studentRelease": "HOLD",
+        "scoredBankImport": false,
+        "ownerApproval": "PENDING"
+      }
+    },
+    {
+      "candidateId": "U08-V254-FIRST-LAW-PATH-INDEPENDENT-DELTA-U-02",
+      "replacesOriginalReviewId": "mcq:15",
+      "originalSource": {
+        "printedPage": 151,
+        "issue": "Original endpoint analogy allows more than one defensible state-dependent energy quantity (kinetic and gravitational potential energy).",
+        "preservation": "UNCHANGED; SOURCE-DISCUSSION-ONLY",
+        "publisherStemOptionsOrFigureCopied": false
+      },
+      "title": "Path independence of the change in internal energy",
+      "stem": "A closed gas system goes from the same initial equilibrium state A to the same final equilibrium state B by either of two different processes. Using the First Law with ΔU = Q − W_by, which quantity MUST have the same value for both processes?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The change in the gas's internal energy, ΔU"
+        },
+        {
+          "label": "B",
+          "text": "The heat transferred into the gas, Q"
+        },
+        {
+          "label": "C",
+          "text": "The boundary work done by the gas, W_by"
+        },
+        {
+          "label": "D",
+          "text": "The highest temperature reached anywhere along the process"
+        }
+      ],
+      "physics": {
+        "system": "same fixed closed gas sample with identical initial and final equilibrium states, but different possible intervening paths",
+        "firstLawConvention": "ΔU=Q−W_by, with Q into gas and W_by by gas",
+        "stateProperty": "Internal energy is a function of equilibrium state; its difference ΔU_AB is fixed by endpoint states",
+        "processDependentChoices": [
+          "Q depends on the heat-exchange path",
+          "W_by depends on mechanical P–V trajectory",
+          "maximum intermediate temperature is a property of the trajectory, not fixed by endpoints"
+        ],
+        "independentPathExample": [
+          {
+            "path": "I",
+            "heatIntoSystemJ": 500,
+            "workBySystemJ": 300,
+            "deltaInternalEnergyJ": 200
+          },
+          {
+            "path": "II",
+            "heatIntoSystemJ": 700,
+            "workBySystemJ": 500,
+            "deltaInternalEnergyJ": 200
+          }
+        ],
+        "originalAmbiguityGuard": "Do not use kinetic or gravitational potential energy as distractor analogies; those also have endpoint-dependent differences in suitable systems.",
+        "counterexampleScope": "The peak temperature need not be identical even though endpoint temperatures and internal-energy difference are the same."
+      },
+      "framework": {
+        "primaryPrintedSlo": "P-11-C-08",
+        "officialPrimaryCognitive": "Knowledge + Understanding + Application",
+        "officialPrimaryAssessment": "Summative",
+        "observedCandidateDemand": "Understanding",
+        "fit": "DIRECT-PROVISIONAL first-law contrast between ΔU as state difference and Q/W as process transfers; original MCQ15 had no verified direct SLO",
+        "priorOriginalSloGapPreserved": true,
+        "teacherMappingApproval": "PENDING"
+      },
+      "review": {
+        "candidateScientificUniqueness": "PRELIMINARY",
+        "fourDistinctOptions": true,
+        "secondIndependentReviewer": "PENDING",
+        "teacherScienceSignoff": "PENDING",
+        "teacherApprovedAnswerKey": "NOT-PREPARED"
+      },
+      "release": {
+        "approvedKeyIncluded": false,
+        "studentRelease": "HOLD",
+        "scoredBankImport": false,
+        "ownerApproval": "PENDING"
+      }
+    }
+  ],
+  "conclusion": "Both have explicit physical models and independently authored options with preliminary unique answers; newly proposed official SLO P-11-C-08 on each needs independent teacher certification. V254 merge is NOT an approval of new or original questions.",
+  "releaseGate": {
+    "approvedCandidateKeys": 0,
+    "teacherApprovedCandidates": 0,
+    "studentReleasedCandidates": 0,
+    "originalMcqs14And15Blocked": true,
+    "allOtherOriginalV249SourceHoldsBlocked": true,
+    "grade7And8ScoredBankCount": 0,
+    "grade7And8AssessmentStatus": "not-published",
+    "originalPinnedUnit1To6Mcqs": 2250,
+    "originalResourceCatalogCount": 59,
+    "originalPublisherStemOptionsCopied": false,
+    "originalPublisherFigureCopied": false,
+    "independentFigureApproved": false,
+    "humanPhysicsSignoff": "PENDING",
+    "humanFrameworkCognitiveSignoff": "PENDING",
+    "humanApprovedKeySignoff": "PENDING",
+    "ownerRelease": "HOLD"
+  }
+}
