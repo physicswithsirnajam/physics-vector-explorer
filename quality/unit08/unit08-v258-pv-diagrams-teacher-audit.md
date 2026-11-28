@@ -48,7 +48,7 @@ At 360 CSS pixels, scaling a **960-pixel-wide** SVG into the full phone width yi
 
 This is an arithmetic **readability risk**, not measured visual evidence. Even main numeric ticks around 19–21 native pixels become only around 7–8px at a 360px full-image shrink. It would be misleading to declare mobile-optimized just because an SVG is vector artwork.
 
-**Solution implemented for teacher review only:** The offline `unit08-v258-pv-diagram-teacher-preview.html` retains each actual SVG at **960 CSS pixels** inside a **keyboard-focusable horizontal-scroll region** (touch panning supported by browser), offers a **direct open/zoom link**, and presents native HTML **captioned tables and explicit image `alt` text** conveying all numeric graph data. This avoids tiny downscaled labels and avoids relying only on line colors. Browser/screen-reader QA still needs a human.
+**Solution implemented for teacher review only:** The offline `unit08-v258-pv-diagram-teacher-preview.html.template` retains each actual SVG at **960 CSS pixels** inside a **keyboard-focusable horizontal-scroll region** (touch panning supported by browser), offers a **direct open/zoom link**, and presents native HTML **captioned tables and explicit image `alt` text** conveying all numeric graph data. This avoids tiny downscaled labels and avoids relying only on line colors. Browser/screen-reader QA still needs a human.
 
 ## Generated raster evidence artifact
 
