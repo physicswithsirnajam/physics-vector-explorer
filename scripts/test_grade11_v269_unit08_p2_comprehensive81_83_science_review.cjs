@@ -87,9 +87,9 @@ for(let i=0;i<ids.length;i++){
  assert.equal(f.printedCode,codes[i]);
  assert.equal(f.description,slo.displayShortDescription);
  assert.equal(f.assessment,'Summative');
- assert.equal(f.cognitive,slo.cognitive);
- assert.equal(f.frameworkPdfPage,slo.frameworkPdfPage);
- assert.equal(f.observedOriginalQuestionCognitive,'Understanding');
+ assert.equal(f.officialCognitive,slo.cognitive);
+ assert.equal(f.printedFrameworkPdfPage,slo.frameworkPdfPage);
+ assert.equal(f.observedItemCognitive,'Understanding');
  assert.equal(f.independentTeacherDirectSloApproval,'PENDING');
  const science=x.teacherScienceDraft;
  assert.ok(science.central.length>150);
