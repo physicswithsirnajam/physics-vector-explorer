@@ -1,0 +1,154 @@
+{
+  "schema": "psn-grade11-unit08-v263-mcq12-independent-direct-summative-topic-redesign-no-keys",
+  "version": "V263",
+  "purpose": "Independently authored topic-change option for source-held original Unit8 MCQ12: P-11-C-13 Knowledge heat-engine operating principle, avoiding unsupported thermodynamics-definition SLO. All student/scored holds preserved.",
+  "provenance": {
+    "originalPublisherTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "publishedSourceHoldV250": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "originalCandidateV253": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+    "adjudicationV256": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "officialFrameworkV224": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "remainingGapsV261": "quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json",
+    "twoNumericalReviewV262": "quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json",
+    "originalPublisherPdfNewlyReadThisVersion": false,
+    "actualIndependentHumanTeacherReviewCompleted": false
+  },
+  "originalSource": {
+    "reviewId": "mcq:12",
+    "printedUnit8Page": 151,
+    "publisherProblem": "Definition-of-thermodynamics stem has four options about transfer/boundary conditions; none defines the field.",
+    "originalSourcePreservedUnchanged": true,
+    "originalScored": "BLOCKED",
+    "oldIndependentCandidateId": "U08-V253-THERMODYNAMICS-SCOPE-02",
+    "oldIndependentDefinitionCandidatePreserved": true,
+    "oldDefinitionCandidateSlo": "NO-VERIFIED-DIRECT-SUMMATIVE-SLO",
+    "oldDefinitionCandidateDisposition": "RETAIN-UNSCORED-ENRICHMENT-ONLY",
+    "noOriginalTextReproduced": true
+  },
+  "proposal": {
+    "candidateId": "U08-V263-HEAT-ENGINE-OPERATING-PRINCIPLE-01",
+    "replacesOriginalReviewSlot": "mcq:12",
+    "changeClassification": "INDEPENDENT-TOPIC-CHANGE-REPLACEMENT-CANDIDATE-NOT-AN-EDIT-OF-PUBLISHER-OR-V253",
+    "newTopic": "Basic operating principle of a heat engine",
+    "stem": "A heat engine repeatedly completes cycles while operating between a hotter source and a colder sink. Which statement describes the basic operating principle of this heat engine?",
+    "options": [
+      {
+        "label": "A",
+        "text": "It transfers heat from the colder sink to the hotter source spontaneously and produces useful work."
+      },
+      {
+        "label": "B",
+        "text": "It receives heat from the hotter source, converts part of that energy into useful work and rejects the remainder to the colder sink."
+      },
+      {
+        "label": "C",
+        "text": "It converts all heat taken from the hotter source into useful work in every cycle, with no heat rejected to the colder sink."
+      },
+      {
+        "label": "D",
+        "text": "It retains the absorbed heat within the engine as ever-increasing internal energy after each completed cycle."
+      }
+    ],
+    "originalPublisherOptionsCopied": false,
+    "priorDefinitionOptionsCopied": false,
+    "academicallyIndependent": true,
+    "diagramNeeded": false,
+    "model": {
+      "basis": "Heat engine returns to its original thermodynamic state after one full cycle, absorbs heat from hot reservoir, performs net work and rejects residual heat to cold reservoir.",
+      "expectedEnergyFlowDescription": "Q_hot input -> net useful W_by output plus Q_cold rejected, all as positive transfer magnitudes.",
+      "cyclicFirstLawMagnitudes": "Q_hot = W_by + Q_cold_rejected for a complete cycle; DeltaU_cycle=0.",
+      "allowedOutcomeCognitive": "Knowledge recognition of operating principle, not numerical efficiency evaluation.",
+      "scienceBoundary": "The Kelvin-Planck statement rules out 100% conversion of absorbed heat into work for a cyclic engine exchanging heat with a single thermal reservoir; thermodynamic internal energy returns to starting value over a complete cycle.",
+      "distractorAnalysisForHumanReview": [
+        {
+          "label": "A",
+          "misconception": "Spontaneous cold-to-hot transfer and simultaneous engine work output without an appropriate external input."
+        },
+        {
+          "label": "C",
+          "misconception": "A 100% heat-to-work engine rejects no heat in every cycle."
+        },
+        {
+          "label": "D",
+          "misconception": "Cyclic engine permanently accumulates internal energy after each cycle."
+        }
+      ],
+      "independentFourChoiceDeskCheck": "SCIENTIFICALLY-PROMISING-ONLY; human reviewer must independently verify unique defensibility of all four choices.",
+      "teacherScientificReview": "PENDING"
+    },
+    "assessment": {
+      "provisionalDirectPrintedSlo": "P-11-C-13",
+      "authenticPrintedSloShortDescription": "Operating principle of heat engine",
+      "officialAssessmentType": "Summative",
+      "printedCognitive": "Knowledge",
+      "observedCandidateDemand": "Knowledge",
+      "directness": "DIRECT-PROVISIONAL-NOT-CERTIFIED-AT-ITEM-LEVEL",
+      "sourceSloCodeNotInvented": true,
+      "contrastPriorDefinitionQuestion": "The original and V253 thermodynamics-scope definition have no directly authenticated summative definition SLO; this alternative changes topic to the separately printed heat engine operating-principle SLO.",
+      "teacherActualOfficialFrameworkFit": "PENDING",
+      "officialPrintedSourceFrameworkPage": 13
+    },
+    "teacherDecision": {
+      "qualifiedIndependentScientificReviewer": "PENDING",
+      "oneDefensibleOptionApproval": "PENDING",
+      "exactFBISEKnowledgeOutcomeApproval": "PENDING",
+      "distinctnessFromOtherUnit8Questions": "PENDING",
+      "finalStudentWordingApproval": "PENDING",
+      "teacherFinalAnswerKeyApproval": "PENDING",
+      "reviewerIdentity": null,
+      "reviewerSignedDate": null,
+      "evidenceLink": null,
+      "permittedNextActions": [
+        "RETAIN-DRAFT",
+        "AMEND",
+        "REWRITE",
+        "UNSCORED-ENRICHMENT",
+        "EXCLUDE"
+      ],
+      "noApprovalImpliedByCIGreenOrGitHubMerge": true
+    },
+    "release": {
+      "newDraftScored": "BLOCKED",
+      "originalPublisherScored": "BLOCKED",
+      "oldV253DefinitionCandidateScored": "BLOCKED",
+      "approvedCorrectOptionLetterStored": false,
+      "publishedStudentVariant": false,
+      "testBuilderImport": false,
+      "officialSummativeItemTeacherCertified": false,
+      "ownerPermission": "HOLD"
+    }
+  },
+  "consolidatedHoldAudit": {
+    "allOriginalSourceHoldIds": [
+      "mcq:2",
+      "mcq:3",
+      "mcq:9",
+      "mcq:10",
+      "mcq:11",
+      "mcq:12",
+      "mcq:14",
+      "mcq:15",
+      "numerical:8.3",
+      "numerical:8.4"
+    ],
+    "originalNbfHeldCount": 10,
+    "firstWaveIndependentDraftCount": 10,
+    "laterV261ConceptualDrafts": 2,
+    "laterV262SeparateNumerical83Drafts": 1,
+    "currentV263SeparateMcq12Drafts": 1,
+    "totalIndependentDraftsAcrossReviewHistory": 14,
+    "signedTeacherApprovalsForCurrentVersion": 0,
+    "publisherOriginalsMutated": false,
+    "teacherApprovedKeyCount": 0,
+    "unit7And8Statuses": "planned",
+    "unit7And8QuestionBankCount": 0,
+    "unit7And8AssessmentStatus": "not-published",
+    "pinnedUnit1To6Mcqs": 2250,
+    "catalogueResources": 59,
+    "studentPageChanges": false,
+    "scoredBankChanges": false,
+    "firebaseOrTeacherRolesChanged": false,
+    "existingStudentScoresChanged": false,
+    "allScoredQuestionRelease": "HOLD"
+  }
+}
