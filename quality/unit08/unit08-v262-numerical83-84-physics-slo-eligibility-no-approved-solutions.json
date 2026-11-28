@@ -30,7 +30,7 @@
   "numerical83": {
     "originalId": "numerical:8.3",
     "priorIndependentCandidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
-    "sourceDefect": "The NBF printed numerical omits numerical initial temperature and a constant-pressure condition, so its stated volume change is not uniquely established.",
+    "sourceDefect": "Original source omits numeric initial T and does not specify constant pressure, while printing ΔV=0.37 m³.",
     "priorCandidateConcern": "Prior independent V255 draft states 1.00 mol occupies 100.0 m³ at 273.15 K, which implies only about 22.71 Pa. Mathematically valid as an extremely dilute ideal gas but unnecessarily unrealistic without context.",
     "previousDraftUnmodified": true,
     "scientificDeskCheck": {
@@ -116,7 +116,7 @@
   "numerical84": {
     "originalId": "numerical:8.4",
     "priorIndependentCandidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
-    "originalSourceDefect": "Original publisher wording calls 600 J absorbed at the cold reservoir 400 K, while reporting the 200 J output appropriate to 600 J entering a heat engine from hot 600 K.",
+    "originalSourceDefect": "Original calls heat input 600 J at cold 400 K yet uses the 200 J work result appropriate to heat absorbed from hot 600 K.",
     "priorCandidateUnmodified": true,
     "teacherOnlyPhysicsBranchAudit": {
       "suppliedHotTemperatureKelvin": 600,
