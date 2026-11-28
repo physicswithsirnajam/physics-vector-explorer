@@ -1,0 +1,382 @@
+{
+  "schema": "psn-grade11-unit08-v265-four-original-p3-mcq-teacher-solution-evidence-no-approved-keys",
+  "version": "V265",
+  "intent": "First carefully bounded review-only teacher reasoning for existing original NBF Grade XI Unit 8 P3 MCQs 1,4,5,6; require actual original textbook options and qualified human signoff before any marked answer edition.",
+  "provenance": {
+    "officialOriginalNbfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalTextbookPdfFile": "11 Physics Book(20261125-065940).pdf",
+    "originalPrintedPages": [
+      150,
+      151
+    ],
+    "originalTextbookPdfNewlyReinspected": false,
+    "originalPublisherStemsOrOptionsInThisRepository": false,
+    "v224OfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "v237OriginalMcqDeskReview": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+    "v249FiftyItemOriginalAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "v264FiftyItemPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "actualIndependentQualifiedTeacherSubmission": false
+  },
+  "counts": {
+    "p3OriginalItemsReviewedHere": 4,
+    "originalMCQIds": [
+      "mcq:1",
+      "mcq:4",
+      "mcq:5",
+      "mcq:6"
+    ],
+    "originalPublisherStemAndOptionsTranscribed": 0,
+    "originalNumericalValuesGuessed": 0,
+    "finalTeacherAnswerLettersCertified": 0,
+    "originalSourceQuestionsReleasedScored": 0,
+    "liveUnit8ScoredQuestionCount": 0,
+    "retainedOriginalSourceHolds": 10,
+    "historicalAlternativeDraftsStillUnapproved": 14
+  },
+  "teacherPacketRules": [
+    "This is an INTERNAL model reasoning scaffold, not a copy of NBF stem/options or a published teacher answer key.",
+    "Use the actual original printed page for precise numerical values, answer options and system assumptions. Do not infer a correct option letter from summary notes.",
+    "Physics desk checks and authentic SLO codes are PROVISIONAL until qualified teacher confirms exact question-level directness and cognitive demand.",
+    "Record reviewer evidence and option-by-option adjudication only after genuine human inspection; no reviewer credentials or signed dates are invented.",
+    "All original textbook items and all alternative drafts remain unscored and unpublished pending separate owner authorization."
+  ],
+  "items": [
+    {
+      "id": "mcq:1",
+      "sourceCategory": "mcq",
+      "originalPrintedNumber": "1",
+      "originalPublisherPrintedPages": [
+        150
+      ],
+      "originalTopic": "ideal-gas approximation",
+      "sourceReviewVersion": "V237",
+      "exactOriginalSourceReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceSourceDeskResult": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+      "originalStemAndChoicesCopiedToThisPacket": false,
+      "originalPublisherPdfPresentInGitHub": false,
+      "originalSourceReinspectionV265": false,
+      "originalOptionsOptionLettersRecorded": false,
+      "printedSloEvidence": {
+        "code": "P-11-C-05",
+        "shortDescription": "Kinetic theory assumptions and ideal-gas limitations",
+        "assessment": "Summative",
+        "cognitive": "Understanding",
+        "frameworkPdfPage": 12,
+        "observedQuestionCognitive": "Understanding",
+        "mappingClassification": "DIRECT-PROVISIONAL-ORIGINAL-QUESTION-NOT-TEACHER-CERTIFIED"
+      },
+      "sourceAuditCaveats": {
+        "originalV249SourceReason": "The source supplies a physically appropriate approximation criterion, but ideal behaviour is also aided by sufficiently high temperature and weak intermolecular effects.",
+        "sourceLevelConcern": false,
+        "mandatorySolutionQualification": false,
+        "optionalTeacherNote": true,
+        "mandatorySloOrCognitiveAdjudication": false,
+        "priorityFromV264": "P3-STANDARD-TEACHER-SIGNOFF"
+      },
+      "teacherOnlyDraftSolution": {
+        "centralPhysics": "For a gas at sufficiently low density, intermolecular particles are far apart on average so finite molecular volumes and intermolecular attractions become less important, making the ideal-gas approximation more defensible.",
+        "reasoningSequence": [
+          "Identify the condition the original options are comparing: the approximation to an ideal gas, not a blanket statement about every real gas state.",
+          "Lower gas density typically increases mean molecular separation and reduces the importance of intermolecular attractions and excluded-volume corrections.",
+          "Clarify that sufficiently high temperature also usually improves ideal-gas behavior; low density alone is not a universal guarantee close to special regimes such as condensation.",
+          "Compare the original four printed options and judge one defensible intended choice, including qualifiers, with the actual source PDF."
+        ],
+        "optionalTeacherNote": "Teacher may mention sufficiently high temperature and weak intermolecular interactions; do not declare density the sole absolute criterion.",
+        "physicalBoundaries": [
+          "Ordinary dilute-gas regime",
+          "Ignore extreme ionization, critical phenomena or condensation regimes unless the question specifies them"
+        ],
+        "dimensionalChecks": [],
+        "originalValuesNotRecreated": true
+      },
+      "teacherMustVerifyOriginal": [
+        "Original stem and every original option on printed p.150",
+        "Whether one option says low density and is uniquely defensible relative to other listed conditions",
+        "Whether optional temperature caveat belongs in the explanation rather than a stem edit"
+      ],
+      "distractorMisconceptionsForTeacher": [
+        "Treating molecules as having zero real volume",
+        "Assuming gas is ideal at every pressure and temperature",
+        "Confusing low density with zero temperature"
+      ],
+      "requiredTeacherReview": {
+        "originalStemAllOptionsTranscriptionVerification": "PENDING",
+        "independentScienceAndSingleAnswerReview": "PENDING",
+        "exactFBISESummativeItemAndCognitiveApproval": "PENDING",
+        "teacherFinalSolutionAndOptionLetter": "PENDING",
+        "teacherReviewerName": null,
+        "teacherReviewerDate": null,
+        "ownerScoredPublicationApproval": "HOLD"
+      },
+      "publication": {
+        "proposedWorkedReasoningNotFinalMarkingScheme": true,
+        "scoredQuestionOrKeyPublished": false,
+        "correctOptionLetter": null,
+        "testBuilderImport": false,
+        "originalTextbookUnchanged": true,
+        "ownerRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:4",
+      "sourceCategory": "mcq",
+      "originalPrintedNumber": "4",
+      "originalPublisherPrintedPages": [
+        150
+      ],
+      "originalTopic": "rigid-volume container and energy input",
+      "sourceReviewVersion": "V237",
+      "exactOriginalSourceReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceSourceDeskResult": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+      "originalStemAndChoicesCopiedToThisPacket": false,
+      "originalPublisherPdfPresentInGitHub": false,
+      "originalSourceReinspectionV265": false,
+      "originalOptionsOptionLettersRecorded": false,
+      "printedSloEvidence": {
+        "code": "P-11-C-08",
+        "shortDescription": "First law Q, delta U and work sign usage",
+        "assessment": "Summative",
+        "cognitive": "Knowledge + Understanding + Application",
+        "frameworkPdfPage": 13,
+        "observedQuestionCognitive": "Application",
+        "mappingClassification": "DIRECT-PROVISIONAL-ORIGINAL-QUESTION-NOT-TEACHER-CERTIFIED"
+      },
+      "sourceAuditCaveats": {
+        "originalV249SourceReason": "Rigid container eliminates boundary P-dV work; apply First Law with the usual heat-input interpretation of symbol Q. Other work modes are not specified.",
+        "sourceLevelConcern": false,
+        "mandatorySolutionQualification": false,
+        "optionalTeacherNote": false,
+        "mandatorySloOrCognitiveAdjudication": false,
+        "priorityFromV264": "P3-STANDARD-TEACHER-SIGNOFF"
+      },
+      "teacherOnlyDraftSolution": {
+        "centralPhysics": "For a closed gas in a rigid container, boundary volume change is zero. If the only possible mechanical work is pressure–volume work and there are no other work modes, W_by=∫P dV=0; hence ΔU=Q−W_by=Q, where positive Q is heat entering the gas.",
+        "reasoningSequence": [
+          "Identify the system as the gas and confirm the container boundary is rigid (ΔV=0).",
+          "Evaluate pressure–volume boundary work as zero because dV=0; this does NOT logically rule out every possible form of work in a more complicated system.",
+          "Apply ΔU=Q−W_by with the textbook's work-by-system sign convention.",
+          "Under the stated introductory closed system with no additional electrical, shaft or chemical work, ΔU=Q; for heat supplied to the gas, ΔU increases.",
+          "Validate the exact original option wording and whether any unstated work pathway would change the result."
+        ],
+        "standardEquations": [
+          "W_by = ∫ P dV",
+          "ΔV=0 ⇒ W_by,PV=0",
+          "ΔU = Q − W_by = Q (if no other work)"
+        ],
+        "signAndModelCautions": [
+          "Heat is a boundary energy transfer, not the name of a stored energy component",
+          "Do not infer zero pressure from zero volume change",
+          "An electrically heated rigid vessel could have electrical work crossing the boundary; check what the publisher actually describes"
+        ],
+        "originalValuesNotRecreated": true
+      },
+      "teacherMustVerifyOriginal": [
+        "Exact printed heat-input wording and work assumptions on p.150",
+        "Sign convention of original chapter for work BY versus ON gas",
+        "One unique option after excluding any implied non-PV work"
+      ],
+      "distractorMisconceptionsForTeacher": [
+        "Rigid vessel implies constant pressure",
+        "Zero volume change implies zero internal-energy change",
+        "Heat transfer Q is indistinguishable from stored internal energy U"
+      ],
+      "requiredTeacherReview": {
+        "originalStemAllOptionsTranscriptionVerification": "PENDING",
+        "independentScienceAndSingleAnswerReview": "PENDING",
+        "exactFBISESummativeItemAndCognitiveApproval": "PENDING",
+        "teacherFinalSolutionAndOptionLetter": "PENDING",
+        "teacherReviewerName": null,
+        "teacherReviewerDate": null,
+        "ownerScoredPublicationApproval": "HOLD"
+      },
+      "publication": {
+        "proposedWorkedReasoningNotFinalMarkingScheme": true,
+        "scoredQuestionOrKeyPublished": false,
+        "correctOptionLetter": null,
+        "testBuilderImport": false,
+        "originalTextbookUnchanged": true,
+        "ownerRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:5",
+      "sourceCategory": "mcq",
+      "originalPrintedNumber": "5",
+      "originalPublisherPrintedPages": [
+        151
+      ],
+      "originalTopic": "isobaric gas-work calculation",
+      "sourceReviewVersion": "V237",
+      "exactOriginalSourceReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceSourceDeskResult": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+      "originalStemAndChoicesCopiedToThisPacket": false,
+      "originalPublisherPdfPresentInGitHub": false,
+      "originalSourceReinspectionV265": false,
+      "originalOptionsOptionLettersRecorded": false,
+      "printedSloEvidence": {
+        "code": "P-11-C-06",
+        "shortDescription": "Constant-pressure P delta V work",
+        "assessment": "Summative",
+        "cognitive": "Application",
+        "frameworkPdfPage": 13,
+        "observedQuestionCognitive": "Application",
+        "mappingClassification": "DIRECT-PROVISIONAL-ORIGINAL-QUESTION-NOT-TEACHER-CERTIFIED"
+      },
+      "sourceAuditCaveats": {
+        "originalV249SourceReason": "The printed constant pressure and initial/final volumes define positive work done by gas using W=P(V_f−V_i), with SI pressure and volume units. Printed options include the consistent result.",
+        "sourceLevelConcern": false,
+        "mandatorySolutionQualification": false,
+        "optionalTeacherNote": false,
+        "mandatorySloOrCognitiveAdjudication": false,
+        "priorityFromV264": "P3-STANDARD-TEACHER-SIGNOFF"
+      },
+      "teacherOnlyDraftSolution": {
+        "centralPhysics": "For a quasi-static constant-pressure expansion of gas from Vi to Vf at P>0, positive work done BY gas is W_by=P(Vf−Vi), with ΔV>0; Pa·m³=J.",
+        "reasoningSequence": [
+          "Read the exact original pressure and both initial/final volumes from printed p.151; do not invent numerical values from a summary.",
+          "Convert all original pressure units to pascals and volumes to m³ where needed.",
+          "Determine ΔV=Vf−Vi. Since the original review describes expansion, ΔV>0 and work BY gas is positive.",
+          "Calculate W_by=PΔV; verify Pa×m³=N·m=J.",
+          "Independently compute the numeric result from the scanned publisher quantities and compare with ALL original options. Do not promote any option letter until a human confirms uniqueness."
+        ],
+        "standardEquations": [
+          "ΔV = Vf − Vi",
+          "W_by = ∫(Vi→Vf) P dV = P(Vf−Vi) for constant P",
+          "1 Pa·m³ = 1 J"
+        ],
+        "signAndModelCautions": [
+          "For work ON gas, W_on=−W_by; never swap labels",
+          "If gas pressure varies, cannot use one constant P without justified approximation",
+          "A pressure-volume plot would show the horizontal isobar and positive area, but the original MCQ5 is not an unapproved publisher diagram"
+        ],
+        "originalValuesNotRecreated": true,
+        "originalNumericalResultNotStored": true
+      },
+      "teacherMustVerifyOriginal": [
+        "Exact original P, Vi and Vf and their units from p.151",
+        "Whether the gas is explicitly at constant pressure",
+        "Correct numeric result and four printed options",
+        "Sign convention and work BY versus work ON"
+      ],
+      "distractorMisconceptionsForTeacher": [
+        "Using Vi−Vf for work by expanding gas",
+        "Treating kPa as Pa",
+        "Selecting a zero or negative result for expansion with positive P"
+      ],
+      "requiredTeacherReview": {
+        "originalStemAllOptionsTranscriptionVerification": "PENDING",
+        "independentScienceAndSingleAnswerReview": "PENDING",
+        "exactFBISESummativeItemAndCognitiveApproval": "PENDING",
+        "teacherFinalSolutionAndOptionLetter": "PENDING",
+        "teacherReviewerName": null,
+        "teacherReviewerDate": null,
+        "ownerScoredPublicationApproval": "HOLD"
+      },
+      "publication": {
+        "proposedWorkedReasoningNotFinalMarkingScheme": true,
+        "scoredQuestionOrKeyPublished": false,
+        "correctOptionLetter": null,
+        "testBuilderImport": false,
+        "originalTextbookUnchanged": true,
+        "ownerRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:6",
+      "sourceCategory": "mcq",
+      "originalPrintedNumber": "6",
+      "originalPublisherPrintedPages": [
+        151
+      ],
+      "originalTopic": "entropy change in phase transitions",
+      "sourceReviewVersion": "V237",
+      "exactOriginalSourceReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceSourceDeskResult": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+      "originalStemAndChoicesCopiedToThisPacket": false,
+      "originalPublisherPdfPresentInGitHub": false,
+      "originalSourceReinspectionV265": false,
+      "originalOptionsOptionLettersRecorded": false,
+      "printedSloEvidence": {
+        "code": "P-11-C-22",
+        "shortDescription": "Entropy as degree of particle disorder",
+        "assessment": "Summative",
+        "cognitive": "Understanding",
+        "frameworkPdfPage": 14,
+        "observedQuestionCognitive": "Understanding",
+        "mappingClassification": "DIRECT-PROVISIONAL-ORIGINAL-QUESTION-NOT-TEACHER-CERTIFIED"
+      },
+      "sourceAuditCaveats": {
+        "originalV249SourceReason": "In the listed phase-change alternatives, transfer from solid to gas increases entropy of the material; freezing, crystallisation and condensation normally decrease its entropy.",
+        "sourceLevelConcern": false,
+        "mandatorySolutionQualification": false,
+        "optionalTeacherNote": false,
+        "mandatorySloOrCognitiveAdjudication": false,
+        "priorityFromV264": "P3-STANDARD-TEACHER-SIGNOFF"
+      },
+      "teacherOnlyDraftSolution": {
+        "centralPhysics": "For the phase-transition alternatives identified in the V237 source audit, transition from solid to gas increases the entropy of the MATERIAL. Freezing, crystallization and condensation ordinarily decrease the entropy of the material under comparable equilibrium phase-transition conditions.",
+        "reasoningSequence": [
+          "Read the original four phase-change alternatives on printed p.151 and identify the direction of each process.",
+          "Compare the material's accessible microscopic arrangements: a gas generally has more accessible microstates than its corresponding solid under the relevant phase-equilibrium conditions.",
+          "For a reversible phase transition occurring at constant temperature T>0, ΔS_material=Q_rev/T, with sublimation requiring latent heat absorbed (Q_rev>0).",
+          "Distinguish ΔS of the material from ΔS of surroundings or the combined universe; negative ΔS_material in condensation/freezing is consistent with nonnegative total entropy production for an appropriate overall process.",
+          "Ask an independent teacher to verify that exactly one original alternative describes an increase of material entropy."
+        ],
+        "standardEquations": [
+          "ΔS_material = ∫δQ_rev/T",
+          "At reversible isothermal sublimation, ΔS_material = L_sub/T > 0"
+        ],
+        "signAndModelCautions": [
+          "The entropy of a SYSTEM can decrease while the TOTAL entropy of the universe does not",
+          "Matter's entropy increase during solid-to-gas is not a universal claim about every imposed non-equilibrium path with changing temperatures",
+          "The printed SLO concerns entropy as particle disorder, not automatically permission for unasked numerical entropy calculations"
+        ],
+        "originalValuesNotRecreated": true
+      },
+      "teacherMustVerifyOriginal": [
+        "Original p.151 options identify solid-to-gas versus freezing/crystallization/condensation",
+        "Question asks entropy of substance/material, not whole universe",
+        "Unique correct concept; no competing phase directions with increased entropy"
+      ],
+      "distractorMisconceptionsForTeacher": [
+        "Confusing material entropy change with total universe entropy",
+        "Assuming freezing always increases entropy of frozen material",
+        "Equating heat flow sign with energy stored without stating the system"
+      ],
+      "requiredTeacherReview": {
+        "originalStemAllOptionsTranscriptionVerification": "PENDING",
+        "independentScienceAndSingleAnswerReview": "PENDING",
+        "exactFBISESummativeItemAndCognitiveApproval": "PENDING",
+        "teacherFinalSolutionAndOptionLetter": "PENDING",
+        "teacherReviewerName": null,
+        "teacherReviewerDate": null,
+        "ownerScoredPublicationApproval": "HOLD"
+      },
+      "publication": {
+        "proposedWorkedReasoningNotFinalMarkingScheme": true,
+        "scoredQuestionOrKeyPublished": false,
+        "correctOptionLetter": null,
+        "testBuilderImport": false,
+        "originalTextbookUnchanged": true,
+        "ownerRelease": "HOLD"
+      }
+    }
+  ],
+  "releaseGuards": {
+    "originalTenNbfSourceHoldsRemainBlocked": true,
+    "allFiftyOriginalUnit8ExerciseItemsStillUnreleasedScored": true,
+    "allFourTeacherSolutionDraftsUnapproved": true,
+    "newApprovedKeysCount": 0,
+    "studentGrade11Unit7And8Status": "planned",
+    "studentGrade11Unit7And8AssessmentStatus": "not-published",
+    "studentGrade11Unit7And8ScoredMCQCount": 0,
+    "priorGrade11Units1Through6PinnedMcqCount": 2250,
+    "catalogResourceCount": 59,
+    "noStudentHtmlChanged": true,
+    "noScoredBankImport": true,
+    "noTeacherRolesOrFirebaseChanges": true,
+    "noExistingStudentScoresChanged": true,
+    "noOriginalNbfQuestionEdited": true,
+    "ownerRelease": "HOLD"
+  }
+}
