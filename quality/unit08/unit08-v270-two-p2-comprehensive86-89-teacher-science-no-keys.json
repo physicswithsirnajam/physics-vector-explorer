@@ -1,0 +1,236 @@
+{
+  "schema": "psn-grade11-unit08-v270-two-p2-comprehensive86-89-secondlaw-refrigerator-no-keys",
+  "version": "V270",
+  "scope": "Original Comprehensive 8.6 and 8.9, NBF Grade XI Unit 8, printed p.152 and p.153; preliminary science notes and authentic printed SLO crosswalk, NOT approved marking schemes.",
+  "provenance": {
+    "originalTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalComprehensive86SourceReview": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+    "originalComprehensive89SourceReview": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+    "originalFiftyAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticPrintedFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousP2DraftBatch": "quality/unit08/unit08-v269-two-p2-comprehensive81-83-teacher-science-no-keys.json",
+    "originalPdfReinspectedByV270": false,
+    "qualifiedIndependentHumanSignoffReceived": false
+  },
+  "progress": {
+    "originalItemsThisBatch": 2,
+    "originalIds": [
+      "comprehensive:8.6",
+      "comprehensive:8.9"
+    ],
+    "previouslyDraftedP2Originals": [
+      "short:8.3",
+      "short:8.4",
+      "short:8.6",
+      "short:8.11",
+      "comprehensive:8.1",
+      "comprehensive:8.3"
+    ],
+    "cumulativeP2ReasoningDrafts": 8,
+    "originalP2Pool": 11,
+    "remainingOriginalP2Undrafted": 3,
+    "originalPublisherSourceHeld": 10,
+    "independentAlternativeDraftsUnapproved": 14,
+    "originalFinalTeacherMarkingSchemesApproved": 0,
+    "originalScoredStudentItemsReleased": 0
+  },
+  "items": [
+    {
+      "id": "comprehensive:8.6",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.6",
+      "originalPages": [
+        152
+      ],
+      "chapterDiscussionPages": [
+        142,
+        143
+      ],
+      "v264TeacherPriority": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "originalPriorSourceReview": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+      "originalSourceIntegrity": {
+        "exactNbfPdfNotFreshlyReopenedV270": true,
+        "originalPrintedQuestionNotRewritten": true,
+        "originalQuestionTextNotReproduced": true,
+        "previousSourceStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "previousCompulsorySourceRepair": false,
+        "originalRequiredTeacherScienceQualification": true,
+        "previousCompulsorySloCognitiveReview": false,
+        "originalSourceReason": "The original source printed p.142 labels the statements as Lord Kelvin and Rudolf Clausius and phrases the first as single-reservoir heat fully converted to work while 'no change' remains in the working system. Without the essential cyclic-and-sole-result condition, students may wrongly conclude that no heat can ever be converted completely into work during a finite noncyclic transformation. Clausius likewise does not prohibit refrigerated cold-to-hot transfer when external work supplies a compensating effect. Preserve the publisher question and distinguish these as equivalent formulations of one Second Law rather than two independent principles.",
+        "originalFigureOrSubpartsHumanValidation": "PENDING"
+      },
+      "authenticFrameworkProvisional": {
+        "printedCode": "P-11-C-15",
+        "displayShortDescription": "Second law of thermodynamics",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "observedOriginalDemand": "Understanding",
+        "frameworkPdfPage": 13,
+        "humanDirectItemSloReview": "PENDING"
+      },
+      "teacherOnlyReasoning": {
+        "heading": "Second Law and the Kelvin–Planck/Clausius formulations",
+        "central": "The Kelvin–Planck and Clausius statements are equivalent formulations of the Second Law for cyclic devices. Kelvin–Planck forbids a cyclic engine whose sole result is taking heat from a single thermal reservoir and converting all of it into net work. Clausius forbids a cyclic device whose sole result is passing heat from a colder body to a hotter body with no compensating effect. Neither forbids every finite noncyclic heat-to-work transformation or work-driven refrigeration.",
+        "modelSequence": [
+          "A cyclic heat engine returns its working substance to its initial thermodynamic state, so its total internal-energy change over a complete cycle is zero even though heat and work can cross its boundary.",
+          "Kelvin–Planck statement: a cyclic heat engine cannot have as its sole result heat absorption from just one reservoir and conversion of all that absorbed energy into net work; some heat is rejected to a lower-temperature reservoir for an ordinary thermal engine.",
+          "The single-reservoir and sole-result conditions matter: the statement does not assert that every finite, noncyclic transformation can never convert a heat input fully into work in its particular step.",
+          "Clausius statement: no cyclic device can have as its sole effect transfer of heat from a colder reservoir to a hotter reservoir without a compensating effect, such as external work input.",
+          "A refrigerator moves energy from a colder region to a hotter region while accepting electrical/mechanical work. It is not a counterexample to Clausius because the effect is not heat transfer alone.",
+          "Both statements constrain thermodynamic possibilities and direction beyond the First Law's conservation equation; they are equivalent versions of one Second Law, not unrelated laws.",
+          "Compare exact original Comprehensive 8.6 publisher text on p.152 and source discussion pp.142–143 before setting answer depth, any subparts, rubric or direct-item SLO certification."
+        ],
+        "conditionalEquations": [
+          "Over a complete cyclic engine process: ΔU_cycle = 0",
+          "Heat engine positive magnitudes: W_out = Q_H,in − Q_C,rejected",
+          "Refrigerator positive magnitudes: Q_H,rejected = Q_C,absorbed + W_in",
+          "Kelvin–Planck forbidden only as sole cyclic result: Q_C,rejected = 0 with Q_H,in > 0 and W_out = Q_H,in",
+          "Clausius forbidden only as sole cyclic result: heat from cold to hot with W_in = 0 and no other compensating effect"
+        ],
+        "teacherCreatedModel": {
+          "example": "Contrast a cyclic single-reservoir engine allegedly producing work with no heat rejection (forbidden) and a work-driven refrigerator moving heat from cold to hot (allowed).",
+          "sourcesReproduced": false,
+          "assumptions": "All Q and W expressions represent positive magnitudes and the source/sink direction is explicitly labeled; this is conceptual, not a supplied publisher numerical."
+        },
+        "compulsoryCautions": [
+          "Never omit cyclic or sole-result when explaining Kelvin–Planck or Clausius statements.",
+          "Do not claim all conversion of heat to work is impossible, including finite noncyclic processes.",
+          "Do not claim a refrigerator violates Clausius; it requires compensating work input.",
+          "Do not conflate First Law energy conservation with Second Law direction and feasibility.",
+          "Do not teach Kelvin–Planck and Clausius as two independent second laws; they are equivalent formulations.",
+          "Do not copy a publisher statement without explaining the essential omitted cycle/sole-result condition.",
+          "Human teacher must inspect the publisher's specific phrasing and question subparts before approving a model response."
+        ],
+        "finalOriginalTeacherRubric": null
+      },
+      "qualifiedHumanReview": {
+        "originalPublisherTextAndAnyFigureOrSubparts": "PENDING",
+        "independentScientificDomainAssumptions": "PENDING",
+        "compulsorySecondLawOrCOPQualifications": "PENDING",
+        "directPrintedFBISESummativeAndCognitive": "PENDING",
+        "approvedSourceFaithfulTeacherRubricAndMarks": "PENDING",
+        "reviewerName": null,
+        "reviewedDate": null,
+        "originalTextEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredRelease": "HOLD"
+      },
+      "publication": {
+        "teacherApproved": false,
+        "approvedAnswerReleased": false,
+        "scoredStudentQuestionPublished": false,
+        "questionBankImported": false,
+        "originalQuestionEdited": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.9",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.9",
+      "originalPages": [
+        153
+      ],
+      "chapterDiscussionPages": [
+        145,
+        146,
+        147
+      ],
+      "v264TeacherPriority": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "originalPriorSourceReview": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+      "originalSourceIntegrity": {
+        "exactNbfPdfNotFreshlyReopenedV270": true,
+        "originalPrintedQuestionNotRewritten": true,
+        "originalQuestionTextNotReproduced": true,
+        "previousSourceStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "previousCompulsorySourceRepair": false,
+        "originalRequiredTeacherScienceQualification": true,
+        "previousCompulsorySloCognitiveReview": false,
+        "originalSourceReason": "The original textbook pp.145–147 describes a refrigerator as a reversed heat engine, illustrates Figure 8.18 and uses work input together with cold-side heat and hot-side rejected heat. Page 146 then introduces a temperature-based COP immediately after saying heat is proportional to absolute temperature; that proportionality is NOT a general refrigerator law. Temperature ratios can be used only for reversible Carnot heat exchanges, with kelvin temperatures; a real compressor has losses. An eventual response to 'explain working' should prioritize the physically correct heat/work flow rather than copying the generalization as universal. Do not conflate food refrigeration with the room-heating COP of a heat pump.",
+        "originalFigureOrSubpartsHumanValidation": "PENDING"
+      },
+      "authenticFrameworkProvisional": {
+        "printedCode": "P-11-C-17",
+        "displayShortDescription": "Refrigerator as reverse heat engine",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "observedOriginalDemand": "Understanding",
+        "frameworkPdfPage": 13,
+        "humanDirectItemSloReview": "PENDING"
+      },
+      "teacherOnlyReasoning": {
+        "heading": "Refrigerator: reversed heat engine, heat balance, COP model limits",
+        "central": "A refrigerator uses an external work input to transfer heat from a cold compartment to a warmer environment in a cyclic process. Using positive magnitudes, it removes Q_C from the cold region, receives work W_in, and rejects Q_H=Q_C+W_in into the hot region. The refrigeration cooling coefficient of performance is COP_C=Q_C/W_in. COP_C may exceed one without violating energy conservation. Temperature-ratio formulas require an ideal reversible Carnot device, never an arbitrary compressor.",
+        "modelSequence": [
+          "Define the cold compartment at T_C and warm external reservoir at T_H, with both absolute temperatures measured in kelvins when a reversible temperature relationship is discussed.",
+          "Explain the refrigeration direction: Q_C is heat removed FROM the cold compartment, W_in is external work supplied TO the machine, and Q_H is total heat rejected to warmer surroundings.",
+          "Energy conservation for one complete cycle gives Q_H,rejected = Q_C,absorbed + W_in with all three transfer magnitudes positive; a refrigerator does not create thermal energy.",
+          "For a conventional vapor-compression model, refrigerant evaporates at low pressure while absorbing Q_C, is compressed with work input, condenses at high pressure while releasing Q_H, and then passes through an expansion restriction before repeating; detailed hardware is model-specific.",
+          "Define cooling COP_C = Q_C/W_in. It can be greater than 1 because it is a transferred-heat-to-work ratio, not an engine efficiency bounded by one.",
+          "For a reversible Carnot refrigerator operating BETWEEN fixed reservoirs, COP_C,rev = T_C/(T_H−T_C) for T_H>T_C>0. The corresponding heating COP_H,rev = T_H/(T_H−T_C) is a different useful-output definition.",
+          "Under matching reservoir temperatures and idealized conditions, irreversible refrigerators cannot exceed the reversible Carnot COP. Actual COP also depends on working-fluid properties, finite heat-exchanger temperature differences, compressor losses and operating point.",
+          "Use an original labeled Figure 8.18 only after checking the actual printed heat arrows/labels; the teacher review does not reconstruct or approve publisher artwork."
+        ],
+        "conditionalEquations": [
+          "Q_H,rejected = Q_C,absorbed + W_in (positive heat/work magnitudes, per full cycle)",
+          "COP_C = Q_C,absorbed/W_in",
+          "For ideal reversible Carnot only: COP_C,rev = T_C/(T_H−T_C)",
+          "For ideal reversible Carnot heating only: COP_H,rev = T_H/(T_H−T_C)",
+          "Under the stated reversible-reservoir idealization COP_C,actual ≤ COP_C,rev"
+        ],
+        "teacherCreatedModel": {
+          "example": "A schematic reversible source at 270 K and sink at 300 K gives COP_C,rev=270/(300−270)=9. This is ONLY a synthetic ideal upper bound, not a source answer or a claim about actual equipment.",
+          "sourcesReproduced": false,
+          "assumptions": "Two fixed ideal reservoirs, cyclic reversible Carnot refrigerator, Kelvin temperatures and positive Q_C and W_in. This illustration must not become a required student numerical."
+        },
+        "compulsoryCautions": [
+          "Do not infer universal heat-transfer proportionality Q_C/Q_H = T_C/T_H for real refrigerators; that is a reversible-Carnot heat ratio only.",
+          "Do not use the ideal temperature COP formula without reversible Carnot, fixed hot/cold reservoirs and Kelvin temperatures.",
+          "Do not treat a COP greater than one as energy creation or confuse cooling COP with thermal heat-engine efficiency.",
+          "Do not switch between refrigerator cooling COP and heat-pump heating COP without relabeling the useful heat flow.",
+          "Do not reverse heat-flow arrows: Q_C must leave the cold compartment while Q_H is rejected into the hotter environment.",
+          "Do not assume every fridge uses exactly the same hardware or ideal heat-exchanger conditions; illustrate a conventional vapor-compression example only.",
+          "Teacher needs to compare exact original Comprehensive 8.9 wording and original Figure 8.18 before approving a source-faithful explanation."
+        ],
+        "finalOriginalTeacherRubric": null
+      },
+      "qualifiedHumanReview": {
+        "originalPublisherTextAndAnyFigureOrSubparts": "PENDING",
+        "independentScientificDomainAssumptions": "PENDING",
+        "compulsorySecondLawOrCOPQualifications": "PENDING",
+        "directPrintedFBISESummativeAndCognitive": "PENDING",
+        "approvedSourceFaithfulTeacherRubricAndMarks": "PENDING",
+        "reviewerName": null,
+        "reviewedDate": null,
+        "originalTextEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredRelease": "HOLD"
+      },
+      "publication": {
+        "teacherApproved": false,
+        "approvedAnswerReleased": false,
+        "scoredStudentQuestionPublished": false,
+        "questionBankImported": false,
+        "originalQuestionEdited": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "humanReviewWorksheet": "quality/unit08/unit08-v270-two-p2-comprehensive-human-review.csv",
+  "protection": {
+    "all50OriginalNbfExercisesStillScoredHeld": true,
+    "noPublisherOriginalStemOptionOrAnswerMutation": true,
+    "noApprovedTeacherAnswerOrRubric": true,
+    "noStudentTestBuilderImport": true,
+    "noStudentUiOrNavigationChange": true,
+    "noFirebaseAuthOrRoleMutation": true,
+    "noStudentScoreModification": true,
+    "grade11Unit7And8Status": "planned",
+    "grade11Unit7And8AssessmentStatus": "not-published",
+    "grade11Unit7And8QuestionBankCount": 0,
+    "pinnedUnit1To6Mcqs": 2250,
+    "pinnedPortalLearningResources": 59,
+    "ownerFinalPublicationPermission": "HOLD"
+  }
+}
