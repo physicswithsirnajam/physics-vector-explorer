@@ -1,0 +1,235 @@
+{
+  "schema": "psn-grade11-unit08-v261-remaining-five-source-holds-cognitive-redesign-matrix",
+  "version": "V261",
+  "provenance": {
+    "originalTextbookHash": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "officialFullSloManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousTenCandidateMatrix": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "previousFiveHumanSignoffV260": "quality/unit08/unit08-v260-five-mcq-human-signoff-preparation-no-keys.json",
+    "newConceptualRedesigns": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+    "originalTextbookPdfReinspectedInV261": false,
+    "actualQualifiedIndependentHumanReviewSupplied": false,
+    "officialCodeAnomalyP12C01PreservedAsPrinted": true
+  },
+  "summary": {
+    "otherFiveHeldItems": 5,
+    "newConceptualAlternatives": 2,
+    "possibleDirectNumericalSlo8_3": 1,
+    "unresolvedNoDirectDefinition": 1,
+    "unverifiedNumericCarnotApplication8_4": 1,
+    "oldNumericalCopAndRatioApplicationsStillUnscored": 2,
+    "originalSourceItemHoldsTotal": 10,
+    "allTenAlternativesRemainScoredBlocked": true,
+    "humanScienceApproved": 0,
+    "humanSloApproved": 0,
+    "approvedTeacherKeys": 0,
+    "ownerReleased": 0
+  },
+  "heldItems": [
+    {
+      "sourceReviewId": "mcq:10",
+      "sourceCategory": "mcq",
+      "sourcePublisherPrintedPages": [
+        151
+      ],
+      "sourceDefect": "COP=5 with unspecified room temperature and no ideal/reversible condition cannot determine a unique cabinet temperature.",
+      "originalSourceAsPrinted": "PRESERVED-UNCHANGED-SCORED-BLOCKED",
+      "priorNumericalOrDefinitionCandidateId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "priorCandidateFile": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "priorCandidateScored": "BLOCKED",
+      "previousAlignmentClass": "NO-VERIFIED-DIRECT-APPLICATION-SLO",
+      "candidateObservedDemand": "Application",
+      "issue": "APPLICATION-UNSUPPORTED",
+      "authenticOfficialSloEvidence": {
+        "printedCode": "P-11-C-17",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "description": "Refrigerator as reverse heat engine",
+        "verifiedFromV224OriginalFrameworkManifest": true
+      },
+      "proposedNewIndependentConceptCandidateId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+      "proposedNewTargetCognitive": "Understanding",
+      "proposedNewConceptStatus": "DIRECT-PROVISIONAL-NOT-APPROVED",
+      "priorCandidateDisposition": "RETAIN-UNSCORED-CARNOT-COP-APPLICATION-NOT-AUTHORIZED",
+      "teacherDirectFitQuestion": "Is the conceptual description a genuine direct application of the published 'refrigerator as a reverse heat engine' Understanding outcome without requiring COP algebra?",
+      "independentReviewerFollowUp": "Review new conceptual Understanding alternative as a possible future summative MCQ; verify one scientifically unique answer, official SLO item-level fit, then request separate teacher key and owner permission.",
+      "improperMappingWarnings": [
+        "P-11-C-23 is engine Carnot-efficiency knowledge, not a refrigerator COP Application authority",
+        "P-11-C-17 Understanding cannot automatically authenticate numerical COP calculation"
+      ],
+      "scientificSecondHumanReview": "PENDING",
+      "exactFrameworkItemReview": "PENDING",
+      "teacherFinalMarkingScheme": "PENDING",
+      "ownerStudentScoredRelease": "HOLD",
+      "noStudentBankImport": true
+    },
+    {
+      "sourceReviewId": "mcq:11",
+      "sourceCategory": "mcq",
+      "sourcePublisherPrintedPages": [
+        151
+      ],
+      "sourceDefect": "Doubling hot-source temperature alone cannot fix a universal increase factor for heat-engine efficiency.",
+      "originalSourceAsPrinted": "PRESERVED-UNCHANGED-SCORED-BLOCKED",
+      "priorNumericalOrDefinitionCandidateId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+      "priorCandidateFile": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+      "priorCandidateScored": "BLOCKED",
+      "previousAlignmentClass": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+      "candidateObservedDemand": "Application",
+      "issue": "APPLICATION-COGNITIVE-MISMATCH",
+      "authenticOfficialSloEvidence": {
+        "printedCode": "P-11-C-23",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "description": "Carnot efficiency limit 1 - Tc/Th",
+        "verifiedFromV224OriginalFrameworkManifest": true
+      },
+      "proposedNewIndependentConceptCandidateId": "U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02",
+      "proposedNewTargetCognitive": "Knowledge",
+      "proposedNewConceptStatus": "DIRECT-PROVISIONAL-NOT-APPROVED",
+      "priorCandidateDisposition": "RETAIN-UNSCORED-CARNOT-RATIO-APPLICATION-NOT-AUTHORIZED",
+      "teacherDirectFitQuestion": "Does pure symbolic recognition of the reversible Carnot heat-engine limiting efficiency test the printed P-11-C-23 Knowledge SLO directly, without numerical computation?",
+      "independentReviewerFollowUp": "Review new Knowledge-level formula-recognition alternative; check distractor uniqueness, correct Kelvin assumptions and original-syllabus scope. Any numeric ratio remains unscored.",
+      "improperMappingWarnings": [
+        "P-11-C-23 is printed Knowledge, not numerical ratio Application",
+        "P-11-C-16 Knowledge+Understanding operation does not independently authorize numeric efficiency factor computations"
+      ],
+      "scientificSecondHumanReview": "PENDING",
+      "exactFrameworkItemReview": "PENDING",
+      "teacherFinalMarkingScheme": "PENDING",
+      "ownerStudentScoredRelease": "HOLD",
+      "noStudentBankImport": true
+    },
+    {
+      "sourceReviewId": "mcq:12",
+      "sourceCategory": "mcq",
+      "sourcePublisherPrintedPages": [
+        151
+      ],
+      "sourceDefect": "Definition-of-thermodynamics stem has four options about transfer/boundary conditions; none defines the field.",
+      "originalSourceAsPrinted": "PRESERVED-UNCHANGED-SCORED-BLOCKED",
+      "priorNumericalOrDefinitionCandidateId": "U08-V253-THERMODYNAMICS-SCOPE-02",
+      "priorCandidateFile": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+      "priorCandidateScored": "BLOCKED",
+      "previousAlignmentClass": "NO-VERIFIED-DIRECT-SUMMATIVE-SLO",
+      "candidateObservedDemand": "Knowledge",
+      "issue": "NO-DIRECT-DEFINITION-SUMMATIVE-SLO",
+      "authenticOfficialSloEvidence": null,
+      "proposedNewIndependentConceptCandidateId": null,
+      "proposedNewTargetCognitive": null,
+      "proposedNewConceptStatus": "NO-NEW-CANDIDATE",
+      "priorCandidateDisposition": "RETAIN-UNSCORED-ENRICHMENT-ONLY",
+      "teacherDirectFitQuestion": "Does any authenticated printed Summative SLO explicitly assess a broad definition of the scope of thermodynamics? The V224 full 23-outcome manifest shows none; do not invent one.",
+      "independentReviewerFollowUp": "Keep independently authored thermodynamics-scope question as unscored enrichment or exclude from summative paper until a different authenticated official source with direct eligibility is provided.",
+      "improperMappingWarnings": [
+        "A unit introduction is not an authenticated summative SLO",
+        "General relevance to the First Law does not make P-11-C-08 a direct definition outcome"
+      ],
+      "scientificSecondHumanReview": "PENDING",
+      "exactFrameworkItemReview": "PENDING",
+      "teacherFinalMarkingScheme": "PENDING",
+      "ownerStudentScoredRelease": "HOLD",
+      "noStudentBankImport": true
+    },
+    {
+      "sourceReviewId": "numerical:8.3",
+      "sourceCategory": "numerical",
+      "sourcePublisherPrintedPages": [
+        153
+      ],
+      "sourceDefect": "Original source omits numeric initial T and does not specify constant pressure, while printing ΔV=0.37 m³.",
+      "originalSourceAsPrinted": "PRESERVED-UNCHANGED-SCORED-BLOCKED",
+      "priorNumericalOrDefinitionCandidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
+      "priorCandidateFile": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+      "priorCandidateScored": "BLOCKED",
+      "previousAlignmentClass": "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED",
+      "candidateObservedDemand": "Application",
+      "issue": "POSSIBLE-DIRECT-P-11-C-03-NEEDS-TEACHER-PROOF",
+      "authenticOfficialSloEvidence": {
+        "printedCode": "P-11-C-03",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Application",
+        "description": "Ideal gas equation in molar and molecular forms",
+        "verifiedFromV224OriginalFrameworkManifest": true
+      },
+      "proposedNewIndependentConceptCandidateId": null,
+      "proposedNewTargetCognitive": "Application",
+      "proposedNewConceptStatus": "NO-NEW-CANDIDATE",
+      "priorCandidateDisposition": "HELD-CONDITIONAL-DIRECT-SLO-REVIEW",
+      "teacherDirectFitQuestion": "Does V255's fixed-mole, constant-P ideal-gas volume-change calculation directly apply the ideal gas equation PV=nRT under P-11-C-03 Application, rather than rely only on qualitative P-11-C-09 Understanding?",
+      "independentReviewerFollowUp": "Independently verify mathematical assumptions and exact P-11-C-03 wording; explicitly derive PV=nRT before V/T relation, check 273.15 K and rounding, review 1 mol/100 m³ physical realism. Require actual teacher directness approval, worked-solution sign-off and owner release in a separate stage.",
+      "improperMappingWarnings": [
+        "P-11-C-09 is qualitative Understanding, not a generic numerical proportional-gas-law authorization",
+        "A successful numerical answer does not substitute for authentic item-level SLO and student wording review"
+      ],
+      "scientificSecondHumanReview": "PENDING",
+      "exactFrameworkItemReview": "PENDING",
+      "teacherFinalMarkingScheme": "PENDING",
+      "ownerStudentScoredRelease": "HOLD",
+      "noStudentBankImport": true
+    },
+    {
+      "sourceReviewId": "numerical:8.4",
+      "sourceCategory": "numerical",
+      "sourcePublisherPrintedPages": [
+        153
+      ],
+      "sourceDefect": "Original calls heat input 600 J at cold 400 K yet uses the 200 J work result appropriate to heat absorbed from hot 600 K.",
+      "originalSourceAsPrinted": "PRESERVED-UNCHANGED-SCORED-BLOCKED",
+      "priorNumericalOrDefinitionCandidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
+      "priorCandidateFile": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+      "priorCandidateScored": "BLOCKED",
+      "previousAlignmentClass": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+      "candidateObservedDemand": "Application",
+      "issue": "APPLICATION-COGNITIVE-MISMATCH",
+      "authenticOfficialSloEvidence": {
+        "printedCode": "P-11-C-23",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "description": "Carnot efficiency limit 1 - Tc/Th",
+        "verifiedFromV224OriginalFrameworkManifest": true
+      },
+      "proposedNewIndependentConceptCandidateId": null,
+      "proposedNewTargetCognitive": "Application",
+      "proposedNewConceptStatus": "NO-NEW-CANDIDATE",
+      "priorCandidateDisposition": "RETAIN-UNSCORED-CARNOT-HEAT-ENGINE-CALCULATION",
+      "teacherDirectFitQuestion": "Does an authenticated printed Application-level outcome expressly authorize Carnot engine efficiency-to-work numeric calculations? The closest P-11-C-23 is Knowledge and P-11-C-16 is K+U.",
+      "independentReviewerFollowUp": "Keep corrected hot-reservoir heat numerical as unscored worked example; separately check heat/work conservation, orientation and science, but do not score until authentic Application-level outcome is evidenced.",
+      "improperMappingWarnings": [
+        "P-11-C-23 Knowledge does not authorize a full Carnot numerical engine calculation",
+        "P-11-C-16 K+U does not establish numerical Application eligibility",
+        "The general First Law outcome P-11-C-08 should not be used as a shortcut to authorize a multi-step Carnot numerical demand"
+      ],
+      "scientificSecondHumanReview": "PENDING",
+      "exactFrameworkItemReview": "PENDING",
+      "teacherFinalMarkingScheme": "PENDING",
+      "ownerStudentScoredRelease": "HOLD",
+      "noStudentBankImport": true
+    }
+  ],
+  "priorFive": {
+    "ids": [
+      "mcq:2",
+      "mcq:3",
+      "mcq:9",
+      "mcq:14",
+      "mcq:15"
+    ],
+    "allTeacherReviewStillPending": true,
+    "noAutoRelease": true,
+    "v259ProposedDiagramStillUnapproved": true
+  },
+  "globalGuard": {
+    "noPublishedAnswerLettersOrMarkingSchemes": true,
+    "noStudentRoutesChanged": true,
+    "noTestBuilderScoreBanksChanged": true,
+    "noOriginalPublisherExerciseChanged": true,
+    "noFirebaseOrTeacherRolesChanged": true,
+    "grade11Units7And8Statuses": "planned",
+    "grade11Units7And8Assessment": "not-published",
+    "grade11Units7And8QuestionBankCount": 0,
+    "protectedUnit1To6McqCount": 2250,
+    "protectedCatalogResourceCount": 59,
+    "releasePermission": "HOLD"
+  }
+}
