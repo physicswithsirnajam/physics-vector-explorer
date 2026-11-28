@@ -1,0 +1,195 @@
+{
+  "schema": "psn-grade11-unit08-v262-two-numerical-physics-and-slo-teacher-desk-adjudication",
+  "version": "V262",
+  "provenance": {
+    "v224OfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "v250PreservedSourceHolds": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "v255PriorIndependentCandidates": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+    "v261UnresolvedFive": "quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json",
+    "v260FiveMcqHumanReview": "quality/unit08/unit08-v260-five-mcq-human-signoff-preparation-no-keys.json",
+    "originalNbfTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalPdfFreshlyInspectedHere": false,
+    "independentQualifiedSecondReviewerParticipated": false,
+    "officialPrintedOutcomeTextVerifiedPreviously": true,
+    "teacherItemLevelSloApprovalStillPending": true
+  },
+  "scope": {
+    "sourceHeldItems": [
+      "numerical:8.3",
+      "numerical:8.4"
+    ],
+    "originalSourcePages": [
+      153
+    ],
+    "noOriginalNbfStemOrPrintedAnswerReplaced": true,
+    "originalV255CandidatesRetainedUnmodified": true,
+    "newCandidateCount": 1,
+    "newCandidateIsSeparateUnapprovedDraft": true,
+    "teacherOnlyReviewAndNoFinalMarkingScheme": true
+  },
+  "numerical83": {
+    "originalId": "numerical:8.3",
+    "priorIndependentCandidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
+    "sourceDefect": "Original source omits numeric initial T and does not specify constant pressure, while printing ΔV=0.37 m³.",
+    "priorCandidateConcern": "Prior independent V255 draft states 1.00 mol occupies 100.0 m³ at 273.15 K, which implies only about 22.71 Pa. Mathematically valid as an extremely dilute ideal gas but unnecessarily unrealistic without context.",
+    "previousDraftUnmodified": true,
+    "scientificDeskCheck": {
+      "previousAmountMol": 1,
+      "previousVolumeCubicMetres": 100,
+      "previousTemperatureKelvin": 273.15,
+      "gasConstantJoulePerMolKelvin": 8.31446261815324,
+      "previousImpliedPressurePa": 22.71095464148557,
+      "previousImpliedPressureApproxPa": 22.71,
+      "constantPressureVolumeEquation": "PV=nRT, with n and P fixed: V/T=nR/P=constant; DeltaV=Vi*DeltaT/Ti",
+      "deltaVolumeCubicMetres": 0.36609921288669234,
+      "finalVolumeCubicMetres": 100.3660992128867,
+      "twoDecimalRoundedDeltaCubicMetres": 0.37,
+      "dimensionalCheck": "m³ × K / K = m³",
+      "pressureTemperatureCheck": "The same fixed n and constant pressure implies the initial and final ideal-gas states use identical nR/P.",
+      "noIncorrectAssumption": "Isobaric heating requires a movable boundary; a sealed fixed-mass system can have a movable piston, but does not have constant volume.",
+      "conclusion": "Model-level arithmetic consistent, unusual 1 mol/100 m³ state should be explained or revised."
+    },
+    "proposedIndependentRealismImprovement": {
+      "candidateId": "U08-V262-INDUSTRIAL-CONSTANT-P-IDEAL-GAS-01",
+      "sourceIndependent": true,
+      "relationToV255": "ADDITIONAL-SEPARATE-CANDIDATE; NOT in-place rewriting of the V255 question or original publisher numerical",
+      "stem": "A large piston–cylinder apparatus contains a fixed amount of ideal gas at an initial pressure of 100 kPa, volume of 100.0 m³ and absolute temperature of 273.15 K. The gas is heated so that its temperature rises by 1.00 K while the piston moves freely and the pressure remains constant. Starting from PV = nRT, determine the increase in the gas volume in m³, giving the result to two decimal places.",
+      "model": {
+        "idealGas": true,
+        "fixedAmount": true,
+        "freeMovingPiston": true,
+        "initialPressurePa": 100000,
+        "initialVolumeCubicMetres": 100,
+        "initialTemperatureKelvin": 273.15,
+        "deltaTemperatureKelvin": 1,
+        "constantPressure": true,
+        "gasConstantJoulePerMolKelvin": 8.31446261815324,
+        "impliedMoles": 4403.161451317081,
+        "impliedAmountKmoles": 4.4031614513170805,
+        "newTemperatureKelvin": 274.15,
+        "initialPVPaCubicMetres": 10000000,
+        "pressureFromImpliedAmountPa": 100000,
+        "finalVolumeCubicMetres": 100.3660992128867,
+        "finalPVPaCubicMetres": 10036609.92128867,
+        "finalNRTJoule": 10036609.92128867,
+        "deltaVolumeCubicMetres": 0.36609921288669234,
+        "twoDecimalRoundedDeltaCubicMetres": 0.37,
+        "formulaSteps": [
+          "Initial state: Pi Vi = n R Ti, and nR/Pi = Vi/Ti.",
+          "Final state: Pf Vf = n R Tf, with Pf = Pi and n fixed, so Vf/Tf = Vi/Ti.",
+          "Vf = Vi (Ti + DeltaT) / Ti, therefore DeltaV = Vi DeltaT / Ti.",
+          "Using the stated ideal-gas model, check the implied amount before using the idealized apparatus."
+        ],
+        "unitCheck": "Pa m³ = J and nRT = mol × J mol⁻¹ K⁻¹ × K = J; DeltaV uses m³ × K/K = m³",
+        "realismNote": "The 100 m³ cylinder is a large industrial-scale idealized volume. Its implied gas amount is about 4.4 kmol at 100 kPa and 273.15 K, rather than 1 mol at extremely low pressure.",
+        "intendedCognitive": "Application"
+      },
+      "teacherStatus": {
+        "independentSecondHumanPhysicsReview": "PENDING",
+        "exactOriginalOfficialSloItemDirectness": "PENDING",
+        "realismAndNotationApproval": "PENDING",
+        "studentStemTeacherApproval": "PENDING",
+        "approvedWorkedMarkingScheme": "PENDING",
+        "ownerScoredRelease": "HOLD"
+      },
+      "release": {
+        "studentScored": "BLOCKED",
+        "studentUnscoredPublished": false,
+        "teacherApproved": false,
+        "bankImport": false,
+        "approvedAnswerEdition": false
+      }
+    },
+    "authenticSloReview": {
+      "directCandidate": "P-11-C-03",
+      "officialStatus": "Summative",
+      "officialCognitive": "Application",
+      "officialShortDescription": "Ideal gas equation in molar and molecular forms",
+      "exactFitArgument": "The redrafted stem explicitly requires starting with PV=nRT and applying fixed-n, constant-P initial/final state equations, not merely recalling Charles's law.",
+      "reasonNotAutomaticallyApproved": "Outcome-level Application compatibility does not establish teacher-certified item-level suitability; the official source uses full wording that the teacher must authenticate in the applicable FBISE framework.",
+      "nearbyButInsufficient": "P-11-C-09 is qualitative Understanding; it does not independently authorize this numerical Application",
+      "itemLevelTeacherDecision": "PENDING",
+      "independentHumanPeerDecision": "PENDING"
+    },
+    "teacherDisposition": "PROPOSED-REVISE-REALISM-THEN-EXACT-SLO-REVIEW; NOT-APPROVED"
+  },
+  "numerical84": {
+    "originalId": "numerical:8.4",
+    "priorIndependentCandidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
+    "originalSourceDefect": "Original calls heat input 600 J at cold 400 K yet uses the 200 J work result appropriate to heat absorbed from hot 600 K.",
+    "priorCandidateUnmodified": true,
+    "teacherOnlyPhysicsBranchAudit": {
+      "suppliedHotTemperatureKelvin": 600,
+      "coldTemperatureKelvin": 400,
+      "heatEngineInputAtHotJoules": 600,
+      "reversibleHeatEngineEfficiency": 0.33333333333333337,
+      "workByEngineJoules": 200.00000000000003,
+      "heatRejectedMagnitudeJoules": 400,
+      "efficiencyLaw": "eta_C = 1 - Tc/Th for an ideal reversible HEAT ENGINE; heat is absorbed from HOT reservoir.",
+      "cyclicBalance": "Qh = W_by + Qc_rejectedMagnitude, with W_by>0",
+      "heatEngineIf600JRejectedAtCold": {
+        "heatRejectedMagnitudeJoules": 600,
+        "heatAbsorbedFromHotJoules": 900,
+        "workByEngineJoules": 300,
+        "physicalInterpretation": "A forward engine rejecting 600 J into the cold sink differs from one absorbing 600 J from that sink."
+      },
+      "reversedRefrigeratorIf600JAbsorbedFromCold": {
+        "heatAbsorbedAtColdJoules": 600,
+        "workInputJoules": 300,
+        "rejectedToHotMagnitudeJoules": 900,
+        "physicalInterpretation": "A reversed Carnot device absorbing 600 J at the cold side requires work INPUT. It is not a positive-work-producing Carnot engine."
+      },
+      "modelErrorToAvoid": "Never label cold-side heat absorption for a forward heat engine producing work; distinguish Q magnitudes and signed Q by system."
+    },
+    "officialSloReview": {
+      "closestPrintedCarnotLimit": "P-11-C-23",
+      "carnoutLimitStatus": "Summative",
+      "carnotLimitCognitive": "Knowledge",
+      "secondaryCarnotWorking": "P-11-C-16",
+      "secondaryCognitive": "Knowledge + Understanding",
+      "observedPriorNumericalDemand": "Application",
+      "proofOfDirectNumericApplicationOutcome": "NOT-ESTABLISHED",
+      "improperlyAssignFirstLaw": "P-11-C-08 general First Law Application cannot automatically certify a two-step Carnot numerical process; explicit item-level directness required.",
+      "recommendation": "RETAIN-UNSCORED-WORKED-EXAMPLE-OR-EXCLUDE-FROM-SCORED-EXERCISE; DO-NOT-RELABEL-COGNITIVE-LEVEL",
+      "teacherFurtherEvidence": "PENDING",
+      "qualifiedSecondScienceReviewer": "PENDING"
+    },
+    "release": {
+      "originalScored": "BLOCKED",
+      "v255IndependentCandidateScored": "BLOCKED",
+      "anyNewScoredNumericalPublished": false,
+      "teacherWorkedSolutionApproved": false,
+      "ownerPermission": "HOLD"
+    }
+  },
+  "teacherReviewerWorksheet": {
+    "path": "quality/unit08/unit08-v262-two-numerical-teacher-review-worksheet.csv",
+    "requiredReviewRowsPerItem": 7,
+    "anonymousUnfilled": true,
+    "validProspectiveDispositions": [
+      "RETAIN_HELD",
+      "REVISE_DRAFT",
+      "UNSCORED_ENRICHMENT",
+      "EXCLUDE",
+      "REQUEST_AUTHENTIC_SLO_EVIDENCE"
+    ],
+    "allHumanEvidenceAbsent": true
+  },
+  "conservation": {
+    "original10SourceHeldCasesRemainBlocked": true,
+    "fiveV260DirectMcqsStillPending": true,
+    "twoV261NewConceptMcqsStillUnapproved": true,
+    "unit7And8Statuses": "planned",
+    "unit7And8Assessment": "not-published",
+    "unit7And8QuestionBankCount": 0,
+    "pinnedOriginalUnits1To6MCQs": 2250,
+    "portalResourceCount": 59,
+    "noStudentPageChange": true,
+    "noGradedBankChange": true,
+    "noTeacherKeyChange": true,
+    "noFirebaseOrAuthChange": true,
+    "noUserScoresChanged": true,
+    "noPublisherTextRewritten": true,
+    "overallOwnerRelease": "HOLD"
+  }
+}
