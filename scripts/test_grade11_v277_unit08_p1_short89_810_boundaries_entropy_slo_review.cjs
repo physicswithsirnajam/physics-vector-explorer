@@ -124,7 +124,6 @@ assert.ok(packet.items[0].conditionalTeacherPhysics.teacherChecks.some(x=>/noneq
 assert.ok(packet.items[0].conditionalTeacherPhysics.teacherChecks.some(x=>/net boundary work W_by=0/i.test(x)));
 assert.ok(packet.items[1].conditionalTeacherPhysics.teacherChecks.some(x=>/working-fluid ΔS remains zero/i.test(x)));
 assert.ok(packet.items[1].conditionalTeacherPhysics.teacherChecks.some(x=>/ΔS_total>0/i.test(x)));
-const arbitraryIdealGasU=i=>i*n=>1.5*n*8.314462618*310;
 const n=2,T=310,R=8.314462618;
 const Ubefore=1.5*n*R*T,Uafter=1.5*n*R*T;
 assert.equal(Uafter-Ubefore,0,'synthetic zero-work adiabatic ideal gas free-expansion endpoint check');
