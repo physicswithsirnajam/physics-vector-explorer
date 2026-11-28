@@ -1,0 +1,84 @@
+name: Grade XI V256 Unit 8 Ten-Item Academic Adjudication and Release Lock
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json"
+      - "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-review.md"
+      - "scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs"
+      - ".github/workflows/validate-grade11-v256-unit08-teacher-adjudication.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json"
+      - "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-review.md"
+      - "scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs"
+      - ".github/workflows/validate-grade11-v256-unit08-teacher-adjudication.yml"
+jobs:
+  ten-candidate-science-slo-adjudication-without-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: V256 syntax, review matrix JSON and ten held-source candidate crosswalk
+        run: |
+          node --check scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json','utf8'))"
+          node scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs
+      - name: V255 independent numerical JSON, ten-item register and test syntax
+        run: |
+          node --check scripts/test_grade11_v255_unit08_independent_numerical83_84.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v255-consolidated-ten-source-hold-candidate-register-no-keys.json','utf8'))"
+      - name: V255 ideal-gas isobaric 8.3 and Carnot hot-side 8.4 original-candidate hold QC
+        run: node scripts/test_grade11_v255_unit08_independent_numerical83_84.cjs
+      - name: Validate draft JSON and original scientific test script
+        run: |
+          node --check scripts/test_grade11_v254_unit08_isothermal_state_candidates.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json','utf8'))"
+      - name: V254 independent ideal-gas isotherm, First Law state, figure geometry and hold review
+        run: node scripts/test_grade11_v254_unit08_isothermal_state_candidates.cjs
+      - name: Preserve V253 Carnot efficiency-ratio and thermodynamics definition candidate safeguards
+        run: node scripts/test_grade11_v253_unit08_carnot_definition_candidates.cjs
+      - name: Preserve V252 P-V work and refrigerator COP candidate safeguards
+        run: node scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs
+      - name: Preserve V251 First Law candidate safeguards
+        run: node scripts/test_grade11_v251_unit08_independent_firstlaw_mcq02_03.cjs
+      - name: Preserve V250 original ten source holds and unmapped SLOs
+        run: node scripts/test_grade11_v250_unit08_source_hold_remediation.cjs
+      - name: Preserve V249 original 50 exercise adjudication
+        run: node scripts/test_grade11_v249_unit08_fifty_item_adjudication.cjs
+      - name: Preserve V248 final original numerical questions
+        run: node scripts/test_grade11_v248_unit08_numerical07_09_review.cjs
+      - name: Preserve V247 second batch original numerical scientific cautions
+        run: node scripts/test_grade11_v247_unit08_numerical04_06_review.cjs
+      - name: Preserve V246 original first numerical batch
+        run: node scripts/test_grade11_v246_unit08_numerical01_03_review.cjs
+      - name: Preserve V245 entropy/refrigerator source discrepancies
+        run: node scripts/test_grade11_v245_unit08_comprehensive09_11_review.cjs
+      - name: Preserve V244 Carnot Second Law comprehensive review
+        run: node scripts/test_grade11_v244_unit08_comprehensive05_07_review.cjs
+      - name: Preserve V243 original comprehensive 8.1-8.4
+        run: node scripts/test_grade11_v243_unit08_comprehensive01_04_review.cjs
+      - name: Preserve V242 original short 8.9-8.13
+        run: node scripts/test_grade11_v242_unit08_short09_13_review.cjs
+      - name: Preserve V241 original short 8.5-8.8
+        run: node scripts/test_grade11_v241_unit08_short05_08_review.cjs
+      - name: Preserve V240 original short 8.1-8.4
+        run: node scripts/test_grade11_v240_unit08_short01_04_review.cjs
+      - name: Preserve V239 original MCQs 13-18
+        run: node scripts/test_grade11_v239_unit08_end_mcq13_18_review.cjs
+      - name: Preserve V238 original MCQs 7-12
+        run: node scripts/test_grade11_v238_unit08_end_mcq07_12_review.cjs
+      - name: Preserve V237 original MCQs 1-6
+        run: node scripts/test_grade11_v237_unit08_end_mcq01_06_review.cjs
+      - name: Preserve V235 original fifty-item NBF source
+        run: node scripts/test_grade11_v235_unit08_exercise_inventory.cjs
+      - name: Preserve V224 original NBF and official HSSC-I SLOs
+        run: node scripts/test_grade11_v224_unit8_original_source_slo_manifest.cjs
+      - name: Preserve exactly 2250 pinned Units1-6 MCQ identities choices and keys
+        run: node scripts/test_grade11_pinned_review_catalog_v99i.cjs
