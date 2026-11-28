@@ -1,0 +1,211 @@
+{
+  "schema": "psn-nbf-grade11-unit08-independent-pv-and-refrigerator-mcq-candidates-v252",
+  "version": "V252",
+  "basis": {
+    "originalPdfName": "11 Physics Book(10).pdf",
+    "originalSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "sourcePageVisuallyInspected": [
+      151
+    ],
+    "sourceQuestionIds": [
+      "MCQ 9",
+      "MCQ 10"
+    ],
+    "originalsPreserved": true,
+    "previousReviewedCandidates": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+    "originalSourceHoldPlan": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "academicSourceLedger": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "frameworkManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json"
+  },
+  "scope": "Two independently authored review-only replacement candidate MCQs, not certified keys or student assessment",
+  "candidateCount": 2,
+  "candidates": [
+    {
+      "candidateId": "U08-V252-PV-MAX-WORK-01",
+      "replacesOriginalReviewId": "mcq:9",
+      "originalSource": {
+        "printedPage": 151,
+        "topic": "maximum-work process conditions",
+        "preserveOriginal": "UNCHANGED; DISCUSSION-ONLY",
+        "stemAndOptionsCopied": false
+      },
+      "stem": "The accompanying independently drawn P–V diagram shows three separate, slow expansions of gas samples from V = 1.0 m³ to V = 3.0 m³. Each expansion takes place at the constant pressure shown for its path. Which path produces the greatest positive work done BY the gas, and what is that work?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Path I; 200 kJ"
+        },
+        {
+          "label": "B",
+          "text": "Path II; 400 kJ"
+        },
+        {
+          "label": "C",
+          "text": "Path III; 600 kJ"
+        },
+        {
+          "label": "D",
+          "text": "All three produce equal work because their volume changes are equal."
+        }
+      ],
+      "originalFigure": {
+        "path": "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg",
+        "sourceIndependent": true,
+        "teacherReviewed": false,
+        "studentReleased": false,
+        "diagramType": "Three distinct horizontal isobars with a common volume interval; SI axes and expansion arrows"
+      },
+      "scienceModel": {
+        "system": "three separate fixed gas samples, not one gas required to share identical initial pressure",
+        "comparisonConstraint": "All paths expand through the same 1.0 m³ to 3.0 m³ interval under separate constant pressures",
+        "pressurePascals": {
+          "I": 100000,
+          "II": 200000,
+          "III": 300000
+        },
+        "volumeStartCubicMetres": 1,
+        "volumeFinalCubicMetres": 3,
+        "volumeChangeCubicMetres": 2,
+        "workByJoules": {
+          "I": 200000,
+          "II": 400000,
+          "III": 600000
+        },
+        "workEquation": "W_by=∫P dV=PΔV for each constant-pressure quasistatic expansion",
+        "sourceDefectAvoidance": "Original textbook asked for a universally maximal process type. Here comparison is confined to three specified isobars over the same ΔV; positive work is compared numerically."
+      },
+      "candidateAssessment": {
+        "primaryPrintedSlo": "P-11-C-06",
+        "printedDescription": "Constant-pressure P delta V work",
+        "printedSloStatus": "Summative",
+        "officialPrintedCognitive": "Application",
+        "observedItemDemand": "Application",
+        "directness": "DIRECT-PROVISIONAL: PΔV constant-pressure work with diagram; teacher item approval PENDING"
+      },
+      "independentReview": {
+        "fourDistinctOptions": true,
+        "firstPassUniqueScientificResult": true,
+        "scientificConditionsSpecified": true,
+        "diagramChecks": "PRELIMINARY-GEOMETRY-AND-LABELS",
+        "independentSecondReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherSloApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "answerLetterKeyStored": false,
+        "approvedTeacherKeyPublished": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    },
+    {
+      "candidateId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "replacesOriginalReviewId": "mcq:10",
+      "originalSource": {
+        "printedPage": 151,
+        "topic": "refrigerator COP from room and cabinet temperatures",
+        "preserveOriginal": "UNCHANGED; DISCUSSION-ONLY",
+        "stemAndOptionsCopied": false
+      },
+      "stem": "An ideal reversible (Carnot) refrigerator works between a warm room at T_H = 300 K and a cooler cabinet at T_C. Its cooling coefficient of performance is COP_C = Q_C / W_in = 5. What is the cabinet temperature T_C?",
+      "options": [
+        {
+          "label": "A",
+          "text": "225 K"
+        },
+        {
+          "label": "B",
+          "text": "240 K"
+        },
+        {
+          "label": "C",
+          "text": "250 K"
+        },
+        {
+          "label": "D",
+          "text": "275 K"
+        }
+      ],
+      "scienceModel": {
+        "system": "ideal reversible refrigerator operating in a complete cycle between two reservoirs",
+        "constraints": [
+          "T_H=300 K is the hot reservoir",
+          "T_C<T_H and T_C>0 K",
+          "COP_C=Q_C/W_in=5",
+          "Reversible Carnot relation COP_C=T_C/(T_H−T_C)",
+          "Both reservoir temperatures are absolute kelvin"
+        ],
+        "variables": {
+          "hotReservoirKelvin": 300,
+          "coolingCop": 5
+        },
+        "independentCalculation": "T_C=COP_C*T_H/(1+COP_C)",
+        "conditionalColdKelvin": 250,
+        "energyBalance": "Q_H=Q_C+W_in; for a reversible refrigerator Q_C/Q_H=T_C/T_H",
+        "modelLimit": "Numerical temperature-only COP relation is the reversible Carnot limit; a real refrigerator need not achieve this COP or yield a unique temperature from COP alone."
+      },
+      "candidateAssessment": {
+        "contextPrintedSlo": "P-11-C-17",
+        "contextPrintedDescription": "Refrigerator as reverse heat engine",
+        "printedSloStatus": "Summative",
+        "officialPrintedCognitive": "Understanding",
+        "observedItemDemand": "Application",
+        "directness": "NOT-ESTABLISHED-FOR-NUMERICAL-COP: P-11-C-17 confirms concept only; no original direct application-level cooling-COP outcome verified",
+        "improperOutcomeToAvoid": "P-11-C-23 addresses heat-engine Carnot efficiency, NOT an automatic authorization for refrigerator COP numerical assessment",
+        "requiredResolution": "Teacher to confirm exact summative/PBA/formative eligibility and cognitive level before any scored release; if no direct outcome exists retain candidate only for unscored enrichment."
+      },
+      "independentReview": {
+        "fourDistinctOptions": true,
+        "firstPassUniqueScientificResult": true,
+        "scientificConditionsSpecified": true,
+        "diagramChecks": "NOT-APPLICABLE",
+        "independentSecondReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherSloApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "answerLetterKeyStored": false,
+        "approvedTeacherKeyPublished": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    }
+  ],
+  "reviewDecision": "PV work question has direct provisional authentic summative P-11-C-06 Application fit; refrigerator cooling COP calculation is observed Application but the source P-11-C-17 is Understanding and only a contextual fit. Keep COP candidate on additional SLO approval hold.",
+  "expectedChecks": {
+    "sourceHoldsStayBlocked": [
+      "mcq:9",
+      "mcq:10"
+    ],
+    "newOriginalDiagram": "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg",
+    "workByGasValuesJoules": [
+      200000,
+      400000,
+      600000
+    ],
+    "refrigeratorColdKelvin": 250,
+    "candidateSourceTextCopied": false,
+    "candidateTeacherApproved": false
+  },
+  "releaseGate": {
+    "candidateApprovedKeys": 0,
+    "candidateApprovedForScoring": 0,
+    "publishedStudentCandidates": 0,
+    "originallyHeldSourceMCQ9And10": "BLOCKED",
+    "originalOtherV249SourceHolds": "BLOCKED",
+    "grade7And8ScoredBankCount": 0,
+    "grade7And8AssessmentStatus": "not-published",
+    "originalPinnedUnits1to6McqCount": 2250,
+    "originalResourceCatalogCount": 59,
+    "originalPdfPagesCopied": false,
+    "publisherSourceFigureCopied": false,
+    "independentFigureApproved": false,
+    "teacherScienceSignoff": "PENDING",
+    "teacherItemSloSignoff": "PENDING",
+    "ownerReleasePermission": "HOLD"
+  }
+}
