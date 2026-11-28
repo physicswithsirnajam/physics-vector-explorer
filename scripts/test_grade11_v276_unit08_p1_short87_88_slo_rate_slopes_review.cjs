@@ -116,7 +116,7 @@ assert.equal(prior.items.find(x=>x.sourceNumber==='8.7').additionalCandidateSlo,
 assert.equal(eight.officialPrintedCandidate.code,null);
 assert.deepEqual(eight.sourcePreservation.previousSourceFlags,['SHORT-8.8']);
 assert.ok(eight.scienceTeacherOnly.modelAssumptions.some(x=>/slow.+adiabatic/i.test(x)));
-assert.ok(eight.scienceTeacherOnly.modelAssumptions.some(x=>/speed alone/i.test(x)));
+assert.ok(eight.scienceTeacherOnly.modelAssumptions.some(x=>/NOT speed by itself|rate does not force heat flow/i.test(x)));
 assert.ok(eight.scienceTeacherOnly.modelAssumptions.some(x=>/thermal.+boundary/i.test(x)));
 assert.ok(seven.scienceTeacherOnly.modelAssumptions.some(x=>/SAME positive pressure and volume/i.test(x)));
 assert.ok(seven.scienceTeacherOnly.conditionalEquations.some(x=>x.includes('γ=Cp/Cv>1')));
