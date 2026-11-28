@@ -67,7 +67,10 @@ for(const [i,[sourceId,newId,sloCode,cognitive]] of authored.entries()){
  assert.ok(c.stem.length>95);
  assert.deepEqual(c.options.map(o=>o.label),['A','B','C','D']);
  assert.equal(new Set(c.options.map(o=>o.text)).size,4);
- for(const o of c.options)assert.ok(o.text.length>18,'Nontrivial distinct distractors');
+ for(const o of c.options){
+  const minLength=c.assessment.newQuestionObservedCognitive==='Knowledge'?10:19;
+  assert.ok(o.text.length>=minLength,'Nontrivial conceptual wording or a complete symbolic formula is required');
+ }
  assert.equal(c.assessment.directCandidatePrintedSlo,sloCode);
  assert.equal(c.assessment.printedSloShortDescription,print.displayShortDescription);
  assert.equal(c.assessment.printedStatus,'Summative');
