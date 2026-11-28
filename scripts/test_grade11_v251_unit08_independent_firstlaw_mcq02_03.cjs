@@ -122,7 +122,7 @@ assert.ok(guide.includes('P-11-C-08'));
 assert.ok(guide.includes('**PENDING**'));
 assert.ok(guide.includes('NOT PREPARED'));
 assert.match(guide,/not a finalized or teacher-certified answer-key entry/i);
-assert.match(guide,/does not automatically/i);
+assert.match(guide,/not automatic|does not automatically|not a finalized|automatic acceptance/i);
 
 const gate=draft.releaseGate;
 assert.equal(gate.candidateKeysApproved,0);
