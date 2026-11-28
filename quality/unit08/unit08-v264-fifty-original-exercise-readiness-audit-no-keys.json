@@ -1,0 +1,2957 @@
+{
+  "schema": "psn-grade11-unit08-v264-fifty-original-exercise-readiness-and-approval-gates",
+  "version": "V264",
+  "purpose": "Exact 50-item original Unit 8 source-triage matrix with independent question variants, six high-level review flag families, distinct teacher human/answer-key/release gates, and no student publication.",
+  "evidence": {
+    "v249FiftyItemPublisherSourceTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "v224AuthenticPrintedFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "v250TenSourceHolds": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "v256TenFirstWaveIndependentAlternatives": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "v260FiveDirectProvisionalMcqUnsignedWorksheet": "quality/unit08/unit08-v260-five-mcq-human-signoff-preparation-no-keys.json",
+    "v261TwoExtraConceptualAlternatives": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+    "v262SeparateNumerical83RealismAlternative": "quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json",
+    "v263SeparateMcq12HeatEngineAlternative": "quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json",
+    "originalNbfPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalPdfFreshlyReinspectedInV264": false,
+    "independentQualifiedHumanReviewerActuallyParticipated": false,
+    "originalPublisherChapterPrintedPages": [
+      150,
+      153
+    ],
+    "exception": "V249 records ten comprehensive questions: 8.1–8.7 and 8.9–8.11. Comprehensive 8.8 is absent from the NBF numbering; Numerical 8.8 exists. Do not silently create a fictitious comprehensive 8.8."
+  },
+  "definitions": {
+    "sourceHeld": "Original publisher question has a source-level assessment concern, must not enter scored bank as printed; independent variants are draft and unapproved.",
+    "sourceRetainable": "No new source-level stem defect identified in V249; NOT science-certified, answer-key approved, direct-SLO approved or published.",
+    "compulsoryTeacherQualification": "A defensible explanation/assumption/sign/derivation note is necessary; does not by itself prohibit a properly reviewed original.",
+    "missingDirectSummative": "Original item has no authenticated DIRECT Summative SLO in V249. Provisional new alternative mappings NEVER automatically fix original source SLO.",
+    "priority": "Mutually exclusive operational first-pass queue for teacher effort; individual academic concern flags overlap and must be tracked independently.",
+    "numericResultEvidence": "Any prior internal preliminary numerical answer is evidence for reviewer checking, never an official answer key.",
+    "allReviewStatuses": "PENDING until actual qualified review/evidence, not assumed because prior CI checks passed."
+  },
+  "summary": {
+    "originalEndExerciseItemCount": 50,
+    "byCategory": {
+      "mcq": 18,
+      "short": 13,
+      "comprehensive": 10,
+      "numerical": 9
+    },
+    "originalSourceHeld": 10,
+    "originalWithoutNewSourceLevelDefectFlag": 40,
+    "requiredTeacherSolutionQualifications": 35,
+    "optionalTeachingNotes": 8,
+    "mandatorySummativeOrCognitiveAdjudications": 28,
+    "missingDirectOriginalSummativeSlo": 7,
+    "presentationCompletenessRequirements": 6,
+    "originalDirectCandidatePrintedSloCount": 43,
+    "historicalIndependentDrafts": 14,
+    "originalTeacherKeyApproved": 0,
+    "qualifiedHumanFinalScienceApproved": 0,
+    "officialOriginalItemSloApproved": 0,
+    "ownerScoredPublished": 0,
+    "mutuallyExclusivePriorityCounts": {
+      "P0-ORIGINAL-SOURCE-HOLD": 10,
+      "P1-SUMMATIVE-SLO-AND-COGNITIVE": 21,
+      "P2-TEACHER-SCIENCE-OR-PRESENTATION": 11,
+      "P3-STANDARD-TEACHER-SIGNOFF": 8
+    }
+  },
+  "independentAlternativeIntegrity": {
+    "firstWaveCount": 10,
+    "newV261Count": 2,
+    "newV262Count": 1,
+    "newV263Count": 1,
+    "totalDiverseUnapprovedDrafts": 14,
+    "independentApprovedDrafts": 0,
+    "newV261Candidates": [
+      {
+        "candidateId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+        "version": "V261",
+        "file": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+        "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+        "printedSlo": "P-11-C-17",
+        "cognitive": "Understanding",
+        "sourceIndependent": true
+      },
+      {
+        "candidateId": "U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02",
+        "version": "V261",
+        "file": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+        "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+        "printedSlo": "P-11-C-23",
+        "cognitive": "Knowledge",
+        "sourceIndependent": true
+      }
+    ],
+    "newV262Candidates": [
+      {
+        "candidateId": "U08-V262-INDUSTRIAL-CONSTANT-P-IDEAL-GAS-01",
+        "version": "V262",
+        "file": "quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json",
+        "status": "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED",
+        "printedSlo": "P-11-C-03",
+        "cognitive": "Application",
+        "sourceIndependent": true
+      }
+    ],
+    "newV263Candidates": [
+      {
+        "candidateId": "U08-V263-HEAT-ENGINE-OPERATING-PRINCIPLE-01",
+        "version": "V263",
+        "file": "quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json",
+        "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+        "printedSlo": "P-11-C-13",
+        "cognitive": "Knowledge",
+        "sourceIndependent": true
+      }
+    ],
+    "publisherAndOldDraftsNeverOverwritten": true,
+    "evenAlternativePrintedSloCompatibilityDoesNotConstituteTeacherSignoff": true
+  },
+  "humanReviewPlan": {
+    "first": "P0: independently adjudicate 10 source-held originals; compare separately authored review variants but keep all originals and variants outside scored bank.",
+    "second": "P1: handle all remaining original items needing authentic direct SLO and/or cognitive-level resolution, including missing direct outcome evidence.",
+    "third": "P2: complete source-faithful physics assumptions, signs, diagrams, multi-part answers, constants, dimensional checks for remaining original items.",
+    "fourth": "P3: do standard qualified teacher science, printed-SLO, solution/key, accessibility and owner-release checks for remaining original items.",
+    "requiredTeacherReviewSequence": [
+      "Independent science, original source faithfulness and all subparts",
+      "Printed official framework direct Summative SLO and cognitive demand",
+      "Teacher review of compulsory explanation/diagram/option completeness",
+      "Separate final teacher answer or worked marking scheme approval",
+      "Explicit owner authorization for scored student publication"
+    ],
+    "teacherWorksheet": "quality/unit08/unit08-v264-fifty-original-exercise-teacher-triage-worksheet.csv",
+    "independentReviewerNameBlank": true,
+    "independentReviewerDateBlank": true,
+    "ownerPermission": "HOLD",
+    "signedHumanReviewsSubmittedInV264": 0
+  },
+  "categoryOrdering": [
+    "mcq",
+    "short",
+    "comprehensive",
+    "numerical"
+  ],
+  "items": [
+    {
+      "id": "mcq:1",
+      "category": "mcq",
+      "originalPrintedNumber": "1",
+      "originalPrintedPages": [
+        150
+      ],
+      "topic": "ideal-gas approximation",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The source supplies a physically appropriate approximation criterion, but ideal behaviour is also aided by sufficiently high temperature and weak intermolecular effects.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-05",
+        "authenticPrintedCode": "P-11-C-05",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:2",
+      "category": "mcq",
+      "originalPrintedNumber": "2",
+      "originalPrintedPages": [
+        150
+      ],
+      "topic": "vigorous shaking and thermal-work process",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "competing thermodynamic-process classifications in source scenario",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Ideal flask supports negligible heat transfer (adiabatic); nearly fixed volume of contained liquid and rigid container also supports isochoric classification. Those categories are not mutually exclusive, and 'due to' is underspecified.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V251-FL-ADIA-COMPRESSION-01",
+          "version": "V251",
+          "file": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "DIRECT-PROVISIONAL",
+          "printedSlo": "P-11-C-08",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:3",
+      "category": "mcq",
+      "originalPrintedNumber": "3",
+      "originalPrintedPages": [
+        150
+      ],
+      "topic": "metabolic system process classification",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-3"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "physical boundary and process not specified; single answer unjustified",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Fasting alone does not determine whether a selected metabolism/body system follows constant temperature, constant pressure, constant volume, or zero-heat-transfer conditions. The system boundary and constraints are unstated.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V251-FL-ISOBARIC-EXPANSION-02",
+          "version": "V251",
+          "file": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "DIRECT-PROVISIONAL",
+          "printedSlo": "P-11-C-08",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:4",
+      "category": "mcq",
+      "originalPrintedNumber": "4",
+      "originalPrintedPages": [
+        150
+      ],
+      "topic": "rigid-volume container and energy input",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Rigid container eliminates boundary P-dV work; apply First Law with the usual heat-input interpretation of symbol Q. Other work modes are not specified.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:5",
+      "category": "mcq",
+      "originalPrintedNumber": "5",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "isobaric gas-work calculation",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The printed constant pressure and initial/final volumes define positive work done by gas using W=P(V_f−V_i), with SI pressure and volume units. Printed options include the consistent result.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-06",
+        "authenticPrintedCode": "P-11-C-06",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Application",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:6",
+      "category": "mcq",
+      "originalPrintedNumber": "6",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "entropy change in phase transitions",
+      "originalPriorReviewVersion": "V237",
+      "originalPriorReviewFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "In the listed phase-change alternatives, transfer from solid to gas increases entropy of the material; freezing, crystallisation and condensation normally decrease its entropy.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-22",
+        "authenticPrintedCode": "P-11-C-22",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:7",
+      "category": "mcq",
+      "originalPrintedNumber": "7",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "Carnot heat input from work output",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original names a Carnot engine and gives both reservoir temperatures and work output, so the heat-input calculation is defined. However, applying the efficiency relation numerically may exceed the Knowledge-level classification of the closest printed SLO.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:8",
+      "category": "mcq",
+      "originalPrintedNumber": "8",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "ratio of Carnot efficiencies at two temperature pairs",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Both temperature pairs define physically ordered hot and cold reservoirs above absolute zero, and the efficiency ratio is calculable. Correct treatment converts all Celsius values, including the negative Celsius value, to positive Kelvin temperatures; applying the formula twice requires teacher confirmation of its cognitive-level fit.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:9",
+      "category": "mcq",
+      "originalPrintedNumber": "9",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "maximum-work process conditions",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-9"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "maximum-work comparison lacks common endpoints/constraints",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Work is the pressure-volume path integral and can differ for the listed processes. Calling one process universally maximum is not valid without specifying the same initial state, an appropriate common final volume, gas model, allowed paths and any other comparison constraints.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-06",
+        "authenticPrintedCode": "P-11-C-06",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V252-PV-MAX-WORK-01",
+          "version": "V252",
+          "file": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "DIRECT-PROVISIONAL",
+          "printedSlo": "P-11-C-06",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:10",
+      "category": "mcq",
+      "originalPrintedNumber": "10",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "refrigerator COP from room and cabinet temperatures",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-10"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "unprovided room temperature and ideal reversible model for COP",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The question says room temperature but gives no numerical hot-reservoir temperature. Furthermore a real refrigerator's COP does not equal the Carnot ideal by default; inferring cabinet temperature requires an explicit reversible Carnot assumption and hot temperature in kelvin.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-17",
+        "authenticPrintedCode": "P-11-C-17",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+          "version": "V252",
+          "file": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "NO-VERIFIED-DIRECT-APPLICATION-SLO",
+          "printedSlo": "P-11-C-17",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        },
+        {
+          "candidateId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+          "version": "V261",
+          "file": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+          "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+          "printedSlo": "P-11-C-17",
+          "cognitive": "Understanding",
+          "sourceIndependent": true,
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 2,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:11",
+      "category": "mcq",
+      "originalPrintedNumber": "11",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "efficiency change after doubling heat-source temperature",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-11"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "efficiency ratio lacks starting temperatures/unchanged sink assumptions",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Even under a Carnot model with fixed cold reservoir, the new-to-old efficiency ratio depends on the original hot and cold temperatures. The question supplies neither initial temperatures nor a fixed cold-reservoir condition or instruction to double absolute kelvin temperature.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+          "version": "V253",
+          "file": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+          "printedSlo": "P-11-C-23",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        },
+        {
+          "candidateId": "U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02",
+          "version": "V261",
+          "file": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+          "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+          "printedSlo": "P-11-C-23",
+          "cognitive": "Knowledge",
+          "sourceIndependent": true,
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 2,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:12",
+      "category": "mcq",
+      "originalPrintedNumber": "12",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "thermodynamics scope versus types of system",
+      "originalPriorReviewVersion": "V238",
+      "originalPriorReviewFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-12"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "printed choices do not answer the requested definition",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The question requests what thermodynamics studies, but the printed response choices describe various conditions of heat/mass transfer or dissipation. No printed option answers the stated subject-definition question; selecting a letter would conceal this source mismatch.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Knowledge",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V253-THERMODYNAMICS-SCOPE-02",
+          "version": "V253",
+          "file": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "NO-VERIFIED-DIRECT-SUMMATIVE-SLO",
+          "printedSlo": null,
+          "observedCognitive": "Knowledge",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        },
+        {
+          "candidateId": "U08-V263-HEAT-ENGINE-OPERATING-PRINCIPLE-01",
+          "version": "V263",
+          "file": "quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json",
+          "status": "DIRECT-PROVISIONAL-NOT-APPROVED",
+          "printedSlo": "P-11-C-13",
+          "cognitive": "Knowledge",
+          "sourceIndependent": true,
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 2,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:13",
+      "category": "mcq",
+      "originalPrintedNumber": "13",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "thermal-equilibrium temperature criterion",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Equal temperature is the defining thermal-equilibrium criterion in the original source and the official outcome description. The framework prints P-12-C-01 within a Grade XI domain; never silently normalize to P-11-C-01.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-12-C-01",
+        "authenticPrintedCode": "P-12-C-01",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:14",
+      "category": "mcq",
+      "originalPrintedNumber": "14",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "isothermal pressure–volume figure and internal energy",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-14"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "zero-isothermal-internal-energy inference omits ideal-gas qualification",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": "retain original isothermal P–V diagram/context",
+        "sourceReasonReference": "The graph on p.151 is required evidence of an isothermal trajectory. A real substance can have internal-energy dependence on volume at constant temperature. The intended inference requires stating that the working substance behaves as an ideal gas; dropping the graph from a digital test also destroys necessary context.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-12",
+        "authenticPrintedCode": "P-11-C-12",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01",
+          "version": "V254",
+          "file": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "DIRECT-PROVISIONAL",
+          "printedSlo": "P-11-C-08",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:15",
+      "category": "mcq",
+      "originalPrintedNumber": "15",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "internal energy as a path-independent state property",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "multiple endpoint-state energy analogies are defensible",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "For a fixed-mass system, kinetic energy depends on speed and gravitational potential energy in a conservative gravitational field depends on position. Both changes are endpoint-dependent, as is internal-energy change. Without restricting the intended comparison, the source offers more than one viable analogy.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V254-FIRST-LAW-PATH-INDEPENDENT-DELTA-U-02",
+          "version": "V254",
+          "file": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+          "firstPassAlignment": "DIRECT-PROVISIONAL",
+          "printedSlo": "P-11-C-08",
+          "observedCognitive": "Understanding",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:16",
+      "category": "mcq",
+      "originalPrintedNumber": "16",
+      "originalPrintedPages": [
+        151
+      ],
+      "topic": "Boltzmann constant relationship",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The primary chapter establishes Avogadro's number using N_A. Another printed option uses a symbol resembling N_o or N_0; it has not been defined as synonymous in the checked pages. The source appears to have an intended distinct answer, but a digital recreation must not blur the subscripts.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-04",
+        "authenticPrintedCode": "P-11-C-04",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Knowledge",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:17",
+      "category": "mcq",
+      "originalPrintedNumber": "17",
+      "originalPrintedPages": [
+        151,
+        152
+      ],
+      "topic": "thermal expansion of hollow and solid spheres",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [
+        "MCQ-17"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": "retain fourth printed answer option continued onto page 152",
+        "sourceReasonReference": "The question's last option continues onto p.152, so one-page extraction leaves the original four choices incomplete. Under uniform expansion of identical material and external dimensions, outer linear expansion does not depend on whether the sphere is hollow. The present Unit8 official domain inventory has no direct thermal-expansion row.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "mcq:18",
+      "category": "mcq",
+      "originalPrintedNumber": "18",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "different thermal expansion rates across materials",
+      "originalPriorReviewVersion": "V239",
+      "originalPriorReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The printed alternatives support a physically meaningful material-dependence principle. However, textbook placement alone does not establish the question as assessable under the confirmed Heat and Thermodynamics framework outcomes, which do not list thermal expansion separately.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Knowledge",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.1",
+      "category": "short",
+      "originalPrintedNumber": "8.1",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "tire pressure increase after driving",
+      "originalPriorReviewVersion": "V240",
+      "originalPriorReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The source asks why pressure rises after driving; this is common but not inevitable under all weather, inflation, heat-loss and driving conditions. A teacher note should say that air temperature generally rises owing to tyre deformation and dissipation, with volume approximately constant; qualitative pressure–temperature reasoning uses absolute pressure, not gauge pressure, if calculating.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-09",
+        "authenticPrintedCode": "P-11-C-09",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.2",
+      "category": "short",
+      "originalPrintedNumber": "8.2",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "energy change at fixed temperature",
+      "originalPriorReviewVersion": "V240",
+      "originalPriorReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "During isothermal melting or vaporisation, absorbed latent heat increases intermolecular potential-energy contribution to internal energy while the substance temperature remains constant. This should not be conflated with the ideal-gas result that U depends only on T for a fixed amount of ideal gas.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-12",
+        "authenticPrintedCode": "P-11-C-12",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.3",
+      "category": "short",
+      "originalPrintedNumber": "8.3",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "temperature change in an isolated system",
+      "originalPriorReviewVersion": "V240",
+      "originalPriorReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalSourceFlags": [
+        "SHORT-8.3"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "A blanket claim that an isolated system always has constant temperature is invalid: isolation blocks net matter/energy exchange with the surroundings, not internal transformations. Internal mechanical energy may dissipate into thermal energy without external work/heat; a portion can warm as other portions cool. The answer must specify the boundary, redistribution and relevant equilibrium assumptions.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-12",
+        "authenticPrintedCode": "P-11-C-12",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.4",
+      "category": "short",
+      "originalPrintedNumber": "8.4",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "distinguishing heat transfer and work from internal-energy change",
+      "originalPriorReviewVersion": "V240",
+      "originalPriorReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The textbook's description of 'orderly macroscopic work' versus 'disorderly microscopic energy Q' is introductory language and may mislead if interpreted as distinct stored substances. Both Q and W are boundary energy transfers, and a measured ΔU does not uniquely reveal the split; independent information about a temperature-gradient transfer, force/displacement or other process mechanism is required. Apply the book's sign convention consistently.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.5",
+      "category": "short",
+      "originalPrintedNumber": "8.5",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "double gas volume at fixed pressure",
+      "originalPriorReviewVersion": "V241",
+      "originalPriorReviewFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The question explicitly supplies an initial Celsius temperature, a doubled volume and constant pressure. Solving in Celsius without conversion incorrectly treats zero Celsius as absolute zero. The ideal-gas approximation, constant gas amount and kelvin conversion are implicit teaching assumptions. The calculation is numerically well defined but its Application demand is not automatically authorized by a printed Understanding-only candidate outcome.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-09",
+        "authenticPrintedCode": "P-11-C-09",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.6",
+      "category": "short",
+      "originalPrintedNumber": "8.6",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "whether heat input always raises internal energy",
+      "originalPriorReviewVersion": "V241",
+      "originalPriorReviewFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The word 'necessarily' must not be misread as an always-positive state-variable change. For a closed system with negligible kinetic/potential energy variation and the textbook's work-by convention, the first-law balance allows positive, zero or negative ΔU depending on the work done by the system. Avoid implying a heat input is stored completely as internal energy.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.7",
+      "category": "short",
+      "originalPrintedNumber": "8.7",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "adiabatic versus isothermal pressure–volume slopes",
+      "originalPriorReviewVersion": "V241",
+      "originalPriorReviewFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original asks about a comparison that requires two curves evaluated at the same state, on the same P–V axes. The usual power laws rely on a reversible/quasistatic ideal-gas model (often constant heat capacities). Comparing slopes at unrelated points or asserting the result for arbitrary real fluids without conditions would be misleading. Cognitive and direct-SLO fit also need teacher sign-off.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-10",
+        "authenticPrintedCode": "P-11-C-10",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.8",
+      "category": "short",
+      "originalPrintedNumber": "8.8",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "typical rates of isothermal versus adiabatic processes",
+      "originalPriorReviewVersion": "V241",
+      "originalPriorReviewFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "originalSourceFlags": [
+        "SHORT-8.8"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original's 'typically' expresses a pedagogical heuristic, not a thermodynamic definition. Isothermal means constant temperature; adiabatic means no heat crosses the system boundary. The process rate alone does not establish either property, and the current source framework inventory has no confirmed direct SLO about rate as a definition.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.9",
+      "category": "short",
+      "originalPrintedNumber": "8.9",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "whether a path can be adiabatic and isothermal",
+      "originalPriorReviewVersion": "V242",
+      "originalPriorReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "A categorical 'never' would be wrong, while a casual free-expansion example can also mislead by treating an irreversible non-equilibrium transient as a reversible isothermal curve. The explanation must state which temperatures and system boundaries are compared and make clear the limited assumptions of ideal-gas free expansion. Mapping to the printed First Law outcome is indirect.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.10",
+      "category": "short",
+      "originalPrintedNumber": "8.10",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "entropy after a Carnot engine cycle",
+      "originalPriorReviewVersion": "V242",
+      "originalPriorReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The wording asks whether entropy of a Carnot engine increases each cycle; a reply must distinguish the cyclic working fluid from the complete engine plus reservoirs, and must not equate individual reservoir entropy changes with total entropy generation. Reversible Carnot cycle and generic irreversible engine are different cases; the exact candidate SLO fit needs teacher review.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-16",
+        "authenticPrintedCode": "P-11-C-16",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.11",
+      "category": "short",
+      "originalPrintedNumber": "8.11",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "entropy effects of friction",
+      "originalPriorReviewVersion": "V242",
+      "originalPriorReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original asks whether the entropy of 'a system' increases or decreases due to friction. For an isolated system, friction produces entropy, but without defining the system boundary and heat exchanges, the net system entropy change cannot be inferred from friction alone. A qualified response should preserve the common isolated-whole result without making an unbounded absolute claim.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-20",
+        "authenticPrintedCode": "P-11-C-20",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.12",
+      "category": "short",
+      "originalPrintedNumber": "8.12",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "refrigerator versus air conditioner",
+      "originalPriorReviewVersion": "V242",
+      "originalPriorReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The question is answerable as a qualitative compare/contrast: the central reversed-heat-engine mechanism is common, while the target region, purpose and often moisture control differ. Avoid claiming that air conditioning and food refrigeration necessarily use fundamentally different cycles; implementations may be identical in principle.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-17",
+        "authenticPrintedCode": "P-11-C-17",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P3-STANDARD-TEACHER-SIGNOFF",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.13",
+      "category": "short",
+      "originalPrintedNumber": "8.13",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "four-part thermos shaking energy analysis",
+      "originalPriorReviewVersion": "V242",
+      "originalPriorReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": "retain all four source subparts (i)–(iv)",
+        "sourceReasonReference": "The original has (i) whether work is done on the coffee, (ii) whether coffee internal energy increases, (iii) whether its temperature rises and (iv) whether it receives outside heat. A digital or solved edition that drops a subpart or equates mechanical work with exterior heat is incomplete. The vessel is only approximately adiabatic and not all shaking work becomes coffee internal energy; a small rise may be below instrument resolution.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.1",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.1",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "internal energy and absolute temperature",
+      "originalPriorReviewVersion": "V243",
+      "originalPriorReviewFile": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Original text p.129 states that temperature is directly proportional to gas-molecule mean kinetic energy and broadly says internal energy follows T, and p.130 says U does not change whenever temperature is constant. The blanket constant-T claim is not universal for real matter and phase changes, as the other original short question 8.2 itself illustrates. Keep the source framing, flag its ideal-gas/domain assumptions explicitly, and avoid deriving U=(3/2)nRT for all gases or all substances.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-02",
+        "authenticPrintedCode": "P-11-C-02",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.2",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.2",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "gas laws",
+      "originalPriorReviewVersion": "V243",
+      "originalPriorReviewFile": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The short source prompt requests the gas laws generally, while the original chapter specifically organizes the topic under three named subsections on pp.134–135: Boyle, Charles and Gay-Lussac. An approved solution should follow these three first rather than import additional named laws as if printed in this section. Include which P,V,T variable is constant and any graph limits, and ensure any optional calculation or extended derivation is separately checked against printed SLO/cognitive demands.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-09",
+        "authenticPrintedCode": "P-11-C-09",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.3",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.3",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "First Law",
+      "originalPriorReviewVersion": "V243",
+      "originalPriorReviewFile": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The source on printed p.135 writes heat supplied to the system and work done by the system; switching mid-solution to work done on the gas flips the work sign. The requested explanation must preserve conservation and correctly distinguish internal-energy change from heat/work transfer. A general open-system energy balance cannot be silently treated as identical to the closed-system formula.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.4",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.4",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "four thermodynamic processes",
+      "originalPriorReviewVersion": "V243",
+      "originalPriorReviewFile": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": "retain process-question subparts (a)–(d) in original order",
+        "sourceReasonReference": "Printed source Question 8.4 lists (a) isothermal, (b) isobaric, (c) adiabatic, (d) isochoric. The chapter's own teaching sequence is isothermal, adiabatic, isochoric, isobaric, so a careless extraction may reorder or omit a question part. The textbook's claim that ΔU=0 for an isothermal step must be scoped to an ideal gas; an isochoric process eliminates only PΔV boundary work; adiabatic does not mean 'necessarily rapid' or 'necessarily reversible.' Official outcome P-11-C-08 is broad, requiring further teacher scrutiny of this four-part coverage.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-08",
+        "authenticPrintedCode": "P-11-C-08",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding + Application",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.5",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.5",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "heat engine",
+      "originalPriorReviewVersion": "V244",
+      "originalPriorReviewFile": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Original textbook pp.140–141 explains Figure 8.14 and writes W=Q1−Q2. A teacher answer must label heat input and heat rejected as positive magnitudes and must not treat W as the net result for any arbitrary noncyclic step, where ΔU may be nonzero. The source's 'every heat engine must have three parts' is a useful idealised schematic; a modern open-system internal-combustion engine should not be represented as literally identical to a closed working-fluid Carnot loop. The claimed historical priority of Carnot as 'first heat engine' is outside the requested physics mechanism and should not be repeated as independently verified history.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-13",
+        "authenticPrintedCode": "P-11-C-13",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.6",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.6",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "Second Law",
+      "originalPriorReviewVersion": "V244",
+      "originalPriorReviewFile": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original source printed p.142 labels the statements as Lord Kelvin and Rudolf Clausius and phrases the first as single-reservoir heat fully converted to work while 'no change' remains in the working system. Without the essential cyclic-and-sole-result condition, students may wrongly conclude that no heat can ever be converted completely into work during a finite noncyclic transformation. Clausius likewise does not prohibit refrigerated cold-to-hot transfer when external work supplies a compensating effect. Preserve the publisher question and distinguish these as equivalent formulations of one Second Law rather than two independent principles.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-15",
+        "authenticPrintedCode": "P-11-C-15",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.7",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.7",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "Carnot engine and efficiency",
+      "originalPriorReviewVersion": "V244",
+      "originalPriorReviewFile": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": "independently verify four Carnot steps and references to Figures 8.16–8.17 before a diagram explanation",
+        "sourceReasonReference": "Original pp.143–145 give the four steps, original Figures 8.16 and 8.17, Eq. 8.8 for net cycle work and Eq. 8.9 for Carnot efficiency. The source says broadly 'heat Q is proportional to absolute temperature T' before substituting the temperature ratio; this must be read specifically as a ratio for the reversible heat exchanges of the Carnot cycle, not as universal Q∝T. The printed p.144 'Do You Know?' box distinguishes ideal- versus real-gas internal energy and cannot justify arbitrary real-gas isothermal ΔU=0. The original question requests defining/explaining Carnot's engine and its efficiency relation; an authentic derivation and labelled curve should be explained carefully, but no copied publisher figure or unapproved answer edition may be published. The secondary printed outcome P-11-C-23 is Knowledge while this derived calculation and step explanation can be Application-level.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-16",
+        "authenticPrintedCode": "P-11-C-16",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge + Understanding",
+        "originalObservedQuestionCognitive": "Understanding + Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.9",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.9",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "refrigerator",
+      "originalPriorReviewVersion": "V245",
+      "originalPriorReviewFile": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original textbook pp.145–147 describes a refrigerator as a reversed heat engine, illustrates Figure 8.18 and uses work input together with cold-side heat and hot-side rejected heat. Page 146 then introduces a temperature-based COP immediately after saying heat is proportional to absolute temperature; that proportionality is NOT a general refrigerator law. Temperature ratios can be used only for reversible Carnot heat exchanges, with kelvin temperatures; a real compressor has losses. An eventual response to 'explain working' should prioritize the physically correct heat/work flow rather than copying the generalization as universal. Do not conflate food refrigeration with the room-heating COP of a heat pump.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-17",
+        "authenticPrintedCode": "P-11-C-17",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.10",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.10",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "entropy",
+      "originalPriorReviewVersion": "V245",
+      "originalPriorReviewFile": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Textbook p.147 prints ΔS=ΔQ/T following a reversible-process assumption but risks making the formula look universal. Page 148 explicitly says melting ice releases heat and its entropy decreases, despite the same page's ice-to-water order/disorder figure and the source's worked Example 8.6 on p.149, which correctly gives a positive ΔS for melting. Page 149 further says entropy of the SYSTEM remains constant in all reversible processes, which is false for reversible heat transfer or phase change: it is total entropy generation of system plus surroundings that vanishes for a reversible overall process. Keep the original exercise question but explicitly flag these exact contradictory publisher passages before any teacher answer edition.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-22",
+        "authenticPrintedCode": "P-11-C-22",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.11",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.11",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "entropy and energy degradation",
+      "originalPriorReviewVersion": "V245",
+      "originalPriorReviewFile": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Source p.149 writes that only processes with a nondecreasing system entropy are natural, that for all reversible processes system entropy stays constant, that entropy increases in any irreversible process, and that all heat of a car-engine process was available for work before degradation. These statements are too broad for subsystems, ideal reversibility and real thermal conversion constraints. Clarify the entropy balance of the ISOLATED total and the loss of useful-work potential (exergy), not disappearance of energy. Page 148's arrowed high-disorder-to-low-disorder sketch (Figure 8.20) should be independently checked before use in a student explanation; no publisher figure is copied into this review.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-19",
+        "authenticPrintedCode": "P-11-C-19",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Understanding",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.1",
+      "category": "numerical",
+      "originalPrintedNumber": "8.1",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "balloon ideal-gas mole count",
+      "originalPriorReviewVersion": "V246",
+      "originalPriorReviewFile": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.1"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "A numerical result can be reproduced only after selecting a reference temperature for 'room temperature' and interpreting the stated 180 kPa as absolute. About 293–303 K yields approximately 0.309–0.299 mol and rounds to 0.3 mol at one decimal. Balloon pressure is often reported as gauge pressure outside this exercise; the ideal-gas formula needs absolute pressure. Preserve original radius 10 cm exactly and convert cubic centimetres to cubic metres implicitly by converting radius first.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-03",
+        "authenticPrintedCode": "P-11-C-03",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Application",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.2",
+      "category": "numerical",
+      "originalPrintedNumber": "8.2",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "heat engine between water fixed points",
+      "originalPriorReviewVersion": "V246",
+      "originalPriorReviewFile": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.2"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Temperature difference by itself is insufficient to determine actual efficiency of an arbitrary heat engine. The printed answer is the ideal Carnot upper bound. Both the implicit reversibility condition and the cognitive level matter: using the symbolic ideal-efficiency equation numerically is Application, while the closest official P-11-C-23 outcome is recorded as Knowledge. Keep the source question and printed answer unchanged, but do not promote the result as universal without explicitly stating the model.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.3",
+      "category": "numerical",
+      "originalPrintedNumber": "8.3",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "gas volume change after 1 K increase",
+      "originalPriorReviewVersion": "V246",
+      "originalPriorReviewFile": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.3"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "missing initial numerical T and process/constant-P condition",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The printed source does not give an initial numerical temperature and does not state constant pressure. Its answer of 0.37 m³ appears to assume both constant pressure and approximately 273 K, yet neither condition is present in the question stem. These are two distinct missing inputs/assumptions and cannot be repaired by rounding or by treating 'pressure P' as 'pressure kept at P'. Do not publish a single teacher key or alter the publisher question; seek teacher endorsement of a separately authored, fully specified practice variant.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-09",
+        "authenticPrintedCode": "P-11-C-09",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Understanding",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
+          "version": "V255",
+          "file": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+          "firstPassAlignment": "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED",
+          "printedSlo": "P-11-C-03",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        },
+        {
+          "candidateId": "U08-V262-INDUSTRIAL-CONSTANT-P-IDEAL-GAS-01",
+          "version": "V262",
+          "file": "quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json",
+          "status": "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED",
+          "printedSlo": "P-11-C-03",
+          "cognitive": "Application",
+          "sourceIndependent": true,
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 2,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.4",
+      "category": "numerical",
+      "originalPrintedNumber": "8.4",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "Carnot engine work and stated absorption temperature",
+      "originalPriorReviewVersion": "V247",
+      "originalPriorReviewFile": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.4"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "SOURCE-HELD-NOT-SCORED",
+        "originalPublisherStemStatus": "SOURCE-LEVEL-ASSESSMENT-CONCERN",
+        "originalPublisherStemConcern": "printed low-reservoir heat absorption contradicts heat-engine result",
+        "sourceLevelRepairOrExclusionRequired": true,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Original printed p.153 explicitly says the Carnot engine absorbs 600 J of heat at the low temperature of 400 K, although the high-temperature reservoir is 600 K. Using 600 J as high-side input changes the source meaning and gives 200 J, the publisher answer. In a reversed Carnot refrigerator absorbing 600 J from 400 K, the input work would instead be 300 J. If 600 J were heat rejected to 400 K from an engine, its reversible work would also be 300 J. These are distinct devices and transfers; preserve the publisher conflict rather than relabel the source as correct.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P0-ORIGINAL-SOURCE-HOLD",
+      "independentAlternatives": [
+        {
+          "candidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
+          "version": "V255",
+          "file": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+          "firstPassAlignment": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+          "printedSlo": "P-11-C-23",
+          "observedCognitive": "Application",
+          "independentHumanReviewed": false,
+          "teacherScoredApproved": false,
+          "studentScored": "BLOCKED"
+        }
+      ],
+      "latestAlternativeCount": 1,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.5",
+      "category": "numerical",
+      "originalPrintedNumber": "8.5",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "immersion-heater warming time",
+      "originalPriorReviewVersion": "V247",
+      "originalPriorReviewFile": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": false,
+        "optionalTeachingNote": true,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Original p.153 gives 220 W, 136 g water, initial 23.5 °C, and asks time to bring it to the boiling point while ignoring heat loss. It does not supply the numerical value of specific heat capacity. Assuming ordinary water boils at 100 °C at standard atmospheric pressure gives ΔT=76.5 K; with c=4186 J/(kg K), t≈197.96 s and printed 198 s. With c=4200, t≈198.62 s, a one-second rounded difference. Do not confuse bringing water to its boiling point with vaporizing it, which would require latent heat.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.6",
+      "category": "numerical",
+      "originalPrintedNumber": "8.6",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "Carnot source-temperature adjustment",
+      "originalPriorReviewVersion": "V247",
+      "originalPriorReviewFile": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.6"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The source says 'a heat engine at room temperature' has 50% efficiency and asks the difference between two heat source temperatures after efficiency becomes 70%. It does not numerically define room temperature and does not explicitly name an ideal reversible Carnot engine with a fixed cold reservoir. The Carnot formula η=1−T_C/T_H at the same cold temperature implies ΔT_H=(4/3)T_C, yielding ≈397.33 K if T_C=298 K, consistent with its 397 K printed result. At T_C=300 K the same formula gives 400 K, so the printed answer is assumption-specific, not an unqualified general result.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.7",
+      "category": "numerical",
+      "originalPrintedNumber": "8.7",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "Carnot cycle heat rejection",
+      "originalPriorReviewVersion": "V248",
+      "originalPriorReviewFile": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "The original question explicitly identifies a Carnot engine, names heat absorbed Q at temperature T, and gives a cold reservoir T/3. The reversible Carnot relationship therefore implies Q_C/Q_H=(T/3)/T=1/3, reproducing the publisher's Q/3. Q_C denotes the POSITIVE MAGNITUDE of rejected heat; the signed heat transferred to the working substance on the cold isotherm is −Q/3. A general irreversible heat engine does not obey this exact heat ratio. The printed SLO P-11-C-23 is Knowledge but computing a symbolic heat ratio is an Application task, so teacher mapping remains pending.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-23",
+        "authenticPrintedCode": "P-11-C-23",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Knowledge",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.8",
+      "category": "numerical",
+      "originalPrintedNumber": "8.8",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "freezing and signed entropy change",
+      "originalPriorReviewVersion": "V248",
+      "originalPriorReviewFile": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.8"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": true,
+        "presentationCompletenessRequirement": null,
+        "sourceReasonReference": "Original p.153 supplies 500 J to melt 2 g at 0°C, then asks for the entropy change of 70 g of water at 0°C when it freezes in a refrigerator. This fixes a source-specific latent energy of 250 J/g, which should not be replaced with a standard tabulated fusion value. Freezing reverses melting, so heat Q for the water is negative, −500(70/2)=−17,500 J, and ΔS of the WATER is −17,500/273.15≈−64.07 J/K. The printed −64 J K⁻¹ is consistent after rounding. This does not establish the total refrigerator+room entropy balance; no direct summative entropy-numerical SLO has been authenticated in original V224 Domain C.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": null,
+        "authenticPrintedCode": null,
+        "authenticPrintedAssessment": null,
+        "authenticPrintedCognitive": null,
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "NOT-ESTABLISHED",
+        "directSummativeMissingAtV249": true,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.9",
+      "category": "numerical",
+      "originalPrintedNumber": "8.9",
+      "originalPrintedPages": [
+        153
+      ],
+      "topic": "isobaric work and pressure–volume representation",
+      "originalPriorReviewVersion": "V248",
+      "originalPriorReviewFile": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+      "originalSourceFlags": [
+        "NUM-8.9"
+      ],
+      "ownerOriginalSourceIntegrity": "PRESERVED-UNMODIFIED",
+      "sourceDeskTriage": {
+        "status": "NO-NEW-SOURCE-LEVEL-DEFECT-IDENTIFIED-BY-V249",
+        "originalPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemConcern": null,
+        "sourceLevelRepairOrExclusionRequired": false,
+        "reviewedDeskTriageFromV249": true,
+        "qualifiedHumanScienceCertification": "PENDING",
+        "thisSourceItemApprovedForScoredPublication": false
+      },
+      "qualifications": {
+        "mandatoryTeacherSolutionQualification": true,
+        "optionalTeachingNote": false,
+        "mandatorySummativeOrCognitiveAdjudication": false,
+        "presentationCompletenessRequirement": "retain BOTH (a) numeric work and (b) an independently validated labeled P–V diagram",
+        "sourceReasonReference": "Printed original Numerical 8.9 has TWO explicit subparts: (a) calculate work done BY gas from 1 m³ to 2 m³ at constant atmospheric pressure, and (b) represent the work on a PV diagram. Using 1 atm≈1.013×10⁵ Pa, ΔV=+1 m³, W_by=PΔV=+1.013×10⁵ J matches the printed value. At the more exact 101325 Pa the answer is 101325 J, rounding consistently. A complete marking scheme needs a labeled P–V plot with a rightward horizontal isobar and area below it between the two volumes; a numerical answer alone fails the printed part (b). The pressure/volume model treats the gas expansion as quasistatic against the stated constant ambient pressure.",
+        "humanInstruction": "Do not omit mandatory physics assumptions, subparts, diagram/option continuation or official SLO checks."
+      },
+      "sourceOriginalSloReview": {
+        "originalV249CandidatePrintedSlo": "P-11-C-06",
+        "authenticPrintedCode": "P-11-C-06",
+        "authenticPrintedAssessment": "Summative",
+        "authenticPrintedCognitive": "Application",
+        "originalObservedQuestionCognitive": "Application",
+        "directSummativeMatchAtV249": "PROVISIONAL-CANDIDATE",
+        "directSummativeMissingAtV249": false,
+        "directSourceItemTeacherCertification": "PENDING",
+        "doNotRetrofitNewAlternativeSloToOriginal": true
+      },
+      "teacherQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "independentAlternatives": [],
+      "latestAlternativeCount": 0,
+      "originalAnswerStatus": {
+        "priorV249ApprovedAnswerOrMarkingScheme": false,
+        "teacherScienceDecision": "PENDING",
+        "teacherFrameworkDecision": "PENDING",
+        "originalStudentRelease": "HOLD",
+        "approvedOriginalTeacherKey": "PENDING",
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    }
+  ],
+  "publicationLock": {
+    "sourceOriginalEndExerciseQuestionCount": 50,
+    "heldPublisherItemsCount": 10,
+    "allOriginalsStudentScored": "HOLD",
+    "allIndependentAlternativesStudentScored": "HOLD",
+    "allApprovedAnswerKeysInThisReview": 0,
+    "unit7Unit8CatalogStatus": "planned",
+    "unit7Unit8Assessments": "not-published",
+    "unit7Unit8ScoredQuestionBankCount": 0,
+    "protectedPreviousUnits1Through6MCQs": 2250,
+    "protectedPortalResourceCount": 59,
+    "noStudentFacingRouteChange": true,
+    "noFirebaseOrAuthRoleMutation": true,
+    "noStudentScoresMutation": true,
+    "noOriginalPublisherAnswerChange": true,
+    "noApprovedKeysOrReleasedQuestionImport": true,
+    "noPublisherPageImageCopied": true
+  }
+}
