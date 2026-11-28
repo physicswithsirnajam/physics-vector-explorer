@@ -1,0 +1,158 @@
+{
+  "schema": "psn-nbf-grade11-unit08-independent-numerical83-84-candidates-v255",
+  "version": "V255",
+  "basis": {
+    "originalPdfName": "11 Physics Book(10).pdf",
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalPrintedPages": [
+      153
+    ],
+    "sourceVerification": "Previous original-PDF visual audits V235, V246, V247 and V250; this version derives from their recorded source evidence, not a new original PDF scan",
+    "originalReviewIds": [
+      "numerical:8.3",
+      "numerical:8.4"
+    ],
+    "priorSourceAudits": [
+      "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json"
+    ],
+    "officialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "priorCandidate": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+    "publisherQuestionsPreserved": true
+  },
+  "purpose": "Two newly written, fully specified teacher-review practice numericals addressing original source-holds 8.3 and 8.4; unapproved and not part of student scored question bank.",
+  "candidateCount": 2,
+  "candidates": [
+    {
+      "candidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
+      "originalReviewId": "numerical:8.3",
+      "title": "Ideal-gas volume change at explicitly constant pressure",
+      "stem": "A sealed sample containing 1.00 mol of ideal gas initially occupies 100.0 m³ at 273.15 K. The gas is heated by 1.00 K while its pressure is held constant by a freely moving piston. Determine the increase in its volume in m³, giving your result to two decimal places.",
+      "system": "Fixed 1.00 mol of ideal gas; sealed amount, frictionless movable piston, isobaric process",
+      "given": {
+        "amountMoles": 1,
+        "initialVolumeCubicMetres": 100,
+        "initialAbsoluteTemperatureKelvin": 273.15,
+        "temperatureIncreaseKelvin": 1,
+        "pressureConstant": true
+      },
+      "privateScientificCheck": {
+        "relation": "At fixed ideal-gas amount and constant absolute pressure, V/T=constant; ΔV=V_initial×ΔT/T_initial",
+        "deltaVolumeCubicMetres": 0.36609921288669234,
+        "finalVolumeCubicMetres": 100.3660992128867,
+        "roundedIncreaseCubicMetres": 0.37,
+        "verificationAtAlternativeTemperatureKelvin": 300,
+        "differentConditionalIncreaseAt300Kelvin": 0.3333333333333333,
+        "sanity": "n=1 mol in 100 m³ implies low pressure; ideal-gas limiting model is still mathematically consistent. Not a typical laboratory state.",
+        "sourceDistinction": "Publisher did not state numeric initial T or constant pressure; both are newly provided in this original candidate."
+      },
+      "originalSource": {
+        "page": 153,
+        "publisherPrintedAnswer": "0.37 m³",
+        "preservation": "ORIGINAL_UNCHANGED_AND_BLOCKED",
+        "defect": "Missing numerical initial absolute temperature and explicit constant-pressure path; printed result cannot uniquely follow."
+      },
+      "framework": {
+        "closestQualitativeSlo": "P-11-C-09",
+        "closestQualitativeCognitive": "Understanding",
+        "possibleDirectNumericalSlo": "P-11-C-03",
+        "possibleDirectNumericalCognitive": "Application",
+        "observedItemDemand": "Application",
+        "directOutcomeCertainty": "PENDING: verify whether official ideal gas equation Application code directly covers this isobaric proportional-volume calculation, rather than asserting that a qualitative gas-law outcome authorizes it",
+        "teacherSloApproval": "PENDING"
+      },
+      "review": {
+        "physicsPreliminary": "CONSISTENT",
+        "secondIndependentReviewer": "PENDING",
+        "teacherPhysicsApproval": "PENDING",
+        "teacherFinalSolutionApproval": "PENDING"
+      },
+      "release": {
+        "approvedMarkingScheme": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    },
+    {
+      "candidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
+      "originalReviewId": "numerical:8.4",
+      "title": "Net work by a reversible Carnot heat engine with hot-side heat input",
+      "stem": "An ideal reversible Carnot HEAT ENGINE runs in complete cycles between a hot reservoir at 600 K and a cold reservoir at 400 K. In each cycle, the engine absorbs 600 J of heat FROM THE HOT 600 K RESERVOIR. Determine (a) the net work delivered by the engine per cycle and (b) the heat rejected to the cold reservoir per cycle.",
+      "system": "Cyclic, reversible Carnot heat engine producing positive work; hot-to-cold heat flow",
+      "given": {
+        "hotReservoirKelvin": 600,
+        "coldReservoirKelvin": 400,
+        "heatAbsorbedFromHotJoules": 600,
+        "device": "HEAT ENGINE",
+        "reversible": true,
+        "cyclic": true
+      },
+      "privateScientificCheck": {
+        "efficiency": "η=1−T_C/T_H=1/3",
+        "efficiencyFraction": 0.33333333333333337,
+        "netWorkDeliveredJoules": 200.00000000000003,
+        "heatRejectedToColdJoules": 400,
+        "reversibleRatioCheck": "Q_C/Q_H=T_C/T_H=2/3",
+        "signedHeatConvention": "Q_H=+600 J into engine; Q_C magnitude 400 J rejected, equivalently −400 J as signed system heat; W_by=+200 J",
+        "energyBalance": "600 J in = 200 J net work out + 400 J rejected",
+        "alternateIfSourceActuallyMeans600JRejectedToCold": "A reversible forward engine rejecting 600 J to the 400 K sink delivers 300 J of positive net work, distinct from cold absorption.",
+        "reversedDeviceNote": "A reversed Carnot refrigerator absorbing 600 J at cold 400 K requires +300 J work input; it is not the same heat-engine question.",
+        "sourceDistinction": "Publisher wording says 600 J absorbed at low 400 K; candidate changes the physical scenario explicitly rather than relabelling that original as correct.",
+        "alternateIfSourceActuallyMeans600JRejectedToColdJoules": 300
+      },
+      "originalSource": {
+        "page": 153,
+        "publisherPrintedAnswer": "200 J",
+        "preservation": "ORIGINAL_UNCHANGED_AND_BLOCKED",
+        "defect": "Source incorrectly describes heat absorption from cold reservoir for positive-work heat engine while using hot-side-input calculation."
+      },
+      "framework": {
+        "closestCarnotSlo": "P-11-C-23",
+        "closestCarnotCognitive": "Knowledge",
+        "secondaryCarnotSlo": "P-11-C-16",
+        "secondaryCarnotCognitive": "Knowledge + Understanding",
+        "observedItemDemand": "Application",
+        "directNumericCarnotApplicationSloVerified": false,
+        "directOutcomeCertainty": "HOLD: numerically calculating Carnot efficiency and heat-engine work is Application, beyond the closest printed Knowledge or Knowledge+Understanding outcome. Do not treat First Law energy balance as automatic certification of the full Carnot numerical demand.",
+        "teacherSloApproval": "PENDING"
+      },
+      "review": {
+        "physicsPreliminary": "CONSISTENT",
+        "secondIndependentReviewer": "PENDING",
+        "teacherPhysicsApproval": "PENDING",
+        "teacherFinalSolutionApproval": "PENDING"
+      },
+      "release": {
+        "approvedMarkingScheme": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    }
+  ],
+  "sourcePreservation": {
+    "originalPublisherStemsAndAnswersChanged": false,
+    "original8_3Scored": "BLOCKED",
+    "original8_4Scored": "BLOCKED",
+    "allPriorV249SourceHoldsRemain": true,
+    "candidateDoesNotRetroactivelyRepairPublisher": true
+  },
+  "releaseGate": {
+    "teacherApprovedCandidates": 0,
+    "approvedWorkedSolutionKeys": 0,
+    "studentReleasedCandidates": 0,
+    "secondHumanScienceReview": "PENDING",
+    "teacherSloCognitiveApproval": "PENDING",
+    "teacherAnswerKeyApproval": "PENDING",
+    "ownerScoredRelease": "HOLD",
+    "units7And8AssessmentStatus": "not-published",
+    "units7And8ScoredBankCount": 0,
+    "pinnedUnit1To6McqCount": 2250,
+    "resourceCatalogCount": 59,
+    "firebaseStudentResultsChanged": false,
+    "teacherRolesChanged": false,
+    "studentPagesChanged": false
+  }
+}
