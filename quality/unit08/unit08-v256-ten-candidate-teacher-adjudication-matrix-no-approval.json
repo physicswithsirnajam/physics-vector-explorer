@@ -1,0 +1,499 @@
+{
+  "schema": "psn-nbf-grade11-unit08-ten-candidate-teacher-adjudication-matrix-v256",
+  "version": "V256",
+  "purpose": "Evidence-linked, explicit unapproved teacher decisions for all 10 original source holds and 10 independently authored alternative candidates; no automatic scientific, summative or release approval",
+  "source": {
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalBookPrintedPages": [
+      150,
+      151,
+      153
+    ],
+    "evidenceBasis": "Previously inspected owner-provided original NBF text and official FBISE framework recorded in V224–V255 repository audits; not a fresh source-PDF inspection at V256",
+    "sourceHoldRegister": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "independentCandidateRegister": "quality/unit08/unit08-v255-consolidated-ten-source-hold-candidate-register-no-keys.json",
+    "frameworkManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json"
+  },
+  "counts": {
+    "sourceHeldOriginals": 10,
+    "sourceHeldMcqs": 8,
+    "sourceHeldNumericals": 2,
+    "independentAlternatives": 10,
+    "alignmentClassCounts": {
+      "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO": 2,
+      "DIRECT-PROVISIONAL": 5,
+      "NO-VERIFIED-DIRECT-APPLICATION-SLO": 1,
+      "NO-VERIFIED-DIRECT-SUMMATIVE-SLO": 1,
+      "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED": 1
+    },
+    "independentlyHumanScienceApproved": 0,
+    "teacherSummativeApproved": 0,
+    "teacherKeyApproved": 0,
+    "ownerReleased": 0
+  },
+  "policies": {
+    "independentSecondReviewerRequired": true,
+    "originalPublisherStemsAndAnswersUntouched": true,
+    "originalPublisherProblemNeverSilentlyCorrected": true,
+    "candidateCanBeScientificallyValidYetUnassessable": true,
+    "printedFormativePbaOnlyNeverAutoPromoted": true,
+    "confirmedDirectSummativeMappingRequiredForScoring": true,
+    "printedSloCognitiveDemandCannotBeOverriddenByTopicSimilarity": true,
+    "everyScoredCandidateNeedsTeacherApprovedSolutionAndOwnerRelease": true,
+    "noOriginalOrCandidateAutomaticallyUnlockedByCI": true,
+    "allScoredStudentBankImportsBlocked": true
+  },
+  "items": [
+    {
+      "sourceReviewId": "mcq:2",
+      "category": "mcq",
+      "candidateId": "U08-V251-FL-ADIA-COMPRESSION-01",
+      "candidateVersion": "V251",
+      "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          150
+        ],
+        "topic": "vigorous shaking and thermal-work process",
+        "sourceScienceConcern": "Multiple nonexclusive process labels apply to shaking liquid in a thermos; heat transfer and fixed volume describe different axes.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Verify Q=0, nonzero compression boundary work, ΔU>0; second reviewer must check only one option is true.",
+        "additionalReviewNote": "Candidate explicitly tests First Law sign, not merely the word adiabatic."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-08",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "DIRECT-PROVISIONAL",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "SCIENCE-AND-FRAMEWORK-REVIEW"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:3",
+      "category": "mcq",
+      "candidateId": "U08-V251-FL-ISOBARIC-EXPANSION-02",
+      "candidateVersion": "V251",
+      "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          150
+        ],
+        "topic": "metabolic system process classification",
+        "sourceScienceConcern": "Fasting in Ramadan provides no thermodynamic boundary or state constraint from which one process class follows.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Verify PΔV>0 and ΔU=Q−PΔV with Q into gas; do not imply an unstated numerical value.",
+        "additionalReviewNote": "Constant-pressure gas scenario tests First Law sign and work."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-08",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "DIRECT-PROVISIONAL",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "SCIENCE-AND-FRAMEWORK-REVIEW"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:9",
+      "category": "mcq",
+      "candidateId": "U08-V252-PV-MAX-WORK-01",
+      "candidateVersion": "V252",
+      "candidateFile": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "maximum-work process conditions",
+        "sourceScienceConcern": "Highest work cannot be universally ranked by process name without defining comparable endpoints and permitted paths.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Verify original independent P–V SVG axes, pressure labels and W=PΔV of all three independent isobars.",
+        "additionalReviewNote": "Each expansion shares the same volume interval, not identical pressure endpoints."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-06",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Application",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "DIRECT-PROVISIONAL",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "DIAGRAM-SCIENCE-AND-FRAMEWORK-REVIEW"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "PENDING",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:10",
+      "category": "mcq",
+      "candidateId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "candidateVersion": "V252",
+      "candidateFile": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "refrigerator COP from room and cabinet temperatures",
+        "sourceScienceConcern": "COP=5 with unspecified room temperature and no ideal/reversible condition cannot determine a unique cabinet temperature.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Validate reversible-refrigerator COP_C=TC/(TH−TC), 250 K, and find official direct numerical Application SLO before any graded use.",
+        "additionalReviewNote": "The cited refrigerator outcome covers understanding of a reverse heat engine, not confirmed COP inversion at Application."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-17",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Understanding",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "NO-VERIFIED-DIRECT-APPLICATION-SLO",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "RETAIN-UNSCORED-OR-REDESIGN"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:11",
+      "category": "mcq",
+      "candidateId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+      "candidateVersion": "V253",
+      "candidateFile": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "efficiency change after doubling heat-source temperature",
+        "sourceScienceConcern": "Doubling hot-source temperature alone cannot fix a universal increase factor for heat-engine efficiency.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Validate hot/cold reservoir assumptions and distinguish efficiency ratio 1.5 from percentage-point difference; seek direct Application outcome or Knowledge-level redesign.",
+        "additionalReviewNote": "Carnot efficiency limit is printed Knowledge, while the candidate computes a numerical ratio."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-23",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "RETAIN-UNSCORED-OR-REDESIGN"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:12",
+      "category": "mcq",
+      "candidateId": "U08-V253-THERMODYNAMICS-SCOPE-02",
+      "candidateVersion": "V253",
+      "candidateFile": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "thermodynamics scope versus types of system",
+        "sourceScienceConcern": "Definition-of-thermodynamics stem has four options about transfer/boundary conditions; none defines the field.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Check definition breadth and one defensible choice; confirm an actual printed direct summative thermodynamics-definition SLO before graded use.",
+        "additionalReviewNote": "Unit placement or broad First Law proximity does not establish an assessable definition outcome."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": null,
+        "printedSloAssessment": null,
+        "printedSloCognitive": null,
+        "observedCandidateDemand": "Knowledge",
+        "alignmentClassification": "NO-VERIFIED-DIRECT-SUMMATIVE-SLO",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "UNSCORED-ENRICHMENT-UNLESS-DIRECT-SLO-FOUND"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:14",
+      "category": "mcq",
+      "candidateId": "U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01",
+      "candidateVersion": "V254",
+      "candidateFile": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "isothermal pressure–volume figure and internal energy",
+        "sourceScienceConcern": "Isothermal P–V figure does not alone guarantee zero internal-energy change for arbitrary real substances.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Verify fixed ideal-gas amount, PAVA=PBVB, correct isothermal zero ΔU and positive Q=W_by with visible diagram.",
+        "additionalReviewNote": "Secondary diagram SLO P-11-C-10 is Application, but full item mapping remains provisional."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-08",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "DIRECT-PROVISIONAL",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "DIAGRAM-SCIENCE-AND-FRAMEWORK-REVIEW"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "PENDING",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "mcq:15",
+      "category": "mcq",
+      "candidateId": "U08-V254-FIRST-LAW-PATH-INDEPENDENT-DELTA-U-02",
+      "candidateVersion": "V254",
+      "candidateFile": "quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json",
+      "originalPublisher": {
+        "printedPages": [
+          151
+        ],
+        "topic": "internal energy as a path-independent state property",
+        "sourceScienceConcern": "Two original response choices may be endpoint/state-like (kinetic energy and gravitational potential energy), undermining a unique analogy to U.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Independently assess endpoint state-function ΔU versus path-dependent Q, W and maximum intermediate temperature.",
+        "additionalReviewNote": "Do not use original kinetic/gravitational potential energy distractors; the new candidate is different."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-08",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge + Understanding + Application",
+        "observedCandidateDemand": "Understanding",
+        "alignmentClassification": "DIRECT-PROVISIONAL",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "SCIENCE-AND-FRAMEWORK-REVIEW"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "numerical:8.3",
+      "category": "numerical",
+      "candidateId": "U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01",
+      "candidateVersion": "V255",
+      "candidateFile": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+      "originalPublisher": {
+        "printedPages": [
+          153
+        ],
+        "topic": "gas volume change after 1 K increase",
+        "sourceScienceConcern": "Original source omits numeric initial T and does not specify constant pressure, while printing ΔV=0.37 m³.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Confirm constant pressure and numeric Ti=273.15 K, 0.366099 m³→0.37 m³; assess whether derived volume-ratio calculation directly tests P-11-C-03.",
+        "additionalReviewNote": "P-11-C-09 is qualitative Understanding only; the unusual one-mole/100 m³ scale is an optional realism note."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-03",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Application",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "POSSIBLE-DIRECT-MATCH-NOT-ESTABLISHED",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "VERIFY-DIRECT-APPLICATION-SLO"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    },
+    {
+      "sourceReviewId": "numerical:8.4",
+      "category": "numerical",
+      "candidateId": "U08-V255-CARNOT-HOT-HEAT-CYCLE-02",
+      "candidateVersion": "V255",
+      "candidateFile": "quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json",
+      "originalPublisher": {
+        "printedPages": [
+          153
+        ],
+        "topic": "Carnot engine work and stated absorption temperature",
+        "sourceScienceConcern": "Original calls heat input 600 J at cold 400 K yet uses the 200 J work result appropriate to heat absorbed from hot 600 K.",
+        "preservedUnchanged": true,
+        "scoredEligibility": "BLOCKED"
+      },
+      "provisionalCandidate": {
+        "firstPassScientificStatus": "PRELIMINARY-ONLY",
+        "modelOrReasoningReviewPrompt": "Confirm hot-source 600 J input, η=1/3, net work +200 J, rejected heat 400 J; distinguish cold-side source text and reverse refrigerator.",
+        "additionalReviewNote": "Supplementary P-11-C-16 is Knowledge + Understanding, not direct certification of Carnot numeric Application."
+      },
+      "assessment": {
+        "primaryContextOrProvisionalSlo": "P-11-C-23",
+        "printedSloAssessment": "Summative",
+        "printedSloCognitive": "Knowledge",
+        "observedCandidateDemand": "Application",
+        "alignmentClassification": "COGNITIVE-MISMATCH-NO-VERIFIED-DIRECT-APPLICATION-SLO",
+        "directItemLevelSummativeCertification": false,
+        "teacherNextStep": "RETAIN-UNSCORED-OR-REDESIGN"
+      },
+      "decisions": {
+        "independentSecondHumanReview": "PENDING",
+        "scientificTeacherApproval": "PENDING",
+        "diagramAccessibilityApproval": "NOT-APPLICABLE",
+        "officialSloCognitiveTeacherApproval": "PENDING",
+        "teacherAnswerKeyOrWorkedSolutionApproval": "PENDING",
+        "ownerScoredReleaseApproval": "HOLD"
+      },
+      "release": {
+        "sourceAsPrintedScored": "BLOCKED",
+        "candidateScored": "BLOCKED",
+        "candidateUnscoredPublished": false,
+        "bankImport": false
+      }
+    }
+  ],
+  "releaseGate": {
+    "unit8ScoredBankCount": 0,
+    "unit7ScoredBankCount": 0,
+    "unit7And8AssessmentStatus": "not-published",
+    "priorPinnedGrade11Unit1To6Mcqs": 2250,
+    "catalogueResources": 59,
+    "studentPagesChanged": false,
+    "studentResultsChanged": false,
+    "firebaseOrTeacherRolesChanged": false,
+    "teacherOwnerAuthorization": "HOLD"
+  }
+}
