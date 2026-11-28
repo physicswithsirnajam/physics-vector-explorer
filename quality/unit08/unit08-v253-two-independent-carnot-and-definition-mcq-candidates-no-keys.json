@@ -1,0 +1,197 @@
+{
+  "schema": "psn-nbf-grade11-unit08-carnot-and-thermodynamics-mcq-candidates-v253",
+  "version": "V253",
+  "basis": {
+    "sourcePdf": "11 Physics Book(10).pdf",
+    "originalSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalPrintedPagesVisuallyReinspected": [
+      151
+    ],
+    "originalQuestionIds": [
+      "MCQ 11",
+      "MCQ 12"
+    ],
+    "originalPublisherTextRetainedInSource": true,
+    "frameworkOriginalPagesDirectlyReinspected": [
+      13,
+      14
+    ],
+    "frameworkSource": "11_Physics_HSSC_I_model_paper_50_percent(10).pdf",
+    "parentHolds": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "parentFiftyItemLedger": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "verifiedPrintedSloInventory": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "predecessorCandidateReview": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json"
+  },
+  "purpose": "New independent MCQ 11 and 12 candidate drafts for teacher and second-reviewer QC, without published approved solutions or scored-bank imports",
+  "candidateCount": 2,
+  "candidates": [
+    {
+      "candidateId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+      "replacesOriginalReviewId": "mcq:11",
+      "originalSource": {
+        "printedPage": 151,
+        "priorSourceIssue": "The original asks for a general efficiency increase when only hot-source temperature is doubled, without the initial absolute temperatures or a fixed cold sink.",
+        "preserveOriginal": "UNCHANGED; DISCUSSION-ONLY",
+        "publisherStemOrOptionsCopied": false
+      },
+      "title": "Change in efficiency of one ideal reversible Carnot engine",
+      "stem": "An ideal reversible Carnot heat engine initially operates between a hot reservoir at 600 K and a cold reservoir at 300 K. The hot-reservoir temperature is doubled to 1200 K while the cold reservoir remains at 300 K. What is the ratio of the new efficiency to the initial efficiency, η_new / η_initial?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.25"
+        },
+        {
+          "label": "B",
+          "text": "1.50"
+        },
+        {
+          "label": "C",
+          "text": "2.00"
+        },
+        {
+          "label": "D",
+          "text": "3.00"
+        }
+      ],
+      "physicalModel": {
+        "model": "ideal reversible Carnot heat engine",
+        "conditions": [
+          "T_H,initial=600 K",
+          "T_C=300 K",
+          "T_C remains fixed",
+          "T_H,new=1200 K",
+          "temperatures are absolute kelvin"
+        ],
+        "equation": "η_C=1−T_C/T_H",
+        "initialEfficiency": 0.5,
+        "newEfficiency": 0.75,
+        "ratioNewToInitial": 1.5,
+        "sourceIssueResolved": "The ratio depends on the initial hot and cold temperatures and the unchanged sink. Those values are explicitly supplied here; no universal efficiency multiplier is claimed.",
+        "limitations": "Applies to an ideal reversible Carnot engine only, not arbitrary real engines; ratio is not the percentage-point efficiency increase."
+      },
+      "candidateAssessment": {
+        "closestPrintedSlo": "P-11-C-23",
+        "closestPrintedDescription": "Carnot efficiency limit at reservoir temperatures",
+        "closestPrintedAssessment": "Summative",
+        "closestPrintedCognitive": "Knowledge",
+        "secondaryContextSlo": "P-11-C-16",
+        "secondaryContextCognitive": "Knowledge + Understanding",
+        "observedItemDemand": "Application",
+        "directApplicationSloEstablished": false,
+        "recommendation": "REVIEW-ONLY; requires direct item-level summative cognitive authorization or redesign to a Knowledge outcome before scored use",
+        "teacherFrameworkReview": "PENDING"
+      },
+      "independentReview": {
+        "modelAndSignConvention": "PRELIMINARY-CHECKED",
+        "numericUniqueness": "PRELIMINARY-CHECKED",
+        "fourDistinctOptions": true,
+        "independentlyAuthored": true,
+        "independentSecondReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "correctOptionOrApprovedKeyIncluded": false,
+        "teacherApproved": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    },
+    {
+      "candidateId": "U08-V253-THERMODYNAMICS-SCOPE-02",
+      "replacesOriginalReviewId": "mcq:12",
+      "originalSource": {
+        "printedPage": 151,
+        "priorSourceIssue": "The original asks what thermodynamics studies but gives options describing transfer restrictions and system boundaries, with no scientifically valid definition.",
+        "preserveOriginal": "UNCHANGED; DISCUSSION-ONLY",
+        "publisherStemOrOptionsCopied": false
+      },
+      "title": "Scope of thermodynamics",
+      "stem": "Which statement most accurately describes thermodynamics as a branch of physics?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It studies how heat, work and internal energy relate to the states and changes of macroscopic systems."
+        },
+        {
+          "label": "B",
+          "text": "It studies only heat flow between bodies; work and internal energy are outside its scope."
+        },
+        {
+          "label": "C",
+          "text": "It applies only to ideal gases and excludes liquids, solids and engines."
+        },
+        {
+          "label": "D",
+          "text": "It studies only physical processes in which temperature or pressure remains constant."
+        }
+      ],
+      "conceptualModel": {
+        "correctScientificScope": "Energy, heat, work, equilibrium and macroscopic system states and changes.",
+        "distractorChecks": [
+          {
+            "theme": "heat-only restriction",
+            "reason": "Thermodynamics also treats work and internal-energy changes."
+          },
+          {
+            "theme": "ideal-gas-only restriction",
+            "reason": "Thermodynamics applies to solids, liquids, gases and engines."
+          },
+          {
+            "theme": "constant-property-only restriction",
+            "reason": "Thermodynamic processes may change both pressure and temperature."
+          }
+        ],
+        "sourceIssueResolved": "All new options now address the requested subject definition, and just one describes the general scope of thermodynamics.",
+        "originalOptionsReused": false
+      },
+      "candidateAssessment": {
+        "verifiedDirectPrintedSummativeSlo": null,
+        "closestSourceLocation": "Unit 8 thermodynamics introduction, not a substitute for official assessable SLO evidence",
+        "observedItemDemand": "Knowledge",
+        "directSummativeSloEstablished": false,
+        "recommendation": "UNSCORED-ENRICHMENT-ONLY pending identification of authentic official summative definition outcome; do not map to P-11-C-08 or other related outcome merely by topic",
+        "teacherFrameworkReview": "PENDING"
+      },
+      "independentReview": {
+        "conceptualUniqueness": "PRELIMINARY-CHECKED",
+        "fourDistinctOptions": true,
+        "independentlyAuthored": true,
+        "independentSecondReviewer": "PENDING",
+        "teacherScienceApproval": "PENDING",
+        "teacherAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "correctOptionOrApprovedKeyIncluded": false,
+        "teacherApproved": false,
+        "studentRelease": "HOLD",
+        "testBuilderImport": false,
+        "ownerApproval": "PENDING"
+      }
+    }
+  ],
+  "academicIssue": "The Carnot-ratio candidate has valid conditional physics but Application demand exceeds P-11-C-23's printed Knowledge; the thermodynamics-definition candidate lacks a directly authenticated summative outcome. Do not classify either as ready for graded use.",
+  "originalSourceHolds": [
+    "mcq:11",
+    "mcq:12"
+  ],
+  "originalSourceStatus": "BOTH ORIGINALS RETAINED AND BLOCKED AS-SCORED",
+  "releaseGate": {
+    "candidateApprovedKeys": 0,
+    "approvedCandidates": 0,
+    "studentReleasedCandidates": 0,
+    "originalMcq11And12Blocked": true,
+    "previousSourceHoldsRemainBlocked": true,
+    "unit7And8ScoredQuestionCount": 0,
+    "unit7And8AssessmentStatus": "not-published",
+    "pinnedUnits1To6McqCount": 2250,
+    "catalogResourcesCount": 59,
+    "originalPublisherQuestionsCopied": false,
+    "answerLettersOrTeacherKeysApproved": false,
+    "teacherScienceReview": "PENDING",
+    "teacherSloCognitiveApproval": "PENDING",
+    "ownerRelease": "HOLD"
+  }
+}
