@@ -145,7 +145,7 @@ assert.equal(sp.independentPathExample[0].deltaInternalEnergyJ,sp.independentPat
 assert.notEqual(sp.independentPathExample[0].heatIntoSystemJ,sp.independentPathExample[1].heatIntoSystemJ);
 assert.notEqual(sp.independentPathExample[0].workBySystemJ,sp.independentPathExample[1].workBySystemJ);
 
-for(const term of ['original MCQs 14 and 15','P-11-C-08','P-11-C-10','277,259','2,250','59','PENDING','NOT-PUBLISHED','state property']){
+for(const term of ['original MCQs 14 and 15','P-11-C-08','P-11-C-10','277{,}259','2,250','59','PENDING','NOT-PUBLISHED','state property']){
  assert.ok(guide.toLowerCase().includes(term.toLowerCase()),'Teacher guide missing '+term);
 }
 const gate=d.releaseGate;
