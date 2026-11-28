@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const d=json('quality/unit08/unit08-v258-pv-diagram-geometry-accessibility-review.json');
 const guide=read('quality/unit08/unit08-v258-pv-diagrams-teacher-audit.md');
-const html=read('quality/unit08/unit08-v258-pv-diagram-teacher-preview.html');
+const html=read('quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template');
 const v257=json('quality/unit08/unit08-v257-five-direct-provisional-mcq-second-review-evidence-no-keys.json');
 const v256=json('quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json');
 const v250=json('quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json');
@@ -33,7 +33,7 @@ assert.equal(d.scope.mobileBrowserKeyboardAndScreenreaderInspection,'PENDING-HUM
 assert.equal(d.scope.imagesPublishedToStudents,false);
 assert.equal(d.findings.length,2);
 assert.deepEqual(d.findings.map(f=>f.sourceReviewId),['mcq:9','mcq:14']);
-assert.equal(d.preview.teacherOnlyHtml,'quality/unit08/unit08-v258-pv-diagram-teacher-preview.html');
+assert.equal(d.preview.teacherOnlyHtml,'quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template');
 assert.deepEqual(d.preview.screenshotArtifactWidths,[360,390,960,1280]);
 assert.equal(d.preview.actualScreenReaderTesting,'PENDING-HUMAN');
 assert.equal(d.preview.actualBrowserViewportTesting,'PENDING-HUMAN');
