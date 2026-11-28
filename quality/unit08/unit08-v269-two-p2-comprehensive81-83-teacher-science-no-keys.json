@@ -1,0 +1,237 @@
+{
+  "schema": "psn-grade11-unit08-v269-two-p2-comprehensive81-83-teacher-explanations-no-keys",
+  "version": "V269",
+  "purpose": "Original Comprehensive8.1/8.3 scientifically qualified teacher-only explanations with source and official SLO references, not final marked answers.",
+  "provenance": {
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalNbfExercisePage": 152,
+    "originalTopicDiscussionPages": [
+      129,
+      130,
+      135,
+      136,
+      139,
+      140
+    ],
+    "originalSourceReview": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+    "allFiftyOriginalAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "allFiftyOriginalPriority": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticPrintedSlo": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousP2DraftBatch": "quality/unit08/unit08-v268-two-p2-original-shorts-firstlaw-friction-no-approved-answers.json",
+    "originalSourcePdfReopenedForV269": false,
+    "independentSignedTeacherEvidence": false
+  },
+  "counts": {
+    "originalQuestionsInBatch": 2,
+    "originalIds": [
+      "comprehensive:8.1",
+      "comprehensive:8.3"
+    ],
+    "previouslyPreparedP2OriginalIds": [
+      "short:8.3",
+      "short:8.4",
+      "short:8.6",
+      "short:8.11"
+    ],
+    "cumulativeP2Drafted": 6,
+    "originalP2Pool": 11,
+    "remainingP2Undrafted": 5,
+    "originalSourceHeld": 10,
+    "independentAlternativeDraftsUnapproved": 14,
+    "originalTeacherKeysApproved": 0,
+    "originalHumanScienceCertifications": 0
+  },
+  "items": [
+    {
+      "id": "comprehensive:8.1",
+      "originalCategory": "comprehensive",
+      "originalQuestionNumber": "8.1",
+      "originalExercisePrintedPages": [
+        152
+      ],
+      "originalChapterReviewPages": [
+        129,
+        130
+      ],
+      "originalTopic": "internal energy and absolute temperature",
+      "priorPublisherReview": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "priorPublisherReviewVersion": "V243",
+      "v264Priority": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "sourceTriage": {
+        "originalStemNotRewritten": true,
+        "originalNbfPdfFreshlyReinspected": false,
+        "originalSourceQuestionNotCopied": true,
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "compulsoryPublisherSourceRepair": false,
+        "compulsoryTeacherScienceQualification": true,
+        "compulsorySloCognitiveAdjudication": false,
+        "originalScientificReason": "Original text p.129 states that temperature is directly proportional to gas-molecule mean kinetic energy and broadly says internal energy follows T, and p.130 says U does not change whenever temperature is constant. The blanket constant-T claim is not universal for real matter and phase changes, as the other original short question 8.2 itself illustrates. Keep the source framing, flag its ideal-gas/domain assumptions explicitly, and avoid deriving U=(3/2)nRT for all gases or all substances.",
+        "exactOriginalStemAndSubpartsHumanVerification": "PENDING"
+      },
+      "printedSloProvisional": {
+        "printedCode": "P-11-C-02",
+        "description": "Temperature and internal energy",
+        "assessment": "Summative",
+        "officialCognitive": "Understanding",
+        "observedItemCognitive": "Understanding",
+        "printedFrameworkPdfPage": 12,
+        "independentTeacherDirectSloApproval": "PENDING"
+      },
+      "teacherScienceDraft": {
+        "central": "Internal energy U is a state function consisting of microscopic random kinetic and interaction-potential contributions. At equilibrium, absolute temperature determines mean translational kinetic energy in a classical ideal gas. For a fixed amount of ideal gas U depends on T alone; for arbitrary real matter, phase changes and interacting particles, temperature alone need not determine U.",
+        "steps": [
+          "Identify the original question's scope: absolute temperature and internal energy. A thermodynamic state and model assumptions must be specified before asserting any proportionality.",
+          "Explain microscopic particle random kinetic and intermolecular potential contributions to U. Translational mean kinetic energy is (3/2)k_B T at thermal equilibrium under the classical ideal-gas model.",
+          "For a fixed sample of monatomic ideal gas with translational degrees of freedom only, U_mono=(3/2)N k_B T=(3/2)nRT; this does not cover all diatomic and polyatomic cases.",
+          "For any ideal gas of fixed composition U is a function of T; for constant molar heat capacity, ΔU=nC_V,mΔT, but C_V,m is not necessarily constant with T.",
+          "During melting or boiling, absorbed latent heat can increase interaction-potential contribution to U while the bulk temperature remains constant; a real gas may have U depending on volume as well as T.",
+          "Check exact printed comprehensive question and any requested subparts, making a teacher explanation of Understanding demand rather than imposing unprinted mathematical derivations."
+        ],
+        "equations": [
+          "〈K_trans〉 = (3/2) k_B T (classical equilibrium molecular translational contribution)",
+          "U_mono,ideal = (3/2)N k_B T = (3/2)nRT (monatomic classical ideal gas only)",
+          "ΔU_ideal = n ∫(T_i to T_f) C_V,m(T) dT (fixed composition ideal gas)",
+          "For C_V,m constant in the temperature interval: ΔU = nC_V,m(T_f−T_i)"
+        ],
+        "caution": [
+          "Do not universally say U is proportional to T for all substances or all ideal gases when heat capacity changes with temperature.",
+          "Do not claim that constant temperature implies ΔU=0 during real phase changes.",
+          "Do not give the monatomic-only formula U=(3/2)nRT as a universal polyatomic or real-matter internal energy formula.",
+          "Kelvin, not Celsius, is the absolute temperature scale used in translational kinetic proportionality.",
+          "Avoid folding whole-system center-of-mass motion or external gravitational potential into microscopic internal energy.",
+          "Contextual P-11-C-12 is not an automatic human-approved substitute for original printed SLO P-11-C-02."
+        ],
+        "independentConceptualIllustration": "For the same fixed classical monatomic ideal gas, doubling kelvin temperature doubles U in the stated idealized model; it does not imply universal proportional U(T) across phase changes.",
+        "optionalContextSlo": "P-11-C-12",
+        "sourceOriginalNumbersInvented": false,
+        "approvedResponseOrMarkAllocation": null
+      },
+      "independentHumanReviews": {
+        "exactOriginalPublisherPrompt": "PENDING",
+        "correctScienceAndModelAssumptions": "PENDING",
+        "compulsoryAnswerCaveats": "PENDING",
+        "officialFBISESummativeSloCognitive": "PENDING",
+        "sourceFaithfulRubricExplanationAndMarks": "PENDING",
+        "reviewer": null,
+        "reviewedDate": null,
+        "reviewEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredRelease": "HOLD"
+      },
+      "publication": {
+        "approvedTeacherResponse": false,
+        "publishedTeacherKey": false,
+        "publishedStudentScoreItem": false,
+        "bankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.3",
+      "originalCategory": "comprehensive",
+      "originalQuestionNumber": "8.3",
+      "originalExercisePrintedPages": [
+        152
+      ],
+      "originalChapterReviewPages": [
+        135,
+        136,
+        139,
+        140
+      ],
+      "originalTopic": "First Law",
+      "priorPublisherReview": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "priorPublisherReviewVersion": "V243",
+      "v264Priority": "P2-TEACHER-SCIENCE-OR-PRESENTATION",
+      "sourceTriage": {
+        "originalStemNotRewritten": true,
+        "originalNbfPdfFreshlyReinspected": false,
+        "originalSourceQuestionNotCopied": true,
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "compulsoryPublisherSourceRepair": false,
+        "compulsoryTeacherScienceQualification": true,
+        "compulsorySloCognitiveAdjudication": false,
+        "originalScientificReason": "The source on printed p.135 writes heat supplied to the system and work done by the system; switching mid-solution to work done on the gas flips the work sign. The requested explanation must preserve conservation and correctly distinguish internal-energy change from heat/work transfer. A general open-system energy balance cannot be silently treated as identical to the closed-system formula.",
+        "exactOriginalStemAndSubpartsHumanVerification": "PENDING"
+      },
+      "printedSloProvisional": {
+        "printedCode": "P-11-C-08",
+        "description": "First law Q, delta U and work sign usage",
+        "assessment": "Summative",
+        "officialCognitive": "Knowledge + Understanding + Application",
+        "observedItemCognitive": "Understanding",
+        "printedFrameworkPdfPage": 13,
+        "independentTeacherDirectSloApproval": "PENDING"
+      },
+      "teacherScienceDraft": {
+        "central": "For a simple CLOSED thermodynamic system with negligible changes in bulk kinetic and potential energy, the First Law is ΔU=Q_in−W_by, when Q_in>0 is heat entering and W_by>0 is work done BY the system. Equivalently ΔU=Q_in+W_on for W_on=−W_by. Internal energy U is a state property; heat and work are boundary energy transfers, depending on the path.",
+        "steps": [
+          "First identify a closed boundary, initial/final equilibrium states, heat transfer direction and mechanical/electrical work pathways; do not apply the closed-system formula to an open mass-flow device without additional flow-energy terms.",
+          "Define the sign convention explicitly: positive Q_in goes into the system and positive W_by leaves as energy transferred by the system doing work.",
+          "From conservation of energy use Q_in=ΔU+W_by and ΔU=Q_in−W_by. For a work-ON convention instead, W_on=−W_by and ΔU=Q_in+W_on.",
+          "Differentiate state function U and process-dependent Q and W: the same ΔU can result from different heat/work combinations, and these transfers cannot be separately stored as 'heat contents' or 'work contents'.",
+          "For an adiabatic closed path Q_in=0 and ΔU=−W_by; external compression may raise U by positive work ON the gas.",
+          "For an isochoric rigid boundary ΔV=0, only pressure-volume boundary work vanishes; electrical or shaft work is not eliminated automatically.",
+          "For a fixed ideal gas isothermal path ΔU=0 under the ideal-gas U(T) model and Q_in=W_by in the simple closed system; do not extend this rule to melting or vaporizing real matter.",
+          "Check the actual textbook's required explanation/derivation and sign notation on printed pages before assigning any final marking scheme or extended cognitive demand."
+        ],
+        "equations": [
+          "ΔU = Q_in − W_by (simple closed system with stated energy assumptions)",
+          "Q_in = ΔU + W_by",
+          "W_on = −W_by; ΔU = Q_in + W_on",
+          "Adiabatic: Q_in = 0 ⇒ ΔU = −W_by",
+          "Isochoric: ΔV=0 ⇒ W_by,PV=0, but non-PV work may remain",
+          "Isothermal fixed ideal gas: ΔU=0 ⇒ Q_in=W_by"
+        ],
+        "caution": [
+          "Do not swap work by the gas and work on the gas without reversing sign.",
+          "Do not treat heat and work as state functions, or internal energy as stored heat.",
+          "A closed-system energy relation cannot be imported unchanged to open mass-transfer devices.",
+          "An adiabatic boundary has no heat transfer but may permit work; it does not require constant temperature.",
+          "A rigid boundary removes boundary P-dV work but not necessarily electrical or shaft work.",
+          "For a real phase change, isothermal does not automatically imply zero ΔU.",
+          "The First Law expresses conservation but does not independently establish the Second Law's natural process direction."
+        ],
+        "independentConceptualIllustration": "For an arbitrary positive symbolic energy E, a heated rigid vessel Q_in=E,W_by=0 and an insulated compression Q_in=0,W_by=−E both give ΔU=+E; they need not share identical complete final states.",
+        "optionalContextSlo": "P-11-C-11",
+        "sourceOriginalNumbersInvented": false,
+        "approvedResponseOrMarkAllocation": null
+      },
+      "independentHumanReviews": {
+        "exactOriginalPublisherPrompt": "PENDING",
+        "correctScienceAndModelAssumptions": "PENDING",
+        "compulsoryAnswerCaveats": "PENDING",
+        "officialFBISESummativeSloCognitive": "PENDING",
+        "sourceFaithfulRubricExplanationAndMarks": "PENDING",
+        "reviewer": null,
+        "reviewedDate": null,
+        "reviewEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredRelease": "HOLD"
+      },
+      "publication": {
+        "approvedTeacherResponse": false,
+        "publishedTeacherKey": false,
+        "publishedStudentScoreItem": false,
+        "bankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "reviewWorksheet": "quality/unit08/unit08-v269-two-p2-comprehensive-human-review.csv",
+  "release": {
+    "allOriginalFiftyScoredHeld": true,
+    "originalPublisherTextUnchanged": true,
+    "noApprovedAnswerKeysOrMarkingScheme": true,
+    "noQuestionBankImport": true,
+    "noStudentUiOrNavigationChange": true,
+    "noFirebaseAuthOrRoleChanges": true,
+    "noStudentScoreChanges": true,
+    "unit7And8Status": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8BankCount": 0,
+    "protectedPinnedUnit1To6Mcqs": 2250,
+    "protectedCatalogResources": 59,
+    "ownerRelease": "HOLD"
+  }
+}
