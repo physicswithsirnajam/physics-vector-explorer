@@ -1,0 +1,159 @@
+{
+  "schema": "psn-grade11-unit08-v259-mcq09-proposed-axis-zero-correction",
+  "version": "V259",
+  "status": "PROPOSED-NOT-HUMAN-APPROVED",
+  "basis": {
+    "sourceOriginalAudit": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "candidate": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+    "sourceDiagram": "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg",
+    "precedingGeometryAudit": "quality/unit08/unit08-v258-pv-diagram-geometry-accessibility-review.json",
+    "precedingTeacherEvidence": "quality/unit08/unit08-v257-five-direct-provisional-mcq-second-review-evidence-no-keys.json",
+    "originalPdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "ownerOriginalPublisherImageNeverCopied": true,
+    "newCorrectedVariant": "quality/unit08/figures/unit08-v259-proposed-corrected-three-isobaric-paths-review.svg"
+  },
+  "scope": {
+    "originalSourceReviewId": "mcq:9",
+    "candidateId": "U08-V252-PV-MAX-WORK-01",
+    "independentlyAuthoredOriginalPreserved": true,
+    "originalSVGUnmodified": true,
+    "publisherOriginalUnmodified": true,
+    "studentReferenceNotRepointed": true,
+    "noTeacherKeyOrScoredBankChange": true
+  },
+  "issue": {
+    "classification": "COMPULSORY-GEOMETRY-CORRECTION-BEFORE-STUDENT-DIAGRAM-APPROVAL",
+    "originalAxisZeroSvgPixelX": 130,
+    "originalXTickPositions": {
+      "v1": 340,
+      "v2": 540,
+      "v3": 740
+    },
+    "xPixelsPerCubicMetre": 200,
+    "impliedCorrectAxisZeroX": 140,
+    "previousDiscrepancyPixels": 10,
+    "correctedAxisZeroSvgPixelX": 140,
+    "correctedDiscrepancyPixels": 0,
+    "affectedElements": [
+      "horizontal axis starting x",
+      "vertical axis x",
+      "three left ends of horizontal pressure guide lines",
+      "three left y-axis pressure tick marks",
+      "zero label x position"
+    ],
+    "unchangedData": [
+      "volume ticks 1/2/3 m³ at x 340/540/740",
+      "three independent isobaric path positions",
+      "three constant pressure levels",
+      "all work magnitudes",
+      "rightward expansion arrows",
+      "axis and path title/desc semantics; wording updated to identify V259 variant"
+    ]
+  },
+  "candidateGraph": {
+    "widthPx": 960,
+    "heightPx": 560,
+    "volumeAxis": {
+      "zeroX": 140,
+      "ticksPixels": {
+        "v1": 340,
+        "v2": 540,
+        "v3": 740
+      },
+      "pixelsPerCubicMetre": 200
+    },
+    "pressureAxis": {
+      "zeroY": 440,
+      "ticksY": {
+        "p100000": 350,
+        "p200000": 260,
+        "p300000": 170
+      },
+      "paPer90Pixels": 100000
+    },
+    "paths": [
+      {
+        "label": "I",
+        "pressurePa": 100000,
+        "startX": 340,
+        "endX": 740,
+        "y": 350,
+        "volumeStartCubicMetres": 1,
+        "volumeEndCubicMetres": 3,
+        "workByGasJoules": 200000
+      },
+      {
+        "label": "II",
+        "pressurePa": 200000,
+        "startX": 340,
+        "endX": 740,
+        "y": 260,
+        "volumeStartCubicMetres": 1,
+        "volumeEndCubicMetres": 3,
+        "workByGasJoules": 400000
+      },
+      {
+        "label": "III",
+        "pressurePa": 300000,
+        "startX": 340,
+        "endX": 740,
+        "y": 170,
+        "volumeStartCubicMetres": 1,
+        "volumeEndCubicMetres": 3,
+        "workByGasJoules": 600000
+      }
+    ],
+    "formula": "W_by=PΔV for separate quasistatic constant-pressure expansion paths; ΔV=2 m³",
+    "acceptableScientificInterpretation": "Distinct gas samples/path experiments at different constant pressures, each covering same volume interval; their full thermodynamic states need not have common pressure endpoints.",
+    "candidatesPrintedSlo": "P-11-C-06",
+    "printedSloType": "Summative",
+    "printedCognitive": "Application",
+    "directTeacherSloAuthorization": "PENDING"
+  },
+  "accessibility": {
+    "originalAndProposedTitlesDistinct": true,
+    "inlineSvgTitleAndDesc": true,
+    "altTextAndTableInOfflinePreview": true,
+    "htmlTemplate": "quality/unit08/unit08-v259-mcq09-before-after-teacher-preview.html.template",
+    "nativeWidthScrollWithoutReducingLabels": true,
+    "screenshotWidthsPx": [
+      360,
+      390,
+      960,
+      1280
+    ],
+    "visualComparisonRasterCount": 8,
+    "reviewArtifactName": "grade11-unit08-v259-mcq09-axis-comparison",
+    "method": "CI makes offline before-vs-proposed raster screenshots and 960px-pannable SVG viewer; screenshots are evidence, not a completed human visual inspection",
+    "screenReaderVerification": "PENDING-HUMAN",
+    "mobileTouchKeyboardVerification": "PENDING-HUMAN",
+    "projectorLabelOverlapVerification": "PENDING-HUMAN",
+    "zeroTickWorkAreaHumanCheck": "PENDING-HUMAN",
+    "figureIsNotPublicAndNotScored": true
+  },
+  "decisions": {
+    "proposedGeometryRepairMachineChecked": true,
+    "originalAuthoritativeV252FigureMaintained": true,
+    "independentHumanGraphicReview": "PENDING",
+    "teacherPhysicsReview": "PENDING",
+    "teacherDiagramLegibilityAndAccessibility": "PENDING",
+    "officialSloAndCognitiveMapping": "PENDING",
+    "teacherApprovedQuestionAndAnswer": "PENDING",
+    "ownerScoredRelease": "HOLD"
+  },
+  "regression": {
+    "unchangedOtherNineSourceHolds": true,
+    "unchangedV258OriginalSourceGeometryAudit": true,
+    "unchangedV254IsothermalFigure": true,
+    "unit7And8Statuses": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8QuestionBankCount": 0,
+    "pinnedGrade11Units1to6Mcqs": 2250,
+    "portalResources": 59,
+    "studentPagesChanged": false,
+    "questionBankImported": false,
+    "firebaseRulesOrAccountsChanged": false,
+    "studentScoresChanged": false,
+    "publisherTextChanged": false
+  }
+}

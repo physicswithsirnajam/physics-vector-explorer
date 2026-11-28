@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V259 — Teacher comparison, original and corrected MCQ 9 P–V axes</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#15253b;background:#f2f5f9;font-size:17px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}header{background:#162e4d;color:white;padding:1.3rem max(1rem,calc((100vw - 1240px)/2))}
+h1{font-size:clamp(1.4rem,2.4vw,2.1rem);margin:.3rem 0}.lede{max-width:80ch;margin:.5rem 0}
+main{max-width:1240px;margin:auto;padding:1rem}section{background:white;border:1px solid #b8c4d2;border-radius:10px;margin:1rem 0;padding:1.2rem}
+h2{font-size:1.3rem;margin:0 0 .5rem}h3{font-size:1.07rem}
+.warning{border-left:5px solid #aa6100;background:#fff8e9;padding:.75rem 1rem}
+.diagram-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;border:2px solid #93a6b9;border-radius:7px;background:#fff;overscroll-behavior-x:contain}
+.diagram-scroll:focus-visible,a:focus-visible{outline:4px solid #c47a00;outline-offset:3px}
+.diagram-scroll img{display:block;width:960px;min-width:960px;max-width:none;height:auto}
+a{color:#084d86}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;margin:.4rem 0}
+th,td{padding:.55rem;border:1px solid #a8b9ca;text-align:left}thead{background:#e8f0fa}
+p.small{font-size:.92rem;color:#374e67}footer{text-align:center;border-top:1px solid #b8c4d2;padding:1rem}
+@media(max-width:500px){main{padding:.65rem}section{padding:.75rem}th,td{padding:.37rem;font-size:.89rem}}
+</style>
+</head>
+<body>
+<header><p><strong>Physics with Sir Najam · Grade XI · Unit 8</strong></p>
+<h1>V259 — P–V zero-origin geometry comparison (MCQ 9)</h1>
+<p class="lede">Teacher-review only. Original V252 artwork remains unchanged, and the corrected V259 figure is a separate, unapproved variant. No answer keys or student-scored assessments are authorized.</p>
+</header>
+<main>
+<p class="warning"><strong>Open this offline reviewer bundle only.</strong> The images are 960px wide for readability. On a phone, swipe sideways inside each image region; using a keyboard, tab to the framed region, then scroll horizontally. The full-width 360px/390px PNG samples are comparison evidence, not a recommended reading size.</p>
+<nav aria-label="Diagram comparison"><a href="#before">Original V252</a> · <a href="#after">Proposed V259 variant</a> · <a href="#table">Numerical equivalent</a> · <a href="#checks">Teacher checklist</a></nav>
+<section id="before" aria-labelledby="beforeheading">
+<h2 id="beforeheading">1. Original V252 — preserves recorded 10-pixel inconsistency</h2>
+<p>The axis vertical line is drawn at x = 130 SVG pixels, while ticks labeled 1, 2, 3 m³ are at x = 340, 540, 740. At 200 pixels per m³, a zero volume is implied at x = 140, not x = 130.</p>
+<p id="beforehint">Focus and pan the diagram, or <a href="figures/unit08-v252-original-three-isobaric-paths-review.svg" target="_blank" rel="noopener noreferrer">open original V252 SVG directly to zoom</a>.</p>
+<div class="diagram-scroll" role="region" aria-label="Original V252 pressure versus volume graph, horizontal scrollable image" aria-describedby="beforehint" tabindex="0">
+<img width="960" height="560" src="figures/unit08-v252-original-three-isobaric-paths-review.svg" loading="eager" alt="Original graph: horizontal volume ticks at 1, 2 and 3 cubic metres appear 200 pixels apart, while the vertical pressure axis is 10 pixels left of the mathematically extrapolated zero. Three expansion paths I, II, III have pressures 100000, 200000 and 300000 Pa.">
+</div>
+<p class="small">The existing source is deliberately not edited in this PR.</p>
+</section>
+<section id="after" aria-labelledby="afterheading">
+<h2 id="afterheading">2. Proposed V259 — zero aligned to the plotted 1, 2, 3 m³ scale</h2>
+<p>Only the zero-end axis and its left pressure guides/tick marks have shifted 10 pixels right. The zero label is recentered. All three expansion paths, their labels, pressure levels and volume endpoints remain unchanged.</p>
+<p id="afterhint">Focus and pan the proposed figure, or <a href="figures/unit08-v259-proposed-corrected-three-isobaric-paths-review.svg" target="_blank" rel="noopener noreferrer">open corrected V259 SVG directly to zoom</a>.</p>
+<div class="diagram-scroll" role="region" aria-label="Proposed V259 pressure versus volume graph with geometrically aligned zero" aria-describedby="afterhint" tabindex="0">
+<img width="960" height="560" src="figures/unit08-v259-proposed-corrected-three-isobaric-paths-review.svg" loading="eager" alt="Corrected proposed graph: volume zero is now located at the vertical axis x=140, aligning with tick marks at x=340 for 1 cubic metre, x=540 for 2 and x=740 for 3. Three horizontal rightward expansion arrows indicate paths I at 100000 Pa, II at 200000 Pa, III at 300000 Pa.">
+</div>
+<p class="small">This is a <strong>proposed</strong> independent variant, not an approved figure for any student test.</p>
+</section>
+<section id="table" aria-labelledby="tableheading">
+<h2 id="tableheading">3. Nonvisual data-equivalent table (unchanged)</h2>
+<table>
+<caption>Separate constant-pressure expansions with identical volume interval, 1 to 3 m³</caption>
+<thead><tr><th scope="col">Path</th><th scope="col">Pressure (Pa)</th><th scope="col">ΔV (m³)</th><th scope="col">Positive work by gas (J)</th></tr></thead>
+<tbody>
+<tr><th scope="row">I</th><td>100,000</td><td>2</td><td>200,000</td></tr>
+<tr><th scope="row">II</th><td>200,000</td><td>2</td><td>400,000</td></tr>
+<tr><th scope="row">III</th><td>300,000</td><td>2</td><td>600,000</td></tr>
+</tbody>
+</table>
+<p>The origin repair changes no physical data or work calculation. All three paths represent distinct constant-pressure expansion examples, not one gas following three simultaneous routes.</p>
+</section>
+<section id="checks" aria-labelledby="checkheading">
+<h2 id="checkheading">4. Required human teacher sign-off (all pending)</h2>
+<ol>
+<li>Compare 960px source SVGs, mobile 360px/390px full-downscaled previews, and 1280px projector examples. Verify legibility, arrow heads, proper path labeling, contrast and no clipping/overlap.</li>
+<li>At native width, confirm x-axis 0 at x=140 and volume ticks 1/2/3 at x=340/540/740, and pressure ticks remain 100/200/300 kPa at their original heights.</li>
+<li>Try horizontal panning by touch and keyboard; check readable tables, headings, image descriptions and screen-reader interpretation with an actual assistive-technology setup.</li>
+<li>Review source-independence, scientific physical model and actual FBISE P-11-C-06 (Summative, Application) item-level alignment. These are still provisional.</li>
+<li>Separately sign any final diagram acceptance and teacher key; obtain owner authorization before considering a student-scored release. Do not replace V252 automatically.</li>
+</ol>
+<p><strong>Human visual inspection: PENDING · Independent physics review: PENDING · Official SLO approval: PENDING · Owner scored-release authorization: HOLD.</strong></p>
+</section>
+</main>
+<footer>V259 review-only offline comparison · Original source retained · No Firebase, public portal, student score or question-bank mutation</footer>
+</body>
+</html>
