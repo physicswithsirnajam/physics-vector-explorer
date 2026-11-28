@@ -44,6 +44,10 @@ These are **eight original MCQs still blocked as printed**, not eight finalized 
 
 These **seven overlap** the ten source-level concerns at **MCQs 12 and 15**. The remaining **five** are additional SLO gates, not additional proven source-text defects. **Never invent a new official SLO** to make an exercise automatically eligible.
 
+## Compulsory safeguards before any graded use
+
+**COMPULSORY:** Keep all ten original source-level held questions out of the scored bank as printed. A plausible conditional answer in the remediation examples does not validate the original exercise. Require a distinct teacher-reviewed, scientifically precise replacement, verified summative SLO/cognitive designation, independently checked answer/distractors and explicit owner release. Keep all seven direct-SLO gaps out of grading until their actual assessment status is verified.
+
 ## Required teacher acceptance workflow
 
 1. **Source review:** Verify the publisher stem, options, unit, all figures, and prior V237–V249 evidence. Preserve the primary textbook item exactly.
