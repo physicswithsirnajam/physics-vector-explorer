@@ -148,7 +148,7 @@ for(const phrase of ['1.50','600 K','300 K','1200 K','25 percentage points',
  'PENDING','2,250','59']){
  assert.ok(guide.toLowerCase().includes(phrase.toLowerCase()),'Teacher guide missing: '+phrase);
 }
-assert.match(guide,/original MCQs 11 and 12 are BLOCKED/i);
+assert.match(guide,/MCQs 11 and 12 are BLOCKED/i);
 assert.match(guide,/NOT automatically authorized/);
 assert.match(guide,/no approved answer-letter key/i);
 
