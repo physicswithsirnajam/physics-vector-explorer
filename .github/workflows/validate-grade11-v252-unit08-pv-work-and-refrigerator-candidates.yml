@@ -1,0 +1,70 @@
+name: Grade XI V252 Unit 8 Independent P-V Work and Refrigerator COP MCQs
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json"
+      - "quality/unit08/unit08-v252-pv-and-refrigerator-candidates-teacher-review.md"
+      - "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg"
+      - "scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs"
+      - ".github/workflows/validate-grade11-v252-unit08-pv-work-and-refrigerator-candidates.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json"
+      - "quality/unit08/unit08-v252-pv-and-refrigerator-candidates-teacher-review.md"
+      - "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg"
+      - "scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs"
+      - ".github/workflows/validate-grade11-v252-unit08-pv-work-and-refrigerator-candidates.yml"
+jobs:
+  pv-work-and-conditional-cop-candidates-no-graded-student-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate V252 review schema and science test syntax
+        run: |
+          node --check scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json','utf8'))"
+      - name: V252 independently verify original PV diagram, unique work/Carnot COP and authentic SLO hold
+        run: node scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs
+      - name: Preserve V251 original First Law two-candidate science and release safeguards
+        run: node scripts/test_grade11_v251_unit08_independent_firstlaw_mcq02_03.cjs
+      - name: Preserve V250 ten original source holds and seven direct SLO gaps
+        run: node scripts/test_grade11_v250_unit08_source_hold_remediation.cjs
+      - name: Preserve V249 original fifty-item teacher adjudication
+        run: node scripts/test_grade11_v249_unit08_fifty_item_adjudication.cjs
+      - name: Preserve V248 last three numericals and all fifty original source items
+        run: node scripts/test_grade11_v248_unit08_numerical07_09_review.cjs
+      - name: Preserve V247 numerical heat-direction and constant checks
+        run: node scripts/test_grade11_v247_unit08_numerical04_06_review.cjs
+      - name: Preserve V246 numerical initial temperature/data sufficiency
+        run: node scripts/test_grade11_v246_unit08_numerical01_03_review.cjs
+      - name: Preserve V245 entropy and refrigerator source contradictions
+        run: node scripts/test_grade11_v245_unit08_comprehensive09_11_review.cjs
+      - name: Preserve V244 Carnot/Second Law original source QC
+        run: node scripts/test_grade11_v244_unit08_comprehensive05_07_review.cjs
+      - name: Preserve V243 first four comprehensive source questions
+        run: node scripts/test_grade11_v243_unit08_comprehensive01_04_review.cjs
+      - name: Preserve V242 last five short questions
+        run: node scripts/test_grade11_v242_unit08_short09_13_review.cjs
+      - name: Preserve V241 middle short question sources
+        run: node scripts/test_grade11_v241_unit08_short05_08_review.cjs
+      - name: Preserve V240 first four short questions
+        run: node scripts/test_grade11_v240_unit08_short01_04_review.cjs
+      - name: Preserve V239 last six original end MCQs
+        run: node scripts/test_grade11_v239_unit08_end_mcq13_18_review.cjs
+      - name: Preserve V238 middle six original end MCQs
+        run: node scripts/test_grade11_v238_unit08_end_mcq07_12_review.cjs
+      - name: Preserve V237 first six original end MCQs
+        run: node scripts/test_grade11_v237_unit08_end_mcq01_06_review.cjs
+      - name: Preserve V235 source 50 item exercise inventory
+        run: node scripts/test_grade11_v235_unit08_exercise_inventory.cjs
+      - name: Preserve V224 source and authentic FBISE HSSC-I framework
+        run: node scripts/test_grade11_v224_unit8_original_source_slo_manifest.cjs
+      - name: Preserve exact original 2250 pinned Units1-6 MCQ IDs options and keys
+        run: node scripts/test_grade11_pinned_review_catalog_v99i.cjs
