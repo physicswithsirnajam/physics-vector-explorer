@@ -16,7 +16,7 @@ from cairosvg import svg2png
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "quality/unit08/unit08-v258-pv-diagram-geometry-accessibility-review.json"
-SOURCE_HTML = ROOT / "quality/unit08/unit08-v258-pv-diagram-teacher-preview.html"
+SOURCE_HTML = ROOT / "quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template"
 OUTPUT = ROOT / "quality/unit08/generated-v258-visuals"
 
 
