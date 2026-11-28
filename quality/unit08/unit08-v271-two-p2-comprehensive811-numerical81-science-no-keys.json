@@ -1,0 +1,270 @@
+{
+  "schema": "psn-grade11-unit08-v271-p2-comprehensive811-numerical81-teacher-reasoning-no-keys",
+  "version": "V271",
+  "description": "Two more original P2 science review drafts: entropy/exergy Comprehensive8.11 and qualified ideal-gas balloon Numerical8.1; no final answer, figure, rubric or scored release.",
+  "provenance": {
+    "originalPublisherTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "comprehensive811OriginalReview": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+    "numerical81OriginalReview": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+    "originalFiftyAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalPriorityAudit": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticOfficialSloManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "priorTwoP2SourceBatch": "quality/unit08/unit08-v270-two-p2-comprehensive86-89-teacher-science-no-keys.json",
+    "originalTextbookPdfNewlyViewed": false,
+    "qualifiedHumanSourceApprovalReceived": false
+  },
+  "counts": {
+    "newOriginalP2Count": 2,
+    "newOriginalIds": [
+      "comprehensive:8.11",
+      "numerical:8.1"
+    ],
+    "previouslyDraftedOriginalP2": [
+      "short:8.3",
+      "short:8.4",
+      "short:8.6",
+      "short:8.11",
+      "comprehensive:8.1",
+      "comprehensive:8.3",
+      "comprehensive:8.6",
+      "comprehensive:8.9"
+    ],
+    "totalOriginalP2Queue": 11,
+    "cumulativeOriginalP2Drafts": 10,
+    "remainingOriginalP2Undrafted": [
+      "numerical:8.9"
+    ],
+    "originalSourceLevelHolds": 10,
+    "historicalIndependentAlternativesNotApproved": 14,
+    "approvedOriginalTeacherMarkSchemes": 0,
+    "ownerPublishedOriginalItems": 0
+  },
+  "items": [
+    {
+      "id": "comprehensive:8.11",
+      "category": "comprehensive",
+      "originalPrintedNumber": "8.11",
+      "printedExercisePages": [
+        153
+      ],
+      "chapterBackgroundPages": [
+        148,
+        149
+      ],
+      "topic": "entropy and energy degradation",
+      "priorReviewFile": "quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json",
+      "originalSourceStatus": {
+        "originalStemUnmodified": true,
+        "originalPdfReopenedInV271": false,
+        "originalFullTextNotReproduced": true,
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherSourceRepairRequired": false,
+        "compulsoryQualifiedExplanation": true,
+        "compulsoryMappingAdjudication": false,
+        "sourceReason": "Source p.149 writes that only processes with a nondecreasing system entropy are natural, that for all reversible processes system entropy stays constant, that entropy increases in any irreversible process, and that all heat of a car-engine process was available for work before degradation. These statements are too broad for subsystems, ideal reversibility and real thermal conversion constraints. Clarify the entropy balance of the ISOLATED total and the loss of useful-work potential (exergy), not disappearance of energy. Page 148's arrowed high-disorder-to-low-disorder sketch (Figure 8.20) should be independently checked before use in a student explanation; no publisher figure is copied into this review.",
+        "sourceRiskFlags": [],
+        "sourcePassageRiskFlags": [
+          "P149-NATURAL-SYSTEM-ENTROPY",
+          "P149-ENERGY-AVAILABILITY",
+          "P148-FIGURE820-ORDER"
+        ],
+        "originalHumanStemAndAnyFigureCheck": "PENDING",
+        "readinessQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION"
+      },
+      "authenticPrintedSloCandidate": {
+        "code": "P-11-C-19",
+        "description": "Entropy increase as energy degradation",
+        "assessment": "Summative",
+        "cognitive": "Understanding",
+        "observedOriginalDemand": "Understanding",
+        "printedFrameworkPdfPage": 14,
+        "independentDirectItemSloCertification": "PENDING"
+      },
+      "teacherOnlyScientificDraft": {
+        "heading": "Entropy, energy degradation and the system-plus-surroundings boundary",
+        "primaryModel": "The First Law conserves energy, while the Second Law restricts feasible processes and maximum useful work. Irreversibility produces entropy. The entropy of an isolated composite can never decrease, but the entropy of a chosen nonisolated subsystem may fall if it exports entropy. Energy degradation refers to declining useful-work potential (exergy), not energy disappearing.",
+        "teacherReasoning": [
+          "First identify the system: distinguish an isolated total (system plus relevant surroundings) from an individual body, gas, engine, or other subsystem that can transfer heat or matter across its boundary.",
+          "For a closed subsystem exchanging heat at suitably defined boundary temperatures, the entropy accounting is ΔS_sys = Σ ∫δQ/T_boundary + S_gen, with S_gen ≥ 0. An open-system version must also account for entropy carried by matter.",
+          "For the complete isolated aggregate, entropy flow across the outer boundary is zero; ΔS_isolated = S_gen ≥ 0. If a genuinely irreversible transformation generates finite entropy, this total change is positive.",
+          "A reversible process has zero ENTROPY GENERATION, S_gen = 0, but a nonisolated subsystem can still have ΔS_sys positive or negative because heat transfers entropy across its boundary; do not say every system is isentropic in every reversible process.",
+          "For example, an ideal gas in a reversible isothermal expansion absorbs heat and has ΔS_gas = nR ln(V_f/V_i) > 0 for V_f > V_i, while the ideal hot reservoir loses an equal amount; the reversible combined total ΔS is zero.",
+          "Irreversible mixing, friction and heat transfer down finite temperature differences spread energy and can reduce the ability to produce useful work; they do not destroy the conserved total energy.",
+          "With a specified reference environment at absolute temperature T_0 and suitable exergy accounting, exergy destruction for entropy generated obeys E_x,destroyed = T_0 S_gen. The reference conditions and boundary must be stated; this is a teacher model check, not an automatically required HSSC mathematical derivation.",
+          "Do not teach the source p.149 statement that all heat input of a car engine was previously entirely convertible into work as a general law: Kelvin–Planck precludes a cyclic single-reservoir engine with full heat-to-net-work conversion as its sole effect.",
+          "Independently inspect actual original Comprehensive 8.11 wording and source Figure 8.20 (p.148) for arrow/disorder direction before quoting or using any publisher figure. Do not redraw or endorse its arrow from the earlier warning alone."
+        ],
+        "physicsChecks": [
+          "ΔS_isolated = S_gen ≥ 0",
+          "Closed subsystem: ΔS_sys = Σ∫(δQ/T_boundary) + S_gen (appropriate boundary conditions)",
+          "S_gen = 0 for a reversible composite process; ΔS_subsystem need not be zero",
+          "Reversible isothermal ideal-gas expansion: ΔS_gas = nR ln(V_f/V_i) > 0 if V_f > V_i; ΔS_aggregate = 0 with ideal reservoir",
+          "If appropriate environment T_0 is fixed, exergy destroyed = T_0 S_gen ≥ 0",
+          "First Law total energy conserved even when Second Law useful-work potential degrades"
+        ],
+        "teacherOnlyIllustration": {
+          "name": "Entropy flow and reversible-process distinction; NOT original NBF publisher figure or answer",
+          "closedSubsystem": "Positive generated entropy s>0 and entropy exported as 2s gives net ΔS_subsystem = −s.",
+          "environment": "Surroundings receive 2s in this symbolic idealized balance; isolated total increases by +s because S_gen=s.",
+          "reversibleCounterexample": "A reversible ideal-gas isothermal expansion has positive gas entropy change even though the composite entropy generation is zero.",
+          "illustrationNotSourceCopy": true
+        },
+        "compulsoryCautions": [
+          "Do not assert ΔS_sys ≥ 0 for every nonisolated body or engine irrespective of entropy transfer.",
+          "Do not equate zero entropy generation for reversibility with zero entropy change of every subsystem.",
+          "Energy degradation is loss of available-work potential under defined surroundings, NOT destruction of energy.",
+          "Do not claim an ideal cyclic engine can convert all heat from a single reservoir to work with no other effect.",
+          "Figure 8.20 p.148 remains unverified for correct disorder arrow direction and must not be copied as certified.",
+          "Entropy is a state function; heat and work are process-dependent energy transfer mechanisms.",
+          "Specific mathematical exergy relations require appropriate environmental reference temperature and are teacher-context, not automatically original student response requirements.",
+          "Official P-11-C-19 Understanding does not authorize inventing extra advanced derivations."
+        ],
+        "supplementaryContextSlo": "P-11-C-20 (source review lists as complementary understanding context, not direct original mapping)",
+        "originalFigureInspection": "HOLD-PENDING-HUMAN",
+        "originalTeacherAnswerOrMarkScheme": "NOT-APPROVED"
+      },
+      "humanApprovalGates": {
+        "originalNbfStemAndSourceDiagram": "PENDING",
+        "independentScientificAccuracy": "PENDING",
+        "compulsoryQualifierAndNumericalAssumptions": "PENDING",
+        "authenticSummativeSloAndObservedCognitive": "PENDING",
+        "finalSourceFaithfulTeacherAnswerAndMarkScheme": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "originalPageEvidence": null,
+        "approvedMarks": null,
+        "ownerStudentScoredRelease": "HOLD"
+      },
+      "scoredPublication": {
+        "scienceCertified": false,
+        "teacherMarkSchemeApproved": false,
+        "studentAnswerPublished": false,
+        "bankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.1",
+      "category": "numerical",
+      "originalPrintedNumber": "8.1",
+      "printedExercisePages": [
+        153
+      ],
+      "chapterBackgroundPages": [
+        130,
+        131
+      ],
+      "topic": "balloon ideal-gas mole count",
+      "priorReviewFile": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "originalSourceStatus": {
+        "originalStemUnmodified": true,
+        "originalPdfReopenedInV271": false,
+        "originalFullTextNotReproduced": true,
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherSourceRepairRequired": false,
+        "compulsoryQualifiedExplanation": true,
+        "compulsoryMappingAdjudication": false,
+        "sourceReason": "A numerical result can be reproduced only after selecting a reference temperature for 'room temperature' and interpreting the stated 180 kPa as absolute. About 293–303 K yields approximately 0.309–0.299 mol and rounds to 0.3 mol at one decimal. Balloon pressure is often reported as gauge pressure outside this exercise; the ideal-gas formula needs absolute pressure. Preserve original radius 10 cm exactly and convert cubic centimetres to cubic metres implicitly by converting radius first.",
+        "sourceRiskFlags": [
+          "NUM-8.1"
+        ],
+        "sourcePassageRiskFlags": [],
+        "originalHumanStemAndAnyFigureCheck": "PENDING",
+        "readinessQueue": "P2-TEACHER-SCIENCE-OR-PRESENTATION"
+      },
+      "authenticPrintedSloCandidate": {
+        "code": "P-11-C-03",
+        "description": "Ideal gas equation in molar and molecular forms",
+        "assessment": "Summative",
+        "cognitive": "Application",
+        "observedOriginalDemand": "Application",
+        "printedFrameworkPdfPage": 12,
+        "independentDirectItemSloCertification": "PENDING"
+      },
+      "teacherOnlyScientificDraft": {
+        "heading": "Spherical balloon ideal-gas mole count: pressure interpretation and room-temperature assumption",
+        "primaryModel": "For an ideal gas in a spherical balloon, first convert radius to metres, compute V=(4/3)πr³, and use n=P_abs V/(RT_K). The publisher-supplied radius and numerical pressure alone do not fix a unique exact n because 'room temperature' has no stated Kelvin value and pressure was not explicitly labelled absolute versus gauge in the source.",
+        "teacherReasoning": [
+          "Retain original source data faithfully: radius 10 cm, pressure 180 kPa, and temperature described only as 'room temperature'; the original question supplies no precise numeric temperature.",
+          "Model balloon as a sphere: r = 10 cm = 0.10 m, then V = (4/3)π(0.10 m)³ = 4.188790204786391 × 10⁻³ m³.",
+          "To use PV=nRT, P must be ABSOLUTE pressure and T must be ABSOLUTE temperature in kelvins. The ideal-gas constant R = 8.314462618 J mol⁻¹ K⁻¹ matches SI pascal-cubic-metre units.",
+          "Conditional branch A, if the source's 180 kPa is interpreted as absolute pressure and a teacher explicitly chooses T≈300 K for room temperature, n≈0.30228 mol (rounding to 0.3 mol at one decimal), consistent with the publisher printed comparison figure but not a source-uniquely-determined answer.",
+          "Different plausible room-temperature assumptions lead to slightly different results; for the same absolute P, values around 293–303 K give approximately 0.309–0.299 mol, so the stated approximation and precision are important.",
+          "Conditional branch B, if 180 kPa instead denotes GAUGE pressure, the actual absolute pressure is gauge plus atmospheric pressure; the resulting mole amount is materially different and must not be silently conflated with the publisher's 0.3 mol.",
+          "A real balloon may deviate from ideal gas, may not be perfectly spherical, and may have temperature variation, but the source exercise assumes an ideal-gas sphere; do not introduce these corrections as unasked complexities.",
+          "Do not promote any conditional numerical estimate into a final teacher key until the NBF source, assumptions, marks, and original printed P-11-C-03 Summative Application alignment are independently approved."
+        ],
+        "physicalDataFromPriorSourceReview": {
+          "originalRadius": "10 cm",
+          "originalPressure": "180 kPa",
+          "originalTemperatureText": "room temperature (no numerical kelvin supplied)",
+          "originalPublisherPrintedAnswerForInternalComparisonOnly": "0.3 moles",
+          "convertedRadiusM": 0.1,
+          "statedPressurePa": 180000,
+          "volumeM3": 0.004188790204786391,
+          "R_J_per_molK": 8.314462618,
+          "illustrativeAbsoluteKelvin": 300,
+          "illustrativeMolesUnderAbsolutePressure": 0.3022773976313083,
+          "alternateTemperatureLowK": 293.15,
+          "alternateTemperatureHighK": 303,
+          "originalPressureAbsoluteOrGaugeNotSpecified": true,
+          "originalTemperatureNumericalNotSpecified": true
+        },
+        "physicsChecks": [
+          "r = 0.10 m; V = (4/3)πr³",
+          "PV = nRT ⇒ n = P_abs V/(R T_K)",
+          "P_abs=180000 Pa and T=300 K ASSUMED ⇒ n≈0.30228 mol, conditional only",
+          "P_abs=180000 Pa and T≈293–303 K ASSUMED ⇒ n≈0.309–0.299 mol, not one exact unique quantity",
+          "If source P is gauge, P_abs=P_gauge+P_atm; cannot reuse 180000 Pa as absolute",
+          "Printed 0.3 mol is a source comparison and not an independently approved final answer"
+        ],
+        "compulsoryCautions": [
+          "Do not invent an exact source temperature: 'room temperature' is not a single precise Kelvin measurement.",
+          "Do not apply the ideal gas equation using a gauge-pressure number as if it were absolute.",
+          "Convert radius from 10 cm to 0.10 m BEFORE using cubic metres and the SI gas constant.",
+          "Do not substitute diameter for radius; original source specifies radius 10 cm.",
+          "Do not claim the source's rounded 0.3 moles is a unique mathematical consequence absent the teacher's pressure and T assumptions.",
+          "Retain exact source figures and original item independently; conditional check is not an approved answer key or student-scored import.",
+          "Official P-11-C-03 is Summative Application; human item-level mapping must remain pending."
+        ],
+        "originalFigureInspection": "NOT-REQUIRED-FOR-THIS-ITEM",
+        "originalTeacherAnswerOrMarkScheme": "NOT-APPROVED"
+      },
+      "humanApprovalGates": {
+        "originalNbfStemAndSourceDiagram": "PENDING",
+        "independentScientificAccuracy": "PENDING",
+        "compulsoryQualifierAndNumericalAssumptions": "PENDING",
+        "authenticSummativeSloAndObservedCognitive": "PENDING",
+        "finalSourceFaithfulTeacherAnswerAndMarkScheme": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "originalPageEvidence": null,
+        "approvedMarks": null,
+        "ownerStudentScoredRelease": "HOLD"
+      },
+      "scoredPublication": {
+        "scienceCertified": false,
+        "teacherMarkSchemeApproved": false,
+        "studentAnswerPublished": false,
+        "bankImported": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "humanReviewWorksheet": "quality/unit08/unit08-v271-two-p2-originals-human-teacher-review.csv",
+  "release": {
+    "allFiftyOriginalsNotScored": true,
+    "originalSourceTextUnmodified": true,
+    "noApprovedTeacherAnswersOrMarks": true,
+    "noStudentBankImport": true,
+    "noStudentUiOrNavigationChange": true,
+    "noFirebaseRulesAuthRolesMutation": true,
+    "noStudentRecordOrScoreChange": true,
+    "unit7And8LearningStatus": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8ScoredBankCount": 0,
+    "previousPinnedUnits1To6McqCount": 2250,
+    "protectedPortalResourceCount": 59,
+    "ownerDecision": "HOLD"
+  }
+}
