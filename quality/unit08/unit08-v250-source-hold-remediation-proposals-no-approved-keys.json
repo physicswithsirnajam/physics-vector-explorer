@@ -1,0 +1,472 @@
+{
+  "schema": "psn-nbf-grade11-unit08-source-remediation-proposals-v250",
+  "version": "V250",
+  "reviewPurpose": "Source-backed remediation proposals and executable acceptance criteria for ten previously held Unit8 exercises plus seven directly unverified summative SLOs; no approvals implied.",
+  "originalPdf": {
+    "name": "11 Physics Book(10).pdf",
+    "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "directlyReinspectedPrintedPages": [
+      150,
+      151,
+      152,
+      153
+    ],
+    "sourceReadMethod": "original Library PDF visually rendered in current V250 review; matches V224/V235 original source SHA"
+  },
+  "frameworkReference": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+  "parentLedger": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+  "previousReviewVersions": [
+    "V237",
+    "V238",
+    "V239",
+    "V240",
+    "V241",
+    "V242",
+    "V243",
+    "V244",
+    "V245",
+    "V246",
+    "V247",
+    "V248"
+  ],
+  "counts": {
+    "sourceHolds": 10,
+    "unmappedDirectSummativeItems": 7,
+    "overlapBetweenCategories": 2,
+    "teacherApprovedResolutions": 0,
+    "studentReleasedItems": 0
+  },
+  "sourceHolds": [
+    {
+      "id": "mcq:2",
+      "sourceNumber": "2",
+      "category": "mcq",
+      "originalPrintedPages": [
+        150
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalTopic": "vigorous shaking and thermal-work process",
+      "originalIssue": "Multiple nonexclusive process labels apply to shaking liquid in a thermos; heat transfer and fixed volume describe different axes.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Specify a thermally insulated cylinder with a freely moving piston undergoing a measurable volume change, no heat crossing the boundary; test the heat-exchange classification only.",
+      "acceptanceCriteria": [
+        "Unambiguously identify system as gas plus cylinder boundary",
+        "Explicitly Q=0 and ΔV≠0",
+        "Keep isochoric and adiabatic from simultaneously describing the proposed state",
+        "Four original, scientifically distinct response options with one correct choice"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:3",
+      "sourceNumber": "3",
+      "category": "mcq",
+      "originalPrintedPages": [
+        150
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalTopic": "metabolic system process classification",
+      "originalIssue": "Fasting in Ramadan provides no thermodynamic boundary or state constraint from which one process class follows.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "exclude-original-as-scored-and-design-new-context",
+      "independentReplacementBrief": "Use a different well-defined gas system with a stated constant-pressure, constant-temperature, constant-volume, or no-heat-transfer path; do not infer physical process type from a person's fasting.",
+      "acceptanceCriteria": [
+        "Fully define physical system and boundary conditions",
+        "Use one and only one classification criterion",
+        "Avoid attributing medically or biologically unsupported thermal constraints to fasting",
+        "Teacher verifies scenario is a physics test rather than a lifestyle claim"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:9",
+      "sourceNumber": "9",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalTopic": "maximum-work process conditions",
+      "originalIssue": "Highest work cannot be universally ranked by process name without defining comparable endpoints and permitted paths.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Use an original P–V chart with three named paths spanning the same ΔV and one pressure curve strictly above the others throughout, then ask for the greatest positive work BY the gas.",
+      "acceptanceCriteria": [
+        "Common initial and final volumes across plotted paths",
+        "Clear P in Pa and V in m³ axes and positive expansion direction",
+        "Exactly one path has the greatest integral ∫P dV",
+        "Independently drawn figure, no copied publisher image"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:10",
+      "sourceNumber": "10",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalTopic": "refrigerator COP from room and cabinet temperatures",
+      "originalIssue": "COP=5 with unspecified room temperature and no ideal/reversible condition cannot determine a unique cabinet temperature.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Specify an ideal reversible Carnot refrigerator between room TH=300 K and a cold cabinet TC, and cooling COP=5. Teacher check yields TC=(5/6)TH=250 K.",
+      "acceptanceCriteria": [
+        "Clearly states Carnot/reversible assumption",
+        "TH=300 K is explicitly the warmer reservoir, TC<TH",
+        "COP_c=TC/(TH−TC) applies to the proposed ideal model",
+        "Correct options must have a single 250 K result; don't claim a real refrigerator has this COP"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:11",
+      "sourceNumber": "11",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalTopic": "efficiency change after doubling heat-source temperature",
+      "originalIssue": "Doubling hot-source temperature alone cannot fix a universal increase factor for heat-engine efficiency.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Specify an ideal reversible Carnot engine with original TH=600 K and fixed TC=300 K; then double TH to 1200 K and ask for ratio ηnew/ηold (=1.5), rather than a universal law.",
+      "acceptanceCriteria": [
+        "Both original reservoir temperatures and fixed cold sink explicitly given",
+        "Kelvin scale throughout",
+        "Original η=0.50, new η=0.75 and ratio=1.5 stated in internal reviewer calculation",
+        "The ratio is not presented as true of all engines"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:12",
+      "sourceNumber": "12",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "originalTopic": "thermodynamics scope versus types of system",
+      "originalIssue": "Definition-of-thermodynamics stem has four options about transfer/boundary conditions; none defines the field.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "exclude-original-as-scored-and-design-new-context",
+      "independentReplacementBrief": "Independently author a new definition question whose sole scientifically correct option describes energy, heat, work and thermal systems; use three clearly incorrect but plausible statements.",
+      "acceptanceCriteria": [
+        "No original publisher options copied",
+        "One choice actually answers the definition asked",
+        "Avoid oversimplifying thermodynamics as only heat-to-work conversion",
+        "Direct FBISE summative outcome must be authenticated, not inferred from textbook placement"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:14",
+      "sourceNumber": "14",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalTopic": "isothermal pressure–volume figure and internal energy",
+      "originalIssue": "Isothermal P–V figure does not alone guarantee zero internal-energy change for arbitrary real substances.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Describe a fixed amount of an IDEAL GAS undergoing the supplied temperature-constant P–V path, explicitly treating U as temperature-dependent only; use an independently checked schematic.",
+      "acceptanceCriteria": [
+        "Fixed amount and ideal-gas model explicitly stated",
+        "The graph is retained as relevant to the question",
+        "No claim that ΔU=0 for every substance or phase change at constant T",
+        "Unique signed ΔU=0 result and teacher check on SLO level"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "mcq:15",
+      "sourceNumber": "15",
+      "category": "mcq",
+      "originalPrintedPages": [
+        151
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "originalTopic": "internal energy as a path-independent state property",
+      "originalIssue": "Two original response choices may be endpoint/state-like (kinetic energy and gravitational potential energy), undermining a unique analogy to U.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "exclude-original-as-scored-and-design-new-context",
+      "independentReplacementBrief": "Create an independently authored state-versus-path question with internal energy as the only state function and alternative choices representing heat/work transfers along a path, rather than kinetic or gravitational potential energies.",
+      "acceptanceCriteria": [
+        "State function/system state correctly defined",
+        "Only one option is a state property; others are path-dependent energy transfers",
+        "Original questionable options are not reused",
+        "No direct summative SLO invented; teacher mapping first"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "numerical:8.3",
+      "sourceNumber": "8.3",
+      "category": "numerical",
+      "originalPrintedPages": [
+        153
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "originalTopic": "gas volume change after 1 K increase",
+      "originalIssue": "Original source omits numeric initial T and does not specify constant pressure, while printing ΔV=0.37 m³.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Specify ideal-gas constant-pressure expansion, Vi=100 m³, Ti=273.15 K, ΔT=1 K; compute ΔV=ViΔT/Ti≈0.36610 m³, rounded 0.37 m³.",
+      "acceptanceCriteria": [
+        "Source original preserved without hidden numerical insertion",
+        "Ti given in kelvin and P held constant",
+        "Dimensionally correct ViΔT/Ti expression",
+        "Solution rounding made explicit; teacher reviews physical model and Application-level mapping"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    },
+    {
+      "id": "numerical:8.4",
+      "sourceNumber": "8.4",
+      "category": "numerical",
+      "originalPrintedPages": [
+        153
+      ],
+      "verifiedOriginalExerciseSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originatingV249File": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+      "originatingAuditFile": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "originalTopic": "Carnot engine work and stated absorption temperature",
+      "originalIssue": "Original calls heat input 600 J at cold 400 K yet uses the 200 J work result appropriate to heat absorbed from hot 600 K.",
+      "originalStemDisposition": "RETAIN-UNCHANGED-AS-PRIMARY-SOURCE",
+      "asPrintedScoredEligibility": "BLOCKED",
+      "recommendedResolution": "independent-replacement-candidate",
+      "independentReplacementBrief": "Specify an ideal reversible Carnot HEAT ENGINE absorbing QH=600 J from its TH=600 K source and rejecting heat to TC=400 K; W=600(1−400/600)=200 J.",
+      "acceptanceCriteria": [
+        "Heat input explicitly at HOT side, not cold",
+        "TH>TC>0 in kelvin and complete reversible cycle stated",
+        "W_by=+200 J and QC=400 J independently checked",
+        "Engine vs refrigerator and signed heat conventions not conflated; cognitive review required"
+      ],
+      "replacementAuthored": false,
+      "replacementOptionsOrFullSolutionPublished": false,
+      "independentCorrectnessCheck": "PENDING-SECOND-REVIEWER",
+      "teacherPhysicsApproval": "PENDING",
+      "teacherFrameworkSloApproval": "PENDING",
+      "teacherAnswerKeyApproval": "PENDING",
+      "ownerReleaseApproval": "PENDING",
+      "candidateQuestionBankImport": false
+    }
+  ],
+  "unmappedSummativeGaps": [
+    {
+      "id": "mcq:12",
+      "printedPages": [
+        151
+      ],
+      "topic": "thermodynamics scope versus types of system",
+      "originalAuditFile": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Original MCQ options fail the stem; no recorded direct authentic theory SLO.",
+      "proposedTeacherDecision": "Exclude source item from scoring; certify a new definition item only if exact summative code and cognitive demand are independently verified.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "mcq:15",
+      "printedPages": [
+        151
+      ],
+      "topic": "internal energy as a path-independent state property",
+      "originalAuditFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Original state-function analogy is ambiguous, and candidate SLO was not established.",
+      "proposedTeacherDecision": "Draft a unique source-independent item; require evidence of exact summative SLO and cognitive fit before consideration.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "mcq:17",
+      "printedPages": [
+        151,
+        152
+      ],
+      "topic": "thermal expansion of hollow and solid spheres",
+      "originalAuditFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Hollow/solid sphere linear-expansion concept is present in source but no direct verified summative Unit8 theory SLO mapped.",
+      "proposedTeacherDecision": "Retain for unscored study; decide whether this belongs to other framework context or only formative/supplemental learning.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "mcq:18",
+      "printedPages": [
+        152
+      ],
+      "topic": "different thermal expansion rates across materials",
+      "originalAuditFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Relative material expansion may be sound physics but the original audited outcome index has no directly verified summative mapping.",
+      "proposedTeacherDecision": "Keep as unscored source discussion unless teacher locates a valid printed assessable framework outcome.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "short:8.8",
+      "printedPages": [
+        152
+      ],
+      "topic": "typical rates of isothermal versus adiabatic processes",
+      "originalAuditFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Speed of isothermal versus adiabatic processes is a pedagogical heuristic, not a defining summative outcome verified in source framework.",
+      "proposedTeacherDecision": "Preserve conceptual source explanation; avoid assessed universal speed claim and verify any directly matching summative outcome separately.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "numerical:8.5",
+      "printedPages": [
+        153
+      ],
+      "topic": "immersion-heater warming time",
+      "originalAuditFile": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Water heating time using specific heat lacks a direct authenticated Unit8 numerical summative outcome in V224; conservation P-11-C-11 only indirect.",
+      "proposedTeacherDecision": "Keep worked source calculation for teaching; require direct summative theory outcome before graded import.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    },
+    {
+      "id": "numerical:8.8",
+      "printedPages": [
+        153
+      ],
+      "topic": "freezing and signed entropy change",
+      "originalAuditFile": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+      "verifiedSlo": "NO-DIRECT-SUMMATIVE-MAP-ESTABLISHED",
+      "reason": "Quantitative freezing entropy calculation needs Application beyond the recorded entropy/disorder Understanding outcome.",
+      "proposedTeacherDecision": "Keep source 500 J / 2 g assumption and negative water entropy sign; verify a genuine numerical summative SLO before scored use.",
+      "frameworkApproval": "PENDING",
+      "gradedRelease": "BLOCKED",
+      "sourcePreserved": true
+    }
+  ],
+  "additionalAcademicNotice": {
+    "printedFrameworkCodeAnomaly": "mcq:13 candidate P-12-C-01 remains printed within Grade XI Domain C; no automatic renumbering or assessment approval"
+  },
+  "nextHumanStage": {
+    "first": "Owner/teacher assesses each original issue and independently checks source-specific replacement design before any full replacement stem/options are drafted.",
+    "second": "Separate original publisher question preservation and independently authored alternative with versioned author/teacher approval; require explicit summative status and cognitive fit.",
+    "third": "Independently calculated teacher key and diagram approval followed by student-release approval and bank regression tests. No automatic import."
+  },
+  "releaseGate": {
+    "humanScienceSignoff": "PENDING",
+    "humanSummativeFrameworkSignoff": "PENDING",
+    "humanTeacherAnswerSignoff": "PENDING",
+    "ownerStudentRelease": "HOLD",
+    "approvedStudentItems": 0,
+    "sourcePublisherStemsReproduced": false,
+    "sourcePageImagesCopied": false,
+    "grades7and8ScoredBankPublished": false,
+    "pinnedUnits1to6McqCountMustStay": 2250,
+    "catalogResourcesMustStay": 59
+  }
+}
