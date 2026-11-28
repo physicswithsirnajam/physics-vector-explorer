@@ -137,7 +137,7 @@ assert.equal(cop.candidateAssessment.observedItemDemand,'Application');
 assert.match(cop.candidateAssessment.directness,/NOT-ESTABLISHED-FOR-NUMERICAL-COP/);
 assert.match(cop.candidateAssessment.improperOutcomeToAvoid,/NOT an automatic authorization/);
 assert.match(cop.candidateAssessment.requiredResolution,/unscored enrichment/);
-assert.match(q.reviewDecision,/no direct/);
+assert.match(q.reviewDecision,/only a contextual fit/);
 assert.match(guide,/NO DIRECT COP-CALCULATION SUMMATIVE OUTCOME/);
 assert.match(guide,/graded release based solely/);
 assert.match(guide,/independently authored/);
