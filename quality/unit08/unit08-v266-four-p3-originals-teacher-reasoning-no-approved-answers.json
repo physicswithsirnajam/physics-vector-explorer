@@ -1,0 +1,337 @@
+{
+  "schema": "psn-grade11-unit08-v266-remaining-four-p3-teacher-physics-review-no-answers",
+  "version": "V266",
+  "intent": "Second and final lower-risk original P3 batch, source-evidence-based teacher explanation scaffolds only; exact original source option/glyph validation, signed human and owner review required.",
+  "provenance": {
+    "originalSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalPublisherChapter": "NBF Grade XI Unit 8 printed pp.150-153",
+    "sourceOriginalStemOptionsUnchanged": true,
+    "sourcePdfFreshlyOpenedInThisChange": false,
+    "originalInspections": [
+      "V239",
+      "V240",
+      "V242",
+      "V249",
+      "V264"
+    ],
+    "authenticFrameworkManifest": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "originalSourceSummary": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "v264FiftyItemPriority": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "priorP3BatchV265": "quality/unit08/unit08-v265-four-p3-original-mcq-teacher-reasoning-no-approved-keys.json",
+    "actualQualifiedIndependentHumanReviewDone": false
+  },
+  "batch": {
+    "originalItems": [
+      "mcq:16",
+      "short:8.1",
+      "short:8.2",
+      "short:8.12"
+    ],
+    "count": 4,
+    "firstP3BatchOriginalItems": [
+      "mcq:1",
+      "mcq:4",
+      "mcq:5",
+      "mcq:6"
+    ],
+    "combinedP3Coverage": 8,
+    "totalP3InV264": 8,
+    "noOriginalAnswerKeysApproved": 0,
+    "previousOriginalSourceHoldsRemain": 10,
+    "priorHistoricalIndependentAlternativesRemainUnapproved": 14
+  },
+  "items": [
+    {
+      "reviewId": "mcq:16",
+      "category": "mcq",
+      "originalNumber": "16",
+      "originalPages": [
+        151
+      ],
+      "originalTopic": "Boltzmann constant relationship",
+      "originalReviewFile": "quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json",
+      "v264Priority": "P3-STANDARD-TEACHER-SIGNOFF",
+      "priorDeskReviewVersion": "V239",
+      "sourceState": {
+        "originalPublisherStemAndOptionsNotRecreated": true,
+        "originalPublisherTextbookNotModified": true,
+        "originalPdfReinspectedForV266": false,
+        "previousNoNewStemDefectFlag": true,
+        "previousNoCompulsorySolutionFlag": true,
+        "previousNoCompulsorySloAdjudicationFlag": true,
+        "optionalTeacherNoteRequiredForClarity": true,
+        "previousReviewerSourceReason": "The primary chapter establishes Avogadro's number using N_A. Another printed option uses a symbol resembling N_o or N_0; it has not been defined as synonymous in the checked pages. The source appears to have an intended distinct answer, but a digital recreation must not blur the subscripts.",
+        "qualifiedOriginalSourceRecheck": "PENDING"
+      },
+      "originalPrintedSloProvisional": {
+        "printedCode": "P-11-C-04",
+        "shortDescription": "Boltzmann constant as R/NA",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "frameworkPdfPage": 12,
+        "observedItemDemand": "Knowledge",
+        "originalDirectFitTeacherSignoff": "PENDING",
+        "certification": "PROVISIONAL-NOT-HUMAN-APPROVED"
+      },
+      "teacherReasoningCandidate": {
+        "scientificReasoning": "The thermodynamic constant per particle, the Boltzmann constant k_B, relates to the universal molar gas constant R through the Avogadro constant N_A: k_B = R/N_A. The gas constant is in J mol⁻¹ K⁻¹, while N_A is in mol⁻¹, yielding k_B in J K⁻¹.",
+        "sourceExactness": "Prior source check: Unit 8 p.130 uses N_A for the Avogadro constant. The original MCQ on p.151 contains another denominator glyph resembling N_o or N_0; the source review did NOT establish it as a synonymous alternative. Render the two literal subscripts exactly as printed, not as a generic N.",
+        "modelChecks": [
+          "Record a faithful close comparison of every original choice, including uppercase A versus digit zero/lowercase o.",
+          "Only if one source option unambiguously denotes N_A and rivals are distinct can a unique answer be certified.",
+          "Verify Boltzmann symbol k_B versus k, and distinguish per-particle J K⁻¹ from per-mole J mol⁻¹ K⁻¹.",
+          "If the source or digital glyph is ambiguous, hold the item; do not guess a letter or approve the supposed distractor as unique."
+        ],
+        "provisionalEquations": [
+          "k_B = R / N_A",
+          "[R]=J mol⁻¹ K⁻¹; [N_A]=mol⁻¹; [k_B]=J K⁻¹"
+        ],
+        "sourceAmbiguity": "CRITICAL-N_A-VERSUS-N_0-OR-N_o-GLYPH-REVIEW",
+        "additionalHumanQuestion": "Does the original exact source print N_0, N_o or a different symbol, and could a student reasonably interpret it as N_A under the definitions used in the chapter?",
+        "markAllocation": "NOT-SET"
+      },
+      "teacherHumanReview": {
+        "exactPublisherWordingAndAllSubpartsOrOptions": "PENDING",
+        "scientificallyIndependentSecondReview": "PENDING",
+        "printedFBISESummativeOutcomeAndCognitive": "PENDING",
+        "clarityAndExceptionsOrNotation": "PENDING",
+        "separateTeacherRubricOrCorrectOptionKey": "PENDING",
+        "originalSourceQuestionScoredRelease": "HOLD",
+        "reviewerName": null,
+        "reviewDate": null,
+        "evidenceUrl": null
+      },
+      "release": {
+        "teacherFinalApproved": false,
+        "approvedAnswerLetter": null,
+        "approvedMarkAllocation": null,
+        "studentScored": false,
+        "studentUnscoredAnswerPublished": false,
+        "questionBankImport": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "reviewId": "short:8.1",
+      "category": "short",
+      "originalNumber": "8.1",
+      "originalPages": [
+        152
+      ],
+      "originalTopic": "tire pressure increase after driving",
+      "originalReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "v264Priority": "P3-STANDARD-TEACHER-SIGNOFF",
+      "priorDeskReviewVersion": "V240",
+      "sourceState": {
+        "originalPublisherStemAndOptionsNotRecreated": true,
+        "originalPublisherTextbookNotModified": true,
+        "originalPdfReinspectedForV266": false,
+        "previousNoNewStemDefectFlag": true,
+        "previousNoCompulsorySolutionFlag": true,
+        "previousNoCompulsorySloAdjudicationFlag": true,
+        "optionalTeacherNoteRequiredForClarity": true,
+        "previousReviewerSourceReason": "The source asks why pressure rises after driving; this is common but not inevitable under all weather, inflation, heat-loss and driving conditions. A teacher note should say that air temperature generally rises owing to tyre deformation and dissipation, with volume approximately constant; qualitative pressure–temperature reasoning uses absolute pressure, not gauge pressure, if calculating.",
+        "qualifiedOriginalSourceRecheck": "PENDING"
+      },
+      "originalPrintedSloProvisional": {
+        "printedCode": "P-11-C-09",
+        "shortDescription": "Qualitative gas pressure/temperature/volume relationships",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "frameworkPdfPage": 13,
+        "observedItemDemand": "Understanding",
+        "originalDirectFitTeacherSignoff": "PENDING",
+        "certification": "PROVISIONAL-NOT-HUMAN-APPROVED"
+      },
+      "teacherReasoningCandidate": {
+        "scientificReasoning": "After driving, tyre flexing and dissipative interactions often warm the enclosed air. For approximately fixed air amount and nearly constant tyre volume, the ideal-gas relationship implies absolute pressure tends to increase with absolute temperature, P/T = nR/V. It is a conditional trend rather than a claim that pressure always rises under every circumstance.",
+        "sourceExactness": "Previous source inspection places original Short 8.1 on p.152 as a qualitative explanation of tyre pressure increase after driving. The exact original printed question and any subparts must be checked rather than reconstructed from the summary.",
+        "modelChecks": [
+          "Make the system the tyre's enclosed gas and state volume is approximately, not precisely, constant.",
+          "Connect mechanical deformation/dissipation to air warming, then higher molecular collision intensity and absolute gas pressure.",
+          "Use absolute temperature and absolute pressure when discussing an ideal-gas ratio; do not substitute gauge pressure directly into P/T.",
+          "Avoid an unconditional claim: ambient cooling, air loss, driving duration and tire design can affect real pressure."
+        ],
+        "provisionalEquations": [
+          "At fixed n and approximately fixed V: P_abs/T_K = nR/V",
+          "P_abs = P_gauge + P_atmospheric (when gauge convention is relevant)"
+        ],
+        "teacherCaution": "Qualitative Understanding outcome; do not impose unrequested numerical calculation or assume exact isochoric conditions.",
+        "markAllocation": "NOT-SET"
+      },
+      "teacherHumanReview": {
+        "exactPublisherWordingAndAllSubpartsOrOptions": "PENDING",
+        "scientificallyIndependentSecondReview": "PENDING",
+        "printedFBISESummativeOutcomeAndCognitive": "PENDING",
+        "clarityAndExceptionsOrNotation": "PENDING",
+        "separateTeacherRubricOrCorrectOptionKey": "PENDING",
+        "originalSourceQuestionScoredRelease": "HOLD",
+        "reviewerName": null,
+        "reviewDate": null,
+        "evidenceUrl": null
+      },
+      "release": {
+        "teacherFinalApproved": false,
+        "approvedAnswerLetter": null,
+        "approvedMarkAllocation": null,
+        "studentScored": false,
+        "studentUnscoredAnswerPublished": false,
+        "questionBankImport": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "reviewId": "short:8.2",
+      "category": "short",
+      "originalNumber": "8.2",
+      "originalPages": [
+        152
+      ],
+      "originalTopic": "energy change at fixed temperature",
+      "originalReviewFile": "quality/unit08/unit08-v240-short01-04-review-no-answers.json",
+      "v264Priority": "P3-STANDARD-TEACHER-SIGNOFF",
+      "priorDeskReviewVersion": "V240",
+      "sourceState": {
+        "originalPublisherStemAndOptionsNotRecreated": true,
+        "originalPublisherTextbookNotModified": true,
+        "originalPdfReinspectedForV266": false,
+        "previousNoNewStemDefectFlag": true,
+        "previousNoCompulsorySolutionFlag": true,
+        "previousNoCompulsorySloAdjudicationFlag": true,
+        "optionalTeacherNoteRequiredForClarity": true,
+        "previousReviewerSourceReason": "During isothermal melting or vaporisation, absorbed latent heat increases intermolecular potential-energy contribution to internal energy while the substance temperature remains constant. This should not be conflated with the ideal-gas result that U depends only on T for a fixed amount of ideal gas.",
+        "qualifiedOriginalSourceRecheck": "PENDING"
+      },
+      "originalPrintedSloProvisional": {
+        "printedCode": "P-11-C-12",
+        "shortDescription": "Temperature change versus internal energy",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "frameworkPdfPage": 13,
+        "observedItemDemand": "Understanding",
+        "originalDirectFitTeacherSignoff": "PENDING",
+        "certification": "PROVISIONAL-NOT-HUMAN-APPROVED"
+      },
+      "teacherReasoningCandidate": {
+        "scientificReasoning": "Internal energy can change while a substance's temperature remains fixed during a phase change. Energy absorbed as latent heat at melting or boiling can increase the microscopic intermolecular potential-energy contribution rather than the average kinetic energy measured by temperature. A fixed quantity of ideal gas without phase change is a special case where internal energy depends only on temperature.",
+        "sourceExactness": "Original Short 8.2 appears on p.152 and asks about energy change at fixed temperature. Do not silently reinterpret it as an ideal-gas-only process or assert that temperature uniquely fixes total internal energy of arbitrary matter.",
+        "modelChecks": [
+          "Distinguish internal energy from thermal energy transfer and from temperature.",
+          "For a constant-temperature phase transition, discuss increased intermolecular separation/potential energy while kinetic temperature stays fixed.",
+          "State the ideal-gas-only constraint clearly: U of a fixed amount of ideal gas is a function of temperature; no latent phase-change potential-energy step is involved.",
+          "Check any publisher qualifier or intended example; a source-specific teacher response might require melting versus vaporization or another mechanism."
+        ],
+        "provisionalEquations": [
+          "ΔU = Q − W_by for the chosen closed system; whether W occurs depends on physical path",
+          "Temperature held constant does not, for all substances, imply ΔU = 0"
+        ],
+        "teacherCaution": "Avoid claiming all heat during vaporization becomes potential energy while boundary pressure-volume work is necessarily zero; First Law and actual process matter.",
+        "markAllocation": "NOT-SET"
+      },
+      "teacherHumanReview": {
+        "exactPublisherWordingAndAllSubpartsOrOptions": "PENDING",
+        "scientificallyIndependentSecondReview": "PENDING",
+        "printedFBISESummativeOutcomeAndCognitive": "PENDING",
+        "clarityAndExceptionsOrNotation": "PENDING",
+        "separateTeacherRubricOrCorrectOptionKey": "PENDING",
+        "originalSourceQuestionScoredRelease": "HOLD",
+        "reviewerName": null,
+        "reviewDate": null,
+        "evidenceUrl": null
+      },
+      "release": {
+        "teacherFinalApproved": false,
+        "approvedAnswerLetter": null,
+        "approvedMarkAllocation": null,
+        "studentScored": false,
+        "studentUnscoredAnswerPublished": false,
+        "questionBankImport": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "reviewId": "short:8.12",
+      "category": "short",
+      "originalNumber": "8.12",
+      "originalPages": [
+        152
+      ],
+      "originalTopic": "refrigerator versus air conditioner",
+      "originalReviewFile": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "v264Priority": "P3-STANDARD-TEACHER-SIGNOFF",
+      "priorDeskReviewVersion": "V242",
+      "sourceState": {
+        "originalPublisherStemAndOptionsNotRecreated": true,
+        "originalPublisherTextbookNotModified": true,
+        "originalPdfReinspectedForV266": false,
+        "previousNoNewStemDefectFlag": true,
+        "previousNoCompulsorySolutionFlag": true,
+        "previousNoCompulsorySloAdjudicationFlag": true,
+        "optionalTeacherNoteRequiredForClarity": true,
+        "previousReviewerSourceReason": "The question is answerable as a qualitative compare/contrast: the central reversed-heat-engine mechanism is common, while the target region, purpose and often moisture control differ. Avoid claiming that air conditioning and food refrigeration necessarily use fundamentally different cycles; implementations may be identical in principle.",
+        "qualifiedOriginalSourceRecheck": "PENDING"
+      },
+      "originalPrintedSloProvisional": {
+        "printedCode": "P-11-C-17",
+        "shortDescription": "Refrigerator as reverse heat engine",
+        "printedAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "frameworkPdfPage": 13,
+        "observedItemDemand": "Understanding",
+        "originalDirectFitTeacherSignoff": "PENDING",
+        "certification": "PROVISIONAL-NOT-HUMAN-APPROVED"
+      },
+      "teacherReasoningCandidate": {
+        "scientificReasoning": "Both a typical domestic refrigerator and a conventional air conditioner use external work to move thermal energy from a region intended to be kept cooler to a warmer environment, commonly by a vapor-compression reversed heat-engine cycle. A domestic refrigerator targets a small insulated food compartment; a room air conditioner targets conditioned occupied spaces and may also remove moisture.",
+        "sourceExactness": "Original Short 8.12 on p.152 is a refrigerator versus air conditioner comparison. The exact scope of the printed question should be checked before settling the depth/length of a final teacher response.",
+        "modelChecks": [
+          "Start with shared reversed-heat-engine principle: cold-side heat absorbed, electrical/compressor work input and heat released to warmer surroundings.",
+          "Compare typical target region, insulation, temperature-control aim and possible room dehumidification.",
+          "Do not claim they necessarily operate by fundamentally different physical cycles; ordinary examples may use equivalent vapor-compression stages.",
+          "Do not universalize refrigerants or hardware, and avoid implying all air conditioning systems are identical."
+        ],
+        "provisionalEquations": [
+          "Energy flow magnitudes: Q_hot_rejected = Q_cold_absorbed + W_input"
+        ],
+        "teacherCaution": "Keep comparison at Understanding level and avoid requiring a Carnot coefficient-of-performance numerical that is not authenticated under P-11-C-17.",
+        "markAllocation": "NOT-SET"
+      },
+      "teacherHumanReview": {
+        "exactPublisherWordingAndAllSubpartsOrOptions": "PENDING",
+        "scientificallyIndependentSecondReview": "PENDING",
+        "printedFBISESummativeOutcomeAndCognitive": "PENDING",
+        "clarityAndExceptionsOrNotation": "PENDING",
+        "separateTeacherRubricOrCorrectOptionKey": "PENDING",
+        "originalSourceQuestionScoredRelease": "HOLD",
+        "reviewerName": null,
+        "reviewDate": null,
+        "evidenceUrl": null
+      },
+      "release": {
+        "teacherFinalApproved": false,
+        "approvedAnswerLetter": null,
+        "approvedMarkAllocation": null,
+        "studentScored": false,
+        "studentUnscoredAnswerPublished": false,
+        "questionBankImport": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "humanWorksheet": "quality/unit08/unit08-v266-four-p3-originals-teacher-signoff-worksheet.csv",
+  "globalGates": {
+    "everyOneOfFiftyOriginalsStillHeldForScoredPublication": true,
+    "originalSourceAndQuestionNumbersProtected": true,
+    "grade11Unit7And8Status": "planned",
+    "grade11Unit7And8Assessment": "not-published",
+    "grade11Unit7And8BankCount": 0,
+    "pinnedPreviousGrade11Units1Through6MCQs": 2250,
+    "catalogResources": 59,
+    "noOriginalPublisherQuestionOrAnswerChanged": true,
+    "noStudentPagesOrNavigationModified": true,
+    "noFirebaseRolesOrAuthChanges": true,
+    "noTeacherApprovedKeysOrReleasedAssessments": true,
+    "noExistingStudentScoresModified": true,
+    "ownerScoredRelease": "HOLD"
+  }
+}
