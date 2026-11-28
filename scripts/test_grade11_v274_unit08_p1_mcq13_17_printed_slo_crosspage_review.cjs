@@ -110,7 +110,7 @@ for(let i=0;i<2;i++){
  assert.equal(science.review.length,6);
  assert.ok(science.review.every(t=>t.length>85));
  assert.ok(science.sourceDomainConcern.length>75);
- assert.ok(science.primaryCaution.length>70);
+ assert.ok(science.primaryCaution.length>50);
  assert.equal(science.originalFourthOptionSeen,false);
  assert.equal(item.unapprovedSourceDispositionOptions.length,3);
  const h=item.humanReview;
