@@ -1,0 +1,257 @@
+{
+  "schema": "psn-grade11-unit08-v277-p1-short89-810-boundary-entropy-slo-unapproved",
+  "version": "V277",
+  "purpose": "Two original P1 NBF Unit8 short questions, physically qualified and authentic printed Summative candidate SLOs: simultaneous isothermal/adiabatic (Short8.9) and Carnot cycle entropy by system boundary (Short8.10). Teacher-only, NO original answer keys, marking schemes, certified item SLO or student publication.",
+  "provenance": {
+    "originalNbfTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "sourceOriginalShort09to13": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+    "originalFiftySourceTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalFiftyPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticVerifiedOfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "priorV276P1Packet": "quality/unit08/unit08-v276-two-p1-short87-88-pv-curves-rate-slo-review-no-keys.json",
+    "actualOriginalPdfPage152FreshlyRead": false,
+    "independentQualifiedOriginalTeacherScienceSloSignoff": false
+  },
+  "progress": {
+    "originalAllUnit8EndExercises": 50,
+    "originalP1PriorityTotal": 21,
+    "previousP1DeskItemIds": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5",
+      "short:8.7",
+      "short:8.8"
+    ],
+    "newP1Ids": [
+      "short:8.9",
+      "short:8.10"
+    ],
+    "cumulativeP1PreliminaryReviewPackets": 10,
+    "remainingP1WithNoDedicatedReviewPacket": 11,
+    "preliminaryP2ScienceReviewPackets": 11,
+    "preliminaryP3StandardReviewPackets": 8,
+    "sourceHeldOriginalP0Count": 10,
+    "independentAlternativeDraftsStillUnsigned": 14,
+    "teacherApprovedOriginalKeys": 0,
+    "originalItemDirectSloCognitiveTeacherCertifications": 0,
+    "originalOwnerScoredStudentQuestionsReleased": 0
+  },
+  "items": [
+    {
+      "id": "short:8.9",
+      "originalPrintedNumber": "8.9",
+      "originalCategory": "short",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "whether a path can be adiabatic and isothermal",
+      "originalSourceAudit": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "priority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "originalSourceEvidence": {
+        "publisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "sourceRepairRequired": false,
+        "teacherScienceQualificationRequired": true,
+        "mandatorySloOrCognitiveReview": true,
+        "priorReason": "A categorical 'never' would be wrong, while a casual free-expansion example can also mislead by treating an irreversible non-equilibrium transient as a reversible isothermal curve. The explanation must state which temperatures and system boundaries are compared and make clear the limited assumptions of ideal-gas free expansion. Mapping to the printed First Law outcome is indirect.",
+        "originalPublisherStemNotCopied": true,
+        "originalSourceHasNotBeenReopenedForV277": true,
+        "sourceExactFullQuestionAndSubpartsHumanVerified": "PENDING"
+      },
+      "officialPrintedSloCandidate": {
+        "printedCode": "P-11-C-08",
+        "printedDescription": "First law Q, delta U and work sign usage",
+        "assessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding + Application",
+        "frameworkPdfPage": 13,
+        "originalObservedCognitive": "Understanding",
+        "originalPreviousDirectness": "PROVISIONAL-CANDIDATE",
+        "originalPrintedCodeHumanVerifiedFromPriorV224": true,
+        "sourceSpecificDirectSloFit": "PROVISIONAL-REQUIRES-HUMAN-ORIGINAL-ITEM-JUDGMENT",
+        "teacherApprovedOriginalItemMapping": false,
+        "strictScoredRelease": "HOLD"
+      },
+      "secondaryPriorSourceCandidate": null,
+      "conditionalTeacherPhysics": {
+        "focus": "Can a process satisfy both adiabatic and isothermal criteria? Boundaries, endpoints and reversibility.",
+        "conditionalPhysicalCore": "Adiabatic specifies no boundary heat transfer Q=0; isothermal specifies a constant temperature along an appropriate thermodynamic path. These constraints are compatible in a suitably qualified case, but ideal-gas irreversible free-expansion endpoints being at equal temperature are not a reversible quasistatic isotherm.",
+        "teacherChecks": [
+          "Open original NBF printed p.152 full Short 8.9 and preserve exact wording, any conditions and all subparts before approving an original response.",
+          "Define system, insulating boundary, heat convention and equilibrium-state scope; adiabatic means Q_boundary=0, isothermal means T is constant for the specified thermodynamic process.",
+          "First Law under the work-by-system convention is ΔU=Q−W_by; for an insulated freely expanding ideal gas into vacuum Q=0 and W_by,external=0, hence ΔU=0.",
+          "For a fixed amount of ideal gas, U depends on T alone, so the initial and final equilibrium temperatures for this insulated free expansion are equal, even though the intervening nonequilibrium irreversible transient is not a reversible isothermal P–V curve.",
+          "A genuinely quasistatic ideal-gas path which is both adiabatic and isothermal must have ΔU=0 and Q=0 and therefore net boundary work W_by=0; under ordinary simple compression/expansion assumptions it cannot undergo nonzero reversible volume change.",
+          "Avoid categorical never and avoid claiming every free expansion is isothermal at every instant. Any alternative constant-temperature adiabatic path requires carefully specified material model and work mechanisms.",
+          "Original P-11-C-08 is authentic Summative Knowledge+Understanding+Application First Law; it is only a PROVISIONAL direct candidate for the combined-process question, whose observed cognitive is Understanding.",
+          "Human teacher must establish actual exact source answer, sign qualified physical model and verify full published SLO/cognitive directness before any strict scored use."
+        ],
+        "modelEquations": [
+          "ΔU=Q−W_by (work done by system positive)",
+          "Q_boundary=0 for adiabatic",
+          "T constant for isothermal",
+          "Insulated ideal gas vacuum free expansion: Q=0, W_by=0, ΔU=0 and T_f=T_i at equilibrium endpoints"
+        ],
+        "sourceQuestionFreshlyRead": false,
+        "originalFinalAnswerProvided": false,
+        "approvedHumanPhysics": "PENDING"
+      },
+      "teacherReviewChoices": [
+        {
+          "option": "SOURCE-UNSCORED",
+          "label": "Keep the original for accurately qualified unscored explanatory learning; no school-graded answer or official direct SLO certification.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "option": "AUTHENTIC-SUMMATIVE-DIRECT",
+          "label": "Only after independently examining original printed stem and complete framework wording, certify a genuinely direct Summative outcome at the appropriate cognitive demand.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "option": "STRICT-HOLD",
+          "label": "If the direct original SLO/cognitive fit cannot be authenticated, exclude original from strict scored FBISE-pattern use; any alternative is separately authored and reviewed.",
+          "teacherDecision": "PENDING"
+        }
+      ],
+      "humanReviewGates": {
+        "exactSourceOriginalAndAllSubparts": "PENDING",
+        "correctBoundaryThermalPhysics": "PENDING",
+        "originalDirectPrintedSummativeScope": "PENDING",
+        "originalObservedVsOfficialCognitive": "PENDING",
+        "independentTeacherOriginalSolutionAndRubric": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "originalPdfPageEvidence": null,
+        "officialFrameworkPageEvidence": null,
+        "teacherSignedOriginalAnswer": null,
+        "separateOwnerScoredStudentRelease": "HOLD"
+      },
+      "sourceAndStudentRelease": {
+        "originalQuestionAltered": false,
+        "originalStudentAnswerPublished": false,
+        "newScoredBankItemsAdded": false,
+        "originalMarksApproved": false,
+        "originalSloApproved": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.10",
+      "originalPrintedNumber": "8.10",
+      "originalCategory": "short",
+      "originalPrintedPages": [
+        152
+      ],
+      "topic": "entropy after a Carnot engine cycle",
+      "originalSourceAudit": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "priority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "originalSourceEvidence": {
+        "publisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "sourceRepairRequired": false,
+        "teacherScienceQualificationRequired": true,
+        "mandatorySloOrCognitiveReview": true,
+        "priorReason": "The wording asks whether entropy of a Carnot engine increases each cycle; a reply must distinguish the cyclic working fluid from the complete engine plus reservoirs, and must not equate individual reservoir entropy changes with total entropy generation. Reversible Carnot cycle and generic irreversible engine are different cases; the exact candidate SLO fit needs teacher review.",
+        "originalPublisherStemNotCopied": true,
+        "originalSourceHasNotBeenReopenedForV277": true,
+        "sourceExactFullQuestionAndSubpartsHumanVerified": "PENDING"
+      },
+      "officialPrintedSloCandidate": {
+        "printedCode": "P-11-C-16",
+        "printedDescription": "Carnot engine working principle",
+        "assessment": "Summative",
+        "printedCognitive": "Knowledge + Understanding",
+        "frameworkPdfPage": 13,
+        "originalObservedCognitive": "Understanding",
+        "originalPreviousDirectness": "PROVISIONAL-CANDIDATE",
+        "originalPrintedCodeHumanVerifiedFromPriorV224": true,
+        "sourceSpecificDirectSloFit": "PROVISIONAL-REQUIRES-HUMAN-ORIGINAL-ITEM-JUDGMENT",
+        "teacherApprovedOriginalItemMapping": false,
+        "strictScoredRelease": "HOLD"
+      },
+      "secondaryPriorSourceCandidate": "P-11-C-14",
+      "conditionalTeacherPhysics": {
+        "focus": "Carnot cyclic working-fluid entropy vs heat-reservoir entropy and total entropy generation.",
+        "conditionalPhysicalCore": "The entropy of any working substance returned to the same equilibrium state after a complete cycle has ΔS_working fluid=0 because entropy is a state function. For a reversible Carnot engine, the hot reservoir loses entropy Q_H/T_H and the cold reservoir gains entropy Q_C/T_C with matching magnitudes, so total change (fluid+reservoirs) and entropy production are zero in an ideal reversible cycle. Irreversible cyclic engines have positive total entropy generation.",
+        "teacherChecks": [
+          "Read the exact NBF printed p.152 Short 8.10 and confirm what 'entropy of the Carnot engine' refers to: cyclic working fluid, engine device, two reservoirs, or the entire composite system.",
+          "For any cyclic working fluid returning to the same initial equilibrium state, ΔS_fluid,cycle=0. Do not misinterpret nonzero entropy exchange at an individual hot or cold isothermal stage as net cyclic state change.",
+          "For an IDEAL REVERSIBLE Carnot cycle with positive heat magnitudes Q_H and Q_C, ΔS_hot reservoir=−Q_H/T_H and ΔS_cold reservoir=+Q_C/T_C.",
+          "The reversible Carnot identity Q_H/T_H=Q_C/T_C makes ΔS_hot+ΔS_cold=0, and ΔS_total composite=0 with zero total entropy generation, assuming reservoirs at fixed respective positive kelvin temperatures.",
+          "For a GENERAL IRREVERSIBLE cyclic heat engine, working-fluid ΔS remains zero per cycle, but reservoirs and composite surroundings can have ΔS_total>0 (entropy generation positive); a reservoir by itself need not have zero entropy change.",
+          "Do not assert entropy of the system always stays constant in every reversible noncyclic process. Reversible heat transfer can change subsystem entropy while total entropy generation remains zero.",
+          "Official candidate P-11-C-16 is Summative Knowledge+Understanding on Carnot engine working principle; V242 also mentions P-11-C-14 (reversible versus irreversible). Neither short official descriptor automatically certifies detailed full-cycle entropy-accounting direct SLO fit.",
+          "Before any answer edition or strict summative scoring, qualified teacher must verify exact original source wording, scope, authentic direct SLO and observed Understanding demand, plus signed solution/rubric."
+        ],
+        "modelEquations": [
+          "ΔS_fluid,cycle=0 (state function, complete cycle)",
+          "ΔS_hot reservoir=−Q_H/T_H (heat input magnitude)",
+          "ΔS_cold reservoir=+Q_C/T_C (rejected heat magnitude)",
+          "Reversible Carnot Q_H/T_H=Q_C/T_C so ΔS_total=0",
+          "Irreversible composite cyclic engine: S_gen>0"
+        ],
+        "sourceQuestionFreshlyRead": false,
+        "originalFinalAnswerProvided": false,
+        "approvedHumanPhysics": "PENDING"
+      },
+      "teacherReviewChoices": [
+        {
+          "option": "SOURCE-UNSCORED",
+          "label": "Keep the original for accurately qualified unscored explanatory learning; no school-graded answer or official direct SLO certification.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "option": "AUTHENTIC-SUMMATIVE-DIRECT",
+          "label": "Only after independently examining original printed stem and complete framework wording, certify a genuinely direct Summative outcome at the appropriate cognitive demand.",
+          "teacherDecision": "PENDING"
+        },
+        {
+          "option": "STRICT-HOLD",
+          "label": "If the direct original SLO/cognitive fit cannot be authenticated, exclude original from strict scored FBISE-pattern use; any alternative is separately authored and reviewed.",
+          "teacherDecision": "PENDING"
+        }
+      ],
+      "humanReviewGates": {
+        "exactSourceOriginalAndAllSubparts": "PENDING",
+        "correctBoundaryThermalPhysics": "PENDING",
+        "originalDirectPrintedSummativeScope": "PENDING",
+        "originalObservedVsOfficialCognitive": "PENDING",
+        "independentTeacherOriginalSolutionAndRubric": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "originalPdfPageEvidence": null,
+        "officialFrameworkPageEvidence": null,
+        "teacherSignedOriginalAnswer": null,
+        "separateOwnerScoredStudentRelease": "HOLD"
+      },
+      "sourceAndStudentRelease": {
+        "originalQuestionAltered": false,
+        "originalStudentAnswerPublished": false,
+        "newScoredBankItemsAdded": false,
+        "originalMarksApproved": false,
+        "originalSloApproved": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "humanReviewWorksheet": "quality/unit08/unit08-v277-two-p1-short89-810-human-science-slo-review.csv",
+  "protections": {
+    "originalFiftyEndExercisesScoredHeld": true,
+    "allOriginalTextAndSourceQuestionsUntouched": true,
+    "short89NoIrreversibleTransientCalledReversibleIsothermalPath": true,
+    "short810NoEngineFluidReservoirEntropyConflation": true,
+    "neitherOriginalHumanApprovedForScoring": true,
+    "noOriginalTeacherApprovedMarkingSchemeOrKey": true,
+    "noStudentExamTestBuilderImport": true,
+    "tenOriginalP0SourceHoldsPreserved": true,
+    "fourteenIndependentAlternativeDraftsHeld": true,
+    "noPortalNavbarSidebarOrLearningItemChanges": true,
+    "noFirebaseRolesAuthOrSavedScoresChanges": true,
+    "grade11Unit7and8Status": "planned",
+    "grade11Unit7and8AssessmentStatus": "not-published",
+    "grade11Unit7and8ApprovedScoredMcqs": 0,
+    "pinnedGrade11Unit1to6Mcqs": 2250,
+    "pinnedCatalogResourceCount": 59,
+    "ownerOriginalStudentScoredRelease": "HOLD"
+  }
+}
