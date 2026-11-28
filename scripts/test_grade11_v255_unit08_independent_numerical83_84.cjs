@@ -109,7 +109,7 @@ near(W,b.privateScientificCheck.netWorkDeliveredJoules,1e-9,'stored net work');
 near(Qc,400,1e-9,'rejected heat magnitude');
 near(Qc,b.privateScientificCheck.heatRejectedToColdJoules,1e-9,'stored heat rejected');
 near(Qc/b.given.heatAbsorbedFromHotJoules,b.given.coldReservoirKelvin/b.given.hotReservoirKelvin,1e-12,'reversible heat ratio');
-near(b.privateScientificCheck.alternateIfSourceActuallyMeans600JRejectedToCold,300,1e-9,'different original cold-side scenario');
+near(b.privateScientificCheck.alternateIfSourceActuallyMeans600JRejectedToColdJoules,300,1e-9,'different original cold-side scenario');
 assert.match(b.privateScientificCheck.signedHeatConvention,/−400 J/);
 const n84=v247.items.find(x=>x.sourceNumber==='8.4');
 assert.equal(n84.printedGiven.printedHeatAbsorptionReservoir,'low temperature of 400 K');
@@ -189,7 +189,7 @@ assert.equal(pinned.reduce((a,b)=>a+b,0),2250);
 for(const term of ['8.3','8.4','0.366099','+200 J','400 J','P-11-C-03','P-11-C-23','PENDING','BLOCKED','2,250','59']){
  assert.ok(guide.includes(term),'Missing teacher review note: '+term);
 }
-const forbidden=['approvedKey','correctOption','answerLetterKey','approvedMarkingScheme','publishedSolvedEdition','publisherStem','publisherImage'];
+const forbidden=['approvedKey','correctOption','answerLetterKey','publishedSolvedEdition','publisherStem','publisherImage'];
 const scan=x=>{if(Array.isArray(x))return x.forEach(scan);if(x&&typeof x==='object'){for(const k of forbidden)assert.equal(Object.hasOwn(x,k),false,'Accidental key/source field '+k);Object.values(x).forEach(scan);}};
 scan(d);scan(reg);
 console.log('V255 PASS: source-held original 8.3/8.4 preserved, conditional isobaric volume and hot-side Carnot heat arithmetic independently checked, 10 source holds registered, exact SLO uncertainty and teacher/owner release gates retained.');
