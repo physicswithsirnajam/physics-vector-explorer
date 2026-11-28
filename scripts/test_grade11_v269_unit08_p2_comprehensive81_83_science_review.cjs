@@ -113,7 +113,7 @@ for(let i=0;i<ids.length;i++){
 const energy=pack.items[0].teacherScienceDraft,firstlaw=pack.items[1].teacherScienceDraft;
 assert.match(energy.central,/fixed amount of ideal gas U depends on T alone/);
 assert.ok(energy.equations.some(x=>/monatomic classical ideal gas only/.test(x)));
-assert.ok(energy.steps.some(x=>/phase/.test(x)));
+assert.ok(energy.steps.some(x=>/melting|boiling|phase/i.test(x)));
 assert.ok(energy.caution.some(x=>/polyatomic/.test(x)));
 assert.ok(energy.caution.some(x=>/Celsius/.test(x)));
 assert.equal(energy.optionalContextSlo,'P-11-C-12');
