@@ -103,7 +103,7 @@ for(let i=0;i<ids.length;i++){
  const h=x.independentHumanReviews;
  for(const k of ['exactOriginalPublisherPrompt','correctScienceAndModelAssumptions','compulsoryAnswerCaveats','officialFBISESummativeSloCognitive','sourceFaithfulRubricExplanationAndMarks'])assert.equal(h[k],'PENDING');
  for(const k of ['reviewer','reviewedDate','reviewEvidence','approvedMarks'])assert.equal(h[k],null);
- assert.equal(h.separateOwnerStudentPublication,'HOLD');
+ assert.equal(h.ownerScoredRelease,'HOLD');
  assert.equal(x.publication.approvedTeacherResponse,false);
  assert.equal(x.publication.publishedTeacherKey,false);
  assert.equal(x.publication.publishedStudentScoreItem,false);
