@@ -1,0 +1,246 @@
+{
+  "schema": "psn-grade11-unit08-v276-p1-short87-88-adiabatic-isothermal-rate-holds-no-keys",
+  "version": "V276",
+  "purpose": "Two original Grade XI NBF Unit8 P1 short responses requiring teacher judgement: Short8.7 reversible ideal-gas same-state P–V derivative comparison vs printed P-11-C-10, Short8.8 'typically slow/fast' heuristic with no independently verified direct Summative SLO. Source preserved; no original answer keys or scores.",
+  "provenance": {
+    "grade11TextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "previousOriginalPhysicsReview": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+    "originalFiftySourceTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalFiftyPriority": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "originalPrintedOfficialFbiseFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousP1SixReviewPackets": "quality/unit08/unit08-v275-two-p1-mcq18-short85-thermal-gas-slo-review-no-keys.json",
+    "originalNbfPdfReopenedForV276": false,
+    "independentHumanTeacherSourceAndSloEvidenceProvided": false
+  },
+  "counts": {
+    "originalUnit8Exercises": 50,
+    "originalP1Queue": 21,
+    "previouslyDraftedP1Ids": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5"
+    ],
+    "currentP1Ids": [
+      "short:8.7",
+      "short:8.8"
+    ],
+    "cumulativeP1DeskReviewDossiers": 8,
+    "remainingP1WithoutDedicatedDossier": 13,
+    "priorP2TeacherSciencePreliminaryDrafts": 11,
+    "priorP3TeacherStandardPreliminaryDrafts": 8,
+    "originalSourceHeldP0": 10,
+    "independentAlternativesStillUnsigned": 14,
+    "originalTeacherApprovedAnswerKeys": 0,
+    "itemLevelOfficialSloCertified": 0,
+    "originalOwnerScoredStudentQuestions": 0
+  },
+  "items": [
+    {
+      "id": "short:8.7",
+      "sourceType": "original NBF Grade XI Unit8 end-exercise short-response item",
+      "originalPrintedNumber": "8.7",
+      "originalPrintedPages": [
+        152
+      ],
+      "originalTopic": "adiabatic versus isothermal pressure–volume slopes",
+      "previousAuditFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "actualTextbookSourceNewlyReopened": false,
+      "originalQuestionTextReproduced": false,
+      "sourcePreservation": {
+        "publisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "noCompulsoryOriginalStemRepair": true,
+        "qualifiedTeacherExplanationRequired": true,
+        "compulsorySloAndCognitiveAdjudication": true,
+        "previousSourceReason": "The original asks about a comparison that requires two curves evaluated at the same state, on the same P–V axes. The usual power laws rely on a reversible/quasistatic ideal-gas model (often constant heat capacities). Comparing slopes at unrelated points or asserting the result for arbitrary real fluids without conditions would be misleading. Cognitive and direct-SLO fit also need teacher sign-off.",
+        "previousSourceFlags": [],
+        "actualFullSourceQuestionTeacherVerified": "PENDING"
+      },
+      "officialPrintedCandidate": {
+        "code": "P-11-C-10",
+        "description": "Constant-temperature pressure-volume graph",
+        "assessment": "Summative",
+        "printedCognitive": "Application",
+        "frameworkPage": 13,
+        "observedOriginalCognitive": "Understanding",
+        "previousDirectMapping": "PROVISIONAL-CANDIDATE",
+        "mismatch": "PRINTED-APPLICATION-OUTCOME-ISOTHERM-ONLY-VERSUS-ORIGINAL-UNDERSTANDING-COMPARATIVE-ADIABAT",
+        "directnessCertified": false,
+        "cognitiveFitCertified": false,
+        "strictScoredRelease": "HOLD"
+      },
+      "scienceTeacherOnly": {
+        "proposition": "Under a reversible/quasistatic calorically perfect ideal-gas model, the adiabat is steeper (larger absolute negative local dP/dV) than the isotherm at the SAME positive P,V state.",
+        "modelAssumptions": [
+          "Use the SAME positive pressure and volume point P>0,V>0 at the intersection of both model curves; comparing gradients at unrelated states is not meaningful.",
+          "One fixed ideal-gas amount, pressure and volume as equilibrium variables, reversible/quasistatic routes, and a calorically perfect gas with constant positive heat capacities and γ=Cp/Cv>1.",
+          "Isothermal model PV=constant for an ideal gas; reversible adiabatic model PV^γ=constant (with appropriate ideal-gas heat-capacity assumptions).",
+          "At the common P,V point, (dP/dV)_T=−P/V whereas (dP/dV)_S=−γP/V. Hence |(dP/dV)_S|>|(dP/dV)_T| when γ>1.",
+          "A steepness statement concerns TANGENT SLOPES at a common state; curves need not be copied from a textbook figure, and a fully marked student graph is NOT approved in this packet.",
+          "The usual ideal-gas equality dP/dV=−γP/V along reversible adiabatic curves does not establish identical slope behaviour for arbitrary irreversible or strongly non-ideal material systems."
+        ],
+        "conditionalEquations": [
+          "PV=constant (ideal-gas reversible isotherm, fixed n and T)",
+          "PV^γ=constant (reversible ideal-gas adiabat with constant γ)",
+          "(dP/dV)_T=−P/V",
+          "(dP/dV)_S=−γP/V",
+          "γ=Cp/Cv>1 implies |(dP/dV)_S|>|(dP/dV)_T| at the same P,V"
+        ],
+        "officialSloRisk": "Printed P-11-C-10 is Summative Application and specifically addresses a constant-temperature P–V graph. The original comparison with a reversible adiabat and slope γ is not explicitly stated in its short printed descriptor; source original observed Understanding. Directness and cognitive fit are BOTH human pending.",
+        "sourceAnswerApproval": "PENDING",
+        "sourceFigureReplicated": false,
+        "originalNumericalAnswerProvided": false
+      },
+      "decisionCandidates": [
+        {
+          "status": "PENDING",
+          "label": "Retain original NBF source item only for explicitly marked unscored student learning, after independent source and science approval."
+        },
+        {
+          "status": "PENDING",
+          "label": "If authentic direct Summative and permitted cognitive mapping exists, cite official printed page, review original full stem and independently approve before strict use."
+        },
+        {
+          "status": "PENDING",
+          "label": "If no authentic direct Summative/cognitive fit exists, exclude original from scored exam use; any new question is an independent source, not a publisher correction."
+        }
+      ],
+      "humanReviews": {
+        "actualSourceQuestionAndConditions": "PENDING",
+        "modelAssumptionsAndIndependentPhysics": "PENDING",
+        "directAuthenticPrintedSummativeSlo": "PENDING",
+        "observedVsPrintedCognitive": "PENDING",
+        "sourceFaithfulOriginalTeacherAnswerAndDisposition": "PENDING",
+        "reviewer": null,
+        "date": null,
+        "sourcePageEvidence": null,
+        "frameworkPageEvidence": null,
+        "approvedRubric": null,
+        "separateOwnerStudentScoredRelease": "HOLD"
+      },
+      "release": {
+        "originalTextEdited": false,
+        "sourceOptionOrSubpartRemoved": false,
+        "teacherOriginalAnswerApproved": false,
+        "originalDirectSloApproved": false,
+        "studentQuestionImported": false,
+        "ownerScoredPermission": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.8",
+      "sourceType": "original NBF Grade XI Unit8 end-exercise short-response item",
+      "originalPrintedNumber": "8.8",
+      "originalPrintedPages": [
+        152
+      ],
+      "originalTopic": "typical rates of isothermal versus adiabatic processes",
+      "previousAuditFile": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "actualTextbookSourceNewlyReopened": false,
+      "originalQuestionTextReproduced": false,
+      "sourcePreservation": {
+        "publisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "noCompulsoryOriginalStemRepair": true,
+        "qualifiedTeacherExplanationRequired": true,
+        "compulsorySloAndCognitiveAdjudication": true,
+        "previousSourceReason": "The original's 'typically' expresses a pedagogical heuristic, not a thermodynamic definition. Isothermal means constant temperature; adiabatic means no heat crosses the system boundary. The process rate alone does not establish either property, and the current source framework inventory has no confirmed direct SLO about rate as a definition.",
+        "previousSourceFlags": [
+          "SHORT-8.8"
+        ],
+        "actualFullSourceQuestionTeacherVerified": "PENDING"
+      },
+      "officialPrintedCandidate": {
+        "code": null,
+        "description": null,
+        "assessment": null,
+        "printedCognitive": null,
+        "frameworkPage": null,
+        "observedOriginalCognitive": "Understanding",
+        "previousDirectMapping": "NOT-ESTABLISHED",
+        "mismatch": "NO-CONFIRMED-DIRECT-SUMMATIVE-RATE-OF-PROCESS-SLO",
+        "directnessCertified": false,
+        "cognitiveFitCertified": false,
+        "strictScoredRelease": "HOLD"
+      },
+      "scienceTeacherOnly": {
+        "proposition": "Isothermal denotes constant system temperature for the specified interval; adiabatic denotes zero heat transfer across the selected system boundary. Neither is defined by process speed.",
+        "modelAssumptions": [
+          "Specify system and its thermal boundary; isothermal means T constant for the system's chosen equilibrium states, adiabatic means δQ=0 across that boundary.",
+          "Common classroom heuristic: slow changes with effective thermal contact can remain approximately isothermal, whereas rapid changes relative to heat-transfer timescales can approximately suppress heat exchange.",
+          "The relevant comparison is process duration against thermal equilibration/heat-transfer timescales, plus insulation and other boundary conditions — NOT speed by itself.",
+          "Slow deformation inside an insulated container can remain adiabatic despite slow process time; the rate does not force heat flow when insulation prevents it.",
+          "A suitably controlled process may maintain a constant temperature at a relatively short timescale if sufficient active thermal coupling exists; 'fast' is not a synonym for adiabatic.",
+          "An adiabatic process need not have constant temperature, and an isothermal process need not transfer heat in every case (e.g., an ideal-gas free expansion between equilibrium endpoints under suitable conditions).",
+          "Prior original source audit marks no verified DIRECT Summative outcome for 'typically slow versus fast' as a process definition. If no source-authenticated item-level direct framework match can be demonstrated, withhold original strict scored publication."
+        ],
+        "conditionalEquations": [
+          "Isothermal: ΔT=0 for the selected system equilibrium states",
+          "Adiabatic: Q_boundary=0 for the chosen process",
+          "Timescale comparison: process_time versus thermal_exchange_time, conditional heuristic only"
+        ],
+        "officialSloRisk": "No direct verified Unit 8 Domain C printed Summative outcome for unconditional slow-versus-fast process distinction. Candidate official code remains NULL; original observed Understanding alone is not sufficient to score.",
+        "sourceAnswerApproval": "PENDING",
+        "sourceFigureReplicated": false,
+        "originalNumericalAnswerProvided": false
+      },
+      "decisionCandidates": [
+        {
+          "status": "PENDING",
+          "label": "Retain original NBF source item only for explicitly marked unscored student learning, after independent source and science approval."
+        },
+        {
+          "status": "PENDING",
+          "label": "If authentic direct Summative and permitted cognitive mapping exists, cite official printed page, review original full stem and independently approve before strict use."
+        },
+        {
+          "status": "PENDING",
+          "label": "If no authentic direct Summative/cognitive fit exists, exclude original from scored exam use; any new question is an independent source, not a publisher correction."
+        }
+      ],
+      "humanReviews": {
+        "actualSourceQuestionAndConditions": "PENDING",
+        "modelAssumptionsAndIndependentPhysics": "PENDING",
+        "directAuthenticPrintedSummativeSlo": "PENDING",
+        "observedVsPrintedCognitive": "PENDING",
+        "sourceFaithfulOriginalTeacherAnswerAndDisposition": "PENDING",
+        "reviewer": null,
+        "date": null,
+        "sourcePageEvidence": null,
+        "frameworkPageEvidence": null,
+        "approvedRubric": null,
+        "separateOwnerStudentScoredRelease": "HOLD"
+      },
+      "release": {
+        "originalTextEdited": false,
+        "sourceOptionOrSubpartRemoved": false,
+        "teacherOriginalAnswerApproved": false,
+        "originalDirectSloApproved": false,
+        "studentQuestionImported": false,
+        "ownerScoredPermission": "HOLD"
+      }
+    }
+  ],
+  "humanReviewWorksheet": "quality/unit08/unit08-v276-two-p1-short87-88-human-slo-review.csv",
+  "protections": {
+    "all50OriginalsScoredHeld": true,
+    "originalPublisherStemsAndExerciseNumbersUnmodified": true,
+    "short87NoUnconditionalAdiabaticSlopeGeneralization": true,
+    "short88NoRateAsThermodynamicDefinition": true,
+    "short88NoUnverifiedDirectSummativeSloInvented": true,
+    "short87PrintedSloApplicationAndObservedUnderstandingPreserved": true,
+    "noOriginalTeacherMarkingSchemeOrAnswerKeyApproved": true,
+    "noStudentTestBankOrExamImports": true,
+    "all10P0SourceOriginalsRemainBlocked": true,
+    "all14IndependentAlternativesStillUnapproved": true,
+    "noPortalSidebarUiOrNavModification": true,
+    "noAuthFirebaseSavedStudentScoreModification": true,
+    "units7and8Status": "planned",
+    "units7and8AssessmentStatus": "not-published",
+    "units7and8ScoredQuestionCount": 0,
+    "pinnedUnit1to6PublicMcqs": 2250,
+    "portalLearningResources": 59,
+    "ownerStudentOriginalRelease": "HOLD"
+  }
+}
