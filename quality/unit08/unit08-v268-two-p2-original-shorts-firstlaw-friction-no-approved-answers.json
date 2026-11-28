@@ -1,0 +1,250 @@
+{
+  "schema": "psn-grade11-unit08-v268-p2-original-short86-811-qualified-science-drafts-no-approved-answers",
+  "version": "V268",
+  "purpose": "Teacher-only conditioned explanations for source original Short 8.6 and 8.11 after V267; distinguish First-Law Q/W from ΔU and friction entropy generation from subsystem entropy balance.",
+  "originalProvenance": {
+    "printedNbfUnit": 8,
+    "printedPages": [
+      152
+    ],
+    "sourcePdfOriginalSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalReviewShort86": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+    "originalReviewShort811": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+    "originalFiftyAudit": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticSloFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previousP2Batch": "quality/unit08/unit08-v267-two-p2-original-short-science-qualifications-no-keys.json",
+    "originalPdfFreshlyInspected": false,
+    "originalStemsCopied": false,
+    "independentHumanEvidenceSupplied": false
+  },
+  "counts": {
+    "currentP2Shorts": 2,
+    "originalIds": [
+      "short:8.6",
+      "short:8.11"
+    ],
+    "v267AlreadyPreparedP2Originals": [
+      "short:8.3",
+      "short:8.4"
+    ],
+    "cumulativeP2OriginalDrafts": 4,
+    "originalP2Pool": 11,
+    "remainingP2NotYetPrepared": 7,
+    "protectedPublisherSourceHolds": 10,
+    "previousIndependentAlternateDraftsUnapproved": 14,
+    "teacherApprovedAnswers": 0,
+    "ownerPublishedScores": 0
+  },
+  "items": [
+    {
+      "id": "short:8.6",
+      "category": "short",
+      "sourceNumber": "8.6",
+      "publisherPrintedPages": [
+        152
+      ],
+      "originalTopic": "whether heat input always raises internal energy",
+      "priorSourceReview": "quality/unit08/unit08-v241-short05-08-review-no-answers.json",
+      "priorReviewVersion": "V241",
+      "originalPriorSourceFlags": [],
+      "sourceTriage": {
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "sourceLevelRepairRequired": false,
+        "compulsoryScienceExplanationQualification": true,
+        "compulsoryOfficialSloOrCognitiveAdjudication": false,
+        "originalSourceReason": "The word 'necessarily' must not be misread as an always-positive state-variable change. For a closed system with negligible kinetic/potential energy variation and the textbook's work-by convention, the first-law balance allows positive, zero or negative ΔU depending on the work done by the system. Avoid implying a heat input is stored completely as internal energy.",
+        "originalTextbookNeverEdited": true,
+        "pdfFreshlyInspectedV268": false,
+        "originalQuestionNotTranscribed": true,
+        "exactOriginalPublisherQuestionHumanRecheck": "PENDING",
+        "v264CategoryPriority": "P2-TEACHER-SCIENCE-OR-PRESENTATION"
+      },
+      "provisionalPrintedFramework": {
+        "exactCode": "P-11-C-08",
+        "shortDescription": "First law Q, delta U and work sign usage",
+        "assessment": "Summative",
+        "officialCognitive": "Knowledge + Understanding + Application",
+        "observedQuestionDemand": "Understanding",
+        "frameworkPrintedPdfPage": 13,
+        "actualQuestionDirectFitHumanCert": "PENDING",
+        "originalQuestionNotCertifiedScored": true
+      },
+      "teacherOnlyScienceDraft": {
+        "title": "First Law: positive heat input does not force internal energy to increase",
+        "sourceModel": "The original textbook Short 8.6 is a qualitative question about whether heat entering a system necessarily raises internal energy. The word necessarily makes the closed-system work-by balance central; do not invent source quantities or rewrite the source as a numerical calculation.",
+        "reasoning": [
+          "Define a closed thermodynamic system. Heat Q_in > 0 enters due to a temperature difference; W_by > 0 denotes work performed BY the system on the surroundings.",
+          "With negligible changes of bulk kinetic and potential energy, the first law is ΔU = Q_in − W_by. Heat input can partly or entirely leave as mechanical work.",
+          "If W_by < Q_in, then ΔU > 0; if W_by = Q_in, then ΔU = 0; and if W_by > Q_in, then ΔU < 0 despite Q_in > 0.",
+          "For ideal gas expansion, part of the energy supplied as heat may perform pressure-volume work. Work done ON the gas must use the opposite sign convention.",
+          "Verify the exact original NBF question wording. A final source-faithful rubric should explain the three possible signs only to the depth expected at Understanding, not impose an unprinted numerical question."
+        ],
+        "physicsEquations": [
+          "ΔU = Q_in − W_by",
+          "Q_in > 0; W_by < Q_in ⇒ ΔU > 0",
+          "Q_in > 0; W_by = Q_in ⇒ ΔU = 0",
+          "Q_in > 0; W_by > Q_in ⇒ ΔU < 0"
+        ],
+        "conditionalExample": {
+          "description": "Teacher-created conceptual three-case sign table using positive symbolic energy E, not original textbook numbers.",
+          "cases": [
+            {
+              "Q_in": "+E",
+              "W_by": "0",
+              "deltaU": "+E",
+              "interpretation": "positive internal-energy gain"
+            },
+            {
+              "Q_in": "+E",
+              "W_by": "+E",
+              "deltaU": "0",
+              "interpretation": "no net internal-energy change"
+            },
+            {
+              "Q_in": "+E",
+              "W_by": "+2E",
+              "deltaU": "-E",
+              "interpretation": "internal energy falls while heat enters"
+            }
+          ]
+        },
+        "caveats": [
+          "The First Law does not say that incoming heat is entirely retained as internal energy.",
+          "Use one consistent work-BY sign convention; W_on = −W_by if referring to compression.",
+          "For a general system, other work modes and changes in macroscopic kinetic/potential energy must be handled; this simplified ΔU formula has stated assumptions.",
+          "Do not confuse heat-transfer Q with stored heat content. Heat is energy in transit across a system boundary.",
+          "Do not claim positive Q guarantees a rise in temperature of arbitrary substances or processes; distinguish U and T if extra assumptions are not specified."
+        ],
+        "mandatorySourceQualification": "For a closed system with the chapter's heat-in and work-by convention and negligible macro KE/PE change, ΔU depends on BOTH heat added and work done; positive Q alone cannot determine its sign.",
+        "teacherMarkingScheme": "PENDING-NOT-APPROVED"
+      },
+      "humanTeacherGates": {
+        "originalStemAndContextInspection": "PENDING",
+        "independentPhysicsAndBoundaryReview": "PENDING",
+        "compulsoryExplanatoryQualification": "PENDING",
+        "directFBISESummativeAndCognitiveApproval": "PENDING",
+        "teacherAnswerAndMarkingRubricApproval": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredPermission": "HOLD"
+      },
+      "release": {
+        "originalScoredStudentQuestion": false,
+        "originalAnswerEditionPublished": false,
+        "qualifiedTeacherApproved": false,
+        "studentBankImported": false,
+        "ownerFinalRelease": "HOLD"
+      }
+    },
+    {
+      "id": "short:8.11",
+      "category": "short",
+      "sourceNumber": "8.11",
+      "publisherPrintedPages": [
+        152
+      ],
+      "originalTopic": "entropy effects of friction",
+      "priorSourceReview": "quality/unit08/unit08-v242-short09-13-review-no-answers.json",
+      "priorReviewVersion": "V242",
+      "originalPriorSourceFlags": [],
+      "sourceTriage": {
+        "previousPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "sourceLevelRepairRequired": false,
+        "compulsoryScienceExplanationQualification": true,
+        "compulsoryOfficialSloOrCognitiveAdjudication": false,
+        "originalSourceReason": "The original asks whether the entropy of 'a system' increases or decreases due to friction. For an isolated system, friction produces entropy, but without defining the system boundary and heat exchanges, the net system entropy change cannot be inferred from friction alone. A qualified response should preserve the common isolated-whole result without making an unbounded absolute claim.",
+        "originalTextbookNeverEdited": true,
+        "pdfFreshlyInspectedV268": false,
+        "originalQuestionNotTranscribed": true,
+        "exactOriginalPublisherQuestionHumanRecheck": "PENDING",
+        "v264CategoryPriority": "P2-TEACHER-SCIENCE-OR-PRESENTATION"
+      },
+      "provisionalPrintedFramework": {
+        "exactCode": "P-11-C-20",
+        "shortDescription": "Energy degradation in natural processes",
+        "assessment": "Summative",
+        "officialCognitive": "Understanding",
+        "observedQuestionDemand": "Understanding",
+        "frameworkPrintedPdfPage": 14,
+        "actualQuestionDirectFitHumanCert": "PENDING",
+        "originalQuestionNotCertifiedScored": true
+      },
+      "teacherOnlyScienceDraft": {
+        "title": "Friction generates entropy, but system entropy and produced entropy are different",
+        "sourceModel": "The original NBF Short 8.11 asks how friction affects entropy of 'a system.' Earlier source review flags that system boundary, heat flow and entropy generation must be distinguished; do not assume every chosen system is isolated or simply say entropy always increases.",
+        "reasoning": [
+          "Friction is an irreversible dissipative process that generates entropy S_gen >= 0, with positive entropy production for nonzero irreversible friction under the assumed thermodynamic conditions.",
+          "For a complete isolated system, no entropy is transported through its outer boundary by heat or mass, so ΔS_total = S_gen > 0 for a finite friction process.",
+          "For a chosen non-isolated closed subsystem, entropy may enter or leave across its boundary with heat. Then ΔS_subsystem = entropy transferred in with heat − entropy transferred out with heat + S_gen, under the appropriate boundary temperatures.",
+          "If entropy exported to the surroundings exceeds positive entropy generated within the subsystem, that subsystem can have ΔS_subsystem < 0 even though the combined total entropy still increases.",
+          "An acceptable source-faithful answer should explicitly say friction generates entropy, isolated whole entropy increases, and net entropy change of a non-isolated subsystem is conditional on exchanges and boundary.",
+          "Verify how the original book defines system and whether the question presupposes isolation. Keep the response at the authenticated Understanding level, not an unasked entropy integral or Carnot numerical."
+        ],
+        "physicsEquations": [
+          "Closed subsystem entropy balance: ΔS_sys = ∫(δQ/T_boundary) + S_gen, with suitable boundary thermal equilibrium conditions and no matter flow",
+          "Isolated total: ΔS_isolated = S_gen > 0 when irreversible friction actually occurs",
+          "S_gen ≥ 0; ΔS_subsystem can be negative when boundary entropy export > S_gen"
+        ],
+        "illustrativeExample": {
+          "description": "Internal teacher-only SYMBOLIC entropy-budget example, not a textbook value: with S_gen=s and entropy export=2s for s>0, ΔS_sys=−s while ΔS_universe remains nonnegative after including environment.",
+          "assumptions": [
+            "Closed subsystem with well-defined heat-transfer boundary temperature",
+            "Entropy produced within is s > 0",
+            "Entropy exported via boundary heat transfer is 2s",
+            "Net subsystem entropy change is −s; surrounding gain is +2s",
+            "The full isolated aggregate entropy gain is +s"
+          ]
+        },
+        "caveats": [
+          "The Second Law requires nonnegative entropy generation; do not claim every subsystem's net entropy change must be positive.",
+          "Do not confuse energy conservation with entropy production; dissipated mechanical work becomes energy less available for useful work, not lost energy.",
+          "System boundary matters: a complete isolated whole and a cooled non-isolated subsystem have different entropy balances.",
+          "A reversible idealization would have S_gen = 0; finite friction is irreversible.",
+          "At a heat-transfer boundary, use appropriate local boundary temperature; ∫δQ/T cannot be blindly evaluated from arbitrary heat or a single average temperature.",
+          "Do not assume 'friction creates heat' means heat necessarily crosses an external boundary. Internal friction can produce entropy without external heat transfer."
+        ],
+        "alternativeSloContext": "P-11-C-19 concerns entropy increase as energy degradation, also printed Summative Understanding; it is contextual only and not an approved replacement for P-11-C-20.",
+        "mandatorySourceQualification": "An isolated whole with friction has net entropy gain, but a non-isolated subsystem can export entropy; distinguish positive S_gen from uncertain sign of ΔS_sys.",
+        "teacherMarkingScheme": "PENDING-NOT-APPROVED"
+      },
+      "humanTeacherGates": {
+        "originalStemAndContextInspection": "PENDING",
+        "independentPhysicsAndBoundaryReview": "PENDING",
+        "compulsoryExplanatoryQualification": "PENDING",
+        "directFBISESummativeAndCognitiveApproval": "PENDING",
+        "teacherAnswerAndMarkingRubricApproval": "PENDING",
+        "reviewer": null,
+        "reviewDate": null,
+        "sourceEvidence": null,
+        "approvedMarks": null,
+        "ownerScoredPermission": "HOLD"
+      },
+      "release": {
+        "originalScoredStudentQuestion": false,
+        "originalAnswerEditionPublished": false,
+        "qualifiedTeacherApproved": false,
+        "studentBankImported": false,
+        "ownerFinalRelease": "HOLD"
+      }
+    }
+  ],
+  "teacherWorksheetPath": "quality/unit08/unit08-v268-two-original-p2-short-human-teacher-review.csv",
+  "policy": {
+    "allFiftyOriginalSourceExercisesStillScoredHeld": true,
+    "noPublisherStemOrAnswerMutation": true,
+    "noApprovedTeacherMarkingSchemes": true,
+    "noNewBankImport": true,
+    "noStudentUIOrNavigationChange": true,
+    "noFirebaseRulesOrRolesMutation": true,
+    "noUserScoresChanged": true,
+    "unit7And8Status": "planned",
+    "unit7And8AssessmentStatus": "not-published",
+    "unit7And8QuestionBankCount": 0,
+    "liveUnits1Through6McqCount": 2250,
+    "resourceCount": 59,
+    "ownerRelease": "HOLD"
+  }
+}
