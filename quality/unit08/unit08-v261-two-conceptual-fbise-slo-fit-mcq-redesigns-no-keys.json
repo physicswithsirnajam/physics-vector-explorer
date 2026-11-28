@@ -1,0 +1,168 @@
+{
+  "schema": "psn-grade11-unit08-v261-two-conceptual-redesign-candidates-no-approved-keys",
+  "version": "V261",
+  "purpose": "Source-independent UNDERSTANDING and KNOWLEDGE-level redesigns for two held Unit 8 numerical Application MCQ replacements; preserve original source and prior numerical candidates; no teacher approval",
+  "upstream": {
+    "originalTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalSourceHolds": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "tenItemMatrix": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "previousNumericalMcqDrafts": [
+      "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json"
+    ],
+    "officialPrintedFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "sourcePdfFreshlyInspectedInV261": false
+  },
+  "candidates": [
+    {
+      "candidateId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+      "independentReplacementFor": "mcq:10",
+      "originalPublisherPrintedPage": 151,
+      "priorApplicationLevelDraftId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "designMode": "NEW-CONCEPTUAL-UNDERSTANDING-ALTERNATIVE; NOT an edit to prior candidate",
+      "stem": "A refrigerator uses electrical energy to transfer thermal energy from a cold cabinet to a warmer kitchen. Which description correctly explains its operation as a reversed heat engine?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It takes work input, removes heat from the cabinet, and releases more heat to the kitchen than it removes from the cabinet."
+        },
+        {
+          "label": "B",
+          "text": "It uses the heat removed from the cabinet entirely to produce work output, without releasing heat to the kitchen."
+        },
+        {
+          "label": "C",
+          "text": "It transfers heat from the colder cabinet to the warmer kitchen naturally, so no work input is required."
+        },
+        {
+          "label": "D",
+          "text": "It absorbs heat from the warmer kitchen and delivers that heat into the colder cabinet as its normal cooling action."
+        }
+      ],
+      "independentlyCreated": true,
+      "publishedOriginalTextCopied": false,
+      "publisherAnswerOptionsCopied": false,
+      "model": {
+        "system": "refrigerator transfers heat from colder cabinet to warmer room with work input",
+        "conceptualRequirements": [
+          "heat is extracted from cold cabinet and delivered to hotter kitchen",
+          "external work input powers forced cold-to-hot heat transfer",
+          "work/heat balance: heat rejected to kitchen exceeds heat removed from cabinet by work input",
+          "thermal energy would not flow cold-to-hot spontaneously without work"
+        ],
+        "privateReviewerCheck": "For a cycle, Q_hot = Q_cold + W_in with W_in>0 and Q_hot>Q_cold. This is conceptual explanation, not a calculation of cabinet temperature or reversible Carnot COP.",
+        "uniquenessFirstPass": "MODEL-ONLY; INDEPENDENT HUMAN TEACHER MUST REVIEW ALL FOUR OPTIONS",
+        "sourceDistinction": "Avoids the original temperature-only COP ambiguity and avoids assigning numeric Application demand to an official Understanding outcome."
+      },
+      "assessment": {
+        "directCandidatePrintedSlo": "P-11-C-17",
+        "printedSloShortDescription": "Refrigerator as reverse heat engine",
+        "printedStatus": "Summative",
+        "printedCognitive": "Understanding",
+        "newQuestionObservedCognitive": "Understanding",
+        "sourcePriorNumericDraftDemand": "Application",
+        "fit": "DIRECT-PROVISIONAL-REDESIGN; official item-level teacher verification PENDING",
+        "humanSloApproval": "PENDING"
+      },
+      "teacherReview": {
+        "secondIndependentScienceReviewer": "PENDING",
+        "fourOptionUniqueChoiceApproval": "PENDING",
+        "physicsModelApproval": "PENDING",
+        "actualFBISEItemDirectness": "PENDING",
+        "finalAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "approvedAnswerLetterIncluded": false,
+        "teacherApproved": false,
+        "studentScored": "BLOCKED",
+        "studentUnscoredPublished": false,
+        "testBuilderImported": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "candidateId": "U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02",
+      "independentReplacementFor": "mcq:11",
+      "originalPublisherPrintedPage": 151,
+      "priorApplicationLevelDraftId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+      "designMode": "NEW-FORMULA-RECOGNITION-KNOWLEDGE-ALTERNATIVE; NOT an edit to prior candidate",
+      "stem": "For an ideal reversible Carnot HEAT ENGINE operating between a hot reservoir at absolute temperature T_H and a cold reservoir at absolute temperature T_C, which formula expresses the limiting thermal efficiency η_C?",
+      "options": [
+        {
+          "label": "A",
+          "text": "η_C = T_C/T_H"
+        },
+        {
+          "label": "B",
+          "text": "η_C = 1 − T_C/T_H"
+        },
+        {
+          "label": "C",
+          "text": "η_C = 1 − T_H/T_C"
+        },
+        {
+          "label": "D",
+          "text": "η_C = T_H/(T_H + T_C)"
+        }
+      ],
+      "independentlyCreated": true,
+      "publishedOriginalTextCopied": false,
+      "publisherAnswerOptionsCopied": false,
+      "model": {
+        "system": "ideal reversible Carnot heat engine; hot and cold reservoirs at absolute temperatures with T_H>T_C>0",
+        "conceptualRequirements": [
+          "recognize the standard Carnot heat-engine limiting efficiency relation rather than performing a numeric two-state ratio calculation",
+          "efficiency dimensionless with 0<η_C<1 for finite T_H>T_C>0",
+          "reservoir temperatures use absolute Kelvin scale",
+          "formula applies to the reversible heat engine limit, not a refrigerator COP"
+        ],
+        "privateReviewerCheck": "Known Carnot limit η_C = 1 − T_C/T_H for hot T_H and cold T_C. New task asks symbolic recognition only, not application of a temperature-doubling calculation.",
+        "uniquenessFirstPass": "MODEL-ONLY; INDEPENDENT HUMAN TEACHER MUST REVIEW ALL FOUR OPTIONS",
+        "sourceDistinction": "Prior MCQ11 requested a numeric efficiency change ratio beyond the verified Knowledge-level Carnot limit outcome; this independently authored candidate instead asks for formula recognition."
+      },
+      "assessment": {
+        "directCandidatePrintedSlo": "P-11-C-23",
+        "printedSloShortDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "printedStatus": "Summative",
+        "printedCognitive": "Knowledge",
+        "newQuestionObservedCognitive": "Knowledge",
+        "sourcePriorNumericDraftDemand": "Application",
+        "fit": "DIRECT-PROVISIONAL-REDESIGN; official item-level teacher verification PENDING",
+        "humanSloApproval": "PENDING"
+      },
+      "teacherReview": {
+        "secondIndependentScienceReviewer": "PENDING",
+        "fourOptionUniqueChoiceApproval": "PENDING",
+        "physicsModelApproval": "PENDING",
+        "actualFBISEItemDirectness": "PENDING",
+        "finalAnswerKeyApproval": "PENDING"
+      },
+      "release": {
+        "approvedAnswerLetterIncluded": false,
+        "teacherApproved": false,
+        "studentScored": "BLOCKED",
+        "studentUnscoredPublished": false,
+        "testBuilderImported": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "count": {
+    "newConceptualCandidates": 2,
+    "publisherOriginalsUnmodified": 2,
+    "priorNumericalDraftsUnmodified": 2,
+    "humanScienceApprovals": 0,
+    "humanSloApprovals": 0,
+    "approvedTeacherKeys": 0,
+    "studentReleases": 0
+  },
+  "nonRelease": {
+    "noApprovedCorrectOptionOrLetter": true,
+    "originalSourceAsPrintedBlocked": true,
+    "priorNumericAlternativesBlocked": true,
+    "newCandidatesBlocked": true,
+    "noStudentFacingChanges": true,
+    "keepOtherFiveDirectCandidatesV260Pending": true,
+    "noTeacherOrOwnerApprovalImpliedByCI": true
+  }
+}
