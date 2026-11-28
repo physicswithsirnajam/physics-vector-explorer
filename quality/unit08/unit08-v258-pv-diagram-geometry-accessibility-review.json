@@ -1,0 +1,267 @@
+{
+  "schema": "psn-grade11-unit08-v258-original-pv-figure-mobile-a11y-review",
+  "version": "V258",
+  "status": "TEACHER-EVIDENCE-ONLY; HUMAN-VISUAL-APPROVAL-PENDING",
+  "source": {
+    "priorCandidateEvidence": "quality/unit08/unit08-v257-five-direct-provisional-mcq-second-review-evidence-no-keys.json",
+    "priorAcademicMatrix": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "originalPublisherSourceSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "imageOrigin": "Existing source-independent SVGs authored in V252 and V254; no publisher image touched or republished",
+    "originalSVGsChanged": false
+  },
+  "scope": {
+    "targets": [
+      "mcq:9",
+      "mcq:14"
+    ],
+    "reviewedDiagrams": 2,
+    "humanViewportsRequestedCssPixels": [
+      360,
+      390,
+      960,
+      1280
+    ],
+    "staticCodeSvgInspection": true,
+    "rasterArtifactGeneration": "TO_BE_RUN_IN_CI",
+    "mobileBrowserKeyboardAndScreenreaderInspection": "PENDING-HUMAN",
+    "imagesPublishedToStudents": false
+  },
+  "findings": [
+    {
+      "sourceReviewId": "mcq:9",
+      "candidateId": "U08-V252-PV-MAX-WORK-01",
+      "figurePath": "quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg",
+      "intendedViewBox": [
+        0,
+        0,
+        960,
+        560
+      ],
+      "accessibleSvgMetadata": {
+        "role": "img",
+        "ariaLabelledBy": "title desc",
+        "svgTitlePresent": true,
+        "svgDescPresent": true,
+        "independent": true
+      },
+      "physicalData": {
+        "pAxisUnit": "Pa",
+        "vAxisUnit": "m³",
+        "vStartCubicMetres": 1,
+        "vFinalCubicMetres": 3,
+        "pressurePascalsByPath": {
+          "I": 100000,
+          "II": 200000,
+          "III": 300000
+        },
+        "expectedPositiveWorkByJoules": {
+          "I": 200000,
+          "II": 400000,
+          "III": 600000
+        },
+        "commonDeltaVCubicMetres": 2
+      },
+      "geometry": {
+        "axisOriginPixels": {
+          "x": 130,
+          "y": 440
+        },
+        "xPositionsPixels": {
+          "v1": 340,
+          "v2": 540,
+          "v3": 740
+        },
+        "horizontalScalePxPerCubicMetreBetweenLabeledOneTwoThree": 200,
+        "xAxisOriginImpliedByLabeledOneTwoThreePx": 140,
+        "axisVsLinearImpliedZeroDiscrepancyPixels": 10,
+        "consequence": "Original visual is 10 px offset between drawn x-axis zero and the extrapolated x=0 implied by x=1,2,3 ticks. Work comparisons for labeled 1->3 remain correct; correct geometrical zero alignment in a separate reviewed figure revision before student release.",
+        "yPositionsPixels": {
+          "zero": 440,
+          "p100000": 350,
+          "p200000": 260,
+          "p300000": 170
+        },
+        "verticalPaPer90Pixels": 100000,
+        "rightwardExpansionArrows": true,
+        "graphVisualApproval": "PENDING-HUMAN"
+      },
+      "colorOnWhiteContrastRatios": {
+        "pathI": 4.508,
+        "pathII": 4.255,
+        "pathIII": 4.856,
+        "axis": 11.851,
+        "footnote": 4.759
+      },
+      "contrastInterpretation": "Path II green ≈4.26:1 is below 4.5:1 for small text but above 3:1 for large bold path labels and nontext strokes. Path labels are 22px bold in original 960px SVG. Do not use color alone; path labels I/II/III and text table are essential.",
+      "nativeSmallestAnnotationFontPx": 13,
+      "mobileReadability": "FAIL-IF-ENTIRE-960PX-FIGURE-SHRUNK-TO-360/390; provide horizontally pannable native-width figure and normal-size data table",
+      "nativeSmallestFontAtWidth360Px": 4.875,
+      "nativeSmallestFontAtWidth390Px": 5.28125,
+      "accessibleTextEquivalent": {
+        "summary": "Three distinct horizontal constant-pressure expansion paths, all moving right from 1.0 to 3.0 cubic metres.",
+        "rows": [
+          {
+            "path": "I",
+            "pressurePascals": 100000,
+            "volumeFromCubicMetres": 1,
+            "volumeToCubicMetres": 3,
+            "workByJoules": 200000
+          },
+          {
+            "path": "II",
+            "pressurePascals": 200000,
+            "volumeFromCubicMetres": 1,
+            "volumeToCubicMetres": 3,
+            "workByJoules": 400000
+          },
+          {
+            "path": "III",
+            "pressurePascals": 300000,
+            "volumeFromCubicMetres": 1,
+            "volumeToCubicMetres": 3,
+            "workByJoules": 600000
+          }
+        ]
+      },
+      "requiredTeacherActions": [
+        "Inspect native SVG and all raster previews for marker labels and horizontal arrows",
+        "Confirm no overlap or illegible text after zoom and panning on mobile",
+        "Confirm teacher-only accessible table and keyboard scrolling work on touch and desktop keyboard",
+        "Resolve axis zero offset by diagram-only follow-up or document accepted corrected coordinate geometry",
+        "Approve scientific graphic, screen-reader explanation and original SLO mapping separately"
+      ],
+      "humanVisualAssessment": "PENDING",
+      "humanScreenreaderAssessment": "PENDING",
+      "humanGeometryCorrection": "PENDING",
+      "studentScoredFigureRelease": "BLOCKED"
+    },
+    {
+      "sourceReviewId": "mcq:14",
+      "candidateId": "U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01",
+      "figurePath": "quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg",
+      "intendedViewBox": [
+        0,
+        0,
+        960,
+        600
+      ],
+      "accessibleSvgMetadata": {
+        "role": "img",
+        "ariaLabelledBy": "title desc",
+        "svgTitlePresent": true,
+        "svgDescPresent": true,
+        "independent": true
+      },
+      "physicalData": {
+        "pAxisUnit": "Pa",
+        "vAxisUnit": "m³",
+        "fixedAmountIdealGas": true,
+        "initial": {
+          "vCubicMetres": 1,
+          "pPascals": 400000
+        },
+        "final": {
+          "vCubicMetres": 2,
+          "pPascals": 200000
+        },
+        "pvConstantPascalCubicMetres": 400000,
+        "isothermal": true,
+        "inferredDeltaInternalEnergyJoules": 0,
+        "firstLawHeatIntoEqualsWorkBy": true
+      },
+      "geometry": {
+        "axisOriginPixels": {
+          "x": 130,
+          "y": 460
+        },
+        "pointA": {
+          "x": 380,
+          "y": 160
+        },
+        "pointB": {
+          "x": 630,
+          "y": 310
+        },
+        "xScalePxPerCubicMetre": 250,
+        "yScalePixelsFor200000Pascals": 150,
+        "plottedHyperbolaSvgPath": true,
+        "rightwardExpansionArrow": true,
+        "graphVisualApproval": "PENDING-HUMAN"
+      },
+      "colorOnWhiteContrastRatios": {
+        "mainCurve": 6.686,
+        "expansionArrow": 3.143,
+        "title": 13.471
+      },
+      "contrastInterpretation": "Gold motion arrow ≈3.14:1 passes the 3:1 non-text contrast threshold against white in isolation, but human inspection must confirm recognizability at target display sizes.",
+      "nativeSmallestAnnotationFontPx": 14,
+      "nativeSmallestFontAtWidth360Px": 5.25,
+      "nativeSmallestFontAtWidth390Px": 5.6875,
+      "mobileReadability": "FAIL-IF-ENTIRE-960PX-FIGURE-SHRUNK-TO-360/390; provide horizontally pannable native-width figure and normal-size endpoint text",
+      "accessibleTextEquivalent": {
+        "summary": "Fixed amount of ideal gas expands isothermally from A to B. At A, volume 1.0 cubic metre and pressure 400000 Pa. At B, volume 2.0 cubic metres and pressure 200000 Pa. Both satisfy P times V = 400000 Pa cubic metres.",
+        "rows": [
+          {
+            "point": "A",
+            "volumeCubicMetres": 1,
+            "pressurePascals": 400000,
+            "productPaCubicMetres": 400000
+          },
+          {
+            "point": "B",
+            "volumeCubicMetres": 2,
+            "pressurePascals": 200000,
+            "productPaCubicMetres": 400000
+          }
+        ]
+      },
+      "requiredTeacherActions": [
+        "Inspect plotted hyperbola, endpoint labels and A-to-B rightward arrow at mobile 360/390 and projector 1280",
+        "Verify pressure and volume scales and absence of clipping/overlap",
+        "Check normal-size endpoint table and keyboard-scroll functionality with actual browser and screen reader",
+        "Confirm only a fixed ideal gas justifies ΔU=0 at constant temperature; do not generalize to real substances",
+        "Approve figure and exact First Law/graph SLO mapping separately"
+      ],
+      "humanVisualAssessment": "PENDING",
+      "humanScreenreaderAssessment": "PENDING",
+      "studentScoredFigureRelease": "BLOCKED"
+    }
+  ],
+  "preview": {
+    "teacherOnlyHtml": "quality/unit08/unit08-v258-pv-diagram-teacher-preview.html",
+    "svgSourceMode": "unchanged native original 960px images within keyboard-focusable horizontal pan viewport",
+    "noColorOnlyInformation": true,
+    "accessibleDataTables": true,
+    "screenshotArtifactWidths": [
+      360,
+      390,
+      960,
+      1280
+    ],
+    "rasterGenerationTool": "scripts/render_grade11_v258_unit08_pv_preview.py",
+    "actualScreenReaderTesting": "PENDING-HUMAN",
+    "actualBrowserViewportTesting": "PENDING-HUMAN"
+  },
+  "signoffs": {
+    "teacherGraphicCorrectness": "PENDING",
+    "teacherMathAndPhysics": "PENDING",
+    "independentHumanVisualReview": "PENDING",
+    "keyboardAndTouchBrowserInspection": "PENDING",
+    "screenReaderAccessInspection": "PENDING",
+    "studentPublicationPermission": "HOLD"
+  },
+  "releaseGate": {
+    "originalPublisherItems9And14Scored": "BLOCKED",
+    "independentCandidates9And14Scored": "BLOCKED",
+    "allPriorTenSourceHoldsPreserved": true,
+    "approvedKeys": 0,
+    "studentPublishedFigures": 0,
+    "studentFacingPageChanges": false,
+    "units7And8AssessmentStatus": "not-published",
+    "unit7And8QuestionBankCount": 0,
+    "pinnedUnits1To6Mcqs": 2250,
+    "catalogueResources": 59,
+    "firebaseOrTeacherRolesChanged": false,
+    "studentResultsChanged": false
+  }
+}
