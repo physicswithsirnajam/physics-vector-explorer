@@ -60,12 +60,13 @@ async function main(){
   assert.equal(await trigger.getAttribute('aria-expanded'),'false');
   assert.equal(await page.locator('#psn-resource-drawer').isHidden(),true);
   await trigger.click();
-  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===6);
+  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');
   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),true);
+   for(const n of [7,8]){const section=page.locator('#psn-resource-drawer .psn-drawer-unit[data-psn-unit="'+n+'"]');assert.equal(await section.count(),1);assert.equal(await section.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),0);}
   assert.equal(await page.locator('#psn-nav-backdrop').isVisible(),true);
   assert.ok((await page.locator('#psn-resource-drawer .psn-drawer-stage-links a').count())>=62,'all original catalogue resources plus existing video and unit links must remain in drawer');
-  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/6 available or provisional Grade XI unit menus/);
+  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/8 available or provisional Grade XI unit menus/);
   await page.locator('[data-psn-unit="4"] > summary').click();
   assert.equal(await page.locator('[data-psn-unit="4"]').evaluate(x=>x.open),true);
   assert.deepEqual(await page.locator('[data-psn-unit="4"] [data-psn-stage]').evaluateAll(els=>els.map(e=>e.dataset.psnStage)),['LEARN','EXPLORE','PRACTISE','PREPARE','TRACK'],'five-stage sidebar order must be consistent');
