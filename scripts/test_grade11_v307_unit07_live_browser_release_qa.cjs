@@ -61,7 +61,7 @@ async function builderReady(page,base,units,count){
  assert.deepEqual((await page.locator('#units input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value)))).sort((a,b)=>a-b),units);
  assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Launch must be available for approved ungraded configuration');
  const href=await page.locator('#quickStartLink').getAttribute('href');
- assert.ok(href.startsWith('practice-engine/index.html?'),href);
+ assert.equal(new URL(href,base).pathname,'/practice-engine/index.html','Builder must link to the actual MCQ engine');
  assert.match(href,/scope=all/);
  assert.match(href,/arrangement=random/);
  return href;
