@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U08-V331-SOURCE-CHECKED-GUIDE12-UNPUBLISHED",
+  "unit": 8,
+  "topicFocus": "8.1 Thermal Equilibrium and 8.1.1–8.1.2 Internal Energy / Ideal Gas Equation",
+  "sourceNature": "12 independently rewritten exercises based on verified NBF textbook and supplied College Physics guidebook concepts, not verbatim originals or publisher answer keys",
+  "humanTeacherApproval": false,
+  "publicStudentPractice": false,
+  "testBuilderEligible": false,
+  "schoolScoredEligible": false,
+  "originalNbfHeldCount": 50,
+  "priorTeacherAlternativeHeldCount": 14,
+  "liveProvisionalUnit8CountUnchanged": 36,
+  "liveProvisionalAllUnitsCountUnchanged": 2340,
+  "questionCount": 12,
+  "questions": [
+    {
+      "id": "XI-U08-V331-GUIDE-C01",
+      "unit": 8,
+      "topic": "8.1",
+      "focus": "Thermal-equilibrium transitivity",
+      "source": {
+        "nbfPrintedPages": "128",
+        "guidePrintedPages": "255",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "A beaker A is in thermal equilibrium with a reference thermometer, and beaker B is also in thermal equilibrium with that same thermometer. If both contacts are ideal, what follows about A and B?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A and B must contain equal masses."
+        },
+        {
+          "id": "B",
+          "text": "A and B have the same temperature."
+        },
+        {
+          "id": "C",
+          "text": "A and B must have equal internal energies."
+        },
+        {
+          "id": "D",
+          "text": "Heat must continuously flow from A to B."
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionSteps": [
+        "The Zeroth Law states that two systems separately in thermal equilibrium with a third system are in thermal equilibrium with each other.",
+        "Therefore A and B have equal temperatures, even though their masses or total internal energies may differ."
+      ],
+      "explanation": "The Zeroth Law states that two systems separately in thermal equilibrium with a third system are in thermal equilibrium with each other. Therefore A and B have equal temperatures, even though their masses or total internal energies may differ.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C02",
+      "unit": 8,
+      "topic": "8.1",
+      "focus": "Heat flow toward equilibrium",
+      "source": {
+        "nbfPrintedPages": "128",
+        "guidePrintedPages": "254–255",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "Two metal blocks initially at 80 °C and 20 °C are brought into thermal contact in an insulated enclosure. Before equilibrium is reached, what is the direction of net energy transfer by heat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "From 20 °C to 80 °C."
+        },
+        {
+          "id": "B",
+          "text": "There can be no heat transfer until both reach 50 °C."
+        },
+        {
+          "id": "C",
+          "text": "From the 80 °C block to the 20 °C block."
+        },
+        {
+          "id": "D",
+          "text": "Heat must move equally in both directions in net amount."
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionSteps": [
+        "Initial temperatures are unequal: T_hot = 80 °C and T_cold = 20 °C.",
+        "Net heat transfer is from higher to lower temperature until equilibrium is reached; the final temperature cannot be inferred as 50 °C without heat-capacity information."
+      ],
+      "explanation": "Initial temperatures are unequal: T_hot = 80 °C and T_cold = 20 °C. Net heat transfer is from higher to lower temperature until equilibrium is reached; the final temperature cannot be inferred as 50 °C without heat-capacity information.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C03",
+      "unit": 8,
+      "topic": "8.1",
+      "focus": "Closed system boundary",
+      "source": {
+        "nbfPrintedPages": "128",
+        "guidePrintedPages": "254",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "A tightly sealed metal cylinder is warmed by placing its exterior in hot water. No gas escapes the cylinder. Which classification is appropriate for the gas inside it?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A closed system, because energy may cross the boundary but matter cannot."
+        },
+        {
+          "id": "B",
+          "text": "An open system, because heat enters."
+        },
+        {
+          "id": "C",
+          "text": "An isolated system, because the gas remains enclosed."
+        },
+        {
+          "id": "D",
+          "text": "Neither closed nor open, because it contains a gas."
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionSteps": [
+        "The cylinder's seal prevents transfer of gas molecules (matter) across the boundary.",
+        "Heat can still enter through the wall, so the gas is a closed system, not an isolated one."
+      ],
+      "explanation": "The cylinder's seal prevents transfer of gas molecules (matter) across the boundary. Heat can still enter through the wall, so the gas is a closed system, not an isolated one.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C04",
+      "unit": 8,
+      "topic": "8.1",
+      "focus": "Ideal isolated boundary",
+      "source": {
+        "nbfPrintedPages": "128",
+        "guidePrintedPages": "254",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "Which idealised laboratory system is isolated according to the exchange rules in the textbook?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A leaky cup that releases vapour but is kept at constant temperature."
+        },
+        {
+          "id": "B",
+          "text": "A sealed piston that permits heat transfer through its walls."
+        },
+        {
+          "id": "C",
+          "text": "An uncovered vessel that receives heat from a hot plate."
+        },
+        {
+          "id": "D",
+          "text": "A perfectly insulated rigid sealed vessel with no energy or matter transfer."
+        }
+      ],
+      "correctOptionId": "D",
+      "solutionSteps": [
+        "An isolated system exchanges neither matter nor energy with its surroundings.",
+        "A perfectly insulated, sealed, rigid vessel is the ideal model; a sealed but heat-conducting vessel is only closed."
+      ],
+      "explanation": "An isolated system exchanges neither matter nor energy with its surroundings. A perfectly insulated, sealed, rigid vessel is the ideal model; a sealed but heat-conducting vessel is only closed.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C05",
+      "unit": 8,
+      "topic": "8.1.1",
+      "focus": "Mean molecular kinetic energy and T",
+      "source": {
+        "nbfPrintedPages": "129",
+        "guidePrintedPages": "256–257",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "For ideal-gas molecules, the absolute temperature increases from 300 K to 600 K. How does their average translational kinetic energy change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It falls to one-half of the original value."
+        },
+        {
+          "id": "B",
+          "text": "It becomes four times the original value."
+        },
+        {
+          "id": "C",
+          "text": "It doubles."
+        },
+        {
+          "id": "D",
+          "text": "It remains unchanged because the molecule count is fixed."
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionSteps": [
+        "The kinetic-theory relation is ⟨K_trans⟩ = (3/2)kT for one gas molecule.",
+        "T₂/T₁ = 600/300 = 2, so ⟨K₂⟩/⟨K₁⟩ = 2. The average translational kinetic energy doubles."
+      ],
+      "explanation": "The kinetic-theory relation is ⟨K_trans⟩ = (3/2)kT for one gas molecule. T₂/T₁ = 600/300 = 2, so ⟨K₂⟩/⟨K₁⟩ = 2. The average translational kinetic energy doubles.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C06",
+      "unit": 8,
+      "topic": "8.1.1",
+      "focus": "Ideal-gas isothermal U",
+      "source": {
+        "nbfPrintedPages": "129–130",
+        "guidePrintedPages": "256–257",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "An ideal gas undergoes an isothermal expansion from one equilibrium state to another. Which statement about its internal-energy change is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its internal energy must increase in proportion to its volume."
+        },
+        {
+          "id": "B",
+          "text": "Its internal-energy change is zero because temperature is unchanged."
+        },
+        {
+          "id": "C",
+          "text": "Its internal energy is proportional to pressure alone."
+        },
+        {
+          "id": "D",
+          "text": "Its internal energy is necessarily negative after the expansion."
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionSteps": [
+        "For an ideal gas, internal energy is a state function depending only on its absolute temperature.",
+        "An isothermal transformation has ΔT = 0, so ΔU = 0 even though heat and work transfers may be nonzero."
+      ],
+      "explanation": "For an ideal gas, internal energy is a state function depending only on its absolute temperature. An isothermal transformation has ΔT = 0, so ΔU = 0 even though heat and work transfers may be nonzero.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C07",
+      "unit": 8,
+      "topic": "8.1.1",
+      "focus": "Mechanical work and heating",
+      "source": {
+        "nbfPrintedPages": "129",
+        "guidePrintedPages": "256",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "A metal plate is repeatedly struck by a hammer and becomes warmer, despite negligible heat entering from the surroundings. What explains the rise in internal energy?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its mass must increase during the strikes."
+        },
+        {
+          "id": "B",
+          "text": "The plate must undergo an isothermal process."
+        },
+        {
+          "id": "C",
+          "text": "All its molecular potential energy must vanish."
+        },
+        {
+          "id": "D",
+          "text": "Mechanical work on the plate is transferred into internal energy."
+        }
+      ],
+      "correctOptionId": "D",
+      "solutionSteps": [
+        "Striking the plate transfers energy through mechanical work, not necessarily through heat transfer.",
+        "Microscopic motion and deformation increase the plate's internal energy and can raise its temperature."
+      ],
+      "explanation": "Striking the plate transfers energy through mechanical work, not necessarily through heat transfer. Microscopic motion and deformation increase the plate's internal energy and can raise its temperature.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C08",
+      "unit": 8,
+      "topic": "8.1.1",
+      "focus": "State-function path independence",
+      "source": {
+        "nbfPrintedPages": "129",
+        "guidePrintedPages": "256",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "Two different processes take the same closed gas system from identical initial conditions to identical final equilibrium conditions. Which quantity must have the same net change along both paths?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Internal energy."
+        },
+        {
+          "id": "B",
+          "text": "Work done by the gas."
+        },
+        {
+          "id": "C",
+          "text": "Heat supplied to the gas."
+        },
+        {
+          "id": "D",
+          "text": "The mechanical power delivered during the process."
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionSteps": [
+        "Internal energy is a function of state; its change depends only on initial and final states.",
+        "Heat and work are path-dependent, so they need not have the same individual values for the two processes."
+      ],
+      "explanation": "Internal energy is a function of state; its change depends only on initial and final states. Heat and work are path-dependent, so they need not have the same individual values for the two processes.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C09",
+      "unit": 8,
+      "topic": "8.1.2",
+      "focus": "Ideal gas PV=nRT SI calculation",
+      "source": {
+        "nbfPrintedPages": "130",
+        "guidePrintedPages": "257–259",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "A sample of ideal gas contains 0.500 mol at 300.0 K in a volume of 0.0125 m³. Using R = 8.314 J mol⁻¹ K⁻¹, what is its pressure to three significant figures?",
+      "options": [
+        {
+          "id": "A",
+          "text": "49.9 kPa"
+        },
+        {
+          "id": "B",
+          "text": "99.8 kPa"
+        },
+        {
+          "id": "C",
+          "text": "200 kPa"
+        },
+        {
+          "id": "D",
+          "text": "9.98 kPa"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionSteps": [
+        "Use the ideal-gas equation PV = nRT, so P = nRT/V.",
+        "Substitute: P = (0.500 mol)(8.314 J mol⁻¹ K⁻¹)(300.0 K)/(0.0125 m³) = 99,768 Pa ≈ 99.8 kPa."
+      ],
+      "explanation": "Use the ideal-gas equation PV = nRT, so P = nRT/V. Substitute: P = (0.500 mol)(8.314 J mol⁻¹ K⁻¹)(300.0 K)/(0.0125 m³) = 99,768 Pa ≈ 99.8 kPa.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C10",
+      "unit": 8,
+      "topic": "8.1.2",
+      "focus": "Boltzmann constant k=R/NA",
+      "source": {
+        "nbfPrintedPages": "130",
+        "guidePrintedPages": "258–259",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "Take the universal gas constant R = 8.314 J mol⁻¹ K⁻¹ and Avogadro's number Nₐ = 6.022 × 10²³ mol⁻¹. Which value is closest to Boltzmann's constant k?",
+      "options": [
+        {
+          "id": "A",
+          "text": "8.314 J K⁻¹"
+        },
+        {
+          "id": "B",
+          "text": "4.99 × 10²⁴ J K⁻¹"
+        },
+        {
+          "id": "C",
+          "text": "7.25 × 10²² J K⁻¹"
+        },
+        {
+          "id": "D",
+          "text": "1.38 × 10⁻²³ J K⁻¹"
+        }
+      ],
+      "correctOptionId": "D",
+      "solutionSteps": [
+        "One mole contains Nₐ particles, and the ideal-gas equation gives k = R/Nₐ.",
+        "Calculate k = 8.314/(6.022 × 10²³) = 1.3806 × 10⁻²³ J K⁻¹."
+      ],
+      "explanation": "One mole contains Nₐ particles, and the ideal-gas equation gives k = R/Nₐ. Calculate k = 8.314/(6.022 × 10²³) = 1.3806 × 10⁻²³ J K⁻¹.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C11",
+      "unit": 8,
+      "topic": "8.1.2",
+      "focus": "Number of molecules from PV=NkT",
+      "source": {
+        "nbfPrintedPages": "130–131",
+        "guidePrintedPages": "258–259",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "An ideal gas is at pressure 1.00 × 10⁵ Pa, volume 0.0240 m³ and absolute temperature 300 K. Use k = 1.38 × 10⁻²³ J K⁻¹. Approximately how many molecules are present?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5.80 × 10²³ molecules"
+        },
+        {
+          "id": "B",
+          "text": "5.80 × 10²⁰ molecules"
+        },
+        {
+          "id": "C",
+          "text": "1.74 × 10²⁶ molecules"
+        },
+        {
+          "id": "D",
+          "text": "2.40 × 10³ molecules"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionSteps": [
+        "In molecular form the ideal-gas law is PV = NkT, hence N = PV/(kT).",
+        "N = (1.00 × 10⁵ Pa)(0.0240 m³)/[(1.38 × 10⁻²³ J K⁻¹)(300 K)] = 5.80 × 10²³ molecules."
+      ],
+      "explanation": "In molecular form the ideal-gas law is PV = NkT, hence N = PV/(kT). N = (1.00 × 10⁵ Pa)(0.0240 m³)/[(1.38 × 10⁻²³ J K⁻¹)(300 K)] = 5.80 × 10²³ molecules.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    },
+    {
+      "id": "XI-U08-V331-GUIDE-C12",
+      "unit": 8,
+      "topic": "8.1.2",
+      "focus": "Average translational KE calculation",
+      "source": {
+        "nbfPrintedPages": "129–131",
+        "guidePrintedPages": "258–259",
+        "guidePdfSpreadPages": "2–4",
+        "nbfFileSha256": "55348f762723e57568479d60d7d7a843c27b2e71cc44b41d57f5001922e7bf79",
+        "guideFileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3"
+      },
+      "stem": "What is the average translational kinetic energy per molecule of an ideal gas at 300.0 K? Use k = 1.38 × 10⁻²³ J K⁻¹.",
+      "options": [
+        {
+          "id": "A",
+          "text": "4.14 × 10⁻²¹ J"
+        },
+        {
+          "id": "B",
+          "text": "1.38 × 10⁻²³ J"
+        },
+        {
+          "id": "C",
+          "text": "6.21 × 10⁻²¹ J"
+        },
+        {
+          "id": "D",
+          "text": "9.00 × 10⁻²¹ J"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionSteps": [
+        "The average translational energy per molecule is ⟨K_trans⟩ = (3/2)kT.",
+        "Substitution gives (3/2)(1.38 × 10⁻²³ J K⁻¹)(300.0 K) = 6.21 × 10⁻²¹ J."
+      ],
+      "explanation": "The average translational energy per molecule is ⟨K_trans⟩ = (3/2)kT. Substitution gives (3/2)(1.38 × 10⁻²³ J K⁻¹)(300.0 K) = 6.21 × 10⁻²¹ J.",
+      "originalPublisherQuestion": false,
+      "verbatimPublisherReproduction": false,
+      "schoolScoredEligible": false,
+      "cloudScoreSaving": false,
+      "originalNbfEndExercise": false,
+      "officialIndividualFbiseSloCertified": false,
+      "independentQualifiedTeacherSignoff": false,
+      "provisionalOriginalStudyCandidate": true,
+      "status": "HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC"
+    }
+  ]
+}
