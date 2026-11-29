@@ -134,6 +134,7 @@
     link('portal/exam-quick-access.html','Exam Quick Access','revision'),
     link('portal/exam-quick-access.html#unit7-unscored-study-preview','Unit 7 · Study lessons (unscored)','unit7-study'),
     link('portal/exam-quick-access.html#unit8-unscored-study-preview','Unit 8 · 10 study lessons (unscored)','unit8-study'),
+    link('portal/unit-08-v322-independent-selfcheck.html','Unit 8 · 12 original self-checks (ungraded)','unit8-selfcheck'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
     link('build-your-physics-test.html','Build a Physics Test','builder'),
@@ -400,6 +401,14 @@
         title:'Unit 6 · Find 7 provisional worked-topic sections · 6.1–6.7',
         href:'./textbook-resource-finder.html?unit=6&kind=provisional-worked-topic-section',
         access:'public-link'});
+    }
+    /* V323 — let Unit 8 students find V322's 12 already-live authored
+     * ungraded self-checks directly under Practise. This is not the held
+     * original NBF exercise bank or an unlock for scored Build Your Test. */
+    if(unit.unit===8&&studyOnly){
+      add({id:'v323-u08-twelve-original-ungraded-checks',category:'PRACTISE',
+        title:'Unit 8 · 12 independent self-study checks · Ungraded',
+        href:'./unit-08-v322-independent-selfcheck.html',access:'public-link'});
     }
     /* V216 — one honest per-unit original textbook exercise status route.
      * Source categories are visibly separate from teacher-prepared practice,
