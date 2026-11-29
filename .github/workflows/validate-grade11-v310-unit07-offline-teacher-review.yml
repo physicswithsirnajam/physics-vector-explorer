@@ -1,0 +1,53 @@
+name: Grade XI V310 Unit7 Teacher-Only Offline Review Packet
+on:
+  pull_request:
+    paths:
+      - "scripts/grade11_unit07_v310_offline_teacher_review.cjs"
+      - "scripts/test_grade11_v310_offline_teacher_packet.cjs"
+      - "scripts/test_grade11_v310_teacher_review_browser.cjs"
+      - ".github/workflows/validate-grade11-v310-unit07-offline-teacher-review.yml"
+      - "quality/unit07/unit07-v310-offline-teacher-review-instructions.md"
+      - "quality/unit07/unit07-v309-next12-science-teacher-decision-register.json"
+      - "question-bank/grade-11/unit-07-v308-next12-staged-review.json"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/grade11_unit07_v310_offline_teacher_review.cjs"
+      - "scripts/test_grade11_v310_offline_teacher_packet.cjs"
+      - "scripts/test_grade11_v310_teacher_review_browser.cjs"
+      - ".github/workflows/validate-grade11-v310-unit07-offline-teacher-review.yml"
+jobs:
+  actual-offline-teacher-12-question-review-no-student-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check source-reviewed 12 question integrity and JavaScript syntax
+        run: |
+          node --check scripts/grade11_unit07_v310_offline_teacher_review.cjs
+          node --check scripts/test_grade11_v310_offline_teacher_packet.cjs
+          node --check scripts/test_grade11_v310_teacher_review_browser.cjs
+          node scripts/test_grade11_v308_unit7_next12_staging.cjs
+          node scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs
+          node scripts/test_grade11_v310_offline_teacher_packet.cjs
+      - name: Generate actual self-contained review file OUTSIDE website checkout
+        run: node scripts/grade11_unit07_v310_offline_teacher_review.cjs --output "$RUNNER_TEMP/unit07-v310-teacher-review.html"
+      - name: Install isolated Chromium for actual offline teacher browser interaction
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Verify mobile, source-key reveal, topic filtering, draft export and no network
+        run: node scripts/test_grade11_v310_teacher_review_browser.cjs "$RUNNER_TEMP/unit07-v310-teacher-review.html"
+      - name: Publish teacher-only offline file as workflow artifact, NOT on student website
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v310-unit7-12-offline-teacher-review
+          path: ${{ runner.temp }}/unit07-v310-teacher-review.html
+          retention-days: 30
+          if-no-files-found: error
