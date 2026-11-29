@@ -61,7 +61,7 @@ assert.equal(c.publisherOriginalStemAndOptionsNotRewritten,true);
 assert.equal(c.svgEditedInV293,false);
 assert.equal(c.teacherOnlyPriorSvgSourcePreserved,true);
 const rawSvg=read('quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg'),rawHtml=read('quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template');
-const gitBlobSha=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s,'utf8')+'\\0').update(s).digest('hex');
+const gitBlobSha=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s,'utf8')).update(Buffer.from([0])).update(s).digest('hex');
 assert.equal(gitBlobSha(rawSvg),c.independentSvgGitBlobSha1,'Exact unmodified independent V254 SVG blob hash');
 assert.equal(gitBlobSha(rawHtml),c.independentPreviewHtmlGitBlobSha1,'Exact unmodified accessible V258 teacher preview blob hash');
 assert.match(rawSvg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">/);
