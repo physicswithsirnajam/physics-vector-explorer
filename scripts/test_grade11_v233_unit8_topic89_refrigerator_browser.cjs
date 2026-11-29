@@ -43,7 +43,7 @@ function sourceScience(){
   href:'./unit-08-topic810-entropy-v234.html',sourcePages:[147,149],
   access:'public-unscored-study-teacher-review'
  });
- assert.match(u8.summary,/Ten source-based study lessons/);
+ assert.match(u8.summary,/Ten source-based, unscored study lessons/);
  assert.match(u8.studentNotice,/independently authored original provisional browser MCQs/);
  assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');
  assert.equal(u7.questionBankCount,0);assert.equal(u7.assessmentStatus,'not-published');

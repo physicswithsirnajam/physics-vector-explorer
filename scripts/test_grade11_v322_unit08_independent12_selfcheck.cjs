@@ -78,7 +78,7 @@ for(const x of exactCalculationChecks){
     'Recomputed science result not present in keyed choice: '+q.id);
 }
 assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2340);
 assert.equal(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(u8.questionBankCount,0);

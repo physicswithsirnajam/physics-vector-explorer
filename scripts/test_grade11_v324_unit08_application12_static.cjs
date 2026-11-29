@@ -67,7 +67,7 @@ assert.equal(u8.assessmentStatus,'not-published');
 assert.notEqual(u8.examReady,true,'Unit8 remains not exam-ready even when catalogue flag is omitted');
 assert.equal(u8.resourceIds.length,0);
 assert.equal(u7.partialTestBuilderMcqCount,54);
-assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2340);
 assert.equal(first.questionCount,12);
 assert.equal(first.testBuilderEligible,false);
 for(const [name,source] of [['Unit 8 Learning Desk',desk],['Student Guide',guide],['Exam Quick Access',quick],['Global Units & Resources menu',nav]])

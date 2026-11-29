@@ -67,7 +67,7 @@ function sourceScience(){
  assert.equal(quick.split('href="'+target+'"').length-1,1);
  for(const topic of ['8.1','8.2','8.3','8.4','8.5'])assert.ok(quick.includes('Study Topic '+topic));
  assert.ok(quick.includes('Chapter exercises starting on p.150 remain planned'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Unit8 original ungraded practice now discoverable while original NBF exercises remain held');
  assert.ok(nav.includes("['8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9','8.10'].includes(study.topic)"));
  assert.ok(nav.includes('Unit 8 · Topic 8.6 Reversible, Irreversible and Cyclic Processes'));
  assert.ok(nav.includes('Unit 8 · Topic 8.7 Second Law (Kelvin and Clausius)'));

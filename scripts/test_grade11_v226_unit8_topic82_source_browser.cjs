@@ -128,7 +128,7 @@ function sourceAndScience(){
  assert.ok(quick.includes('Study Topic 8.1'));
  assert.ok(quick.includes('Study Topic 8.3 · The Gas Laws'));
  assert.ok(quick.includes('No graded Unit 8 test or original end-of-unit exercise answer edition'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Unit8 original ungraded practice now discoverable while original NBF exercises remain held');
  assert.ok(nav.includes("['8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9','8.10'].includes(study.topic)"));
  assert.ok(nav.includes("study.access!=='public-unscored-study-teacher-review'"));
  assert.ok(nav.includes('Unit 8 · Topic 8.2 Kinetic Theory and Work by/on Gas'));

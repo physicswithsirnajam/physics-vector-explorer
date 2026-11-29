@@ -107,7 +107,7 @@ async function main(){
   assert.equal(adapter.expected[7],30);
   assert.equal(adapter.expected[6],560);
   assert.equal(planner.isValidUnits([1,2,3,4,5,6,7]),true);
-  assert.equal(planner.isValidUnits([8]),false);
+  assert.equal(planner.isValidUnits([8]),true,'V326 allows Unit8 independent ungraded browser practice; V306 adapter still Unit7-only');
   const byUnit={};
   for(let i=1;i<=7;i++)byUnit[i]=(await adapter.loadBank(i,'question-bank/grade-11/')).questions;
   assert.deepEqual(Object.values(byUnit).map(x=>x.length),[275,206,220,640,349,560,30]);
