@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('portal/index.html'),hub=read('portal/learning-hub.js'),styles=read('portal/styles.css');
 const catalog=JSON.parse(read('portal/learning-catalog.json'));
-const grade=catalog.grades.find(g=>g.grade===11),unit6=grade.units.find(u=>u.unit===6);
+const grade=catalog.grades.find(g=>g.grade===11),unit6=grade.units.find(u=>u.unit===6),unit7=grade.units.find(u=>u.unit===7),unit8=grade.units.find(u=>u.unit===8);
 const manifest=JSON.parse(read('question-bank/manifest.json'));
 const src=manifest.grades.find(g=>g.grade===11).units.find(u=>u.unit===6);
 const release=JSON.parse(read('quality/grade11-unit06-v94d-signoff-matrix.json'));
@@ -36,7 +36,14 @@ function staticChecks(){
  assert.ok(styles.includes('@media(max-width:700px)'));
  assert.equal(catalog.resources.length,59);
  assert.equal(grade.units.filter(u=>u.status==='available').length,5);
- assert.equal(grade.units.filter(u=>u.practicePreviewStatus==='public-provisional').length,1);
+ const provisional=grade.units.filter(u=>u.practicePreviewStatus==='public-provisional');
+ assert.deepEqual(provisional.map(u=>u.unit),[6,7],'Only Units 6 and 7 have provisional MCQ practice');
+ assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54]);
+ assert.equal(unit7.questionBankCount,0,'Unit7 provisional practice must not be represented as certified scored bank');
+ assert.equal(unit7.examReady,false);
+ assert.equal(unit7.cloudResultSaving,false);
+ assert.equal(unit8.questionBankCount,0,'Unit8 school MCQ bank remains held');
+ assert.equal(unit8.assessmentStatus,'not-published');
  assert.equal(unit6.status,'planned');
  assert.equal(unit6.questionBankCount,0);
  assert.deepEqual(unit6.resourceIds,[]);
@@ -50,7 +57,7 @@ function staticChecks(){
  assert.equal(release.teacherSignoff,'pending');
  const queue=read('quality/grade11-unit06-v95c1-560-item-review-queue.csv').trimEnd().split(/\r?\n/);
  assert.equal(queue.length,561);
- console.log('V96-B static PASS: 7 original topic links, 59+3 resources, separate preview, 560 MCQs, academic release closed.');
+ console.log('V96-B static PASS: 7 original Unit6 topic links, 59 catalogue resources, Unit6 560 + Unit7 54 provisional MCQs, Unit8 bank held.');
 }
 const from=html.indexOf('<section class="learning-hub"');
 const close=html.indexOf('</section>',html.indexOf('<div id="hub-upcoming"',from));
@@ -89,6 +96,14 @@ async function browserChecks(){
   await page.locator('#hub-unit-filter').selectOption('8');
    assert.equal(await page.locator('#hub-resources .hub-resource').count(),10);
    assert.equal(await page.locator('#hub-units article').count(),1);
+   await page.locator('#hub-unit-filter').selectOption('7');
+   assert.equal(await page.locator('#hub-units article').count(),1);
+   assert.equal(await page.locator('#hub-resources .hub-resource').count(),4,
+     'Unit7 resource list must contain 3 original study lessons plus the live 54-MCQ ungraded practice');
+   const unit7Hrefs=await page.locator('#hub-resources .hub-resource').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+   assert.equal(unit7Hrefs.filter(x=>x.includes('build-your-physics-test.html?unit=7')).length,1,
+     'Unit7 ungraded Test Builder route must be visible exactly once');
+   assert.ok((await page.locator('#hub-units').innerText()).includes('54 provisional MCQs'));
    await page.locator('#hub-unit-filter').selectOption('6');
   assert.equal(await page.locator('#hub-units article').count(),1);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),3);
@@ -108,7 +123,7 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-units article').count(),8);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),75);
+  assert.equal(await page.locator('#hub-resources .hub-resource').count(),76,'59 source-catalogue resources, three Unit6 previews, thirteen Unit7/8 lessons and one Unit7 provisional practice route');
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
@@ -119,7 +134,7 @@ async function browserChecks(){
   const rect=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth}));
   assert.ok(rect.sw<=rect.vw+2,'390px mobile horizontal overflow '+JSON.stringify(rect));
   assert.deepEqual(errors,[],'No browser JavaScript exceptions');
-  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit2 8 links; 7 topic shortcuts; all 75 lesson/practice resource links opt-in; search and mobile 390px.');
+  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit7 3 study + 1 ungraded MCQ link, Unit8 10 study links, Unit2 8 links; all 76 opt-in resource links, search and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 async function main(){staticChecks();await browserChecks()}
