@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * V319 stable merge-gate invariants.
+ * This check runs on EVERY pull request (no path filtering) and on main pushes.
+ * It checks current source/catalog consistency and gates unintended scored use,
+ * instead of pinning a historical release count to 42 or 54 forever.
+ */
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const ROOT=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const json=p=>JSON.parse(read(p));
+const exists=p=>fs.existsSync(path.join(ROOT,p));
+const manifest=json('question-bank/manifest.json');
+const catalogue=json('portal/learning-catalog.json');
+const grade=manifest.grades.find(g=>g.grade===11);
+const catalogGrade=catalogue.grades.find(g=>g.grade===11);
+assert.ok(grade && catalogGrade,'Grade XI manifest and catalogue required');
+assert.ok(grade.units.length>=6,'Expected core units 1–6');
+const sumCore=grade.units.reduce((sum,x)=>sum+Number(x.liveMcqCount||0),0);
+assert.equal(grade.coreReleasedBankMcqCount,sumCore,'Core MCQ count differs from manifest units');
+assert.equal(sumCore,2250,'Unit1–6 approved baseline changed without a documented revision');
+const supp=grade.provisionalBrowserPracticeAdditions;
+assert.ok(Array.isArray(supp),'Separate provisional practice registry is required');
+const sumAdditions=supp.reduce((sum,x)=>sum+Number(x.liveMcqCount||0),0);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,sumCore+sumAdditions,
+ 'Grade XI public Test Builder total differs from actual core + provisional registry');
+const u7=supp.find(x=>x.unit===7);
+const c7=catalogGrade.units.find(x=>x.unit===7);
+const c8=catalogGrade.units.find(x=>x.unit===8);
+assert.ok(u7&&c7&&c8,'Unit 7 provisional and Unit 8 held metadata required');
+assert.equal(c7.partialTestBuilderMcqCount,u7.liveMcqCount,'Unit 7 catalog and registry disagree');
+assert.equal(u7.sourceOriginalTopicCount,240,'Owner-original topic inventory must not silently change');
+assert.equal(u7.sourceTopicMcqRemainingHeldCount,u7.sourceOriginalTopicCount-u7.liveMcqCount,
+ 'Remaining owner-original topic MCQs must exclude only published source items');
+assert.equal(u7.originalNbfEndExerciseStillHeld,34,'Distinct end-of-unit exercises remain held');
+assert.equal(u7.status,'provisional-ungraded-browser-only-supplement');
+for(const [label,obj] of [['manifest Unit7',u7],['catalogue Unit7',c7]]){
+ assert.equal(obj.schoolScoredEligible||false,false,label+' may not enable school scoring');
+ assert.equal(obj.cloudResultSaving||false,false,label+' may not enable cloud grades');
+}
+assert.equal(u7.exactFbiseModeReady,false);
+assert.equal(u7.individualSloVerifiedCount,0);
+assert.equal(u7.officialSummativeCountCertified,0);
+assert.equal(c7.questionBankCount,0);
+assert.equal(c7.examReady,false);
+assert.equal(c7.assessmentStatus,'not-published');
+assert.equal(c8.questionBankCount,0,'No fabricated Unit 8 student bank');
+assert.ok(!c8.partialTestBuilderMcqCount,'No provisional Unit 8 MCQ release');
+const builder=read('build-your-physics-test.html');
+const engine=read('practice-engine/index.html');
+const guide=read('student-guide.html');
+const nav=read('shared/navigation.js');
+const sync=read('portal/attempt-sync.js');
+const total=grade.totalPublicBrowserPracticeMcqCount;
+const pretty=n=>n.toLocaleString('en-US');
+const expectedUnit=u7.liveMcqCount;
+assert.ok(u7.publicRuntimeLoader.startsWith('shared/practice-bank-unit7-')&&
+          u7.publicRuntimeLoader.endsWith('.js')&&exists(u7.publicRuntimeLoader),
+ 'No source-verified Unit7 runtime adapter');
+const runtimeName=path.basename(u7.publicRuntimeLoader);
+assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
+ 'Actual builder and engine must load the latest manifest-backed source adapter');
+assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
+assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6 plus '+expectedUnit+' owner-authorized ungraded Unit 7 MCQs'),
+ 'Student guide source inventory summary must match the current Unit7 count');
+assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
+ 'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
+assert.ok(guide.includes('String(total+'+expectedUnit+')'),'Student guide JS aggregate must match Unit7 live count');
+assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
+ 'Builder provisional science/SLO notice stale');
+assert.ok(nav.includes('partialTestBuilderMcqCount==='+expectedUnit),
+ 'Unit7 practice must remain discoverable in the navigation resource drawer');
+assert.ok(nav.includes('Unit 7 has '+expectedUnit+' provisional ungraded Test Builder MCQs'),
+ 'Sidebar accessibility summary stale');
+assert.ok(engine.includes('Unit 7 provisional practice caution:</strong> '+expectedUnit),
+ 'Critical: student question-report academic warning must use current Unit7 count');
+assert.ok(engine.includes('unit7SloAuditNote'),
+ 'Student feedback must keep noncertified Unit7 caution');
+assert.ok(engine.includes('practice-bank-unit7-v306.js')&&
+          engine.includes('practice-bank-unit7-v312.js'),
+ 'Original V306/V312 source loader protection unexpectedly removed');
+assert.ok(sync.includes('if(v306ContainsUnit7){updateButton();return;}')&&
+          sync.includes('if(v306ContainsUnit7||uploading||saved'),
+ 'Firebase result saving must stay blocked for any Unit7 test');
+assert.ok(builder.includes("p.mode==='class'&&!p.units.includes(7)"),
+ 'Unit7 Class Test must remain blocked');
+assert.ok(builder.includes("Number(el.value)>7"),
+ 'Unit8 selection must remain locked');
+const receipt=json('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json');
+const sources=json('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json');
+assert.equal(sources.status,'STAGED-NOT-PUBLISHED','Original V318 source remains unchanged');
+assert.equal(sources.questions.length,12);
+assert.equal(receipt.sourceOriginalsUnchanged,true);
+assert.equal(receipt.schoolScoredEligible,false);
+assert.equal(receipt.studentScoreCloudSave,false);
+assert.equal(receipt.independentHumanScienceSignoff,false);
+assert.equal(receipt.correction.id,'XI-U07-T073-Q029');
+assert.match(receipt.correction.revisedStem,/fixed applied load/);
+assert.match(receipt.correction.revisedOptionB,/same applied load/);
+assert.equal(receipt.correction.sourceCorrectOptionUnchanged,'B');
+for(const file of u7.sourceFiles){
+ assert.ok(file.startsWith('grade-11/')&&file.endsWith('.json'));
+ assert.ok(exists('question-bank/'+file),'Manifest points to missing source: '+file);
+}
+const gate=read('.github/workflows/grade11-merge-safety-gate.yml');
+assert.ok(gate.includes('name: Grade XI Merge Safety Gate'));
+assert.ok(gate.includes('  repository-invariants:'));
+assert.ok(gate.includes('  pull_request:')&&gate.includes('  push:'));
+assert.ok(!gate.includes('    paths:'),'Required merge gate must run on ALL pull requests');
+assert.ok(gate.includes("github.event_name == 'pull_request'"));
+const optimized=[
+ 'validate-grade11-v318-unit07-next12-browser.yml',
+ 'validate-grade11-v312-unit07-additional12-browser.yml',
+ 'validate-grade11-v307-unit07-live-browser.yml',
+ 'validate-grade11-v112-universal-science-print.yml',
+ 'validate-grade11-v316-unit07-offline-teacher-review.yml',
+ 'validate-grade11-v315-unit07-science-hold.yml',
+ 'validate-grade11-v314-unit07-keyless-next12-hold.yml',
+ 'validate-grade11-v317-unit07-delegated-decisions.yml',
+ 'validate-grade11-v140-unit-aware-sidebar.yml',
+ 'validate-grade11-v209-unit7-discovery.yml'
+];
+for(const file of optimized){
+ const t=read('.github/workflows/'+file);
+ assert.match(t,/^concurrency:\s*$/m,'Workflow missing concurrency: '+file);
+ assert.ok(t.includes('github.event.pull_request.number || github.ref'),'Run group isolation missing: '+file);
+ assert.ok(t.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"),'Main jobs must not be canceled: '+file);
+ assert.ok(t.includes('  pull_request:')&&t.includes('  push:'),'Existing PR and main triggers must remain: '+file);
+}
+assert.ok(grade.totalPublicBrowserPracticeMcqCount>sumCore);
+console.log('V319 MERGE SAFETY PASS: core '+sumCore+'; Unit7 '+expectedUnit+
+ '; total '+total+'; distinct 34 NBF exercises and Unit8 remain held; no certified SLO or Firebase school grading; latest adapter, sidebar, result caution and Q29 precision agree.');
