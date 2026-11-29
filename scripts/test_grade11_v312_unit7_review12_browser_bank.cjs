@@ -73,6 +73,18 @@ async function run(){
  assert.equal(c7.examReady,false);assert.equal(c7.cloudResultSaving,false);
  assert.equal(c7.newlyReviewedUnscoredCount,12);assert.equal(c7.ungradedEnrichmentMcqCount,2);
  assert.equal(c8.questionBankCount,0);
+ // V313: prevent stale post-merge public counts while preserving 0 school-scored Unit 7/8 items.
+ assert.equal(manifest.bankVersion,'v312-core-u01-u06-2250-plus-browser-only-u07-42-total2292');
+ assert.equal(catalog.catalogVersion,'pilot-v313-unit07-42-public-copy-reconciled');
+ assert.match(catalog.accessNote,/42 owner-authorized, source-matched provisional Unit 7 MCQs/);
+ assert.match(catalog.accessNote,/2,292 public Test Builder items total/);
+ assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);
+ assert.match(builder,/Unit 7 caution:<\/strong> all 42 provisional source-matched MCQs/);
+ assert.doesNotMatch(builder,/Unit 7 caution:<\/strong> all 30 provisional/);
+ assert.match(builder,/Unit 7 cannot launch in Class Test mode or as a secure\/scored exam/);
+ assert.match(builder,/Unit 8 remains study-only with zero Test Builder MCQs/);
+ assert.equal(c7.assessmentStatus,'not-published');
+ assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
  for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);}
  assert.match(builder,/2,292/);assert.match(guide,/question-total">2292/);
  assert.match(guide,/String\(total\+42\)/);assert.match(nav,/42 provisional ungraded Test Builder MCQs/);
