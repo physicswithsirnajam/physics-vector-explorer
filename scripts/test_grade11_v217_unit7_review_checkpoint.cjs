@@ -73,7 +73,7 @@ function sourceAudit(){
   assert.ok(unit7.includes(snippet),'Missing or inconsistent release warning '+snippet);
  }
  assert.equal((page.match(/data-kind="end-(?:mcq|short|extended|numericals)" data-state="pending"/g)||[]).length,28);
- assert.ok(unit7.includes('data-kind="mcq-practice" data-state="pending"'));
+ assert.ok(unit7.includes('data-kind="mcq-practice" data-state="preview"'));
  assert.ok(!unit7.includes('href="./unit-07-mcq'));
  assert.ok(!unit7.includes('<form')&&!unit7.includes('<input'));
  assert.ok(!unit7.includes('privateArtifact.docxSha256'));

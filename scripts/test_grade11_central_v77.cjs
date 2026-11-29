@@ -137,7 +137,7 @@ async function browserCheck(){
   await page.locator('#slo').fill('');
   await page.locator('#allUnits').click();
   await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2280 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),6);
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'six-unit 30-MCQ plan not feasible');
   await page.locator('#arrangement').selectOption('scenario');

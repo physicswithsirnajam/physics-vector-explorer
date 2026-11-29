@@ -108,7 +108,7 @@ function sourceAudit(){
  assert.equal(directory.split('href="'+link+'"').length-1,1,
   'Only one approved metadata-only teacher review link should appear in Unit7 directory');
  const unit7=directory.slice(directory.indexOf('id="unit-7" data-unit="7"'));
- assert.ok(unit7.includes('data-kind="mcq-practice" data-state="pending"'));
+ assert.ok(unit7.includes('data-kind="mcq-practice" data-state="preview"'));
  assert.ok(unit7.includes('No Unit 7 scored question bank is published.'));
  assert.ok(!directory.includes('href="./unit-07-original-exercise-teacher-worklist-v218.html" data-scored-release="true"'));
 }
