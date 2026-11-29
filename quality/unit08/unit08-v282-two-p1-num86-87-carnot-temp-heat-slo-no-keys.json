@@ -1,0 +1,298 @@
+{
+  "schema": "psn-grade11-unit08-v282-p1-numerical86-87-source-temperature-heat-rejection-slo-holds",
+  "version": "V282",
+  "purpose": "Two original Unit8 P1 NBF publisher Numerical 8.6 and 8.7 source-conditioned Carnot calculations with heat-sign/model assumptions and true printed Knowledge versus observed Application SLO holds. No certified original answers, no source rewrite, no student-scored release.",
+  "provenance": {
+    "originalNbfTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "originalNumerical86SourceReview": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+    "originalNumerical87SourceReview": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+    "originalFiftyItemTeacherAdjudication": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalFiftyItemReadinessLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticVisuallyReferencedOfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "previouslyReviewed18P1Originals": "quality/unit08/unit08-v281-two-p1-num82-85-carnot-heater-slo-no-keys.json",
+    "publisherOriginalPage153FreshlyReopened": false,
+    "qualifiedOriginalSourceAndSloTeacherSignoff": false
+  },
+  "progress": {
+    "originalUnit8EndExercises": 50,
+    "originalTotalP1": 21,
+    "priorP1PreliminaryDossierIds": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5",
+      "short:8.7",
+      "short:8.8",
+      "short:8.9",
+      "short:8.10",
+      "short:8.13",
+      "comprehensive:8.2",
+      "comprehensive:8.4",
+      "comprehensive:8.5",
+      "comprehensive:8.7",
+      "comprehensive:8.10",
+      "numerical:8.2",
+      "numerical:8.5"
+    ],
+    "newP1DossierIds": [
+      "numerical:8.6",
+      "numerical:8.7"
+    ],
+    "cumulativeP1OriginalPreliminaryDossiers": 20,
+    "remainingP1WithoutDedicatedDossier": 1,
+    "remainingP1Id": "numerical:8.8",
+    "previousP2ScienceUnsignedDossiers": 11,
+    "previousP3StandardUnsignedDossiers": 8,
+    "originalSourceHeldP0": 10,
+    "independentDraftAlternativesOnHold": 14,
+    "originalTeacherApprovedAnswerKeys": 0,
+    "originalItemSloCognitiveSignedCertifications": 0,
+    "ownerOriginalScoredQuestionReleases": 0
+  },
+  "items": [
+    {
+      "id": "numerical:8.6",
+      "publisherExerciseCategory": "numerical",
+      "originalPrintedNumber": "8.6",
+      "originalNbfExercisePrintedPages": [
+        153
+      ],
+      "originalPublisherTopic": "Carnot source-temperature adjustment",
+      "previouslyVerifiedOriginalSourceReview": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "priority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "sourceIntegrity": {
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "mandatoryOriginalStemRepair": false,
+        "compulsoryQualifiedSolutionReview": true,
+        "compulsoryPrintedSloCognitiveReview": true,
+        "originalSourceFlags": [
+          "NUM-8.6"
+        ],
+        "originalSourceReason": "The source says 'a heat engine at room temperature' has 50% efficiency and asks the difference between two heat source temperatures after efficiency becomes 70%. It does not numerically define room temperature and does not explicitly name an ideal reversible Carnot engine with a fixed cold reservoir. The Carnot formula η=1−T_C/T_H at the same cold temperature implies ΔT_H=(4/3)T_C, yielding ≈397.33 K if T_C=298 K, consistent with its 397 K printed result. At T_C=300 K the same formula gives 400 K, so the printed answer is assumption-specific, not an unqualified general result.",
+        "actualOriginalPageFreshlyInspectedInV282": false,
+        "originalPublisherQuestionTextAndAnswerNotChanged": true,
+        "originalSourceFullItemTeacherCheck": "PENDING"
+      },
+      "authenticOfficialCandidate": {
+        "primaryPrintedCode": "P-11-C-23",
+        "primaryPrintedDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "primaryAssessment": "Summative",
+        "primaryPrintedCognitive": "Knowledge",
+        "primaryFrameworkPdfPage": 14,
+        "observedOriginalCognitive": "Application",
+        "priorCandidateStatus": "PROVISIONAL-CANDIDATE",
+        "secondaryPrintedCode": "P-11-C-16",
+        "secondaryPrintedCognitive": "Knowledge + Understanding",
+        "directSummativeSourceSpecificHumanApproval": false,
+        "sourceCognitiveItemMatchHumanApproval": false,
+        "originalScoredStatus": "HOLD"
+      },
+      "teacherOnlyConditionalPhysics": {
+        "focus": "Two heat-source temperatures for 50% then 70% heat-engine efficiency: 397 K publisher answer requires reversible Carnot engine, constant cold sink, and a room temperature fixed to 298 K.",
+        "sourcePrintedAnswerForIndependentCheck": "397 K",
+        "sourceGiven": {
+          "initialEfficiency": 0.5,
+          "finalEfficiency": 0.7,
+          "coldSinkDescription": "room temperature; actual numerical value NOT given",
+          "fixedColdSinkExplicitlyStated": false,
+          "reversibleCarnotExplicitlyStated": false
+        },
+        "assumptions": [
+          "Verify complete original NBF printed p.153 Numerical 8.6 and original book answer; do not silently add a Carnot condition or numeric room temperature to the publisher's original question.",
+          "An arbitrary heat engine's actual efficiency cannot be determined from two reservoir temperatures without its thermodynamic model; apply η=1−T_C/T_H only to the assumed ideal reversible Carnot engine.",
+          "To compare both hot temperatures from efficiency alone, also assume a fixed cold reservoir at absolute temperature T_C (the source does not explicitly state that its temperature remains fixed).",
+          "With η_initial=0.50, T_H1=T_C/(1−0.50)=2 T_C. With η_final=0.70, T_H2=T_C/(1−0.70)=(10/3) T_C.",
+          "Hot-reservoir temperature increase under those assumptions is ΔT_H=(10/3−2)T_C=(4/3)T_C. A temperature DIFFERENCE has the same numerical value in kelvins and degrees Celsius, but reservoir temperature ratios require kelvins.",
+          "Assuming 'room temperature' T_C=298 K gives ΔT_H=397.333... K, rounded 397 K, matching the publisher's internally recorded answer. With T_C=300 K the change is 400 K; original wording alone does not fix the room-temperature numerical convention.",
+          "Authored explanatory annotations must describe the printed 397 K result as conditional and source-specific; do not mark 400 K unconditionally wrong if a future teacher rubric permits the alternate explicit 300 K model.",
+          "Authentic printed SLO P-11-C-23 is Summative Knowledge (Carnot efficiency limit) but original Numerical8.6 arithmetic demands Application, so direct item-level alignment is not approved.",
+          "Secondary printed P-11-C-16 is Summative Knowledge+Understanding (Carnot working principle) and does not automatically authorize a temperature-adjustment Application question.",
+          "A qualified teacher must inspect actual NBF printed p.153, correct original source assumptions and official framework full outcome wording before signing the original question's complete answer, marks and strict scoring status."
+        ],
+        "syntheticConditionalChecks": {
+          "initialEfficiency": 0.5,
+          "finalEfficiency": 0.7,
+          "sinkKelvinForPublisherAnswer": 298,
+          "initialHotKelvin": 596,
+          "finalHotKelvin": 993.3333333333334,
+          "changeKelvin": 397.33333333333337,
+          "roundedPublisherConditionalChangeKelvin": 397,
+          "alternativeSinkKelvin": 300,
+          "alternativeChangeKelvin": 400
+        },
+        "sourcePublisherPageFreshlyVisuallyInspected": false,
+        "sourceOriginalNumericalAnswerApproved": false,
+        "humanPhysicsSignoff": "PENDING"
+      },
+      "qualifiedTeacherChoices": [
+        {
+          "option": "KEEP-ORIGINAL-UNSCORED",
+          "status": "PENDING",
+          "note": "Preserve genuine original textbook problem for accurate, labelled unscored learning; original printed answer is conditional teacher evidence."
+        },
+        {
+          "option": "CERTIFY-AUTHENTIC-SUMMATIVE",
+          "status": "PENDING",
+          "note": "Sign exact original source, conditional independent physics, direct actual official printed Summative SLO and cognitively permitted task with final teacher marking rubric."
+        },
+        {
+          "option": "STRICT-SCORED-EXCLUDE",
+          "status": "PENDING",
+          "note": "If exact original cannot be tied to a genuinely direct appropriate Summative outcome, exclude it from scored question bank; any repaired scenario is separately authored."
+        }
+      ],
+      "humanReviewGates": {
+        "sourceActualOriginalAndPrintedAnswer": "PENDING",
+        "scientificConditionsAndSignConventions": "PENDING",
+        "authenticatedDirectSummativePrintedOutcome": "PENDING",
+        "originalObservedVersusOfficialCognitive": "PENDING",
+        "teacherSignedOriginalSolutionMarksDisposition": "PENDING",
+        "independentTeacher": null,
+        "teacherDate": null,
+        "originalNbfSourcePageEvidence": null,
+        "fullOfficialFrameworkSourceEvidence": null,
+        "approvedOriginalSolution": null,
+        "approvedMarkingRubric": null,
+        "separateOwnerScoredStudentRelease": "HOLD"
+      },
+      "release": {
+        "originalPublisherStemEdited": false,
+        "printedOriginalAnswerReplaced": false,
+        "originalTeacherKeyOrMarksApproved": false,
+        "directOfficialOriginalSloAndCognitiveCertified": false,
+        "studentScoredOriginalPublished": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.7",
+      "publisherExerciseCategory": "numerical",
+      "originalPrintedNumber": "8.7",
+      "originalNbfExercisePrintedPages": [
+        153
+      ],
+      "originalPublisherTopic": "Carnot cycle heat rejection",
+      "previouslyVerifiedOriginalSourceReview": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+      "priority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "sourceIntegrity": {
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "mandatoryOriginalStemRepair": false,
+        "compulsoryQualifiedSolutionReview": true,
+        "compulsoryPrintedSloCognitiveReview": true,
+        "originalSourceFlags": [],
+        "originalSourceReason": "The original question explicitly identifies a Carnot engine, names heat absorbed Q at temperature T, and gives a cold reservoir T/3. The reversible Carnot relationship therefore implies Q_C/Q_H=(T/3)/T=1/3, reproducing the publisher's Q/3. Q_C denotes the POSITIVE MAGNITUDE of rejected heat; the signed heat transferred to the working substance on the cold isotherm is −Q/3. A general irreversible heat engine does not obey this exact heat ratio. The printed SLO P-11-C-23 is Knowledge but computing a symbolic heat ratio is an Application task, so teacher mapping remains pending.",
+        "actualOriginalPageFreshlyInspectedInV282": false,
+        "originalPublisherQuestionTextAndAnswerNotChanged": true,
+        "originalSourceFullItemTeacherCheck": "PENDING"
+      },
+      "authenticOfficialCandidate": {
+        "primaryPrintedCode": "P-11-C-23",
+        "primaryPrintedDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "primaryAssessment": "Summative",
+        "primaryPrintedCognitive": "Knowledge",
+        "primaryFrameworkPdfPage": 14,
+        "observedOriginalCognitive": "Application",
+        "priorCandidateStatus": "PROVISIONAL-CANDIDATE",
+        "secondaryPrintedCode": "P-11-C-16",
+        "secondaryPrintedCognitive": "Knowledge + Understanding",
+        "directSummativeSourceSpecificHumanApproval": false,
+        "sourceCognitiveItemMatchHumanApproval": false,
+        "originalScoredStatus": "HOLD"
+      },
+      "teacherOnlyConditionalPhysics": {
+        "focus": "A source-identified Carnot engine absorbs symbolic Q at hot absolute T and rejects magnitude Q/3 at cold absolute T/3; distinguish rejected heat magnitude from signed heat into the working fluid.",
+        "sourcePrintedAnswerForIndependentCheck": "Q/3",
+        "sourceGiven": {
+          "explicitlyCarnot": true,
+          "hotHeatInputSymbol": "Q",
+          "hotTemperatureSymbol": "T",
+          "coldReservoirTemperatureSymbol": "T/3"
+        },
+        "assumptions": [
+          "Reopen complete original NBF Numerical 8.7 printed p.153; the prior V248 source audit specifically identifies a Carnot engine with absorbed heat Q at absolute T and a cold reservoir at T/3.",
+          "In this ideal reversible Carnot model, absolute reservoir temperatures obey T_H=T>0 K and T_C=T/3>0 K, using absolute Kelvin temperatures rather than bare Celsius algebra.",
+          "For heat-magnitude quantities Q_H=Q>0 absorbed and Q_C>0 rejected, the reversible entropy-balance identity is Q_C/Q_H=T_C/T_H=1/3.",
+          "Hence the positive MAGNITUDE of heat rejected to the colder reservoir is Q_C=Q/3. This is the source's internal printed-answer expression, not a human-approved public answer key.",
+          "With the sign convention heat INTO working fluid positive, heat transfer on the cold isotherm is Q_to_fluid,cold=−Q/3, whereas heat delivered TO the cold reservoir is +Q/3.",
+          "A generic irreversible heat engine has no guaranteed exact Q_C/Q_H=T_C/T_H ratio; the equality is conditioned on this original Carnot-engine identity and reversibility.",
+          "The ideal net cycle work is W_net=Q_H−Q_C=(2/3)Q under positive heat-magnitude convention; no source original work output subpart is thereby invented.",
+          "Authentic printed P-11-C-23 is Summative Knowledge (Carnot efficiency limit), but the original symbolic Q_C expression is observed Application. Do not silently upgrade the printed official level.",
+          "Related P-11-C-16 Summative Knowledge+Understanding (Carnot working principle) is context, not a separately certified direct Application SLO for a numerical.",
+          "Qualified human teacher must inspect original source wording/answers, decide whether 'heat rejected' means positive amount or signed system heat, independently verify genuine direct Summative and cognitive alignment, and sign source-faithful marks before any strict-scored original release."
+        ],
+        "syntheticConditionalChecks": {
+          "heatInputScaleQ": 300,
+          "ratioColdToHot": 0.3333333333333333,
+          "rejectedPositiveMagnitudeQOver3": 100,
+          "signedHeatIntoFluidOnColdIsotherm": -100,
+          "netWorkForCompletedReversibleCarnotCycle": 200
+        },
+        "sourcePublisherPageFreshlyVisuallyInspected": false,
+        "sourceOriginalNumericalAnswerApproved": false,
+        "humanPhysicsSignoff": "PENDING"
+      },
+      "qualifiedTeacherChoices": [
+        {
+          "option": "KEEP-ORIGINAL-UNSCORED",
+          "status": "PENDING",
+          "note": "Preserve genuine original textbook problem for accurate, labelled unscored learning; original printed answer is conditional teacher evidence."
+        },
+        {
+          "option": "CERTIFY-AUTHENTIC-SUMMATIVE",
+          "status": "PENDING",
+          "note": "Sign exact original source, conditional independent physics, direct actual official printed Summative SLO and cognitively permitted task with final teacher marking rubric."
+        },
+        {
+          "option": "STRICT-SCORED-EXCLUDE",
+          "status": "PENDING",
+          "note": "If exact original cannot be tied to a genuinely direct appropriate Summative outcome, exclude it from scored question bank; any repaired scenario is separately authored."
+        }
+      ],
+      "humanReviewGates": {
+        "sourceActualOriginalAndPrintedAnswer": "PENDING",
+        "scientificConditionsAndSignConventions": "PENDING",
+        "authenticatedDirectSummativePrintedOutcome": "PENDING",
+        "originalObservedVersusOfficialCognitive": "PENDING",
+        "teacherSignedOriginalSolutionMarksDisposition": "PENDING",
+        "independentTeacher": null,
+        "teacherDate": null,
+        "originalNbfSourcePageEvidence": null,
+        "fullOfficialFrameworkSourceEvidence": null,
+        "approvedOriginalSolution": null,
+        "approvedMarkingRubric": null,
+        "separateOwnerScoredStudentRelease": "HOLD"
+      },
+      "release": {
+        "originalPublisherStemEdited": false,
+        "printedOriginalAnswerReplaced": false,
+        "originalTeacherKeyOrMarksApproved": false,
+        "directOfficialOriginalSloAndCognitiveCertified": false,
+        "studentScoredOriginalPublished": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "humanReviewWorksheet": "quality/unit08/unit08-v282-two-p1-num86-87-human-carnot-slo-review.csv",
+  "invariants": {
+    "all50OriginalUnit8EndExercisesNotScored": true,
+    "originalPublisherQuestionsAndAnswersUnmodified": true,
+    "numerical86CarnotFixedColdSinkAndRoomTemperatureAreAssumptions": true,
+    "numerical86KnowledgeVsApplicationMismatchUnresolved": true,
+    "numerical87MagnitudeAndSignedHeatDifferent": true,
+    "numerical87CarnotRatioNotGeneralized": true,
+    "officialP11C23KnowledgeNotReclassified": true,
+    "noOriginalTeacherAnswerOrMarkingApproved": true,
+    "noNewOriginalScoredBankImports": true,
+    "originalP0TenSourceHoldsPreserved": true,
+    "independent14DraftAlternativesStillUnapproved": true,
+    "noPortalLearningNavOrFirebaseStudentAuthScoreChange": true,
+    "grade11Units7and8PortalStatus": "planned",
+    "grade11Units7and8AssessmentStatus": "not-published",
+    "grade11Units7and8ScoredMcqs": 0,
+    "unchangedGrade11Unit1to6PublicMcqCount": 2250,
+    "unchangedPortalResourceCount": 59,
+    "originalOwnerScoredStudentRelease": "HOLD"
+  }
+}
