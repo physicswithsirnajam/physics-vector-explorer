@@ -1,0 +1,820 @@
+name: Grade XI V290 Unit 8 All 50 Original Exercise Teacher Owner Readiness Evidence Gap Audit
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v290-all50-original-fourteen-candidate-evidence-gaps-no-keys.json"
+      - "quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv"
+      - "quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv"
+      - "quality/unit08/unit08-v290-all50-unit8-teacher-review-readiness-guide.md"
+      - "scripts/test_grade11_v290_unit08_all50_teacher_owner_readiness_gap_audit.cjs"
+      - ".github/workflows/validate-grade11-v290-unit08-all50-readiness-teacher-holds.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v290-all50-original-fourteen-candidate-evidence-gaps-no-keys.json"
+      - "quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv"
+      - "quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv"
+      - "quality/unit08/unit08-v290-all50-unit8-teacher-review-readiness-guide.md"
+      - "scripts/test_grade11_v290_unit08_all50_teacher_owner_readiness_gap_audit.cjs"
+      - ".github/workflows/validate-grade11-v290-unit08-all50-readiness-teacher-holds.yml"
+jobs:
+  all50-original-and14-candidate-readiness-evidence-gaps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: V290 verify all 50 source original science SLO human gaps and 14 separate unapproved authored candidates
+        run: |
+          node --check scripts/test_grade11_v290_unit08_all50_teacher_owner_readiness_gap_audit.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v290-all50-original-fourteen-candidate-evidence-gaps-no-keys.json','utf8'))"
+          node scripts/test_grade11_v290_unit08_all50_teacher_owner_readiness_gap_audit.cjs
+      - name: Assemble all-50 source and fourteen independent unsigned teacher decision evidence packet
+        run: |
+          mkdir -p quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v290-all50-original-fourteen-candidate-evidence-gaps-no-keys.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v290-all50-unit8-teacher-review-readiness-guide.md quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          cp quality/unit08/unit08-v289-final-p0-numericals83-84-three-independent-review-holds.json quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+      - name: Upload V290 all original 50 source SLO and fourteen alternative private academic review worksheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v290-all50-original-14-candidates-unapproved-teacher-readiness
+          path: quality/unit08/generated-v290-all50-teacher-owner-readiness-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V289 final two P0 original numericals 8.3 and 8.4 versus separate V255 V262 candidacy and full human holds
+        run: |
+          node --check scripts/test_grade11_v289_final_p0_numericals83_84_three_candidate_holds.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v289-final-p0-numericals83-84-three-independent-review-holds.json','utf8'))"
+          node scripts/test_grade11_v289_final_p0_numericals83_84_three_candidate_holds.cjs
+      - name: Assemble V289 publisher original source science and three distinct independently authored numerical review candidates
+        run: |
+          mkdir -p quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v289-final-p0-numericals83-84-three-independent-review-holds.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v289-numericals83-84-three-candidates-human-approval-gates.csv quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v289-last-two-p0-numericals-science-slo-teacher-guide.md quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          cp quality/unit08/unit08-v288-original-mcq14-15-v254-source-alternative-review-holds.json quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+      - name: Upload V289 original Numerical8.3 8.4 and V255 V262 three separate unsigned teacher review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v289-complete-ten-p0-first-unsigned-teacher-dossiers
+          path: quality/unit08/generated-v289-final-p0-numericals83-84-human-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V288 preserve original MCQ14 15 source versus separately authored V254 candidate holds
+        run: |
+          node --check scripts/test_grade11_v288_unit08_mcq14_15_v254_human_holds.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v288-original-mcq14-15-v254-source-alternative-review-holds.json','utf8'))"
+          node scripts/test_grade11_v288_unit08_mcq14_15_v254_human_holds.cjs
+      - name: Assemble V288 source MCQ14 15 versus two separate authored V254 candidates
+        run: |
+          mkdir -p quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v288-original-mcq14-15-v254-source-alternative-review-holds.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v288-mcq14-15-v254-human-decision-gates.csv quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v288-isothermal-state-function-source-and-v254-teacher-guide.md quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          cp quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+      - name: Upload V288 two source P0 originals and two independent V254 alternatives unsigned review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v288-p0-original-mcq14-15-versus-v254-teacher-review
+          path: quality/unit08/generated-v288-original-mcq14-15-v254-human-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V287 preserve original P0 MCQ11 12 and verify four independent Carnot Knowledge definition heat-engine candidate source SLO holds
+        run: |
+          node --check scripts/test_grade11_v287_unit08_p0_mcq11_12_four_candidate_human_holds.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v287-two-p0-original-mcq11-12-four-independent-candidates-no-keys.json','utf8'))"
+          node scripts/test_grade11_v287_unit08_p0_mcq11_12_four_candidate_human_holds.cjs
+      - name: Assemble V287 two P0 sources versus four independent authored candidates unsigned teacher evidence
+        run: |
+          mkdir -p quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v287-two-p0-original-mcq11-12-four-independent-candidates-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v287-two-p0-mcq11-12-four-alternatives-human-review-gates.csv quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v287-two-p0-carnot-definition-four-alternatives-teacher-guide.md quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          cp quality/unit08/unit08-v286-two-p0-original-mcq09-10-three-candidate-source-holds.json quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+      - name: Upload V287 two original P0 MCQs 11 12 and 4 distinctly authored candidates science SLO human review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v287-p0-mcq11-12-four-independent-candidates-teacher-review
+          path: quality/unit08/generated-v287-two-p0-original-four-alternatives-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V286 original P0 MCQ9 max P-V work and MCQ10 refrigerator COP source vs 3 separate V252 V261 alternative SLO and teacher holds
+        run: |
+          node --check scripts/test_grade11_v286_unit08_p0_mcq09_10_work_cop_source_candidate_holds.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v286-two-p0-original-mcq09-10-three-candidate-source-holds.json','utf8'))"
+          node scripts/test_grade11_v286_unit08_p0_mcq09_10_work_cop_source_candidate_holds.cjs
+      - name: Assemble V286 P0 original MCQ9 and MCQ10 separate authored PV COP and conceptual teacher source evidence
+        run: |
+          mkdir -p quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v286-two-p0-original-mcq09-10-three-candidate-source-holds.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v286-two-p0-mcq09-10-three-candidates-human-review-gates.csv quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v286-two-p0-work-cop-source-vs-candidates-teacher-guide.md quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+      - name: Upload V286 two P0 originals vs 3 independent alternative unsigned teacher source science and SLO review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v286-p0-mcq9-10-three-independent-candidates-teacher-review
+          path: quality/unit08/generated-v286-p0-mcq9-10-three-alternative-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V285 P0 original MCQs 2 3 source ambiguities and separate V251 First Law candidate teacher human hold checks
+        run: |
+          node --check scripts/test_grade11_v285_unit08_p0_mcq02_03_source_candidate_human_holds.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v285-two-p0-original-mcq02-03-human-source-candidate-no-keys.json','utf8'))"
+          node scripts/test_grade11_v285_unit08_p0_mcq02_03_source_candidate_human_holds.cjs
+      - name: Assemble V285 original source P0 MCQ2 3 and separate independent authored candidate unsigned teacher proof
+        run: |
+          mkdir -p quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v285-two-p0-original-mcq02-03-human-source-candidate-no-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v285-first-two-p0-source-vs-independent-candidate-human-gates.csv quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v285-two-p0-source-vs-independent-candidates-teacher-guide.md quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+      - name: Upload V285 P0 originals 2 and 3 distinct V251 alternatives unsigned science and source reviewer packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v285-p0-mcq2-3-original-vs-independent-candidate-teacher-review
+          path: quality/unit08/generated-v285-two-p0-original-vs-candidate-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V284 crosscheck ALL 50 original Unit8 source/official outcomes, 4 priority queues and blank human review release holds
+        run: |
+          node --check scripts/test_grade11_v284_unit08_fifty_original_consolidated_human_register.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json','utf8'))"
+          node scripts/test_grade11_v284_unit08_fifty_original_consolidated_human_register.cjs
+      - name: Assemble V284 fifty-original-question teacher-only source SLO human register
+        run: |
+          mkdir -p quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v284-fifty-original-human-review-tracker.csv quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v284-fifty-original-teacher-consolidated-review-guide.md quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          cp quality/unit08/unit08-v283-last-p1-num88-freezing-entropy-slo-no-keys.json quality/unit08/generated-v284-fifty-original-teacher-review-register/
+      - name: Upload V284 50 original NBF Unit8 teacher-only consolidated pending SLO and owner holds
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v284-fifty-original-unsigned-teacher-review-register
+          path: quality/unit08/generated-v284-fifty-original-teacher-review-register/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V283 last original P1 Numerical8.8 freezing water source-specific latent entropy and absent direct SLO source review
+        run: |
+          node --check scripts/test_grade11_v283_unit08_final_p1_num88_freezing_entropy_source_slo_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v283-last-p1-num88-freezing-entropy-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v283_unit08_final_p1_num88_freezing_entropy_source_slo_review.cjs
+      - name: Assemble V283 final original P1 signed-water-entropy unapproved teacher evidence
+        run: |
+          mkdir -p quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v283-last-p1-num88-freezing-entropy-slo-no-keys.json quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v283-last-p1-num88-human-source-slo-review.csv quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v283-last-p1-num88-teacher-freezing-entropy-guide.md quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+      - name: Upload V283 all 21 original P1 preliminary dossiers complete unsigned entropy source evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v283-last-original-p1-freezing-entropy-slo-teacher-review
+          path: quality/unit08/generated-v283-final-p1-freezing-entropy-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V282 original Numerical8.6 room-temperature Carnot 397K vs 400K and Numerical8.7 Q/3 magnitude vs signed heat source SLO QA
+        run: |
+          node --check scripts/test_grade11_v282_unit08_p1_num86_87_carnot_temp_heat_slo_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v282-two-p1-num86-87-carnot-temp-heat-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v282_unit08_p1_num86_87_carnot_temp_heat_slo_review.cjs
+      - name: Assemble V282 original Carnot source numerical assumptions and unsigned cognitive gates
+        run: |
+          mkdir -p quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v282-two-p1-num86-87-carnot-temp-heat-slo-no-keys.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v282-two-p1-num86-87-human-carnot-slo-review.csv quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v282-two-p1-num86-87-teacher-carnot-temperature-heat-guide.md quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+      - name: Upload V282 unsigned original P1 Carnot source-temperature and heat rejection teacher review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v282-two-original-p1-carnot-temp-heat-slo-teacher-review
+          path: quality/unit08/generated-v282-two-p1-carnot-temp-heat-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V281 original Numerical8.2 conditional Carnot 27 percent and Numerical8.5 heater 198/199 seconds SLO teacher QA
+        run: |
+          node --check scripts/test_grade11_v281_unit08_p1_num82_85_carnot_heater_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v281-two-p1-num82-85-carnot-heater-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v281_unit08_p1_num82_85_carnot_heater_review.cjs
+      - name: Assemble V281 two original numerical conditional source and unsigned SLO human evidence
+        run: |
+          mkdir -p quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v281-two-p1-num82-85-carnot-heater-slo-no-keys.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v281-two-p1-num82-85-human-source-slo-review.csv quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v281-two-p1-num82-85-teacher-conditional-physics-guide.md quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+      - name: Upload V281 original Numerical8.2 and 8.5 conditional Carnot and heater teacher-review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v281-two-original-p1-carnot-heater-slo-teacher-review
+          path: quality/unit08/generated-v281-two-p1-carnot-heater-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V280 original Comp8.7 Carnot reversible heat and Comp8.10 entropy publisher contradictions source SLO QA
+        run: |
+          node --check scripts/test_grade11_v280_unit08_p1_comp87_810_carnot_entropy_slo_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v280-two-p1-comp87-810-carnot-entropy-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v280_unit08_p1_comp87_810_carnot_entropy_slo_review.cjs
+      - name: Assemble V280 original Carnot and entropy source contradiction unsigned teacher evidence
+        run: |
+          mkdir -p quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v280-two-p1-comp87-810-carnot-entropy-slo-no-keys.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v280-two-p1-comp87-810-human-slo-and-source-review.csv quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v280-two-p1-comp87-810-teacher-carnot-entropy-guide.md quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+      - name: Upload V280 original Carnot reversible cycle and entropy original contradiction human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v280-two-original-p1-carnot-entropy-slo-teacher-review
+          path: quality/unit08/generated-v280-two-p1-carnot-entropy-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V279 original Comprehensive8.4 four printed-order source parts and Comprehensive8.5 Knowledge vs Understanding heat-engine audit
+        run: |
+          node --check scripts/test_grade11_v279_unit08_p1_comp84_85_processes_engine_slo_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v279-two-p1-comp84-85-process-engine-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v279_unit08_p1_comp84_85_processes_engine_slo_review.cjs
+      - name: Assemble V279 original two P1 comprehensive teacher-only source and Summative evidence
+        run: |
+          mkdir -p quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v279-two-p1-comp84-85-process-engine-slo-no-keys.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v279-two-p1-comp84-85-human-original-slo-review.csv quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v279-two-p1-comp84-85-teacher-processes-engine-guide.md quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+      - name: Upload V279 unsigned original comprehensive process and heat-engine teacher review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v279-two-original-p1-processes-engine-slo-teacher-review
+          path: quality/unit08/generated-v279-two-p1-process-engine-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V278 original Short8.13 all four thermos subparts and Comprehensive8.2 three gas laws authentic SLO checks
+        run: |
+          node --check scripts/test_grade11_v278_unit08_p1_short813_comp82_thermos_gaslaws_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v278-two-p1-short813-comp82-thermos-gaslaws-slo-no-keys.json','utf8'))"
+          node scripts/test_grade11_v278_unit08_p1_short813_comp82_thermos_gaslaws_review.cjs
+      - name: Assemble V278 original Short8.13 and Comprehensive8.2 source evidence no answer keys
+        run: |
+          mkdir -p quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v278-two-p1-short813-comp82-thermos-gaslaws-slo-no-keys.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v278-two-p1-short813-comp82-human-slo-review.csv quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v278-two-p1-short813-comp82-teacher-thermos-gaslaws-guide.md quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v242-short09-13-review-no-answers.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+      - name: Upload V278 two original P1 Short8.13 and Comp8.2 unsigned source SLO and science teacher packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v278-two-original-p1-thermos-gaslaws-slo-teacher-review
+          path: quality/unit08/generated-v278-two-p1-thermos-gaslaws-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V277 original Short8.9 reversible versus irreversible thermodynamic path and Short8.10 cycle entropy boundaries
+        run: |
+          node --check scripts/test_grade11_v277_unit08_p1_short89_810_boundaries_entropy_slo_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v277-two-p1-short89-810-system-entropy-slo-review-no-keys.json','utf8'))"
+          node scripts/test_grade11_v277_unit08_p1_short89_810_boundaries_entropy_slo_review.cjs
+      - name: Assemble V277 original Short8.9 and 8.10 unsigned system entropy SLO human evidence
+        run: |
+          mkdir -p quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v277-two-p1-short89-810-system-entropy-slo-review-no-keys.json quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v277-two-p1-short89-810-human-science-slo-review.csv quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v277-two-p1-short89-810-teacher-system-entropy-guide.md quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v242-short09-13-review-no-answers.json quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+      - name: Upload V277 original Short8.9 and Short8.10 human pending science SLO worksheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v277-two-original-p1-short89-810-entropy-slo-teacher-review
+          path: quality/unit08/generated-v277-two-p1-short89-810-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V276 source original Short8.7 same-state P-V tangent slope and Short8.8 rate heuristic official SLO holds
+        run: |
+          node --check scripts/test_grade11_v276_unit08_p1_short87_88_slo_rate_slopes_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v276-two-p1-short87-88-pv-curves-rate-slo-review-no-keys.json','utf8'))"
+          node scripts/test_grade11_v276_unit08_p1_short87_88_slo_rate_slopes_review.cjs
+      - name: Assemble V276 original Short8.7 8.8 P1 source SLO and science teacher review
+        run: |
+          mkdir -p quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v276-two-p1-short87-88-pv-curves-rate-slo-review-no-keys.json quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v276-two-p1-short87-88-human-slo-review.csv quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v276-two-p1-short87-88-teacher-physics-slo-guide.md quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v241-short05-08-review-no-answers.json quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+      - name: Upload V276 original P1 Short8.7 and 8.8 unsigned direct Summative SLO human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v276-two-original-p1-short87-88-slo-teacher-review
+          path: quality/unit08/generated-v276-two-p1-short87-88-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V275 original MCQ18 absent direct thermal expansion SLO and Short8.5 Kelvin vs printed Understanding QA
+        run: |
+          node --check scripts/test_grade11_v275_unit08_p1_mcq18_short85_slo_cognitive_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v275-two-p1-mcq18-short85-thermal-gas-slo-review-no-keys.json','utf8'))"
+          node scripts/test_grade11_v275_unit08_p1_mcq18_short85_slo_cognitive_review.cjs
+      - name: Assemble V275 original two P1 MCQ18 and Short8.5 unsigned human Summative SLO evidence
+        run: |
+          mkdir -p quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v275-two-p1-mcq18-short85-thermal-gas-slo-review-no-keys.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v275-two-p1-mcq18-short85-human-slo-review.csv quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v275-two-p1-mcq18-short85-teacher-evidence-guide.md quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v241-short05-08-review-no-answers.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+      - name: Upload V275 unsigned MCQ18 no direct SLO and Short8.5 Knowledge Application review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v275-two-original-p1-material-gas-slo-teacher-review
+          path: quality/unit08/generated-v275-two-p1-material-gas-slo-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V274 original MCQ13 exact P-12-C-01 and MCQ17 p151-152 option D no verified direct SLO
+        run: |
+          node --check scripts/test_grade11_v274_unit08_p1_mcq13_17_printed_slo_crosspage_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v274-two-p1-mcq13-17-printed-slo-crosspage-review-no-keys.json','utf8'))"
+          node scripts/test_grade11_v274_unit08_p1_mcq13_17_printed_slo_crosspage_review.cjs
+      - name: Assemble V274 original two P1 anomalous SLO and crosspage MCQ teacher-review evidence
+        run: |
+          mkdir -p quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v274-two-p1-mcq13-17-printed-slo-crosspage-review-no-keys.json quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v274-two-p1-mcq13-17-human-source-and-slo-review.csv quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v274-two-p1-mcq13-17-source-slo-teacher-guide.md quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+      - name: Upload V274 unsigned original MCQ13 anomalous printed code and MCQ17 crosspage SLO audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v274-two-original-p1-mcq-source-slo-teacher-review
+          path: quality/unit08/generated-v274-two-p1-mcq-source-slo-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V273 original Carnot MCQ7 and MCQ8 printed Knowledge versus observed Application unsigned SLO review
+        run: |
+          node --check scripts/test_grade11_v273_unit08_p1_mcq07_08_carnot_slo_cognitive_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v273-two-p1-original-mcq07-08-carnot-slo-cognitive-review-no-keys.json','utf8'))"
+          node scripts/test_grade11_v273_unit08_p1_mcq07_08_carnot_slo_cognitive_review.cjs
+      - name: Assemble V273 P1 original Carnot source and official cognitive-level teacher decision worksheet
+        run: |
+          mkdir -p quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v273-two-p1-original-mcq07-08-carnot-slo-cognitive-review-no-keys.json quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v273-two-p1-original-mcq-carnot-slo-human-review.csv quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v273-two-p1-original-mcq-carnot-slo-teacher-guide.md quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+      - name: Upload V273 unsigned original MCQ7 and MCQ8 official SLO Knowledge versus Application human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v273-two-original-p1-mcq-slo-teacher-review
+          path: quality/unit08/generated-v273-two-p1-mcq-slo-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V272 Numerical8.9 BOTH part a positive P-dV work and part b isobaric shaded P-V accessible independent SVG
+        run: |
+          node --check scripts/test_grade11_v272_unit08_numerical89_pv_diagram_and_work_teacher_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v272-last-p2-original-numerical89-work-pv-teacher-review-no-key.json','utf8'))"
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('quality/unit08/unit08-v272-proposed-numerical89-original-isobaric-pv-teacher-only.svg')"
+          node scripts/test_grade11_v272_unit08_numerical89_pv_diagram_and_work_teacher_review.cjs
+      - name: Assemble V272 last original P2 Numerical8.9 BOTH parts teacher review and independent SVG evidence
+        run: |
+          mkdir -p quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v272-last-p2-original-numerical89-work-pv-teacher-review-no-key.json quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v272-original-numerical89-eight-gate-human-teacher-review.csv quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v272-last-p2-original-numerical89-teacher-solution-and-pv-guide.md quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v272-proposed-numerical89-original-isobaric-pv-teacher-only.svg quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+      - name: Upload V272 original Numerical8.9 eight-gate work and P-V teacher-only proposed SVG packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v272-last-p2-numerical89-pv-teacher-review
+          path: quality/unit08/generated-v272-last-p2-numerical89-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V271 original entropy and balloon source-conditional numerical qualified teacher notes
+        run: |
+          node --check scripts/test_grade11_v271_unit08_p2_comprehensive811_numerical81_teacher_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v271-two-p2-comprehensive811-numerical81-science-no-keys.json','utf8'))"
+          node scripts/test_grade11_v271_unit08_p2_comprehensive811_numerical81_teacher_review.cjs
+      - name: Assemble V271 original Comprehensive 8.11 entropy and Numerical 8.1 balloon teacher review
+        run: |
+          mkdir -p quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v271-two-p2-comprehensive811-numerical81-science-no-keys.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v271-two-p2-originals-human-teacher-review.csv quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v271-two-p2-originals-teacher-science-guide.md quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v271-two-p2-originals-teacher-review/
+      - name: Upload V271 unsigned Comprehensive 8.11 and Numerical 8.1 science source review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v271-two-original-p2-teacher-review
+          path: quality/unit08/generated-v271-two-p2-originals-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V270 source comprehensive 8.6 cyclic Second Law and 8.9 Carnot-only fridge COP safeguards
+        run: |
+          node --check scripts/test_grade11_v270_unit08_p2_comprehensive86_89_secondlaw_fridge_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v270-two-p2-comprehensive86-89-teacher-science-no-keys.json','utf8'))"
+          node scripts/test_grade11_v270_unit08_p2_comprehensive86_89_secondlaw_fridge_review.cjs
+      - name: Assemble V270 original two P2 comprehensive Second Law and refrigerator source packet
+        run: |
+          mkdir -p quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v270-two-p2-comprehensive86-89-teacher-science-no-keys.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v270-two-p2-comprehensive-human-review.csv quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v270-two-p2-comprehensive-teacher-science-guide.md quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v245-comprehensive09-11-review-no-answers.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+      - name: Upload V270 teacher-only source-faithful Second Law and refrigerator review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v270-two-original-p2-comprehensive-teacher-review
+          path: quality/unit08/generated-v270-two-p2-comprehensive-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V269 original Comprehensive 8.1 temperature internal-energy model and 8.3 First Law signs
+        run: |
+          node --check scripts/test_grade11_v269_unit08_p2_comprehensive81_83_science_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v269-two-p2-comprehensive81-83-teacher-science-no-keys.json','utf8'))"
+          node scripts/test_grade11_v269_unit08_p2_comprehensive81_83_science_review.cjs
+      - name: Assemble V269 two original P2 comprehensive teacher-only source review materials
+        run: |
+          mkdir -p quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v269-two-p2-comprehensive81-83-teacher-science-no-keys.json quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v269-two-p2-comprehensive-human-review.csv quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v269-two-p2-comprehensive-teacher-science-guide.md quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+      - name: Upload V269 unsigned original comprehensive source teacher U(T) First Law review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v269-two-p2-comprehensive-teacher-review
+          path: quality/unit08/generated-v269-two-p2-comprehensive-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V268 original Short8.6 First Law signs and Short8.11 friction entropy system/subsystem qualifications
+        run: |
+          node --check scripts/test_grade11_v268_unit08_p2_short86_811_firstlaw_entropy_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v268-two-p2-original-shorts-firstlaw-friction-no-approved-answers.json','utf8'))"
+          node scripts/test_grade11_v268_unit08_p2_short86_811_firstlaw_entropy_review.cjs
+      - name: Assemble V268 original two P2 source teacher physics and SLO review packet
+        run: |
+          mkdir -p quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v268-two-p2-original-shorts-firstlaw-friction-no-approved-answers.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v268-two-original-p2-short-human-teacher-review.csv quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v268-two-p2-original-shorts-firstlaw-friction-teacher-guide.md quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v241-short05-08-review-no-answers.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v242-short09-13-review-no-answers.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v268-two-p2-short-teacher-review/
+      - name: Upload V268 unsigned original Short8.6 8.11 source-faithful human teacher review
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v268-two-original-p2-short-teacher-review
+          path: quality/unit08/generated-v268-two-p2-short-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V267 Short8.3 isolated-system energy and Short8.4 boundary-heat-work teacher science holds
+        run: |
+          node --check scripts/test_grade11_v267_unit08_p2_short83_84_science_qualifications.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v267-two-p2-original-short-science-qualifications-no-keys.json','utf8'))"
+          node scripts/test_grade11_v267_unit08_p2_short83_84_science_qualifications.cjs
+      - name: Assemble V267 two original P2 short teacher-only source and SLO bundle
+        run: |
+          mkdir -p quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v267-two-p2-original-short-science-qualifications-no-keys.json quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v267-two-p2-original-short-human-teacher-review.csv quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v267-two-p2-original-short-physics-teacher-guide.md quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v240-short01-04-review-no-answers.json quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v267-two-p2-short-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v267-two-p2-short-review/
+      - name: Upload V267 uncompleted two original P2 short human teacher worksheet and science notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v267-two-p2-short-teacher-review
+          path: quality/unit08/generated-v267-two-p2-short-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V266 Boltzmann source glyph, gas temperature, phase latent heat and reversed refrigerator teacher holds
+        run: |
+          node --check scripts/test_grade11_v266_unit08_last_four_p3_original_teaching_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v266-four-p3-originals-teacher-reasoning-no-approved-answers.json','utf8'))"
+          node scripts/test_grade11_v266_unit08_last_four_p3_original_teaching_review.cjs
+      - name: Assemble V266 source-faithful last four original P3 teacher review packet
+        run: |
+          mkdir -p quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v266-four-p3-originals-teacher-reasoning-no-approved-answers.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v266-four-p3-originals-teacher-signoff-worksheet.csv quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v266-last-four-p3-originals-teacher-science-guide.md quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v240-short01-04-review-no-answers.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v242-short09-13-review-no-answers.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v266-last-four-p3-teacher-review/
+      - name: Upload V266 unsigned four original P3 teacher-only reasoning and notation packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v266-final-four-original-p3-teacher-review
+          path: quality/unit08/generated-v266-last-four-p3-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V265 four original P3 MCQs teacher-only physics and unsigned official SLO reviews
+        run: |
+          node --check scripts/test_grade11_v265_unit08_four_p3_original_mcq_teacher_review.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v265-four-p3-original-mcq-teacher-reasoning-no-approved-keys.json','utf8'))"
+          node scripts/test_grade11_v265_unit08_four_p3_original_mcq_teacher_review.cjs
+      - name: Assemble V265 source-faithful four original MCQ teacher-only review bundle
+        run: |
+          mkdir -p quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v265-four-p3-original-mcq-teacher-reasoning-no-approved-keys.json quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v265-four-original-mcq-teacher-human-slo-key-review.csv quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v265-first-four-original-mcq-teacher-solution-review.md quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v265-first-four-original-mcq/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v265-first-four-original-mcq/
+      - name: Upload V265 four source-original MCQs unsigned teacher review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v265-first-four-original-mcq-teacher-review
+          path: quality/unit08/generated-v265-first-four-original-mcq/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V264 exact fifty-source inventory and academic human-review gates; no scored bank change
+        run: |
+          node --check scripts/test_grade11_v264_unit08_fifty_exercise_readiness_audit.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json','utf8'))"
+          node scripts/test_grade11_v264_unit08_fifty_exercise_readiness_audit.cjs
+      - name: Assemble V264 private original fifty-item teacher readiness audit
+        run: |
+          mkdir -p quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v264-fifty-original-exercise-teacher-triage-worksheet.csv quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v264-fifty-exercise-readiness-teacher-guide.md quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json quality/unit08/generated-v264-fifty-exercise-readiness/
+          cp quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json quality/unit08/generated-v264-fifty-exercise-readiness/
+      - name: Upload V264 fifty original source questions unsigned review and academic risk evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v264-fifty-exercise-teacher-readiness
+          path: quality/unit08/generated-v264-fifty-exercise-readiness/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V263 MCQ12 independent P-11-C-13 Knowledge item and unchanged source holds
+        run: |
+          node --check scripts/test_grade11_v263_unit08_mcq12_direct_slo_heat_engine_candidate.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json','utf8'))"
+          node scripts/test_grade11_v263_unit08_mcq12_direct_slo_heat_engine_candidate.cjs
+      - name: Assemble V263 unsigned teacher-only proposed MCQ12 science SLO review
+        run: |
+          mkdir -p quality/unit08/generated-v263-mcq12-teacher-review/
+          cp quality/unit08/unit08-v263-mcq12-human-teacher-review-worksheet.csv quality/unit08/generated-v263-mcq12-teacher-review/
+          cp quality/unit08/unit08-v263-mcq12-heat-engine-direct-slo-teacher-guide.md quality/unit08/generated-v263-mcq12-teacher-review/
+          cp quality/unit08/unit08-v263-mcq12-heat-engine-principle-direct-slo-proposal-no-keys.json quality/unit08/generated-v263-mcq12-teacher-review/
+          cp quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json quality/unit08/generated-v263-mcq12-teacher-review/
+          cp quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json quality/unit08/generated-v263-mcq12-teacher-review/
+      - name: Upload V263 non-student MCQ12 unsigned teacher review worksheet and candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v263-mcq12-heat-engine-teacher-review
+          path: quality/unit08/generated-v263-mcq12-teacher-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V262 ideal gas realism, Carnot three heat-transfer interpretations and source-SLO locks
+        run: |
+          node --check scripts/test_grade11_v262_unit08_numerical83_84_science_slo_hold.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json','utf8'))"
+          node scripts/test_grade11_v262_unit08_numerical83_84_science_slo_hold.cjs
+      - name: Assemble V262 unsigned teacher numerical review packet
+        run: |
+          mkdir -p quality/unit08/generated-v262-two-numerical-review/
+          cp quality/unit08/unit08-v262-two-numerical-teacher-review-worksheet.csv quality/unit08/generated-v262-two-numerical-review/
+          cp quality/unit08/unit08-v262-numerical83-84-teacher-science-slo-adjudication.md quality/unit08/generated-v262-two-numerical-review/
+          cp quality/unit08/unit08-v262-numerical83-84-physics-slo-eligibility-no-approved-solutions.json quality/unit08/generated-v262-two-numerical-review/
+          cp quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json quality/unit08/generated-v262-two-numerical-review/
+          cp quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json quality/unit08/generated-v262-two-numerical-review/
+      - name: Upload V262 unsigned two-numerical science and teacher SLO worksheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v262-two-numerical-teacher-review
+          path: quality/unit08/generated-v262-two-numerical-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V261 verified printed SLO cognitive alignment and five source-hold redesign safeguards
+        run: |
+          node --check scripts/test_grade11_v261_unit08_remaining_five_slo_gap_redesign.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json','utf8'))"
+          node scripts/test_grade11_v261_unit08_remaining_five_slo_gap_redesign.cjs
+      - name: V260 unsigned 40-gate teacher worksheet, authentic summative SLO and scored-bank hold QA
+        run: |
+          node --check scripts/test_grade11_v260_unit08_five_mcq_human_signoff_packet.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v260-five-mcq-human-signoff-preparation-no-keys.json','utf8'))"
+          node scripts/test_grade11_v260_unit08_five_mcq_human_signoff_packet.cjs
+      - name: Package uncompleted V260 worksheet, evidence guide and independent draft figures
+        run: |
+          mkdir -p quality/unit08/generated-v260-review-packet/figures quality/unit08/generated-v260-review-packet/drafts
+          cp quality/unit08/unit08-v260-five-mcq-human-signoff-worksheet.csv quality/unit08/generated-v260-review-packet/
+          cp quality/unit08/unit08-v260-five-mcq-human-signoff-preparation-no-keys.json quality/unit08/generated-v260-review-packet/
+          cp quality/unit08/unit08-v260-five-mcq-teacher-signoff-guide.md quality/unit08/generated-v260-review-packet/
+          cp quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json quality/unit08/generated-v260-review-packet/drafts/
+          cp quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json quality/unit08/generated-v260-review-packet/drafts/
+          cp quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json quality/unit08/generated-v260-review-packet/drafts/
+          cp quality/unit08/figures/unit08-v252-original-three-isobaric-paths-review.svg quality/unit08/generated-v260-review-packet/figures/
+          cp quality/unit08/figures/unit08-v259-proposed-corrected-three-isobaric-paths-review.svg quality/unit08/generated-v260-review-packet/figures/
+          cp quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg quality/unit08/generated-v260-review-packet/figures/
+      - name: Upload V260 teacher-only unsigned five-MCQ review worksheet and source-independent evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v260-five-mcq-teacher-review-packet
+          path: quality/unit08/generated-v260-review-packet/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V259 exact SVG-only axis-origin repair, unchanged work and score-lock assertions
+        run: |
+          node --check scripts/test_grade11_v259_unit08_mcq09_axis_alignment.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v259-mcq09-proposed-axis-zero-correction-review.json','utf8'))"
+          node scripts/test_grade11_v259_unit08_mcq09_axis_alignment.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: V259 generate 360/390/960/1280 teacher before-vs-after rasters
+        run: |
+          python -m py_compile scripts/render_grade11_v259_unit08_mcq09_before_after.py
+          python -m pip install --quiet "CairoSVG==2.7.1"
+          python scripts/render_grade11_v259_unit08_mcq09_before_after.py
+      - name: Upload V259 private offline graph correction review bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-unit08-v259-mcq09-axis-comparison
+          path: quality/unit08/generated-v259-axis-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: V258 source diagram math, mobile scaling and teacher-only accessibility assertions
+        run: |
+          node --check scripts/test_grade11_v258_unit08_pv_diagram_a11y.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v258-pv-diagram-geometry-accessibility-review.json','utf8'))"
+          node scripts/test_grade11_v258_unit08_pv_diagram_a11y.cjs
+      - name: V257 syntax, teacher evidence JSON, five MCQ science and SLO holds
+        run: |
+          node --check scripts/test_grade11_v257_unit08_five_direct_provisional_mcq_evidence.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v257-five-direct-provisional-mcq-second-review-evidence-no-keys.json','utf8'))"
+          node scripts/test_grade11_v257_unit08_five_direct_provisional_mcq_evidence.cjs
+      - name: V256 syntax, review matrix JSON and ten held-source candidate crosswalk
+        run: |
+          node --check scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json','utf8'))"
+          node scripts/test_grade11_v256_unit08_ten_candidate_teacher_adjudication.cjs
+      - name: V255 independent numerical JSON, ten-item register and test syntax
+        run: |
+          node --check scripts/test_grade11_v255_unit08_independent_numerical83_84.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v255-two-independent-numerical83-84-candidates-no-approved-solutions.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v255-consolidated-ten-source-hold-candidate-register-no-keys.json','utf8'))"
+      - name: V255 ideal-gas isobaric 8.3 and Carnot hot-side 8.4 original-candidate hold QC
+        run: node scripts/test_grade11_v255_unit08_independent_numerical83_84.cjs
+      - name: Validate draft JSON and original scientific test script
+        run: |
+          node --check scripts/test_grade11_v254_unit08_isothermal_state_candidates.cjs
+          node -e "JSON.parse(require('fs').readFileSync('quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json','utf8'))"
+      - name: V254 independent ideal-gas isotherm, First Law state, figure geometry and hold review
+        run: node scripts/test_grade11_v254_unit08_isothermal_state_candidates.cjs
+      - name: Preserve V253 Carnot efficiency-ratio and thermodynamics definition candidate safeguards
+        run: node scripts/test_grade11_v253_unit08_carnot_definition_candidates.cjs
+      - name: Preserve V252 P-V work and refrigerator COP candidate safeguards
+        run: node scripts/test_grade11_v252_unit08_pv_refrigerator_candidates.cjs
+      - name: Preserve V251 First Law candidate safeguards
+        run: node scripts/test_grade11_v251_unit08_independent_firstlaw_mcq02_03.cjs
+      - name: Preserve V250 original ten source holds and unmapped SLOs
+        run: node scripts/test_grade11_v250_unit08_source_hold_remediation.cjs
+      - name: Preserve V249 original 50 exercise adjudication
+        run: node scripts/test_grade11_v249_unit08_fifty_item_adjudication.cjs
+      - name: Preserve V248 final original numerical questions
+        run: node scripts/test_grade11_v248_unit08_numerical07_09_review.cjs
+      - name: Preserve V247 second batch original numerical scientific cautions
+        run: node scripts/test_grade11_v247_unit08_numerical04_06_review.cjs
+      - name: Preserve V246 original first numerical batch
+        run: node scripts/test_grade11_v246_unit08_numerical01_03_review.cjs
+      - name: Preserve V245 entropy/refrigerator source discrepancies
+        run: node scripts/test_grade11_v245_unit08_comprehensive09_11_review.cjs
+      - name: Preserve V244 Carnot Second Law comprehensive review
+        run: node scripts/test_grade11_v244_unit08_comprehensive05_07_review.cjs
+      - name: Preserve V243 original comprehensive 8.1-8.4
+        run: node scripts/test_grade11_v243_unit08_comprehensive01_04_review.cjs
+      - name: Preserve V242 original short 8.9-8.13
+        run: node scripts/test_grade11_v242_unit08_short09_13_review.cjs
+      - name: Preserve V241 original short 8.5-8.8
+        run: node scripts/test_grade11_v241_unit08_short05_08_review.cjs
+      - name: Preserve V240 original short 8.1-8.4
+        run: node scripts/test_grade11_v240_unit08_short01_04_review.cjs
+      - name: Preserve V239 original MCQs 13-18
+        run: node scripts/test_grade11_v239_unit08_end_mcq13_18_review.cjs
+      - name: Preserve V238 original MCQs 7-12
+        run: node scripts/test_grade11_v238_unit08_end_mcq07_12_review.cjs
+      - name: Preserve V237 original MCQs 1-6
+        run: node scripts/test_grade11_v237_unit08_end_mcq01_06_review.cjs
+      - name: Preserve V235 original fifty-item NBF source
+        run: node scripts/test_grade11_v235_unit08_exercise_inventory.cjs
+      - name: Preserve V224 original NBF and official HSSC-I SLOs
+        run: node scripts/test_grade11_v224_unit8_original_source_slo_manifest.cjs
+      - name: Preserve exactly 2250 pinned Units1-6 MCQ identities choices and keys
+        run: node scripts/test_grade11_pinned_review_catalog_v99i.cjs
