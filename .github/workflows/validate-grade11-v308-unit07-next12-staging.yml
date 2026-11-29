@@ -1,0 +1,32 @@
+name: Grade XI V308 Unit7 Next12 Source QC Staging
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-07-v308-next12-staged-review.json"
+      - "scripts/test_grade11_v308_unit7_next12_staging.cjs"
+      - "quality/unit07/unit07-v308-next12-source-bound-qc.md"
+      - ".github/workflows/validate-grade11-v308-unit07-next12-staging.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-07-v308-next12-staged-review.json"
+      - "scripts/test_grade11_v308_unit7_next12_staging.cjs"
+      - ".github/workflows/validate-grade11-v308-unit07-next12-staging.yml"
+jobs:
+  twelve-source-questions-stage-only-and-no-public-unlock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Source staging syntax and original QC row hashes
+        run: |
+          node --check scripts/test_grade11_v308_unit7_next12_staging.cjs
+          node scripts/test_grade11_v308_unit7_next12_staging.cjs
+      - name: Preserve first30 public pilot and previous six-unit bank
+        run: |
+          node scripts/test_grade11_v306_unit7_first30_public_builder.cjs
