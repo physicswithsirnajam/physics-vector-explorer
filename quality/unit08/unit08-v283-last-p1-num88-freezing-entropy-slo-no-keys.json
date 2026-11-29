@@ -1,0 +1,186 @@
+{
+  "schema": "psn-grade11-unit08-v283-final-original-p1-numerical88-freezing-entropy-source-slo-hold",
+  "version": "V283",
+  "purpose": "Complete last P1 original Numerical 8.8 preliminary teacher-only source and physical-review dossier; signed entropy of WATER freezing using source-defined latent heat, source 500 J/2 g; NO authenticated direct Summative numerical SLO, no certified original answers or scored release.",
+  "provenance": {
+    "originalNbfTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "sourceOriginalNumerical8_8Audit": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+    "original50QuestionTeacherTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "original50PriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticVisuallyReferencedOfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "prior20PreliminaryP1Dossiers": "quality/unit08/unit08-v282-two-p1-num86-87-carnot-temp-heat-slo-no-keys.json",
+    "originalNbfPdfExercisePage153FreshlyReopened": false,
+    "qualifiedIndependentOriginalSourceScienceAndSloSigned": false
+  },
+  "progress": {
+    "originalUnit8EndExercises": 50,
+    "originalP1PriorityTotal": 21,
+    "previousP1PreliminaryDossierIds": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5",
+      "short:8.7",
+      "short:8.8",
+      "short:8.9",
+      "short:8.10",
+      "short:8.13",
+      "comprehensive:8.2",
+      "comprehensive:8.4",
+      "comprehensive:8.5",
+      "comprehensive:8.7",
+      "comprehensive:8.10",
+      "numerical:8.2",
+      "numerical:8.5",
+      "numerical:8.6",
+      "numerical:8.7"
+    ],
+    "newP1PreliminaryDossierId": "numerical:8.8",
+    "all21P1PreliminarySourceDossiersPrepared": 21,
+    "originalP1WithoutFirstDossier": 0,
+    "previousP2ScienceReviewPacketsPreparedUnsigned": 11,
+    "previousP3StandardReviewPacketsPreparedUnsigned": 8,
+    "originalP0SourceHeldQuestions": 10,
+    "independentUnapprovedAlternativeDrafts": 14,
+    "teacherApprovedOriginalScoredAnswerKeys": 0,
+    "individualOriginalOfficialDirectSloCognitiveTeacherCertifications": 0,
+    "originalOwnerScoredStudentReleases": 0
+  },
+  "original": {
+    "id": "numerical:8.8",
+    "category": "numerical",
+    "originalPrintedNumber": "8.8",
+    "originalPrintedPages": [
+      153
+    ],
+    "topic": "freezing and signed entropy change",
+    "sourceReviewFile": "quality/unit08/unit08-v248-numerical07-09-source-qc-no-approved-answers.json",
+    "priority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+    "authenticPublisherSourceStatus": {
+      "previousSourceFlags": [
+        "NUM-8.8"
+      ],
+      "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+      "compulsoryPublisherStemRewriteOrExclusion": false,
+      "compulsoryQualifiedScienceExplanation": true,
+      "compulsoryOfficialSloCognitiveAdjudication": true,
+      "priorSourceReason": "Original p.153 supplies 500 J to melt 2 g at 0°C, then asks for the entropy change of 70 g of water at 0°C when it freezes in a refrigerator. This fixes a source-specific latent energy of 250 J/g, which should not be replaced with a standard tabulated fusion value. Freezing reverses melting, so heat Q for the water is negative, −500(70/2)=−17,500 J, and ΔS of the WATER is −17,500/273.15≈−64.07 J/K. The printed −64 J K⁻¹ is consistent after rounding. This does not establish the total refrigerator+room entropy balance; no direct summative entropy-numerical SLO has been authenticated in original V224 Domain C.",
+      "originalPublisherFullStemNotReproduced": true,
+      "originalPublisherNumericalInputsAndPrintedAnswerNotChanged": true,
+      "originalExactPdfPageHumanProof": "PENDING"
+    },
+    "sourceObservedInputsForIndependentScienceReview": {
+      "meltingHeatJoules": 500,
+      "meltingReferenceMassGrams": 2,
+      "waterToFreezeGrams": 70,
+      "phaseChangeTemperatureCelsius": 0,
+      "priorOriginalPrintedAnswerForInternalCrosscheck": "-64 J K^-1",
+      "actualSourceQuestionsFreshlyTranscribed": false,
+      "publishedAnswerApprovedByTeacher": false
+    },
+    "conditionalPhysicalAudit": {
+      "systemOfInterest": "70 g of WATER freezing at 0 °C, not refrigerator plus room or the universe",
+      "idealizations": [
+        "System is the selected 70 g of water; the source uses a phase change at equilibrium 0 °C under ordinary atmospheric pressure, with absolute T≈273.15 K.",
+        "The source gives 500 J to melt 2 g of ice at 0 °C. Use its implied energy 500/2=250 J/g, or 250000 J/kg; do not silently replace by the usual tabulated ≈334000 J/kg.",
+        "The reverse freezing of 70 g releases heat, Q_water=−500(70/2)=−17500 J, sign defined as heat ENTERING the water system positive.",
+        "Entropy is a state function; use a reversible equilibrium reference transition at the freezing temperature for ΔS_water=Q_water,rev/T. Actual refrigerator heat-transfer irreversibilities do not license substituting an arbitrary actual Q/T formula.",
+        "Source-implied model gives −17500/273.15≈−64.067 J/K, rounded −64 J/K, matching the internally recorded publisher answer without certifying the source's final original scoring.",
+        "Entropy of the water decreases on freezing; entropy of the refrigerator and its environment is a separate balance involving rejected heat, compressor work and entropy generation.",
+        "A negative ΔS_water does not violate the Second Law, which constrains the isolated total/composite entropy balance, not entropy of every subsystem.",
+        "Original numerical observed Application; source audit identified no direct printed Summative original entropy-numerical calculation SLO. Genuine printed P-11-C-22 Summative Understanding on disorder is related context, not a direct Application mapping.",
+        "Qualified teacher must independently inspect source p.153, all numerical givens, units, original printed answer and full official framework scope; sign original marks only after a genuinely direct cognitively suitable SLO and owner clearance, or retain original unscored/strict-exclude."
+      ],
+      "independentSyntheticChecks": {
+        "suppliedMeltingHeatJ": 500,
+        "suppliedReferenceIceMassKg": 0.002,
+        "waterFreezingMassKg": 0.07,
+        "sourceSpecificLatentEnergyJPerKg": 250000,
+        "freezingTemperatureKelvin": 273.15,
+        "signedHeatLeavingWaterJ": -17500,
+        "entropyChangeOfWaterJPerKelvin": -64.06736225517116,
+        "roundedEntropyChangeJPerKelvin": -64,
+        "standardTabulatedLatentHeatNotSubstituted": true,
+        "roomRefrigeratorUniverseBalanceNotComputed": true
+      },
+      "originalSourcePageRevisitedInV283": false,
+      "originalTeacherApprovedSourceAnswer": false,
+      "humanScientificCertification": "PENDING"
+    },
+    "authenticOfficialFramework": {
+      "directOriginalItemCode": null,
+      "directOriginalItemAssessment": null,
+      "directOriginalItemPrintedCognitive": null,
+      "originalPriorDirectMatchStatus": "NOT-ESTABLISHED",
+      "observedOriginalCognitive": "Application",
+      "sourceOriginalDirectSummativeNumericalOutcomeAuthenticated": false,
+      "contextOnlyPrintedCode": "P-11-C-22",
+      "contextOnlyPrintedDescription": "Entropy as degree of particle disorder",
+      "contextOnlyPrintedAssessment": "Summative",
+      "contextOnlyPrintedCognitive": "Understanding",
+      "contextOnlyOfficialFrameworkPdfPage": 14,
+      "contextOnlyNotOriginalApplicationAuthorization": true,
+      "humanFullOfficialOriginalItemFit": "PENDING",
+      "originalScoredAssessment": "HOLD"
+    },
+    "humanTeacherReviewChoices": [
+      {
+        "option": "RETAIN-ORIGINAL-UNSCORED",
+        "decision": "PENDING",
+        "description": "Original source preserved; source-specific freezing-entropy explanation may be taught unscored with physical system boundaries clearly labelled."
+      },
+      {
+        "option": "CERTIFY-DIRECT-AUTHENTIC-SUMMATIVE",
+        "decision": "PENDING",
+        "description": "Only if qualified teacher independently authenticates actual complete original NBF item and genuinely direct application-level printed Summative outcome, with signed original worked answer/marks."
+      },
+      {
+        "option": "EXCLUDE-STRICT-FBISE-SCORED",
+        "decision": "PENDING",
+        "description": "Without an appropriate official direct original numerical SLO, exclude it from strict scored paper/test builder; separately written practice requires independent review."
+      }
+    ],
+    "academicHumanGates": {
+      "originalExactQuestionPageAndPublisherAnswer": "PENDING",
+      "independentSignedHeatAndSpecificLatentEnergy": "PENDING",
+      "correctWaterVersusCompositeSystemEntropy": "PENDING",
+      "authenticateDirectOfficialSummativeNumericalSlo": "PENDING",
+      "observedApplicationVsPrintedCognitive": "PENDING",
+      "qualifiedTeacherOriginalAnswerMarksDisposition": "PENDING",
+      "reviewer": null,
+      "date": null,
+      "exactNbfPageEvidence": null,
+      "independentScienceEvidence": null,
+      "fullFrameworkPrintedOutcomeEvidence": null,
+      "signedOriginalWorkedAnswerAndRubric": null,
+      "ownerSeparateScoredStudentRelease": "HOLD"
+    },
+    "studentAndSourceHolds": {
+      "originalQuestionStemAndNumberChanged": false,
+      "originalPublisherAnswerChanged": false,
+      "originalSignedAnswerOrRubricApproved": false,
+      "originalDirectSloCognitiveMappingCertified": false,
+      "studentOriginalScoredNumericalPublished": false,
+      "originalOwnerScoredRelease": "HOLD"
+    }
+  },
+  "teacherWorksheet": "quality/unit08/unit08-v283-last-p1-num88-human-source-slo-review.csv",
+  "immutableControls": {
+    "originalAll50NbfUnit8ExercisesHeldForScoredUse": true,
+    "originalP1All21DossiersRemainPreliminaryAndUnsigned": true,
+    "originalP0TenSourceHeld": true,
+    "independent14AlternativesUnsigned": true,
+    "noOriginalNumericalSourceStemsOrPrintedAnswersChanged": true,
+    "noOriginalTeacherScoredKeysOrRubrics": true,
+    "noStudentBankOrOriginalQuestionImport": true,
+    "noNavigationPortalAuthFirebaseStudentScoresChanged": true,
+    "grade11Units7and8PortalStatus": "planned",
+    "grade11Units7and8AssessmentStatus": "not-published",
+    "grade11Units7and8ScoredMcqs": 0,
+    "preservedGrade11Units1to6PublicMcqs": 2250,
+    "preservedPortalCatalogResourceCount": 59,
+    "originalOwnerStudentScoredRelease": "HOLD"
+  }
+}
