@@ -1,0 +1,93 @@
+{
+  "schema": "psn-grade11-unit08-v301-private-pdf-source-preflight-unapproved",
+  "version": "V301",
+  "objective": "Offline real PDF byte and SHA256 identity preflight, without treating PDF file matches as teacher page review, official outcome proof, academic approval or scored release.",
+  "previous": {
+    "v300Pr": 403,
+    "v300MergedAt": "2026-11-29T05:37:45Z",
+    "V224": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "V299": "quality/unit08/unit08-v299-all64-original-candidate-human-evidence-dispatch-no-keys.json",
+    "V300": "quality/unit08/unit08-v300-private-receipt-offline-contract-no-approval.json",
+    "V291": "quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json"
+  },
+  "sourceDocuments": [
+    {
+      "kind": "NBF-TEXTBOOK",
+      "recordedName": "11 Physics Book(20261125-065940).pdf",
+      "trustAnchorSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "sourceRecord": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+      "relevantPrintedExercisePages": [
+        150,
+        151,
+        152,
+        153
+      ],
+      "sourceFileContentsReopenedInV301": false,
+      "resultIfByteHashMatches": "KNOWN_V224_NBF_SOURCE_FILE_MATCH_NOT_QUESTION_CONTENT_REVIEW"
+    },
+    {
+      "kind": "FBISE-MODEL-PAPER-ASSESSMENT-OUTCOMES",
+      "recordedName": "11_Physics_HSSC_I_model_paper_50_percent(10).pdf",
+      "trustAnchorSha256": null,
+      "relevantPdfPages": [
+        12,
+        13,
+        14
+      ],
+      "asPrintedAnomalousCode": "P-12-C-01",
+      "sourceFileContentsReopenedInV301": false,
+      "resultWithoutIndependentlyTrustedHash": "PDF_STRUCTURE_ONLY_UNANCHORED_OFFICIAL_IDENTITY",
+      "warning": "No trusted FBISE PDF SHA stored in V224. A hash computed from a candidate file cannot establish that it came from FBISE. External independent official-source authentication required."
+    }
+  ],
+  "reviewEvidenceMissing": {
+    "actualFullOriginalPublisherPages150to153InspectedByQualifiedHuman": false,
+    "actualFBISEFullOutcomePages12to14InspectedByQualifiedHuman": false,
+    "genuineQualifiedScienceReviewerApproval": false,
+    "genuineSecondIndependentPhysicsReviewerApproval": false,
+    "signedExactOriginalOrCandidateMarkingScheme": false,
+    "separateOwnerScoredRelease": false
+  },
+  "sourceSummary": {
+    "originals": 50,
+    "independentlyAuthoredAlternatives": 14,
+    "items": 64,
+    "sourceHeldP0": 10,
+    "existingSevenGateRows": 168,
+    "pendingAcademicGates": 144,
+    "ownerGatesHeld": 24,
+    "teacherApprovedKeys": 0,
+    "ownerScoredQuestions": 0
+  },
+  "localCli": {
+    "script": "scripts/grade11_unit08_v301_private_pdf_preflight.cjs",
+    "commands": [
+      "--self-test",
+      "--fingerprint-framework ABSOLUTE_PRIVATE_PDF",
+      "--verify --book ABSOLUTE_PRIVATE_NBF_PDF --framework ABSOLUTE_PRIVATE_FBISE_PDF",
+      "--verify --book ABSOLUTE_PRIVATE_NBF_PDF --framework ABSOLUTE_PRIVATE_FBISE_PDF --framework-sha256 INDEPENDENTLY_VERIFIED_HEX64"
+    ],
+    "refuseGitHubRepositoryFilePaths": true,
+    "streamsInBoundedChunks": true,
+    "noActualPrivatePdfUploaded": true,
+    "officialShaOptionalTrustedUserInputOnly": true,
+    "noPrivatePathOrPdfContentsPrinted": true,
+    "matchingBookShaDoesNotMeanHumanTeacherReviewedIt": true
+  },
+  "safeguards": {
+    "noNbfOrFbisePdfCopiedToGitHub": true,
+    "originalsUntouched": true,
+    "allTenP0OriginalsRemainHeld": true,
+    "all14IndependentDraftsUnsigned": true,
+    "noActualTeacherOrOfficialHumanApprovalClaimed": true,
+    "zeroStudentScoredReleases": true,
+    "noStudentQuestionBankMenuTestBuilderOrPortalEdits": true,
+    "noFirebaseAuthTeacherRolesOrStudentResultsEdits": true,
+    "grade11Unit7And8Status": "planned",
+    "grade11Unit7And8AssessmentStatus": "not-published",
+    "grade11Unit7And8ScoredCount": 0,
+    "existingGrade11Unit1to6Mcqs": 2250,
+    "existingLearningResources": 59,
+    "ownerRelease": "HOLD"
+  }
+}
