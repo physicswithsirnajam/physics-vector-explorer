@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+'use strict';
+// V288: PRIVATE teacher review evidence only; passing CI never certifies a key, SLO or scored release.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'),load=p=>JSON.parse(read(p));
+const p=load('quality/unit08/unit08-v288-original-mcq14-15-v254-source-alternative-review-holds.json'),csv=read('quality/unit08/unit08-v288-mcq14-15-v254-human-decision-gates.csv'),guide=read('quality/unit08/unit08-v288-isothermal-state-function-source-and-v254-teacher-guide.md');
+const r=load('quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json'),audit=load('quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json'),t=load('quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json'),h=load('quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json');
+const v254=load('quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json'),v256=load('quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json'),f=load('quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json'),prev=load('quality/unit08/unit08-v287-two-p0-original-mcq11-12-four-independent-candidates-no-keys.json');
+const bank=load('question-bank/manifest.json'),catalog=load('portal/learning-catalog.json');
+const ids=["mcq:14","mcq:15"],cids=["U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01","U08-V254-FIRST-LAW-PATH-INDEPENDENT-DELTA-U-02"];
+assert.equal(p.schema,'psn-grade11-unit08-v288-two-original-p0-mcq14-15-v254-separate-human-review-holds');
+assert.equal(p.provenance.originalNbfSha256,f.originalTextbook.sha256);
+assert.equal(p.provenance.originalPage151NewlyInspected,false);
+assert.equal(p.provenance.teacherSigned,false);
+assert.deepEqual(p.progress.previousReviewedP0,[...prev.progress.previousP0HumanPacketIds,...prev.progress.newP0PacketIds]);
+assert.deepEqual(p.progress.currentReviewedP0,ids);
+assert.deepEqual(p.progress.remainingP0,['numerical:8.3','numerical:8.4']);
+assert.equal(p.progress.totalOriginalNbfExercises,50);
+assert.equal(p.progress.originalP0SourceHeld,10);
+assert.equal(p.progress.totalPreparedP0Packets,8);
+assert.equal(p.progress.allPriorAuthoredAlternativesUnsigned,14);
+for(const k of ['teacherCertifiedOriginalKeys','itemLevelDirectSummativeTeacherSignoffs','ownerScoredReleases'])assert.equal(p.progress[k],0);
+assert.deepEqual(p.originals.map(x=>x.id),ids);
+assert.deepEqual(p.candidates.map(x=>x.candidateId),cids);
+const official=new Map(f.officialFramework.slos.map(x=>[x.printedCode,x]));
+for(let i=0;i<2;i++){
+ const o=p.originals[i],c=p.candidates[i],s=r.items.find(x=>x.id===ids[i]);
+ const a=audit.items.find(x=>x.sourceNumber===String(i+14)),tr=t.entries.find(x=>x.id===ids[i]);
+ const hold=h.sourceHolds.find(x=>x.id===ids[i]),v=v254.candidates.find(x=>x.candidateId===cids[i]);
+ const m=v256.items.find(x=>x.candidateId===cids[i]);
+ assert.ok(s&&a&&tr&&hold&&v&&m,'All actual source/independent candidate pedigrees required');
+ assert.equal(s.priority,'P0-ORIGINAL-SOURCE-HOLD');
+ assert.equal(s.sourceIntegrity.sourceRepairOrExclusionMandatory,true);
+ assert.equal(tr.publisherStemStatus,'SOURCE-LEVEL-ASSESSMENT-CONCERN');
+ assert.equal(tr.studentRelease,'HOLD');
+ assert.equal(hold.asPrintedScoredEligibility,'BLOCKED');
+ assert.equal(a.studentRelease,'HOLD');
+ assert.equal(o.priorSourceScienceReason,a.reason);
+ assert.equal(o.originalSourceHoldReason.length>140,true);
+ assert.equal(o.sourceOriginalUnchanged,true);
+ assert.equal(o.publisherStemOptionsAndFigureNotCopied,true);
+ assert.equal(o.originalScoring,'BLOCKED');
+ assert.equal(o.sourceOriginalNotFreshlyVisuallyReopenedInV288,true);
+ assert.equal(o.figureMustBePreservedForSourceReview,i===0);
+ assert.equal(o.priorProvisionalOfficial.code,s.academicRisk.candidateAuthenticPrintedCode);
+ assert.equal(o.priorProvisionalOfficial.observedCognitive,'Understanding');
+ assert.equal(o.priorProvisionalOfficial.itemLevelCertified,false);
+ assert.equal(o.independentCandidateId,cids[i]);
+ assert.equal(o.teacherApprovedOriginalAnswer,false);
+ assert.equal(o.sourceDisposition,null);
+ assert.equal(o.ownerRelease,'HOLD');
+ assert.equal(o.studentScored,false);
+ assert.deepEqual(Object.values(o.humanGates),['PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+ assert.ok(Object.values(o.humanEvidence).every(x=>x===null));
+ assert.equal(v.candidateId,cids[i]);
+ assert.equal(v.replacesOriginalReviewId,ids[i]);
+ assert.equal(v.options.length,4);
+ assert.deepEqual(v.options.map(x=>x.label),['A','B','C','D']);
+ assert.equal(new Set(v.options.map(x=>x.text)).size,4);
+ assert.equal(v.originalSource.publisherStemOptionsOrFigureCopied,false);
+ assert.equal(v.release.studentRelease,'HOLD');
+ assert.equal(v.release.scoredBankImport,false);
+ assert.equal(v.release.approvedKeyIncluded,false);
+ assert.equal(m.release.candidateScored,'BLOCKED');
+ assert.equal(c.linkedSourceOriginal,ids[i]);
+ assert.equal(c.independentlyAuthored,true);
+ assert.equal(c.publisherStemChoicesAndFigureNotCopied,true);
+ assert.equal(c.originalSourceRewritten,false);
+ assert.equal(c.candidateStemOptionsNotCopiedInThisReview,true);
+ assert.equal(c.allFourOptionsRequireIndependentSecondReviewer,true);
+ assert.equal(c.actualPrintedCandidateSlo.code,'P-11-C-08');
+ assert.equal(c.actualPrintedCandidateSlo.assessment,official.get('P-11-C-08').assessment);
+ assert.equal(c.actualPrintedCandidateSlo.cognitive,official.get('P-11-C-08').cognitive);
+ assert.equal(c.actualPrintedCandidateSlo.frameworkPage,official.get('P-11-C-08').frameworkPdfPage);
+ assert.equal(c.actualPrintedCandidateSlo.observedCandidateCognitive,i===0?'Application':'Understanding');
+ assert.equal(c.actualPrintedCandidateSlo.finalItemCertification,false);
+ assert.equal(c.signedCandidateKey,false);
+ assert.equal(c.signedSecondScienceReview,false);
+ assert.equal(c.ownerRelease,'HOLD');
+ assert.equal(c.candidateStudentScored,false);
+ assert.deepEqual(Object.values(c.humanGates),['PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+ assert.ok(Object.values(c.humanEvidence).every(x=>x===null));
+ if(i===0){
+  assert.equal(o.priorProvisionalOfficial.code,'P-11-C-12');
+  assert.equal(official.get('P-11-C-12').cognitive,'Understanding');
+  assert.equal(official.get('P-11-C-10').cognitive,'Application');
+  assert.equal(c.diagram.path,v.originalIndependentDiagram.path);
+  assert.equal(c.diagram.originalArtwork,true);assert.equal(c.diagram.teacherApproved,false);
+  const svg=read(c.diagram.path);
+  for(const term of ['<svg','<title','<desc','400 kPa','200 kPa','P (Pa)','V (m³)','No NBF publisher figure copied'])assert.ok(svg.includes(term));
+  const A=v.physics.initial,B=v.physics.final;
+  assert.equal(A.volumeCubicMetres*A.pressurePascals,B.volumeCubicMetres*B.pressurePascals);
+  assert.equal(A.volumeCubicMetres*A.pressurePascals,400000);
+  assert.ok(Math.abs(400000*Math.log(2)-v.physics.conditionalWorkJoules)<0.001);
+ }else{
+  assert.equal(o.priorProvisionalOfficial.code,null);
+  assert.equal(c.diagram,null);
+  assert.equal(v.physics.independentPathExample.length,2);
+  const [a,b]=v.physics.independentPathExample;
+  assert.equal(a.deltaInternalEnergyJ,b.deltaInternalEnergyJ);
+  assert.notEqual(a.heatIntoSystemJ,b.heatIntoSystemJ);
+  for(const x of [a,b])assert.equal(x.heatIntoSystemJ-x.workBySystemJ,x.deltaInternalEnergyJ);
+ }
+}
+function parseCSV(s){let out=[],row=[],cell='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++}else q=false;}else cell+=c;}else if(c==='"')q=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell);out.push(row);row=[];cell='';}else if(c!=='\r')cell+=c;}assert.equal(q,false);return out;}
+const rows=parseCSV(csv);
+assert.equal(rows.length,25);
+assert.deepEqual(rows[0],["original_id","review_lane","independent_candidate_id","original_page","release_lane","printed_slo_candidate","printed_cognitive","observed_cognitive","human_gate","evidence_request","decision","qualified_teacher","second_reviewer","original_pdf_figure_proof","independent_physics_proof","actual_official_full_outcome_proof","signed_answer_rubric","separate_owner_permission"]);
+assert.equal(rows.slice(1).filter(x=>x[10]==='PENDING').length,20);
+assert.equal(rows.slice(1).filter(x=>x[10]==='HOLD').length,4);
+for(let i=0;i<2;i++){
+ const a=rows.slice(1).filter(x=>x[0]===ids[i]&&x[1]==='ORIGINAL-PUBLISHER');
+ const b=rows.slice(1).filter(x=>x[2]===cids[i]);
+ assert.equal(a.length,6);assert.equal(b.length,6);
+ assert.deepEqual(a.map(x=>x[8]),Object.keys(p.originals[i].humanGates));
+ assert.deepEqual(b.map(x=>x[8]),Object.keys(p.candidates[i].humanGates));
+ for(const x of a)assert.equal(x[4],'SOURCE-BLOCKED');
+ for(const x of b)assert.equal(x[4],'CANDIDATE-BLOCKED');
+}
+for(const x of rows.slice(1)){assert.equal(x.length,18);assert.equal(x[3],'151');assert.ok(x[9].length>90);assert.deepEqual(x.slice(11),['','','','','','','']);assert.equal(x[10],x[8].endsWith('OwnerScoredRelease')?'HOLD':'PENDING');}
+for(const [k,v] of Object.entries(p.security))if(typeof v==='boolean')assert.equal(v,true,'Security invariant: '+k);
+assert.equal(p.security.originalAndCandidateScoredRelease,'HOLD');
+assert.equal(p.security.grade11Unit7and8Status,'planned');
+assert.equal(p.security.assessmentStatus,'not-published');
+assert.equal(p.security.grade11Unit7and8QuestionBankCount,0);
+assert.equal(p.security.pinnedGrade11Unit1to6Mcqs,2250);
+assert.equal(p.security.pinnedResources,59);
+assert.deepEqual(bank.grades.find(g=>g.grade===11).units.map(x=>x.liveMcqCount),[275,206,220,640,349,560]);
+assert.equal(catalog.resources.length,59);
+for(const n of [7,8]){const u=catalog.grades.find(g=>g.grade===11).units.find(x=>x.unit===n);assert.equal(u.status,'planned');assert.equal(u.assessmentStatus,'not-published');assert.equal(u.questionBankCount,0);assert.deepEqual(u.resourceIds,[]);}
+for(const phrase of ['V288','MCQ 14','MCQ 15','P-11-C-12','P-11-C-08','P-11-C-10','8/10','Numericals 8.3 and 8.4','2,250','59','V289',...cids])assert.ok(guide.includes(phrase),'Guide missing '+phrase);
+console.log('V288 PASS: original P0 MCQ14/15 blocked; two separate unsigned V254 candidates; 24 human gates; 2250 public MCQs and 59 resources preserved.');
