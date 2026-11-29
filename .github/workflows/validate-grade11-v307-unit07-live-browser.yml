@@ -1,4 +1,9 @@
 name: Grade XI V307 Unit7 Live Browser Release QA
+concurrency:
+  # One live PR attempt per workflow; safely discard obsolete queued runs.
+  # Never interrupt a running main-branch validation or a deployment.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 on:
   pull_request:
     paths:
