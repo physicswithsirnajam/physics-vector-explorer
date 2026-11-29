@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+'use strict';
+// V291 contains only blank records, no human approval or private evidence; authenticated science requires human action.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const json=p=>JSON.parse(read(p));
+const p=json('quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json'),r=json('quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json'),prior=json('quality/unit08/unit08-v290-all50-original-fourteen-candidate-evidence-gaps-no-keys.json'),p0=json('quality/unit08/unit08-v289-final-p0-numericals83-84-three-independent-review-holds.json'),f=json('quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json');
+const bank=json('question-bank/manifest.json'),catalog=json('portal/learning-catalog.json');
+const os=r.items.filter(x=>x.priority==='P0-ORIGINAL-SOURCE-HOLD');
+const wantCandidates=os.flatMap(x=>x.independentAlternativeDrafts.map(c=>({candidateId:c.candidateId,sourceOriginalId:x.id,sourceReviewFile:c.reviewFile})));
+assert.equal(p.schema,'psn-grade11-unit08-v291-p0-human-evidence-intake-template-unsigned');
+assert.equal(p.version,'V291');
+assert.equal(p.provenance.originalNbfSha256,f.originalTextbook.sha256);
+assert.equal(p.provenance.freshOriginalNbfPdfInspectedInV291,false);
+assert.equal(p.provenance.freshOfficialFrameworkPdfInspectedInV291,false);
+assert.equal(p.provenance.noHumanOriginalSourceOrCandidateApprovalEvidenceSubmitted,true);
+assert.equal(p.provenance.noPersonalReviewerNamesSignaturesOrSourceImagesStoredInRepository,true);
+assert.equal(os.length,10);
+assert.equal(p0.progress.allP0FirstDossierCoverage,10);
+assert.deepEqual(os.map(x=>x.id),p0.progress.priorP0FirstDossierIds.concat(p0.progress.newlyPreparedP0FirstDossierIds));
+assert.equal(wantCandidates.length,14);
+assert.equal(new Set(wantCandidates.map(x=>x.candidateId)).size,14);
+assert.deepEqual(wantCandidates.map(x=>x.candidateId),prior.independentCandidates.map(x=>x.candidateId));
+assert.deepEqual(p.originalCases.map(x=>x.id),os.map(x=>x.id));
+assert.deepEqual(p.candidateCases.map(x=>x.candidateId),wantCandidates.map(x=>x.candidateId));
+assert.equal(p.sourceGateDefinitions.length,7);
+assert.equal(p.candidateGateDefinitions.length,7);
+assert.equal(p.originalCases.length,10);assert.equal(p.candidateCases.length,14);
+assert.equal(p.summary.sourceHeldOriginals,10);assert.equal(p.summary.independentlyAuthoredCandidates,14);
+assert.deepEqual([p.summary.originalGateRows,p.summary.candidateGateRows,p.summary.totalGateRows],[70,98,168]);
+assert.deepEqual([p.summary.academicSourceGatesPending,p.summary.academicCandidateGatesPending,p.summary.totalAcademicGatesPending,p.summary.ownerApprovalGatesHeld],[60,84,144,24]);
+for(const k of ['humanSubmittedReviewEvidence','humanQualifiedTeacherSignatures','independentlyConfirmedSourceCorrectness','independentlyConfirmedCandidateCorrectness','itemLevelDirectSummativeSignoffs','originalApprovedAnswers','candidateApprovedAnswers','ownerScoredReleases'])assert.equal(p.summary[k],0);
+assert.deepEqual(p.summary.originalSloNotEstablishedOfTen,os.filter(x=>x.academicRisk.originalDirectSummativeOutcomeNotYetAuthenticated).map(x=>x.id));
+for(let i=0;i<10;i++){
+ const o=p.originalCases[i],x=os[i],v=prior.originals.find(t=>t.id===x.id);
+ assert.ok(v&&v.sourceHeld);
+ assert.equal(o.lane,'PUBLISHER_ORIGINAL');
+ assert.equal(o.id,x.id);
+ assert.equal(o.publisherPrintedNumber,x.originalNumber);
+ assert.equal(o.originalCategory,x.originalCategory);
+ assert.deepEqual(o.printedPages,x.printedNbfPages);
+ assert.equal(o.sourceTopic,x.sourceTopic);
+ assert.equal(o.sourceIssueFromPreviousDeskAudit,x.sourceIntegrity.existingSourceReason);
+ assert.equal(o.sourceEvidenceReviewFile,x.priorReviewFile);
+ assert.equal(o.preliminaryPrintedCode,x.academicRisk.candidateAuthenticPrintedCode);
+ assert.equal(o.printedOfficialCognitive,x.academicRisk.candidateAuthenticPrintedCognitive);
+ assert.equal(o.observedItemDemand,x.academicRisk.observedOriginalCognitive);
+ assert.equal(o.noAuthenticatedDirectOriginalSlo,x.academicRisk.originalDirectSummativeOutcomeNotYetAuthenticated);
+ assert.deepEqual(o.separateCandidateIds,x.independentAlternativeDrafts.map(t=>t.candidateId));
+ assert.equal(o.publisherSourceUnmodified,true);
+ assert.equal(o.sourceHeldScored,false);
+ assert.equal(o.sourceDisposition,'RETAIN_SOURCE_UNCHANGED_NO_SCORED_USE');
+ assert.equal(o.actualOriginalSourcePageProof,null);
+ assert.equal(o.teacherScientificExclusionRuling,null);
+ assert.equal(o.teacherOfficialFullSloDecision,null);
+ assert.equal(o.independentSecondReviewerProof,null);
+ assert.equal(o.approvedOriginalAnswerKey,null);
+ assert.equal(o.qualifiedTeacherSignoff,null);
+ assert.equal(o.ownerScoredRelease,'HOLD');
+ assert.equal(o.ownerStudentScored,false);
+ assert.deepEqual(o.gateStates.map(q=>q.gateId),p.sourceGateDefinitions.map(d=>d.id));
+ assert.deepEqual(o.gateStates.map(q=>q.status),['PENDING','PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+ for(const q of o.gateStates)for(const [k,val] of Object.entries(q))if(k!=='gateId'&&k!=='status')assert.equal(val,null,'Original reviewer data must be blank '+k);
+}
+for(let i=0;i<14;i++){
+ const c=p.candidateCases[i],x=wantCandidates[i],old=prior.independentCandidates[i];
+ assert.equal(c.lane,'INDEPENDENT_AUTHORED_CANDIDATE');
+ assert.equal(c.candidateId,x.candidateId);
+ assert.equal(c.sourceOriginalId,x.sourceOriginalId);
+ assert.equal(c.reviewFile,x.sourceReviewFile);
+ assert.deepEqual(c.sourcePages,os.find(y=>y.id===x.sourceOriginalId).printedNbfPages);
+ assert.equal(old.teacherCertified,false);
+ assert.equal(c.candidateSeparateFromPublisherOriginal,true);
+ assert.equal(c.candidateSourceTextNotCopiedInV291,true);
+ assert.equal(c.candidateScienceStatus,'UNSIGNED');
+ assert.equal(c.candidateDirectSummativeFitStatus,'PENDING');
+ assert.equal(c.teacherCandidateKeySigned,false);
+ assert.equal(c.independentSecondReviewerSigned,false);
+ assert.equal(c.candidateTeacherDisposition,null);
+ assert.equal(c.ownerScoredRelease,'HOLD');
+ assert.equal(c.studentScored,false);
+ assert.deepEqual(c.gateStates.map(q=>q.gateId),p.candidateGateDefinitions.map(d=>d.id));
+ assert.deepEqual(c.gateStates.map(q=>q.status),['PENDING','PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+ for(const q of c.gateStates)for(const [k,val] of Object.entries(q))if(k!=='gateId'&&k!=='status')assert.equal(val,null,'Candidate reviewer data must be blank '+k);
+}
+function parseCsv(s){const rows=[];let row=[],cell='',q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'){if(s[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=x;}else if(x==='"')q=true;else if(x===','){row.push(cell);cell='';}else if(x==='\n'){row.push(cell);rows.push(row);row=[];cell='';}else if(x!=='\r')cell+=x;}assert.equal(q,false);if(row.length||cell){row.push(cell);rows.push(row)}return rows;}
+const ro=parseCsv(read('quality/unit08/unit08-v291-ten-p0-publisher-original-seven-gate-evidence-intake.csv')),rc=parseCsv(read('quality/unit08/unit08-v291-fourteen-separate-candidate-seven-gate-evidence-intake.csv'));
+assert.equal(ro.length,71);assert.equal(rc.length,99);
+assert.deepEqual(ro[0],["source_original_id","original_printed_pages","original_source_topic","initial_original_hold","gate_order","gate_id","requested_evidence_or_check","initial_gate_status","private_evidence_reference_LEAVE_BLANK","qualified_reviewer_code_LEAVE_BLANK","secondary_reviewer_code_LEAVE_BLANK","human_findings_LEAVE_BLANK","full_official_slo_proof_reference_LEAVE_BLANK","signed_ruling_reference_LEAVE_BLANK","owner_permission_reference_LEAVE_BLANK","date_reviewed_LEAVE_BLANK"]);
+assert.deepEqual(rc[0],["candidate_id","source_original_id","candidate_review_file","initial_candidate_hold","gate_order","gate_id","requested_evidence_or_check","initial_gate_status","private_evidence_reference_LEAVE_BLANK","qualified_reviewer_code_LEAVE_BLANK","secondary_reviewer_code_LEAVE_BLANK","human_findings_LEAVE_BLANK","full_official_slo_proof_reference_LEAVE_BLANK","signed_answer_rubric_reference_LEAVE_BLANK","owner_permission_reference_LEAVE_BLANK","date_reviewed_LEAVE_BLANK"]);
+assert.equal(ro[0].length,16);assert.equal(rc[0].length,16);
+for(let i=0;i<10;i++)for(let n=0;n<7;n++){
+ const row=ro[1+i*7+n],o=p.originalCases[i];
+ assert.equal(row.length,16);
+ assert.equal(row[0],o.id);
+ assert.equal(row[1],o.printedPages.join(';'));
+ assert.equal(row[3],'BLOCKED-SOURCE-P0');
+ assert.equal(row[4],String(n+1));
+ assert.equal(row[5],p.sourceGateDefinitions[n].id);
+ assert.equal(row[6],p.sourceGateDefinitions[n].intendedEvidence);
+ assert.equal(row[7],n===6?'HOLD':'PENDING');
+ assert.deepEqual(row.slice(8),Array(8).fill(''));
+}
+for(let i=0;i<14;i++)for(let n=0;n<7;n++){
+ const row=rc[1+i*7+n],c=p.candidateCases[i];
+ assert.equal(row.length,16);
+ assert.equal(row[0],c.candidateId);assert.equal(row[1],c.sourceOriginalId);
+ assert.equal(row[2],c.reviewFile);
+ assert.equal(row[3],'BLOCKED-UNSIGNED-CANDIDATE');
+ assert.equal(row[4],String(n+1));
+ assert.equal(row[5],p.candidateGateDefinitions[n].id);
+ assert.equal(row[6],p.candidateGateDefinitions[n].intendedEvidence);
+ assert.equal(row[7],n===6?'HOLD':'PENDING');
+ assert.deepEqual(row.slice(8),Array(8).fill(''));
+}
+for(const [k,val] of Object.entries(p.securityPolicy))assert.equal(val,true,'Security policy '+k);
+for(const [k,val] of Object.entries(p.safeguards))if(typeof val==='boolean')assert.equal(val,true,'Safety '+k);
+assert.equal(p.safeguards.originalAndCandidateOwnerRelease,'HOLD');
+assert.equal(p.safeguards.grade11Unit7And8Status,'planned');
+assert.equal(p.safeguards.grade11Unit7And8AssessmentStatus,'not-published');
+assert.equal(p.safeguards.grade11Unit7And8ScoredCount,0);
+assert.equal(p.safeguards.originalUnits1to6McqCount,2250);
+assert.equal(p.safeguards.existingLearningResources,59);
+assert.deepEqual(bank.grades.find(g=>g.grade===11).units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
+assert.equal(catalog.resources.length,59);
+for(const n of [7,8]){const u=catalog.grades.find(g=>g.grade===11).units.find(x=>x.unit===n);assert.equal(u.status,'planned');assert.equal(u.assessmentStatus,'not-published');assert.equal(u.questionBankCount,0);assert.deepEqual(u.resourceIds,[]);}
+const guide=read('quality/unit08/unit08-v291-approval-evidence-handling-and-source-candidate-intake-guide.md');
+for(const phrase of ['V291','10 publisher original','14 independently authored','168 gate','144 academic PENDING','24 separate owner HOLD','V292','2,250','59','MCQ 12','Numerical 8.3','Numerical 8.4','MCQ 14',...os.map(x=>x.id),...wantCandidates.map(x=>x.candidateId)])assert.ok(guide.includes(phrase),'V291 teacher guide missing '+phrase);
+console.log('V291 PASS: 10 P0 original source holds + 14 distinct independent candidate templates, 168 blank gate rows; 144 human academic PENDING + 24 owner HOLD; no source changes or scored releases.');
