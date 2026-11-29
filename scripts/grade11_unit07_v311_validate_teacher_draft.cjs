@@ -88,21 +88,22 @@ function validateDraft(draft,stage=source,review=prior){
   if(!sci||!scope){issue(q.id,'UNREVIEWED_SCIENCE_OR_SCOPE');missing++;continue}
   if(sci==='needs-correction'){issue(q.id,'CORRECTION_REQUIRED');requiresCorrection++}
   if(sci==='hold'||scope==='defer'){issue(q.id,'HOLD_OR_DEFER');held++}
-  if((sci==='needs-correction'||sci==='hold'||scope==='defer')&&!row.teacherNote.trim())
+  if((sci==='needs-correction'||sci==='hold'||scope==='defer')&&!(typeof row.teacherNote==='string'&&row.teacherNote.trim()))
    issue(q.id,'REASON_NOTE_REQUIRED');
   if(q.id==='XI-U07-T073-Q026'||q.id==='XI-U07-T073-Q027'){
-   if(!row.teacherNote.trim()){issue(q.id,'NBF_FIGURE_714_CAUTION_ACKNOWLEDGEMENT_NEEDED');figureCautionsOutstanding++}
+   if(!(typeof row.teacherNote==='string'&&row.teacherNote.trim())){issue(q.id,'NBF_FIGURE_714_CAUTION_ACKNOWLEDGEMENT_NEEDED');figureCautionsOutstanding++}
   }
   if(sci==='source-key-supported'&&['core','enrichment'].includes(scope)&&
-    (q.id!=='XI-U07-T073-Q026'&&q.id!=='XI-U07-T073-Q027'||row.teacherNote.trim()))ready++;
+    (q.id!=='XI-U07-T073-Q026'&&q.id!=='XI-U07-T073-Q027'||(typeof row.teacherNote==='string'&&row.teacherNote.trim())))ready++;
  }
- if(!draft.reviewerName.trim())invalid('MISSING_REVIEWER_IDENTITY');
- if(!draft.reviewerDate)invalid('MISSING_REVIEW_DATE');
+ const missingReviewerIdentity=typeof draft.reviewerName!=='string'||!draft.reviewerName.trim();
+ const missingReviewDate=typeof draft.reviewerDate!=='string'||!draft.reviewerDate;
  const counts={totalSourceItems:12,completeDecisions:decided,readyForHumanVerification:ready,
   missingScienceOrScope:missing,correctionRequests:requiresCorrection,holdOrDefer:held,
-  figureCautionsNeedingTeacherNote:figureCautionsOutstanding};
+  figureCautionsNeedingTeacherNote:figureCautionsOutstanding,
+  reviewerIdentityMissing:missingReviewerIdentity,reviewDateMissing:missingReviewDate};
  const valid=errors.length===0;
- const reviewReady=valid&&ready===12&&missing===0&&requiresCorrection===0&&held===0&&figureCautionsOutstanding===0;
+ const reviewReady=valid&&!missingReviewerIdentity&&!missingReviewDate&&ready===12&&missing===0&&requiresCorrection===0&&held===0&&figureCautionsOutstanding===0;
  const report={
   schemaVersion:1,kind:'V311-LOCAL-DRAFT-STRUCTURE-AUDIT',
   inputStatus:'DRAFT_REVIEW_INPUT_ONLY_NOT_APPROVAL',
