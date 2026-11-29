@@ -1,0 +1,30 @@
+name: Grade XI V314 Unit7 Keyless Next12 Teacher-Review Hold
+on:
+  pull_request:
+    paths:
+      - "quality/unit07/unit07-v314-next12-keyless-review-index.json"
+      - "scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs"
+      - ".github/workflows/validate-grade11-v314-unit07-keyless-next12-hold.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit07/unit07-v314-next12-keyless-review-index.json"
+      - "scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs"
+      - ".github/workflows/validate-grade11-v314-unit07-keyless-next12-hold.yml"
+jobs:
+  no-release-source-fingerprint-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify V314 source-bound review-only candidates and hold safety
+        run: |
+          node --check scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+          node scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+      - name: Existing V312 42-question source/browser adapter regression baseline
+        run: node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
