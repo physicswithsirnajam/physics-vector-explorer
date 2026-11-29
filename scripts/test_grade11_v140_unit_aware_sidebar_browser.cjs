@@ -137,7 +137,7 @@ async function main(){
    for(let n=1;n<=8;n++)await assertStages(page,n);
     for(const n of [7,8]){
       const study=page.locator('.psn-drawer-unit[data-psn-unit="'+n+'"]');
-      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),n===7?1:0,'Unit7 first30 provisional self-practice only; Unit8 bank still held');
+      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),n===7?1:0,'Unit7 first30 plus reviewed12 provisional self-practice only; Unit8 bank still held');
       assert.ok((await study.locator('a[href*="unit-0'+n+'-topic"]').count())>0,'Existing unscored topic study must be accessible');
     }
    const u6=units.nth(5);
