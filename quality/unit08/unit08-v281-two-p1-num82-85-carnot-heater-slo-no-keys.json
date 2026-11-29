@@ -1,0 +1,298 @@
+{
+  "schema": "psn-grade11-unit08-v281-p1-original-numerical82-85-carnot-heater-no-keys",
+  "version": "V281",
+  "purpose": "Original P1 Numerical8.2 conditional Carnot 27 percent published bound with printed Knowledge vs observed Application and Numerical8.5 source-specific heat capacity rounding with no direct authenticated Summative outcome. Teacher-only initial decisions, never original approved answers or scored release.",
+  "provenance": {
+    "originalNbfGrade11TextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "sourceNumerical82Audit": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+    "sourceNumerical85Audit": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+    "originalFiftySourceTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "originalFiftyPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "authenticOfficialHsscSloInventory": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "earlierP1SixteenDossiers": "quality/unit08/unit08-v280-two-p1-comp87-810-carnot-entropy-slo-no-keys.json",
+    "originalPublisherPage153ReopenedForV281": false,
+    "independentOriginalTeacherSourceScienceSloSigned": false
+  },
+  "progress": {
+    "originalUnit8SourceExerciseCount": 50,
+    "totalOriginalP1Priority": 21,
+    "earlierP1DossierIds": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5",
+      "short:8.7",
+      "short:8.8",
+      "short:8.9",
+      "short:8.10",
+      "short:8.13",
+      "comprehensive:8.2",
+      "comprehensive:8.4",
+      "comprehensive:8.5",
+      "comprehensive:8.7",
+      "comprehensive:8.10"
+    ],
+    "nextP1DossierIds": [
+      "numerical:8.2",
+      "numerical:8.5"
+    ],
+    "totalP1PreliminaryDossierDrafts": 18,
+    "p1OriginalsWithoutDedicatedDossier": 3,
+    "earlierP2UnsignedScienceDossiers": 11,
+    "earlierP3UnsignedStandardDossiers": 8,
+    "originalP0SourceHeld": 10,
+    "independentUnapprovedAlternatives": 14,
+    "originalTeacherSignedAnswers": 0,
+    "originalIndividualSloCognitiveCertifications": 0,
+    "ownerOriginalScoredStudentReleases": 0
+  },
+  "items": [
+    {
+      "id": "numerical:8.2",
+      "sourceOriginalItemNumber": "8.2",
+      "originalCategory": "numerical",
+      "printedOriginalExercisePages": [
+        153
+      ],
+      "priorPublisherSourceReview": "quality/unit08/unit08-v246-numerical01-03-source-qc-no-approved-answers.json",
+      "previousOriginalSourceFlags": [
+        "NUM-8.2"
+      ],
+      "verifiedPriority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "originalTopic": "heat engine between water fixed points",
+      "originalPreservation": {
+        "noNewSourceStemDefect": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "noCompulsoryOriginalPublisherStemRepair": true,
+        "requiresTeacherQualifiedExplanation": true,
+        "optionalTeacherNote": false,
+        "requiresOriginalSloCognitiveReview": true,
+        "previousSourceReason": "Temperature difference by itself is insufficient to determine actual efficiency of an arbitrary heat engine. The printed answer is the ideal Carnot upper bound. Both the implicit reversibility condition and the cognitive level matter: using the symbolic ideal-efficiency equation numerically is Application, while the closest official P-11-C-23 outcome is recorded as Knowledge. Keep the source question and printed answer unchanged, but do not promote the result as universal without explicitly stating the model.",
+        "originalExactPublisherStemNotCopied": true,
+        "publisherOriginalQuestionPageNewlyInspected": false,
+        "completeOriginalSourceTeacherEvidence": "PENDING"
+      },
+      "authenticPrintedSloCandidate": {
+        "primaryPrintedCode": "P-11-C-23",
+        "printedDescription": "Carnot efficiency limit 1 - Tc/Th",
+        "primaryOfficialAssessment": "Summative",
+        "primaryPrintedCognitive": "Knowledge",
+        "originalFrameworkPdfPage": 14,
+        "originalObservedDemand": "Application",
+        "directOriginalQuestionSloPreviously": "PROVISIONAL-CANDIDATE",
+        "relatedPrintedCode": "P-11-C-16",
+        "relatedPrintedAssessment": "Summative",
+        "relatedPrintedCognitive": "Knowledge + Understanding",
+        "primaryScoredAuthenticDirectFitApproved": false,
+        "officiallyPermittedOriginalCognitiveApproved": false,
+        "studentOriginalScoredAssessment": "HOLD"
+      },
+      "teacherOnlyPhysics": {
+        "focus": "Water freezing/boiling point reservoirs: published 27% only under ideal reversible Carnot limit; unspecified generic heat engine cannot have efficiency determined from T_H and T_C alone.",
+        "authenticPriorSourceGiven": {
+          "cold": "water freezing point",
+          "hot": "water boiling point",
+          "engineDescription": "heat engine without explicit Carnot/reversible qualification"
+        },
+        "sourcePublisherAnswerForTeacherCrosscheck": "27%",
+        "sourceAnswerNotReproducedAsApproved": true,
+        "assumptions": [
+          "Check actual full NBF p.153 numerical wording and printed publisher answer; original source audit V246 recorded water normal fixed points but did not establish that the engine was explicitly ideal/reversible.",
+          "For ordinary water at standard atmospheric pressure use T_C≈273.15 K and T_H≈373.15 K. These are absolute reservoir temperatures, not interchangeable with Celsius ratios.",
+          "The maximum possible reversible/Carnot heat-engine efficiency for two reservoirs is η_C=1−T_C/T_H; this is an upper bound under ideal reversible operation.",
+          "Real heat engines generally have η<η_C because of irreversibility and practical losses, so original 'heat engine' alone does not establish one definite actual efficiency.",
+          "The source V246 verified the printed percent by rounding the conditional Carnot upper bound, but this does not authorize a general-efficiency conclusion or an unconditional original scored answer.",
+          "Primary authentic P-11-C-23 Summative Knowledge describes the Carnot efficiency limit; source original observed Application calculation. The Knowledge label must not be silently relabelled Application.",
+          "Secondary P-11-C-16 is Summative Knowledge+Understanding for the Carnot working principle; it is not an automatic direct Application numerical mapping for this textbook original.",
+          "A qualified teacher must independently inspect original item, state whether the answer should be described as the ideal maximum, cite actual direct Summative SLO/cognitive compliance, then sign any original worked solution and marks."
+        ],
+        "syntheticPhysicsChecks": {
+          "coldKelvin": 273.15,
+          "hotKelvin": 373.15,
+          "carnotBoundFraction": 0.26798874447273213,
+          "carnotBoundPercent": 26.798874447273214,
+          "roundedWholePercent": 27
+        },
+        "originalPublisherPdfReopened": false,
+        "originalAnswerKeyApproved": false,
+        "qualifiedScienceReview": "PENDING"
+      },
+      "teacherDispositionOptions": [
+        {
+          "code": "SOURCE-ONLY-UNSCORED",
+          "review": "PENDING",
+          "description": "Keep original textbook problem with qualified conditional science for explicitly unscored learning."
+        },
+        {
+          "code": "AUTHENTIC-DIRECT-SUMMATIVE-SIGNOFF",
+          "review": "PENDING",
+          "description": "Certify only with independent exact source inspection and genuine direct official Summative/cognitive suitability, human signed solution and rubric."
+        },
+        {
+          "code": "STRICT-SUMMATIVE-EXCLUDE",
+          "review": "PENDING",
+          "description": "Exclude from scored FBISE-style test when no direct, cognitively permitted original SLO can be authenticated; independently authored questions have separate review."
+        }
+      ],
+      "humanAcademicGates": {
+        "originalCompleteSourceNumbersAndPrintedAnswer": "PENDING",
+        "independentPhysicalModelConstantsAndRounding": "PENDING",
+        "authenticateDirectPublishedSummativeSlo": "PENDING",
+        "printedVsObservedCognitiveCompatibility": "PENDING",
+        "qualifiedTeacherOriginalSolutionRubricDisposition": "PENDING",
+        "signedReviewer": null,
+        "sourcePdfEvidence": null,
+        "officialFrameworkPageProof": null,
+        "approvedOriginalWorkedSolution": null,
+        "approvedRubric": null,
+        "reviewDate": null,
+        "independentOwnerScoredRelease": "HOLD"
+      },
+      "originalReleaseHolds": {
+        "originalTextOrQuestionNumberAltered": false,
+        "publisherOriginalAnswerPublishedAsApproved": false,
+        "teacherApprovedAnswerOrMarks": false,
+        "teacherCertifiedDirectSloCognitiveFit": false,
+        "includedInStudentTestBuilder": false,
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    },
+    {
+      "id": "numerical:8.5",
+      "sourceOriginalItemNumber": "8.5",
+      "originalCategory": "numerical",
+      "printedOriginalExercisePages": [
+        153
+      ],
+      "priorPublisherSourceReview": "quality/unit08/unit08-v247-numerical04-06-source-qc-no-approved-answers.json",
+      "previousOriginalSourceFlags": [],
+      "verifiedPriority": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "originalTopic": "immersion-heater warming time",
+      "originalPreservation": {
+        "noNewSourceStemDefect": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "noCompulsoryOriginalPublisherStemRepair": true,
+        "requiresTeacherQualifiedExplanation": false,
+        "optionalTeacherNote": true,
+        "requiresOriginalSloCognitiveReview": true,
+        "previousSourceReason": "Original p.153 gives 220 W, 136 g water, initial 23.5 °C, and asks time to bring it to the boiling point while ignoring heat loss. It does not supply the numerical value of specific heat capacity. Assuming ordinary water boils at 100 °C at standard atmospheric pressure gives ΔT=76.5 K; with c=4186 J/(kg K), t≈197.96 s and printed 198 s. With c=4200, t≈198.62 s, a one-second rounded difference. Do not confuse bringing water to its boiling point with vaporizing it, which would require latent heat.",
+        "originalExactPublisherStemNotCopied": true,
+        "publisherOriginalQuestionPageNewlyInspected": false,
+        "completeOriginalSourceTeacherEvidence": "PENDING"
+      },
+      "authenticPrintedSloCandidate": {
+        "primaryPrintedCode": null,
+        "printedDescription": null,
+        "primaryOfficialAssessment": null,
+        "primaryPrintedCognitive": null,
+        "originalFrameworkPdfPage": null,
+        "originalObservedDemand": "Application",
+        "directOriginalQuestionSloPreviously": "NOT-ESTABLISHED",
+        "relatedPrintedCode": "P-11-C-11",
+        "relatedPrintedAssessment": "Summative",
+        "relatedPrintedCognitive": "Application",
+        "primaryScoredAuthenticDirectFitApproved": false,
+        "officiallyPermittedOriginalCognitiveApproved": false,
+        "studentOriginalScoredAssessment": "HOLD"
+      },
+      "teacherOnlyPhysics": {
+        "focus": "Immersion-heater time to reach normal boiling point: unstated water specific heat, boiling-pressure assumption, rounded published time and no verified direct thermal-heating/time Summative SLO.",
+        "originalAuditGiven": {
+          "powerWatts": 220,
+          "massGrams": 136,
+          "initialCelsius": 23.5,
+          "requestedEnd": "reach water boiling point",
+          "heatLossIgnored": true,
+          "sourceSuppliedSpecificHeatNumerical": false
+        },
+        "sourcePublisherAnswerForTeacherCrosscheck": "198 s",
+        "sourceAnswerNotReproducedAsApproved": true,
+        "assumptions": [
+          "Reopen exact publisher Numerical 8.5 p.153 and verify P=220 W, m=136 g, initial 23.5°C, requested time to boiling point and ignored heat loss; original wording does not supply a specific heat constant.",
+          "At ordinary atmospheric pressure water boils at approximately 100°C, giving ΔT=100−23.5=76.5°C, numerically equal to 76.5 K for a temperature DIFFERENCE.",
+          "With ideal 100% heater-to-water energy transfer and unchanged mass, sensible heating before boiling requires Pt=mcΔT, hence t=mcΔT/P; distinguish this from latent heat required to vaporize liquid.",
+          "If using c=4186 J kg⁻¹ K⁻¹, the conditional time is about 197.96 s and gives the publisher's 198 s after whole-second rounding.",
+          "If instead using c=4200 J kg⁻¹ K⁻¹, the conditional time is about 198.62 s, or 199 s rounded to nearest integer; do not silently claim identical last-digit rounding.",
+          "Actual boiling point is pressure-dependent, and real heat flow to vessel/surroundings or thermal cutoffs change measured time. Original's heat loss ignored is an idealization.",
+          "The verified Unit8 Domain C official inventory has NO authenticated direct specific-heat/time Summative outcome for original Numerical 8.5; the source observed cognitive is Application.",
+          "Related authentic P-11-C-11 Summative Application describes First Law as conservation of energy, but its broad phrase does not independently establish direct mapping to an original specific-heat/time calculation.",
+          "Qualified teacher must verify source constants, any textbook value supplied in other tables, accepted rounding/tolerance and whether any genuinely direct official Summative SLO exists; absent direct evidence keep original unscored or strict-excluded."
+        ],
+        "syntheticPhysicsChecks": {
+          "powerWatts": 220,
+          "massKg": 0.136,
+          "startCelsius": 23.5,
+          "conditionalBoilingCelsius": 100,
+          "deltaKelvin": 76.5,
+          "specificHeatForPrintedTime": 4186,
+          "alternateSpecificHeat": 4200,
+          "conditionalSeconds4186": 197.95974545454547,
+          "conditionalSeconds4200": 198.62181818181818
+        },
+        "originalPublisherPdfReopened": false,
+        "originalAnswerKeyApproved": false,
+        "qualifiedScienceReview": "PENDING"
+      },
+      "teacherDispositionOptions": [
+        {
+          "code": "SOURCE-ONLY-UNSCORED",
+          "review": "PENDING",
+          "description": "Keep original textbook problem with qualified conditional science for explicitly unscored learning."
+        },
+        {
+          "code": "AUTHENTIC-DIRECT-SUMMATIVE-SIGNOFF",
+          "review": "PENDING",
+          "description": "Certify only with independent exact source inspection and genuine direct official Summative/cognitive suitability, human signed solution and rubric."
+        },
+        {
+          "code": "STRICT-SUMMATIVE-EXCLUDE",
+          "review": "PENDING",
+          "description": "Exclude from scored FBISE-style test when no direct, cognitively permitted original SLO can be authenticated; independently authored questions have separate review."
+        }
+      ],
+      "humanAcademicGates": {
+        "originalCompleteSourceNumbersAndPrintedAnswer": "PENDING",
+        "independentPhysicalModelConstantsAndRounding": "PENDING",
+        "authenticateDirectPublishedSummativeSlo": "PENDING",
+        "printedVsObservedCognitiveCompatibility": "PENDING",
+        "qualifiedTeacherOriginalSolutionRubricDisposition": "PENDING",
+        "signedReviewer": null,
+        "sourcePdfEvidence": null,
+        "officialFrameworkPageProof": null,
+        "approvedOriginalWorkedSolution": null,
+        "approvedRubric": null,
+        "reviewDate": null,
+        "independentOwnerScoredRelease": "HOLD"
+      },
+      "originalReleaseHolds": {
+        "originalTextOrQuestionNumberAltered": false,
+        "publisherOriginalAnswerPublishedAsApproved": false,
+        "teacherApprovedAnswerOrMarks": false,
+        "teacherCertifiedDirectSloCognitiveFit": false,
+        "includedInStudentTestBuilder": false,
+        "ownerStudentScoredRelease": "HOLD"
+      }
+    }
+  ],
+  "reviewWorksheet": "quality/unit08/unit08-v281-two-p1-num82-85-human-source-slo-review.csv",
+  "studentAndSourceLocks": {
+    "all50OriginalUnit8ItemsStrictScoredHeld": true,
+    "originalNbfPublisherStemsAndPrintedAnswersUnmodified": true,
+    "numerical82OnlyReversibleCarnotMaximumCanBeInferred": true,
+    "numerical82KnowledgePrintedAndApplicationObservedKept": true,
+    "numerical85NoDirectSummativeSloFabricated": true,
+    "numerical85SpecificHeatBoilingPressureRoundingUncertaintiesHeld": true,
+    "numerical85HeatingAndVaporizationSeparated": true,
+    "noOriginalTeacherApprovedAnswerRubrics": true,
+    "noStudentOriginalTestBuilderImports": true,
+    "all10OriginalP0SourceHoldsUnchanged": true,
+    "all14IndependentAlternativesStillUnapproved": true,
+    "noPortalMenuAuthFirebaseSavedStudentGradeChange": true,
+    "grade11Units7and8Status": "planned",
+    "grade11Units7and8AssessmentStatus": "not-published",
+    "grade11Units7and8ScoredQuestionCount": 0,
+    "unchangedPinnedUnit1to6PublicMcqs": 2250,
+    "unchangedExistingLearningResources": 59,
+    "ownerScoredOriginalRelease": "HOLD"
+  }
+}
