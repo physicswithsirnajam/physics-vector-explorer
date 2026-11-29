@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process');
+const ROOT=path.resolve(__dirname,'..');
+const load=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
+const packet=load('quality/unit08/unit08-v301-offline-source-pdf-preflight-no-approvals.json'),v224=load('quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json'),v299=load('quality/unit08/unit08-v299-all64-original-candidate-human-evidence-dispatch-no-keys.json'),v300=load('quality/unit08/unit08-v300-private-receipt-offline-contract-no-approval.json'),v291=load('quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json');
+const bank=load('question-bank/manifest.json'),catalog=load('portal/learning-catalog.json');
+const tool=require('./grade11_unit08_v301_private_pdf_preflight.cjs');
+assert.equal(packet.schema,'psn-grade11-unit08-v301-private-pdf-source-preflight-unapproved');
+assert.equal(packet.version,'V301');assert.equal(packet.previous.v300Pr,403);
+assert.equal(packet.sourceDocuments[0].trustAnchorSha256,v224.originalTextbook.sha256);
+assert.equal(packet.sourceDocuments[1].trustAnchorSha256,null);
+assert.deepEqual(packet.sourceDocuments[0].relevantPrintedExercisePages,[150,151,152,153]);
+assert.deepEqual(packet.sourceDocuments[1].relevantPdfPages,[12,13,14]);
+assert.equal(packet.sourceDocuments[1].asPrintedAnomalousCode,'P-12-C-01');
+assert.equal(packet.reviewEvidenceMissing.actualFullOriginalPublisherPages150to153InspectedByQualifiedHuman,false);
+assert.equal(packet.reviewEvidenceMissing.actualFBISEFullOutcomePages12to14InspectedByQualifiedHuman,false);
+assert.equal(packet.reviewEvidenceMissing.separateOwnerScoredRelease,false);
+assert.deepEqual([packet.sourceSummary.originals,packet.sourceSummary.independentlyAuthoredAlternatives,packet.sourceSummary.items,packet.sourceSummary.sourceHeldP0,packet.sourceSummary.existingSevenGateRows,packet.sourceSummary.pendingAcademicGates,packet.sourceSummary.ownerGatesHeld],[50,14,64,10,168,144,24]);
+assert.equal(v291.summary.totalGateRows,168);assert.equal(v299.dispatchOrder.length,64);
+assert.equal(v300.baseline.academicPending,144);
+const anchors=tool.anchors();assert.equal(anchors.book,v224.originalTextbook.sha256);assert.equal(anchors.framework,null);
+assert.equal(tool.compareSha(anchors.book,anchors.book),true);
+assert.equal(tool.compareSha(anchors.book,'0'.repeat(64)),false);
+assert.equal(tool.hex('F'.repeat(64)),'f'.repeat(64));assert.throws(()=>tool.hex('NO'));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'v301-private-pdf-fixture-'));
+try{
+ const raw=Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\nstartxref\n0\n%%EOF\n');
+ const sha=crypto.createHash('sha256').update(raw).digest('hex');
+ const pdf=path.join(tmp,'fake-framework.pdf'),other=path.join(tmp,'fake-book.pdf');
+ fs.writeFileSync(pdf,raw);fs.writeFileSync(other,raw);
+ const facts=tool.pdfFacts(pdf);
+ assert.equal(facts.sha256,sha);assert.equal(facts.header,true);assert.equal(facts.trailer,true);
+ assert.equal(tool.compare(facts,sha).hashMatches,true);
+ assert.equal(tool.compare(facts,null).hashMatches,null);
+ assert.equal(tool.compare(facts,'0'.repeat(64)).hashMatches,false);
+ const run=path.join(ROOT,'scripts/grade11_unit08_v301_private_pdf_preflight.cjs');
+ let p=cp.spawnSync(process.execPath,[run,'--self-test'],{encoding:'utf8'});
+ assert.equal(p.status,0,p.stderr);assert.ok(p.stdout.includes('V301 PASS'));
+ p=cp.spawnSync(process.execPath,[run,'--fingerprint-framework',pdf],{encoding:'utf8'});
+ assert.equal(p.status,0,p.stderr);assert.ok(p.stdout.includes(sha));assert.ok(p.stdout.includes('NOT OFFICIAL AUTHENTICATION'));
+ assert.ok(!p.stdout.includes(tmp));
+ p=cp.spawnSync(process.execPath,[run,'--verify','--book',other,'--framework',pdf],{encoding:'utf8'});
+ assert.notEqual(p.status,0,'Synthetic unrelated PDF cannot match real NBF trusted source hash');
+ assert.ok(!p.stderr.includes(tmp));
+ p=cp.spawnSync(process.execPath,[run,'--verify','--book',other,'--framework',pdf,'--framework-sha256','invalid'],{encoding:'utf8'});
+ assert.notEqual(p.status,0,'Invalid hash must be rejected');
+ const bad=path.join(tmp,'bad-header.pdf');fs.writeFileSync(bad,Buffer.from('NOTPDF\nmore data here\n%%EOF\n'));
+ assert.equal(tool.pdfFacts(bad).header,false);
+ const badEnd=path.join(tmp,'bad-eof.pdf');fs.writeFileSync(badEnd,Buffer.from('%PDF-1.6\nlots of data with no end mark\n'));
+ assert.equal(tool.pdfFacts(badEnd).trailer,false);
+ assert.throws(()=>tool.outside(path.join(ROOT,'quality/unit08/unit08-v301-offline-source-pdf-preflight-no-approvals.json')));
+ const link=path.join(tmp,'link-to-repo');
+ try{fs.symlinkSync(ROOT,link,'dir');assert.throws(()=>tool.outside(path.join(link,'quality/unit08/unit08-v301-offline-source-pdf-preflight-no-approvals.json')));}
+ catch(e){if(!['EPERM','EACCES','ENOTSUP'].includes(e.code))throw e;}
+}finally{fs.rmSync(tmp,{recursive:true,force:true});}
+for(const [k,v] of Object.entries(packet.safeguards))if(typeof v==='boolean')assert.equal(v,true,k);
+assert.equal(packet.safeguards.ownerRelease,'HOLD');
+assert.equal(packet.safeguards.grade11Unit7And8Status,'planned');
+assert.equal(packet.safeguards.grade11Unit7And8AssessmentStatus,'not-published');
+assert.equal(packet.safeguards.grade11Unit7And8ScoredCount,0);
+assert.equal(packet.safeguards.existingGrade11Unit1to6Mcqs,2250);
+assert.equal(packet.safeguards.existingLearningResources,59);
+assert.deepEqual(bank.grades.find(g=>g.grade===11).units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
+assert.equal(catalog.resources.length,59);
+for(const n of [7,8]){const unit=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===n);
+ assert.equal(unit.status,'planned');assert.equal(unit.assessmentStatus,'not-published');assert.equal(unit.questionBankCount,0);assert.deepEqual(unit.resourceIds,[]);}
+const guide=fs.readFileSync(path.join(ROOT,'quality/unit08/unit08-v301-private-nbf-fbise-pdf-identity-teacher-guide.md'),'utf8');
+for(const phrase of ['V301','SHA-256','12, 13 and 14','150–153','--verify','--framework-sha256','--fingerprint-framework','V302','168','144','24','2,250','59'])assert.ok(guide.includes(phrase),'Guide missing '+phrase);
+console.log('V301 PASS: NBF sha256 anchored, FBISE official digest UNANCHORED; offline PDF structure, fake hash, bad header/end marker, private path symlink, 64 holds, 2250 MCQs/59 resources intact.');
