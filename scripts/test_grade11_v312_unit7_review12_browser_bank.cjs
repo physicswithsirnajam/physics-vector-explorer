@@ -60,34 +60,34 @@ async function run(){
  assert.equal(map.get('XI-U07-T073-Q027').frameworkParentCognitive,'Application');
  const g=manifest.grades.find(g=>g.grade===11);
  assert.equal(g.coreReleasedBankMcqCount,2250);
- assert.equal(g.totalPublicBrowserPracticeMcqCount,2292);
+ assert.equal(g.totalPublicBrowserPracticeMcqCount,2304);
  const u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
- assert.equal(u7.liveMcqCount,42);
- assert.equal(u7.sourceTopicMcqRemainingHeldCount,198);
+ assert.equal(u7.liveMcqCount,54);
+ assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
  assert.equal(u7.originalNbfEndExerciseStillHeld,34);
  assert.equal(u7.individualSloVerifiedCount,0);
  assert.equal(u7.cloudResultSaving,false);
  const c7=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===7);
  const c8=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===8);
- assert.equal(c7.partialTestBuilderMcqCount,42);assert.equal(c7.questionBankCount,0);
+ assert.equal(c7.partialTestBuilderMcqCount,54);assert.equal(c7.questionBankCount,0);
  assert.equal(c7.examReady,false);assert.equal(c7.cloudResultSaving,false);
- assert.equal(c7.newlyReviewedUnscoredCount,12);assert.equal(c7.ungradedEnrichmentMcqCount,2);
+ assert.equal(c7.newlyReviewedUnscoredCount,24);assert.equal(c7.ungradedEnrichmentMcqCount,4);
  assert.equal(c8.questionBankCount,0);
  // V313: prevent stale post-merge public counts while preserving 0 school-scored Unit 7/8 items.
- assert.equal(manifest.bankVersion,'v312-core-u01-u06-2250-plus-browser-only-u07-42-total2292');
- assert.equal(catalog.catalogVersion,'pilot-v313-unit07-42-public-copy-reconciled');
- assert.match(catalog.accessNote,/42 owner-authorized, source-matched provisional Unit 7 MCQs/);
- assert.match(catalog.accessNote,/2,292 public Test Builder items total/);
+ assert.equal(manifest.bankVersion,'v318-core-u01-u06-2250-plus-browser-only-u07-54-total2304');
+ assert.equal(catalog.catalogVersion,'pilot-v318-unit07-54-provisional-original-source-corrected');
+ assert.match(catalog.accessNote,/54 source-matched provisional Unit 7 MCQs/);
+ assert.match(catalog.accessNote,/2,304 public Test Builder items total/);
  assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);
- assert.match(builder,/Unit 7 caution:<\/strong> all 42 provisional source-matched MCQs/);
+ assert.match(builder,/Unit 7 caution:<\/strong> all 54 provisional source-matched MCQs/);
  assert.doesNotMatch(builder,/Unit 7 caution:<\/strong> all 30 provisional/);
  assert.match(builder,/Unit 7 cannot launch in Class Test mode or as a secure\/scored exam/);
  assert.match(builder,/Unit 8 remains study-only with zero Test Builder MCQs/);
  assert.equal(c7.assessmentStatus,'not-published');
  assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
- for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);}
- assert.match(builder,/2,292/);assert.match(guide,/question-total">2292/);
- assert.match(guide,/String\(total\+42\)/);assert.match(nav,/42 provisional ungraded Test Builder MCQs/);
+ for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);assert.match(page,/practice-bank-unit7-v318\.js\?v=318/);}
+ assert.match(builder,/2,304/);assert.match(guide,/question-total">2304/);
+ assert.match(guide,/String\(total\+54\)/);assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(engine,/figure714TeachingCaution/);
  assert.match(engine,/unit7SloAuditNote/);
  assert.match(af,/P-11-B-22/);assert.match(af,/P-11-B-28/);assert.match(af,/50% MCQ marks and 50% descriptive marks/);
@@ -108,14 +108,15 @@ async function run(){
   require(path.join(ROOT,'shared/practice-bank-adapter-v55.js'));
   require(path.join(ROOT,'shared/practice-bank-unit7-v306.js'));
   require(path.join(ROOT,'shared/practice-bank-unit7-v312.js'));
+  require(path.join(ROOT,'shared/practice-bank-unit7-v318.js'));
   require(path.join(ROOT,'shared/multi-unit-planner-v56.js'));
   const adapter=globalThis.PSNPracticeBankV55,planner=globalThis.PSNMultiUnitV56;
-  assert.equal(adapter.expected[7],42);
+  assert.equal(adapter.expected[7],54);
   const byUnit={};
   for(let u=1;u<=7;u++)byUnit[u]=(await adapter.loadBank(u,'question-bank/grade-11/')).questions;
-  assert.deepEqual(Object.values(byUnit).map(q=>q.length),[275,206,220,640,349,560,42]);
+  assert.deepEqual(Object.values(byUnit).map(q=>q.length),[275,206,220,640,349,560,54]);
   const all=Object.values(byUnit).flat();
-  assert.equal(all.length,2292);
+  assert.equal(all.length,2304);
   assert.equal(new Set(all.map(q=>q.id)).size,2292);
   for(let i=0;i<30;i++){
    const x=byUnit[7][i],q=old.questions[i];
@@ -137,7 +138,7 @@ async function run(){
    assert.equal(x.studentScoreCloudSave,false);
   }
   const eligible=byUnit[7].filter(q=>q.active&&q.assessmentClassification==='summative-topic-provisional'&&q.cognitiveLevel==='Unspecified'&&q.sloCodes.length===0);
-  assert.equal(eligible.length,42);
+  assert.equal(eligible.length,54);
   for(const count of [4,10,20,30,40]){
    assert.ok(eligible.length>=count);
    for(const selected of [[1,7],[1,2,3,4,5,6,7]]){
@@ -150,7 +151,7 @@ async function run(){
    }
   }
   assert.equal(byUnit[7].some(q=>q.stimulusSetId),false);
-  console.log('V312 PASS: actual source loader 2292 unique MCQs; U7 first30 untouched + 12 exact original answers; 10 core / 2 enrichment; named SLO, secure grades, Firebase and Unit8 bank remain withheld.');
+  console.log('V312 historical regression PASS: original V306 30 + V312 12 unchanged; V318 adds 12 with 54 Unit7 / 2304 total; named SLO, secure grades, Firebase and Unit8 remain held.');
  }finally{globalThis.fetch=originalFetch;}
 }
 run().catch(e=>{console.error('V312 FAIL: '+e.stack);process.exitCode=1});
