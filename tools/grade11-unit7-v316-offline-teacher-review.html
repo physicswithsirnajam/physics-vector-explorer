@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Unit 7 — Offline Teacher Decision Review | Physics with Sir Najam</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#16243a;background:#f2f5fa;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#0d1a36;color:white;padding:27px max(18px,calc((100vw - 1080px)/2))}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:.15em 0;font-size:clamp(1.4rem,3vw,2rem);line-height:1.22}
+h2{font-size:1.2rem;margin:0 0 14px}
+p{margin:.65em 0}
+.eyebrow{color:#f2c16b;font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+.sub{color:#cbd9ef}
+.panel{background:white;border:1px solid #dbe3ef;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #14213d0a}
+.notice{border-left:5px solid #c58b16;background:#fff9e9;padding:13px 15px;border-radius:6px}
+.small{color:#55677e;font-size:.89rem}
+.status{font-weight:750}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button,.file-label{background:#102448;color:white;border:1px solid #102448;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:650;font-size:.96rem}
+button.secondary{background:#fff;color:#102448}
+button:disabled{cursor:not-allowed;opacity:.5}
+input[type=file]{width:min(100%,510px);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #3d94cc;outline-offset:3px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.metric{background:#f6f8fc;padding:15px;border-radius:9px}
+.metric strong{display:block;font-size:1.5rem}
+.metric span{font-size:.85rem;color:#53657d}
+.badge{display:inline-block;padding:4px 10px;border-radius:100px;background:#eef1f6;font-size:.82rem;font-weight:750}
+.badge.hold{background:#fff0d6;color:#835400}
+.badge.good{background:#e4f4ed;color:#145f3b}
+.option{display:flex;gap:12px;padding:10px 13px;margin:6px 0;background:#f4f7fb;border-radius:8px}
+.option .letter{font-weight:750;min-width:20px}
+.option.key{border:2px solid #237f67;background:#eaf8f2}
+.stem{font-size:1.1rem;font-weight:750}
+.callout{background:#f7f9fc;border:1px solid #dce5f1;border-radius:9px;padding:13px;margin:12px 0}
+.finding{padding:12px;border-left:4px solid #c38a21;background:#fff9ed;border-radius:5px;margin:10px 0}
+label{display:block;font-weight:700;margin:12px 0 5px}
+select,textarea{font:inherit;width:100%;border:1px solid #a8b9cd;border-radius:7px;padding:10px;background:white;color:#15243d}
+textarea{min-height:90px;resize:vertical}
+.hidden{display:none}
+.muted{color:#566780}
+.error{color:#a12121;font-weight:700}
+#progress{white-space:pre-wrap}
+footer{text-align:center;color:#65748b;font-size:.82rem;padding:20px}
+@media print{header{background:white;color:#000}.sub,.eyebrow{color:#333}.controls,#picker,.review-editor{display:none}main{max-width:none}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Physics with Sir Najam · Grade XI</div>
+<h1>Unit 7 — Private Teacher Decision Review</h1>
+<p class="sub">V316 offline tool · Review 12 original-source questions · No student publication</p>
+</header>
+<main>
+<section class="panel" id="picker" aria-labelledby="start-heading">
+<h2 id="start-heading">1. Open your private teacher packet</h2>
+<p>Select the original <strong>unit07-v315-private-teacher-science-decisions.json</strong> file, or a previously exported reviewed copy.</p>
+<div class="notice"><strong>Privacy:</strong> This tool can be saved and opened offline. The file is read only in this browser tab; the page makes no network requests and stores no answers or decisions in cloud services or local storage. Export your edited JSON before closing.</div>
+<p><label for="filePicker">Choose local JSON file</label><input id="filePicker" type="file" accept=".json,application/json"></p>
+<p id="loadMessage" role="status" class="small">No packet loaded.</p>
+</section>
+<section class="panel hidden" id="workspace" aria-labelledby="review-heading">
+<h2 id="review-heading">2. Review and record teacher decisions</h2>
+<div class="summary">
+<div class="metric"><strong id="total">0</strong><span>Source questions</span></div>
+<div class="metric"><strong id="decided">0</strong><span>Decisions recorded</span></div>
+<div class="metric"><strong id="pending">0</strong><span>Still pending</span></div>
+<div class="metric"><strong id="compulsory">0</strong><span>Compulsory issue unresolved</span></div>
+</div>
+<p id="progress" class="small" role="status" aria-live="polite"></p>
+<div class="controls">
+<button id="prev" class="secondary" type="button">Previous</button>
+<label for="itemSelect" style="margin:0">Question</label><select id="itemSelect" style="width:auto;min-width:190px;flex:1"></select>
+<button id="next" class="secondary" type="button">Next</button>
+</div>
+<article id="question" class="callout" aria-label="Current source question"></article>
+<div class="review-editor">
+<div id="reviewNotes"></div>
+<label for="decision">Teacher decision</label>
+<select id="decision">
+<option value="PENDING">PENDING — not yet decided</option>
+<option value="KEEP_UNCHANGED">KEEP_UNCHANGED — retain original</option>
+<option value="HOLD_FOR_REVISION">HOLD_FOR_REVISION — do not release</option>
+<option value="KEEP_AS_ENRICHMENT">KEEP_AS_ENRICHMENT — supplementary, not direct scored SLO</option>
+<option value="APPROVE_DERIVED_REWORDING">APPROVE_DERIVED_REWORDING — authorize separately reviewed variant</option>
+<option value="OTHER">OTHER — explain in comment</option>
+</select>
+<label for="comment">Teacher comment / correction / rationale</label>
+<textarea id="comment" placeholder="Record your teaching decision, precise correction, or note for follow-up."></textarea>
+</div>
+</section>
+<section class="panel hidden" id="exportPanel" aria-labelledby="export-heading">
+<h2 id="export-heading">3. Export your private reviewed decisions</h2>
+<p id="safetyState" class="status"></p>
+<div class="controls">
+<button type="button" id="export">Export reviewed JSON (private)</button>
+<button type="button" id="reload" class="secondary">Load a different packet</button>
+</div>
+<p class="small">This export only edits <code>teacherDecision</code> and <code>teacherComment</code>. It does not certify answers, approve official FBISE item-level SLOs, upload data, or add questions to Build Your Test. Please share the exported JSON privately here for the next quality gate.</p>
+</section>
+</main>
+<footer>V316 · Offline local review · No API, analytics, remote image, storage, or third-party scripts</footer>
+<script>
+'use strict';
+(function(){
+const EXPECTED_ID='PSN-U07-V315-PRIVATE-TEACHER-SCIENCE-DECISIONS';
+const REQUIRED_IDS=[
+'XI-U07-T071-Q027','XI-U07-T071-Q028','XI-U07-T071-Q029','XI-U07-T071-Q032',
+'XI-U07-T072-Q032','XI-U07-T072-Q035','XI-U07-T072-Q041','XI-U07-T072-Q042',
+'XI-U07-T073-Q029','XI-U07-T073-Q030','XI-U07-T073-Q041','XI-U07-T073-Q043'
+];
+const DECISIONS=new Set(['PENDING','KEEP_UNCHANGED','HOLD_FOR_REVISION','KEEP_AS_ENRICHMENT','APPROVE_DERIVED_REWORDING','OTHER']);
+const byId=id=>document.getElementById(id);
+let packet=null,position=0;
+function say(message,isError){
+const el=byId('loadMessage');el.textContent=message;el.className=isError?'error':'small';
+}
+function make(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;}
+function check(data){
+if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Not a JSON object.');
+if(data.schemaVersion!==1||data.packetId!==EXPECTED_ID||data.doNotUploadToPublicGitHub!==true)throw Error('This is not the expected private V315 teacher decision packet.');
+if(data.existingPublicUnit7Count!==42||data.existingAllUnitsTotal!==2292)throw Error('Unexpected historical release baseline. Do not apply decisions until reconciled.');
+if(!Array.isArray(data.items)||data.items.length!==12)throw Error('Expected exactly 12 source questions.');
+const seen=new Set();
+for(const x of data.items){
+if(!x||typeof x!=='object'||!REQUIRED_IDS.includes(x.id)||seen.has(x.id))throw Error('Missing, repeated or unrecognized source ID.');
+seen.add(x.id);
+if(typeof x.originalQuestion!=='string'||!x.originalQuestion.trim()||!Array.isArray(x.originalOptions)||x.originalOptions.length!==4)throw Error('Question or four options missing: '+x.id);
+if(!['A','B','C','D'].includes(x.originalSourceKey))throw Error('Source answer letter invalid for '+x.id);
+if(typeof x.originalSourceExplanation!=='string'||!Array.isArray(x.findings))throw Error('Source explanation or review findings missing.');
+if(typeof x.teacherComment!=='string'||!DECISIONS.has(x.teacherDecision))throw Error('Teacher decision/comment invalid for '+x.id);
+}
+if(seen.size!==REQUIRED_IDS.length)throw Error('Required source question(s) missing.');
+return data;
+}
+function saveCurrent(){
+if(!packet)return;
+const x=packet.items[position];x.teacherDecision=byId('decision').value;x.teacherComment=byId('comment').value;
+}
+function line(parent,tag,value,cls){const el=make(tag,value,cls);parent.appendChild(el);return el;}
+function show(){
+if(!packet)return;
+const q=packet.items[position],area=byId('question'),notes=byId('reviewNotes');
+area.replaceChildren();notes.replaceChildren();
+line(area,'div',q.id+' · Original Topic '+q.topic,'badge');
+line(area,'p',q.originalQuestion,'stem');
+const options=q.originalOptions;
+options.forEach((opt,i)=>{
+const letter='ABCD'[i],v=typeof opt==='string'?opt:(opt&&typeof opt==='object'?opt.text:'');
+const row=make('div',undefined,'option'+(letter===q.originalSourceKey?' key':''));
+row.append(make('span',letter+'.','letter'),make('span',v));area.appendChild(row);
+});
+const feedback=make('div',undefined,'callout');
+line(feedback,'strong','Private source answer: '+q.originalSourceKey);
+line(feedback,'p',q.originalSourceExplanation);
+area.appendChild(feedback);
+const meta=make('p','Original source SLO claim: '+String(q.sourceSloClaim||'Unspecified')+
+' · Source cognitive claim: '+String(q.sourceCognitiveClaim||'Unspecified'),'small');
+area.appendChild(meta);
+if(q.findings.length){
+q.findings.forEach(f=>{
+const box=make('div',undefined,'finding');
+line(box,'strong',String(f.severity||'Review finding'));
+line(box,'p',String(f.issue||''));
+if(f.recommendation)line(box,'p','Recommendation: '+f.recommendation);
+notes.appendChild(box);
+});
+}else{
+line(notes,'p','No new issue in V315 screening. A final qualified teacher review is still required.','callout');
+}
+byId('decision').value=q.teacherDecision;
+byId('comment').value=q.teacherComment;
+byId('itemSelect').value=String(position);
+byId('prev').disabled=position===0;byId('next').disabled=position===packet.items.length-1;
+update();
+}
+function update(){
+if(!packet)return;
+const pending=packet.items.filter(x=>x.teacherDecision==='PENDING').length;
+const required=packet.items.find(x=>x.id==='XI-U07-T073-Q029');
+const compulsoryResolved=required&&(['APPROVE_DERIVED_REWORDING','HOLD_FOR_REVISION'].includes(required.teacherDecision))&&!!required.teacherComment.trim();
+const unsafe=required&&(['KEEP_UNCHANGED','KEEP_AS_ENRICHMENT','OTHER'].includes(required.teacherDecision));
+byId('total').textContent=String(packet.items.length);
+byId('decided').textContent=String(packet.items.length-pending);
+byId('pending').textContent=String(pending);
+byId('compulsory').textContent=compulsoryResolved?'0':'1';
+byId('progress').textContent='Decisions saved in tab memory only. '+(packet.items.length-pending)+' of '+packet.items.length+' recorded. No student release is authorized by this tool.';
+const state=byId('safetyState');
+if(unsafe){state.textContent='Attention: Topic 7.3 Q29 is marked without its required correction/hold. Treat this packet as BLOCKED.';state.className='error';}
+else if(!compulsoryResolved){state.textContent='Still held: Topic 7.3 Q29 requires approved revised wording OR a recorded hold, with explanation.';state.className='status';}
+else if(pending){state.textContent='Compulsory issue addressed, but '+pending+' decisions remain pending. No student release.';state.className='status';}
+else{state.textContent='All 12 decisions recorded; packet is ready for private re-review. This is NOT a student release approval.';state.className='status';}
+for(let i=0;i<packet.items.length;i++){
+const opt=byId('itemSelect').options[i];opt.textContent=(packet.items[i].teacherDecision==='PENDING'?'○ ':'✓ ')+packet.items[i].id;
+}
+}
+async function load(f){
+if(!f)return;
+if(f.size>1048576)throw Error('Packet exceeds 1 MB; select the original JSON.');
+const txt=await f.text();
+const parsed=check(JSON.parse(txt));
+packet=parsed;position=0;
+byId('itemSelect').replaceChildren();
+packet.items.forEach((q,i)=>{const op=make('option',q.id);op.value=String(i);byId('itemSelect').appendChild(op);});
+byId('workspace').classList.remove('hidden');
+byId('exportPanel').classList.remove('hidden');
+say('Local packet loaded: 12 source questions. No data uploaded.',false);
+show();
+}
+byId('filePicker').addEventListener('change',async function(){
+try{await load(this.files[0]);}catch(e){packet=null;byId('workspace').classList.add('hidden');byId('exportPanel').classList.add('hidden');say('Could not load: '+e.message,true);}
+});
+byId('prev').addEventListener('click',function(){saveCurrent();position=Math.max(0,position-1);show();});
+byId('next').addEventListener('click',function(){saveCurrent();position=Math.min(packet.items.length-1,position+1);show();});
+byId('itemSelect').addEventListener('change',function(){saveCurrent();position=Number(this.value);show();});
+byId('decision').addEventListener('change',function(){saveCurrent();update();});
+byId('comment').addEventListener('input',function(){saveCurrent();update();});
+byId('export').addEventListener('click',function(){
+if(!packet)return;saveCurrent();
+try{check(packet);}catch(e){say('Cannot export: '+e.message,true);return;}
+const bytes=JSON.stringify(packet,null,2)+'\n';
+const blob=new Blob([bytes],{type:'application/json'});
+const href=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=href;a.download='unit07-v315-private-teacher-science-decisions-reviewed.json';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(href);},1000);
+byId('progress').textContent='Private decisions exported to your computer. Keep this file off public GitHub; provide privately for science/release QC.';
+});
+byId('reload').addEventListener('click',function(){packet=null;position=0;byId('filePicker').value='';byId('workspace').classList.add('hidden');byId('exportPanel').classList.add('hidden');say('Select a private JSON packet to start. Unsaved in-tab edits were discarded.',false);});
+})();
+</script>
+</body>
+</html>
