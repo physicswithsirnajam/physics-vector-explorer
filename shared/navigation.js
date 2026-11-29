@@ -135,6 +135,7 @@
     link('portal/exam-quick-access.html#unit7-unscored-study-preview','Unit 7 · Study lessons (unscored)','unit7-study'),
     link('portal/exam-quick-access.html#unit8-unscored-study-preview','Unit 8 · 10 study lessons (unscored)','unit8-study'),
     link('portal/unit-08-v322-independent-selfcheck.html','Unit 8 · 12 original self-checks (ungraded)','unit8-selfcheck'),
+    link('portal/unit-08-v324-application-selfcheck.html','Unit 8 · 12 application checks (ungraded)','unit8-application-checks'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
     link('build-your-physics-test.html','Build a Physics Test','builder'),
@@ -409,6 +410,9 @@
       add({id:'v323-u08-twelve-original-ungraded-checks',category:'PRACTISE',
         title:'Unit 8 · 12 independent self-study checks · Ungraded',
         href:'./unit-08-v322-independent-selfcheck.html',access:'public-link'});
+      add({id:'v324-u08-twelve-application-ungraded-checks',category:'PRACTISE',
+        title:'Unit 8 · 12 further application & numerical checks · Ungraded',
+        href:'./unit-08-v324-application-selfcheck.html',access:'public-link'});
     }
     /* V216 — one honest per-unit original textbook exercise status route.
      * Source categories are visibly separate from teacher-prepared practice,
