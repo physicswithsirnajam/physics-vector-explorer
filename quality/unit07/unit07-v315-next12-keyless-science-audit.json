@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "auditId": "PSN-U07-V315-SOURCE-BOUND-KEYLESS-SCIENCE-QC",
+  "auditDate": "2026-11-29",
+  "relationshipToV314": "Audits exact original-source-backed V314 12 candidates. No new source stems, options, answer letters, explanations, or private teacher notes are committed.",
+  "status": "ACADEMIC-REVIEW-IN_PROGRESS_NO_PUBLIC_RELEASE",
+  "sourceFilesWholeByteSha256": {
+    "7.1": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+    "7.2": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+    "7.3": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279"
+  },
+  "sourceDocumentsPrivatelyReadForReview": true,
+  "reviewLimitations": "AI-assisted scientific consistency review is not a qualified independent human teacher certificate or an official FBISE item-level cognitive/SLO mapping. Textbook/figure-specific and curricular authorizations remain separate.",
+  "officialFrameworkSourceSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+  "existingPublicPracticeBaseline": {
+    "units1to6": 2250,
+    "unit7": 42,
+    "total": 2292,
+    "unit8": 0
+  },
+  "auditSummary": {
+    "reviewed": 12,
+    "sourceKeyScienceCheckConsistent": 12,
+    "recalculatedNumericals": 4,
+    "compulsoryBeforeStandaloneRelease": 1,
+    "optionalReviewItems": 4,
+    "withoutNewFinding": 7,
+    "teacherScienceSignoffCount": 0,
+    "certifiedItemSloCount": 0,
+    "newPublishedStudentItems": 0
+  },
+  "criticalCandidateHold": [
+    "XI-U07-T073-Q029"
+  ],
+  "noReleaseUntil": {
+    "teacherDecisionForCompulsoryWording": true,
+    "formalAcademicReview": true,
+    "ownerApprovalForNewUnscoredRelease": true,
+    "qualifiedTeacherSignoffForScoredExams": true
+  },
+  "originalSourceFilesUnmodified": true,
+  "questions": [
+    {
+      "id": "XI-U07-T071-Q027",
+      "topic": "7.1",
+      "originalSourceNumber": 27,
+      "originalFullRowSha256": "f53fa378b4817f4ee5a1f5777da112ce95630fe23057b9ab29fa1ab333a9390e",
+      "authorProposedParentSlo": "P-11-B-22",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [
+        {
+          "priority": "OPTIONAL",
+          "category": "concept-overlap",
+          "decision": "KEEP_FOR_PRACTICE_WITH_MIXING_CAUTION",
+          "reason": "Tests three-dimensional extension of periodic structure; consider overlap with existing unit-cell and lattice-definition questions.",
+          "keepOriginal": true,
+          "distinctReplacementOptional": true
+        }
+      ],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T071-Q028",
+      "topic": "7.1",
+      "originalSourceNumber": 28,
+      "originalFullRowSha256": "de40ab0ceead2ea2e901b23cdd5d84e5057492a96899825c7301757c6aa2d555",
+      "authorProposedParentSlo": "P-11-B-22",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T071-Q029",
+      "topic": "7.1",
+      "originalSourceNumber": 29,
+      "originalFullRowSha256": "dea7ba4b5ffd70f0a3504f72f3ae493d978c68d42bfec99ee37ea1e640aff10d",
+      "authorProposedParentSlo": "P-11-B-22",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T071-Q032",
+      "topic": "7.1",
+      "originalSourceNumber": 32,
+      "originalFullRowSha256": "f4e97e949bf5ce87bd0159d38a1c28ca768225740836c75104d01775ba246103",
+      "authorProposedParentSlo": "P-11-B-22",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [
+        {
+          "priority": "OPTIONAL_FOR_UNGRADED_COMPULSORY_BEFORE_SCORED",
+          "category": "summative-slo-fit",
+          "decision": "SUPPLEMENTARY_OR_ENRICHMENT_ONLY",
+          "reason": "Natural-versus-synthetic polymer provenance is not itself the structural distinction required by official parent B-22; no direct summative item SLO approval.",
+          "keepOriginal": true,
+          "distinctReplacementOptional": true
+        }
+      ],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T072-Q032",
+      "topic": "7.2",
+      "originalSourceNumber": 32,
+      "originalFullRowSha256": "19da75566a89912c0375b5d8fa7cad1d6004a3a2630f59dc3d57b36f5528ad74",
+      "authorProposedParentSlo": "P-11-B-26",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T072-Q035",
+      "topic": "7.2",
+      "originalSourceNumber": 35,
+      "originalFullRowSha256": "7eb82f36190b6f5be51697571fc3d3c9b315738d74c1db8131b858384f9dadb1",
+      "authorProposedParentSlo": "P-11-B-26",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [
+        {
+          "priority": "OPTIONAL",
+          "category": "supporting-learning-demand",
+          "decision": "KEEP_AS_SUPPORTING_PRACTICE",
+          "reason": "Ductility concerns plastic deformation but does not alone demonstrate full B-26 elastic-limit/unloading learning demand.",
+          "keepOriginal": true,
+          "distinctReplacementOptional": true
+        }
+      ],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T072-Q041",
+      "topic": "7.2",
+      "originalSourceNumber": 41,
+      "originalFullRowSha256": "abd9edcd994be251082a56c758cecdcdcb57f4fbd2d068461416285cf81687e6",
+      "authorProposedParentSlo": "P-11-B-24",
+      "officialParentSloCognitive": "Application",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "RECALCULATED_CORRECT",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T072-Q042",
+      "topic": "7.2",
+      "originalSourceNumber": 42,
+      "originalFullRowSha256": "ec4c036486504df51afda33bd3292a7c696092fa49745856133ce050d4a25f14",
+      "authorProposedParentSlo": "P-11-B-24",
+      "officialParentSloCognitive": "Application",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "RECALCULATED_CORRECT",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T073-Q029",
+      "topic": "7.3",
+      "originalSourceNumber": 29,
+      "originalFullRowSha256": "cbfc248c51151b9294be327dc824f669a2a0d569953bfc4eb737a9c08ebcd337",
+      "authorProposedParentSlo": "P-11-B-25",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [
+        {
+          "priority": "COMPULSORY_BEFORE_PUBLIC_STANDALONE_RELEASE",
+          "category": "measurement-precision",
+          "decision": "HOLD_PENDING_TEACHER_APPROVED_DERIVED_REWORDING",
+          "reason": "Repeating and averaging measurements must be at the same applied load; source wording could be interpreted as averaging measurements from different loads.",
+          "keepOriginal": true,
+          "distinctReplacementOptional": false
+        }
+      ],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T073-Q030",
+      "topic": "7.3",
+      "originalSourceNumber": 30,
+      "originalFullRowSha256": "471bb886e1765941b3afc0c9aeff527616071d108bba5f1082c5ba4a2f5a710c",
+      "authorProposedParentSlo": "P-11-B-25",
+      "officialParentSloCognitive": "Understanding",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "NOT_A_NUMERICAL",
+      "findings": [
+        {
+          "priority": "OPTIONAL",
+          "category": "near-duplicate-learning-demand",
+          "decision": "KEEP_WITH_MIXING_CAUTION",
+          "reason": "Original-gauge-length requirement overlaps existing released original Unit 7 measurement question, though this new item asks for the rationale.",
+          "keepOriginal": true,
+          "distinctReplacementOptional": true
+        }
+      ],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T073-Q041",
+      "topic": "7.3",
+      "originalSourceNumber": 41,
+      "originalFullRowSha256": "60d6a76502d172db0c9601e364d5db8ef1b4f694ee28ffb8d4e72439df183b3f",
+      "authorProposedParentSlo": "P-11-B-28",
+      "officialParentSloCognitive": "Application",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "RECALCULATED_CORRECT",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    },
+    {
+      "id": "XI-U07-T073-Q043",
+      "topic": "7.3",
+      "originalSourceNumber": 43,
+      "originalFullRowSha256": "da32005216382608ae5093c66e25f23961f259a5ebef92c2bf56c19c033b1a88",
+      "authorProposedParentSlo": "P-11-B-28",
+      "officialParentSloCognitive": "Application",
+      "originalSourceAnswerKeyMechanicallyVerifiedFromPrivateWord": true,
+      "sourceKeyScienceCheck": "CONSISTENT_WITH_PHYSICS_REVIEW_NOT_FORMAL_SIGNOFF",
+      "numericalCheck": "RECALCULATED_CORRECT",
+      "findings": [],
+      "studentApproval": "HOLD",
+      "perItemSloCertified": false,
+      "qualifiedTeacherSignoff": "PENDING",
+      "publicPracticeEligible": false,
+      "schoolScoredEligible": false
+    }
+  ],
+  "nextMilestone": "A private owner-only JSON decision packet accompanies this PR outside public GitHub; after teacher decisions, create a separate explicit release PR, never silently alter the V314 original answer/source register."
+}

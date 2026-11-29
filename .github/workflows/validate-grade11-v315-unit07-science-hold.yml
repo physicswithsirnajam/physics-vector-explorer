@@ -1,0 +1,33 @@
+name: Grade XI V315 Unit7 Next12 Science Review No-Release
+on:
+  pull_request:
+    paths:
+      - "quality/unit07/unit07-v315-next12-keyless-science-audit.json"
+      - "quality/unit07/unit07-v315-next12-teacher-science-review-notes.md"
+      - "scripts/test_grade11_v315_unit7_science_hold.cjs"
+      - ".github/workflows/validate-grade11-v315-unit07-science-hold.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit07/unit07-v315-next12-keyless-science-audit.json"
+      - "scripts/test_grade11_v315_unit7_science_hold.cjs"
+      - ".github/workflows/validate-grade11-v315-unit07-science-hold.yml"
+jobs:
+  v315-source-keyless-human-review-hold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax / next12 science-audit hold
+        run: |
+          node --check scripts/test_grade11_v315_unit7_science_hold.cjs
+          node scripts/test_grade11_v315_unit7_science_hold.cjs
+      - name: Existing V314 keyless source audit
+        run: node scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+      - name: Existing V312 released 42-question original source regression
+        run: node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
