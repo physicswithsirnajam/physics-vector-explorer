@@ -43,14 +43,22 @@ async function main(){
  }
  assert.deepEqual(counts,{'7.1':10,'7.2':10,'7.3':10});
  const units=manifest.grades.find(g=>g.grade===11).units;
- assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560,30]);
- assert.equal(units.reduce((n,u)=>n+u.liveMcqCount,0),2280);
- const u7=units[6];
+ assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
+ assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2280);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,1);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,30);
+ assert.equal(units.reduce((n,u)=>n+u.liveMcqCount,0),2250);
+ const u7=manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0];
  assert.equal(u7.exactFbiseModeReady,false);assert.equal(u7.schoolScoredEligible,false);
  assert.equal(u7.cloudResultSaving,false);assert.equal(u7.officialSummativeCountCertified,0);
  assert.equal(u7.individualSloVerifiedCount,0);assert.equal(u7.sourceTopicMcqRemainingHeldCount,210);
  const cUnits=catalog.grades.find(g=>g.grade===11).units;
- assert.equal(cUnits.find(u=>u.unit===7).questionBankCount,30);
+ assert.equal(cUnits.find(u=>u.unit===7).questionBankCount,0);
+ assert.equal(cUnits.find(u=>u.unit===7).partialTestBuilderMcqCount,30);
+ assert.equal(cUnits.find(u=>u.unit===7).status,'planned');
+ assert.equal(cUnits.find(u=>u.unit===7).assessmentStatus,'not-published');
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
