@@ -1,0 +1,44 @@
+name: Grade XI V304 Unit7 Offline Teacher MCQ Preview No Student Release
+on:
+  pull_request:
+    paths:
+      - "scripts/grade11_unit07_v304_local_teacher_preview.cjs"
+      - "scripts/test_grade11_v304_local_teacher_preview_no_release.cjs"
+      - "quality/unit07/unit07-v304-local-teacher-preview-usage-and-release-holds.md"
+      - ".github/workflows/validate-grade11-v304-unit07-local-teacher-preview.yml"
+      - "question-bank/grade-11/unit-07-v303-first30-staged-review.json"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/grade11_unit07_v304_local_teacher_preview.cjs"
+      - "scripts/test_grade11_v304_local_teacher_preview_no_release.cjs"
+      - "quality/unit07/unit07-v304-local-teacher-preview-usage-and-release-holds.md"
+      - ".github/workflows/validate-grade11-v304-unit07-local-teacher-preview.yml"
+      - "question-bank/grade-11/unit-07-v303-first30-staged-review.json"
+jobs:
+  v304-local-unit7-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check V303 bank still staged and not released
+        run: node scripts/test_grade11_v303_unit07_first30_staged_mcq_source_review.cjs
+      - name: Validate V304 offline preview implementation and safety
+        run: |
+          node --check scripts/grade11_unit07_v304_local_teacher_preview.cjs
+          node --check scripts/test_grade11_v304_local_teacher_preview_no_release.cjs
+          node scripts/test_grade11_v304_local_teacher_preview_no_release.cjs
+      - name: Generate browser-openable preview outside website checkout
+        run: node scripts/grade11_unit07_v304_local_teacher_preview.cjs --output "$RUNNER_TEMP/unit07-v304-teacher-preview.html"
+      - name: Upload teacher-only browser preview artifact (not hosted as student page)
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v304-unit7-offline-teacher-30-mcq-preview
+          path: ${{ runner.temp }}/unit07-v304-teacher-preview.html
+          if-no-files-found: error
+          retention-days: 30
