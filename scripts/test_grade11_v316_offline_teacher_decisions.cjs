@@ -11,6 +11,13 @@ const audit=json('quality/unit07/unit07-v315-next12-keyless-science-audit.json')
 const page=read('tools/grade11-unit7-v316-offline-teacher-review.html');
 const manifest=json('question-bank/manifest.json');
 const catalog=json('portal/learning-catalog.json');
+const v112=read('scripts/test_grade11_v112_universal_science_print.cjs');
+// The older watermark audit must exclude ONLY this offline teacher tool, never student routes.
+assert.match(v112,/const teacherOnlyOfflineTool='tools\/grade11-unit7-v316-offline-teacher-review\.html'/);
+assert.match(v112,/p!==teacherOnlyOfflineTool/);
+assert.match(v112,/trackedHtml\.includes\(teacherOnlyOfflineTool\)/);
+assert.match(v112,/offline\.includes\("connect-src 'none'"\)/);
+assert.equal((v112.match(/p!==teacherOnlyOfflineTool/g)||[]).length,1);
 assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2292);
 assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,42);
 assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,42);
