@@ -17,6 +17,7 @@ assert.deepEqual(bank.stagedQuestionIds,bank.questions.map(q=>q.id));
 const group=new Map();
 for(const q of bank.questions){
  const i=Number(q.topic.match(/^7\.([123])/)[1])-1,num=q.sourceQuestionNumber,source=audit.sourceFiles[i],review=audit.reviewRows.find(r=>r.id===q.id);
+ assert.equal(q.id,'XI-U07-T07'+(i+1)+'-Q'+String(num).padStart(3,'0'),'canonical original Topic7 item ID');
  assert.ok(source&&source.ids.includes(num),'Source selection '+q.id);
  assert.ok(review,'Missing review '+q.id);
  assert.equal(q.active,false);assert.equal(q.boardEligible,false);assert.equal(q.schoolScoredEligible,false);
