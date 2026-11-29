@@ -54,7 +54,7 @@ function sourceAndScience(){
  for(const topic of ['8.1','8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9'])
   assert.ok(quick.includes('Study Topic '+topic));
  assert.ok(quick.includes('Chapter exercises starting on p.150 remain planned'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Unit8 standalone independent self-practice should now be findable; original NBF end exercises remain held');
  assert.ok(nav.includes("['8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9','8.10'].includes(study.topic)"));
  assert.ok(nav.includes('Unit 8 · Topic 8.10 Entropy, Sign Convention and Energy'));
  assert.ok(prev.includes('href="'+target+'"'));
