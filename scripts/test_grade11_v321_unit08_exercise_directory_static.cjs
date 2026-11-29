@@ -19,7 +19,7 @@ assert.equal(gb.totalPublicBrowserPracticeMcqCount,2304);
 assert.equal(unit7.partialTestBuilderMcqCount,54);
 assert.equal(unit8.questionBankCount,0);
 assert.equal(unit8.assessmentStatus,'not-published');
-assert.equal(unit8.examReady,false);
+assert.notEqual(unit8.examReady,true,'No school-scored Unit8 exam may be enabled');
 assert.equal(unit8.simulationCount,4);
 assert.ok(!unit8.partialTestBuilderMcqCount);
 const originalRows=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
