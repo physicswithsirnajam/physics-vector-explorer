@@ -241,7 +241,7 @@ for(const row of rows.slice(1)){
  assert.equal(row[10],row[8].endsWith('OwnerScoredRelease')?'HOLD':'PENDING');
  assert.deepEqual(row.slice(11),['','','','','','','']);
 }
-assert.equal(packet.humanReviewWorksheet,'quality/unit08/unit08-v286-two-p0-mcq09-10-three-candidates-human-review-gates.csv');
+assert.equal(packet.humanReviewWorksheet,'quality/unit08/unit08-v286-two-p0-mcq09-10-three-candidates-human-gates.csv');
 for(const [name,val] of Object.entries(packet.safety))if(typeof val==='boolean')assert.equal(val,true,'Student original/candidate release must remain blocked: '+name);
 assert.equal(packet.safety.grade11Unit7and8Status,'planned');
 assert.equal(packet.safety.grade11Unit7and8AssessmentStatus,'not-published');
