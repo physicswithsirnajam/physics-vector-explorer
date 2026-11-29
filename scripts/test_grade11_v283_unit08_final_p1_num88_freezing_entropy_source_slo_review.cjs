@@ -111,7 +111,7 @@ assert.deepEqual(packet.original.sourceObservedInputsForIndependentScienceReview
 const s=packet.original.conditionalPhysicalAudit;
 assert.equal(s.systemOfInterest,'70 g of WATER freezing at 0 °C, not refrigerator plus room or the universe');
 assert.equal(s.idealizations.length,9);
-assert.ok(s.idealizations.some(x=>x.includes('actual refrigerator')));
+assert.ok(s.idealizations.some(x=>/actual refrigerator/i.test(x)));
 assert.ok(s.idealizations.some(x=>x.includes('no direct printed Summative')));
 const c=s.independentSyntheticChecks;
 assert.equal(c.suppliedMeltingHeatJ,500);
