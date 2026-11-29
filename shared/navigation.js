@@ -625,7 +625,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 42 provisional ungraded Test Builder MCQs, while Unit 8 has no Test Builder bank.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 54 provisional ungraded Test Builder MCQs, while Unit 8 has no Test Builder bank.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
