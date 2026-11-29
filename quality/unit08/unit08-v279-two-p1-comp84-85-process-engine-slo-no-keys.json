@@ -1,0 +1,303 @@
+{
+  "schema": "psn-grade11-unit08-v279-original-p1-comprehensive84-85-processes-engine-source-slo-holds",
+  "version": "V279",
+  "purpose": "Review-only original NBF Grade XI Unit8 Comprehensive8.4 exact source subpart order and Comprehensive8.5 cyclic heat engine physics against authentic printed FBISE direct Summative and cognitive outcomes. NO approved keys, source edited items, or scored student release.",
+  "provenance": {
+    "originalNbfTextbookSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "comp84OriginalDeskReview": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+    "comp85OriginalDeskReview": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+    "fiftySourceOriginalTeacherTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "fiftySourceOriginalPriorityLedger": "quality/unit08/unit08-v264-fifty-original-exercise-readiness-audit-no-keys.json",
+    "originalVisuallyReferencedOfficialSloInventory": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "priorP1TwelveOriginalDossiers": "quality/unit08/unit08-v278-two-p1-short813-comp82-thermos-gaslaws-slo-no-keys.json",
+    "originalNbfBookActualPagesReopenedV279": false,
+    "qualifiedTeacherScienceAndDirectSloHumanSignoffReceived": false
+  },
+  "progress": {
+    "originalNbfUnit8EndExerciseTotal": 50,
+    "originalP1Items": 21,
+    "earlierP1DeskItemIds": [
+      "mcq:7",
+      "mcq:8",
+      "mcq:13",
+      "mcq:17",
+      "mcq:18",
+      "short:8.5",
+      "short:8.7",
+      "short:8.8",
+      "short:8.9",
+      "short:8.10",
+      "short:8.13",
+      "comprehensive:8.2"
+    ],
+    "newP1DeskItemIds": [
+      "comprehensive:8.4",
+      "comprehensive:8.5"
+    ],
+    "cumulativeOriginalP1DeskDossiers": 14,
+    "remainingOriginalP1NoDedicatedDeskDossier": 7,
+    "earlierP2PreliminaryScienceDossiers": 11,
+    "earlierP3PreliminaryStandardDossiers": 8,
+    "allP0SourceHeldOriginals": 10,
+    "separateIndependentDraftAlternativesUnapproved": 14,
+    "originalTeacherApprovedKeys": 0,
+    "originalSloCognitiveIndividualTeacherCertifications": 0,
+    "originalScoredOwnerReleasedQuestions": 0
+  },
+  "items": [
+    {
+      "id": "comprehensive:8.4",
+      "publisherOriginalExerciseNumber": "8.4",
+      "publisherOriginalCategory": "comprehensive",
+      "originalPrintedPages": [
+        152
+      ],
+      "sourceReviewFile": "quality/unit08/unit08-v243-comprehensive01-04-review-no-answers.json",
+      "sourceOriginalTopic": "four thermodynamic processes",
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "sourceStatus": {
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemRepairOrExclusionRequired": false,
+        "compulsoryTeacherQualifiedScienceReview": true,
+        "compulsoryDirectSummativeOrCognitiveReview": true,
+        "presentationCompletenessRequirement": "retain process-question subparts (a)–(d) in original order",
+        "priorSourceReason": "Printed source Question 8.4 lists (a) isothermal, (b) isobaric, (c) adiabatic, (d) isochoric. The chapter's own teaching sequence is isothermal, adiabatic, isochoric, isobaric, so a careless extraction may reorder or omit a question part. The textbook's claim that ΔU=0 for an isothermal step must be scoped to an ideal gas; an isochoric process eliminates only PΔV boundary work; adiabatic does not mean 'necessarily rapid' or 'necessarily reversible.' Official outcome P-11-C-08 is broad, requiring further teacher scrutiny of this four-part coverage.",
+        "originalSourceFlags": [],
+        "originalNbfPageVisuallyReopenedInV279": false,
+        "originalExerciseTextAndOriginalAnswersNotTranscribed": true,
+        "actualOriginalStemAndFigureTeacherProof": "PENDING"
+      },
+      "officialPrintedCandidate": {
+        "authenticCode": "P-11-C-08",
+        "authenticDescription": "First law Q, delta U and work sign usage",
+        "officialAssessment": "Summative",
+        "officialPrintedCognitive": "Knowledge + Understanding + Application",
+        "officialFrameworkPrintedPage": 13,
+        "originalObservedCognitive": "Understanding",
+        "priorDirectSummativeFit": "PROVISIONAL-CANDIDATE",
+        "directOriginalQuestionFitHumanApproved": false,
+        "cognitiveLevelCompatibilityHumanApproved": false,
+        "isAuthoritativePrintedCandidateButNotApprovedOriginalItemMapping": true,
+        "originalScoredRelease": "HOLD"
+      },
+      "secondaryPrintedOutcomeForContext": "P-11-C-10",
+      "conditionalAcademicScience": {
+        "originalRequestedParts": [
+          {
+            "part": "a",
+            "name": "Isothermal process",
+            "review": "Temperature constant along specified process; for fixed ideal-gas amount U depends on T, so ΔU=0; do not assert ΔU=0 universally for all real fluids."
+          },
+          {
+            "part": "b",
+            "name": "Isobaric process",
+            "review": "Pressure constant; for a quasistatic simple compressible P–V step, W_by=PΔV; external pressure interpretation and sign must be specified."
+          },
+          {
+            "part": "c",
+            "name": "Adiabatic process",
+            "review": "No heat crosses chosen system boundary, Q_boundary=0; neither intrinsically rapid nor intrinsically reversible."
+          },
+          {
+            "part": "d",
+            "name": "Isochoric process",
+            "review": "Volume constant; P–V boundary work ∫P_ext dV=0, but other work modes are not generally excluded."
+          }
+        ],
+        "teacherOnlyScientificChecks": [
+          "Verify the entire original printed Comprehensive 8.4 p.152 and all four source subparts in actual order (a) isothermal, (b) isobaric, (c) adiabatic, (d) isochoric.",
+          "The NBF chapter pp.136–140 presents a DIFFERENT teaching sequence: isothermal, adiabatic, isochoric, isobaric. Do not reorder the original EXERCISE to match that presentation.",
+          "Define system and sign convention before First Law: ΔU=Q_in−W_by when net work done by system is positive. Keep the same convention across each of the four explanations.",
+          "Isothermal describes fixed system temperature; for a fixed amount of ideal gas, internal energy depends only on temperature and ΔU=0. For general real fluids do not universalize ideal-gas ΔU=0.",
+          "Isobaric describes constant pressure, with W_by=PΔV only for the appropriately idealized quasistatic uniform-pressure simple-compressible boundary process. Expansion vs compression sets sign.",
+          "Adiabatic is Q_boundary=0. It can be slow or rapid depending on insulation and thermal-timescale conditions, and can be irreversible; do not equate it with isentropic.",
+          "Isochoric describes fixed volume and therefore zero pressure–volume boundary work for that boundary. Other work modes or energy transfers can remain possible.",
+          "Printed P-11-C-08 is Summative Knowledge+Understanding+Application First Law; original observed Understanding but the exact original four-part direct-scope SLO and cognitive fit remain unsigned."
+        ],
+        "modelEquations": [
+          "ΔU=Q_in−W_by (work by system positive)",
+          "Ideal-gas isothermal: ΔT=0 ⇒ ΔU=0 (fixed amount)",
+          "Quasistatic isobaric simple P–V: W_by=PΔV",
+          "Adiabatic: Q_boundary=0",
+          "Isochoric: ΔV=0 ⇒ W_by,P–V=0"
+        ],
+        "sourceCoveragePages": [
+          136,
+          137,
+          138,
+          139,
+          140
+        ],
+        "printedSubpartOrderMustRemain": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "teacherOriginalAnswerApproval": "PENDING",
+        "publisherOriginalQuestionNewlyInspected": false,
+        "publishedSourceAnswer": false
+      },
+      "qualifiedTeacherChoices": [
+        {
+          "choice": "RETAIN-ORIGINAL-UNSCORED",
+          "humanStatus": "PENDING",
+          "meaning": "Keep all original material intact for explicit unscored teaching, after qualified scientific review."
+        },
+        {
+          "choice": "CERTIFY-AUTHENTIC-DIRECT-SUMMATIVE",
+          "humanStatus": "PENDING",
+          "meaning": "Only cite genuinely applicable official printed SLO cognitive coverage with independent NBF source evidence and signed original-answer rubric."
+        },
+        {
+          "choice": "STRICT-SCORED-EXCLUDE",
+          "humanStatus": "PENDING",
+          "meaning": "If actual original Summative outcome directness or allowed cognitive level fails, do not use the source question in strict FBISE scored tests."
+        }
+      ],
+      "humanAcademicGates": {
+        "sourceOriginalStemSubpartsDiagramConfirmed": "PENDING",
+        "independentScienceAssumptionsAndSigns": "PENDING",
+        "originalDirectAuthenticPrintedSummativeScope": "PENDING",
+        "originalObservedVsPrintedCognitiveLevel": "PENDING",
+        "qualifiedTeacherOriginalAnswerRubricDisposition": "PENDING",
+        "teacherName": null,
+        "teacherDate": null,
+        "sourceNbfPageProof": null,
+        "officialFullPrintedFrameworkEvidence": null,
+        "signedOriginalAnswerAndMarks": null,
+        "independentOwnerScoredStudentRelease": "HOLD"
+      },
+      "scoredStudentHolds": {
+        "originalPublisherTextEdited": false,
+        "originalRequiredSubpartOrFigureDropped": false,
+        "originalCorrectAnswerOrMarkingApproved": false,
+        "originalOfficialSloAndCognitiveTeacherCertified": false,
+        "originalSourceItemIncludedInTestBuilder": false,
+        "ownerPermission": "HOLD"
+      }
+    },
+    {
+      "id": "comprehensive:8.5",
+      "publisherOriginalExerciseNumber": "8.5",
+      "publisherOriginalCategory": "comprehensive",
+      "originalPrintedPages": [
+        152
+      ],
+      "sourceReviewFile": "quality/unit08/unit08-v244-comprehensive05-07-review-no-answers.json",
+      "sourceOriginalTopic": "heat engine",
+      "teacherQueue": "P1-SUMMATIVE-SLO-AND-COGNITIVE",
+      "sourceStatus": {
+        "priorPublisherStemStatus": "NO-NEW-STEM-DEFECT-IDENTIFIED",
+        "originalPublisherStemRepairOrExclusionRequired": false,
+        "compulsoryTeacherQualifiedScienceReview": true,
+        "compulsoryDirectSummativeOrCognitiveReview": true,
+        "presentationCompletenessRequirement": null,
+        "priorSourceReason": "Original textbook pp.140–141 explains Figure 8.14 and writes W=Q1−Q2. A teacher answer must label heat input and heat rejected as positive magnitudes and must not treat W as the net result for any arbitrary noncyclic step, where ΔU may be nonzero. The source's 'every heat engine must have three parts' is a useful idealised schematic; a modern open-system internal-combustion engine should not be represented as literally identical to a closed working-fluid Carnot loop. The claimed historical priority of Carnot as 'first heat engine' is outside the requested physics mechanism and should not be repeated as independently verified history.",
+        "originalSourceFlags": [],
+        "originalNbfPageVisuallyReopenedInV279": false,
+        "originalExerciseTextAndOriginalAnswersNotTranscribed": true,
+        "actualOriginalStemAndFigureTeacherProof": "PENDING"
+      },
+      "officialPrintedCandidate": {
+        "authenticCode": "P-11-C-13",
+        "authenticDescription": "Operating principle of heat engine",
+        "officialAssessment": "Summative",
+        "officialPrintedCognitive": "Knowledge",
+        "officialFrameworkPrintedPage": 13,
+        "originalObservedCognitive": "Understanding",
+        "priorDirectSummativeFit": "PROVISIONAL-CANDIDATE",
+        "directOriginalQuestionFitHumanApproved": false,
+        "cognitiveLevelCompatibilityHumanApproved": false,
+        "isAuthoritativePrintedCandidateButNotApprovedOriginalItemMapping": true,
+        "originalScoredRelease": "HOLD"
+      },
+      "secondaryPrintedOutcomeForContext": null,
+      "conditionalAcademicScience": {
+        "teacherOnlyScientificChecks": [
+          "Verify the complete original NBF p.152 Comprehensive 8.5 stem and explanatory source pp.140–141, including the exact figure label Figure 8.14; do not reproduce an unreviewed publisher figure.",
+          "For the ideal schematic cyclic heat engine, identify hot reservoir (TH), a working substance, and cold reservoir (TC) with TH>TC>0 on the kelvin scale.",
+          "Define positive magnitudes Q_H for cycle heat absorbed from hot reservoir and Q_C for cycle heat rejected to cold reservoir; distinguish the signed heat flow INTO the working fluid on each thermal leg.",
+          "For a full cycle returning to the same thermodynamic state, ΔU_cycle=0 and net W_by=Q_H−Q_C. Do not assert W=Q_H−Q_C for an arbitrary noncyclic step with nonzero ΔU.",
+          "For Q_H>0, efficiency η=W_by/Q_H=1−Q_C/Q_H, interpreted as thermal cycle efficiency; do not quietly impose η=1−TC/TH unless the engine is a reversible Carnot engine.",
+          "The textbook source Figure 8.14 is a helpful idealized closed-cycle device schematic, not a literal complete depiction of every practical open-system internal combustion engine.",
+          "Do not repeat unverified historical claims such as naming a particular figure the first-ever heat engine; original exercise assesses a mechanism, not independent history.",
+          "Official P-11-C-13 is printed Summative KNOWLEDGE: operating principle of heat engine. The original comprehensive 'explain working' observed UNDERSTANDING, so do not silently upgrade the code or claim cognitive parity.",
+          "A qualified teacher must inspect original source wording, diagram references, assumptions, strict Summative directness, and genuinely permissible cognitive demand, then separately sign any original answer and rubric."
+        ],
+        "modelEquations": [
+          "Full cyclic working fluid: ΔU_cycle=0",
+          "Net work by engine W_by=Q_H−Q_C (Q magnitudes positive)",
+          "Thermal efficiency η=W_by/Q_H=1−Q_C/Q_H, Q_H>0",
+          "Reversible Carnot special limit η_Carnot=1−T_C/T_H only under Carnot conditions"
+        ],
+        "sourceCoveragePages": [
+          140,
+          141
+        ],
+        "noteOnFigure": "Source Figure 8.14 is publisher content; original art is NOT copied here. Human must verify full caption and labels before any diagram use.",
+        "teacherOriginalAnswerApproval": "PENDING",
+        "publisherOriginalQuestionNewlyInspected": false,
+        "publishedSourceAnswer": false
+      },
+      "qualifiedTeacherChoices": [
+        {
+          "choice": "RETAIN-ORIGINAL-UNSCORED",
+          "humanStatus": "PENDING",
+          "meaning": "Keep all original material intact for explicit unscored teaching, after qualified scientific review."
+        },
+        {
+          "choice": "CERTIFY-AUTHENTIC-DIRECT-SUMMATIVE",
+          "humanStatus": "PENDING",
+          "meaning": "Only cite genuinely applicable official printed SLO cognitive coverage with independent NBF source evidence and signed original-answer rubric."
+        },
+        {
+          "choice": "STRICT-SCORED-EXCLUDE",
+          "humanStatus": "PENDING",
+          "meaning": "If actual original Summative outcome directness or allowed cognitive level fails, do not use the source question in strict FBISE scored tests."
+        }
+      ],
+      "humanAcademicGates": {
+        "sourceOriginalStemSubpartsDiagramConfirmed": "PENDING",
+        "independentScienceAssumptionsAndSigns": "PENDING",
+        "originalDirectAuthenticPrintedSummativeScope": "PENDING",
+        "originalObservedVsPrintedCognitiveLevel": "PENDING",
+        "qualifiedTeacherOriginalAnswerRubricDisposition": "PENDING",
+        "teacherName": null,
+        "teacherDate": null,
+        "sourceNbfPageProof": null,
+        "officialFullPrintedFrameworkEvidence": null,
+        "signedOriginalAnswerAndMarks": null,
+        "independentOwnerScoredStudentRelease": "HOLD"
+      },
+      "scoredStudentHolds": {
+        "originalPublisherTextEdited": false,
+        "originalRequiredSubpartOrFigureDropped": false,
+        "originalCorrectAnswerOrMarkingApproved": false,
+        "originalOfficialSloAndCognitiveTeacherCertified": false,
+        "originalSourceItemIncludedInTestBuilder": false,
+        "ownerPermission": "HOLD"
+      }
+    }
+  ],
+  "unsignedReviewWorksheet": "quality/unit08/unit08-v279-two-p1-comp84-85-human-original-slo-review.csv",
+  "protections": {
+    "all50Unit8OriginalExercisesStrictScoredHeld": true,
+    "originalQuestionSourceStemsAndNumberingUnmodified": true,
+    "comp84FourOriginalSubpartsInSourceOrder": true,
+    "comp84IsothermalDeltaUScopedToIdealGas": true,
+    "comp85NoUniversalNoncyclicHeatEngineWorkIdentity": true,
+    "comp85PrintedKnowledgeVsObservedUnderstandingPreserved": true,
+    "originalQuestionsNotPublishedInStudentBuilder": true,
+    "noOriginalTeacherApprovedQuestionAnswersOrRubrics": true,
+    "tenOriginalP0SourceHoldsPreserved": true,
+    "fourteenIndependentCandidateAlternativesUnapproved": true,
+    "noSidebarPublicLearningUiOrFirebaseAuthScoresModified": true,
+    "unit7and8PortalStatus": "planned",
+    "unit7and8AssessmentStatus": "not-published",
+    "unit7and8ScoredOriginalQuestionBankCount": 0,
+    "pinnedPublicGrade11Unit1to6MCQs": 2250,
+    "originalPortalLearningResources": 59,
+    "ownerOriginalScoredStudentRelease": "HOLD"
+  }
+}
