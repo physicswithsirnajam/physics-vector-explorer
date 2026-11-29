@@ -1,0 +1,45 @@
+name: Grade XI V305 Unit7 Actual Mixed Test Builder Offline Smoke No Release
+on:
+  pull_request:
+    paths:
+      - "scripts/grade11_unit07_v305_mixed_bank_offline_smoke.cjs"
+      - "scripts/test_grade11_v305_offline_mixed_bank_hold.cjs"
+      - "quality/unit07/unit07-v305-mixed-test-builder-preflight-no-release.md"
+      - ".github/workflows/validate-grade11-v305-unit07-mixed-smoke.yml"
+      - "question-bank/grade-11/unit-07-v303-first30-staged-review.json"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/grade11_unit07_v305_mixed_bank_offline_smoke.cjs"
+      - "scripts/test_grade11_v305_offline_mixed_bank_hold.cjs"
+      - "quality/unit07/unit07-v305-mixed-test-builder-preflight-no-release.md"
+      - ".github/workflows/validate-grade11-v305-unit07-mixed-smoke.yml"
+      - "question-bank/grade-11/unit-07-v303-first30-staged-review.json"
+jobs:
+  unit7-real-mixed-source-smoke-no-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preserve V303 unreleased source review boundary
+        run: node scripts/test_grade11_v303_unit07_first30_staged_mcq_source_review.cjs
+      - name: Validate V305 executable source-mixed smoke scripts
+        run: |
+          node --check scripts/grade11_unit07_v305_mixed_bank_offline_smoke.cjs
+          node --check scripts/test_grade11_v305_offline_mixed_bank_hold.cjs
+      - name: Load genuine Units 1-6 central adapter and simulate Unit 7 and mixed selections
+        run: node scripts/grade11_unit07_v305_mixed_bank_offline_smoke.cjs --output "$RUNNER_TEMP/unit07-v305-mixed-smoke.json"
+      - name: Assert all 11 sampling cases and zero student or school release
+        run: node scripts/test_grade11_v305_offline_mixed_bank_hold.cjs "$RUNNER_TEMP/unit07-v305-mixed-smoke.json"
+      - name: Upload real-unit source-mixing diagnostic report without answer keys
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v305-unit7-mixed-builder-no-release-smoke
+          path: ${{ runner.temp }}/unit07-v305-mixed-smoke.json
+          if-no-files-found: error
+          retention-days: 30
