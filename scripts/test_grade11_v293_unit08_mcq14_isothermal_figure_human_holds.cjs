@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+'use strict';
+// V293 human review preparation, NOT student publication, no signed answer key or diagram approval.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'),j=p=>JSON.parse(read(p));
+const p=j('quality/unit08/unit08-v293-mcq14-source-ideal-gas-figure-v254-human-review-holds.json'),r=j('quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json'),audit=j('quality/unit08/unit08-v239-end-mcq13-18-review-no-keys.json'),v254=j('quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json');
+const v258=j('quality/unit08/unit08-v258-pv-diagram-geometry-accessibility-review.json'),v288=j('quality/unit08/unit08-v288-original-mcq14-15-v254-source-alternative-review-holds.json'),v291=j('quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json'),v292=j('quality/unit08/unit08-v292-mcq12-mcq15-five-lane-evidence-triage-no-approved-keys.json'),fw=j('quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json');
+const bank=j('question-bank/manifest.json'),catalog=j('portal/learning-catalog.json');
+const orig=r.items.find(x=>x.id==='mcq:14'),candidate=v254.candidates.find(x=>x.candidateId==='U08-V254-ISOTHERMAL-IDEAL-GAS-FIRST-LAW-01');
+const official=code=>fw.officialFramework.slos.find(x=>x.printedCode===code);
+assert.equal(p.schema,'psn-grade11-unit08-v293-mcq14-source-v254-ideal-gas-isothermal-figure-science-a11y-unsigned');
+assert.equal(p.version,'V293');
+assert.equal(p.provenance.originalNbfPdfSha256,fw.originalTextbook.sha256);
+for(const k of ['originalNbfP151NewlyOpenedHere','officialFrameworkPdfNewlyOpenedHere','teacherSvgHumanVisualReviewPerformedHere','teacherMobileBrowserOrScreenReaderTestsPerformedHere','noOriginalQuestionTextImagesOrApprovedKeysCommitted'])assert.equal(p.provenance[k],k==='noOriginalQuestionTextImagesOrApprovedKeysCommitted');
+assert.equal(r.items.length,50);assert.equal(v292.previousFullChapter.originals,50);
+assert.equal(p.progress.unit08SourceOriginals,50);
+assert.equal(p.progress.originalP0SourceHeld,10);
+assert.equal(p.progress.independentlyAuthoredAlternativeDrafts,14);
+assert.deepEqual([p.progress.originalCasesInThisReview,p.progress.candidateCasesInThisReview,p.progress.originalGateRows,p.progress.candidateGateRows,p.progress.additionalHumanFigureChecks,p.progress.totalReviewRows,p.progress.academicHumanTasksPending,p.progress.ownerReleaseHeld],[1,1,7,7,12,26,24,2]);
+for(const k of ['qualifiedTeacherItemKeyApprovals','qualifiedSecondReviewerSignoffs','authenticatedItemLevelSummativeCognitiveTeacherDecisions','ownerScoredReleases'])assert.equal(p.progress[k],0);
+assert.ok(orig&&candidate);
+assert.equal(orig.priority,'P0-ORIGINAL-SOURCE-HOLD');
+assert.equal(orig.originalNumber,'14');
+assert.deepEqual(orig.printedNbfPages,[151]);
+assert.equal(orig.sourceIntegrity.sourceRepairOrExclusionMandatory,true);
+assert.equal(audit.items.find(x=>x.sourceNumber==='14').reason,orig.sourceIntegrity.existingSourceReason);
+assert.equal(p.sourceOriginal.sourceId,orig.id);
+assert.equal(p.sourceOriginal.page,undefined);
+assert.equal(p.sourceOriginal.sourcePage,151);
+assert.equal(p.sourceOriginal.publisherSourceUnmodified,true);
+assert.equal(p.sourceOriginal.publisherDiagramNotCopied,true);
+assert.equal(p.sourceOriginal.publisherPageNotNewlyVisuallyReopenedInV293,true);
+assert.equal(p.sourceOriginal.originalFigureRequired,true);
+assert.equal(p.sourceOriginal.arbitraryRealSubstanceIsothermalDeltaUZeroNotGuaranteed,true);
+assert.equal(p.sourceOriginal.preservedOriginalAssessmentConcern,orig.sourceIntegrity.existingSourceReason);
+assert.equal(p.sourceOriginal.sourceAsPrintedScored,'BLOCKED');
+assert.equal(p.sourceOriginal.humanOriginalCorrectOption,null);
+assert.equal(p.sourceOriginal.sourceDispositionSigned,null);
+assert.equal(p.sourceOriginal.ownerScoredRelease,'HOLD');
+assert.equal(p.sourceOriginal.studentScored,false);
+const ownOfficial=p.sourceOriginal.officialProvisional;
+assert.equal(ownOfficial.printedCode,'P-11-C-12');
+assert.equal(ownOfficial.assessment,official('P-11-C-12').assessment);
+assert.equal(ownOfficial.cognitive,official('P-11-C-12').cognitive);
+assert.equal(ownOfficial.frameworkPage,official('P-11-C-12').frameworkPdfPage);
+assert.equal(ownOfficial.directItemTeacherCertified,false);
+assert.equal(p.sourceOriginal.gateStates.length,7);
+assert.deepEqual(p.sourceOriginal.gateStates.map(x=>x.gateId),v291.originalCases.find(x=>x.id==='mcq:14').gateStates.map(x=>x.gateId));
+assert.deepEqual(p.sourceOriginal.gateStates.map(x=>x.status),['PENDING','PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+for(const x of p.sourceOriginal.gateStates){assert.ok(x.caseSpecificPrompt.length>70);for(const key of ['sourceEvidenceReference','qualifiedTeacherReviewReference','independentReviewerReference','actualOfficialFullSloProofReference','ownerAuthorizationReference'])assert.equal(x[key],null);}
+const c=p.separateCandidate;
+assert.equal(c.candidateId,candidate.candidateId);
+assert.equal(c.linkedPublisherOriginalId,'mcq:14');
+assert.equal(c.priorIndependentCandidateJson,'quality/unit08/unit08-v254-two-independent-isothermal-and-state-mcq-candidates-no-keys.json');
+assert.equal(c.independentSvgPath,candidate.originalIndependentDiagram.path);
+assert.equal(c.independentSvgPath,'quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg');
+assert.equal(c.independentPreviewHtmlTemplate,'quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template');
+assert.equal(c.originalPublisherImageNeverCopied,true);
+assert.equal(c.publisherOriginalStemAndOptionsNotRewritten,true);
+assert.equal(c.svgEditedInV293,false);
+assert.equal(c.teacherOnlyPriorSvgSourcePreserved,true);
+const rawSvg=read('quality/unit08/figures/unit08-v254-independent-ideal-gas-isothermal-pv-review.svg'),rawHtml=read('quality/unit08/unit08-v258-pv-diagram-teacher-preview.html.template');
+const gitBlobSha=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s,'utf8')+'\\0').update(s).digest('hex');
+assert.equal(gitBlobSha(rawSvg),c.independentSvgGitBlobSha1,'Exact unmodified independent V254 SVG blob hash');
+assert.equal(gitBlobSha(rawHtml),c.independentPreviewHtmlGitBlobSha1,'Exact unmodified accessible V258 teacher preview blob hash');
+assert.match(rawSvg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">/);
+assert.match(rawSvg,/<title id="title">/);assert.match(rawSvg,/<desc id="desc">/);
+assert.match(rawSvg,/P \(Pa\)/);assert.match(rawSvg,/V \(m³\)/);
+assert.ok(rawSvg.includes('A: V = 1.0 m³; P = 400 kPa'));
+assert.ok(rawSvg.includes('B: V = 2.0 m³; P = 200 kPa'));
+assert.match(rawSvg,/M130 460 H860/);assert.match(rawSvg,/M130 460 V110/);
+assert.match(rawSvg,/marker-end="url\(#motion\)"/);
+assert.match(rawSvg,/M 530 272\.50 L 580 293\.33/);
+assert.match(rawSvg,/T = constant \(ideal gas\)/);
+assert.match(rawSvg,/PV = constant/);
+assert.ok(!/<script\b|<foreignObject\b|<image[^>]*href="http/i.test(rawSvg));
+const g=c.physics.svgGeometry;const pGas=c.physics;
+assert.deepEqual(g.viewBox,[0,0,960,600]);
+assert.deepEqual(g.axisOriginPx,{x:130,y:460});
+assert.deepEqual(g.aPx,{x:380,y:160});assert.deepEqual(g.bPx,{x:630,y:310});
+assert.equal(g.widthPx,960);assert.equal(g.heightPx,600);
+assert.equal(g.xPxPerCubicMetre,250);
+assert.equal(g.svgYAxisDeltaPxFor200000Pa,150);
+assert.equal(g.direction,'A_TO_B_RIGHTWARD_EXPANSION');
+assert.deepEqual(g.arrowStartPx,{x:530,y:272.5});assert.deepEqual(g.arrowEndPx,{x:580,y:293.33});
+assert.deepEqual(pGas.initial,{volumeM3:1,pressurePa:400000});
+assert.deepEqual(pGas.final,{volumeM3:2,pressurePa:200000});
+assert.equal(pGas.initial.pressurePa*pGas.initial.volumeM3,400000);
+assert.equal(pGas.final.pressurePa*pGas.final.volumeM3,400000);
+assert.equal(pGas.isothermalPvPaM3,400000);
+assert.equal(pGas.deltaInternalEnergyJ,0);
+assert.equal(pGas.heatIntoGasEqualsPositiveWorkBy,true);
+assert.equal(pGas.firstLaw,'ΔU=Q−W_by');
+assert.ok(Math.abs(pGas.workByGasJ-400000*Math.log(2))<0.00001);
+assert.equal(pGas.workByGasJ,candidate.physics.conditionalWorkJoules);
+assert.equal(g.samples.length,11);
+const sourcePath=rawSvg.match(/<path d="(M380\.00 160\.00[^"]+)" fill="none" stroke="#1e6285"/);
+assert.ok(sourcePath);
+const rawSamples=[...sourcePath[1].matchAll(/[ML]([0-9.]+) ([0-9.]+)/g)].map(a=>({x:Number(a[1]),y:Number(a[2])}));
+assert.equal(rawSamples.length,11);
+let maxError=0;
+for(let i=0;i<rawSamples.length;i++){
+const rs=rawSamples[i],s=g.samples[i],v=(rs.x-130)/250,pressure=(460-rs.y)*200000/150;
+const residual=Math.abs(v*pressure-400000);
+maxError=Math.max(maxError,residual);
+assert.equal(s.sample,i);
+assert.equal(rs.x,s.svgX);assert.equal(rs.y,s.svgY);
+assert.ok(Math.abs(s.volumeM3-v)<0.00001);
+assert.ok(Math.abs(s.inferredPressurePa-pressure)<0.0001);
+assert.ok(Math.abs(s.pvPaM3-v*pressure)<0.0001);
+assert.ok(Math.abs(s.absPvErrorPaM3-residual)<0.0001);
+if(i>0){assert.ok(s.svgX>g.samples[i-1].svgX);assert.ok(s.svgY>g.samples[i-1].svgY);}
+assert.ok(residual<20,'isothermal source curve point should follow PV constant to raster rounding');
+}
+assert.ok(Math.abs(g.maxPvProductAbsoluteErrorPaM3-maxError)<0.0001);
+assert.equal(c.accessibility.nativeImageWidthPx,960);
+assert.deepEqual(c.accessibility.mobileWidthPx,[360,390]);
+assert.equal(c.accessibility.projectorWidthPx,1280);
+assert.equal(c.accessibility.sourceMinAnnotationFontPx,14);
+assert.equal(c.accessibility.wholeSvgShrinkMinFontAt360Px,5.25);
+assert.equal(c.accessibility.wholeSvgShrinkMinFontAt390Px,5.6875);
+assert.equal(c.accessibility.wholeSvgShrinkReadable,false);
+for(const k of ['teacherPreviewHasFocusableHorizontalPan','previewHasAccessibleEndpointDataTable','svgHasTitleAndDesc'])assert.equal(c.accessibility[k],true);
+for(const k of ['svgBrowserScreenReaderValidated','svgHumanVisualApproved'])assert.equal(c.accessibility[k],false);
+assert.ok(Math.abs(c.accessibility.estimatedGoldMarkerContrastWhite-3.143)<0.1);
+for(const tag of ['id="mcq14"','class="diagram-scroll"','tabindex="0"','role="region"','caption>Isothermal endpoints of one fixed ideal-gas sample','<th scope="row">A</th>','<th scope="row">B</th>','400,000 Pa·m³','V254','960'])assert.ok(rawHtml.includes(tag),'V258 teacher preview missing '+tag);
+assert.equal(c.provisionalOfficial.primaryCode,'P-11-C-08');
+assert.equal(c.provisionalOfficial.printedAssessment,official('P-11-C-08').assessment);
+assert.equal(c.provisionalOfficial.printedCognitive,official('P-11-C-08').cognitive);
+assert.equal(c.provisionalOfficial.secondaryGraphCode,'P-11-C-10');
+assert.equal(c.provisionalOfficial.secondaryPrintedCognitive,official('P-11-C-10').cognitive);
+assert.equal(c.provisionalOfficial.observedCandidateDemand,'Application');
+assert.equal(c.provisionalOfficial.itemLevelTeacherCertified,false);
+for(const key of ['candidateApprovedCorrectOption','teacherSolutionSigned','independentSecondScienceAndVisualReviewSigned'])assert.equal(c[key],key==='candidateApprovedCorrectOption'?null:false);
+assert.equal(c.ownerScoredRelease,'HOLD');assert.equal(c.studentScored,false);
+assert.deepEqual(c.gateStates.map(x=>x.gateId),v291.candidateCases.find(x=>x.candidateId===c.candidateId).gateStates.map(x=>x.gateId));
+assert.deepEqual(c.gateStates.map(x=>x.status),['PENDING','PENDING','PENDING','PENDING','PENDING','PENDING','HOLD']);
+for(const x of c.gateStates){assert.ok(x.caseSpecificPrompt.length>70);for(const key of ['candidateProofReference','qualifiedTeacherReviewReference','independentReviewerReference','actualOfficialFullSloProofReference','ownerAuthorizationReference'])assert.equal(x[key],null);}
+assert.equal(p.humanFigureChecklist.length,12);
+assert.equal(new Set(p.humanFigureChecklist.map(x=>x.checkId)).size,12);
+for(const task of p.humanFigureChecklist){assert.equal(task.state,'PENDING-HUMAN');assert.ok(task.purpose.length>65);assert.equal(task.evidenceReference,null);assert.equal(task.qualifiedTeacherSignoff,null);}
+function parseCSV(str){let out=[],row=[],cell='',quoted=false;for(let i=0;i<str.length;i++){let ch=str[i];if(quoted){if(ch==='"'){if(str[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=ch;}else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell='';}else if(ch==='\n'){row.push(cell);out.push(row);row=[];cell='';}else if(ch!=='\r')cell+=ch;}if(row.length||cell){row.push(cell);out.push(row)}assert.equal(quoted,false);return out;}
+const rows=parseCSV(read('quality/unit08/unit08-v293-mcq14-source-candidate-figure-human-checks.csv'));assert.equal(rows.length,27);
+assert.deepEqual(rows[0],["lane","item_id","linked_publisher_original_id","book_page","gate_order","evidence_gate","case_specific_science_accessibility_review_prompt","initial_status","private_source_or_svg_evidence_reference","qualified_physics_teacher_signed_ruling","independent_second_human_review","full_official_direct_summative_slo_evidence","signed_answer_or_figure_accessibility_review","owner_scored_release_evidence"]);
+assert.equal(rows.slice(1).filter(x=>x[7]==='PENDING').length,12);
+assert.equal(rows.slice(1).filter(x=>x[7]==='PENDING-HUMAN').length,12);
+assert.equal(rows.slice(1).filter(x=>x[7]==='HOLD').length,2);
+for(let i=0;i<26;i++){
+const x=rows[i+1];assert.equal(x.length,14);assert.equal(x[3],'151');
+assert.deepEqual(x.slice(8),['','','','','','']);
+if(i<7){const g=p.sourceOriginal.gateStates[i];assert.equal(x[1],'mcq:14');assert.equal(x[5],g.gateId);assert.equal(x[6],g.caseSpecificPrompt);assert.equal(x[7],g.status);}
+else if(i<14){const g=p.separateCandidate.gateStates[i-7];assert.equal(x[1],c.candidateId);assert.equal(x[5],g.gateId);assert.equal(x[6],g.caseSpecificPrompt);assert.equal(x[7],g.status);}
+else{const a=p.humanFigureChecklist[i-14];assert.equal(x[5],a.checkId);assert.equal(x[6],a.purpose);assert.equal(x[7],'PENDING-HUMAN');}
+}
+for(const [k,v] of Object.entries(p.protection))if(typeof v==='boolean')assert.equal(v,true,k);
+assert.equal(p.protection.ownerOriginalAndCandidateScoredRelease,'HOLD');
+assert.equal(p.protection.grade11Units7And8Status,'planned');
+assert.equal(p.protection.grade11Units7And8Assessment,'not-published');
+assert.equal(p.protection.grade11Units7And8ScoredItems,0);
+assert.equal(p.protection.existingPinnedUnits1to6Mcqs,2250);
+assert.equal(p.protection.existingLearningResources,59);
+assert.deepEqual(bank.grades.find(x=>x.grade===11).units.map(x=>x.liveMcqCount),[275,206,220,640,349,560]);
+assert.equal(catalog.resources.length,59);
+for(const n of [7,8]){const u=catalog.grades.find(x=>x.grade===11).units.find(x=>x.unit===n);assert.equal(u.status,'planned');assert.equal(u.assessmentStatus,'not-published');assert.equal(u.questionBankCount,0);assert.deepEqual(u.resourceIds,[]);}
+const guide=read('quality/unit08/unit08-v293-mcq14-isothermal-pv-physics-svg-accessibility-teacher-guide.md');
+for(const term of ['V293','MCQ14','p.151','277258','360','390','960','1280','3.14','5.25','5.69','P-11-C-08','P-11-C-10','P-11-C-12','26 human review rows','24 academic/visual pending','2 owner HOLD','V294','2,250','59'])assert.ok(guide.includes(term),'V293 guide missing '+term);
+console.log('V293 PASS: NBF MCQ14 source hold and independently authored V254 exact immutable SVG, 11 isotherm sample/axis/math checks, 26 unsigned human gates, 2250 MCQs/59 resources unchanged.');
