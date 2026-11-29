@@ -63,7 +63,7 @@ assert.ok(mutated(x=>x.rows[0].scopeRecommendation='student-exam').structuralErr
 assert.ok(mutated(x=>x.rows[0].cognitiveLevelProposal='certified-by-CI').structuralErrorCodes.includes('INVALID_COGNITIVE_PROPOSAL'));
 assert.ok(mutated(x=>x.rows[0].teacherNote={user:'bad-type'}).structuralErrorCodes.includes('INVALID_OR_OVERSIZED_REVIEW_FIELD'));
 assert.ok(mutated(x=>x.rows[0].teacherNote='x'.repeat(5001)).structuralErrorCodes.includes('INVALID_OR_OVERSIZED_REVIEW_FIELD'));
-assert.ok(mutated(x=>x.rows[0].teacherNote='x';x.rows[0].futureRole='admin').structuralErrorCodes.includes('UNRECOGNIZED_ROW_FIELD'));
+assert.ok(mutated(x=>{x.rows[0].teacherNote='x';x.rows[0].futureRole='admin';}).structuralErrorCodes.includes('UNRECOGNIZED_ROW_FIELD'));
 assert.ok(mutated(x=>x.schoolScoredReleaseAuthorized=true).structuralErrorCodes.includes('FORBIDDEN_APPROVAL_OR_RELEASE_CLAIM'));
 assert.ok(mutated(x=>x.independentScienceSignoffVerified=true).structuralErrorCodes.includes('FORBIDDEN_APPROVAL_OR_RELEASE_CLAIM'));
 assert.ok(mutated(x=>x.newStudentReleaseAuthorized=true).structuralErrorCodes.includes('FORBIDDEN_APPROVAL_OR_RELEASE_CLAIM'));
