@@ -123,14 +123,14 @@ async function browserCase(browser,base,width,entry){
    const link=future.locator('a[href*="unit-08-topic88-carnot-engine-v232.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic87-second-law-v231.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await link.click();
   }else if(entry==='quick'){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);
    const section=page.locator('#unit8-unscored-study-preview');
    assert.equal(await section.count(),1);
    assert.equal(await section.locator('a[href="'+target+'"]').count(),1);
-   assert.equal(await section.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await section.locator('a[href*="build-your-physics-test"]').count(),1);
    await section.locator('a[href="'+target+'"]').click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic88-carnot-engine-v232.html',{waitUntil:'domcontentloaded'})).status(),200);

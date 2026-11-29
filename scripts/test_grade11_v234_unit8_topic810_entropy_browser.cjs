@@ -121,7 +121,7 @@ async function browserCase(browser,base,width,entry){
    const section=page.locator('#unit8-unscored-study-preview');
    assert.equal(await section.count(),1);
    assert.equal(await section.locator('a[href="'+target+'"]').count(),1);
-   assert.equal(await section.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await section.locator('a[href*="build-your-physics-test"]').count(),1);
    await section.locator('a[href="'+target+'"]').click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic810-entropy-v234.html',{waitUntil:'domcontentloaded'})).status(),200);

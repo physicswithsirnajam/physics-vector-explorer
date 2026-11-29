@@ -126,7 +126,7 @@ async function browserCase(browser,base,width,entry){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);
    const block=page.locator('#unit8-unscored-study-preview');
    assert.equal(await block.count(),1);assert.equal(await block.locator('a[href="'+target+'"]').count(),1);
-   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),1);
    await block.locator('a[href="'+target+'"]').click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic89-refrigerator-v233.html',{waitUntil:'domcontentloaded'})).status(),200);

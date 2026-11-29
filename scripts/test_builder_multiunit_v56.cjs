@@ -162,9 +162,9 @@ async function actualBrowser(){
   await page.goto(base+'practice-engine/index.html?units=1%2C1&count=20',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
   assert.equal(await page.locator('#start').isVisible(),false,'duplicate unit requests fail closed');
-  await page.goto(base+'practice-engine/index.html?units=1%2C8&count=20',{waitUntil:'networkidle'});
+  await page.goto(base+'practice-engine/index.html?units=1%2C9&count=20',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
-  assert.equal(await page.locator('#start').isVisible(),false,'unavailable unit requests fail closed');
+  assert.equal(await page.locator('#start').isVisible(),false,'unit 9 still unavailable: invalid direct URLs fail closed');
 
   await page.goto(base+'build-your-physics-test.html?units=1,3,5',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
