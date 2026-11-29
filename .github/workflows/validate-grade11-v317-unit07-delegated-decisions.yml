@@ -1,0 +1,33 @@
+name: Grade XI V317 Unit 7 Owner-Delegated Keyless Decision Gate
+on:
+  pull_request:
+    paths:
+      - "quality/unit07/unit07-v317-owner-delegated-keyless-review-decisions.json"
+      - "quality/unit07/unit07-v317-owner-delegated-academic-handoff.md"
+      - "scripts/test_grade11_v317_unit7_delegated_decisions_no_release.cjs"
+      - ".github/workflows/validate-grade11-v317-unit07-delegated-decisions.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit07/unit07-v317-owner-delegated-keyless-review-decisions.json"
+      - "quality/unit07/unit07-v317-owner-delegated-academic-handoff.md"
+      - "scripts/test_grade11_v317_unit7_delegated_decisions_no_release.cjs"
+      - ".github/workflows/validate-grade11-v317-unit07-delegated-decisions.yml"
+jobs:
+  v317-keyless-delegated-review-no-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify delegated review decision integrity and student bank freeze
+        run: |
+          node --check scripts/test_grade11_v317_unit7_delegated_decisions_no_release.cjs
+          node scripts/test_grade11_v317_unit7_delegated_decisions_no_release.cjs
+          node scripts/test_grade11_v315_unit7_science_hold.cjs
+          node scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+          node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
