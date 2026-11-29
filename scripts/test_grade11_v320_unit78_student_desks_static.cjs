@@ -50,7 +50,7 @@ for(const u of [u7,u8]){
  assert.match(text,/href="\.\/unit78-learning-desk-v320\.css"/);
  assert.match(text,/data-school-scored-release="false"/);
  assert.equal((text.match(/class="topic-card"/g)||[]).length,u.unit===7?3:10);
- assert.equal((text.match(/#self-check"/g)||[]).length,u.unit===7?3:10);
+ assert.equal((text.match(/#self-check"/g)||[]).length,u.unit===7?1:10);
  assert.ok(text.includes('href="./simulations.html?unit='+u.unit+'"'));
  assert.ok(guide.includes('href="portal/'+landing+'"'),'Student guide missing learning desk');
  assert.ok(quick.includes('href="./'+landing+'"'),'Exam Quick Access missing learning desk');
@@ -58,8 +58,9 @@ for(const u of [u7,u8]){
    const filepath='portal/'+href.replace(/^\.\//,'');
    assert.ok(exists(filepath),'Original live lesson missing: '+filepath);
    assert.ok(text.includes('href="'+href+'"'),'Student learning desk missing '+href);
-   assert.ok(text.includes('href="'+href+'#self-check"'),'Topic must lead to real unscored self-check');
-   assert.ok(read(filepath).includes('id="self-check"'),'Old lesson has no expected self-check: '+filepath);
+   const checkId=u.unit===7&&/topic(?:72|73)/.test(href)?'check':'self-check';
+   assert.ok(text.includes('href="'+href+'#'+checkId+'"'),'Topic must lead to its actual unscored self-check');
+   assert.ok(read(filepath).includes('id="'+checkId+'"'),'Old lesson has no expected self-check: '+filepath);
  }
  assert.ok(nav.includes("if(studyOnly && unit.landingHref && unit.landingHref!==unit.learningPreviewHref)"),
   'New Learning Desk must not hide original 7.1 or 8.1 lesson in unit drawer');
@@ -76,7 +77,7 @@ assert.match(page7,/same applied load/);
 assert.ok(page7.includes('href="../build-your-physics-test.html?unit=7"'));
 assert.ok(!page8.includes('build-your-physics-test.html?unit=8'),'Unreleased Unit8 MCQs advertised');
 assert.match(page8,/original end-of-unit exercise answers/);
-assert.match(page8,/no published MCQ bank/i);
+assert.match(page8,/No Unit 8 MCQ Test Builder selection is enabled/i);
 const pairs=[
  ['81','unit-08-topic81-thermal-equilibrium-v225.html'],
  ['82','unit-08-topic82-kinetic-gases-work-v226.html'],
