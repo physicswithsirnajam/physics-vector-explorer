@@ -66,10 +66,12 @@ async function main(){
  assert.ok(builder.includes("Unit 7 now supplies 30 provisional standalone MCQs"));
  assert.ok(engine.includes("/^[1-7]$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"));
- assert.ok(engine.includes('if(v306Selected.includes("7"))'));
- assert.ok(engine.includes('await import("../portal/attempt-sync.js")'));
+ assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));
+ assert.ok(uploader.includes('if(v306ContainsUnit7){updateButton();return;}'));
  assert.ok(engine.includes('unit7SloAuditNote'));
  assert.ok(uploader.includes("if(![1,2].includes(payload.unit)||record.grade!==11)"));
+ assert.ok(uploader.includes('const v306ContainsUnit7='));
+ assert.ok(uploader.includes('if(v306ContainsUnit7||uploading||saved'));
  assert.ok(plannerJs.includes('const MAX_UNIT=7'));
  // Parse inline JS to detect syntax errors without executing browser globals.
  const scripts=[...builder.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
