@@ -54,9 +54,9 @@ function sourceIntegrity(){
  assert.equal((pageSource.match(/data-kind="lesson-preview"/g)||[]).length,1);
  const unit7Markup=pageSource.slice(pageSource.indexOf('id="unit-7"'));
  assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="preview"'),
-  'Unit7 first30 owner-authorized provisional practice must be visibly separate from the unreleased original exercise and formal bank');
+  'Unit7 provisional practice must be visibly separate from the unreleased original exercise and formal bank');
  for(const text of ['Three public topic studies','11-question set held','eight-question set held',
-  'five-problem set held','42 ungraded pilot MCQs (30 earlier + 12 reviewed)',
+  'five-problem set held','54 ungraded provisional MCQs (30 pilot + 12 V312 + 12 V318)',
   'not a complete independently certified','Teacher material','Source check pending',
   'Unit 6 remains a preview','560 provisional self-practice MCQs']){
   assert.ok(pageSource.includes(text),'Missing essential academic-status text '+text);
@@ -126,8 +126,8 @@ async function testView(browser,base,width,unitValue){
    const unit7Mcq=section.locator('[data-kind="mcq-practice"]');
    assert.equal(await unit7Mcq.getAttribute('data-state'),'preview',
     'Unit7 first30 owner-authorized ungraded pilot must be distinguished from original exercise holds');
-   assert.equal(await unit7Mcq.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Thirty provisional MCQs are now accessible for ungraded practice');
-   assert.ok((await unit7Mcq.innerText()).includes('42 ungraded pilot MCQs'));
+   assert.equal(await unit7Mcq.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Fifty-four provisional MCQs are now accessible for ungraded practice');
+   assert.ok((await unit7Mcq.innerText()).includes('54 ungraded provisional MCQs'));
    assert.equal(await section.locator('[data-kind="lesson-preview"] a').count(),3);
    assert.ok((await section.textContent()).includes('not yet approved for release'));
   }
@@ -145,7 +145,7 @@ async function testView(browser,base,width,unitValue){
    const future=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
    const a=future.locator('a[href*="textbook-exercise-status-v216.html?unit=7"]');
    assert.equal(await a.count(),1,'Unit7 original NBF exercise status remains available from its live learning menu');
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Unit7 first30 ungraded pilot link');
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Unit7 54 ungraded practice link');
   }
   assert.equal(await page.locator('.psn-drawer-quick a[href*="textbook-exercise-status-v216.html"]').count(),1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-
