@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* V216: source-bounded Units 1–7 exercise/assignment status guide.
+/* V216/V321: source-bounded Units 1–8 exercise/assignment status guide.
  * Tests navigation and source-labelled availability, NOT teacher signoff
  * or permission to reproduce original NBF end-of-unit question sets.
  */
@@ -23,7 +23,10 @@ function sourceIntegrity(){
  assert.equal(cat.resources.length,59,'Immutable 59-resource public catalog');
  assert.deepEqual(manifest.grades.find(g=>g.grade===11).units.map(x=>x.liveMcqCount),
   [275,206,220,640,349,560],'Unchanged 2250 currently pinned MCQ source identities');
- assert.deepEqual(units.slice(0,7).map(x=>x.unit),[1,2,3,4,5,6,7]);
+ assert.deepEqual(units.slice(0,8).map(x=>x.unit),[1,2,3,4,5,6,7,8]);
+ assert.equal(units[7].questionBankCount,0);
+ assert.equal(units[7].assessmentStatus,'not-published');
+ assert.equal(units[7].simulationCount,4);
  assert.equal(units[5].status,'planned');
  assert.equal(units[5].assessmentStatus,'not-published');
  assert.equal(units[5].partialTestBuilderMcqCount,560);
@@ -34,25 +37,26 @@ function sourceIntegrity(){
  assert.equal(v103.entries.filter(x=>x.unit===5||x.unit===6||x.unit===7).length,0);
  assert.equal(v104.records.filter(x=>x.unit>=3).length,0);
  assert.equal(v108.entries.length,7);
- for(let u=1;u<=7;u++){
+ for(let u=1;u<=8;u++){
   assert.equal(pageSource.split('id="unit-'+u+'" data-unit="'+u+'"').length-1,1,
-   'Every unit 1-7 must have exactly one source-status panel');
+   'Every unit 1–8 must have exactly one source-status panel');
   assert.equal(pageSource.split('value="'+u+'">Unit '+u+' —').length-1,1,
    'Every unit has an explicit selector option');
   assert.ok(nav.includes('textbook-exercise-status-v216.html'));
   assert.ok(pageSource.includes('grade-11')===false||pageSource.includes('GRADE XI'));
  }
- assert.equal((pageSource.match(/data-kind="end-mcq"/g)||[]).length,7);
+ assert.equal((pageSource.match(/data-kind="end-mcq"/g)||[]).length,8);
  for(const kind of kinds){
-  assert.equal((pageSource.match(new RegExp('data-kind="'+kind+'"','g'))||[]).length,7,
+  assert.equal((pageSource.match(new RegExp('data-kind="'+kind+'"','g'))||[]).length,8,
    kind+' must be separately visible for each unit');
  }
  for(const kind of ['end-mcq','end-short','end-extended','end-numericals']){
-  assert.equal((pageSource.match(new RegExp('data-kind="'+kind+'" data-state="pending"','g'))||[]).length,7,
+  assert.equal((pageSource.match(new RegExp('data-kind="'+kind+'" data-state="pending"','g'))||[]).length,8,
    'Original NBF end-of-unit section cannot be marked published before academic approval');
  }
- assert.equal((pageSource.match(/data-kind="lesson-preview"/g)||[]).length,1);
- const unit7Markup=pageSource.slice(pageSource.indexOf('id="unit-7"'));
+ assert.equal((pageSource.match(/data-kind="lesson-preview"/g)||[]).length,2);
+ const unit7Markup=pageSource.slice(pageSource.indexOf('id="unit-7"'),pageSource.indexOf('id="unit-8"'));
+ const unit8Markup=pageSource.slice(pageSource.indexOf('id="unit-8"'));
  assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="preview"'),
   'Unit7 provisional practice must be visibly separate from the unreleased original exercise and formal bank');
  for(const text of ['Three public topic studies','11-question set held','eight-question set held',
@@ -65,7 +69,18 @@ function sourceIntegrity(){
   assert.ok(nav.includes("id:'v216-u'+unit.unit+'-exercise-status'"));
  }
  assert.ok(nav.includes('Unit 7 · Original textbook exercise and assignment status · No scored release'));
- assert.ok(nav.includes("unit.unit>=1 && unit.unit<=7"));
+ assert.ok(nav.includes("unit.unit>=1 && unit.unit<=8"));
+ assert.ok(unit8Markup.includes('data-kind="mcq-practice" data-state="pending"'),
+  'Unit8 must not be falsely marked as having a published MCQ bank');
+ for(const kind of kinds){
+  assert.equal((unit8Markup.match(new RegExp('data-kind="'+kind+'"','g'))||[]).length,1,
+   'Unit8 exercise category missing or duplicated: '+kind);
+ }
+ for(const count of ['18 original textbook MCQs','13 original short-response','10 original comprehensive','Nine textbook numericals','50 inventoried original questions','14 independently authored review alternatives']){
+  assert.ok(unit8Markup.includes(count),'Unit8 original-source hold evidence missing '+count);
+ }
+ assert.ok(!unit8Markup.includes('build-your-physics-test.html?unit=8'),
+  'Unit8 bank remains held; no practice link permitted');
  assert.ok(!pageSource.includes('FIREBASE_APPCHECK_DEBUG_TOKEN'));
  assert.ok(!pageSource.includes('initializeAppCheck'));
  assert.ok(!pageSource.includes('getFirestore'));
@@ -115,13 +130,20 @@ async function testView(browser,base,width,unitValue){
   assert.equal(result.status(),200);
   assert.equal(await page.locator('#unit-filter').inputValue(),unitValue);
   const visible=await page.locator('.unit-panel:visible').count();
-  assert.equal(visible,unitValue==='all'?7:1,'Unit filter selected correctly');
+  assert.equal(visible,unitValue==='all'?8:1,'Unit filter selected correctly');
   const section=page.locator('#unit-'+(unitValue==='all'?1:unitValue));
   assert.equal(await section.locator('.resource-row').count(),
-   unitValue==='7'?9:8);
+   unitValue==='7'||unitValue==='8'?9:8);
   assert.equal(await section.locator('[data-kind^="end-"][data-state="pending"]').count(),4);
   assert.ok((await section.textContent()).includes('Original end-of-unit MCQs'));
   assert.ok((await section.textContent()).includes('Original end-of-unit numerical problems'));
+  if(unitValue==='8'){
+   assert.equal(await section.locator('[data-kind="lesson-preview"] a').count(),2);
+   assert.equal(await section.locator('[data-kind="worked"] a').count(),6);
+   assert.equal(await section.locator('[data-kind="assignments"] a').count(),6);
+   assert.equal(await section.locator('[data-kind="mcq-practice"] a').count(),0);
+   assert.ok((await section.innerText()).includes('50 inventoried original questions'));
+  }
   if(unitValue==='7'){
    const unit7Mcq=section.locator('[data-kind="mcq-practice"]');
    assert.equal(await unit7Mcq.getAttribute('data-state'),'preview',
@@ -165,15 +187,17 @@ async function testView(browser,base,width,unitValue){
    await testView(browser,base,1280,'all'),
    await testView(browser,base,390,'1'),
    await testView(browser,base,320,'7'),
-   await testView(browser,base,390,'6')
+   await testView(browser,base,390,'6'),
+   await testView(browser,base,390,'8')
   ];
   fs.writeFileSync(path.join(out,'evidence.json'),JSON.stringify({
-   version:'V216',results,publicUnits:7,originalEndExerciseCategories:4,
+   version:'V321',results,publicUnits:8,originalEndExerciseCategories:4,
+   unit8OriginalHeld:50,unit8AlternativeDraftsHeld:14,unit8WorkedLinks:6,unit8AssignmentLinks:6,
    originalEndExerciseSectionsCertifiedComplete:0,
    adaptedPracticeAndTeacherResourcesSeparate:true,
    unit7ScoredQuestionBanksPublished:0,unchangedPublicMcqCount:2250
   },null,2)+'\n');
-  console.log('V216 PASS: seven clear unit exercise-status panels, 28 original end-of-unit source holds, per-unit menu links and unscored Unit7 preview on desktop/mobiles.');
+  console.log('V321 PASS: eight unit exercise-status panels and 32 original exercise-category source holds; Unit8 6+6 worked links and 50 original +14 authored items held, with mobile unit-filter and menu protections.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 })().catch(error=>{console.error('V216 FAILED:',error.stack||error);
  process.exitCode=1;try{server.close()}catch{}});
