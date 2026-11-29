@@ -1,0 +1,36 @@
+name: Grade XI V311 Unit7 Private Teacher Draft Integrity Gate
+on:
+  pull_request:
+    paths:
+      - "scripts/grade11_unit07_v311_validate_teacher_draft.cjs"
+      - "scripts/test_grade11_v311_teacher_draft_validation.cjs"
+      - "quality/unit07/unit07-v311-teacher-draft-intake-validation-guide.md"
+      - ".github/workflows/validate-grade11-v311-unit07-teacher-draft-intake.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/grade11_unit07_v311_validate_teacher_draft.cjs"
+      - "scripts/test_grade11_v311_teacher_draft_validation.cjs"
+      - ".github/workflows/validate-grade11-v311-unit07-teacher-draft-intake.yml"
+jobs:
+  safe-private-draft-validation-with-no-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax checks and earlier approval holds
+        run: |
+          node --check scripts/grade11_unit07_v311_validate_teacher_draft.cjs
+          node --check scripts/test_grade11_v311_teacher_draft_validation.cjs
+          node scripts/test_grade11_v308_unit7_next12_staging.cjs
+          node scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs
+          node scripts/test_grade11_v310_offline_teacher_packet.cjs
+      - name: Validate synthetic local drafts, malicious flags and original source fingerprints
+        run: node scripts/test_grade11_v311_teacher_draft_validation.cjs
+      - name: Confirm the existing public student bank has not been expanded
+        run: node scripts/test_grade11_v306_unit7_first30_public_builder.cjs
