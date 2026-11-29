@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "bankId": "XI-U07-V308-NEXT12-STAGED-TEACHER-QC",
+  "bankVersion": "v308-next12-owner-source-keys-provisional-no-release",
+  "grade": 11,
+  "unit": 7,
+  "status": "STAGED-NOT-PUBLISHED",
+  "publicSelfPractice": false,
+  "ownerPublicSelfPracticePermission": false,
+  "teacherIndependentScienceApproval": false,
+  "individualFbiseSloCognitiveApproval": false,
+  "studentAvailableMcqCount": 0,
+  "studentScoredReleaseCount": 0,
+  "publishedBaseline": {
+    "units1To6": 2250,
+    "unit7Pilot": 30,
+    "wholePortalPractice": 2280,
+    "unit8": 0
+  },
+  "sourceOriginals": {
+    "topicTotal": 240,
+    "existingPilot": 30,
+    "otherOriginalsStillUnreleased": 210,
+    "originalNbfExerciseQuestionsHeld": 34
+  },
+  "newCandidateCount": 12,
+  "stagedTopicCounts": {
+    "7.1": 4,
+    "7.2": 4,
+    "7.3": 4
+  },
+  "provenance": {
+    "sourceWordShaVerifiedOn": "2026-11-29",
+    "exactOriginalSourceFiles": [
+      {
+        "name": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "sha256": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58"
+      },
+      {
+        "name": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "sha256": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada"
+      },
+      {
+        "name": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "sha256": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279"
+      }
+    ],
+    "originalNbfUnit7VisualPagesVerified": [
+      113,
+      114,
+      118,
+      122,
+      123
+    ],
+    "sourceNotationCaution": "NBF printed Figure 7.14 places extension and force on inconsistent axes; correct work area is under FORCE as a function of EXTENSION. Never assume the published diagram's axes are correct.",
+    "all12SourceKeys": "Unmodified owner-original Word key letters and explanations; still pending independent qualified teacher signoff."
+  },
+  "guardrails": [
+    "No central practice adapter edit",
+    "No public bank manifest edit",
+    "No new student MCQs",
+    "No Firebase saves",
+    "No certified item SLO/cognitive classifications",
+    "Do not treat automated evidence as independent science teacher approval"
+  ],
+  "questions": [
+    {
+      "id": "XI-U07-T071-Q022",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 22,
+      "topic": "7.1",
+      "stem": "Why can a bulk polycrystalline sample be approximately isotropic?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each grain is necessarily amorphous"
+        },
+        {
+          "id": "B",
+          "text": "Every grain must be empty inside"
+        },
+        {
+          "id": "C",
+          "text": "All its bonds are broken"
+        },
+        {
+          "id": "D",
+          "text": "Its many differently oriented grains average directional properties"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Random grain orientations can average the directional differences of individual crystals.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "documentSha256": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+        "originalSourceNumber": 22,
+        "originalQcRowSha256": "4632066b3e8eff54029b85cebfdebb823f9e3364e64cb9c15b0905691c1e0dd3",
+        "firstPassQcFile": "quality/unit07/topic71-v154-80-source-bound-teacher-decision-queue.json",
+        "nbfPrintedPages": [
+          113
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T071-Q023",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 23,
+      "topic": "7.1",
+      "stem": "Which distinction best separates a single crystal from a polycrystalline solid?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A polycrystalline solid cannot have a fixed volume"
+        },
+        {
+          "id": "B",
+          "text": "Single crystals contain no particles"
+        },
+        {
+          "id": "C",
+          "text": "Single crystal has continuous order; polycrystalline solid has multiple grains"
+        },
+        {
+          "id": "D",
+          "text": "Only single crystals can be metallic"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "A single crystal extends its ordered structure through the specimen; polycrystals contain many grains.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "documentSha256": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+        "originalSourceNumber": 23,
+        "originalQcRowSha256": "2623a99a3a3c969f83e82638912f1364a295d180604a74f3128ff87d8fb99700",
+        "firstPassQcFile": "quality/unit07/topic71-v154-80-source-bound-teacher-decision-queue.json",
+        "nbfPrintedPages": [
+          113,
+          114
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T071-Q024",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 24,
+      "topic": "7.1",
+      "stem": "Why is glass classified as amorphous in this chapter?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Glass consists of a single perfectly aligned crystal"
+        },
+        {
+          "id": "B",
+          "text": "Its constituents do not form a regular long-range crystal lattice"
+        },
+        {
+          "id": "C",
+          "text": "Its structure contains only cubic unit cells"
+        },
+        {
+          "id": "D",
+          "text": "It is a gas at room temperature"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Glass lacks the periodic long-range order characteristic of crystalline solids.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "documentSha256": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+        "originalSourceNumber": 24,
+        "originalQcRowSha256": "fa8ae0ed737b3358e7f7ae7762a213e370e6b34f755f3f8750a365218acb9a8a",
+        "firstPassQcFile": "quality/unit07/topic71-v154-80-source-bound-teacher-decision-queue.json",
+        "nbfPrintedPages": [
+          114
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T071-Q025",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 25,
+      "topic": "7.1",
+      "stem": "Which description is consistent with short-range order in an amorphous solid?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No neighboring atoms interact"
+        },
+        {
+          "id": "B",
+          "text": "Nearby atoms may retain local organization without long-range periodic repetition"
+        },
+        {
+          "id": "C",
+          "text": "Every atom repeats identically in all directions forever"
+        },
+        {
+          "id": "D",
+          "text": "The entire solid is composed of one isolated molecule"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Amorphous structure can have local order despite lacking long-range periodicity.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "documentSha256": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+        "originalSourceNumber": 25,
+        "originalQcRowSha256": "27d9b15ebe860eca6b4788d6420db4230e6266295027ef01d28ca2383a7f5353",
+        "firstPassQcFile": "quality/unit07/topic71-v154-80-source-bound-teacher-decision-queue.json",
+        "nbfPrintedPages": [
+          114
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T072-Q016",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 16,
+      "topic": "7.2",
+      "stem": "Young’s modulus is most directly related to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "force multiplied by extension"
+        },
+        {
+          "id": "B",
+          "text": "longitudinal stress divided by longitudinal strain"
+        },
+        {
+          "id": "C",
+          "text": "volume stress divided by volume strain"
+        },
+        {
+          "id": "D",
+          "text": "shear stress divided by shear strain"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Young’s modulus Y = (F/A)/(ΔL/L).",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "originalSourceNumber": 16,
+        "originalQcRowSha256": "aa3e0c677dba50c83f4fedbdccd846fe98fcfeb0dc867e2223e32e27bebd09a8",
+        "firstPassQcFile": "quality/unit07/topic72-v168-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          118
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T072-Q022",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 22,
+      "topic": "7.2",
+      "stem": "If a rod has a fixed extension ΔL, doubling its original length makes its tensile strain:",
+      "options": [
+        {
+          "id": "A",
+          "text": "twice as large"
+        },
+        {
+          "id": "B",
+          "text": "half as large"
+        },
+        {
+          "id": "C",
+          "text": "four times as large"
+        },
+        {
+          "id": "D",
+          "text": "unchanged"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Tensile strain is ΔL/L, so doubling L halves the strain.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "originalSourceNumber": 22,
+        "originalQcRowSha256": "19fd96649ff522ad4c48bf4459e761f8dba9c2f64f6f27db290470208a93330d",
+        "firstPassQcFile": "quality/unit07/topic72-v168-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          118
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T072-Q023",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 23,
+      "topic": "7.2",
+      "stem": "Under the same longitudinal stress, which material has the smaller elastic strain?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both must have identical strain regardless of modulus"
+        },
+        {
+          "id": "B",
+          "text": "The material with greater mass only"
+        },
+        {
+          "id": "C",
+          "text": "The material with the smaller Young’s modulus"
+        },
+        {
+          "id": "D",
+          "text": "The material with the larger Young’s modulus"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "ε = σ/Y, so higher Y means smaller strain under the same stress.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "originalSourceNumber": 23,
+        "originalQcRowSha256": "0d16759ea98dd8f484b2e7f9b77e12783f7b0c5e722bda330b2aea5a891f8eba",
+        "firstPassQcFile": "quality/unit07/topic72-v168-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          118
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T072-Q024",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 24,
+      "topic": "7.2",
+      "stem": "For equal F, A and Y, a rod of half the original length has an extension that is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "unchanged"
+        },
+        {
+          "id": "B",
+          "text": "half as large"
+        },
+        {
+          "id": "C",
+          "text": "twice as large"
+        },
+        {
+          "id": "D",
+          "text": "four times as large"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "ΔL = FL/(AY), hence extension is directly proportional to L.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "originalSourceNumber": 24,
+        "originalQcRowSha256": "9fdafdc681cd90ec54481186c9c948622631ffb3692984e42ee180a9914fe09b",
+        "firstPassQcFile": "quality/unit07/topic72-v168-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          118
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T073-Q020",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 20,
+      "topic": "7.3",
+      "stem": "The textbook derives strain energy in a wire by substituting Young’s modulus into:",
+      "options": [
+        {
+          "id": "A",
+          "text": "U = ρgh"
+        },
+        {
+          "id": "B",
+          "text": "U = F/x"
+        },
+        {
+          "id": "C",
+          "text": "U = ½Fx"
+        },
+        {
+          "id": "D",
+          "text": "U = mgh only"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "The derivation starts with U = ½Fx and uses F = YAx/L.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "originalSourceNumber": 20,
+        "originalQcRowSha256": "f06fe5a30d3d53048ae16c81b0c45af31d8f69a8b7221ae819b64ef03d4c8936",
+        "firstPassQcFile": "quality/unit07/topic73-v173-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          123
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T073-Q025",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 25,
+      "topic": "7.3",
+      "stem": "An elastic metal wire is slowly unloaded within its elastic limit. Ideally, the stored energy:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remains unchanged"
+        },
+        {
+          "id": "B",
+          "text": "Is returned as work"
+        },
+        {
+          "id": "C",
+          "text": "Must turn entirely into mass"
+        },
+        {
+          "id": "D",
+          "text": "Has no connection to the load"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "A recoverable elastic deformation can release its stored strain energy.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "originalSourceNumber": 25,
+        "originalQcRowSha256": "4d33237618966e918851139084b9159f9d1017b46108e370ead47ac62af399d4",
+        "firstPassQcFile": "quality/unit07/topic73-v173-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          122,
+          123
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T073-Q026",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 26,
+      "topic": "7.3",
+      "stem": "A straight line through the origin on an F–x graph indicates:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Force proportional to extension"
+        },
+        {
+          "id": "B",
+          "text": "Force inversely proportional to extension"
+        },
+        {
+          "id": "C",
+          "text": "Constant force at every extension"
+        },
+        {
+          "id": "D",
+          "text": "Permanent deformation from the start"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "A straight F–x line through the origin is the linear proportional region.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "originalSourceNumber": 26,
+        "originalQcRowSha256": "a188f6e2984bd16e02ca76a254f85c6d014231d4c3358f7f4da7c4c04b226353",
+        "firstPassQcFile": "quality/unit07/topic73-v173-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          122
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    },
+    {
+      "id": "XI-U07-T073-Q027",
+      "grade": 11,
+      "unit": 7,
+      "active": false,
+      "release": "STAGED-NOT-PUBLISHED",
+      "type": "single_choice",
+      "sourceQuestionNumber": 27,
+      "topic": "7.3",
+      "stem": "For a nonlinear F–x loading curve, which procedure still gives the work done?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use the wire diameter alone"
+        },
+        {
+          "id": "B",
+          "text": "Always multiply final F by final x/2"
+        },
+        {
+          "id": "C",
+          "text": "Find the area under the actual curve"
+        },
+        {
+          "id": "D",
+          "text": "Read the slope only"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Work is the area under force plotted against displacement, whether the curve is linear or not.",
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "assessmentClassification": "summative-topic-provisional",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusHtml": null,
+      "situationBased": false,
+      "boardEligible": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "source": {
+        "document": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "documentSha256": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "originalSourceNumber": 27,
+        "originalQcRowSha256": "663d2597c860e2d8844ef030c23170e6a2307ea979aad83f73568ca1c9d955f1",
+        "firstPassQcFile": "quality/unit07/topic73-v173-all80-consolidated-academic-qc-no-keys.json",
+        "nbfPrintedPages": [
+          122,
+          123
+        ],
+        "officialItemLevelCertified": false,
+        "teacherScienceSignoff": "PENDING",
+        "teacherCognitiveSignoff": "PENDING"
+      }
+    }
+  ]
+}
