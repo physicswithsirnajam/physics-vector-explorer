@@ -64,7 +64,7 @@ for(const [id,display] of [['SC14','−200'],['SC15','3.0'],['SC16','150'],['SC1
 }
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
-assert.equal(u8.examReady,false);
+assert.notEqual(u8.examReady,true,'Unit8 remains not exam-ready even when catalogue flag is omitted');
 assert.equal(u8.resourceIds.length,0);
 assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2304);
