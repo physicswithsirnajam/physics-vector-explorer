@@ -23,7 +23,7 @@ assert.equal(unit.assessmentStatus,'not-published');
 assert.equal(unit.practicePreviewStatus,'public-provisional');
 assert.equal(unit.questionBankCount,0,'Full course bank must remain unreleased');
 assert.equal(unit.partialTestBuilderMcqCount,560);
-assert.equal(units.find(u=>u.unit===7).partialTestBuilderMcqCount,42);
+assert.equal(units.find(u=>u.unit===7).partialTestBuilderMcqCount,54);
 assert.equal(units.find(u=>u.unit===7).assessmentStatus,'not-published');
 assert.equal(unit.sourceTopicMcqCount,560);
 assert.equal(unit.sourceFigureHeldCount,0);
