@@ -88,9 +88,9 @@ async function runPage(browser,base,width,kind){
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
    assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*54 provisional MCQs/);
-   assert.match(await page.locator('[data-unit="8"]').innerText(),/10 unscored topic lessons/);
+   assert.match(await page.locator('[data-unit="8"]').innerText(),/10 topic lessons.*36 provisional MCQs/);
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
-   assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),1);
    assert.equal(await page.locator('#question-total').innerText(),'2340');
   }else{
    const unit=kind==='builder7'?7:8;
@@ -101,17 +101,17 @@ async function runPage(browser,base,width,kind){
    const c8=page.locator('#units input[name="unit"][value="8"]');
    assert.equal(await c7.count(),1);assert.equal(await c8.count(),1);
    assert.equal(await c7.isDisabled(),false);
-   assert.equal(await c8.isDisabled(),true);
+   assert.equal(await c8.isDisabled(),false);
    if(unit===7){
     assert.equal(await c7.isChecked(),true);
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
     assert.ok((await page.locator('#pilotStartLink').getAttribute('href')).includes('practice-engine/index.html'),'Quick Start is the live practice route; Review My Plan contains the secondary hidden link');
    }else{
     assert.equal(await c7.isChecked(),false);
-    assert.equal(await page.locator('#units input[name="unit"]:checked').count(),0);
+    assert.equal(await page.locator('#units input[name="unit"]:checked').count(),1);
     assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/2,340 provisional MCQs/);
-    assert.equal(await page.locator('#quickStartLink').isVisible(),false);
-    assert.equal(await page.locator('#pilotStartLink').isVisible(),false);
+    assert.equal(await page.locator('#quickStartLink').isVisible(),true);
+    assert.equal(await page.locator('#pilotStartLink').isVisible(),true);
    }
    assert.equal(await study.locator('a[href*="simulations.html?unit=8"]').count(),1);
   }
