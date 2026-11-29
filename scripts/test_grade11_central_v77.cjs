@@ -149,7 +149,7 @@ async function browserCheck(){
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('#submit').click();
   await page.waitForFunction(()=>!document.getElementById('result').classList.contains('hidden'));
-  assert.equal(await page.locator('#unitStats .slo-chip').count(),7,'Mixed seven-unit provisional practice has all seven unit breakdowns');
+  assert.equal(await page.locator('#unitStats .slo-chip').count(),8,'Mixed eight-unit provisional practice includes all selected units');
   await page.goto(base+'build-your-physics-test.html?unit=6',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
   const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
