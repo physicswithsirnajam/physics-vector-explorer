@@ -41,7 +41,7 @@ function safety(){
  assert.ok(nav.includes('function comingSoon('));
  assert.ok(nav.includes('unit.additionalLearningPreviews||[]'));
  assert.ok(nav.includes("unit.learningPreviewStatus==='public-topic-7.1-introduction-only'"));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=7'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=7'),'Unit7 provisional ungraded practice is available; certified bank remains held');
  assert.ok(quick.includes('id="unit7-unscored-study-preview"'));
  for(const [topic,url,label] of study){
   const local='portal/'+url.slice(2);

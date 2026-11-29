@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "pilot-v320-units7-8-direct-student-learning-desks-preserve-54-unit7-0-unit8",
-  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Grade XI Units 1–5 have 1,690 provisional MCQs, partial Unit 6 Topics6.1–6.7 contribute 560, and 54 source-matched provisional Unit 7 MCQs (30 earlier + 12 V312 + 12 V318 owner-delegated review, 4 total enrichment) are available for ungraded browser-only Learn & Practise (2,304 public Test Builder items total). Qualified independent teacher and per-item FBISE certification are pending; no Unit 7 school grades, cloud result saving or secure exams. Unit8 has zero MCQs, with its lessons and simulations public. Public study pages and some answer keys remain accessible by direct URL; private progress uses Firebase Security Rules.",
+  "catalogVersion": "pilot-v326-unit8-36-independent-provisional-browser-practice-preserve-50-14-held",
+  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Grade XI Units 1–5 have 1,690 provisional MCQs, partial Unit 6 Topics6.1–6.7 contribute 560, and 54 source-matched provisional Unit 7 MCQs (30 earlier + 12 V312 + 12 V318 owner-delegated review, 4 total enrichment) are available for ungraded browser-only Learn & Practise (2,340 provisional browser practice questions total). Qualified independent teacher and per-item FBISE certification are pending; no Unit 7 school grades, cloud result saving or secure exams. Unit8 now has 36 separate original provisional ungraded browser MCQs, plus ten public lessons and four simulations; the 50 original NBF end exercises and 14 teacher candidates remain held. Public study pages and some answer keys remain accessible by direct URL; private progress uses Firebase Security Rules.",
   "grades": [
     {
       "grade": 11,
@@ -314,12 +314,12 @@
           "unit": 8,
           "title": "Heat and Thermodynamics",
           "status": "planned",
-          "summary": "Ten source-based, unscored study lessons are available for Topics 8.1–8.10. The full Unit 8 course, independently approved original examples/exercises, MCQ bank and graded assessments remain unpublished.",
+          "summary": "Ten source-based, unscored study lessons, four simulations and 36 original provisional ungraded browser MCQs (24 source-linked checks + 12 original 3-scenario questions) are now accessible. Original 50 NBF end exercises and 14 prior teacher candidates remain held; no school-scored assessment bank.",
           "questionBankCount": 0,
           "assessmentStatus": "not-published",
           "resourceIds": [],
-          "qualityStatus": "topics-8.1-to-8.10-source-anchored-original-textbook-pp128-149-teacher-review-pending",
-          "studentNotice": "NBF Grade XI Unit 8 unscored learning preview includes Topics 8.1–8.9 with source-anchored concepts and independently worked Examples/Assignments 8.1–8.5, and Topic 8.10 Entropy, sign convention, energy degradation, original Example 8.6 and Assignment 8.6. All ten topic lessons remain teacher-review-pending adaptations. The chapter summary and end-of-unit exercises start on p.150 and require separate review. No Unit8 scored bank, original end-exercise answer edition or graded assessments are published.",
+          "qualityStatus": "v326-36-independent-original-practice-teacher-FBISE-per-item-signoff-not-certified; original-NBF-50-exercises-and-14-alternatives-held",
+          "studentNotice": "Unit 8 unscored learning preview (ten topic lessons and four simulations) now also offers 36 independently authored original provisional browser MCQs (24 prior self-checks and 12 new original 3-scenario questions). No Unit8 scored bank is released: the 50 original NBF end exercises and 14 separate unsigned alternatives remain HOLD. Independent teacher science and official per-question FBISE SLO/cognitive certification are pending. This is ungraded Learn & Practise without Firebase result saving.",
           "simulationCount": 4,
           "simulationHref": "./simulations.html?unit=8",
           "simulationMapStatus": "provisional-topic-navigation",
@@ -430,7 +430,17 @@
           ],
           "landingHref": "./unit-08-learning-desk-v320.html",
           "learningDeskStatus": "public-unscored-source-linked-central-navigation-v320",
-          "learningDeskMode": "study-simulations-and-academically-labelled-practice-only"
+          "learningDeskMode": "study-simulations-and-academically-labelled-practice-only",
+          "practicePreviewStatus": "public-provisional",
+          "partialTestBuilderMcqCount": 36,
+          "partialTestBuilderHref": "../build-your-physics-test.html?unit=8",
+          "partialTestBuilderStatus": "v326-original-independent-36-ungraded-browser-only-3-intact-scenario-groups",
+          "practiceHref": "../build-your-physics-test.html?unit=8",
+          "practiceStatus": "provisional-browser-only-no-school-score",
+          "examReady": false,
+          "cloudResultSaving": false,
+          "independentOriginalScenarioGroupCount": 3,
+          "ungradedIndependentSelfcheckCount": 24
         },
         {
           "unit": 9,

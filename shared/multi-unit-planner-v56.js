@@ -7,7 +7,7 @@
  */
 (function(root){
 'use strict';
-const MAX_UNIT=7; // Unit 7 offers 30 independent owner-authorized provisional self-practice MCQs.
+const MAX_UNIT=8; // V326: Unit7 54 + Unit8 36 provisional, original ungraded, no school exam.
 function isValidUnits(input){
  return Array.isArray(input)&&input.length>=1&&input.length<=MAX_UNIT&&
   input.every(Number.isInteger)&&input.every(n=>n>=1&&n<=MAX_UNIT)&&

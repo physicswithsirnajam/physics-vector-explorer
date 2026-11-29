@@ -44,8 +44,8 @@ function sourceScience(){
   access:'public-unscored-study-teacher-review'
  });
  assert.match(u8.summary,/Ten source-based, unscored study lessons/);
- assert.match(u8.studentNotice,/unscored learning preview/);
- assert.match(u8.studentNotice,/No Unit8 scored bank/);
+ assert.match(u8.studentNotice,/independently authored original provisional browser MCQs/);
+ assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');
  assert.equal(u7.questionBankCount,0);assert.equal(u7.assessmentStatus,'not-published');
  assert.equal(cat.resources.length,59);
  assert.deepEqual(bank.grades.find(g=>g.grade===11).units.map(x=>x.liveMcqCount),[275,206,220,640,349,560]);
@@ -54,7 +54,7 @@ function sourceScience(){
  assert.equal(quick.split('href="'+target+'"').length-1,1);
  for(const t of ['8.1','8.2','8.3','8.4','8.5','8.6','8.7','8.8']) assert.ok(quick.includes('Study Topic '+t));
  assert.ok(quick.includes('Chapter exercises starting on p.150 remain planned'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Unit8 independent browser practice link must be visible, not publisher original exercise release');
  assert.ok(nav.includes("['8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9','8.10'].includes(study.topic)"));
  assert.ok(nav.includes('Unit 8 · Topic 8.9 Refrigerator and Cooling/Heating COP'));
  assert.ok(nav.includes('Unit 8 · Topic 8.10 Entropy, Sign Convention and Energy'));
@@ -120,13 +120,13 @@ async function browserCase(browser,base,width,entry){
    const link=future.locator('a[href*="unit-08-topic89-refrigerator-v233.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic88-carnot-engine-v232.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await link.click();
   }else if(entry==='quick'){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);
    const block=page.locator('#unit8-unscored-study-preview');
    assert.equal(await block.count(),1);assert.equal(await block.locator('a[href="'+target+'"]').count(),1);
-   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),1);
    await block.locator('a[href="'+target+'"]').click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic89-refrigerator-v233.html',{waitUntil:'domcontentloaded'})).status(),200);

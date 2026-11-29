@@ -37,8 +37,8 @@ function staticChecks(){
  assert.equal(catalog.resources.length,59);
  assert.equal(grade.units.filter(u=>u.status==='available').length,5);
  const provisional=grade.units.filter(u=>u.practicePreviewStatus==='public-provisional');
- assert.deepEqual(provisional.map(u=>u.unit),[6,7],'Only Units 6 and 7 have provisional MCQ practice');
- assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54]);
+ assert.deepEqual(provisional.map(u=>u.unit),[6,7,8],'Units 6–8 now have independently described provisional self-practice');
+ assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,36]);
  assert.equal(unit7.questionBankCount,0,'Unit7 provisional practice must not be represented as certified scored bank');
  assert.equal(unit7.examReady,false);
  assert.equal(unit7.cloudResultSaving,false);
@@ -94,7 +94,7 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').getAttribute('open'),null,'Advanced links collapsed initially');
   assert.equal(await page.locator('.hub-optional-guide').getAttribute('open'),null,'Learning path collapsed initially');
   await page.locator('#hub-unit-filter').selectOption('8');
-   assert.equal(await page.locator('#hub-resources .hub-resource').count(),10);
+   assert.equal(await page.locator('#hub-resources .hub-resource').count(),11);
    assert.equal(await page.locator('#hub-units article').count(),1);
    await page.locator('#hub-unit-filter').selectOption('7');
    assert.equal(await page.locator('#hub-units article').count(),1);
@@ -123,7 +123,7 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-units article').count(),8);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),76,'59 source-catalogue resources, three Unit6 previews, thirteen Unit7/8 lessons and one Unit7 provisional practice route');
+  assert.equal(await page.locator('#hub-resources .hub-resource').count(),77,'59 source-catalogue resources, three Unit6 previews, thirteen Unit7/8 lessons and one Unit7 provisional practice route');
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);

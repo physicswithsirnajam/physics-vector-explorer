@@ -38,16 +38,16 @@ async function inspect(browser,base,unit,width){
   assert.ok(sizes.body<=sizes.view+3,'Horizontal overflow on '+unit+' at '+width+': '+JSON.stringify(sizes));
   if(unit===7){
    assert.ok(await p.locator('a[href="../build-your-physics-test.html?unit=7"]').count()>=1);
-   assert.equal(await p.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.ok(await p.locator('a[href*="build-your-physics-test.html?unit=8"]').count()>=1,'Unit8 original ungraded practice route exists');
    assert.match(await p.locator('#source-status').innerText(),/186 original topic MCQs/);
    await p.locator('a[href="./unit-07-topic73-elastic-energy-v163.html#check"]').click();
    await p.waitForURL(u=>u.pathname.endsWith('/unit-07-topic73-elastic-energy-v163.html')&&u.hash==='#check');
    assert.equal(await p.locator('#check').count(),1);
   }else{
-   assert.equal(await p.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.ok(await p.locator('a[href*="build-your-physics-test.html?unit=8"]').count()>=1,'Unit8 original ungraded practice route exists');
    assert.equal(await p.locator('a[href*="#example8"]').count(),6);
    assert.equal(await p.locator('a[href*="#assignment8"]').count(),6);
-   assert.match(await p.locator('#assessment-status').innerText(),/No Unit 8 MCQ Test Builder selection is enabled/);
+   assert.match(await p.locator('#assessment-status').innerText(),/Original NBF Unit 8 exercise review/);
    await p.locator('a[href="./unit-08-topic88-carnot-engine-v232.html#example84"]').click();
    await p.waitForURL(u=>u.pathname.endsWith('/unit-08-topic88-carnot-engine-v232.html')&&u.hash==='#example84');
    assert.equal(await p.locator('#example84').count(),1);

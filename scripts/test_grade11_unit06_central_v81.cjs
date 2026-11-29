@@ -48,7 +48,7 @@ async function verifySource(){
  assert.equal(adapter.expected[6],560);
  assert.equal(planner.isValidUnits([1,2,3,4,5,6]),true);
  assert.equal(planner.isValidUnits([1,7]),true,'Unit7 provisional MCQ practice');
-  assert.equal(planner.isValidUnits([1,8]),false,'Unit8 bank remains unreleased');
+  assert.equal(planner.isValidUnits([1,8]),true,'Unit8 independent provisional browser practice now available');
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>adapter.loadBank(u,'question-bank/grade-11/')));
  const counts=Array.from(banks,b=>b.questions.length);
  assert.deepEqual(counts,[...fullOriginalCounts,560]);
@@ -202,8 +202,8 @@ async function verifyBrowser(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreviewed source items cannot be promoted as certified summative');
   await page.locator('#scope').selectOption('all');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2304 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2340 eligible MCQ'));
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);
   await page.setViewportSize({width:390,height:844});

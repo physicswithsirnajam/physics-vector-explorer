@@ -74,7 +74,7 @@ assert.equal(dec.compulsoryCorrection.sourceOriginalChanged,false);
 assert.equal(dec.compulsoryCorrection.reviewedDerivedVersionPublished,false);
 assert.equal(dec.remainingOriginalTopicQuestionsHeld,198);
 assert.equal(dec.originalNbfEndExerciseHeld,34);
-assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2340);
 assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
 assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);

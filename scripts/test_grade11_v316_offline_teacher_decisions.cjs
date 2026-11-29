@@ -18,7 +18,7 @@ assert.match(v112,/p!==teacherOnlyOfflineTool/);
 assert.match(v112,/trackedHtml\.includes\(teacherOnlyOfflineTool\)/);
 assert.match(v112,/offline\.includes\("connect-src 'none'"\)/);
 assert.equal((v112.match(/p!==teacherOnlyOfflineTool/g)||[]).length,1);
-assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2340);
 assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
 assert.equal(catalog.grades[0].units.find(x=>x.unit===8).questionBankCount,0);

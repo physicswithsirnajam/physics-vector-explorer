@@ -128,7 +128,7 @@ function sourceAndScience(){
  assert.ok(quick.includes('Study Topic 8.1'));
  assert.ok(quick.includes('Study Topic 8.3 · The Gas Laws'));
  assert.ok(quick.includes('No graded Unit 8 test or original end-of-unit exercise answer edition'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Unit8 original ungraded practice now discoverable while original NBF exercises remain held');
  assert.ok(nav.includes("['8.2','8.3','8.4','8.5','8.6','8.7','8.8','8.9','8.10'].includes(study.topic)"));
  assert.ok(nav.includes("study.access!=='public-unscored-study-teacher-review'"));
  assert.ok(nav.includes('Unit 8 · Topic 8.2 Kinetic Theory and Work by/on Gas'));
@@ -194,14 +194,14 @@ async function studentBrowser(browser,base,width,entry){
    const links=future.locator('a[href*="unit-08-topic82-kinetic-gases-work-v226.html"]');
    assert.equal(await links.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic81-thermal-equilibrium-v225.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await links.click();
   }else if(entry==='quick'){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);
    const block=page.locator('#unit8-unscored-study-preview');
    assert.equal(await block.count(),1);
    assert.equal(await block.locator('a[href="'+target+'"]').count(),1);
-   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await block.locator('a[href*="build-your-physics-test"]').count(),1);
    await block.locator('a[href="'+target+'"]').click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic82-kinetic-gases-work-v226.html',

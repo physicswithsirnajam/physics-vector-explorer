@@ -1,0 +1,64 @@
+name: Grade XI V326 Unit8 36 Original Guide-Anchored Ungraded Browser Practice
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-08-v326-36-provisional-practice.json"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "shared/practice-bank-unit8-v326.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "shared/navigation.js"
+      - "portal/learning-hub.js"
+      - "student-guide.html"
+      - "portal/exam-quick-access.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/attempt-sync.js"
+      - "scripts/test_grade11_v326_unit08_36_practice_static.cjs"
+      - "scripts/test_grade11_v326_unit08_36_browser.cjs"
+      - "scripts/test_grade11_v327_navigation8_browser.cjs"
+      - ".github/workflows/validate-grade11-v326-unit08-36-browser-practice.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-08-v326-36-provisional-practice.json"
+      - "question-bank/manifest.json"
+      - "shared/practice-bank-unit8-v326.js"
+      - "scripts/test_grade11_v326_unit08_36_practice_static.cjs"
+      - "scripts/test_grade11_v326_unit08_36_browser.cjs"
+      - ".github/workflows/validate-grade11-v326-unit08-36-browser-practice.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  source-and-student-browser:
+    name: source-and-student-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate original academic holds, scenarios, all official counts and runtime
+        run: |
+          node --check shared/practice-bank-unit8-v326.js
+          node --check shared/multi-unit-planner-v56.js
+          node --check portal/learning-hub.js
+          node --check portal/attempt-sync.js
+          node --check scripts/test_grade11_v326_unit08_36_practice_static.cjs
+          node --check scripts/test_grade11_v326_unit08_36_browser.cjs
+          node --check scripts/test_grade11_v327_navigation8_browser.cjs
+          node scripts/test_grade11_v326_unit08_36_practice_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install real Chromium for central Test Builder and scenario practice
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Test central Unit8 selection, 4-item scenario, mobile and no saved grades
+        run: |
+          node scripts/test_grade11_v326_unit08_36_browser.cjs
+          node scripts/test_grade11_v327_navigation8_browser.cjs
