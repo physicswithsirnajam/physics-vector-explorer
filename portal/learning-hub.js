@@ -117,8 +117,9 @@ function renderGrade(){
  const published=grade.units.filter(u=>u.status==='available');
  const previews=grade.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
  const studyOnly=grade.units.filter(isPublicStudyOnly);
- const active=[...published,...previews].sort((a,b)=>a.unit-b.unit);
- active.push(...studyOnly);active.sort((a,b)=>a.unit-b.unit);
+ // A unit can qualify both as a practice preview and as a study-preview.
+ // De-duplicate unit identities to avoid two cards/options for Unit 7.
+ const active=[...new Map([...published,...previews,...studyOnly].map(u=>[u.unit,u])).values()].sort((a,b)=>a.unit-b.unit);
  const planned=grade.units.filter(u=>!active.includes(u));
  const total=grade.units.length;
  const unitFilter=byId('hub-unit-filter');
@@ -133,7 +134,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has ten unscored lessons but no published MCQ bank.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 36 independently authored provisional ungraded MCQs (12 grouped scenario questions); formal school-scored bank remains held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -153,14 +154,14 @@ function renderGrade(){
   top.append(title,chip(isPublicStudyOnly(u)?'Public topic lessons · Study now':u.practicePreviewStatus==='public-provisional'?'Provisional practice · Teacher approval pending':hasBank?'Pilot MCQ practice':'Enrolled study lessons','true'));
   const desc=document.createElement('p');desc.textContent=u.summary||'';
   const meta=document.createElement('div');meta.className='hub-unit-meta';
-  meta.append(chip(isPublicStudyOnly(u)?`${studyOnlyTopicLinks(u).length} study lessons`:hasBank?`${bankCount} provisional MCQs`:'Unit MCQs not yet imported'),
-    chip(u.unit===7&&hasBank?`${bankCount} provisional MCQs · ungraded`:isPublicStudyOnly(u)?'Test Builder MCQs not released':u.practicePreviewStatus==='public-provisional'?'First-pass inspected · Certification pending':hasBank?'MCQ academic review pending':'Unit source package QC passed'));
+  meta.append(chip(hasBank?`${bankCount} provisional MCQs`:isPublicStudyOnly(u)?`${studyOnlyTopicLinks(u).length} study lessons`:'Unit MCQs not yet imported'),
+    chip(u.unit===7&&hasBank?`${bankCount} provisional MCQs · ungraded`:isPublicStudyOnly(u)?'Learn & Practise only · original end exercises held':u.practicePreviewStatus==='public-provisional'?'First-pass inspected · Certification pending':hasBank?'MCQ academic review pending':'Unit source package QC passed'));
   const note=document.createElement('p');note.className='hub-unit-note';
   note.textContent=u.studentNotice||'Available for exploratory self-practice; academic approval remains in progress.';
   card.append(top,desc,meta,note);
   const unitHref=(u.landingHref|| (isPublicStudyOnly(u)?u.learningPreviewHref:null))?safeHref(u.landingHref||u.learningPreviewHref):null;
   if(unitHref){const link=document.createElement('a');link.href=unitHref;link.className='btn btn-secondary btn-small';link.textContent=`Open Unit ${u.unit} ${u.practicePreviewStatus==='public-provisional'?'Learning Desk Preview':'Learning Desk'} ↗`;card.append(link);}
-  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54))){
+  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount===36))){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
     if(practiceHref){const practice=document.createElement('a');practice.href=practiceHref;practice.className='btn btn-primary btn-small';practice.textContent=`Practise Unit ${u.unit} MCQs ↗`;card.append(practice);}
   }
