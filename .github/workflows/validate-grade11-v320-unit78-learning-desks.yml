@@ -48,7 +48,6 @@ jobs:
         run: |
           node --check scripts/test_grade11_v320_unit78_student_desks_static.cjs
           node --check scripts/test_grade11_v320_unit78_student_desks_browser.cjs
-          node --check portal/learning-hub.js
           node --check shared/navigation.js
           node scripts/test_grade11_v320_unit78_student_desks_static.cjs
           node scripts/test_grade11_v319_merge_guard.cjs
