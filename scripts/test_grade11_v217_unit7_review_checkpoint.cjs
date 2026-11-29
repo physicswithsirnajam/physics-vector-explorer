@@ -72,7 +72,11 @@ function sourceAudit(){
  ]){
   assert.ok(unit7.includes(snippet),'Missing or inconsistent release warning '+snippet);
  }
- assert.equal((page.match(/data-kind="end-(?:mcq|short|extended|numericals)" data-state="pending"/g)||[]).length,28);
+ assert.equal((page.match(/data-kind="end-(?:mcq|short|extended|numericals)" data-state="pending"/g)||[]).length,32);
+ assert.equal((unit7.match(/data-kind="end-(?:mcq|short|extended|numericals)" data-state="pending"/g)||[]).length,4,
+  'Unit7 four original NBF exercise categories must remain independently held');
+ assert.equal((page.match(/data-kind="end-(?:mcq|short|extended|numericals)" data-state="pending"/g)||[]).length,32,
+  'Eight units must preserve four original exercise holds each');
  assert.ok(unit7.includes('data-kind="mcq-practice" data-state="preview"'));
  assert.ok(!unit7.includes('href="./unit-07-mcq'));
  assert.ok(!unit7.includes('<form')&&!unit7.includes('<input'));
