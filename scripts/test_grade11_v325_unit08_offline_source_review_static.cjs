@@ -26,7 +26,7 @@ assert.equal(candidate.length,15);
 assert.ok(candidate.slice(1).every(r=>r.includes(',NO,NO,HOLD,')));
 const watermarkQA=read('scripts/test_grade11_v112_universal_science_print.cjs');
 assert.ok(watermarkQA.includes("const unit8OfflineTeacherDraft='quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html'"));
-assert.ok(watermarkQA.includes('teacherOnlyOfflineTools.includes(p)'),'V112 must limit offline exceptions to exact named files');
+assert.ok(watermarkQA.includes('p!==teacherOnlyOfflineTool&&p!==unit8OfflineTeacherDraft'),'V112 must preserve V316's original exact-path guard and add only one named V325 offline exception');
 assert.ok(watermarkQA.includes("unit8Draft.includes('schoolScoredReleaseAuthorized:false')"));
 assert.match(html,/<!doctype html>/i);
 assert.match(html,/Content-Security-Policy/);
