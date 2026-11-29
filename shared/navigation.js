@@ -143,7 +143,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 30 owner-authorized, ungraded MCQs alongside source-based lessons. The full Unit 7 course and Unit 8 scored MCQs remain unreleased.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 42 owner-authorized, ungraded MCQs (including 2 enrichment items) alongside source-based lessons. The full Unit 7 course and Unit 8 scored MCQs remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -288,7 +288,7 @@
     if(unit.landingHref||studyOnly)add({id:'v140-desk-'+unit.unit,
       title:'Unit '+unit.unit+' · Learning Desk / Overview',
       category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
-    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===30))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
+    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===42))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
@@ -625,7 +625,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 30 provisional ungraded Test Builder MCQs, while Unit 8 has no Test Builder bank.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 42 provisional ungraded Test Builder MCQs, while Unit 8 has no Test Builder bank.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.

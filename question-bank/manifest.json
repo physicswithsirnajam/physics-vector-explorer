@@ -176,17 +176,19 @@
       "provisionalBrowserPracticeAdditions": [
         {
           "unit": 7,
-          "name": "Physics of Solids (Topics 7.1–7.3; first 30 only)",
+          "name": "Physics of Solids (Topics 7.1–7.3; 42 provisional MCQs, 2 enrichment)",
           "path": "grade-11/unit-07-v303-first30-staged-review.json",
           "sourceFiles": [
             "grade-11/unit-07-v303-first30-staged-review.json",
-            "grade-11/unit-07-v306-public-practice-release.json"
+            "grade-11/unit-07-v306-public-practice-release.json",
+            "grade-11/unit-07-v308-next12-staged-review.json",
+            "grade-11/unit-07-v312-additional12-browser-practice-release.json"
           ],
-          "publicRuntimeLoader": "shared/practice-bank-unit7-v306.js",
-          "liveMcqCount": 30,
-          "topicProvisionalCount": 30,
+          "publicRuntimeLoader": "shared/practice-bank-unit7-v312.js",
+          "liveMcqCount": 42,
+          "topicProvisionalCount": 42,
           "sourceOriginalTopicCount": 240,
-          "sourceTopicMcqRemainingHeldCount": 210,
+          "sourceTopicMcqRemainingHeldCount": 198,
           "originalNbfEndExerciseStillHeld": 34,
           "individualSloVerifiedCount": 0,
           "officialSummativeCountCertified": 0,
@@ -196,12 +198,16 @@
           "exactFbiseModeReady": false,
           "schoolScoredEligible": false,
           "cloudResultSaving": false,
-          "bankVersion": "v306-first30-affirmatively-owner-authorized-browser-self-practice",
-          "importNote": "V306 owner-authorized 30 source-matched original keyed Topic7.1/7.2/7.3 (10 each) MCQs for PUBLIC ungraded browser Learn & Practise only. V303 source stage remains unchanged/inactive; runtime V306 adapter applies explicit release receipt and validates IDs/options/keys. Source keys and explanations have not received independent qualified physics-teacher or item-level FBISE SLO/cognitive approval. All 210 remaining topic questions and 34 NBF end-exercise items remain held. No exam scoring or Firebase saving.",
-          "registryRole": "supplemental-public-practice-not-full-course-or-graded-bank"
+          "bankVersion": "v312-first30-plus-reviewed12-source-framework-checked-ungraded",
+          "importNote": "V312 adds 12 owner-authorized ungraded source-matched original MCQs (4 each Topics7.1–7.3; 10 core and 2 explicitly flagged enrichment) from the immutable V308 staged questions after reconciling the revised private review draft with the official FBISE 2024 Grade XI framework. Q26 has no verified SLO and stays enrichment; Q27 individual Understanding proposal differs from parent P-11-B-27 Application and is not an official item tag. The first V306 30 questions and all earlier Units1–6 remain unchanged. No school scoring, secure exam, Firebase saving, or certified per-item SLO/cognitive filters; 198 original topic MCQs and 34 NBF textbook exercise items remain held. Original Word source keys/explanations remain provisional learning feedback.",
+          "registryRole": "supplemental-public-practice-not-full-course-or-graded-bank",
+          "newlyReviewedSourceCount": 12,
+          "newlyReviewedCoreCount": 10,
+          "newlyReviewedEnrichmentCount": 2,
+          "officialFrameworkSourceSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950"
         }
       ],
-      "totalPublicBrowserPracticeMcqCount": 2280
+      "totalPublicBrowserPracticeMcqCount": 2292
     }
   ],
   "bankVersion": "v306-core-u01-u06-2250-plus-browser-only-u07-30-total2280",

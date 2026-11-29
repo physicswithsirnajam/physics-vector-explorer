@@ -36,7 +36,7 @@ function safety(){
  }
  assert.match(unit7.summary,/Three unscored Unit 7 lessons/);
  assert.equal(unit7.practicePreviewStatus,'public-provisional');
- assert.equal(unit7.partialTestBuilderMcqCount,30);
+ assert.equal(unit7.partialTestBuilderMcqCount,42);
  assert.match(unit7.studentNotice,/no school grades or Firebase result saving/i);
  assert.ok(nav.includes('function comingSoon('));
  assert.ok(nav.includes('unit.additionalLearningPreviews||[]'));
@@ -113,7 +113,8 @@ async function browse(browser,root,width){
   assert.equal(await block.count(),1);
   assert.ok(await block.getByText('No graded Unit 7 test is available yet.',{exact:false}).count()>=1);
   const quickLinks=block.locator('a[href]');
-  assert.equal(await quickLinks.count(),3);
+  assert.equal(await quickLinks.count(),4,'Three original lessons plus the new FBISE SLO guide');
+  assert.equal(await block.locator('a[href="./grade11-unit7-fbise-framework-guide-v312.html"]').count(),1,'Source-checked framework link');
   for(const [topic,href] of study){
    assert.equal(await block.locator('a[href="'+href+'"]').count(),1,topic+' quick link missing');
   }

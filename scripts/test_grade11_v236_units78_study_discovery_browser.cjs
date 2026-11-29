@@ -31,7 +31,7 @@ function staticReview(){
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI Units 1–8/);
  assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,/question-total">2280/);
+ assert.match(guide,/question-total">2292/);
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/studyOnly\?\[\]:/);
@@ -87,11 +87,11 @@ async function runPage(browser,base,width,kind){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
-   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*30 provisional MCQs/);
+   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*42 provisional MCQs/);
    assert.match(await page.locator('[data-unit="8"]').innerText(),/10 unscored topic lessons/);
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),0);
-   assert.equal(await page.locator('#question-total').innerText(),'2280');
+   assert.equal(await page.locator('#question-total').innerText(),'2292');
   }else{
    const unit=kind==='builder7'?7:8;
    assert.equal((await page.goto(base+'build-your-physics-test.html?unit='+unit,{waitUntil:'domcontentloaded'})).status(),200);
@@ -126,7 +126,7 @@ async function runPage(browser,base,width,kind){
   const results=[];
   for(const [width,entry] of [[1280,'sidebar'],[390,'sidebar'],[390,'guide'],[1280,'builder7'],[390,'builder8']])
    results.push(await runPage(browser,base,width,entry));
-  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6,7],liveMcqs:2280,unit7PilotMcqs:30,unit8BankStatus:'NOT-PUBLISHED',teacherApproval:'PENDING',results},null,2)+'\n');
-  console.log('V236 PASS: Unit7/8 discoverable from left nav, Student Guide and Test Builder; first 30 Unit7 provisional browser practice MCQs unlocked; Unit8 exam bank withheld.');
+  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6,7],liveMcqs:2292,unit7PilotMcqs:42,unit8BankStatus:'NOT-PUBLISHED',teacherApproval:'PENDING',results},null,2)+'\n');
+  console.log('V236 PASS: Unit7/8 discoverable from left nav, Student Guide and Test Builder; first 42 Unit7 provisional browser practice MCQs unlocked; Unit8 exam bank withheld.');
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 })().catch(e=>{console.error('V236 FAILED:',e.stack||e);process.exitCode=1;try{server.close()}catch{}});

@@ -45,24 +45,24 @@ async function main(){
  const units=manifest.grades.find(g=>g.grade===11).units;
  assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
  assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
- assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2280);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2292);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,1);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
- assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,30);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,42);
  assert.equal(units.reduce((n,u)=>n+u.liveMcqCount,0),2250);
  const u7=manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0];
  assert.equal(u7.exactFbiseModeReady,false);assert.equal(u7.schoolScoredEligible,false);
  assert.equal(u7.cloudResultSaving,false);assert.equal(u7.officialSummativeCountCertified,0);
- assert.equal(u7.individualSloVerifiedCount,0);assert.equal(u7.sourceTopicMcqRemainingHeldCount,210);
+ assert.equal(u7.individualSloVerifiedCount,0);assert.equal(u7.sourceTopicMcqRemainingHeldCount,198);
  const cUnits=catalog.grades.find(g=>g.grade===11).units;
  assert.equal(cUnits.find(u=>u.unit===7).questionBankCount,0);
- assert.equal(cUnits.find(u=>u.unit===7).partialTestBuilderMcqCount,30);
+ assert.equal(cUnits.find(u=>u.unit===7).partialTestBuilderMcqCount,42);
  assert.equal(cUnits.find(u=>u.unit===7).status,'planned');
  assert.equal(cUnits.find(u=>u.unit===7).assessmentStatus,'not-published');
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
- assert.ok(catalog.accessNote.includes('2,280 public Test Builder items'));
+ assert.ok(catalog.accessNote.includes('2,292 public Test Builder items'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7]'));
@@ -71,12 +71,14 @@ async function main(){
  assert.ok(builder.includes("const studyOnly=/^8$/.test(requestedUnit)"));
  assert.ok(builder.includes("n>=1&&n<=7"));
  assert.ok(builder.includes("Number(el.value)>7"));
- assert.ok(builder.includes("Unit 7 now supplies 30 provisional standalone MCQs"));
+ assert.ok(builder.includes("Unit 7 now supplies 42 provisional standalone MCQs"));
  assert.ok(engine.includes("/^[1-7]$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"));
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));
  assert.ok(uploader.includes('if(v306ContainsUnit7){updateButton();return;}'));
  assert.ok(engine.includes('unit7SloAuditNote'));
+ assert.ok(builder.includes('practice-bank-unit7-v312.js?v=312'));
+ assert.ok(engine.includes('practice-bank-unit7-v312.js?v=312'));
  assert.ok(uploader.includes("if(![1,2].includes(payload.unit)||record.grade!==11)"));
  assert.ok(uploader.includes('const v306ContainsUnit7='));
  assert.ok(uploader.includes('if(v306ContainsUnit7||uploading||saved'));
@@ -155,7 +157,7 @@ async function main(){
   }
   const all7=planner.plan(byUnit[7],eligible7,[7],'scenario',10);
   assert.equal(all7.possible,false,'No source grouped scenarios in current first30');
-  console.log('V306 PASS: real 2280 source MCQs, 30 U7 originals unaltered, '+cases.length+' unit/mixed plans, SLO/scoring/cloud hold and browser routes.');
+  console.log('V306 PASS: historical baseline still 2280 source MCQs, 30 U7 originals unaltered, '+cases.length+' unit/mixed plans, SLO/scoring/cloud hold and browser routes.');
  }finally{globalThis.fetch=originalFetch;}
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
