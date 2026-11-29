@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {execFileSync, spawnSync} = require('node:child_process');
+const ROOT = path.resolve(__dirname, '..');
+const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
+const bank = readJson('question-bank/grade-11/unit-07-v303-first30-staged-review.json');
+const audit = readJson('quality/unit07/unit07-v303-first30-original-mcq-provenance-and-science-holds.json');
+const manifest = readJson('question-bank/manifest.json');
+const catalog = readJson('portal/learning-catalog.json');
+const generator = require('./grade11_unit07_v304_local_teacher_preview.cjs');
+generator.validate(bank,audit);
+const html=generator.render(bank,audit);
+assert.equal((html.match(/<article class="mcq" /g)||[]).length,30);
+assert.equal((html.match(/class="option"/g)||[]).length,120);
+assert.equal((html.match(/class="key" hidden>/g)||[]).length,30);
+assert.ok(html.includes('30 source-matched MCQs'));
+assert.ok(html.includes('REVIEW ONLY · NOT PUBLISHED FOR STUDENTS'));
+assert.ok(html.includes('No results are saved'));
+assert.ok(html.includes('Questions to display'));
+assert.ok(html.includes('All three topics'));
+assert.ok(html.includes('Matches the original source key (provisional).'));
+assert.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|firebase)\s*\(/i.test(html),'No browser persistence or network APIs');
+assert.ok(!/<script\s+src=|<link\s+[^>]*href=|<iframe\b/i.test(html),'Preview is self-contained');
+for(const t of ['7.1','7.2','7.3']) assert.equal((html.match(new RegExp('data-topic="'+t.replace('.','\\.')+'"','g'))||[]).length,10);
+for(const q of bank.questions) assert.ok(html.includes('data-question-id="'+q.id+'"'),'Source item is present '+q.id);
+const adversarial=structuredClone(bank);
+adversarial.questions[0].stem='<img src=x onerror=alert(1)> & risk';
+const safe=generator.render(adversarial,audit);
+assert.ok(safe.includes('&lt;img src=x onerror=alert(1)&gt; &amp; risk'),'Escape all source text');
+assert.ok(!safe.includes('<img src=x onerror='),'No HTML injection');
+const outDir=fs.mkdtempSync(path.join(os.tmpdir(),'psn-v304-'));
+try{
+  const output=path.join(outDir,'unit07-v304-teacher-preview.html');
+  const cli=path.join(ROOT,'scripts/grade11_unit07_v304_local_teacher_preview.cjs');
+  execFileSync(process.execPath,[cli,'--output',output],{stdio:'pipe'});
+  assert.equal(fs.readFileSync(output,'utf8'),html);
+  const overwrite=spawnSync(process.execPath,[cli,'--output',output],{encoding:'utf8'});
+  assert.notEqual(overwrite.status,0,'No overwriting preview artifact');
+  const unsafe=spawnSync(process.execPath,[cli,'--output',path.join(ROOT,'scripts','_FORBIDDEN-preview.html')],{encoding:'utf8'});
+  assert.notEqual(unsafe.status,0,'Do not write preview inside deployable repository');
+  assert.ok(!fs.existsSync(path.join(ROOT,'scripts','_FORBIDDEN-preview.html')));
+}finally{fs.rmSync(outDir,{recursive:true,force:true})}
+const g=manifest.grades.find(g=>g.grade===11);
+assert.deepEqual(g.units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
+assert.equal(g.units.reduce((sum,u)=>sum+u.liveMcqCount,0),2250);
+const u7=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===7);
+const u8=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===8);
+for(const u of [u7,u8]) {assert.equal(u.questionBankCount,0);assert.equal(u.assessmentStatus,'not-published')}
+assert.equal(catalog.resources.length,59);
+const builder=fs.readFileSync(path.join(ROOT,'build-your-physics-test.html'),'utf8');
+assert.ok(builder.includes('const liveBanks=Object.fromEntries([1,2,3,4,5,6]'));
+console.log('V304 PASS: actionable 30-MCQ offline teacher quiz, balanced 10/topic, 120 options, on-demand keys and explanations, 4/10/20/30 selection, escaped text, no network/saved results, no public release (2250 live U1-6).');
