@@ -291,8 +291,10 @@
     if(unit.landingHref||studyOnly)add({id:'v140-desk-'+unit.unit,
       title:'Unit '+unit.unit+' · Learning Desk / Overview',
       category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
-    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===54)||(unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===36))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
+    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===54))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
+    if(unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===36)add({id:'v326-practise-u8',title:'Unit 8 · Build an MCQ Practice Test · 36 ungraded MCQs',
+      category:'PRACTISE',href:'../build-your-physics-test.html?unit=8',access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
     records.forEach(add);
