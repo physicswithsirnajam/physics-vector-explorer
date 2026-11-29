@@ -1,0 +1,81 @@
+{
+  "schema": "psn-grade11-unit08-v300-offline-private-receipt-contract",
+  "version": "V300",
+  "objective": "Structured local receipt tracking only, no automatic approval or scored student release.",
+  "source": {
+    "dispatch": "quality/unit08/unit08-v299-all64-original-candidate-human-evidence-dispatch-no-keys.json",
+    "intake": "quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json",
+    "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "v299Pr": 402,
+    "v299MergedAt": "2026-11-29T05:28:39Z",
+    "newOriginalBookPageInspection": false,
+    "newFullOfficialFBISEInspection": false,
+    "actualPrivateHumanEvidenceReceived": false,
+    "realQualifiedTeacherApprovalReceived": false
+  },
+  "protocol": {
+    "receiptFormat": "psn-grade11-unit08-v300-private-local-not-approved",
+    "caseCount": 64,
+    "bundleIds": [
+      "EB-NBF-SOURCE-BY-PRINTED-PAGE",
+      "EB-FBISE-FULL-WORDING-NOT-SHORT-LABEL",
+      "EB-INDEPENDENT-HUMAN-SCIENCE-AND-KEYS",
+      "EB-OWNER-SCORED-RELEASE"
+    ],
+    "proofKeys": [
+      "exact_full_original_or_authored_question",
+      "full_actual_fbise_theory_slo_cognitive",
+      "qualified_teacher_science_check",
+      "second_independent_physics_reviewer",
+      "signed_original_exclusion_or_authored_solution",
+      "separate_owner_release_ruling"
+    ],
+    "proofSlots": 384,
+    "allowedOriginalDispositions": [
+      null,
+      "RETAIN_UNSCORED",
+      "DISCUSSION_ONLY",
+      "EXCLUDE_AS_SCORED"
+    ],
+    "privateCLI": "scripts/grade11_unit08_v300_private_receipts_offline.cjs",
+    "requiredStorage": "Absolute path outside GitHub checkout with restricted teacher access",
+    "auditOutput": "Counts only; never evidence references, signatures, keys or locations",
+    "autoApproval": false,
+    "privateEvidenceUploaded": false
+  },
+  "baseline": {
+    "originals": 50,
+    "candidates": 14,
+    "p0Originals": 10,
+    "originalPriority": {
+      "P0-ORIGINAL-SOURCE-HOLD": 10,
+      "P1-SUMMATIVE-SLO-AND-COGNITIVE": 21,
+      "P2-TEACHER-SCIENCE-OR-PRESENTATION": 11,
+      "P3-STANDARD-TEACHER-SIGNOFF": 8
+    },
+    "existingGates": 168,
+    "academicPending": 144,
+    "ownerHeld": 24,
+    "teacherSignedApprovedKeys": 0,
+    "realIndependentSecondHumanApprovals": 0,
+    "officialDirectItemCognitiveCertifications": 0,
+    "ownerScoredReleases": 0
+  },
+  "safety": {
+    "originalAndSeparateCandidatesUnmodified": true,
+    "all10P0SourceOriginalsHeld": true,
+    "all14AuthoredAlternativesHeld": true,
+    "all64ScoredReleasesHeld": true,
+    "noPrivateEvidenceInGitHub": true,
+    "noTeacherAuthenticityClaimed": true,
+    "noScoreReleaseCommand": true,
+    "noStudentQuestionBankOrPortalUIChange": true,
+    "noFirebaseAuthenticationTeacherRoleOrScoresChange": true,
+    "grade11Unit7and8Status": "planned",
+    "grade11Unit7and8AssessmentStatus": "not-published",
+    "grade11Unit7and8ScoredCount": 0,
+    "pinnedUnit1to6MCQCount": 2250,
+    "pinnedLearningResourceCount": 59,
+    "ownerRelease": "HOLD"
+  }
+}
