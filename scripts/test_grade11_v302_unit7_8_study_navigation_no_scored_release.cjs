@@ -1,5 +1,5 @@
-// V302 reference metadata must not be confused with an official FBISE source or approved teacher key.
 #!/usr/bin/env node
+// V302 reference metadata must not be confused with an official FBISE source or approved teacher key.
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),json=p=>JSON.parse(read(p));
