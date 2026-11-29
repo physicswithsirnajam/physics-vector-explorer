@@ -1,0 +1,435 @@
+{
+  "schema": "psn-grade11-unit08-v295-p0-mcq10-original-refrigerator-cop-v252-v261-independent-unsigned",
+  "version": "V295",
+  "purpose": "Separate an indeterminate publisher original refrigerator COP problem from distinct independent Carnot numeric and reverse-heat-engine conceptual alternatives; no teacher keys or scored release.",
+  "provenance": {
+    "publisherNbfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "sourceOriginalAudit": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+    "all50SourceInventory": "quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json",
+    "independentNumericalV252": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+    "independentConceptV261": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+    "previousCognitiveAdjudication": "quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json",
+    "blankP0TeacherGatesV291": "quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json",
+    "previousV294HumanHolds": "quality/unit08/unit08-v294-mcq09-original-versus-v252-v259-axis-review-unsigned.json",
+    "authenticPrintedOfficialFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "sourceNbfPdfPageNewlyVisuallyReviewed": false,
+    "officialFrameworkPdfNewlyVisuallyReviewed": false,
+    "sourcePublisherStemAndAllAnswerOptionsPreserved": true,
+    "qualifiedTeacherEvidenceProvided": false,
+    "noPrivateReviewerSignaturesOrPublisherPageImagesCommitted": true
+  },
+  "summary": {
+    "totalOriginalsInUnit8": 50,
+    "p0OriginalPublisherHolds": 10,
+    "independentHistoricalCandidates": 14,
+    "focusedOriginals": 1,
+    "independentAlternatives": 2,
+    "originalGateRows": 7,
+    "alternativeGateRows": 14,
+    "extraScienceSloTasks": 8,
+    "totalReviewGateRows": 29,
+    "academicAndScienceHumanPending": 26,
+    "ownerHeld": 3,
+    "qualifiedTeacherOriginalKeys": 0,
+    "qualifiedTeacherCandidateKeys": 0,
+    "independentSecondReviewersSigned": 0,
+    "finalAuthenticDirectSloCognitiveItemCertifications": 0,
+    "ownerStudentScoredReleases": 0
+  },
+  "original": {
+    "lane": "PUBLISHER-ORIGINAL",
+    "id": "mcq:10",
+    "sourcePage": 151,
+    "priority": "P0-ORIGINAL-SOURCE-HOLD",
+    "recordedOriginalIssue": "The question says room temperature but gives no numerical hot-reservoir temperature. Furthermore a real refrigerator's COP does not equal the Carnot ideal by default; inferring cabinet temperature requires an explicit reversible Carnot assumption and hot temperature in kelvin.",
+    "sourceDocumentAudit": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+    "preservedSourceQuestionUnmodified": true,
+    "sourceFullPdfPageVisuallyReopenedInV295": false,
+    "numericRoomTemperaturePrinted": false,
+    "reversibleCarnotModelInOriginal": false,
+    "conditionalPhysicsOnly": {
+      "reversibleModelFormula": "COP_C=T_C/(T_H-T_C)",
+      "unknownHotKelvin": true,
+      "reversibleHot300Cop5Cold250IsIndependentCandidateExampleNotSourceAnswer": true,
+      "realRefrigeratorCopCanBeBelowCarnot": true
+    },
+    "officialProvisional": {
+      "code": "P-11-C-17",
+      "assessment": "Summative",
+      "printedCognitive": "Understanding",
+      "observedOriginalCognitive": "Application",
+      "frameworkPage": 13,
+      "directOriginalItemSloHumanCertified": false
+    },
+    "separatelyAuthoredCandidateIds": [
+      "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01"
+    ],
+    "originalSourceDispositionSigned": null,
+    "approvedOriginalAnswer": null,
+    "ownerScoredRelease": "HOLD",
+    "studentScored": false,
+    "gates": [
+      {
+        "gateId": "PUBLISHER_PAGE_FULL_VISUAL_EVIDENCE",
+        "status": "PENDING",
+        "prompt": "Qualified reviewer must visually inspect the exact NBF p151 original MCQ10 stem and ALL printed options: is room temperature given as a number? Is a reversible/Carnot refrigerator assumption actually printed? Keep original publisher text unchanged.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "SOURCE_DEFECT_AND_ORIGINAL_DISPOSITION",
+        "status": "PENDING",
+        "prompt": "Record both separately necessary missing inputs before scored use: numerical hot room temperature in absolute Kelvin, and explicit reversible/Carnot model rather than an actual unknown-performance refrigerator. Do not silently add either to the source item.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "SCIENTIFIC_CONDITIONAL_BRANCHES",
+        "status": "PENDING",
+        "prompt": "Using COP_C=Q_C/W_in, demonstrate that T_C=COP_C*T_H/(1+COP_C) follows only for reversible Carnot; if T_H is unspecified, T_C is not unique even in that ideal model. For real refrigerators a COP alone is also insufficient.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "OFFICIAL_EXACT_SUMMATIVE_COGNITIVE",
+        "status": "PENDING",
+        "prompt": "Authenticate full printed P-11-C-17 Summative Understanding wording (refrigerator as reverse heat engine). The publisher source asks an Application-level COP inversion; an Understanding code is NOT source approval of the numerical demand.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "QUALIFIED_TEACHER_SOURCE_RULING",
+        "status": "PENDING",
+        "prompt": "Teacher must record a privately signed source-specific MCQ10 keep-original-unscored/source-exclusion decision. Neither 250 K nor a proposed alternative letter is a publisher-original certified answer.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "SECOND_INDEPENDENT_SOURCE_REVIEW",
+        "status": "PENDING",
+        "prompt": "Second independent human reviewer checks missing hot temperature, Carnot vs real distinction, original full options, correct conditional science, printed official direct theory SLO and cognitive mismatch.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      },
+      {
+        "gateId": "OWNER_ORIGINAL_SCORED_RELEASE",
+        "status": "HOLD",
+        "prompt": "Separate owner release for original MCQ10 remains HOLD; approving any independently written conceptual question does not repair this defective publisher original.",
+        "sourceProofRef": null,
+        "fullOfficialDirectSloProofRef": null,
+        "teacherSignoffRef": null,
+        "independentSecondReviewerRef": null,
+        "ownerPermissionRef": null
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "lane": "INDEPENDENT-CARNOT-COP-NUMERIC-DRAFT",
+      "candidateId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "linkedOriginal": "mcq:10",
+      "sourceCandidateRecord": "quality/unit08/unit08-v252-two-independent-pv-and-cop-mcq-candidates-no-keys.json",
+      "authoredAlternativeNotPublisherCorrection": true,
+      "otherConceptAlternativeId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+      "model": {
+        "device": "ideal reversible Carnot refrigerator",
+        "hotKelvin": 300,
+        "coefficientOfPerformanceCooling": 5,
+        "heatPumpCoefficientDifferent": true,
+        "coldKelvin": 250,
+        "formula": "COP_C=T_C/(T_H−T_C)=Q_C/W_in",
+        "solvedFormula": "T_C=COP_C*T_H/(1+COP_C)",
+        "realDeviceCounterexample": {
+          "hotKelvin": 300,
+          "coldKelvin": 260,
+          "maxCarnotCoolingCop": 6.5,
+          "lowerRealCop": 5,
+          "explanatoryStatus": "thermodynamically possible upper-bound comparison, not guaranteed appliance performance"
+        }
+      },
+      "provisionalOfficial": {
+        "contextCode": "P-11-C-17",
+        "contextAssessment": "Summative",
+        "printedCognitive": "Understanding",
+        "candidateObservedCognitive": "Application",
+        "directNumericApplicationSloAuthenticated": false,
+        "heatEngineP11C23CannotAuthorizeCopApplication": true,
+        "proposedDisposition": "RETAIN-UNSCORED-ENRICHMENT-UNLESS-DIRECT-APPLICATION-SLO-AUTHENTICATED"
+      },
+      "teacherApprovedAnswerLetter": null,
+      "qualifiedTeacherSloSignoff": null,
+      "secondReviewerSignoff": null,
+      "ownerScoredRelease": "HOLD",
+      "studentScored": false,
+      "gates": [
+        {
+          "gateId": "AUTHORED_CANDIDATE_STEM_AND_PROVENANCE",
+          "status": "PENDING",
+          "prompt": "Inspect exact independent V252 ideal reversible refrigerator MCQ with T_H=300 K, COP_C=5 and four distinct temperature options; confirm authored stem/options differ from original printed MCQ10 and from V261 conceptual question.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "MODEL_AND_INDEPENDENT_PHYSICS",
+          "status": "PENDING",
+          "prompt": "Derive cooling COP_C=T_C/(T_H−T_C) using absolute Kelvin and reversible device; solve T_C=(COP_C*T_H)/(1+COP_C)=5*300/6=250 K. Verify T_C<T_H, positivity and conceptual energy balance Q_H=Q_C+W_in.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "UNIQUE_ANSWER_AND_ACCESSIBILITY",
+          "status": "PENDING",
+          "prompt": "Independent teacher verifies each of V252 four options is unique, checks no Kelvin/Celsius mixing and no real-device COP assumption. Discuss that a real COP 5 at T_H=300 K could also be at T_C=260 K because the Carnot upper limit then is 6.5; this is NOT a unique inverse for real devices.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "OFFICIAL_DIRECT_SUMMATIVE_COGNITIVE",
+          "status": "PENDING",
+          "prompt": "Validate actual complete official theory-Summative wording: printed P-11-C-17 is Understanding (reverse-heat-engine principle), while V252 numerical inversion is Application. P-11-C-23 Carnot heat-engine efficiency Knowledge is NOT a refrigerator numeric COP authority. Keep V252 UNSCORED-ENRICHMENT unless an authentic direct permitted outcome is found.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "QUALIFIED_TEACHER_CANDIDATE_KEY_RUBRIC",
+          "status": "PENDING",
+          "prompt": "Even if scientific V252 numeric solution is unique under its own model, do not create or publish a teacher-signed key until a qualified teacher signs scientific and cognitive eligibility. If direct Summative authorization absent, source-independent numeric practice must remain unscored.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "SECOND_INDEPENDENT_CANDIDATE_REVIEW",
+          "status": "PENDING",
+          "prompt": "Second independent reviewer checks V252 four alternatives, actual hot/cold reservoir roles, 250 K mathematical conditional solution, original-copy separation and exact official SLO reason for UNSCORED treatment.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "OWNER_CANDIDATE_SCORED_RELEASE",
+          "status": "HOLD",
+          "prompt": "Explicit owner permission remains HOLD for numeric V252, independent of source original and V261. No scored bank import on algorithmic uniqueness or CI success alone.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        }
+      ]
+    },
+    {
+      "lane": "INDEPENDENT-REVERSE-HEAT-ENGINE-CONCEPT-DRAFT",
+      "candidateId": "U08-V261-REFRIGERATOR-REVERSE-ENGINE-CONCEPT-01",
+      "linkedOriginal": "mcq:10",
+      "sourceCandidateRecord": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+      "authoredTopicChangeNotAnEditToV252": true,
+      "otherNumericalAlternativeId": "U08-V252-CARNOT-REFRIGERATOR-COP-02",
+      "model": {
+        "device": "ordinary work-driven refrigerator as reversed heat engine",
+        "coldToHotNeedsWork": true,
+        "cycleEnergy": "Q_H=Q_C+W_in",
+        "workInputPositive": true,
+        "rejectedHotHeatGreaterThanExtractedColdHeat": true,
+        "correctFunction": "Remove heat from cold cabinet with external work and reject heat to warmer room",
+        "questionContainsNoNumericalCopInversion": true
+      },
+      "provisionalOfficial": {
+        "code": "P-11-C-17",
+        "assessment": "Summative",
+        "printedCognitive": "Understanding",
+        "observedDemand": "Understanding",
+        "candidateItemDirectFit": "DIRECT-PROVISIONAL-NOT-HUMAN-CERTIFIED"
+      },
+      "teacherApprovedAnswerLetter": null,
+      "qualifiedTeacherSloSignoff": null,
+      "secondReviewerSignoff": null,
+      "ownerScoredRelease": "HOLD",
+      "studentScored": false,
+      "gates": [
+        {
+          "gateId": "AUTHORED_CANDIDATE_STEM_AND_PROVENANCE",
+          "status": "PENDING",
+          "prompt": "Inspect exact V261 independently written conceptual Understanding question describing external work moving heat from cold cabinet to warmer kitchen. Verify V252's temperature-calculation question and NBF publisher original remain separate.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "MODEL_AND_INDEPENDENT_PHYSICS",
+          "status": "PENDING",
+          "prompt": "Check cyclic refrigerator energy balance Q_H=Q_C+W_in with W_in>0, so Q_H>Q_C; this is work-driven cold-to-hot heat transport rather than spontaneous flow, heat-engine work output, or heating a cabinet as the normal cooling function.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "UNIQUE_ANSWER_AND_ACCESSIBILITY",
+          "status": "PENDING",
+          "prompt": "Teacher verifies V261 four distinct options have a single defensible conceptual refrigerator statement; identify and exclude misconceptions of spontaneous cold-to-hot transport, heat-engine work production and incorrect heat direction. No approved answer letter in this review.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "OFFICIAL_DIRECT_SUMMATIVE_COGNITIVE",
+          "status": "PENDING",
+          "prompt": "Authenticate full official P-11-C-17 Summative Understanding statement and verify V261's observed Understanding is direct, NOT Application COP algebra; this remains DIRECT-PROVISIONAL and requires actual signed item-level matching.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "QUALIFIED_TEACHER_CANDIDATE_KEY_RUBRIC",
+          "status": "PENDING",
+          "prompt": "Qualified Physics teacher privately signs distinct V261 exact four-option wording, science, unique conceptual response and full official direct theory SLO cognitive evidence before any graded key/rubric is approved.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "SECOND_INDEPENDENT_CANDIDATE_REVIEW",
+          "status": "PENDING",
+          "prompt": "Independent second reviewer verifies work-in/heat-out sign conventions, reverse-engine mechanism, each distractor, original/v252 independence, authentic printed SLO Understanding and accessibility.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        },
+        {
+          "gateId": "OWNER_CANDIDATE_SCORED_RELEASE",
+          "status": "HOLD",
+          "prompt": "Owner-specific separate V261 scored-release permission stays HOLD until authentic qualified teacher science/SLO/key and independent review proofs exist; current GitHub merge is not consent.",
+          "exactCandidateStemOptionsProofRef": null,
+          "fullOfficialDirectSloProofRef": null,
+          "teacherSignoffRef": null,
+          "independentSecondReviewerRef": null,
+          "ownerPermissionRef": null
+        }
+      ]
+    }
+  ],
+  "extraConditionalPhysicsAndSloReview": [
+    {
+      "gateId": "HOT_RESERVOIR_NUMERIC_MISSING",
+      "evidenceRequested": "Review NBF p151 original MCQ10 and log absence of explicit numerical room/hot temperature; do not borrow V252's T_H=300 K.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "CARNOT_MODEL_ASSUMPTION_MISSING",
+      "evidenceRequested": "Verify original does not stipulate ideal reversible Carnot working; real refrigerator COP_C=5 alone cannot determine the cold reservoir's temperature.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "IDEAL_TWO_HOT_TEMPERATURE_COUNTEREXAMPLES",
+      "evidenceRequested": "For ideal reversible refrigerator COP_C=5, demonstrate T_H=300 K yields T_C=250 K, while T_H=288 K yields T_C=240 K; original lacks unique T_H.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "REAL_NONCARNOT_COP_BOUND",
+      "evidenceRequested": "At T_H=300 K and T_C=260 K, Carnot COP_C=260/(300−260)=6.5; real COP_C=5 would be below reversible upper bound. Hence even a specified hot T and actual COP do not require the reversible cold temperature.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "CORRECT_REFRIGERATOR_ENERGY_FLOW",
+      "evidenceRequested": "Check V261 cycle Q_H=Q_C+W_in with W_in positive, Q_H>Q_C and work required for moving thermal energy from colder cabinet to warmer room.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "V252_KELVIN_AND_COP_NOT_HEAT_ENGINE_EFFICIENCY",
+      "evidenceRequested": "Check numerical V252 Kelvin scale and COP_C=T_C/(T_H−T_C). Do not treat COP_C as η_engine=1−T_C/T_H or P-11-C-23 as numeric refrigerator authority.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "V261_UNDERSTANDING_NOT_APPLICATION",
+      "evidenceRequested": "Compare full printed P-11-C-17 Summative Understanding against separately authored V261 simple conceptual heat/work description; do NOT silently apply it to V252 Application.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    },
+    {
+      "gateId": "HUMAN_SECOND_REVIEW_AND_SOURCE_DISPOSITION",
+      "evidenceRequested": "Qualified Physics teacher plus independent reviewer must decide original exclusion, numerical V252 unscored treatment and conceptual V261 item-level future eligibility separately; actual signed evidence stays in private teacher review storage.",
+      "status": "PENDING-HUMAN",
+      "privateEvidenceRef": null,
+      "teacherSignedReviewRef": null
+    }
+  ],
+  "blankHumanEvidenceCsv": "quality/unit08/unit08-v295-mcq10-original-two-alternatives-human-review-gates.csv",
+  "teacherAcademicGuide": "quality/unit08/unit08-v295-mcq10-refrigerator-cop-carnot-vs-reversed-engine-teacher-guide.md",
+  "protection": {
+    "allPublisherOriginalSourceHoldsRemain": true,
+    "sourceMcq10UnrepairedAndUnscored": true,
+    "allFourteenIndependentDraftsUnsigned": true,
+    "noIncorrectAutoTransferP11C17UnderstandingToNumericApplication": true,
+    "noTeacherApprovedOriginalOrCandidateAnswerLetters": true,
+    "noActualTeacherOrSecondHumanSloApprovalClaimed": true,
+    "originalAndBothAlternativesStayUnscored": true,
+    "noStudentQuestionBankSiteMenuOrBuildYourTestChanges": true,
+    "firebaseStudentAuthRolesTeacherRolesAndExistingScoresUntouched": true,
+    "grade11Unit7And8Status": "planned",
+    "grade11Unit7And8Assessment": "not-published",
+    "grade11Unit7And8ScoredQuestionCount": 0,
+    "grade11PinnedUnit1to6Mcqs": 2250,
+    "existingLearningResources": 59,
+    "originalAndCandidatesOwnerRelease": "HOLD"
+  }
+}
