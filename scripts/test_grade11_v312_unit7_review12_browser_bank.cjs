@@ -117,7 +117,7 @@ async function run(){
   assert.deepEqual(Object.values(byUnit).map(q=>q.length),[275,206,220,640,349,560,54]);
   const all=Object.values(byUnit).flat();
   assert.equal(all.length,2304);
-  assert.equal(new Set(all.map(q=>q.id)).size,2292);
+  assert.equal(new Set(all.map(q=>q.id)).size,2304);
   for(let i=0;i<30;i++){
    const x=byUnit[7][i],q=old.questions[i];
    assert.equal(x.id,q.id);assert.equal(x.stem,q.stem);
