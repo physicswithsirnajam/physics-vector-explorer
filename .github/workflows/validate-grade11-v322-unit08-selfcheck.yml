@@ -1,0 +1,55 @@
+name: Grade XI V322 Unit8 Independent Ungraded Self-Study Checks
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-08-v322-independent-selfcheck12.json"
+      - "portal/unit-08-v322-independent-selfcheck.html"
+      - "portal/unit-08-v322-selfcheck.js"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "student-guide.html"
+      - "scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs"
+      - "scripts/test_grade11_v322_unit08_independent12_browser.cjs"
+      - ".github/workflows/validate-grade11-v322-unit08-selfcheck.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-08-v322-independent-selfcheck12.json"
+      - "portal/unit-08-v322-independent-selfcheck.html"
+      - "portal/unit-08-v322-selfcheck.js"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "student-guide.html"
+      - "scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs"
+      - "scripts/test_grade11_v322_unit08_independent12_browser.cjs"
+      - ".github/workflows/validate-grade11-v322-unit08-selfcheck.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  source-ungraded-selfcheck-and-browser:
+    name: source-ungraded-selfcheck-and-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify authored Unit8 concept/key arithmetic and no school grade saving
+        run: |
+          node --check portal/unit-08-v322-selfcheck.js
+          node --check scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs
+          node --check scripts/test_grade11_v322_unit08_independent12_browser.cjs
+          node scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs
+          node scripts/test_grade11_v321_unit08_exercise_directory_static.cjs
+          node scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium for real student selfcheck QA
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Verify ungraded feedback, logo, source lessons, no student tracking, three viewports
+        run: node scripts/test_grade11_v322_unit08_independent12_browser.cjs
