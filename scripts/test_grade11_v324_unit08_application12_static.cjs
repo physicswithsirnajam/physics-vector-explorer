@@ -70,7 +70,10 @@ assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2304);
 assert.equal(first.questionCount,12);
 assert.equal(first.testBuilderEligible,false);
-for(const source of [page,desk,guide,quick,nav])assert.ok(source.includes('unit-08-v324-application-selfcheck.html'),'student route absent');
+for(const [name,source] of [['Unit 8 Learning Desk',desk],['Student Guide',guide],['Exam Quick Access',quick],['Global Units & Resources menu',nav]])
+ assert.ok(source.includes('unit-08-v324-application-selfcheck.html'),'Set 2 student route absent in '+name);
+// The self-check page is the destination: it links back to Set 1 rather than itself.
+assert.match(page,/href="\.\/unit-08-v322-independent-selfcheck\.html"/);
 assert.match(page,/data-school-scored-release="false"/);
 assert.match(page,/data-independent-study="true"/);
 assert.match(page,/unit-08-v322-independent-selfcheck\.html/);
