@@ -53,10 +53,10 @@ function sourceIntegrity(){
  }
  assert.equal((pageSource.match(/data-kind="lesson-preview"/g)||[]).length,1);
  const unit7Markup=pageSource.slice(pageSource.indexOf('id="unit-7"'));
- assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="pending"'),
-  'Unit7 has no public MCQ bank and must not be tagged as provisional practice');
+ assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="preview"'),
+  'Unit7 first30 owner-authorized provisional practice must be visibly separate from the unreleased original exercise and formal bank');
  for(const text of ['Three public topic studies','11-question set held','eight-question set held',
-  'five-problem set held','No public scored or provisional Unit 7 MCQ bank is released',
+  'five-problem set held','30 ungraded pilot MCQs',
   'not a complete independently certified','Teacher material','Source check pending',
   'Unit 6 remains a preview','560 provisional self-practice MCQs']){
   assert.ok(pageSource.includes(text),'Missing essential academic-status text '+text);
@@ -65,7 +65,7 @@ function sourceIntegrity(){
   assert.ok(nav.includes("id:'v216-u'+unit.unit+'-exercise-status'"));
  }
  assert.ok(nav.includes('Unit 7 · Original textbook exercise and assignment status · No scored release'));
- assert.ok(nav.includes("unit.unit>=1 && unit.unit<=6"));
+ assert.ok(nav.includes("unit.unit>=1 && unit.unit<=7"));
  assert.ok(!pageSource.includes('FIREBASE_APPCHECK_DEBUG_TOKEN'));
  assert.ok(!pageSource.includes('initializeAppCheck'));
  assert.ok(!pageSource.includes('getFirestore'));
@@ -124,10 +124,10 @@ async function testView(browser,base,width,unitValue){
   assert.ok((await section.textContent()).includes('Original end-of-unit numerical problems'));
   if(unitValue==='7'){
    const unit7Mcq=section.locator('[data-kind="mcq-practice"]');
-   assert.equal(await unit7Mcq.getAttribute('data-state'),'pending',
-    'Unit7 unreleased MCQ row cannot be labelled as a public preview');
-   assert.equal(await unit7Mcq.locator('a').count(),0);
-   assert.ok((await unit7Mcq.innerText()).includes('Not released'));
+   assert.equal(await unit7Mcq.getAttribute('data-state'),'preview',
+    'Unit7 first30 owner-authorized ungraded pilot must be distinguished from original exercise holds');
+   assert.equal(await unit7Mcq.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Thirty provisional MCQs are now accessible for ungraded practice');
+   assert.ok((await unit7Mcq.innerText()).includes('30 ungraded pilot MCQs'));
    assert.equal(await section.locator('[data-kind="lesson-preview"] a').count(),3);
    assert.ok((await section.textContent()).includes('not yet approved for release'));
   }
@@ -142,10 +142,10 @@ async function testView(browser,base,width,unitValue){
    assert.equal(await prepare.locator('a[href*="textbook-exercise-status-v216.html?unit='+unitValue+'"]').count(),1);
   }
   if(unitValue==='7'){
-   const future=page.locator('.psn-drawer-future[data-psn-future-units]');
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
    const a=future.locator('a[href*="textbook-exercise-status-v216.html?unit=7"]');
-   assert.equal(await a.count(),1,'Unit7 future-menu status link only');
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),0);
+   assert.equal(await a.count(),1,'Unit7 original NBF exercise status remains available from its live learning menu');
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Unit7 first30 ungraded pilot link');
   }
   assert.equal(await page.locator('.psn-drawer-quick a[href*="textbook-exercise-status-v216.html"]').count(),1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-

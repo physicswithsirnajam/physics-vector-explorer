@@ -143,7 +143,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Unit 6 is a provisional practice preview, not an approved full course. Units 1–6 offer provisional MCQ practice. Units 7 and 8 have public unscored lessons and simulations; their scored question banks are not published.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 30 owner-authorized, ungraded MCQs alongside source-based lessons. The full Unit 7 course and Unit 8 scored MCQs remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -272,7 +272,7 @@
     summary.append(name,indicator);panel.append(summary);
     const body=e('div','psn-drawer-unit-body');
     if(preview)body.append(e('p','psn-drawer-unit-notice',
-      'Provisional self-practice only · Unit 6 individual teacher signoffs and formal graded assessment remain pending.'));
+      'Provisional self-practice only · Unit '+unit.unit+' individual teacher signoffs and graded assessment remain pending.'));
     const groups=new Map(stageDefs.map(s=>[s.key,[]]));
     const seenIds=new Set(),seenHref=new Set();
     function add(record){
@@ -288,7 +288,7 @@
     if(unit.landingHref||studyOnly)add({id:'v140-desk-'+unit.unit,
       title:'Unit '+unit.unit+' · Learning Desk / Overview',
       category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
-    if(unit.unit<=6)add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
+    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===30))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
@@ -398,7 +398,7 @@
     /* V216 — one honest per-unit original textbook exercise status route.
      * Source categories are visibly separate from teacher-prepared practice,
      * never a source-certified MCQ bank or a scored assignment release. */
-    if(unit.unit>=1 && unit.unit<=6){
+    if(unit.unit>=1 && unit.unit<=7){
       add({id:'v216-u'+unit.unit+'-exercise-status',category:'EXAM PREPARATION',
         title:'Unit '+unit.unit+' · Original NBF exercise and assignment status · Find available practice',
         href:'./textbook-exercise-status-v216.html?unit='+unit.unit+'#unit-'+unit.unit,
@@ -617,14 +617,15 @@
       const portalBase=new URL('portal/',root);
       const fragment=document.createDocumentFragment();
       for(const unit of active)fragment.append(renderUnit(unit,map,portalBase));
-      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' &&
+      const activeUnits=new Set(active.map(u=>u.unit));
+      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' && !activeUnits.has(u.unit) &&
         Number.isInteger(u.unit) && u.unit>=7 && u.unit<=14);
       const next=coming.filter(u=>u.unit<=10),later=coming.filter(u=>u.unit>=11);
-      if(next.length)fragment.append(comingSoon(next,'Units 7–10 · Study previews for 7–8; Units 9–10 planned'));
+      if(next.length)fragment.append(comingSoon(next,'Units 9–10 · Planned learning'));
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 topic lessons are navigable now, but Unit 7 and 8 Test Builder banks remain withheld.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 30 provisional ungraded Test Builder MCQs, while Unit 8 has no Test Builder bank.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.

@@ -109,8 +109,8 @@ async function browserCase(browser,base,width,entry){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
    await page.waitForFunction(()=>(document.querySelector('.psn-drawer-loading')?.textContent||'').includes('unit menus'),null,{timeout:20000});
-   const future=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
-   assert.equal(await future.count(),1);await future.locator('summary').click();
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
+   assert.equal(await future.count(),1);await future.locator('summary.psn-drawer-unit-summary').click(); await future.locator('[data-psn-stage="LEARN"] > summary').click();
    const link=future.locator('a[href*="unit-08-topic810-entropy-v234.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic89-refrigerator-v233.html"]').count(),1);

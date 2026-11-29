@@ -137,20 +137,20 @@ async function main(){
    for(let n=1;n<=8;n++)await assertStages(page,n);
     for(const n of [7,8]){
       const study=page.locator('.psn-drawer-unit[data-psn-unit="'+n+'"]');
-      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),0,'Unsupported MCQ bank must stay withheld');
+      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),n===7?1:0,'Unit7 first30 provisional self-practice only; Unit8 bank still held');
       assert.ok((await study.locator('a[href*="unit-0'+n+'-topic"]').count())>0,'Existing unscored topic study must be accessible');
     }
    const u6=units.nth(5);
    assert.ok((await u6.textContent()).includes('individual teacher signoffs'));
    const future=page.locator('.psn-drawer-future');
-   assert.ok((await future.first().innerText()).includes('7–10'));
+   assert.ok((await future.first().innerText()).includes('9–10'));
    await future.first().locator('summary').click();
-   assert.ok((await future.first().innerText()).includes('Unit 7'));
+   assert.ok((await future.first().innerText()).includes('Unit 9'));
    assert.ok((await future.first().innerText()).includes('Unit 10'));
    assert.equal(await future.first().getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
     'Planned unit cannot show an unpublished MCQ bank');
-   assert.ok((await future.first().getByRole('link',{name:/existing simulations/}).count())>=4,
-    'Existing simulations for planned units must remain accessible as enrichment');
+   assert.ok((await page.locator('.psn-drawer-unit[data-psn-unit="8"] a[href*="simulations.html?unit=8"]').count())>=1,
+     'Existing Unit8 simulations remain accessible as study enrichment');
    const u1=await assertStages(page,1);
    await u1.locator('summary.psn-drawer-unit-summary').click();
    assert.ok((await u1.textContent()).includes('Additional Existing Concept Videos'));
@@ -162,7 +162,7 @@ async function main(){
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
    assert.deepEqual(errors.filter(e=>/navigation|drawer/i.test(e)),[]);
-   results.push({width,scenario:'existing public guide',stages:5,availableUnits:6,plannedUnits:8,
+   results.push({width,scenario:'existing public guide',stages:5,availableUnits:8,plannedUnits:6,
     supplementalLinksPresent:true,privateSourceNotUsed:true});
    await page.close();
 

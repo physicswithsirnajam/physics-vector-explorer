@@ -27,17 +27,17 @@ function staticReview(){
  assert.match(nav,/Unit 7 · Study lessons \(unscored\)/);
  assert.match(nav,/Unit 8 · 10 study lessons \(unscored\)/);
  assert.ok(nav.includes("group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');"),'Original unit-group data attribute must be preserved');
- assert.match(nav,/Units 7–10 · Study previews for 7–8; Units 9–10 planned/);
+ assert.match(nav,/Units 9–10 · Planned learning/);
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI Units 1–8/);
  assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,/question-total">2250/);
+ assert.match(guide,/question-total">2280/);
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/studyOnly\?\[\]:/);
- assert.match(builder,/liveBanks=Object\.fromEntries\(\[1,2,3,4,5,6\]/);
- assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=6\)/);
- assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>6/);
+ assert.match(builder,/liveBanks=Object\.fromEntries\(\[1,2,3,4,5,6,7\]/);
+ assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=7\)/);
+ assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>7/);
  assert.ok(!/loadBank\((7|8),/.test(builder));
  for(const anchor of ['unit7-unscored-study-preview','unit8-unscored-study-preview']){
   assert.ok(builder.includes('#'+anchor));
@@ -66,16 +66,19 @@ async function runPage(browser,base,width,kind){
    const quick=page.locator('#psn-resource-drawer .psn-drawer-quick');
    assert.equal(await quick.locator('a[href*="#unit7-unscored-study-preview"]').count(),1);
    assert.equal(await quick.locator('a[href*="#unit8-unscored-study-preview"]').count(),1);
-   const future=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
-   assert.equal(await future.count(),1);
-   await future.locator('summary').click();
-   assert.equal(await future.locator('a[href*="unit-07-learning-intro-v145.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="unit-07-topic72-deformation-v162.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="unit-07-topic73-elastic-energy-v163.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="unit-08-topic8"]').count(),10);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),0);
-   assert.match(await future.innerText(),/10 unscored lessons available/);
+   const seven=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
+   const eight=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
+   assert.equal(await seven.count(),1);assert.equal(await eight.count(),1);
+   await seven.locator('summary.psn-drawer-unit-summary').click();
+   await seven.locator('[data-psn-stage="LEARN"] > summary').click();
+   assert.equal(await seven.locator('a[href*="unit-07-learning-intro-v145.html"]').count(),1);
+   assert.equal(await seven.locator('a[href*="unit-07-topic72-deformation-v162.html"]').count(),1);
+   assert.equal(await seven.locator('a[href*="unit-07-topic73-elastic-energy-v163.html"]').count(),1);
+   assert.equal(await seven.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1);
+   await eight.locator('summary.psn-drawer-unit-summary').click();
+   await eight.locator('[data-psn-stage="LEARN"] > summary').click();
+   assert.equal(await eight.locator('a[href*="unit-08-topic8"]').count(),10);
+   assert.equal(await eight.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
    // The previously hidden lessons can be reached from a prominent link.
    await quick.locator('a[href*="#unit8-unscored-study-preview"]').click();
    await page.waitForURL(u=>u.pathname==='/portal/exam-quick-access.html'&&u.hash==='#unit8-unscored-study-preview');
@@ -84,27 +87,32 @@ async function runPage(browser,base,width,kind){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
-   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored topic lessons/);
+   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*30 provisional MCQs/);
    assert.match(await page.locator('[data-unit="8"]').innerText(),/10 unscored topic lessons/);
-   assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),0);
-   assert.equal(await page.locator('#question-total').innerText(),'2250');
+   assert.equal(await page.locator('#question-total').innerText(),'2280');
   }else{
    const unit=kind==='builder7'?7:8;
    assert.equal((await page.goto(base+'build-your-physics-test.html?unit='+unit,{waitUntil:'domcontentloaded'})).status(),200);
    const study=page.locator('#unit7-8-study-access');
    assert.equal(await study.count(),1);
-   for(const n of [7,8]){
-    assert.equal(await study.locator('a[href*="#unit'+n+'-unscored-study-preview"]').count(),1);
-    const checkbox=page.locator('#units input[name="unit"][value="'+n+'"]');
-    assert.equal(await checkbox.count(),1);
-    assert.equal(await checkbox.isDisabled(),true);
-    assert.equal(await checkbox.isChecked(),false);
+   const c7=page.locator('#units input[name="unit"][value="7"]');
+   const c8=page.locator('#units input[name="unit"][value="8"]');
+   assert.equal(await c7.count(),1);assert.equal(await c8.count(),1);
+   assert.equal(await c7.isDisabled(),false);
+   assert.equal(await c8.isDisabled(),true);
+   if(unit===7){
+    assert.equal(await c7.isChecked(),true);
+    await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
+    assert.ok((await page.locator('#pilotStartLink').getAttribute('href')).includes('practice-engine/index.html'),'Quick Start is the live practice route; Review My Plan contains the secondary hidden link');
+   }else{
+    assert.equal(await c7.isChecked(),false);
+    assert.equal(await page.locator('#units input[name="unit"]:checked').count(),0);
+    assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/requested Unit 8/);
+    assert.equal(await page.locator('#quickStartLink').isVisible(),false);
+    assert.equal(await page.locator('#pilotStartLink').isVisible(),false);
    }
-   assert.equal(await page.locator('#units input[name="unit"]:checked').count(),0,'Do not silently select Unit 1 for study-only deep link');
-   assert.match(await page.locator('#unit7-8-bank-hold').innerText(),new RegExp('requested Unit '+unit));
-   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'No MCQ test launch for unapproved Unit7/8');
-   assert.equal(await page.locator('#pilotStartLink').isVisible(),false,'No alternate test launch');
    assert.equal(await study.locator('a[href*="simulations.html?unit=8"]').count(),1);
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
@@ -118,7 +126,7 @@ async function runPage(browser,base,width,kind){
   const results=[];
   for(const [width,entry] of [[1280,'sidebar'],[390,'sidebar'],[390,'guide'],[1280,'builder7'],[390,'builder8']])
    results.push(await runPage(browser,base,width,entry));
-  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6],liveMcqs:2250,unit7And8BankStatus:'NOT-PUBLISHED',teacherApproval:'PENDING',results},null,2)+'\n');
-  console.log('V236 PASS: Unit7/8 discoverable from left nav, Student Guide and Test Builder; no question bank unlock.');
+  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6,7],liveMcqs:2280,unit7PilotMcqs:30,unit8BankStatus:'NOT-PUBLISHED',teacherApproval:'PENDING',results},null,2)+'\n');
+  console.log('V236 PASS: Unit7/8 discoverable from left nav, Student Guide and Test Builder; first 30 Unit7 provisional browser practice MCQs unlocked; Unit8 exam bank withheld.');
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 })().catch(e=>{console.error('V236 FAILED:',e.stack||e);process.exitCode=1;try{server.close()}catch{}});

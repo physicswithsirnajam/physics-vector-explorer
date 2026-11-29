@@ -105,8 +105,8 @@ async function browserCheck(browser,base,width,entry){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
    await page.waitForFunction(()=>(document.querySelector('.psn-drawer-loading')?.textContent||'').includes('unit menus'),null,{timeout:20000});
-   const group=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
-   assert.equal(await group.count(),1);await group.locator('summary').click();
+   const group=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
+   assert.equal(await group.count(),1);await group.locator('summary.psn-drawer-unit-summary').click(); await group.locator('[data-psn-stage="LEARN"] > summary').click();
    const link=group.locator('a[href*="unit-08-topic87-second-law-v231.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await group.locator('a[href*="unit-08-topic86-reversible-processes-v230.html"]').count(),1);

@@ -1,0 +1,46 @@
+name: Grade XI V306 First30 Unit7 Browser Practice Bank Integration
+on:
+  pull_request:
+    paths:
+      - "question-bank/manifest.json"
+      - "question-bank/grade-11/unit-07-v306-public-practice-release.json"
+      - "shared/practice-bank-unit7-v306.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "portal/learning-catalog.json"
+      - "scripts/test_grade11_v306_unit7_first30_public_builder.cjs"
+      - "quality/unit07/unit07-v306-first30-ungraded-test-builder-release-guide.md"
+      - ".github/workflows/validate-grade11-v306-unit07-first30-public-builder.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/manifest.json"
+      - "question-bank/grade-11/unit-07-v306-public-practice-release.json"
+      - "shared/practice-bank-unit7-v306.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "portal/learning-catalog.json"
+      - "scripts/test_grade11_v306_unit7_first30_public_builder.cjs"
+      - "quality/unit07/unit07-v306-first30-ungraded-test-builder-release-guide.md"
+      - ".github/workflows/validate-grade11-v306-unit07-first30-public-builder.yml"
+jobs:
+  v306-unit7-integration-source-mixed-and-ungraded-holds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: JavaScript syntax checks
+        run: |
+          node --check shared/practice-bank-unit7-v306.js
+          node --check shared/practice-bank-adapter-v55.js
+          node --check shared/multi-unit-planner-v56.js
+          node --check scripts/test_grade11_v306_unit7_first30_public_builder.cjs
+      - name: Original source keys plus explicit owner-only release and no-cloud/official-scoring check
+        run: node scripts/test_grade11_v306_unit7_first30_public_builder.cjs

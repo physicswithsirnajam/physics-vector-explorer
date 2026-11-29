@@ -23,7 +23,8 @@ async function sourceIntegrity(){
  vm.runInContext(read('shared/multi-unit-planner-v56.js'),ctx);
  const a=ctx.PSNPracticeBankV55,p=ctx.PSNMultiUnitV56;
  assert.ok(a&&p);assert.equal(p.isValidUnits([1,2,3,4,5,6]),true);
- assert.equal(p.isValidUnits([1,7]),false);assert.equal(p.isValidUnits([1,1]),false);
+ assert.equal(p.isValidUnits([1,7]),true,'V306 ungraded Unit7 pilot');
+ assert.equal(p.isValidUnits([1,8]),false,'Unit8 test bank withheld');assert.equal(p.isValidUnits([1,1]),false);
  assert.equal(p.isValidUnits([6]),true);
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>a.loadBank(u,'question-bank/grade-11/')));
  assert.deepEqual(banks.map(b=>b.questions.length),totals);
@@ -135,8 +136,8 @@ async function browserCheck(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Do not invent individual B33 tags');
   await page.locator('#slo').fill('');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2250 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),6);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2280 eligible MCQ'));
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'six-unit 30-MCQ plan not feasible');
   await page.locator('#arrangement').selectOption('scenario');
@@ -148,15 +149,15 @@ async function browserCheck(){
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('#submit').click();
   await page.waitForFunction(()=>!document.getElementById('result').classList.contains('hidden'));
-  assert.equal(await page.locator('#unitStats .slo-chip').count(),6,'Six-unit results need all six breakdowns');
+  assert.equal(await page.locator('#unitStats .slo-chip').count(),7,'Mixed seven-unit provisional practice has all seven unit breakdowns');
   await page.goto(base+'build-your-physics-test.html?unit=6',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
   const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
   assert.ok(dims.scroll<=dims.width+2,'390px mobile overflow: '+JSON.stringify(dims));
   await page.screenshot({path:path.join(out,'03-mobile-sixth-bank.png'),fullPage:false});
   await page.goto(base+'practice-engine/index.html?unit=7&count=20',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
-  assert.equal(await page.locator('#start').isVisible(),false,'Unit7 direct URL must fail closed');
+  await page.waitForFunction(()=>!document.getElementById('start').classList.contains('hidden'));
+  assert.equal(await page.locator('#start').isVisible(),true,'Owner-authorized Unit7 pilot direct link should launch only ungraded self-practice');
   assert.deepEqual(errors,[],'Browser JS errors');
   console.log('V77 browser pass: U6 solo, grouped mixed, six-unit random, scenario fail-closed, SLO caution, score privacy and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

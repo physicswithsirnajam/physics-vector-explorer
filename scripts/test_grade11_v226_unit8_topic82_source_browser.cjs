@@ -188,9 +188,9 @@ async function studentBrowser(browser,base,width,entry){
    await page.waitForFunction(()=>(
     document.querySelector('.psn-drawer-loading')?.textContent||''
    ).includes('unit menus'),null,{timeout:20000});
-   const future=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
    assert.equal(await future.count(),1);
-   await future.locator('summary').click();
+   await future.locator('summary.psn-drawer-unit-summary').click(); await future.locator('[data-psn-stage="LEARN"] > summary').click();
    const links=future.locator('a[href*="unit-08-topic82-kinetic-gases-work-v226.html"]');
    assert.equal(await links.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic81-thermal-equilibrium-v225.html"]').count(),1);

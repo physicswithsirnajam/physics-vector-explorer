@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('Not found')}
 });
 function audit(){
- assert.equal(units.length,6);assert.equal(data.resources.length,59);
+ assert.equal(units.length,7);assert.equal(data.resources.length,59);
  assert.equal(units.reduce((n,u)=>n+u.resourceIds.length,0),59);
  assert.ok(read('shared/navigation.js').includes("portal/learning-catalog.json"),'public catalog must be source');
  assert.ok(read('shared/navigation.js').includes('permitNavigation'),'unfinished quiz protection must remain');
@@ -63,7 +63,7 @@ async function main(){
   await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');
   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),true);
-   for(const n of [7,8]){const section=page.locator('#psn-resource-drawer .psn-drawer-unit[data-psn-unit="'+n+'"]');assert.equal(await section.count(),1);assert.equal(await section.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),0);}
+   for(const n of [7,8]){const section=page.locator('#psn-resource-drawer .psn-drawer-unit[data-psn-unit="'+n+'"]');assert.equal(await section.count(),1);assert.equal(await section.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),n===7?1:0,'Unit7 provisional and Unit8 HOLD');}
   assert.equal(await page.locator('#psn-nav-backdrop').isVisible(),true);
   assert.ok((await page.locator('#psn-resource-drawer .psn-drawer-stage-links a').count())>=62,'all original catalogue resources plus existing video and unit links must remain in drawer');
   assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/8 available or provisional Grade XI unit menus/);

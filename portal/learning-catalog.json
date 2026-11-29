@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "pilot-v96-unit06-provisional-public-practice-discovery",
-  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Current Grade XI Units 1–5 retain 1,690 provisional MCQs and partial Unit 6 Topics 6.1–6.7 contribute 560 more, giving 2,250 public Test Builder items, and 31 public simulations. Individual public study pages and answer keys remain readable by direct URL; private progress and enrolled courseLessons use Firebase Security Rules. Protected notes migration is planned, not active. Existing Grade XI pilot enrollment is currently self-enrolled, not admin-approved.",
+  "catalogVersion": "pilot-v306-unit07-first30-ungraded-browser-practice",
+  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Current Grade XI Units 1–5 retain 1,690 provisional MCQs, partial Unit 6 Topics 6.1–6.7 contribute 560, and 30 owner-authorized, source-matched Unit 7 MCQs are available for ungraded browser-only Learn & Practise (2,280 public Test Builder items total). Official per-item SLO certification and independent science reviews are still pending; Unit 8 remains 0 live MCQs, and 31 public simulations remain. Individual public study pages and answer keys remain readable by direct URL; private progress and enrolled courseLessons use Firebase Security Rules. Protected notes migration is planned, not active. Existing Grade XI pilot enrollment is currently self-enrolled, not admin-approved.",
   "grades": [
     {
       "grade": 11,
@@ -264,12 +264,12 @@
           "unit": 7,
           "title": "Physics of Solids",
           "status": "planned",
-          "summary": "Three public unscored study lessons are available for Topics 7.1, 7.2 and 7.3. The complete Unit 7 question bank, textbook exercise editions and graded assessments remain unpublished.",
+          "summary": "Three unscored Unit 7 lessons and 30 owner-authorized source-screened standalone MCQs are available in ungraded Learn & Practise. The full Unit 7 course, official exercises and school-scored assessment remain planned.",
           "questionBankCount": 0,
           "assessmentStatus": "not-published",
           "resourceIds": [],
-          "qualityStatus": "topics-7.1-to-7.3-public-unscored-study; source-MCQ-answer-and-exercise-teacher-approval-pending",
-          "studentNotice": "NBF Unit 7 public unscored learning: Topic 7.1 introductory pp.113–116 (P-11-B-22), Topic 7.2 deformation in solids and Topic 7.3 elastic potential energy. These are study aids only. Original MCQ banks, official end-of-unit exercises and graded assessment are not available as approved student tests.",
+          "qualityStatus": "first30-source-screened-owner-authorized-for-ungraded-practice; independent-answer-science-and-official-per-item-FBISE-SLO-cognitive-review-pending; remaining210-topic-MCQs-and34-exercises-held",
+          "studentNotice": "First 30 original source-matched Unit 7 MCQs (10 each Topics 7.1, 7.2, 7.3) are available for provisional Learn & Practise only with All learning outcomes, Unclassified cognitive level and no individual SLO filter. They have source-authored keys and feedback but lack independent scientific/SLO signoff. Browser self-assessment only; no school grades or Firebase result saving. The other 210 topic MCQs and 34 NBF end-exercise items remain under review. Unit 8 remains study only.",
           "simulationCount": 2,
           "simulationHref": "./simulations.html?unit=7",
           "simulationMapStatus": "provisional-topic-navigation",
@@ -295,7 +295,15 @@
               "href": "./unit-07-topic73-elastic-energy-v163.html",
               "access": "public-unscored-study-teacher-review"
             }
-          ]
+          ],
+          "practiceHref": "../build-your-physics-test.html?unit=7",
+          "practiceStatus": "provisional-browser-only-not-school-scored",
+          "examReady": false,
+          "cloudResultSaving": false,
+          "practicePreviewStatus": "public-provisional",
+          "partialTestBuilderMcqCount": 30,
+          "partialTestBuilderHref": "../build-your-physics-test.html?unit=7",
+          "partialTestBuilderStatus": "owner-authorized-browser-only-first30-source-matched"
         },
         {
           "unit": 8,
