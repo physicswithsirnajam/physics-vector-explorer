@@ -24,7 +24,7 @@ async function sourceIntegrity(){
  const a=ctx.PSNPracticeBankV55,p=ctx.PSNMultiUnitV56;
  assert.ok(a&&p);assert.equal(p.isValidUnits([1,2,3,4,5,6]),true);
  assert.equal(p.isValidUnits([1,7]),true,'V306 ungraded Unit7 pilot');
- assert.equal(p.isValidUnits([1,8]),false,'Unit8 test bank withheld');assert.equal(p.isValidUnits([1,1]),false);
+ assert.equal(p.isValidUnits([1,8]),true,'Unit8 original provisional ungraded practice enabled; school-scored bank held');assert.equal(p.isValidUnits([1,1]),false);
  assert.equal(p.isValidUnits([6]),true);
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>a.loadBank(u,'question-bank/grade-11/')));
  assert.deepEqual(banks.map(b=>b.questions.length),totals);
@@ -136,8 +136,8 @@ async function browserCheck(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Do not invent individual B33 tags');
   await page.locator('#slo').fill('');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2304 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2340 eligible MCQ'));
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'six-unit 30-MCQ plan not feasible');
   await page.locator('#arrangement').selectOption('scenario');
