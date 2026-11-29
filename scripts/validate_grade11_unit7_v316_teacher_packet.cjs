@@ -78,5 +78,7 @@ function main(){
   console.log('Ready for private follow-up review ONLY; still NOT approved for student release.');
  }
 }
-try{main()}catch(e){console.error('V316 invalid private packet: '+e.message);process.exitCode=1;}
+if(require.main===module){
+ try{main()}catch(e){console.error('V316 invalid private packet: '+e.message);process.exitCode=1;}
+}
 module.exports={validate};
