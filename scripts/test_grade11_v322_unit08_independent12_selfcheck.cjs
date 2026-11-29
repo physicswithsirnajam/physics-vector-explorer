@@ -100,7 +100,7 @@ assert.match(page,/<i>W<\/i><sub>by<\/sub>/);
 assert.match(app,/fetch\('\.\.\/question-bank\/grade-11\/unit-08-v322-independent-selfcheck12\.json'/);
 assert.match(app,/textContent=q\.stem/);
 assert.match(app,/textContent=q\.explanation/);
-assert.match(app,/q\.schoolScoredEligible/); // see validation note
+assert.match(app,/bank\.schoolScoredEligible!==false/);
 for(const [asset,source] of [['page',page],['app',app]]){
  for(const prohibited of [/localStorage/,/sessionStorage/,/indexedDB/,/firebase/,/saveResult/,/uploadResult/,/studentUid/,/scoreTotal/]){
   assert.doesNotMatch(source,prohibited,asset+' must not collect grades, names or persistent results');
