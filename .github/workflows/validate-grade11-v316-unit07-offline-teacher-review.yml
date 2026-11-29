@@ -1,0 +1,44 @@
+name: Grade XI V316 Offline Teacher Decisions Local-Only QA
+on:
+  pull_request:
+    paths:
+      - "tools/grade11-unit7-v316-offline-teacher-review.html"
+      - "scripts/validate_grade11_unit7_v316_teacher_packet.cjs"
+      - "scripts/test_grade11_v316_offline_teacher_decisions.cjs"
+      - "scripts/test_grade11_v316_offline_teacher_browser_qa.cjs"
+      - ".github/workflows/validate-grade11-v316-unit07-offline-teacher-review.yml"
+      - "quality/unit07/unit07-v316-offline-review-handoff.md"
+  push:
+    branches: [main]
+    paths:
+      - "tools/grade11-unit7-v316-offline-teacher-review.html"
+      - "scripts/validate_grade11_unit7_v316_teacher_packet.cjs"
+      - "scripts/test_grade11_v316_offline_teacher_decisions.cjs"
+      - "scripts/test_grade11_v316_offline_teacher_browser_qa.cjs"
+      - ".github/workflows/validate-grade11-v316-unit07-offline-teacher-review.yml"
+jobs:
+  offline-review-source-privacy-and-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax and source/privacy boundary tests
+        run: |
+          node --check scripts/validate_grade11_unit7_v316_teacher_packet.cjs
+          node --check scripts/test_grade11_v316_offline_teacher_decisions.cjs
+          node --check scripts/test_grade11_v316_offline_teacher_browser_qa.cjs
+          node scripts/test_grade11_v316_offline_teacher_decisions.cjs
+          node scripts/test_grade11_v315_unit7_science_hold.cjs
+          node scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+          node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
+      - name: Install browser for actual private-packet offline QA
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Real browser import, edit, export, CSP/network regression
+        run: node scripts/test_grade11_v316_offline_teacher_browser_qa.cjs

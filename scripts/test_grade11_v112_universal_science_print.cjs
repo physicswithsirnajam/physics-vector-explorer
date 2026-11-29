@@ -9,12 +9,19 @@ const {execFileSync}=require('node:child_process'),{chromium}=require('playwrigh
 const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-artifacts/v112-universal-science-print');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const norm=s=>s.split('\r\n').join('\n');
-const pages=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split(/\r?\n/)
- .filter(p=>p&&!p.startsWith('scripts/fixtures/'));
+const teacherOnlyOfflineTool='tools/grade11-unit7-v316-offline-teacher-review.html';
+const trackedHtml=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split(/\r?\n/);
+// V112 protects PUBLIC/STUDENT routes. The self-contained offline teacher reviewer is
+// intentionally audited by V316's local-only CSP + Chromium QA instead.
+const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&p!==teacherOnlyOfflineTool);
 const direct='sitewide-science-print-v112.js?v=112';
 let groups=0;function pass(msg){groups++;console.log('V112 PASS:',msg)}
 function staticCoverage(){
  assert.ok(pages.length>=110,'Public HTML route inventory unexpectedly incomplete: '+pages.length);
+ assert.ok(trackedHtml.includes(teacherOnlyOfflineTool),'V316 standalone offline reviewer missing from tracked files');
+ const offline=read(teacherOnlyOfflineTool);
+ assert.ok(offline.includes("default-src 'none'")&&offline.includes("connect-src 'none'"),'Offline reviewer lost its no-network Content Security Policy');
+ assert.ok(!offline.includes('shared/navigation.js')&&!offline.includes(direct),'Offline reviewer unexpectedly loads shared public route scripts');
  assert.ok(!pages.some(p=>p.startsWith('scripts/fixtures/')),'Private fixture included in public watermark coverage');
  const nav=read('shared/navigation.js');
  assert.ok(nav.includes("attachPrintWatermark();"),'Established V102 global print stamp lost');
