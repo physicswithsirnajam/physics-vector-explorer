@@ -87,7 +87,7 @@ function checks(){
  assert.equal(500/0.010,50000);
  assert.equal(2.0e6*3.0e-4,600);
  assert.ok(Math.abs(0.5*20*0.040-0.40)<1e-12);
- assert.equal(0.5*200*0.10**2,1);
+ assert.ok(Math.abs(0.5*200*0.10**2-1)<1e-12);
  const g=manifest.grades.find(x=>x.grade===11),u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
  assert.equal(g.coreReleasedBankMcqCount,2250);
  assert.equal(g.totalPublicBrowserPracticeMcqCount,2304);
