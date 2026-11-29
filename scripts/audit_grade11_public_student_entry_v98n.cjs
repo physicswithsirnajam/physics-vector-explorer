@@ -112,7 +112,7 @@ async function functionality(page,item,origin){
   await page.locator('#clearUnits').click();
   assert.equal(await checked.count(),0,'Clear removes all unit selections without submitting');
   await page.locator('#allUnits').click();
-  assert.deepEqual(await checked.evaluateAll(els=>els.map(el=>el.value)),['1','2','3','4','5','6'],'Select all chooses the six released/provisional units');
+  assert.deepEqual(await checked.evaluateAll(els=>els.map(el=>el.value)),['1','2','3','4','5','6','7'],'Select all chooses the original six plus the first30 provisional Unit7 MCQs');
   await page.locator('#resetButton').click();
   assert.deepEqual(await checked.evaluateAll(els=>els.map(el=>el.value)),['6'],'Reset restores Unit 6 deep-link defaults');
   // No question attempt, test execution or grade submission is performed here.

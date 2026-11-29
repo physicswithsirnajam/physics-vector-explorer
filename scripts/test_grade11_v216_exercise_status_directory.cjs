@@ -142,10 +142,10 @@ async function testView(browser,base,width,unitValue){
    assert.equal(await prepare.locator('a[href*="textbook-exercise-status-v216.html?unit='+unitValue+'"]').count(),1);
   }
   if(unitValue==='7'){
-   const future=page.locator('.psn-drawer-future[data-psn-future-units]');
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
    const a=future.locator('a[href*="textbook-exercise-status-v216.html?unit=7"]');
-   assert.equal(await a.count(),1,'Unit7 future-menu status link only');
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),0);
+   assert.equal(await a.count(),1,'Unit7 original NBF exercise status remains available from its live learning menu');
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Unit7 first30 ungraded pilot link');
   }
   assert.equal(await page.locator('.psn-drawer-quick a[href*="textbook-exercise-status-v216.html"]').count(),1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-

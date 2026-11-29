@@ -31,7 +31,7 @@ async function listen(){
 function sourceContract(){
  assert.ok(html.includes('id="unit6SloAuditNote"'),'Missing Unit6 result caution');
  assert.ok(html.includes('No certified Unit 6 SLO performance breakdown is available'));
- assert.ok(html.includes("unit6ProvisionalItems=test.filter(q=>q.assessmentClassification==='summative-topic-provisional')"));
+ assert.ok(html.includes("unit6ProvisionalItems=test.filter(q=>q.unit===6&&q.assessmentClassification==='summative-topic-provisional')"));
  assert.ok(html.includes('$'+'{practiceSloTag(q)} · $'+'{practiceScopeTag(q)}'),'Result review must reuse faithful V129 badge wording');
  assert.ok(html.includes('id="sloAuditNote"'),'Original Unit4 caution must remain');
  assert.ok(html.includes('Copy issue report'));

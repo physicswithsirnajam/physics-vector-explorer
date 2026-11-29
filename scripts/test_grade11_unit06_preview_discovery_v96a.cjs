@@ -70,7 +70,7 @@ assert.ok(nav.includes("u.practicePreviewStatus==='public-provisional'"));
 assert.ok(nav.includes("'Fluid Mechanics (practice preview)'"),'Fallback includes Unit6 desk');
 assert.ok(nav.includes('index===5?'), 'Unit6 fallback must target existing preview page');
 assert.ok(nav.includes('unit.previewResources'), 'preview resource links must render in drawer');
-assert.ok(nav.includes('Unit 6 is a provisional practice preview'));
+assert.ok(nav.includes('Units 1–6 offer provisional MCQ practice'));
 const html=read('portal/index.html');
 assert.ok(html.includes('<strong id="hub-linked-units">6</strong>'));
 assert.ok(html.includes('<strong id="hub-awaiting-units">8</strong>'));

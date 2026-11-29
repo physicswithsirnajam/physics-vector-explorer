@@ -87,7 +87,7 @@ async function runPage(browser,base,width,kind){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
-   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored topic lessons/);
+   assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*30 provisional MCQs/);
    assert.match(await page.locator('[data-unit="8"]').innerText(),/10 unscored topic lessons/);
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),0);

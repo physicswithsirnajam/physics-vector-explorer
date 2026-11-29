@@ -90,7 +90,7 @@ async function verifyBrowser(){
   page.on('response',r=>{if(r.url().includes('127.0.0.1')&&r.status()>=400)missing.push(r.url()+' status '+r.status())});
   const base='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('question-total').textContent==='2250');
+  await page.waitForFunction(()=>document.getElementById('question-total').textContent==='2280');
   assert.equal(await page.locator('.unit').count(),8);
   assert.equal(await page.locator('.unit .links a[href^="build-your-physics-test.html?unit="]').count(),6);
   assert.equal(await page.locator('#psn-global-nav').count(),1);

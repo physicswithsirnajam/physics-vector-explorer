@@ -23,7 +23,8 @@ async function sourceIntegrity(){
  vm.runInContext(read('shared/multi-unit-planner-v56.js'),ctx);
  const a=ctx.PSNPracticeBankV55,p=ctx.PSNMultiUnitV56;
  assert.ok(a&&p);assert.equal(p.isValidUnits([1,2,3,4,5,6]),true);
- assert.equal(p.isValidUnits([1,7]),false);assert.equal(p.isValidUnits([1,1]),false);
+ assert.equal(p.isValidUnits([1,7]),true,'V306 ungraded Unit7 pilot');
+ assert.equal(p.isValidUnits([1,8]),false,'Unit8 test bank withheld');assert.equal(p.isValidUnits([1,1]),false);
  assert.equal(p.isValidUnits([6]),true);
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>a.loadBank(u,'question-bank/grade-11/')));
  assert.deepEqual(banks.map(b=>b.questions.length),totals);

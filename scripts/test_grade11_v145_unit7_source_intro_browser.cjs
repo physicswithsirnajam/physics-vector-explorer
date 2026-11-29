@@ -137,15 +137,16 @@ async function main(){
    await page.screenshot({path:path.join(OUT,img),fullPage:false});
    images.push({width,image:img,publicMaterialOnly:true});
    await menu(page);
-   const future=page.locator('.psn-drawer-future').first();
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
    assert.equal(await future.getAttribute('open'),'',
-    'Current Unit7 must automatically open Next units group');
-   const link=future.getByRole('link',{name:/Unit 7 · Topic 7.1 Learning Introduction/});
+    'Current Unit7 source lesson opens active Unit7 study and pilot menu');
+   const link=future.locator('a[href*="unit-07-learning-intro-v145.html"]');
    assert.equal(await link.count(),1);
    assert.ok((await link.getAttribute('href')).includes('unit-07-learning-intro-v145.html'));
    assert.equal(await link.getAttribute('aria-current'),'page');
-   assert.ok((await future.innerText()).includes('Full course still planned'));
-   assert.equal(await future.getByRole('link',{name:/Build.*Test|Unit 7.*MCQ/}).count(),0);
+   assert.ok((await future.innerText()).includes('Provisional self-practice only'));
+    assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1);
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1);
    assert.equal(await page.locator('.psn-drawer-unit').count(),8,
     'Unit7 study lessons are visible but its scored MCQ bank remains withheld');
    await page.keyboard.press('Escape');
