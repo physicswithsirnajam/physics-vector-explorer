@@ -7,13 +7,18 @@ import {initializeApp,getApp,getApps} from 'https://www.gstatic.com/firebasejs/1
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
 import {getFirestore,collection,addDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 const $=id=>document.getElementById(id);
+// V306: fail closed before any Firebase Auth/Firestore initialization for Unit 7.
+// Deep links ?unit=7 and mixed ?units=1,7 are equally prohibited.
+const v306Query=new URLSearchParams(location.search);
+const v306ContainsUnit7=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('7');
 const button=$('save-result'),status=$('save-result-status');
 let auth=null,db=null,record=null,saved=false,uploading=false,lastSaveError='';
 function say(s){status.textContent=s;}
 function updateButton(){
  const user=auth?.currentUser;
- const supported=!record||[1,2].includes(record.unit);
+ const supported=!v306ContainsUnit7&&(!record||[1,2].includes(record.unit));
  button.disabled=!record||!supported||saved||uploading||!user||!user.emailVerified;
+ if(v306ContainsUnit7){say('Unit 7 provisional self-practice is not eligible for Firebase results. Use Print / Save Results as PDF; this is not a school grade.');return;}
  if(record&&!supported){
   const message=Array.isArray(record.units)&&record.units.length>1
    ?'Cloud saving for combined-unit practice is not active yet. You can print or save your completed self-practice report as a PDF.'
@@ -32,6 +37,7 @@ window.addEventListener('psn:practice-finished',event=>{
 });
 // V100-M: optional App Check runs before saved-practice Firebase services.
 void (async()=>{
+ if(v306ContainsUnit7){updateButton();return;}
  try{
   if(Object.values(firebaseConfig).some(v=>typeof v!=='string'||!v.trim()||v.includes('REPLACE_')))throw Error('Firebase settings are incomplete');
   const app=getApps().length?getApp():initializeApp(firebaseConfig);
@@ -42,7 +48,7 @@ void (async()=>{
 })();
 button.addEventListener('click',async()=>{
  const user=auth?.currentUser;
- if(uploading||saved||!record||!user||!user.emailVerified||!db)return;
+ if(v306ContainsUnit7||uploading||saved||!record||!user||!user.emailVerified||!db)return;
  uploading=true;lastSaveError='';updateButton();say('Saving your practice result…');
  try{
   // Explicit allowlist ensures no UI or privileged profile attributes are sent.
