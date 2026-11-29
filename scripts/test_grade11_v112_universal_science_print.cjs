@@ -10,10 +10,12 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-artifacts/v112-un
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const norm=s=>s.split('\r\n').join('\n');
 const teacherOnlyOfflineTool='tools/grade11-unit7-v316-offline-teacher-review.html';
+const unit8OfflineTeacherDraft='quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html';
+const teacherOnlyOfflineTools=[teacherOnlyOfflineTool,unit8OfflineTeacherDraft];
 const trackedHtml=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split(/\r?\n/);
 // V112 protects PUBLIC/STUDENT routes. The self-contained offline teacher reviewer is
 // intentionally audited by V316's local-only CSP + Chromium QA instead.
-const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&p!==teacherOnlyOfflineTool);
+const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&!teacherOnlyOfflineTools.includes(p));
 const direct='sitewide-science-print-v112.js?v=112';
 let groups=0;function pass(msg){groups++;console.log('V112 PASS:',msg)}
 function staticCoverage(){
@@ -22,6 +24,21 @@ function staticCoverage(){
  const offline=read(teacherOnlyOfflineTool);
  assert.ok(offline.includes("default-src 'none'")&&offline.includes("connect-src 'none'"),'Offline reviewer lost its no-network Content Security Policy');
  assert.ok(!offline.includes('shared/navigation.js')&&!offline.includes(direct),'Offline reviewer unexpectedly loads shared public route scripts');
+ // V325 is another EXPLICITLY NAMED offline teacher-only artifact, not a
+ // deployable student HTML route. Do not exempt a directory or wildcard.
+ assert.ok(trackedHtml.includes(unit8OfflineTeacherDraft),'V325 offline original-source draft missing from tracked files');
+ const unit8Draft=read(unit8OfflineTeacherDraft);
+ assert.ok(unit8Draft.includes("default-src 'none'")&&unit8Draft.includes("connect-src 'none'"),
+   'V325 offline teacher tool lost its no-network Content Security Policy');
+ assert.ok(!unit8Draft.includes('shared/navigation.js')&&!unit8Draft.includes(direct),
+   'V325 offline teacher tool improperly loads the public science/print stack');
+ assert.ok(unit8Draft.includes('DRAFT_REVIEW_INPUT_ONLY_NOT_APPROVAL')&&
+   unit8Draft.includes('schoolScoredReleaseAuthorized:false')&&
+   unit8Draft.includes('studentPracticeReleaseAuthorized:false'),
+   'V325 tool must remain a keyless unapproved source-review draft');
+ assert.doesNotMatch(unit8Draft,/<script\s+src=|<link\s+[^>]*href=|<iframe\b/i,
+   'V325 offline teacher page cannot load remote or same-site dependencies');
+ assert.ok(!pages.includes(unit8OfflineTeacherDraft),'Offline V325 draft is not a public watermark route');
  assert.ok(!pages.some(p=>p.startsWith('scripts/fixtures/')),'Private fixture included in public watermark coverage');
  const nav=read('shared/navigation.js');
  assert.ok(nav.includes("attachPrintWatermark();"),'Established V102 global print stamp lost');
