@@ -38,7 +38,7 @@ assert.match(html,/DRAFT_REVIEW_INPUT_ONLY_NOT_APPROVAL/);
 assert.match(html,/not embedded in this review packet/);
 assert.match(html,/Original textbook page viewed/);
 assert.match(html,/independently calculated or reasoned/);
-assert.doesNotMatch(html,/<script\s+src=|<link\s+[^>]*href=|<iframe\b|\bfetch\s*\(|XMLHttpRequest|sendBeacon\s*\(|localStorage|sessionStorage|firebase\\.initializeApp\\s*\\(|getFirestore\\s*\\(/i);
+assert.doesNotMatch(html,/<script\s+src=|<link\s+[^>]*href=|<iframe\b|\bfetch\s*\(|XMLHttpRequest|sendBeacon\s*\(|localStorage|sessionStorage|firebase\.initializeApp\s*\(|getFirestore\s*\(/i);
 const matches=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(matches.length,1);
 new vm.Script(matches[0][1],{filename:'v325-offline-source-draft.js'});
