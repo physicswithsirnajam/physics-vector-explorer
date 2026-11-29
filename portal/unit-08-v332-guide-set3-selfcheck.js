@@ -1,5 +1,5 @@
 /* V332: independently authored Unit8 guidebook-anchored ungraded self-study.
- * No score, persistence, Firebase, account lookup, or Test Builder import.
+ * No score, persistent storage, account lookup, cloud writes, or Test Builder import.
  * Two-step worked explanations use textContent (no unsafe HTML from JSON).
  */
 (function(){
