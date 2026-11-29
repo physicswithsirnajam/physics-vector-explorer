@@ -105,7 +105,7 @@ async function openMenu(page){
  },null,{timeout:18000});
  const label=await page.locator('.psn-drawer-loading').innerText();
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
- assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),6);
+ assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),8,'Two existing Unit7/8 public study-only menus now complement six earlier practice menus');
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),2);
 }
 async function assertStages(page,unitNumber){
@@ -134,7 +134,12 @@ async function main(){
    await page.getByRole('button',{name:'Open unit resources menu'}).waitFor({state:'visible',timeout:10000});
    await openMenu(page);
    const units=page.locator('.psn-drawer-unit');
-   for(let n=1;n<=6;n++)await assertStages(page,n);
+   for(let n=1;n<=8;n++)await assertStages(page,n);
+    for(const n of [7,8]){
+      const study=page.locator('.psn-drawer-unit[data-psn-unit="'+n+'"]');
+      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),0,'Unsupported MCQ bank must stay withheld');
+      assert.ok((await study.locator('a[href*="unit-0'+n+'-topic"]').count())>0,'Existing unscored topic study must be accessible');
+    }
    const u6=units.nth(5);
    assert.ok((await u6.textContent()).includes('individual teacher signoffs'));
    const future=page.locator('.psn-drawer-future');

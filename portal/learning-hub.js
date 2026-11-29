@@ -33,12 +33,20 @@ function chip(text,kind){
  if(kind)item.dataset.live=kind;
  return item;
 }
+// V302: topic lessons are already public. Discover them; NEVER enable unverified scored MCQ banks.
+function isPublicStudyOnly(u){return (u.unit===7||u.unit===8)&&u.status==='planned'&&u.assessmentStatus==='not-published'&&u.questionBankCount===0&&typeof u.learningPreviewHref==='string'&&Array.isArray(u.additionalLearningPreviews)&&u.additionalLearningPreviews.length===(u.unit===7?2:9)&&u.additionalLearningPreviews.every(x=>x.access==='public-unscored-study-teacher-review');}
+function studyOnlyTopicLinks(u){
+  if(!isPublicStudyOnly(u))return [];
+  return [{id:'v302-unit'+u.unit+'-intro',title:'Unit '+u.unit+' · Topic '+u.unit+'.1 study lesson',category:'STUDY',href:u.learningPreviewHref,public:true,access:'public-link',description:'Existing public lesson, not scored MCQ practice.'},
+    ...u.additionalLearningPreviews.map(t=>({id:'v302-unit'+u.unit+'-topic-'+t.topic,title:'Unit '+u.unit+' · Topic '+t.topic+' — '+t.title,category:'STUDY',href:t.href,public:true,access:'public-link',description:'Existing public topic lesson; academic test bank not yet published.'}))];
+}
 function renderResourceList(grade,active){
  const wrap=resetChildren('hub-resources');
  const visibleUnits=selectedUnit==='all'?active:active.filter(u=>String(u.unit)===selectedUnit);
  const ids=[...new Set(visibleUnits.flatMap(u=>u.resourceIds||[]))];
  const records=[...ids.map(id=>catalogue.resources.find(x=>x.id===id)),
-   ...visibleUnits.filter(u=>u.practicePreviewStatus==='public-provisional').flatMap(u=>Array.isArray(u.previewResources)?u.previewResources:[])];
+   ...visibleUnits.filter(u=>u.practicePreviewStatus==='public-provisional').flatMap(u=>Array.isArray(u.previewResources)?u.previewResources:[]),
+   ...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks)];
  const filter=byId('hub-resource-filter')?.value||'all';
  const term=(byId('hub-resource-search')?.value||'').trim().toLowerCase();
  const browseButton=byId('hub-browse-all');
@@ -100,7 +108,9 @@ function renderGrade(){
  if(!grade){line.textContent='Grade XI catalogue is not available.';return;}
  const published=grade.units.filter(u=>u.status==='available');
  const previews=grade.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
+ const studyOnly=grade.units.filter(isPublicStudyOnly);
  const active=[...published,...previews].sort((a,b)=>a.unit-b.unit);
+ active.push(...studyOnly);active.sort((a,b)=>a.unit-b.unit);
  const planned=grade.units.filter(u=>!active.includes(u));
  const total=grade.units.length;
  const unitFilter=byId('hub-unit-filter');
@@ -115,7 +125,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${published.length} published-resource units + ${previews.length} provisional practice preview${previews.length===1?'':'s'} · ${active.length} of ${total} units with learning resources. Full Unit 6 course and formal assessment remain pending.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 and Unit 8 lessons are available now. Their MCQ Test Builder banks remain unpublished.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -132,14 +142,14 @@ function renderGrade(){
   const title=document.createElement('strong');title.textContent=`Unit ${u.unit} — ${u.title}`;
   const bankCount=Number(u.questionBankCount)>0?Number(u.questionBankCount):u.practicePreviewStatus==='public-provisional'?Number(u.partialTestBuilderMcqCount)||0:0;
   const hasBank=bankCount>0;
-  top.append(title,chip(u.practicePreviewStatus==='public-provisional'?'Provisional practice · Teacher approval pending':hasBank?'Pilot MCQ practice':'Enrolled study lessons','true'));
+  top.append(title,chip(isPublicStudyOnly(u)?'Public topic lessons · Study now':u.practicePreviewStatus==='public-provisional'?'Provisional practice · Teacher approval pending':hasBank?'Pilot MCQ practice':'Enrolled study lessons','true'));
   const desc=document.createElement('p');desc.textContent=u.summary||'';
   const meta=document.createElement('div');meta.className='hub-unit-meta';
-  meta.append(chip(hasBank?`${bankCount} provisional MCQs`:'Unit MCQs not yet imported'),chip(u.practicePreviewStatus==='public-provisional'?'First-pass inspected · Certification pending':hasBank?'MCQ academic review pending':'Unit source package QC passed'));
+  meta.append(chip(isPublicStudyOnly(u)?`${studyOnlyTopicLinks(u).length} study lessons`:hasBank?`${bankCount} provisional MCQs`:'Unit MCQs not yet imported'),chip(isPublicStudyOnly(u)?'Test Builder MCQs not released':u.practicePreviewStatus==='public-provisional'?'First-pass inspected · Certification pending':hasBank?'MCQ academic review pending':'Unit source package QC passed'));
   const note=document.createElement('p');note.className='hub-unit-note';
   note.textContent=u.studentNotice||'Available for exploratory self-practice; academic approval remains in progress.';
   card.append(top,desc,meta,note);
-  const unitHref=u.landingHref?safeHref(u.landingHref):null;
+  const unitHref=(u.landingHref|| (isPublicStudyOnly(u)?u.learningPreviewHref:null))?safeHref(u.landingHref||u.learningPreviewHref):null;
   if(unitHref){const link=document.createElement('a');link.href=unitHref;link.className='btn btn-secondary btn-small';link.textContent=`Open Unit ${u.unit} ${u.practicePreviewStatus==='public-provisional'?'Learning Desk Preview':'Learning Desk'} ↗`;card.append(link);}
   if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&u.unit<=6){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
@@ -190,7 +200,7 @@ export function initLearningHub(){
   showAllResources=!showAllResources;
   if(catalogue&&selectedGrade==='11'){
    const grade=catalogue.grades.find(g=>g.grade===11);
-   const visible=grade?.units.filter(u=>u.status==='available'||u.practicePreviewStatus==='public-provisional')||[];
+   const visible=grade?.units.filter(u=>u.status==='available'||u.practicePreviewStatus==='public-provisional'||isPublicStudyOnly(u))||[];
    renderResourceList(grade,visible);
   }
  });

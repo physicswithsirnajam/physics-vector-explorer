@@ -146,8 +146,8 @@ async function main(){
    assert.equal(await link.getAttribute('aria-current'),'page');
    assert.ok((await future.innerText()).includes('Full course still planned'));
    assert.equal(await future.getByRole('link',{name:/Build.*Test|Unit 7.*MCQ/}).count(),0);
-   assert.equal(await page.locator('.psn-drawer-unit').count(),6,
-    'Unit7 preview must not claim full course is available');
+   assert.equal(await page.locator('.psn-drawer-unit').count(),8,
+    'Unit7 study lessons are visible but its scored MCQ bank remains withheld');
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
    assert.deepEqual(exceptions,[],'JS runtime exceptions at '+width);
@@ -167,7 +167,8 @@ async function main(){
   // design; expand it before asserting an accessible learner link.
   await future.locator('summary').click();
   assert.equal(await future.getByRole('link',{name:/Unit 7 · Topic 7.1 Learning Introduction/}).count(),1);
-  assert.equal(await guide.locator('.psn-drawer-unit').count(),6);
+  assert.equal(await guide.locator('.psn-drawer-unit').count(),8);
+   assert.equal(await guide.locator('.psn-drawer-unit[data-psn-unit="7"] a[href*="build-your-physics-test.html?unit=7"]').count(),0);
   await guide.close();
  }finally{
   if(browser)await browser.close();
