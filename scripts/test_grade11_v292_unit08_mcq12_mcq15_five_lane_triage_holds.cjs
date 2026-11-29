@@ -111,7 +111,7 @@ assert.equal(rows.length,36);
 assert.deepEqual(rows[0],["original_source_id","review_lane","independent_candidate_id","source_book_page","evidence_gate_number","gate_id","case_specific_science_and_official_slo_evidence_prompt","status","full_source_or_candidate_private_reference","qualified_physics_teacher_proof","independent_second_reviewer_proof","actual_printed_direct_summative_slo_proof","signed_exact_key_or_source_disposition_proof","owner_item_scored_release_proof"]);
 assert.equal(rows.slice(1).filter(x=>x[7]==='HOLD').length,5);
 assert.equal(rows.slice(1).filter(x=>x[7]==='PENDING').length,30);
-for(const r of rows.slice(1)){assert.equal(r.length,14);assert.equal(r[3],'151');assert.ok(r[6].length>95);assert.deepEqual(r.slice(8),['','','','','','']);assert.equal(r[7],r[5].endsWith('SCORED_RELEASE')?'HOLD':'PENDING');}
+for(const r of rows.slice(1)){assert.equal(r.length,14);assert.equal(r[3],'151');assert.ok(r[6].length>55);assert.equal(r[6],r[1]==='PUBLISHER-ORIGINAL'?p.originalScienceRefereePrompts[r[0]][r[5]]:p.independentCandidateScienceRefereePrompts[r[2]][r[5]],'Exact case-specific review prompt must match evidence packet');assert.deepEqual(r.slice(8),['','','','','','']);assert.equal(r[7],r[5].endsWith('SCORED_RELEASE')?'HOLD':'PENDING');}
 for(const [k,v] of Object.entries(p.privacy))assert.equal(v,true,'privacy hold '+k);
 for(const [k,v] of Object.entries(p.protection))if(typeof v==='boolean')assert.equal(v,true,'protection hold '+k);
 assert.equal(p.protection.grade11Unit7And8Status,'planned');
