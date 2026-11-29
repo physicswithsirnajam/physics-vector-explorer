@@ -1,0 +1,34 @@
+name: Grade XI V309 Unit7 Next12 Science QC Teacher Holds
+on:
+  pull_request:
+    paths:
+      - "quality/unit07/unit07-v309-next12-science-teacher-decision-register.json"
+      - "quality/unit07/unit07-v309-next12-science-teacher-review.md"
+      - "scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs"
+      - ".github/workflows/validate-grade11-v309-unit07-science-review.yml"
+      - "question-bank/grade-11/unit-07-v308-next12-staged-review.json"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit07/unit07-v309-next12-science-teacher-decision-register.json"
+      - "quality/unit07/unit07-v309-next12-science-teacher-review.md"
+      - "scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs"
+      - ".github/workflows/validate-grade11-v309-unit07-science-review.yml"
+jobs:
+  source-verified-review-only-no-new-student-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate V309 JSON and source-hold invariants
+        run: |
+          node --check scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs
+          node scripts/test_grade11_v308_unit7_next12_staging.cjs
+          node scripts/test_grade11_v309_unit07_next12_science_qc_holds.cjs
+      - name: Confirm existing V306 student bank unchanged
+        run: node scripts/test_grade11_v306_unit7_first30_public_builder.cjs
