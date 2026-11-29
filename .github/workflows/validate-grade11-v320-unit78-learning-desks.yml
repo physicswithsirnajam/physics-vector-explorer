@@ -1,0 +1,63 @@
+name: Grade XI V320 Unit7-8 Direct Student Learning Desks
+on:
+  pull_request:
+    paths:
+      - "portal/unit78-learning-desk-v320.css"
+      - "portal/unit-07-learning-desk-v320.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "portal/exam-quick-access.html"
+      - "portal/textbook-exercise-status-v216.html"
+      - "student-guide.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v320_unit78_student_desks_static.cjs"
+      - "scripts/test_grade11_v320_unit78_student_desks_browser.cjs"
+      - ".github/workflows/validate-grade11-v320-unit78-learning-desks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "portal/unit78-learning-desk-v320.css"
+      - "portal/unit-07-learning-desk-v320.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "portal/exam-quick-access.html"
+      - "portal/textbook-exercise-status-v216.html"
+      - "student-guide.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v320_unit78_student_desks_static.cjs"
+      - "scripts/test_grade11_v320_unit78_student_desks_browser.cjs"
+      - ".github/workflows/validate-grade11-v320-unit78-learning-desks.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  source-safe-study-and-direct-browser:
+    name: source-safe-study-and-direct-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source metadata, complete lesson links, anchor IDs, portal bank holds
+        run: |
+          node --check scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node --check scripts/test_grade11_v320_unit78_student_desks_browser.cjs
+          node --check shared/navigation.js
+          node scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+          node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
+          node scripts/test_grade11_v302_unit7_8_study_navigation_no_scored_release.cjs
+      - name: Install Chromium for actual student navigation QA
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Verify source-bound lesson, examples, desk links, mobile layout and watermark
+        run: |
+          node scripts/test_grade11_v320_unit78_student_desks_browser.cjs
+          node scripts/test_grade11_v236_units78_study_discovery_browser.cjs

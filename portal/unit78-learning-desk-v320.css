@@ -1,0 +1,49 @@
+/* V320 — original source-preserving Grade XI Unit 7/8 student learning desks.
+   Local assets only. Printable study navigation, no external fonts or student tracking. */
+:root{--navy:#0d213b;--navy2:#132f50;--gold:#d9a850;--ink:#182b40;--muted:#465c73;--border:#cbd7e5;--surface:#fff;--bg:#f3f7fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#165282;text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ce8e2e;outline-offset:4px}
+.skip{position:absolute;top:-110px;left:14px;background:#fff;padding:8px 14px;z-index:99}
+.skip:focus{top:12px}
+.site-header{background:var(--navy);color:#fff;padding:14px max(17px,calc((100% - 1150px)/2));display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font-weight:830;letter-spacing:.035em}
+.brand img{width:55px;height:55px;object-fit:contain;flex:none}
+.brand small{display:block;font-size:.75rem;letter-spacing:0;font-weight:500;color:#c8d7e7}
+.toplinks{display:flex;gap:14px;flex-wrap:wrap}.toplinks a{color:#f3dfb9;font-size:.9rem}
+.shell{max-width:1150px;margin:0 auto;padding:22px 18px 65px}
+.hero{border-radius:18px;background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:clamp(22px,4vw,38px);box-shadow:0 10px 22px #10294619}
+.eyebrow{display:block;color:var(--gold);font-size:.77rem;text-transform:uppercase;letter-spacing:.11em;font-weight:790}
+.hero h1{font-size:clamp(1.9rem,4.3vw,2.9rem);line-height:1.2;margin:8px 0 12px}
+.hero p{max-width:850px;color:#e1eaf4;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.stat{background:#ffffff18;border:1px solid #ffffff31;border-radius:11px;padding:11px 14px}.stat strong{font-size:1.6rem;display:block}.stat span{font-size:.84rem;color:#e4eaf4}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid #dfb775;border-radius:9px;background:#e1ae59;color:#10223a;text-decoration:none;font-weight:750}
+.action.secondary{background:transparent;color:#f8dfb0}.action.light{background:#fff;border-color:#9cb4cf;color:#133f6a}
+.notice{background:#fff8e8;border-left:5px solid #bd8e3b;padding:14px 18px;border-radius:9px;color:#453c2d;margin:18px 0}
+.notice strong{color:#483514}
+section.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:20px 0;padding:clamp(18px,2.6vw,27px)}
+h2{font-size:clamp(1.25rem,2.7vw,1.6rem);margin:0 0 9px;color:#0c2c4e;line-height:1.26}
+p{overflow-wrap:anywhere}
+.sub{color:var(--muted);margin-top:2px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.topic-card{background:#f8fafc;border:1px solid #cbd9e8;border-radius:13px;padding:17px;min-width:0}
+.topic-card h3{font-size:1.1rem;line-height:1.38;margin:5px 0;color:#133656}
+.topic-card p{font-size:.9rem;color:#4d6176;margin:7px 0 11px}
+.topic-card .pages{font-size:.8rem;color:#576a7c;font-weight:650}
+.topic-card a{display:inline-block;margin:5px 12px 2px 0;font-size:.91rem;font-weight:700}
+.pill{display:inline-block;border-radius:100px;background:#e4eef9;color:#204c72;font-size:.76rem;padding:3px 9px;font-weight:750}
+.pill.pending{background:#f9ecda;color:#734818}
+.resource-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.resource{border:1px solid var(--border);border-radius:10px;padding:14px;background:#fbfcff}
+.resource strong,.resource a{display:block;font-weight:750}.resource p{margin:4px 0;font-size:.88rem;color:#53677c}
+.num-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.num-table th,.num-table td{padding:11px;border-bottom:1px solid #dce5ef;text-align:left;vertical-align:top}
+.num-table th{font-size:.85rem;background:#eef4fa}
+.num-table td a{font-weight:700}
+.footer{color:#6d7c8a;font-size:.83rem;text-align:center;padding:15px}
+@media(max-width:720px){.topic-grid,.resource-links{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.num-table{font-size:.86rem}.num-table th,.num-table td{padding:8px}.site-header{align-items:flex-start}}
+@media print{body{background:#fff;color:#111}.hero{background:#fff;color:#111;border:1px solid #777;box-shadow:none}.hero p,.stat span{color:#222}.eyebrow{color:#55411d}.site-header,.toplinks,.actions,.skip{display:none!important}.stat{background:#fff;color:#111;border:1px solid #aaa}.panel,.topic-card{break-inside:avoid}.topic-grid{gap:8px}.footer{color:#444}a{color:#123f65}}

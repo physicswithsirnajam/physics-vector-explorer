@@ -75,7 +75,7 @@ async function run(){
  assert.equal(c8.questionBankCount,0);
  // V313: prevent stale post-merge public counts while preserving 0 school-scored Unit 7/8 items.
  assert.equal(manifest.bankVersion,'v318-core-u01-u06-2250-plus-browser-only-u07-54-total2304');
- assert.equal(catalog.catalogVersion,'pilot-v318-unit07-54-provisional-original-source-corrected');
+ assert.equal(catalog.catalogVersion,'pilot-v320-units7-8-direct-student-learning-desks-preserve-54-unit7-0-unit8');
  assert.match(catalog.accessNote,/54 source-matched provisional Unit 7 MCQs/);
  assert.match(catalog.accessNote,/2,304 public Test Builder items total/);
  assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);

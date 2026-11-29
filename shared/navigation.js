@@ -293,6 +293,12 @@
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
     records.forEach(add);
+    // V320: A dedicated desk must NOT hide existing Topic 7.1 or 8.1 links.
+    // Keep all original topic paths alongside the newly linked learning desk.
+    if(studyOnly && unit.landingHref && unit.landingHref!==unit.learningPreviewHref)
+      add({id:'v320-original-first-lesson-'+unit.unit,category:'STUDY',
+        title:'Topic '+unit.unit+'.1 · Original unscored study lesson',
+        href:unit.learningPreviewHref,access:'public-link'});
     if(studyOnly)for(const t of unit.additionalLearningPreviews)add({id:'v302-'+unit.unit+'-'+t.topic,title:'Topic '+t.topic+' · '+t.title,category:'STUDY',href:t.href,access:'public-link'});
     /* V208 — source-verified Unit 1 finder shortcuts. These links only point
      * to already published, independently indexed *adapted/original practice*.
