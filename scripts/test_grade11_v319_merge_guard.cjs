@@ -64,6 +64,10 @@ assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
 assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6 plus '+expectedUnit+' owner-authorized ungraded Unit 7 MCQs'),
+ 'Student guide source inventory summary must match the current Unit7 count');
+assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
+ 'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
 assert.ok(guide.includes('String(total+'+expectedUnit+')'),'Student guide JS aggregate must match Unit7 live count');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
