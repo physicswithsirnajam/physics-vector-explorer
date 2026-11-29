@@ -6,6 +6,7 @@ on:
       - "quality/unit08/unit08-v325-offline-teacher-review-handoff.md"
       - "scripts/test_grade11_v325_unit08_offline_source_review_static.cjs"
       - "scripts/test_grade11_v325_unit08_offline_review_browser.cjs"
+      - "scripts/test_grade11_v112_universal_science_print.cjs"
       - ".github/workflows/validate-grade11-v325-unit08-offline-teacher-review.yml"
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - "quality/unit08/unit08-v325-offline-teacher-review-handoff.md"
       - "scripts/test_grade11_v325_unit08_offline_source_review_static.cjs"
       - "scripts/test_grade11_v325_unit08_offline_review_browser.cjs"
+      - "scripts/test_grade11_v112_universal_science_print.cjs"
       - ".github/workflows/validate-grade11-v325-unit08-offline-teacher-review.yml"
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
