@@ -1,0 +1,49 @@
+name: Grade XI V307 Unit7 Live Browser Release QA
+on:
+  pull_request:
+    paths:
+      - "scripts/test_grade11_v307_unit07_live_browser_release_qa.cjs"
+      - ".github/workflows/validate-grade11-v307-unit07-live-browser.yml"
+      - "quality/unit07/unit07-v307-student-browser-release-qa.md"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "question-bank/grade-11/unit-07-v303-first30-staged-review.json"
+      - "question-bank/grade-11/unit-07-v306-public-practice-release.json"
+      - "shared/practice-bank-unit7-v306.js"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/test_grade11_v307_unit07_live_browser_release_qa.cjs"
+      - ".github/workflows/validate-grade11-v307-unit07-live-browser.yml"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "shared/practice-bank-unit7-v306.js"
+jobs:
+  genuine-unit7-student-browser-smoke-and-protected-holds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Syntax and immutable V306 source and restrictions
+        run: |
+          node --check scripts/test_grade11_v307_unit07_live_browser_release_qa.cjs
+          node scripts/test_grade11_v306_unit7_first30_public_builder.cjs
+      - name: Install isolated Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: V307 actual browser tests for first30 ungraded practice
+        run: node scripts/test_grade11_v307_unit07_live_browser_release_qa.cjs
+      - name: Keep keyless evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v307-unit7-live-browser-evidence
+          path: qa-artifacts/grade11-v307-unit7-real-browser/evidence.json
+          retention-days: 14
+          if-no-files-found: warn
