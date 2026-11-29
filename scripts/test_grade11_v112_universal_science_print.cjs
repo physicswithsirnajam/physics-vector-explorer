@@ -11,11 +11,10 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const norm=s=>s.split('\r\n').join('\n');
 const teacherOnlyOfflineTool='tools/grade11-unit7-v316-offline-teacher-review.html';
 const unit8OfflineTeacherDraft='quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html';
-const teacherOnlyOfflineTools=[teacherOnlyOfflineTool,unit8OfflineTeacherDraft];
 const trackedHtml=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split(/\r?\n/);
 // V112 protects PUBLIC/STUDENT routes. The self-contained offline teacher reviewer is
 // intentionally audited by V316's local-only CSP + Chromium QA instead.
-const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&!teacherOnlyOfflineTools.includes(p));
+const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&p!==teacherOnlyOfflineTool&&p!==unit8OfflineTeacherDraft);
 const direct='sitewide-science-print-v112.js?v=112';
 let groups=0;function pass(msg){groups++;console.log('V112 PASS:',msg)}
 function staticCoverage(){
