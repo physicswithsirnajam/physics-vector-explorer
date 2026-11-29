@@ -1,0 +1,446 @@
+{
+  "schema": "psn-grade11-unit08-v296-original-mcq11-efficiency-doubling-v253-ratio-v261-knowledge-unsigned",
+  "version": "V296",
+  "purpose": "Distinct source-held MCQ11, independently authored conditional Carnot efficiency-ratio Application, and symbolic formula-recognition Knowledge, with exact official theory SLO and no scored keys.",
+  "provenance": {
+    "originalNbfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "original50Audit": "quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json",
+    "sourceOriginalMCQ11Audit": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+    "priorP0ScienceEvidence": "quality/unit08/unit08-v287-two-p0-original-mcq11-12-four-independent-candidates-no-keys.json",
+    "originalNumericalCandidate": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+    "knowledgeRedesign": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+    "cognitiveGapAdjudication": "quality/unit08/unit08-v261-five-remaining-holds-slo-cognitive-resolution-no-release.json",
+    "allP0HumanEvidenceTemplate": "quality/unit08/unit08-v291-ten-p0-original-fourteen-candidate-private-evidence-intake-template.json",
+    "latestV295OtherSourceReview": "quality/unit08/unit08-v295-mcq10-refrigerator-cop-source-v252-v261-evidence-no-keys.json",
+    "authenticPrintedFBISEInventory": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "publisherOriginalP151ActuallyReopenedV296": false,
+    "officialFBISEPdfActuallyReopenedV296": false,
+    "publisherQuestionImagesOptionsCopiedInV296": false,
+    "actualQualifiedTeacherOrReviewerApprovalPresented": false,
+    "actualSensitiveHumanSignedEvidenceCommitted": false
+  },
+  "summary": {
+    "totalOriginalNbfUnit8Exercises": 50,
+    "allOriginalSourceP0Holds": 10,
+    "independentAuthoredDrafts": 14,
+    "originalMcq11Cases": 1,
+    "separateAuthoredCandidates": 2,
+    "sourceGateRows": 7,
+    "candidateGateRows": 14,
+    "specificScienceFBISETasks": 8,
+    "totalHumanReviewRows": 29,
+    "academicAndSciencePending": 26,
+    "ownerReleaseHolds": 3,
+    "approvedSourceOriginalKeys": 0,
+    "approvedCandidateKeys": 0,
+    "signedSecondIndependentScienceReviews": 0,
+    "itemLevelAuthenticSummativeCognitiveApprovals": 0,
+    "ownerScoredReleases": 0
+  },
+  "original": {
+    "lane": "PUBLISHER_ORIGINAL",
+    "id": "mcq:11",
+    "sourcePage": 151,
+    "priority": "P0-ORIGINAL-SOURCE-HOLD",
+    "recordedSourceConcern": "Even under a Carnot model with fixed cold reservoir, the new-to-old efficiency ratio depends on the original hot and cold temperatures. The question supplies neither initial temperatures nor a fixed cold-reservoir condition or instruction to double absolute kelvin temperature.",
+    "sourceAuditRecord": "quality/unit08/unit08-v238-end-mcq07-12-review-no-keys.json",
+    "originalPublisherTextOptionsUnmodified": true,
+    "publisherPDFActuallyReopenedInV296": false,
+    "sourceCannotUniquelySpecifyEfficiencyMultiplier": true,
+    "originalKeyNotScientificallyUniquelyCertifiableAsPrinted": true,
+    "conditionalPhysicsFormula": "η_C = 1 − T_C/T_H (absolute K, ideal reversible Carnot engine)",
+    "counterexamples": [
+      {
+        "caseId": "V253-EXPLICIT-TC300",
+        "initialHotK": 600,
+        "fixedColdK": 300,
+        "doubledHotK": 1200,
+        "etaOld": 0.5,
+        "etaNew": 0.75,
+        "efficiencyRatio": 1.5,
+        "relativePercentChange": 50,
+        "percentagePointChange": 25
+      },
+      {
+        "caseId": "SOURCE-NONUNIQUENESS-TC150",
+        "initialHotK": 600,
+        "fixedColdK": 150,
+        "doubledHotK": 1200,
+        "etaOld": 0.75,
+        "etaNew": 0.875,
+        "efficiencyRatio": 1.1666666666666667,
+        "relativePercentChange": 16.666666666666668,
+        "percentagePointChange": 12.5
+      }
+    ],
+    "provisionalOfficial": {
+      "printedCode": "P-11-C-23",
+      "assessment": "Summative",
+      "printedCognitive": "Knowledge",
+      "originalObservedDemand": "Application",
+      "directOriginalItemQualifiedTeacherCertified": false
+    },
+    "sourceDisposition": null,
+    "originalApprovedKey": null,
+    "ownerScoredRelease": "HOLD",
+    "studentScored": false,
+    "gates": [
+      {
+        "gateId": "PUBLISHER_PAGE_FULL_VISUAL_EVIDENCE",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Physically inspect privately held NBF p151 source original MCQ11 exact complete stem/options and any publisher explanation; document whether starting T_H, T_C, fixed sink, Kelvin doubling, reversible Carnot model and exact meaning of 'efficiency increase' are printed.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "SOURCE_DEFECT_AND_ORIGINAL_DISPOSITION",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Preserve source verbatim: record how unspecified initial source/sink temperatures, fixed-sink condition and ideal reversible engine model make universal new/old efficiency multiplier indeterminate, even though a Carnot formula exists.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "SCIENTIFIC_CONDITIONAL_BRANCHES",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Show two admissible fixed-Kelvin Carnot examples at T_H=600 K doubled to 1200 K: T_C=300 K yields η=0.5→0.75 ratio 1.5; T_C=150 K yields η=0.75→0.875 ratio 7/6, disproving a universal factor.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "OFFICIAL_EXACT_SUMMATIVE_COGNITIVE",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Authenticate full real FBISE HSSC-I printed P-11-C-23 Summative Knowledge of limiting Carnot efficiency and P-11-C-16 K+U operation; the original asks Application-level ratio change and must NOT inherit a new Knowledge-level answer or key.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "QUALIFIED_TEACHER_SOURCE_RULING",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Qualified Physics teacher privately signs original MCQ11 exclusion/discussion-only disposition and explanation (including relative vs absolute efficiency change), not an as-printed letter copied from the V253 independent draft.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "SECOND_INDEPENDENT_SOURCE_REVIEW",
+        "status": "PENDING",
+        "caseSpecificHumanEvidenceRequest": "Independent human reviewer rereads original printed p151 choices, conditional Carnot model and both counterexamples, exact actual official Summative theory cognitive demand and source-specific disposition.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      },
+      {
+        "gateId": "OWNER_ORIGINAL_SCORED_RELEASE",
+        "status": "HOLD",
+        "caseSpecificHumanEvidenceRequest": "Original MCQ11 remains owner scored-release HOLD even if the independent V261 formula-recognition proposal is eventually certified for a separate scored item.",
+        "actualSourcePdfProofRef": null,
+        "fullOfficialDirectSummativeCognitiveProofRef": null,
+        "teacherSignedSourceDispositionRef": null,
+        "secondHumanReviewRef": null,
+        "ownerReleaseRef": null
+      }
+    ]
+  },
+  "authoredCandidates": [
+    {
+      "lane": "SEPARATE_AUTHORED_APPLICATION_RATIO_CANDIDATE",
+      "candidateId": "U08-V253-CARNOT-EFFICIENCY-RATIO-01",
+      "sourceOriginalId": "mcq:11",
+      "originalAuthoredDraftRecord": "quality/unit08/unit08-v253-two-independent-carnot-and-definition-mcq-candidates-no-keys.json",
+      "authoredOriginalSeparateFromPublisher": true,
+      "independentV261NotEdited": true,
+      "model": {
+        "type": "IDEAL_REVERSIBLE_CARNOT_HEAT_ENGINE",
+        "hotInitialK": 600,
+        "hotNewK": 1200,
+        "coldFixedK": 300,
+        "etaInitial": 0.5,
+        "etaNew": 0.75,
+        "newOverOldRatio": 1.5,
+        "relativeIncreasePercent": 50,
+        "percentagePointIncrease": 25,
+        "temperatureInputsKelvin": true,
+        "engineNotRefrigerator": true
+      },
+      "provisionalOfficial": {
+        "nearPrintedCode": "P-11-C-23",
+        "printedCognitive": "Knowledge",
+        "assessment": "Summative",
+        "observedCandidateDemand": "Application",
+        "authenticatedDirectApplicationOutcome": false,
+        "recommendation": "UNSCORED_ENRICHMENT_UNLESS_AUTHENTIC_DIRECT_APPLICATION_THEORY_SUMMATIVE_PROOF"
+      },
+      "approvedCandidateAnswerKey": null,
+      "qualifiedScienceSloTeacherSignoff": null,
+      "secondReviewerSignoff": null,
+      "ownerScoredRelease": "HOLD",
+      "studentScored": false,
+      "gates": [
+        {
+          "gateId": "AUTHORED_CANDIDATE_STEM_AND_PROVENANCE",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Independently inspect complete V253 authored Carnot efficiency change-ratio stem: ideal reversible heat engine, hot 600→1200 K, fixed cold 300 K and all four unique numeric choices; confirm it does not silently edit source publisher MCQ11.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "MODEL_AND_INDEPENDENT_PHYSICS",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Compute η_old=1−300/600=0.5, η_new=1−300/1200=0.75 and η_new/η_old=1.5, a +50% relative efficiency increase but +25 percentage points; distinguish engine thermal efficiency from refrigerator COP.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "UNIQUE_ANSWER_AND_ACCESSIBILITY",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Human reviewer independently checks each V253 choice, absolute Kelvin, fixed cold-reservoir model, ratio direction, and no false universal doubling law. The numeric ratio is valid only for this separate fully specified question.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "OFFICIAL_DIRECT_SUMMATIVE_COGNITIVE",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Verify full printed P-11-C-23 Summative Knowledge: recognising Carnot limiting efficiency is not automatic authorization for V253's observed Application ratio computation. P-11-C-16 K+U operation is not numerical Application authorisation either.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "QUALIFIED_TEACHER_CANDIDATE_KEY_RUBRIC",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "If no directly appropriate certified theory Summative Application SLO exists, qualified teacher must retain V253 as UNSCORED ENRICHMENT; no answer letter, marked score or public question-bank import follows from conditional mathematical uniqueness.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "SECOND_INDEPENDENT_CANDIDATE_REVIEW",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Second independent teacher verifies full V253 stem/options, Carnot ratios and relative-vs-percentage-point distinction, candidate originality and exact full official cognitive evidence separately from the source original.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "OWNER_CANDIDATE_SCORED_RELEASE",
+          "status": "HOLD",
+          "caseSpecificHumanEvidenceRequest": "V253 owner-scored release stays HOLD independently from original MCQ11 and V261. Do not import its ratio calculation merely because CI verifies η_new/η_old=1.5.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        }
+      ]
+    },
+    {
+      "lane": "SEPARATE_AUTHORED_KNOWLEDGE_FORMULA_CANDIDATE",
+      "candidateId": "U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02",
+      "sourceOriginalId": "mcq:11",
+      "originalAuthoredDraftRecord": "quality/unit08/unit08-v261-two-conceptual-fbise-slo-fit-mcq-redesigns-no-keys.json",
+      "distinctFromPublisherAndV253": true,
+      "model": {
+        "type": "CARNOT_HEAT_ENGINE_LIMITING_EFFICIENCY_FORMULA_RECOGNITION",
+        "formula": "η_C = 1 − T_C/T_H",
+        "hotReservoirGreaterThanCold": true,
+        "strictPositiveKelvinReservoirs": true,
+        "dimensionlessEfficiencyBetweenZeroAndOne": true,
+        "noNumericApplicationRatioRequired": true,
+        "notRefrigeratorCop": true
+      },
+      "provisionalOfficial": {
+        "printedCode": "P-11-C-23",
+        "assessment": "Summative",
+        "printedCognitive": "Knowledge",
+        "observedCandidateDemand": "Knowledge",
+        "itemLevelDirectTheorySloCertification": "DIRECT_PROVISIONAL_NOT_SIGNED"
+      },
+      "approvedCandidateAnswerKey": null,
+      "qualifiedScienceSloTeacherSignoff": null,
+      "secondReviewerSignoff": null,
+      "ownerScoredRelease": "HOLD",
+      "studentScored": false,
+      "gates": [
+        {
+          "gateId": "AUTHORED_CANDIDATE_STEM_AND_PROVENANCE",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Verify exact independent V261 formula-recognition stem/options are separate from original publisher MCQ11 and V253 ratio-calculation draft; heat ENGINE, T_H>T_C>0 K, ideal reversible Carnot, no numeric temperature doubling.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "MODEL_AND_INDEPENDENT_PHYSICS",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Check engine limiting efficiency η_C=1−T_C/T_H, 0<η_C<1, unitless and relative to Kelvin reservoir temperatures; do not confuse with COP_C=T_C/(T_H−T_C) or inverse ratios.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "UNIQUE_ANSWER_AND_ACCESSIBILITY",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Qualified teacher checks every V261 symbolic distractor for one scientifically defensible formula, mathematical notation accessibility, subscripts, full four options, and explicit reversible-engine assumptions. No scored letter in this review.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "OFFICIAL_DIRECT_SUMMATIVE_COGNITIVE",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Authenticate exact full printed P-11-C-23 Summative Knowledge and candidate observed Knowledge; this V261 topic-switch candidate has DIRECT-PROVISIONAL fit, never final item-level approved until a qualified teacher signs.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "QUALIFIED_TEACHER_CANDIDATE_KEY_RUBRIC",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Qualified Physics teacher signs separate V261 exact question, scientific uniqueness and official theory SLO/cognitive fit plus its proposed answer only in private review evidence, not a public approved key in this draft.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "SECOND_INDEPENDENT_CANDIDATE_REVIEW",
+          "status": "PENDING",
+          "caseSpecificHumanEvidenceRequest": "Independent second reviewer checks symbol ordering (hot T_H vs cold T_C), Kelvin, 0–1 bound, distinct options, direct Knowledge demand, and independence from both original source and V253 Application draft.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        },
+        {
+          "gateId": "OWNER_CANDIDATE_SCORED_RELEASE",
+          "status": "HOLD",
+          "caseSpecificHumanEvidenceRequest": "Owner scored-release for V261 remains HOLD until actual signed teacher physics, full authentic official P-11-C-23 Knowledge, independent reviewer and approved key/owner decision; GitHub merge is not certification.",
+          "exactAuthoredCandidateProofRef": null,
+          "fullOfficialDirectSummativeCognitiveProofRef": null,
+          "teacherSignedKeyRef": null,
+          "secondHumanReviewRef": null,
+          "ownerReleaseRef": null
+        }
+      ]
+    }
+  ],
+  "extraPhysicsCognitiveReview": [
+    {
+      "gateId": "TWO_PHYSICAL_COUNTEREXAMPLES",
+      "caseSpecificTask": "At initial hot 600 K and new hot 1200 K compare fixed cold 300 K vs 150 K: η ratios 1.5 and 7/6 respectively, refuting universally 'doubling hot T doubles efficiency'.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "KELVIN_TEMPERATURE_DOUBLING",
+      "caseSpecificTask": "Review any as-printed original temperature language: doubling 25°C is not doubling absolute K; Carnot T_H,T_C must be positive absolute temperatures and T_H>T_C.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "SOURCE_REQUIRES_FIXED_SINK_AND_CARNOT",
+      "caseSpecificTask": "Check original source needs model ideal/reversible, initial hot/cold temperatures and fixed cold reservoir to compute the ratio; reviewer must not insert unstated model while grading.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "DISTINCT_RATIO_RELATIVE_AND_PERCENTAGE_POINT",
+      "caseSpecificTask": "For V253 50%→75% thermal efficiency: η_new/η_old=1.5, relative improvement 50%, percentage-point rise 25—not efficiency doubled and not a +50-point rise.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "CARNOT_EFFICIENCY_NOT_REFRIGERATOR_COP",
+      "caseSpecificTask": "Distinguish η_engine=1−T_C/T_H from refrigerator COP_C=T_C/(T_H−T_C); heat engine operation is NOT refrigerator mode.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "P11C23_KNOWLEDGE_NOT_APPLICATION",
+      "caseSpecificTask": "Check full official P-11-C-23 Summative Knowledge permits formula-recognition V261 provisionally, not automatically original MCQ11 or V253 numerical ratio Application.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "P11C16_ENGINE_OPERATION_NOT_RATIO_AUTHORITY",
+      "caseSpecificTask": "Check full official P-11-C-16 K+U engine operating principle; its title alone cannot prove an application-level efficiency-multiplier item is assessable.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    },
+    {
+      "gateId": "SOURCE_AND_CANDIDATES_THREE_DISTINCT_DECISIONS",
+      "caseSpecificTask": "Obtain three separate signed qualified and second-human verdicts: source MCQ11 exclusion, V253 numeric enrichment eligibility, V261 Knowledge direct-fit scientific validity; leave all owner scored releases held pending proof.",
+      "status": "PENDING-HUMAN",
+      "teacherSignedEvidenceRef": null,
+      "independentReviewerEvidenceRef": null
+    }
+  ],
+  "blankHumanGateWorksheet": "quality/unit08/unit08-v296-mcq11-source-numeric-formula-human-approval-gates.csv",
+  "teacherGuide": "quality/unit08/unit08-v296-mcq11-carnot-efficiency-source-versus-candidates-teacher-guide.md",
+  "protection": {
+    "sourceOriginalMCQ11UnchangedAndScoredBlocked": true,
+    "allTenOriginalSourceP0ItemsRemainHeld": true,
+    "all14SeparateDraftCandidatesRemainUnsigned": true,
+    "V253AndV261AreNotSameQuestionOrSourceReplacement": true,
+    "noNumericApplicationScoringMappedFromKnowledgeOnlyOutcome": true,
+    "noAutomaticAnswerLettersOrFinalOfficialSloCertification": true,
+    "noQualifiedTeacherHumanApprovalInvented": true,
+    "ownerRelease": "HOLD",
+    "sourceAndBothAlternativesUnscored": true,
+    "noStudentQuestionBankTestBuilderSidebarOrPortalChange": true,
+    "noFirebaseAuthRolesTeacherAccountsOrSavedScoresChanged": true,
+    "grade11Units7And8Status": "planned",
+    "grade11Units7And8AssessmentStatus": "not-published",
+    "grade11Units7And8ScoredCount": 0,
+    "pinnedGrade11Unit1to6Mcqs": 2250,
+    "catalogResources": 59
+  }
+}

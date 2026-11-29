@@ -1,0 +1,30 @@
+# V296 — Unit 8 original MCQ11: Carnot engine doubled-source ambiguity versus two separately authored candidates
+**Teacher-only desk-audit and evidence packet. Original NBF question remains unchanged and unscored. No teacher or owner authorization is claimed.**
+
+## Source original, printed NBF p.151 — P0 source-held
+The original asks about the change or ratio of a heat engine's efficiency after doubling a hot-source temperature. The existing original V238/V284/V287 audit identifies missing model and state constraints: initial hot and cold absolute temperatures, fixed cold reservoir, explicit ideal reversible Carnot operation, and whether hot-temperature doubling is **Kelvin** rather than Celsius. A universal new-to-old efficiency multiplier is not determined from the stated change alone. The original publisher page and full official FBISE PDF have **not been freshly visually reinspected in V296**; qualified human full stem-and-options review is still necessary before any signed source disposition.
+
+**Indeterminate source demonstrated with two model-consistent counterexamples** (these are private scientific crosschecks, NOT publisher original answer options):
+- For an ideal reversible Carnot engine at `T_H=600 K`, `T_C=300 K`: `η_initial=1−300/600=0.50`. Doubling hot `T_H` to 1200 K, fixed cold 300 K: `η_new=1−300/1200=0.75`. Ratio `η_new/η_initial=1.50`.
+- Same initial/doubled hot 600→1200 K, but a different fixed cold `T_C=150 K`: `η_initial=1−150/600=0.75`, `η_new=1−150/1200=0.875`, ratio `0.875/0.75=7/6≈1.1667`.
+Both obey Kelvin and reversible Carnot. Thus even with fixed cold sink, **doubling hot temperature does not universally double efficiency** and the original missing T_C makes a numerical ratio indeterminate. Do not equate an absolute efficiency increase (percentage points) with a relative change (%) or `η_new/η_initial`.
+
+## Candidate 1 — independent V253 numerical ratio, observed Application
+`U08-V253-CARNOT-EFFICIENCY-RATIO-01` is **not** the publisher source MCQ11. Its separately authored stem gives fixed sink 300 K and hot 600→1200 K for an ideal reversible engine. A conditional calculation gives `η_old=0.50`, `η_new=0.75` and **ratio 1.50**. This also means **+25 percentage points** or **+50% relative efficiency**, not `+50` percentage points. Its original four authored numeric options must receive an independent review.
+
+The published official inventory lists `P-11-C-23` **Summative Knowledge** about the reversible Carnot heat-engine limiting formula. But the V253 ratio question's observed demand is **Application**, for which **no direct appropriate original theory Summative outcome has been authenticated**. `P-11-C-16` K+U on heat-engine principle is not automatic Application authorization. The V253 numeric draft must remain **UNSCORED ENRICHMENT** unless a qualified reviewer finds, authenticates and separately approves a directly applicable theory-Summative outcome and cognitive requirement. Mathematically unique conditional answer ≠ graded eligibility.
+
+## Candidate 2 — independent V261 symbolic formula recognition, observed Knowledge
+`U08-V261-CARNOT-EFFICIENCY-LIMIT-RECOGNITION-02` is a **separate, independently authored redesign**, NOT a revision to V253 and NOT a silent source original repair. It asks which symbolic expression represents Carnot heat-engine efficiency between absolute hot `T_H` and cold `T_C`: `η_C=1−T_C/T_H`. For `T_H>T_C>0` it is dimensionless between 0 and 1; it is **not refrigerator cooling COP**, `T_C/(T_H−T_C)`. Unlike the V253 computation, this question asks **Knowledge-level formula recognition**.
+
+`P-11-C-23` printed official framework inventory is **Summative Knowledge** and therefore **provisionally direct** for the V261 separate candidate. A qualified teacher must still inspect its complete four choices, accessible mathematical subscripts and misleading formula options, full authentic official wording, verified direct theory item-level cognitive fit and independently prepared teacher answer/rubric before explicit owner scored release. No teacher-approved answer letter is stored in V296.
+
+## Human review gates and academic privacy
+`quality/unit08/unit08-v296-mcq11-source-numeric-formula-human-approval-gates.csv` has **29 case-specific human evidence rows**: **7 publisher original**, **7 V253 numeric alternative**, **7 V261 symbolic Knowledge alternative**, and **8 additional source-science/official-cognitive** checks. Of these, **26 academic/science tasks are PENDING**, with **3 distinct owner-release HOLD** rows. Every evidence, signature, final original disposition and approved-key cell is intentionally blank. Keep completed teacher names/signatures, full copyrighted publisher-page images and other private review details in a controlled teacher workspace, never in public GitHub.
+
+The regression suite checks the exact linked V253/V261 separate authored candidates, conditional counterexamples (ratio 1.5 vs 7/6), percentage-point vs relative distinction, full V224 printed P-11-C-23 and P-11-C-16 classifications, all unresolved human review gates and protected student-facing counts. It cannot certify actual original NBF visual reinspection or independent human scientific approval.
+
+## Stability and continuation
+V296 adds only a JSON reviewer dossier, blank CSV evidence intake, teacher guide, Node regression test and inherited GitHub Actions workflow; it does **not** mutate NBF source, authored question text, original or candidate approved keys, student site, scored Test Builder, sidebar, Firebase/auth/teacher roles or saved scores. Grade XI Units 7/8 remain `planned`, `not-published` with **zero scored**; existing **2,250 pinned Grade XI Unit1–6 MCQs** and **59 catalog resources** untouched. All 10 original Unit8 P0 holds and 14 authored alternatives remain unsigned.
+
+**Proposed V297:** separately review original P0 **MCQ 2/3** (rigid flask shaking vs adiabatic/isochoric and fasting/metabolic system-boundary ambiguity) against authored V251 First Law candidate, retaining original/candidate distinctions and all teacher certification holds.
