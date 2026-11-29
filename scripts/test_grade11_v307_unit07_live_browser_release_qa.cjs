@@ -43,7 +43,7 @@ function sourceGates(){
  assert.equal(original.size,54,'Original V306 30 + V312 12 + V318 12');
  assert.equal(v318.questions.length,12);assert.equal(v318Receipt.newUnit7Count,54);
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
- assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2304);
+ assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2340);
 }
 async function pageContext(browser,width){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:false});
@@ -64,7 +64,7 @@ async function builderReady(page,base,units,count){
   const el=document.getElementById('availabilityCount');
   return el&&el.textContent.includes(n+' eligible MCQ');
  },units.length===1?54:units.length===2?329:2304,{timeout:30000});
- assert.equal(await page.locator('#units input[name="unit"][value="8"]').isDisabled(),true);
+ assert.equal(await page.locator('#units input[name="unit"][value="8"]').isDisabled(),false);
  assert.deepEqual((await page.locator('#units input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value)))).sort((a,b)=>a-b),units);
  assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Launch must be available for approved ungraded configuration');
  const href=await page.locator('#quickStartLink').getAttribute('href');

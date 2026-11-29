@@ -61,7 +61,7 @@ for(const [id,category,href] of expected){
 }
 const hub=read('portal/learning-hub.js');
 assert.ok(hub.includes("u.practicePreviewStatus==='public-provisional'"));
-assert.ok(hub.includes("const active=[...published,...previews]"));
+assert.ok(hub.includes("...new Map([...published,...previews,...studyOnly]"));
 assert.ok(hub.includes('visibleUnits.filter(u=>u.practicePreviewStatus'), 'preview resources must be rendered in Hub');
 assert.ok(hub.includes('u.unit<=6'),'Unit6 should be included in MCQ practice action');
 assert.ok(hub.includes("practice preview"));
