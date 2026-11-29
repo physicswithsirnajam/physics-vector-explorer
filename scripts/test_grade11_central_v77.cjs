@@ -149,15 +149,15 @@ async function browserCheck(){
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('#submit').click();
   await page.waitForFunction(()=>!document.getElementById('result').classList.contains('hidden'));
-  assert.equal(await page.locator('#unitStats .slo-chip').count(),6,'Six-unit results need all six breakdowns');
+  assert.equal(await page.locator('#unitStats .slo-chip').count(),7,'Mixed seven-unit provisional practice has all seven unit breakdowns');
   await page.goto(base+'build-your-physics-test.html?unit=6',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
   const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
   assert.ok(dims.scroll<=dims.width+2,'390px mobile overflow: '+JSON.stringify(dims));
   await page.screenshot({path:path.join(out,'03-mobile-sixth-bank.png'),fullPage:false});
   await page.goto(base+'practice-engine/index.html?unit=7&count=20',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
-  assert.equal(await page.locator('#start').isVisible(),false,'Unit7 direct URL must fail closed');
+  await page.waitForFunction(()=>!document.getElementById('start').classList.contains('hidden'));
+  assert.equal(await page.locator('#start').isVisible(),true,'Owner-authorized Unit7 pilot direct link should launch only ungraded self-practice');
   assert.deepEqual(errors,[],'Browser JS errors');
   console.log('V77 browser pass: U6 solo, grouped mixed, six-unit random, scenario fail-closed, SLO caution, score privacy and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

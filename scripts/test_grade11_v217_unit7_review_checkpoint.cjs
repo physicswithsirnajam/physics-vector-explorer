@@ -119,7 +119,7 @@ async function browse(browser,base,width,unit){
    assert.match(actual,/0 science decisions/);
    assert.match(actual,/83 of those 274 items/);
    assert.ok((await checkpoint.locator('a').count())===0);
-   assert.equal(await page.locator('#unit-7 [data-kind="mcq-practice"] a').count(),0);
+   assert.equal(await page.locator('#unit-7 [data-kind="mcq-practice"] a[href*="build-your-physics-test.html?unit=7"]').count(),1,'One owner-authorized provisional ungraded pilot link, not scored release');
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   assert.ok(overflow<=3,'Page overflow at '+width+': '+overflow);
