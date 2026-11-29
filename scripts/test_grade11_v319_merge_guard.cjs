@@ -101,6 +101,31 @@ for(const file of u7.sourceFiles){
  assert.ok(file.startsWith('grade-11/')&&file.endsWith('.json'));
  assert.ok(exists('question-bank/'+file),'Manifest points to missing source: '+file);
 }
+const gate=read('.github/workflows/grade11-merge-safety-gate.yml');
+assert.ok(gate.includes('name: Grade XI Merge Safety Gate'));
+assert.ok(gate.includes('  repository-invariants:'));
+assert.ok(gate.includes('  pull_request:')&&gate.includes('  push:'));
+assert.ok(!gate.includes('    paths:'),'Required merge gate must run on ALL pull requests');
+assert.ok(gate.includes("github.event_name == 'pull_request'"));
+const optimized=[
+ 'validate-grade11-v318-unit07-next12-browser.yml',
+ 'validate-grade11-v312-unit07-additional12-browser.yml',
+ 'validate-grade11-v307-unit07-live-browser.yml',
+ 'validate-grade11-v112-universal-science-print.yml',
+ 'validate-grade11-v316-unit07-offline-teacher-review.yml',
+ 'validate-grade11-v315-unit07-science-hold.yml',
+ 'validate-grade11-v314-unit07-keyless-next12-hold.yml',
+ 'validate-grade11-v317-unit07-delegated-decisions.yml',
+ 'validate-grade11-v140-unit-aware-sidebar.yml',
+ 'validate-grade11-v209-unit7-discovery.yml'
+];
+for(const file of optimized){
+ const t=read('.github/workflows/'+file);
+ assert.match(t,/^concurrency:\s*$/m,'Workflow missing concurrency: '+file);
+ assert.ok(t.includes('github.event.pull_request.number || github.ref'),'Run group isolation missing: '+file);
+ assert.ok(t.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"),'Main jobs must not be canceled: '+file);
+ assert.ok(t.includes('  pull_request:')&&t.includes('  push:'),'Existing PR and main triggers must remain: '+file);
+}
 assert.ok(grade.totalPublicBrowserPracticeMcqCount>sumCore);
 console.log('V319 MERGE SAFETY PASS: core '+sumCore+'; Unit7 '+expectedUnit+
  '; total '+total+'; distinct 34 NBF exercises and Unit8 remain held; no certified SLO or Firebase school grading; latest adapter, sidebar, result caution and Q29 precision agree.');
