@@ -55,3 +55,14 @@ The V326 source JSON includes the original independent 24 stems/answers/explanat
 1. Review/source-tag original guidebook topic MCQs and scenario tables in small batches, flag ambiguous print/scan keys, and add separate versioned source-backed provisional practice sets. Avoid claiming that every question in the 29-page double-spread guide scan is now uploaded.
 2. Complete Unit7 unpublished 186 questions and distinct publisher 34 end exercises through separate review, preferably against the original teacher guide and answer/source files.
 3. Complete Unit9 and Unit10 after fresh NBF and guidebook sources are provided, preserving the exact same school-scored/noncertified safeguards.
+
+
+## V327 addendum — repaired student routes and fully worked browser explanations
+
+After the owner supplied screenshots of the still-unmerged six-unit production site, this PR now includes explicit Unit7/8 filter options and discoverable categorized cards in Exam Quick Access; a deduplicated eight-unit Learning Hub including the Unit8 Build Your Test card; and a corrected global sidebar summary. No live deployment is claimed before the PR passes checks and merges.
+
+All 36 original provisional Unit8 MCQs now have an additional `explanationHtml` field with **two or three formatted, numbered explanation steps** using safe HTML paragraphs, bold labels and mathematical sub/superscripts. The prior 24 questions' canonical stems, four options, `correctOptionId`, and fallback `explanation` strings remain unchanged; the 12 new scenario questions retain the three intact original four-question stimuli and same arithmetic. `practice-engine/index.html` already sanitizes and displays the optional formatted solution. The original NBF exercise review/hold registers remain untouched.
+
+The new `scripts/test_grade11_v327_navigation8_browser.cjs` tests the precise reported user pathways at 1280px and 390px: Exam Quick Access filter contains 1–8, Unit7/8 resource categories appear, the Unit8 link opens the live practice configuration, Select All enables exactly eight units, and the resource drawer indexes Unit7 and Unit8. This browser test is part of the dedicated V326 CI workflow, not a replacement for the existing older QA regressions.
+
+CI status and rollout must be checked against the current **pull-request head SHA**, not an earlier one. Never bypass a failing required check or call this a school-scored release. The remaining guidebook and end-exercise candidates should enter later provenance-linked review batches; the 2,340-count release does not claim a complete guidebook import.
