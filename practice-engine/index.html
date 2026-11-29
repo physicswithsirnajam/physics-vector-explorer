@@ -448,7 +448,7 @@ if(v306Selected.includes("7")){
  if(saveStatus)saveStatus.textContent="Cloud result saving is disabled for provisional Unit 7 practice. Print or save your review locally; this is not a school grade.";
  if(saveButton)saveButton.disabled=true;
 }else{
- await import("../portal/attempt-sync.js");
+ void import("../portal/attempt-sync.js").catch(()=>{const el=document.getElementById("save-result-status");if(el)el.textContent="Account saving unavailable. You can still complete and print your browser self-practice report.";});
 }
 </script>
   <script src="../shared/navigation.js?v=68" defer></script>
