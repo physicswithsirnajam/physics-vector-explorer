@@ -88,7 +88,7 @@ function sourceAndScience(){
  assert.ok(nav.includes('Unit 8 · Topic 8.1 Thermal Equilibrium, Internal Energy and Ideal Gas'));
  assert.equal(quick.split('id="unit8-unscored-study-preview"').length-1,1);
  assert.ok(quick.includes('href="'+lesson+'"'));
- assert.ok(!quick.includes('build-your-physics-test.html?unit=8'));
+ assert.ok(quick.includes('build-your-physics-test.html?unit=8'),'Independent provisional Unit8 browser bank link; original publisher exercises remain held');
 }
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
  '.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8',
@@ -131,8 +131,8 @@ async function browse(browser,base,width,route){
    const l=unit8.locator('a[href*="unit-08-topic81-thermal-equilibrium-v225.html"]');
    assert.equal(await l.count(),1);
    assert.ok((await unit8.innerText()).includes('Unit 8'));
-    assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
-   assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+    assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
+   assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await l.click();
   }else{
    assert.equal((await page.goto(base+'portal/unit-08-topic81-thermal-equilibrium-v225.html',
