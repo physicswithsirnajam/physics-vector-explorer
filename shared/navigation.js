@@ -259,12 +259,15 @@
       return ['PRACTISE','MCQs & independent practice'];
     return ['LEARN','SLO notes & concept study'];
   }
+    // V302: show actual existing public Unit7/8 lessons in the full unit drawer, not Coming Soon.
+  function isPublicStudyOnly(u){return (u.unit===7||u.unit===8)&&u.status==='planned'&&u.assessmentStatus==='not-published'&&u.questionBankCount===0&&typeof u.learningPreviewHref==='string'&&Array.isArray(u.additionalLearningPreviews)&&u.additionalLearningPreviews.length===(u.unit===7?2:9)&&u.additionalLearningPreviews.every(x=>x.access==='public-unscored-study-teacher-review');}
   function renderUnit(unit,byId,portalBase){
     const panel=e('details','psn-drawer-unit');
     panel.dataset.psnUnit=String(unit.unit);
     const summary=e('summary','psn-drawer-unit-summary');
     const preview=unit.practicePreviewStatus==='public-provisional';
-    const name=e('strong',null,'Unit '+unit.unit+' — '+unit.title+(preview?' · Practice preview':''));
+    const studyOnly=isPublicStudyOnly(unit);
+    const name=e('strong',null,'Unit '+unit.unit+' — '+unit.title+(preview?' · Practice preview':studyOnly?' · Study lessons':''));
     const indicator=e('span','psn-drawer-chevron','Expand');
     summary.append(name,indicator);panel.append(summary);
     const body=e('div','psn-drawer-unit-body');
@@ -282,14 +285,15 @@
     }
     // Always keep the original, source-grounded landing desk and unit-filtered
     // test link; dedupe any matching public catalogue entries.
-    if(unit.landingHref)add({id:'v140-desk-'+unit.unit,
+    if(unit.landingHref||studyOnly)add({id:'v140-desk-'+unit.unit,
       title:'Unit '+unit.unit+' · Learning Desk / Overview',
-      category:'STUDY',href:unit.landingHref,access:'public-link'});
-    add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
+      category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
+    if(unit.unit<=6)add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
     records.forEach(add);
+    if(studyOnly)for(const t of unit.additionalLearningPreviews)add({id:'v302-'+unit.unit+'-'+t.topic,title:'Topic '+t.topic+' · '+t.title,category:'STUDY',href:t.href,access:'public-link'});
     /* V208 — source-verified Unit 1 finder shortcuts. These links only point
      * to already published, independently indexed *adapted/original practice*.
      * Do not relabel them as a complete verbatim NBF end-of-unit exercise.
@@ -607,20 +611,20 @@
       const catalog=await response.json();
       const grade=catalog.grades?.find(g=>g.grade===11);
       if(!grade||!Array.isArray(grade.units)||!Array.isArray(catalog.resources))throw Error('Invalid learning catalogue');
-      const active=grade.units.filter(u=>(u.status==='available'||u.practicePreviewStatus==='public-provisional')&&
+      const active=grade.units.filter(u=>(u.status==='available'||u.practicePreviewStatus==='public-provisional'||isPublicStudyOnly(u))&&
         Number.isInteger(u.unit)&&u.unit>=1&&u.unit<=14&&Array.isArray(u.resourceIds));
       const map=new Map(catalog.resources.filter(r=>typeof r.id==='string').map(r=>[r.id,r]));
       const portalBase=new URL('portal/',root);
       const fragment=document.createDocumentFragment();
       for(const unit of active)fragment.append(renderUnit(unit,map,portalBase));
-      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' &&
+      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' && !isPublicStudyOnly(u) &&
         Number.isInteger(u.unit) && u.unit>=7 && u.unit<=14);
       const next=coming.filter(u=>u.unit<=10),later=coming.filter(u=>u.unit>=11);
-      if(next.length)fragment.append(comingSoon(next,'Units 7–10 · Study previews for 7–8; Units 9–10 planned'));
+      if(next.length)fragment.append(comingSoon(next,'Upcoming units · 9–10'));
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 6 remains a provisional preview. Units 7–8 have separate public unscored study links below and in Quick Links; their scored banks remain unpublished.';
+      live.textContent=active.length+' Grade XI units with available studies or provisional MCQs. Unit 7 and 8 topic lessons are navigable now, but Unit 7 and 8 Test Builder banks remain withheld.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
