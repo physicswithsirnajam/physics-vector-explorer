@@ -111,7 +111,7 @@ function checks(){
  assert.match(builder,/2,340/);
  assert.match(builder,/all 54 provisional source-matched MCQs/);
  assert.match(guide,/question-total">2340/);
- assert.match(guide,/String\(total\+54\)/);
+ assert.match(guide,/String\(total\+90\)/); // U7 54 + U8 36 ungraded in public guide
  assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(framework,/54 original-source/);
  assert.match(framework,/same fixed applied load/i);
