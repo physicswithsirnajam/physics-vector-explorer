@@ -55,3 +55,7 @@ No draft file is submitted automatically to GitHub or Firebase. The page has a r
 The V325 Node test verifies the five IDs are **exactly** the original P3 cohort in the unchanged V290 CSV, original held states and Unit8 question counts. Real Chromium at 1280/390/320 tests import/export, rejects a tampered `schoolScoredReleaseAuthorized:true` draft, asserts no network calls or persistent student results, and checks mobile overflow. Earlier V324–V319 gates and protected `repository-invariants` remain active.
 
 **Merge only after all applicable checks have passed.** Passing CI is not human teacher approval.
+
+## Sitewide print QA compatibility (V112)
+
+The historical V112 test enumerates every tracked HTML file and requires the public science/print watermark runtime. V325 is **not** a public/student route: it is a deliberately isolated offline review page containing no source question text or student result. This PR adds an **exact-path-only exception** for this standalone file, matching V112's pre-existing V316 offline teacher reviewer pattern. The V112 test explicitly checks the V325 page's strict no-network CSP, absence of public-loader links and unapproved-draft/no-release flags before allowing the exception. All existing public/student routes remain covered and continue to be audited. No blanket directory exclusion or weakening of scientific notation/print QA was introduced.
