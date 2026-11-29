@@ -130,7 +130,8 @@ const seen=new Set();
 for(const x of data.items){
 if(!x||typeof x!=='object'||!REQUIRED_IDS.includes(x.id)||seen.has(x.id))throw Error('Missing, repeated or unrecognized source ID.');
 seen.add(x.id);
-if(typeof x.originalQuestion!=='string'||!x.originalQuestion.trim()||!Array.isArray(x.originalOptions)||x.originalOptions.length!==4)throw Error('Question or four options missing: '+x.id);
+const opts=x.originalOptions;
+if(typeof x.originalQuestion!=='string'||!x.originalQuestion.trim()||!opts||typeof opts!=='object'||Array.isArray(opts)||Object.keys(opts).length!==4||!['A','B','C','D'].every(k=>typeof opts[k]==='string'&&opts[k].trim()))throw Error('Question or four A–D options missing: '+x.id);
 if(!['A','B','C','D'].includes(x.originalSourceKey))throw Error('Source answer letter invalid for '+x.id);
 if(typeof x.originalSourceExplanation!=='string'||!Array.isArray(x.findings))throw Error('Source explanation or review findings missing.');
 if(typeof x.teacherComment!=='string'||!DECISIONS.has(x.teacherDecision))throw Error('Teacher decision/comment invalid for '+x.id);
@@ -150,8 +151,8 @@ area.replaceChildren();notes.replaceChildren();
 line(area,'div',q.id+' · Original Topic '+q.topic,'badge');
 line(area,'p',q.originalQuestion,'stem');
 const options=q.originalOptions;
-options.forEach((opt,i)=>{
-const letter='ABCD'[i],v=typeof opt==='string'?opt:(opt&&typeof opt==='object'?opt.text:'');
+['A','B','C','D'].forEach(letter=>{
+const v=options[letter];
 const row=make('div',undefined,'option'+(letter===q.originalSourceKey?' key':''));
 row.append(make('span',letter+'.','letter'),make('span',v));area.appendChild(row);
 });
