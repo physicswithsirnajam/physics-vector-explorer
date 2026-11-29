@@ -152,7 +152,7 @@ async function main(){
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
    assert.deepEqual(exceptions,[],'JS runtime exceptions at '+width);
-   checks.push({width,plannedUnit7RemainsUnreleased:true,
+   checks.push({width,fullUnit7CourseAndScoringHeld:true,
     introReadable:true,fourOptionalStudyPrompts:true,
     existingSimulationAndVideoLinksValid:true,
     sourceSafeUnit7SidebarLink:true,noUnit7BankPublished:true});
@@ -163,13 +163,13 @@ async function main(){
   assert.equal((await guide.goto(root+'student-guide.html',
    {waitUntil:'domcontentloaded'})).status(),200);
   await menu(guide);
-  const future=guide.locator('.psn-drawer-future').first();
+  const future=guide.locator('.psn-drawer-unit[data-psn-unit="7"]');
   // On a general guide the planned-units accordion starts collapsed by
   // design; expand it before asserting an accessible learner link.
-  await future.locator('summary').click();
-  assert.equal(await future.getByRole('link',{name:/Unit 7 · Topic 7.1 Learning Introduction/}).count(),1);
+  await future.locator('summary.psn-drawer-unit-summary').click();
+  assert.equal(await future.locator('a[href*="unit-07-learning-intro-v145.html"]').count(),1);
   assert.equal(await guide.locator('.psn-drawer-unit').count(),8);
-   assert.equal(await guide.locator('.psn-drawer-unit[data-psn-unit="7"] a[href*="build-your-physics-test.html?unit=7"]').count(),0);
+   assert.equal(await guide.locator('.psn-drawer-unit[data-psn-unit="7"] a[href*="build-your-physics-test.html?unit=7"]').count(),1,'First30 provisional Unit7 pilot link');
   await guide.close();
  }finally{
   if(browser)await browser.close();

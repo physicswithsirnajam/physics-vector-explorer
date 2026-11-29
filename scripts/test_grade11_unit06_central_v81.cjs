@@ -203,7 +203,7 @@ async function verifyBrowser(){
   await page.locator('#scope').selectOption('all');
   await page.locator('#allUnits').click();
   await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2280 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),6);
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);
   await page.setViewportSize({width:390,height:844});

@@ -92,10 +92,10 @@ async function verifyBrowser(){
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('question-total').textContent==='2280');
   assert.equal(await page.locator('.unit').count(),8);
-  assert.equal(await page.locator('.unit .links a[href^="build-your-physics-test.html?unit="]').count(),6);
+  assert.equal(await page.locator('.unit .links a[href^="build-your-physics-test.html?unit="]').count(),7);
   assert.equal(await page.locator('#psn-global-nav').count(),1);
   assert.equal(await page.locator('.hero .brand img').evaluate(img=>img.complete&&img.naturalWidth>0),true,'unchanged official logo must load');
-  assert.equal(await page.locator('.unit .count').allTextContents().then(x=>x.join('|')),'275 MCQs|206 MCQs|220 MCQs|640 MCQs|349 MCQs|560 provisional MCQs|3 unscored topic lessons|10 unscored topic lessons');
+  assert.equal(await page.locator('.unit .count').allTextContents().then(x=>x.join('|')),'275 MCQs|206 MCQs|220 MCQs|640 MCQs|349 MCQs|560 provisional MCQs|3 unscored lessons · 30 provisional MCQs|10 unscored topic lessons');
   await page.screenshot({path:path.join(qa,'01-student-guide-desktop.png'),fullPage:true});
   const expectedLinks=[
    'portal/unit-01.html','portal/unit-02.html','portal/unit-03.html',

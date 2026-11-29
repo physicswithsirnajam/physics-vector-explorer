@@ -105,7 +105,7 @@ async function runPage(browser,base,width,kind){
    if(unit===7){
     assert.equal(await c7.isChecked(),true);
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
-    assert.equal(await page.locator('#pilotStartLink').isVisible(),true);
+    assert.ok((await page.locator('#pilotStartLink').getAttribute('href')).includes('practice-engine/index.html'),'Quick Start is the live practice route; Review My Plan contains the secondary hidden link');
    }else{
     assert.equal(await c7.isChecked(),false);
     assert.equal(await page.locator('#units input[name="unit"]:checked').count(),0);
