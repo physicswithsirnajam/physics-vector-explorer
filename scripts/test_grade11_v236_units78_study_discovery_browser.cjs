@@ -111,7 +111,7 @@ async function runPage(browser,base,width,kind){
     assert.equal(await page.locator('#units input[name="unit"]:checked').count(),1);
     assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/2,340 provisional MCQs/);
     assert.equal(await page.locator('#quickStartLink').isVisible(),true);
-    assert.equal(await page.locator('#pilotStartLink').isVisible(),true);
+    assert.match(await page.locator('#pilotStartLink').getAttribute('href'),/unit=8/,'Unit8 independent browser-only practice must be a real engine URL');
    }
    assert.equal(await study.locator('a[href*="simulations.html?unit=8"]').count(),1);
   }
