@@ -400,8 +400,8 @@
       const checked=new Set(selected);
       $('units').innerHTML=unitNames.map((name,i)=>{
         const n=i+1,live=n<=7,note=n===6?'Topics 6.1–6.7 ONLY · 560 public provisional MCQs'
-          :live?'Available for MCQ tests'
           :n===7?'30 provisional MCQs · Learn & Practise only · ungraded'
+          :live?'Available for MCQ tests'
           :n===8?'10 unscored lessons · MCQ bank pending approval'
           :'Unit in preparation';
         return '<label class="unit-option '+(live?'':'is-unavailable')+'"><input type="checkbox" name="unit" value="'+n+'" '+(live&&checked.has(n)?'checked':'')+' '+(live?'':'disabled')+'><span><span class="unit-n">Unit '+n+'</span> — '+name+'<small class="unit-status">'+note+'</small></span></label>';
