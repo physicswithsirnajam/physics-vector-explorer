@@ -1,0 +1,56 @@
+name: Grade XI V325 Unit8 Offline Held-Original MCQ Review
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html"
+      - "quality/unit08/unit08-v325-offline-teacher-review-handoff.md"
+      - "scripts/test_grade11_v325_unit08_offline_source_review_static.cjs"
+      - "scripts/test_grade11_v325_unit08_offline_review_browser.cjs"
+      - ".github/workflows/validate-grade11-v325-unit08-offline-teacher-review.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html"
+      - "quality/unit08/unit08-v325-offline-teacher-review-handoff.md"
+      - "scripts/test_grade11_v325_unit08_offline_source_review_static.cjs"
+      - "scripts/test_grade11_v325_unit08_offline_review_browser.cjs"
+      - ".github/workflows/validate-grade11-v325-unit08-offline-teacher-review.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  private-evidence-no-student-release:
+    name: private-evidence-no-student-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate five original source IDs and unchanged release holds
+        run: |
+          node --check scripts/test_grade11_v325_unit08_offline_source_review_static.cjs
+          node --check scripts/test_grade11_v325_unit08_offline_review_browser.cjs
+          node scripts/test_grade11_v325_unit08_offline_source_review_static.cjs
+          node scripts/test_grade11_v324_unit08_application12_static.cjs
+          node scripts/test_grade11_v323_unit08_selfcheck_nav.cjs
+          node scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs
+          node scripts/test_grade11_v321_unit08_exercise_directory_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium for local-only reviewer QA
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Verify offline export/import, safe rejection and mobile layout
+        run: node scripts/test_grade11_v325_unit08_offline_review_browser.cjs
+      - name: Package standalone offline review for teacher download
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v325-unit08-first-five-original-mcq-offline-review
+          path: quality/unit08/unit08-v325-five-original-mcqs-offline-teacher-review.html
+          if-no-files-found: error
+          retention-days: 30
