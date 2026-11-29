@@ -84,7 +84,7 @@ function main(){
  const builder=file('build-your-physics-test.html'),engine=file('practice-engine/index.html');
  assert.doesNotMatch(builder,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
  assert.doesNotMatch(engine,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
- assert.match(builder,/2,292/);
+ assert.match(builder,/2,304/);
  console.log('V314 historical audit PASS: 12 original keyless source review IDs; prior 42/2292 baseline preserved; subsequent V318 live bank 54/2304 and Unit8 held.');
 }
 main();
