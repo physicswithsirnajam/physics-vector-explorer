@@ -80,13 +80,16 @@ async function browserChecks(){
   const page=await browser.newPage({viewport:{width:1240,height:860}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/portal/__v96b_test__.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('hub-linked-units')?.textContent==='6');
-  assert.equal(await page.locator('#hub-unit-filter option').count(),7,'All plus six units');
-  assert.equal(await page.locator('#hub-units article').count(),6);
+  await page.waitForFunction(()=>document.getElementById('hub-linked-units')?.textContent==='8');
+  assert.equal(await page.locator('#hub-unit-filter option').count(),9,'All plus eight study/practice units');
+  assert.equal(await page.locator('#hub-units article').count(),8);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0,'Do not eagerly list 62 links');
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').getAttribute('open'),null,'Advanced links collapsed initially');
   assert.equal(await page.locator('.hub-optional-guide').getAttribute('open'),null,'Learning path collapsed initially');
-  await page.locator('#hub-unit-filter').selectOption('6');
+  await page.locator('#hub-unit-filter').selectOption('8');
+   assert.equal(await page.locator('#hub-resources .hub-resource').count(),10);
+   assert.equal(await page.locator('#hub-units article').count(),1);
+   await page.locator('#hub-unit-filter').selectOption('6');
   assert.equal(await page.locator('#hub-units article').count(),1);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),3);
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),false);
@@ -102,10 +105,10 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),8);
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),true,'Unit6 extras hidden for other unit');
   await page.locator('#hub-unit-filter').selectOption('all');
-  assert.equal(await page.locator('#hub-units article').count(),6);
+  assert.equal(await page.locator('#hub-units article').count(),8);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),62);
+  assert.equal(await page.locator('#hub-resources .hub-resource').count(),75);
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
@@ -116,7 +119,7 @@ async function browserChecks(){
   const rect=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth}));
   assert.ok(rect.sw<=rect.vw+2,'390px mobile horizontal overflow '+JSON.stringify(rect));
   assert.deepEqual(errors,[],'No browser JavaScript exceptions');
-  console.log('V96-B browser PASS: 6 compact units; Unit6 3 links, Unit2 8 links; 7 topic shortcuts; all 62 resources opt-in; search and mobile 390px.');
+  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit2 8 links; 7 topic shortcuts; all 75 lesson/practice resource links opt-in; search and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 async function main(){staticChecks();await browserChecks()}
