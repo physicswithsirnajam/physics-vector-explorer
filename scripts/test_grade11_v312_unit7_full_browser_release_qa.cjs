@@ -143,10 +143,14 @@ async function rejectionCase(browser,base,width){
   await page.locator('#arrangement').selectOption('scenario');
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreleased Unit7 shared-scenario sets cannot be invented');
   await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('input[name="unit"][value="8"]').isDisabled(),true);
-  assert.equal(await page.locator('#quickStartLink').isVisible(),false);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('36 eligible MCQ'),null,{timeout:30000});
+  assert.equal(await page.locator('input[name="unit"][value="8"]').isDisabled(),false);
+  assert.equal(await page.locator('input[name="unit"][value="8"]').isChecked(),true);
+  assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Unit8 independent ungraded practice is available');
+  await page.locator('#mode-class').check({force:true});
+  assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unit8 school-scored examination stays blocked');
   for(const url of [
-   'practice-engine/index.html?unit=8&count=4',
+   'practice-engine/index.html?unit=8&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&arrangement=scenario',
    'practice-engine/index.html?unit=7&count=60'
@@ -157,7 +161,7 @@ async function rejectionCase(browser,base,width){
    assert.equal(await page.locator('#start').isVisible(),false,'Invalid direct URL must fail closed: '+url);
   }
   assert.deepEqual(errors,[],'No runtime errors in blocked configurations');
-  return {width,unit8McqBankBlocked:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:4};
+  return {width,unit8ScoredBankHeld:true,independentUnit8PracticeEnabled:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:4};
  }finally{await context.close()}
 }
 (async()=>{
