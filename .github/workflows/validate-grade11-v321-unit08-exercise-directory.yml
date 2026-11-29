@@ -1,0 +1,59 @@
+name: Grade XI V321 Unit8 Original Exercise Status Directory QA
+on:
+  pull_request:
+    paths:
+      - "portal/textbook-exercise-status-v216.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v216_exercise_status_directory.cjs"
+      - "scripts/test_grade11_v321_unit08_exercise_directory_static.cjs"
+      - ".github/workflows/validate-grade11-v321-unit08-exercise-directory.yml"
+  push:
+    branches: [main]
+    paths:
+      - "portal/textbook-exercise-status-v216.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v216_exercise_status_directory.cjs"
+      - "scripts/test_grade11_v321_unit08_exercise_directory_static.cjs"
+      - ".github/workflows/validate-grade11-v321-unit08-exercise-directory.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  eight-unit-exercise-status-and-browser:
+    name: eight-unit-exercise-status-and-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify original-source review counts, link IDs and eight directory panels
+        run: |
+          node --check scripts/test_grade11_v321_unit08_exercise_directory_static.cjs
+          node --check scripts/test_grade11_v216_exercise_status_directory.cjs
+          node scripts/test_grade11_v321_unit08_exercise_directory_static.cjs
+          node scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium for original exercise directory and student sidebar navigation
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Exercise the eight-unit directory on desktop and mobile
+        run: |
+          node scripts/test_grade11_v216_exercise_status_directory.cjs
+          node scripts/test_grade11_v320_unit78_student_desks_browser.cjs
+      - name: Archive keyless public navigation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v321-unit08-exercise-status-browse
+          path: qa-artifacts/grade11-v216-exercise-availability-directory/evidence.json
+          retention-days: 14
+          if-no-files-found: warn

@@ -404,7 +404,7 @@
     /* V216 — one honest per-unit original textbook exercise status route.
      * Source categories are visibly separate from teacher-prepared practice,
      * never a source-certified MCQ bank or a scored assignment release. */
-    if(unit.unit>=1 && unit.unit<=7){
+    if(unit.unit>=1 && unit.unit<=8){
       add({id:'v216-u'+unit.unit+'-exercise-status',category:'EXAM PREPARATION',
         title:'Unit '+unit.unit+' · Original NBF exercise and assignment status · Find available practice',
         href:'./textbook-exercise-status-v216.html?unit='+unit.unit+'#unit-'+unit.unit,
