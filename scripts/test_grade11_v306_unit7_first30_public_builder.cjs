@@ -45,8 +45,8 @@ async function main(){
  const units=manifest.grades.find(g=>g.grade===11).units;
  assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
  assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
- assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2304);
- assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,1);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2340);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,2);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,54);
  assert.equal(units.reduce((n,u)=>n+u.liveMcqCount,0),2250);
@@ -62,17 +62,17 @@ async function main(){
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
- assert.ok(catalog.accessNote.includes('2,304 public Test Builder items'));
+ assert.ok(catalog.accessNote.includes('2,340 provisional browser practice questions total'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
- assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7]'));
- assert.ok(builder.includes('await Promise.all([1,2,3,4,5,6,7]'));
- assert.ok(builder.includes("p.mode==='class'&&!p.units.includes(7)"));
- assert.ok(builder.includes("const studyOnly=/^8$/.test(requestedUnit)"));
- assert.ok(builder.includes("n>=1&&n<=7"));
- assert.ok(builder.includes("Number(el.value)>7"));
- assert.ok(builder.includes("Unit 7 now supplies 54 provisional standalone MCQs"));
- assert.ok(engine.includes("/^[1-7]$/.test(params.get('unit'))"));
+ assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8]'));
+ assert.ok(builder.includes('await Promise.all([1,2,3,4,5,6,7,8]'));
+ assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
+ assert.ok(builder.includes("const selected=raw===null?[/^[1-8]$/.test(requestedUnit)"));
+ assert.ok(builder.includes("n>=1&&n<=8"));
+ assert.ok(builder.includes("Number(el.value)>8"));
+ assert.ok(builder.includes("Unit 7 supplies 54 provisional MCQs"));
+ assert.ok(engine.includes("/^[1-8]$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"));
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));
  assert.ok(uploader.includes('if(v306ContainsUnit7){updateButton();return;}'));
@@ -82,7 +82,7 @@ async function main(){
  assert.ok(uploader.includes("if(![1,2].includes(payload.unit)||record.grade!==11)"));
  assert.ok(uploader.includes('const v306ContainsUnit7='));
  assert.ok(uploader.includes('if(v306ContainsUnit7||uploading||saved'));
- assert.ok(plannerJs.includes('const MAX_UNIT=7'));
+ assert.ok(plannerJs.includes('const MAX_UNIT=8'));
  // Parse inline JS to detect syntax errors without executing browser globals.
  const scripts=[...builder.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  const engineScripts=[...engine.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
