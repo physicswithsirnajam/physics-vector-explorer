@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process');
+const ROOT=path.resolve(__dirname,'..');
+const read=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
+const mod=require('./grade11_unit07_v310_offline_teacher_review.cjs');
+const original=read(mod.SOURCE),qc=read(mod.REGISTER);
+mod.validate(original,qc,read('question-bank/manifest.json'),read('portal/learning-catalog.json'));
+const html=mod.render(original,qc);
+assert.match(html,/<!doctype html>/i);
+assert.equal((html.match(/<article class="question" /g)||[]).length,12);
+assert.equal((html.match(/class="source-option"/g)||[]).length,48);
+assert.equal((html.match(/class="answer-key" hidden>/g)||[]).length,12);
+assert.equal((html.match(/class="figure-warning"/g)||[]).length,2);
+assert.equal((html.match(/class="review-note"/g)||[]).length,12);
+assert.equal((html.match(/<select data-field="science"/g)||[]).length,12);
+assert.equal((html.match(/<select data-field="scope"/g)||[]).length,12);
+assert.ok(html.includes('DRAFT_REVIEW_INPUT_ONLY_NOT_APPROVAL'));
+assert.ok(html.includes('newStudentReleaseAuthorized:false'));
+assert.ok(html.includes('schoolScoredReleaseAuthorized:false'));
+assert.ok(html.includes('independentScienceSignoffVerified:false'));
+assert.ok(html.includes('officialFbiseSloCertificationVerified:false'));
+assert.ok(!/<script\s+src=|<link\s+[^>]*href=|<iframe\b/i.test(html),'Offline packet has no dependencies');
+assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\s*\(/i.test(html),'No web API or client persistence');
+assert.equal(new Set(original.questions.map(q=>q.id)).size,12);
+for(const q of original.questions){
+ assert.ok(html.includes('data-qid="'+q.id+'"'));
+ assert.ok(html.includes('data-source-hash="'+q.source.originalQcRowSha256+'"'));
+ assert.ok(html.includes('>'+mod.esc(q.stem)+'</h3>'));
+ assert.ok(html.includes('Original author key '+q.correctOptionId));
+ assert.ok(html.includes(mod.esc(q.explanation)));
+ assert.ok(!q.active);assert.equal(q.schoolScoredEligible,false);
+}
+for(const topic of ['7.1','7.2','7.3'])assert.equal((html.match(new RegExp('data-topic="'+topic.replace('.','\\.')+'"','g'))||[]).length,4);
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);
+new vm.Script(scripts[0][1],{filename:'v310-offline-teacher-browser.js'});
+const adversarial=structuredClone(original);
+adversarial.questions[0].stem='T <img src=x onerror=alert(1)> & science';
+const safe=mod.render(adversarial,qc);
+assert.ok(safe.includes('T &lt;img src=x onerror=alert(1)&gt; &amp; science'));
+assert.ok(!safe.includes('T <img src=x onerror='));
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'v310-teacher-packet-'));
+try{
+ const out=path.join(temp,'unit7-review.html');
+ const cli=path.join(ROOT,'scripts/grade11_unit07_v310_offline_teacher_review.cjs');
+ cp.execFileSync(process.execPath,[cli,'--output',out]);
+ assert.equal(fs.readFileSync(out,'utf8'),html);
+ const second=cp.spawnSync(process.execPath,[cli,'--output',out],{encoding:'utf8'});
+ assert.notEqual(second.status,0,'Refuse silent overwriting of teacher edits');
+ const within=path.join(ROOT,'scripts','__v310_FORBIDDEN_PUBLIC_PREVIEW.html');
+ const forbidden=cp.spawnSync(process.execPath,[cli,'--output',within],{encoding:'utf8'});
+ assert.notEqual(forbidden.status,0,'Must never emit any teacher answer file into the deployed repo');
+ assert.ok(!fs.existsSync(within));
+}finally{fs.rmSync(temp,{recursive:true,force:true})}
+const manifest=read('question-bank/manifest.json'),catalog=read('portal/learning-catalog.json');
+const g=manifest.grades.find(g=>g.grade===11),u=catalog.grades.find(g=>g.grade===11).units;
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2280);
+assert.equal(g.provisionalBrowserPracticeAdditions[0].liveMcqCount,30);
+assert.equal(u.find(x=>x.unit===7).partialTestBuilderMcqCount,30);
+assert.equal(u.find(x=>x.unit===8).questionBankCount,0);
+const adapter=fs.readFileSync(path.join(ROOT,'shared/practice-bank-unit7-v306.js'),'utf8');
+assert.ok(!adapter.includes('v310'));
+console.log('V310 PASS: 12 original teacher-only items, 48 options, 12 source explanations, 8 preliminary notes, 2 figure cautions; safe offline draft export and 2,280 public MCQs preserved.');
