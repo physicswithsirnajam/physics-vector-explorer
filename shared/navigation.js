@@ -288,7 +288,7 @@
     if(unit.landingHref||studyOnly)add({id:'v140-desk-'+unit.unit,
       title:'Unit '+unit.unit+' · Learning Desk / Overview',
       category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
-    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===30))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
+    if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===42))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];

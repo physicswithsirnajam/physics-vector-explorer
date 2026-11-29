@@ -12,7 +12,9 @@ const ROOT=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const stage=JSON.parse(read('question-bank/grade-11/unit-07-v303-first30-staged-review.json'));
 const release=JSON.parse(read('question-bank/grade-11/unit-07-v306-public-practice-release.json'));
-const original=new Map(stage.questions.map(q=>[q.id,q]));
+const added=JSON.parse(read('question-bank/grade-11/unit-07-v308-next12-staged-review.json'));
+const v312Release=JSON.parse(read('question-bank/grade-11/unit-07-v312-additional12-browser-practice-release.json'));
+const original=new Map([...stage.questions,...added.questions].map(q=>[q.id,q]));
 const out=path.join(ROOT,'qa-artifacts/grade11-v307-unit7-real-browser');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8',
  '.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
@@ -30,13 +32,15 @@ const server=http.createServer((req,res)=>{
 async function serve(){await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok)});return 'http://127.0.0.1:'+server.address().port+'/'}
 function sourceGates(){
  assert.equal(release.totalLivePilotQuestions,30);
+ assert.equal(v312Release.newUnit7Count,42);
+ assert.equal(added.questions.length,12);
  assert.equal(release.studentScoreCloudSave,false);
  assert.equal(release.individualSloCertified,false);
  assert.equal(release.schoolScoredEligible,false);
  assert.equal(stage.questions.length,30);
  assert.equal(original.size,30);
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
- assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2280);
+ assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2292);
 }
 async function pageContext(browser,width){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:false});
@@ -56,7 +60,7 @@ async function builderReady(page,base,units,count){
  await page.waitForFunction(n=>{
   const el=document.getElementById('availabilityCount');
   return el&&el.textContent.includes(n+' eligible MCQ');
- },units.length===1?30:units.length===2?305:2280,{timeout:30000});
+ },units.length===1?42:units.length===2?317:2292,{timeout:30000});
  assert.equal(await page.locator('#units input[name="unit"][value="8"]').isDisabled(),true);
  assert.deepEqual((await page.locator('#units input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value)))).sort((a,b)=>a-b),units);
  assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Launch must be available for approved ungraded configuration');
@@ -141,7 +145,7 @@ async function rejectionCase(browser,base,width){
    'practice-engine/index.html?unit=8&count=4',
    'practice-engine/index.html?unit=7&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&arrangement=scenario',
-   'practice-engine/index.html?unit=7&count=40'
+   'practice-engine/index.html?unit=7&count=60'
   ]){
    await page.goto(base+url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('loading')?.textContent.includes('Return to')||
@@ -159,16 +163,16 @@ async function rejectionCase(browser,base,width){
  try{
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const results=[];
-  for(const count of [4,10,20,30])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
+  for(const count of [4,10,20,30,40])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
   results.push(await practiceCase(browser,base,390,[1,7],10,false));
   results.push(await practiceCase(browser,base,1280,[1,2,3,4,5,6,7],20,false));
   const rejected=await rejectionCase(browser,base,390);
-  const evidence={version:'V307',kind:'browser-only-ungraded-regression',sourceRelease:'V306',liveUnit7Count:30,
-   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:210,unreleasedNbfExerciseItems:34,
+  const evidence={version:'V307',kind:'browser-only-ungraded-regression',sourceRelease:'V306',liveUnit7Count:42,
+   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:198,unreleasedNbfExerciseItems:34,
    studentScoresWritten:0,schoolScoredRelease:false,teacherScienceSignoffNotImplied:true,
    results,blockedGates:rejected};
   fs.writeFileSync(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
-  console.log('V307 PASS: Chromium U7 4/10/20/30; mixed 1+7 and 1–7; authored answers; print watermark; no grade sync; Unit8 and certified-only gates blocked.');
+  console.log('V307+V312 PASS: Chromium U7 4/10/20/30/40; mixed 1+7 and 1–7; authored answers; print watermark; no grade sync; Unit8 and certified-only gates blocked.');
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

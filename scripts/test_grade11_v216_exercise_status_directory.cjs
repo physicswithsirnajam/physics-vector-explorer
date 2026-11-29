@@ -56,7 +56,7 @@ function sourceIntegrity(){
  assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="preview"'),
   'Unit7 first30 owner-authorized provisional practice must be visibly separate from the unreleased original exercise and formal bank');
  for(const text of ['Three public topic studies','11-question set held','eight-question set held',
-  'five-problem set held','30 ungraded pilot MCQs',
+  'five-problem set held','42 ungraded pilot MCQs (30 earlier + 12 reviewed)',
   'not a complete independently certified','Teacher material','Source check pending',
   'Unit 6 remains a preview','560 provisional self-practice MCQs']){
   assert.ok(pageSource.includes(text),'Missing essential academic-status text '+text);
