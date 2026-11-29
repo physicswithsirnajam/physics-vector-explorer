@@ -127,7 +127,7 @@ async function rejectionCase(browser,base,width){
  const {page,context,errors}=await pageContext(browser,width);
  try{
   await page.goto(base+'build-your-physics-test.html?unit=7',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('30 eligible MCQ'),null,{timeout:30000});
+  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('42 eligible MCQ'),null,{timeout:30000});
   await page.locator('#mode-class').check({force:true});
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unit7 cannot be released as a Class Test');
   await page.locator('#mode-practice').check({force:true});

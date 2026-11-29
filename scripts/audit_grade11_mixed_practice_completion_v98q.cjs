@@ -181,7 +181,14 @@ async function main(){
    assert.ok(correct.length>0,'correct-choice review text present for original MCQ '+(i+1));
    if(selections[i].answered){
     assert.ok(currentUser.length>0&&currentUser!=='Not answered','answer appears in review '+(i+1));
-    if(currentUser===correct)correctlyReviewed++;
+    // The browser grades the original source option ID, not its displayed text. 
+    // Distinct options can render identically (including rich MathML or equivalent
+    // mathematical notation), so equality of option text is NOT the score key.
+    // The existing result row's source-ID-derived 'wrong' class independently
+    // exposes the engine's per-question mark, while the visible option text is
+    // still verified as present above.
+    const isMarkedWrong=await e.locator('.review-user').evaluate(el=>el.classList.contains('wrong'));
+    if(!isMarkedWrong)correctlyReviewed++;
    }else{
     assert.equal(currentUser,'Not answered','unanswered item is represented correctly in review');
     unanswered++;

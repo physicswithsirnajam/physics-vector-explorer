@@ -127,7 +127,7 @@ async function testView(browser,base,width,unitValue){
    assert.equal(await unit7Mcq.getAttribute('data-state'),'preview',
     'Unit7 first30 owner-authorized ungraded pilot must be distinguished from original exercise holds');
    assert.equal(await unit7Mcq.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Thirty provisional MCQs are now accessible for ungraded practice');
-   assert.ok((await unit7Mcq.innerText()).includes('30 ungraded pilot MCQs'));
+   assert.ok((await unit7Mcq.innerText()).includes('42 ungraded pilot MCQs'));
    assert.equal(await section.locator('[data-kind="lesson-preview"] a').count(),3);
    assert.ok((await section.textContent()).includes('not yet approved for release'));
   }
