@@ -109,7 +109,8 @@ function renderGrade(){
  const published=grade.units.filter(u=>u.status==='available');
  const previews=grade.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
  const studyOnly=grade.units.filter(isPublicStudyOnly);
- const active=[...published,...previews,...studyOnly].sort((a,b)=>a.unit-b.unit);
+ const active=[...published,...previews].sort((a,b)=>a.unit-b.unit);
+ active.push(...studyOnly);active.sort((a,b)=>a.unit-b.unit);
  const planned=grade.units.filter(u=>!active.includes(u));
  const total=grade.units.length;
  const unitFilter=byId('hub-unit-filter');

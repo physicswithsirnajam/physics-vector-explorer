@@ -617,14 +617,14 @@
       const portalBase=new URL('portal/',root);
       const fragment=document.createDocumentFragment();
       for(const unit of active)fragment.append(renderUnit(unit,map,portalBase));
-      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' && !isPublicStudyOnly(u) &&
+      const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' &&
         Number.isInteger(u.unit) && u.unit>=7 && u.unit<=14);
       const next=coming.filter(u=>u.unit<=10),later=coming.filter(u=>u.unit>=11);
-      if(next.length)fragment.append(comingSoon(next,'Upcoming units · 9–10'));
+      if(next.length)fragment.append(comingSoon(next,'Units 7–10 · Study previews for 7–8; Units 9–10 planned'));
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' Grade XI units with available studies or provisional MCQs. Unit 7 and 8 topic lessons are navigable now, but Unit 7 and 8 Test Builder banks remain withheld.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 topic lessons are navigable now, but Unit 7 and 8 Test Builder banks remain withheld.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
