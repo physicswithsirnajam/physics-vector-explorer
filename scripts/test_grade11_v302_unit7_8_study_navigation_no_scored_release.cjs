@@ -1,8 +1,20 @@
+// V302 reference metadata must not be confused with an official FBISE source or approved teacher key.
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),json=p=>JSON.parse(read(p));
 const c=json('portal/learning-catalog.json'),m=json('question-bank/manifest.json'),h=read('portal/learning-hub.js'),n=read('shared/navigation.js'),builder=read('build-your-physics-test.html');
+const reference=json('quality/reference-sources/physics11-college-publications-allinone-2026-ed12.json');
+assert.equal(reference.tag,'GUIDE-PHY11-CP-2026-12E');
+assert.deepEqual(reference.authors,['Rao Asif','Imran Abid']);
+assert.equal(reference.publisher,'College Publications');
+assert.equal(reference.edition,12);
+assert.equal(reference.editionYear,2026);
+assert.equal(reference.receivedMedia[0].pageCount,13);
+assert.equal(reference.receivedMedia[0].sha256,'9f4ec1cb61b935e3aa64a57a081170280858dc3af05c6c336c85c6d4267a5a31');
+assert.equal(reference.reviewPolicy.schoolHumanSignoffRequired,true);
+assert.equal(reference.reviewPolicy.noTeacherKeyApprovalsByRegistration,true);
+assert.equal(reference.reviewPolicy.noGuideQuestionsOrSolutionsRepublished,true);
 const g=c.grades.find(x=>x.grade===11);
 assert.equal(c.resources.length,59);assert.equal(m.grades.find(x=>x.grade===11).units.reduce((s,u)=>s+u.liveMcqCount,0),2250);
 for(const k of [7,8]){

@@ -99,7 +99,7 @@ async function main(){
 
   await page.setViewportSize({width:390,height:844});
   await trigger.click();
-  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===6);
+  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
   const size=await page.evaluate(()=>{
    const drawer=document.getElementById('psn-resource-drawer');
    return {vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,
@@ -119,7 +119,7 @@ async function main(){
    await page.goto(base+file,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('psn-global-nav')!==null);
    await page.locator('#psn-global-nav .psn-nav-menu-button').click();
-   await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===6);
+   await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
    assert.equal(await page.locator('[data-psn-unit="1"]').count(),1,'drawer missing '+file);
    await page.keyboard.press('Escape');
    console.log('PASS previously missing nav: '+file);

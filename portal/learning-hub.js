@@ -200,7 +200,7 @@ export function initLearningHub(){
   showAllResources=!showAllResources;
   if(catalogue&&selectedGrade==='11'){
    const grade=catalogue.grades.find(g=>g.grade===11);
-   const visible=grade?.units.filter(u=>u.status==='available'||u.practicePreviewStatus==='public-provisional')||[];
+   const visible=grade?.units.filter(u=>u.status==='available'||u.practicePreviewStatus==='public-provisional'||isPublicStudyOnly(u))||[];
    renderResourceList(grade,visible);
   }
  });

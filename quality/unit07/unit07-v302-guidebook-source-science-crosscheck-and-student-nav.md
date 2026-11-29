@@ -24,3 +24,9 @@ These are **not approved automated assessments**; keep `status=planned`, `assess
 - Verify teacher's original separate keyed Unit7 Topic7.1, 7.2, 7.3 80-question sources and exact documented compulsory errors; prepare an importable scientifically reviewed subset with original figure/stimulus intact, full answer checking and direct FBISE summative theory SLO mapping. Unit7's 240 authored MCQ first-pass queue and 34 textbook exercise records are NOT yet a released bank.
 - Build Unit8 student MCQ coverage across all 10 topics; its 50 original textbook exercises + 14 unapproved independent alternatives do not amount to a complete broad topic MCQ bank.
 - Give teachers an honest distinction between available public lessons and still-withheld scored Test Builder bank. Academic signoff must be real, not inferred from green CI.
+
+
+## Confirmed guidebook identity and future reference tag
+Official bibliographic metadata from the separate 13-page front-matter/cover scan: **All in One College Physics 11 (Federal & AJK)**; authors **Rao Asif and Imran Abid**; publisher **College Publications, Pakistan**; **12th Edition (2026)**, identified on PDF page 3. Register it under **`GUIDE-PHY11-CP-2026-12E`** in `quality/reference-sources/physics11-college-publications-allinone-2026-ed12.json`. The 13-page scan's SHA-256 is `9f4ec1cb61b935e3aa64a57a081170280858dc3af05c6c336c85c6d4267a5a31`.
+
+Retain the original NBF textbook as primary source and a separately authenticated FBISE framework as official assessment source; this commercially published guide is secondary evidence only. Its reproduced/advertised 2026 50% MCQ/50% descriptive model-paper pages are publisher assertions, not independent official FBISE approval. Do not commit uploaded guidebook page images or copy publisher question sets.
