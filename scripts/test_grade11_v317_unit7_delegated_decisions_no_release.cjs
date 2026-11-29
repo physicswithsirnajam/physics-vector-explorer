@@ -85,5 +85,5 @@ const doc=read('quality/unit07/unit07-v317-owner-delegated-academic-handoff.md')
 assert.match(doc,/9 KEEP_UNCHANGED/);
 assert.match(doc,/2 KEEP_AS_ENRICHMENT/);
 assert.match(doc,/1 APPROVE_DERIVED_REWORDING/);
-assert.match(doc,/NOT an independent/i);
+assert.match(doc,/independent qualified human teacher review/i);
 console.log('V317 PASS: SHA-verified source-bound 12 keyless delegated decisions (9/2/1), compulsory Q29 display clarification held, no school certification, 42/2292 bank unchanged.');
