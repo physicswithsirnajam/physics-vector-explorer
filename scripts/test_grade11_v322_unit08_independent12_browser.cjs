@@ -34,6 +34,18 @@ async function run(browser,base,width){
  assert.equal(await page.locator('.brand img').evaluate(x=>x.complete&&x.naturalWidth>0),true);
  assert.equal(await page.locator('.psn-print-watermark').count(),1);
  let size=await page.evaluate(()=>({total:document.documentElement.scrollWidth,view:document.documentElement.clientWidth}));
+ if(size.total>size.view+3){
+  const offenders=await page.evaluate(()=>{
+    const view=document.documentElement.clientWidth;
+    return [...document.querySelectorAll('body,body *')].map(el=>({
+      tag:el.tagName,id:el.id||'',classes:typeof el.className==='string'?el.className.slice(0,90):'',
+      right:Math.round(el.getBoundingClientRect().right),
+      left:Math.round(el.getBoundingClientRect().left),
+      scroll:el.scrollWidth,client:el.clientWidth
+    })).filter(x=>x.right>view+3||x.left< -3||x.scroll>x.client+5).slice(0,25);
+  });
+  console.error('V322 narrow-screen overflow diagnostics:',JSON.stringify(offenders));
+ }
  assert.ok(size.total<=size.view+3,'Horizontal overflow at '+width+': '+JSON.stringify(size));
  await page.locator('input[name="sc-answer"][value="C"]').check();
  await page.locator('#sc-check').click();
