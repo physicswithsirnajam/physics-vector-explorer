@@ -1,0 +1,290 @@
+{
+  "schema": "psn-grade11-unit08-v285-two-original-p0-mcq02-03-human-source-and-separate-candidate-holds",
+  "version": "V285",
+  "purpose": "First two of 10 P0 original source-held NBF Unit8 MCQs; prepare distinct publisher-original human disposition and V251 independently authored First Law candidate scientific/SLO teacher gates. All source-original and alternatives scored HOLD, zero approvals or source rewrites.",
+  "provenance": {
+    "originalNbfGrade11PdfSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "v284FiftySourceTeacherRegister": "quality/unit08/unit08-v284-fifty-original-teacher-consolidated-register-no-keys.json",
+    "v249Original50SourceTriage": "quality/unit08/unit08-v249-50-item-teacher-adjudication-no-approved-keys.json",
+    "v237ExactOriginalScienceReview": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+    "v250PreviouslyVisuallyReinspectedP0SourceRemediation": "quality/unit08/unit08-v250-source-hold-remediation-proposals-no-approved-keys.json",
+    "v251TwoIndependentlyAuthoredSourceAlternativeDrafts": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+    "v256SourceAlternativesUnsignedAdjudication": "quality/unit08/unit08-v256-ten-candidate-teacher-adjudication-matrix-no-approval.json",
+    "v224AuthenticPrintedSummativeFramework": "quality/unit08/unit08-v224-original-textbook-source-slo-inventory-no-keys.json",
+    "freshNbfPdfVisuallyReopenedInV285": false,
+    "qualifiedTeacherScienceOrSloApprovedInV285": false
+  },
+  "progress": {
+    "originalUnit8ExerciseCount": 50,
+    "originalP0HeldCount": 10,
+    "p0PreparedEvidencePairIds": [
+      "mcq:2",
+      "mcq:3"
+    ],
+    "sourceHeldP0CasesWithNewHumanDecisionWorkPackets": 2,
+    "remainingSourceHeldP0CasesWithoutV285StylePacket": 8,
+    "originalP1DedicatedPreliminaryDossiers": 21,
+    "originalP2PreliminaryScienceReviews": 11,
+    "originalP3PreliminaryStandardReviews": 8,
+    "heldIndependentlyAuthoredDraftCandidates": 14,
+    "originalTeacherApprovedAnswerKeys": 0,
+    "originalFinalDirectSloCognitiveCertifications": 0,
+    "originalOwnerScoredReleases": 0,
+    "independentCandidatesStudentScoredReleases": 0
+  },
+  "items": [
+    {
+      "originalId": "mcq:2",
+      "publisherOriginalNumber": "2",
+      "publisherPrintedPages": [
+        150
+      ],
+      "actualPublisherStemNotCopied": true,
+      "originalSourceReference": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceRisk": "Ideal flask supports negligible heat transfer (adiabatic); nearly fixed volume of contained liquid and rigid container also supports isochoric classification. Those categories are not mutually exclusive, and 'due to' is underspecified.",
+      "originalSourceHoldEvidence": "Multiple nonexclusive process labels apply to shaking liquid in a thermos; heat transfer and fixed volume describe different axes.",
+      "officialAuthenticPrintedOutcome": {
+        "code": "P-11-C-08",
+        "assessment": "Summative",
+        "cognitive": "Knowledge + Understanding + Application",
+        "frameworkPdfPage": 13,
+        "observedOriginalCognitive": "Understanding",
+        "previousSourceItemDirectness": "PROVISIONAL-CANDIDATE",
+        "actualOriginalItemDirectMatchNotTeacherCertified": true,
+        "printedCognitiveNeverAltered": true
+      },
+      "publisherOriginalDisposition": {
+        "originalStemRetainedIntact": true,
+        "sourceAsPrintedScoredEligibility": "BLOCKED",
+        "sourceClassificationCannotBeAutoSingleKey": true,
+        "teacherSourceScienceReview": "PENDING",
+        "teacherOfficialSourceAndCognitiveReview": "PENDING",
+        "teacherOriginalAnswerKeyAndRubric": "PENDING",
+        "teacherFinalSourceDisposition": null,
+        "sourceOriginalUsedInStudentBank": false,
+        "independentOwnerScoredPermission": "HOLD"
+      },
+      "sourceBoundaryReview": "Original insulated rigid flask with vigorously shaken liquid: negligible heat exchange can make the chosen system adiabatic while near-fixed-volume container permits isochoric description; these classifications are not mutually exclusive.",
+      "sourceOriginalHumanPhysicsChecks": [
+        "Define the precise system: liquid alone versus liquid plus flask, and which boundary the source exercise intends.",
+        "Is ideal thermal insulation Q_boundary≈0 to be classified as adiabatic even while the liquid motion involves work and viscous dissipation?",
+        "Does nearly fixed container volume independently permit an isochoric approximation? Distinguish process-property axes.",
+        "Is the original source wording 'due to' plus its actual four source choices genuinely single-best without added assumptions? If not, original remains unscored/excluded."
+      ],
+      "independentCandidate": {
+        "candidateId": "U08-V251-FL-ADIA-COMPRESSION-01",
+        "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+        "candidateStemOrFourOptionsReproducedInV285": false,
+        "originalPublisherReplacement": false,
+        "firstPreparedVersion": "V251",
+        "sourceIndependent": true,
+        "sourceV250RecommendedResolution": "independent-replacement-candidate",
+        "v250AcceptanceCriteria": [
+          "Unambiguously identify system as gas plus cylinder boundary",
+          "Explicitly Q=0 and ΔV≠0",
+          "Keep isochoric and adiabatic from simultaneously describing the proposed state",
+          "Four original, scientifically distinct response options with one correct choice"
+        ],
+        "verifiedScienceModel": {
+          "system": "fixed amount of ideal gas in insulated cylinder",
+          "boundary": "closed; thermally insulated; movable piston",
+          "signConvention": "ΔU=Q−W_by, where Q is heat into gas and W_by is work done by gas",
+          "constraints": [
+            "Q=0",
+            "ΔV<0",
+            "external force performs positive compression work on gas"
+          ],
+          "independentRequiredConclusions": [
+            "W_by<0",
+            "ΔU>0",
+            "process is adiabatic by zero heat exchange",
+            "not isochoric because ΔV<0"
+          ]
+        },
+        "humanPhysicalReview": [
+          "Source-independent V251 scenario: fixed amount ideal gas inside insulated cylinder with movable piston, finite compression and Q=0; distinguish from the rigid-flask original.",
+          "In work BY gas positive convention ΔU=Q_in−W_by; positive external mechanical compression means W_by<0, and ideal-gas ΔU>0 when no other energy transfer.",
+          "A nonzero compression ΔV<0 explicitly excludes isochoric; nonzero ΔU for fixed ideal gas excludes isothermal. Label by heat transfer is adiabatic, but teacher must verify the exact options and consistent sign assumptions.",
+          "Check candidate's four unique original choices and single defensible result; do not claim an entire process-type label alone establishes a direct P-11-C-08 outcome.",
+          "Original framework P-11-C-08 is Summative Knowledge+Understanding+Application for the First Law; only candidate's own Application-level First Law integration is provisionally direct, never automatically approved."
+        ],
+        "officialCandidate": {
+          "printedCode": "P-11-C-08",
+          "assessment": "Summative",
+          "cognitive": "Knowledge + Understanding + Application",
+          "observedCandidateDemand": "Application",
+          "firstPassDirectness": "DIRECT FIRST-LAW-CANDIDATE; PENDING HUMAN ITEM-LEVEL AUTHORIZATION",
+          "actualCandidateDirectItemCertification": false
+        },
+        "candidatePreliminaryOnly": true,
+        "independentSecondScienceReviewer": "PENDING",
+        "singleBestOptionAndAllDistractorsHumanCheck": "PENDING",
+        "actualOfficialDirectSloAndCognitiveHumanSignoff": "PENDING",
+        "teacherApprovedAnswerKey": "PENDING",
+        "teacherMarkedCorrectOption": null,
+        "candidateStudentQuestionBankImported": false,
+        "separatelyAuthorizedOwnerRelease": "HOLD"
+      },
+      "humanGateLocks": {
+        "originalExactPageAndAllChoices": "PENDING",
+        "originalSourceBoundaryAndMultipleClassification": "PENDING",
+        "originalDirectFrameworkAndCognitiveCheck": "PENDING",
+        "originalScoredExclusionOrUnscoredHumanRuling": "PENDING",
+        "originalSourceAnswerAndMarkingHumanDisposition": "PENDING",
+        "originalOwnerScoreRelease": "HOLD",
+        "candidateSourceIndependence": "PENDING",
+        "candidatePhysicalBoundaryWorkHeatScience": "PENDING",
+        "candidateFourOptionsSingleDefensibleCorrectness": "PENDING",
+        "candidateAuthenticPrintedDirectSummativeAndCognitive": "PENDING",
+        "candidateIndependentTeacherKeyAndMarks": "PENDING",
+        "candidateOwnerScoreRelease": "HOLD",
+        "namedSourceTeacher": null,
+        "namedCandidateReviewer": null,
+        "originalPdfEvidence": null,
+        "officialFrameworkFullTextEvidence": null,
+        "sourceDecisionAt": null,
+        "candidateSecondReviewerEvidence": null,
+        "candidateOriginalSignedAnswerKeyEvidence": null,
+        "originalOwnerAuthorizationEvidence": null,
+        "candidateOwnerAuthorizationEvidence": null
+      }
+    },
+    {
+      "originalId": "mcq:3",
+      "publisherOriginalNumber": "3",
+      "publisherPrintedPages": [
+        150
+      ],
+      "actualPublisherStemNotCopied": true,
+      "originalSourceReference": "quality/unit08/unit08-v237-end-mcq01-06-review-no-keys.json",
+      "originalSourceRisk": "Fasting alone does not determine whether a selected metabolism/body system follows constant temperature, constant pressure, constant volume, or zero-heat-transfer conditions. The system boundary and constraints are unstated.",
+      "originalSourceHoldEvidence": "Fasting in Ramadan provides no thermodynamic boundary or state constraint from which one process class follows.",
+      "officialAuthenticPrintedOutcome": {
+        "code": "P-11-C-08",
+        "assessment": "Summative",
+        "cognitive": "Knowledge + Understanding + Application",
+        "frameworkPdfPage": 13,
+        "observedOriginalCognitive": "Understanding",
+        "previousSourceItemDirectness": "PROVISIONAL-CANDIDATE",
+        "actualOriginalItemDirectMatchNotTeacherCertified": true,
+        "printedCognitiveNeverAltered": true
+      },
+      "publisherOriginalDisposition": {
+        "originalStemRetainedIntact": true,
+        "sourceAsPrintedScoredEligibility": "BLOCKED",
+        "sourceClassificationCannotBeAutoSingleKey": true,
+        "teacherSourceScienceReview": "PENDING",
+        "teacherOfficialSourceAndCognitiveReview": "PENDING",
+        "teacherOriginalAnswerKeyAndRubric": "PENDING",
+        "teacherFinalSourceDisposition": null,
+        "sourceOriginalUsedInStudentBank": false,
+        "independentOwnerScoredPermission": "HOLD"
+      },
+      "sourceBoundaryReview": "Original question ties a human metabolic state during Ramadan fasting to a thermodynamic path without defining human body system boundary or constant pressure, volume, temperature, heat flux or matter exchange; fasting cannot determine one such process.",
+      "sourceOriginalHumanPhysicsChecks": [
+        "View actual original NBF p.150 question and answer choices; identify exactly what bodily system and thermodynamic boundary are supposed to be examined.",
+        "Fasting alone is not equivalent to a closed body system: matter and energy exchanges and bodily regulation need contextual data; do not infer Q=0, ΔV=0, T constant or P constant.",
+        "Do not label fasting itself isothermal, adiabatic, isochoric or isobaric based only on the word fasting.",
+        "Treat original as discussion or strict-scored exclusion unless an independently qualified reviewer establishes a justified unique physical reading from the exact full source."
+      ],
+      "independentCandidate": {
+        "candidateId": "U08-V251-FL-ISOBARIC-EXPANSION-02",
+        "candidateFile": "quality/unit08/unit08-v251-two-independent-first-law-mcq-candidates-no-keys.json",
+        "candidateStemOrFourOptionsReproducedInV285": false,
+        "originalPublisherReplacement": false,
+        "firstPreparedVersion": "V251",
+        "sourceIndependent": true,
+        "sourceV250RecommendedResolution": "exclude-original-as-scored-and-design-new-context",
+        "v250AcceptanceCriteria": [
+          "Fully define physical system and boundary conditions",
+          "Use one and only one classification criterion",
+          "Avoid attributing medically or biologically unsupported thermal constraints to fasting",
+          "Teacher verifies scenario is a physics test rather than a lifestyle claim"
+        ],
+        "verifiedScienceModel": {
+          "system": "fixed amount of ideal gas in cylinder",
+          "boundary": "closed; freely moving, frictionless piston; constant external load",
+          "signConvention": "ΔU=Q−W_by; W_by=PΔV>0 for expansion at constant P",
+          "constraints": [
+            "P remains constant",
+            "ΔV>0",
+            "quasistatic mechanical expansion",
+            "Q>0"
+          ],
+          "independentRequiredConclusions": [
+            "W_by>0",
+            "ΔU=Q−PΔV",
+            "constant pressure does not imply zero boundary work",
+            "isobaric expansion has nonzero PΔV work"
+          ]
+        },
+        "humanPhysicalReview": [
+          "Source-independent V251 candidate avoids the human metabolic analogy: fixed ideal gas under a frictionless movable piston with constant load, slow isobaric expansion and explicitly defined heat entering gas.",
+          "For a quasistatic simple compressible expansion, work BY gas W_by=PΔV>0 and the sign-consistent First Law is ΔU=Q_in−PΔV; constant P does not imply W_by=0.",
+          "The candidate uses ΔV>0, so it cannot accidentally represent an isochoric boundary process. Verify the selected expression against all four unique options, units and pressure-work assumptions.",
+          "The candidate tests the actual printed P-11-C-08 First Law heat/work/internal-energy sign relation at observed Application, not the original unsupported human metabolic-process assignment.",
+          "The printed official outcome is Summative K+U+A but candidate-specific directness, cognitive level, four distractors and answer sign must be independently human certified before any score."
+        ],
+        "officialCandidate": {
+          "printedCode": "P-11-C-08",
+          "assessment": "Summative",
+          "cognitive": "Knowledge + Understanding + Application",
+          "observedCandidateDemand": "Application",
+          "firstPassDirectness": "DIRECT FIRST-LAW-CANDIDATE; PENDING HUMAN ITEM-LEVEL AUTHORIZATION",
+          "actualCandidateDirectItemCertification": false
+        },
+        "candidatePreliminaryOnly": true,
+        "independentSecondScienceReviewer": "PENDING",
+        "singleBestOptionAndAllDistractorsHumanCheck": "PENDING",
+        "actualOfficialDirectSloAndCognitiveHumanSignoff": "PENDING",
+        "teacherApprovedAnswerKey": "PENDING",
+        "teacherMarkedCorrectOption": null,
+        "candidateStudentQuestionBankImported": false,
+        "separatelyAuthorizedOwnerRelease": "HOLD"
+      },
+      "humanGateLocks": {
+        "originalExactPageAndAllChoices": "PENDING",
+        "originalSourceBoundaryAndMultipleClassification": "PENDING",
+        "originalDirectFrameworkAndCognitiveCheck": "PENDING",
+        "originalScoredExclusionOrUnscoredHumanRuling": "PENDING",
+        "originalSourceAnswerAndMarkingHumanDisposition": "PENDING",
+        "originalOwnerScoreRelease": "HOLD",
+        "candidateSourceIndependence": "PENDING",
+        "candidatePhysicalBoundaryWorkHeatScience": "PENDING",
+        "candidateFourOptionsSingleDefensibleCorrectness": "PENDING",
+        "candidateAuthenticPrintedDirectSummativeAndCognitive": "PENDING",
+        "candidateIndependentTeacherKeyAndMarks": "PENDING",
+        "candidateOwnerScoreRelease": "HOLD",
+        "namedSourceTeacher": null,
+        "namedCandidateReviewer": null,
+        "originalPdfEvidence": null,
+        "officialFrameworkFullTextEvidence": null,
+        "sourceDecisionAt": null,
+        "candidateSecondReviewerEvidence": null,
+        "candidateOriginalSignedAnswerKeyEvidence": null,
+        "originalOwnerAuthorizationEvidence": null,
+        "candidateOwnerAuthorizationEvidence": null
+      }
+    }
+  ],
+  "humanWorksheet": "quality/unit08/unit08-v285-first-two-p0-source-vs-independent-candidate-human-gates.csv",
+  "originalScoreAndStudentSafety": {
+    "all50OriginalTextbookExercisesUnchanged": true,
+    "all50OriginalTextbookExercisesNoOwnerScoredRelease": true,
+    "tenOriginalP0SourceHoldsStillBlocked": true,
+    "twoOriginalP0CurrentMcqsCannotBeAutoSingleBest": true,
+    "originalP0ScoredBankZero": true,
+    "newCandidateDraftsNotRewrittenAsSourceOriginals": true,
+    "v251TwoIndependentCandidatesRemainUnsigned": true,
+    "all14IndependentAlternativesStillHeld": true,
+    "noSignedTeacherAnswerOrMarks": true,
+    "noCertifiedOriginalDirectSummativeCognitiveMapping": true,
+    "noPortalPublicNavigationTestBuilderFirebaseAuthOrStudentResultsChanged": true,
+    "grade11Unit7and8Status": "planned",
+    "grade11Unit7and8AssessmentStatus": "not-published",
+    "grade11Unit7and8ScoredBankCount": 0,
+    "originalPinnedGrade11Units1to6PublicMCQs": 2250,
+    "originalPinnedPortalResources": 59,
+    "originalOwnerStudentScoredRelease": "HOLD"
+  }
+}
