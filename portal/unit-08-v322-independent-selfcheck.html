@@ -8,7 +8,10 @@
 <link rel="stylesheet" href="./unit78-learning-desk-v320.css">
 <link rel="stylesheet" href="../shared/navigation.css?v=69">
 <style>
-.quiz-shell{max-width:840px;margin:20px auto}
+.quiz-shell{max-width:840px;min-width:0;margin:20px auto;overflow-wrap:anywhere}
+.quiz-shell fieldset,.quiz-options,.quiz-options li,.quiz-options label,.quiz-formulas,.quiz-formulas div,.stat{min-width:0;max-width:100%}
+.quiz-options span{min-width:0;flex:1;overflow-wrap:anywhere;word-break:normal}
+.hero,.panel,.quiz-formulas strong,.brand,.brand span{min-width:0;overflow-wrap:anywhere}
 .quiz-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .quiz-progress{font-size:.9rem;font-weight:800;color:#17456b}
 .quiz-stem{font-size:clamp(1.1rem,2.6vw,1.35rem);font-weight:750;line-height:1.52;margin:13px 0 18px}
