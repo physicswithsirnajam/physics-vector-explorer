@@ -32,7 +32,7 @@ async function sourceIntegrity(){
  assert.equal(p.isValidUnits([1,1]),false);
  assert.equal(p.isValidUnits([1,6]),true,'Unit 6 topic bank supported');
   assert.equal(p.isValidUnits([1,7]),true,'Unit7 first30 owner-authorized provisional self-practice');
-  assert.equal(p.isValidUnits([1,8]),false,'Unit8 MCQs held');
+  assert.equal(p.isValidUnits([1,8]),true,'Unit8 36 original provisional ungraded MCQs; scored originals held');
  assert.equal(p.isValidUnits([]),false);
  const banks=await Promise.all([1,2,3,4,5].map(u=>a.loadBank(u,'question-bank/grade-11/')));
  const all=banks.flatMap(b=>b.questions);
