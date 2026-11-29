@@ -1,0 +1,31 @@
+# V298 — NBF Unit 8 Numericals 8.3 and 8.4: original source defects versus three independent practice variants
+
+**READ-ONLY teacher physics / FBISE evidence — original publisher numericals remain unchanged, and no teacher-approved worked solution or scored item is published.**
+
+## Source Numerical 8.3, p153 — two *independent* missing conditions
+Prior original source review V246/V284 records **one mole**, original volume **100 m³**, and **+1 K**, while pressure and temperature are only given as symbols `P`, `T`; the stem does **not** state an initial numerical temperature or say pressure is **kept constant**. The historical publisher answer **0.37 m³** does NOT follow uniquely. For fixed amount and *explicitly constant pressure*, Charles/ideal-gas proportionality yields `ΔV=V_i ΔT/T_i`: at `T_i=273.15 K`, `ΔV=100/273.15≈0.366099m³→0.37m³`; at `T_i=300 K` it is `100/300≈0.333333m³`. Both conditional answers differ, and when P is not fixed the constant-P expression cannot be inferred. Do not treat symbolic `P` as `P=constant` or silently edit the printed text/answer.
+
+**Authored V255 alternative `U08-V255-CONSTANT-P-IDEAL-GAS-VOLUME-01`** explicitly defines fixed n=1.00 mol, V=100.0m³, T=273.15K, ΔT=1K and a freely moving constant-pressure piston. This is mathematically consistent, yielding conditional volume change 0.366099m³→0.37m³. But ideal-gas law implies **P≈22.711 Pa**, unusually rarefied for typical classroom gas; its original independently authored wording must be preserved and realism noted for human teaching review.
+
+**Authored V262 alternative `U08-V262-INDUSTRIAL-CONSTANT-P-IDEAL-GAS-01`** is an *additional independently written* industrial-scale variant, not a replacement of V255 or the NBF original. Its constant-pressure gas apparatus has P=100kPa, V=100m³, T=273.15K and ΔT=1K. From `PV=nRT`, with `R=8.31446261815324 J mol⁻¹ K⁻¹`, `n≈4403.16 mol=4.403 kmol`. With constant n/P, `ΔV≈0.366099m³` and the two-decimal result remains 0.37m³. The 100m³ scale is **industrial/idealised**, not a small classroom cylinder; review SI physics and plausible teaching context separately.
+
+**FBISE SLO boundary:** printed `P-11-C-09` is Summative **Understanding** of qualitative gas P/T/V behaviour; it cannot alone certify quantitative Application in original 8.3 or V255. Printed `P-11-C-03` is Summative **Application** of ideal gas PV=nRT and is a **provisional plausible** direct fit for the V262 explicit two-state derivation (and possibly V255). Exact published full official wording and each item’s actual cognitive fit require qualified item-level teacher signoff.
+
+## Source Numerical 8.4, p153 — cold vs hot heat absorption contradiction
+Prior direct source audit V247 states that an engine between `T_H=600 K` and `T_C=400 K` **absorbs 600J at the LOW 400K reservoir**, yet the source's **200J** printed result is calculated as though the engine absorbed 600J from the **HOT 600K reservoir**. A forward positive-work reversible Carnot **heat engine** absorbs thermal energy from HOT and rejects to COLD. Reading cold-side absorption as hot input changes the printed physics, not merely notation. Treat the as-printed original as P0 source-held and do not create a source key.
+
+These **three entirely different** reversible device descriptions must be kept apart:
+- Forward Carnot heat engine with **Q_H=600J absorbed from HOT 600K**: `η=1−T_C/T_H=1/3`, `W_by=Q_Hη=+200J` and **Q_C=400J rejected** at 400K. `600=200+400 J`.
+- Forward Carnot engine rejecting **Q_C=600J to COLD 400K**: reversible `Q_C/Q_H=400/600=2/3`, so Q_H=900J and W_by=300J. It is NOT cold-heat absorption.
+- Reversed Carnot **refrigerator** absorbing **Q_C=600J from COLD 400K**: work input **300J**, rejects Q_H=900J to HOT 600K. Not a positive-work-producing engine.
+
+**Authored V255 independent alternative `U08-V255-CARNOT-HOT-HEAT-CYCLE-02`** explicitly specifies a reversible cyclic heat engine with **600J HOT-side heat input at 600K**, and requests positive net work **200J** plus **400J rejected**. It is **not** a silent correction of the source. Science is conditionally consistent; a signed teacher solution is still absent.
+
+**FBISE numeric Carnot mapping risk:** printed `P-11-C-23` is **Summative Knowledge**, limiting Carnot heat-engine efficiency; `P-11-C-16` is Summative **Knowledge+Understanding** Carnot engine operation. Original 8.4 and independent V255 ask numerical *Application* work/heat, beyond their demonstrated cognitive levels. `P-11-C-08` First Law Application does not automatically certify the entire two-stage Carnot calculation. Unless qualified teacher authenticates a direct suitable theory Summative Application outcome, the authored V255 Carnot numerical remains **UNSCORED ENRICHMENT** and original 8.4 remains as-printed excluded.
+
+## Human review packet and secure evidence handling
+`quality/unit08/unit08-v298-num83-84-five-lane-human-physics-slo-review-gates.csv` contains **45 blank human review rows**: 7 source gates each for original 8.3 and 8.4; 7 separate gates each for V255 low-pressure 8.3, V262 industrial 8.3 and V255 Carnot 8.4; and 10 additional physical-model and exact FBISE SLO checks. **40 scientific/academic tasks are PENDING; 5 separate owner-scored release gates are HOLD**. Actual teacher names, original full publisher PDFs, private reviewed source images, signed model solutions, authentic official full SLO quotations and owner authorisations remain blank and must be stored outside public GitHub. **CI cannot replace qualified science and curriculum review.**
+
+V298 did **not** reopen the original NBF book page or full official PDF; source facts are grounded in prior V246/V247 direct visual audits and V284/V291 registers. No source original, V255 or V262 authored draft stems, answers or question bank contents were amended. Unit7/8 remain `planned`, `not-published`, **0 scored**, preserving existing **2,250 Unit1–6 MCQs**, **59 resources**, Test Builder/sidebar, teacher accounts, Firebase/auth and students' stored scores.
+
+**Next V299:** consolidate this sequence of P0 original cases into a teacher-ready evidence checklist and identify whether any new full-source scan, official FBISE full-SLO image or independent qualified human review is actually required before further science-only PRs.
