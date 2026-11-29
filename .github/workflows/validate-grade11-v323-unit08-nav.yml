@@ -1,0 +1,38 @@
+name: Grade XI V323 Unit8 Ungraded Selfcheck Student Navigation
+on:
+  pull_request:
+    paths:
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v323_unit08_selfcheck_nav.cjs"
+      - "question-bank/grade-11/unit-08-v322-independent-selfcheck12.json"
+      - "portal/unit-08-v322-independent-selfcheck.html"
+      - ".github/workflows/validate-grade11-v323-unit08-nav.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v323_unit08_selfcheck_nav.cjs"
+      - ".github/workflows/validate-grade11-v323-unit08-nav.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  unit8-navigation-and-held-bank:
+    name: unit8-navigation-and-held-bank
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check navigation and academic hold invariants
+        run: |
+          node --check shared/navigation.js
+          node --check scripts/test_grade11_v323_unit08_selfcheck_nav.cjs
+          node scripts/test_grade11_v323_unit08_selfcheck_nav.cjs
+          node scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs
+          node scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
