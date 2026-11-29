@@ -113,7 +113,8 @@ async function browse(browser,root,width){
   assert.equal(await block.count(),1);
   assert.ok(await block.getByText('No graded Unit 7 test is available yet.',{exact:false}).count()>=1);
   const quickLinks=block.locator('a[href]');
-  assert.equal(await quickLinks.count(),4,'Three original lessons plus the new FBISE SLO guide');
+  assert.equal(await quickLinks.count(),5,'Three original lessons, FBISE SLO guide and Unit7 central learning desk');
+   assert.equal(await block.locator('a[href="./unit-07-learning-desk-v320.html"]').count(),1,'New central learning desk must coexist with all original study links');
   assert.equal(await block.locator('a[href="./grade11-unit7-fbise-framework-guide-v312.html"]').count(),1,'Source-checked framework link');
   for(const [topic,href] of study){
    assert.equal(await block.locator('a[href="'+href+'"]').count(),1,topic+' quick link missing');
