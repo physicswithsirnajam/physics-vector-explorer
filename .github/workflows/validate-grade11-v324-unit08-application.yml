@@ -1,0 +1,58 @@
+name: Grade XI V324 Unit8 Independent Application Checks
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-08-v324-independent-application12.json"
+      - "portal/unit-08-v324-application-selfcheck.html"
+      - "portal/unit-08-v324-application-selfcheck.js"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "student-guide.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v324_unit08_application12_static.cjs"
+      - "scripts/test_grade11_v324_unit08_application12_browser.cjs"
+      - ".github/workflows/validate-grade11-v324-unit08-application.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-08-v324-independent-application12.json"
+      - "portal/unit-08-v324-application-selfcheck.html"
+      - "portal/unit-08-v324-application-selfcheck.js"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v324_unit08_application12_static.cjs"
+      - "scripts/test_grade11_v324_unit08_application12_browser.cjs"
+      - ".github/workflows/validate-grade11-v324-unit08-application.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  source-ungraded-application-and-browser:
+    name: source-ungraded-application-and-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify both separate Unit8 sets, source holds and student links
+        run: |
+          node --check portal/unit-08-v324-application-selfcheck.js
+          node --check scripts/test_grade11_v324_unit08_application12_static.cjs
+          node --check scripts/test_grade11_v324_unit08_application12_browser.cjs
+          node --check shared/navigation.js
+          node scripts/test_grade11_v324_unit08_application12_static.cjs
+          node scripts/test_grade11_v323_unit08_selfcheck_nav.cjs
+          node scripts/test_grade11_v322_unit08_independent12_selfcheck.cjs
+          node scripts/test_grade11_v321_unit08_exercise_directory_static.cjs
+          node scripts/test_grade11_v320_unit78_student_desks_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Verify explanations and no scores on three student viewports
+        run: node scripts/test_grade11_v324_unit08_application12_browser.cjs
