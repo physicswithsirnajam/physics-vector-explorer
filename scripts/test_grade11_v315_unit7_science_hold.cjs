@@ -39,11 +39,11 @@ for(const q of audit.questions){
 }
 assert.equal(IDs.size,12);assert.deepEqual([compulsory,optional,clean],[1,4,7]);
 assert.deepEqual(audit.criticalCandidateHold,['XI-U07-T073-Q029']);
-assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2292);
-assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,42);
-assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,42);
+assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
+assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
 assert.equal(catalog.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
 const builder=fs.readFileSync(path.join(ROOT,'build-your-physics-test.html'),'utf8');
 assert.doesNotMatch(builder,/practice-bank-unit7-v315\.js|unit07-v315-next12/);
-assert.match(builder,/2,292/);
-console.log('V315 PASS: 12 reviewed; 1 compulsory hold, 4 optional; no private keys; student practice 42/2292, Unit8 zero.');
+assert.match(builder,/2,304/);
+console.log('V315 historical QC PASS: 12 original reviewed (1 required display correction, 4 optional) without exposing private key data; current V318 student practice 54/2304, Unit8 zero.');

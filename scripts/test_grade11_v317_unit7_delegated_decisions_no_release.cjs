@@ -74,9 +74,9 @@ assert.equal(dec.compulsoryCorrection.sourceOriginalChanged,false);
 assert.equal(dec.compulsoryCorrection.reviewedDerivedVersionPublished,false);
 assert.equal(dec.remainingOriginalTopicQuestionsHeld,198);
 assert.equal(dec.originalNbfEndExerciseHeld,34);
-assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2292);
-assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,42);
-assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,42);
+assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2304);
+assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
+assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
 assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
 for(const file of ['build-your-physics-test.html','practice-engine/index.html']){
  const text=read(file);assert.doesNotMatch(text,/practice-bank-unit7-v317/);
@@ -86,4 +86,4 @@ assert.match(doc,/9 KEEP_UNCHANGED/);
 assert.match(doc,/2 KEEP_AS_ENRICHMENT/);
 assert.match(doc,/1 APPROVE_DERIVED_REWORDING/);
 assert.match(doc,/independent qualified human teacher review/i);
-console.log('V317 PASS: SHA-verified source-bound 12 keyless delegated decisions (9/2/1), compulsory Q29 display clarification held, no school certification, 42/2292 bank unchanged.');
+console.log('V317 historical-decision PASS: source-bound 12 delegated decisions (9/2/1), Q29 original unaltered, no school certification; V318 live self-practice 54/2304.');

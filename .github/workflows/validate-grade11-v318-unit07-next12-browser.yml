@@ -1,0 +1,57 @@
+name: Grade XI V318 Unit7 Next12 Provisional Browser Practice QA
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-07-v318-next12-original-source-staged.json"
+      - "question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json"
+      - "shared/practice-bank-unit7-v318.js"
+      - "scripts/test_grade11_v318_unit7_next12_provisional_browser_bank.cjs"
+      - ".github/workflows/validate-grade11-v318-unit07-next12-browser.yml"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "student-guide.html"
+      - "shared/navigation.js"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-07-v318-next12-original-source-staged.json"
+      - "question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json"
+      - "shared/practice-bank-unit7-v318.js"
+      - "scripts/test_grade11_v318_unit7_next12_provisional_browser_bank.cjs"
+      - ".github/workflows/validate-grade11-v318-unit07-next12-browser.yml"
+jobs:
+  verified-provisional-source-and-browser-bank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate source-linked science, no scored release and real 2304-MCQ loader
+        run: |
+          node --check shared/practice-bank-unit7-v318.js
+          node --check scripts/test_grade11_v318_unit7_next12_provisional_browser_bank.cjs
+          node scripts/test_grade11_v318_unit7_next12_provisional_browser_bank.cjs
+          node scripts/test_grade11_v312_unit7_review12_browser_bank.cjs
+          node scripts/test_grade11_v317_unit7_delegated_decisions_no_release.cjs
+          node scripts/test_grade11_v315_unit7_science_hold.cjs
+          node scripts/test_grade11_v314_unit7_keyless_next12_hold.cjs
+      - name: Install actual Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Real student builder, mobile and desktop launch, feedback, report and block QA
+        run: node scripts/test_grade11_v312_unit7_full_browser_release_qa.cjs
+      - name: Archive keyless actual browser practice evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade11-v318-unit7-54-ungraded-browser-evidence
+          path: qa-artifacts/grade11-v312-unit7-real-browser/evidence.json
+          retention-days: 14
+          if-no-files-found: warn

@@ -100,7 +100,7 @@ async function actualBrowser(){
 
   await page.goto(base+'build-your-physics-test.html',{waitUntil:'networkidle'});
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2292 eligible MCQ'));
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2304 eligible MCQ'));
   assert.equal(await page.locator('input[name="unit"]:checked').count(),7);
   await page.locator('input[name="unit"][value="6"]').uncheck();
   await page.locator('input[name="unit"][value="7"]').uncheck(); // Keep the original 5-unit scenario regression.
