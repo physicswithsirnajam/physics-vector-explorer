@@ -187,7 +187,7 @@ assert.equal(p.originalScoreAndStudentSafety.grade11Unit7and8ScoredBankCount,0);
 assert.equal(p.originalScoreAndStudentSafety.originalPinnedGrade11Units1to6PublicMCQs,2250);
 assert.equal(p.originalScoreAndStudentSafety.originalPinnedPortalResources,59);
 assert.equal(p.originalScoreAndStudentSafety.originalOwnerStudentScoredRelease,'HOLD');
-assert.equal(v284.progress.heldIndependentlyAuthoredDraftCandidates,14);
+assert.equal(v284.progress.historicalIndependentAlternativeDrafts,14);
 const counts=bank.grades.find(g=>g.grade===11).units.map(x=>x.liveMcqCount);
 assert.deepEqual(counts,[275,206,220,640,349,560]);
 assert.equal(counts.reduce((a,b)=>a+b,0),2250);
