@@ -48,7 +48,7 @@ async function verifySource(){
  assert.equal(adapter.expected[6],560);
  assert.equal(planner.isValidUnits([1,2,3,4,5,6]),true);
  assert.equal(planner.isValidUnits([1,7]),true,'Unit7 provisional MCQ practice');
-  assert.equal(planner.isValidUnits([1,8]),false,'Unit8 bank remains unreleased');
+  assert.equal(planner.isValidUnits([1,8]),true,'Unit8 independent provisional browser practice now available');
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>adapter.loadBank(u,'question-bank/grade-11/')));
  const counts=Array.from(banks,b=>b.questions.length);
  assert.deepEqual(counts,[...fullOriginalCounts,560]);
