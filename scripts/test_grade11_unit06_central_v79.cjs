@@ -27,7 +27,8 @@ async function verifySource(){
  const a=ctx.PSNPracticeBankV55,p=ctx.PSNMultiUnitV56;
  assert.equal(a.expected[6],560);
  assert.equal(p.isValidUnits([1,2,3,4,5,6]),true);
- assert.equal(p.isValidUnits([1,7]),false);
+ assert.equal(p.isValidUnits([1,7]),true,'Unit7 provisional MCQ practice');
+  assert.equal(p.isValidUnits([1,8]),false,'Unit8 bank remains unreleased');
  const banks=await Promise.all([1,2,3,4,5,6].map(u=>a.loadBank(u,'question-bank/grade-11/')));
  const totals=Array.from(banks,b=>b.questions.length);
  assert.deepEqual(totals,[...originalCounts,560]);

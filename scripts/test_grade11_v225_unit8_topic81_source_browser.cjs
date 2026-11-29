@@ -125,12 +125,13 @@ async function browse(browser,base,width,route){
    await page.waitForFunction(()=>(
     document.querySelector('.psn-drawer-loading')?.textContent||''
    ).includes('unit menus'),null,{timeout:20000});
-   const unit8=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
+   const unit8=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
    assert.equal(await unit8.count(),1,'Planned group still contains Unit8');
-   await unit8.locator('summary').click();
+   await unit8.locator('summary.psn-drawer-unit-summary').click(); await unit8.locator('[data-psn-stage="LEARN"] > summary').click();
    const l=unit8.locator('a[href*="unit-08-topic81-thermal-equilibrium-v225.html"]');
    assert.equal(await l.count(),1);
-   assert.ok((await unit8.innerText()).includes('no Unit 8 scored MCQs'));
+   assert.ok((await unit8.innerText()).includes('Unit 8'));
+    assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
    assert.equal(await unit8.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
    await l.click();
   }else{

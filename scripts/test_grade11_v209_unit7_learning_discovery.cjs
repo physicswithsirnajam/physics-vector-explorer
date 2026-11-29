@@ -34,8 +34,10 @@ function safety(){
   assert.equal(actual.href,expected[1]);
   assert.equal(actual.access,'public-unscored-study-teacher-review');
  }
- assert.match(unit7.summary,/Three public unscored study lessons/);
- assert.match(unit7.studentNotice,/graded assessment are not available as approved student tests/);
+ assert.match(unit7.summary,/Three unscored Unit 7 lessons/);
+ assert.equal(unit7.practicePreviewStatus,'public-provisional');
+ assert.equal(unit7.partialTestBuilderMcqCount,30);
+ assert.match(unit7.studentNotice,/no school grades or Firebase result saving/i);
  assert.ok(nav.includes('function comingSoon('));
  assert.ok(nav.includes('unit.additionalLearningPreviews||[]'));
  assert.ok(nav.includes("unit.learningPreviewStatus==='public-topic-7.1-introduction-only'"));
@@ -86,10 +88,12 @@ async function browse(browser,root,width){
    const text=document.querySelector('.psn-drawer-loading')?.textContent||'';
    return text.includes('unit menus');
   },null,{timeout:18000});
-  const coming=page.locator('#psn-resource-drawer .psn-drawer-future').first();
-  await coming.locator('summary').click();
-  assert.ok((await coming.innerText()).includes('Three public unscored learning lessons'));
-  assert.ok((await coming.innerText()).includes('Teacher review in progress'));
+  const coming=page.locator('.psn-drawer-unit[data-psn-unit="7"]');
+  assert.equal(await coming.count(),1,'Unit7 is an active study and provisional practice menu');
+  await coming.locator('summary.psn-drawer-unit-summary').click();
+  await coming.locator('[data-psn-stage="LEARN"] > summary').click();
+  assert.ok((await coming.innerText()).includes('Unit 7'));
+  assert.ok((await coming.innerText()).includes('Provisional self-practice only'));
   const links=await coming.locator('a[href*="unit-07-"]').evaluateAll(as=>as.map(a=>({
    text:a.textContent.trim(),href:new URL(a.href).pathname
   })));
@@ -97,8 +101,8 @@ async function browse(browser,root,width){
    assert.equal(links.filter(x=>x.href.endsWith(href.slice(2))).length,1,
     'Sidebar must link exactly once to '+topic);
   }
-  assert.equal(await coming.getByRole('link',{name:/Unit 7.*Build.*Test|Unit 7.*MCQ Practice/}).count(),0);
-  const go=coming.getByRole('link',{name:/Unit 7 · Topic 7\.2/});
+  assert.equal(await coming.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Unit7 preview test link');
+  const go=coming.locator('a[href*="unit-07-topic72-deformation-v162.html"]');
   await go.click();
   await page.waitForURL(url=>url.pathname==='/portal/unit-07-topic72-deformation-v162.html');
   assert.equal(await page.locator('h1').count(),1);

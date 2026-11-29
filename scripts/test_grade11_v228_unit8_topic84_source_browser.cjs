@@ -163,9 +163,9 @@ async function checkBrowser(browser,base,width,entry){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
    await page.waitForFunction(()=>(document.querySelector('.psn-drawer-loading')?.textContent||'').includes('unit menus'),null,{timeout:20000});
-   const future=page.locator('.psn-drawer-future[data-psn-future-units="7,8,9,10"]');
+   const future=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
    assert.equal(await future.count(),1);
-   await future.locator('summary').click();
+   await future.locator('summary.psn-drawer-unit-summary').click(); await future.locator('[data-psn-stage="LEARN"] > summary').click();
    const link=future.locator('a[href*="unit-08-topic84-first-law-v228.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic83-gas-laws-v227.html"]').count(),1);
