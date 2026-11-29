@@ -438,19 +438,7 @@ Promise.all(cfg.units.map(unit=>PSNPracticeBankV55.loadBank(unit,'../question-ba
  })
  .catch(err=>showError('Unable to load the selected Grade XI question bank(s): '+err.message+' Please return to the Test Builder and choose Units 1–7 (Unit 7: first 30 provisional ungraded questions).'));
 </script>
-<script type="module">
-// V306: A Unit 7 self-practice selection never imports the Firebase attempt-saving module.
-const v306Params=new URLSearchParams(location.search);
-const v306Selected=(v306Params.get("units")??v306Params.get("unit")??"1").split(",");
-if(v306Selected.includes("7")){
- const saveStatus=document.getElementById("save-result-status");
- const saveButton=document.getElementById("save-result");
- if(saveStatus)saveStatus.textContent="Cloud result saving is disabled for provisional Unit 7 practice. Print or save your review locally; this is not a school grade.";
- if(saveButton)saveButton.disabled=true;
-}else{
- void import("../portal/attempt-sync.js").catch(()=>{const el=document.getElementById("save-result-status");if(el)el.textContent="Account saving unavailable. You can still complete and print your browser self-practice report.";});
-}
-</script>
+<script type="module" src="../portal/attempt-sync.js"></script>
   <script src="../shared/navigation.js?v=68" defer></script>
 </body>
 </html>
