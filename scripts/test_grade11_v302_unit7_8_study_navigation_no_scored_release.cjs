@@ -27,7 +27,7 @@ for(const k of [7,8]){
  }
 }
 for(const s of ['function isPublicStudyOnly(u)','function studyOnlyTopicLinks(u)','...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks)','active.push(...studyOnly)','Test Builder MCQs not released'])assert.ok(h.includes(s),'Missing hub behavior '+s);
-for(const s of ['function isPublicStudyOnly(u)','if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===42))add(','if(studyOnly)for(const t of unit.additionalLearningPreviews)','isPublicStudyOnly(u)','Unit 7 and 8 study lessons are navigable'])assert.ok(n.includes(s),'Missing drawer '+s);
+for(const s of ['function isPublicStudyOnly(u)','if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===54))add(','if(studyOnly)for(const t of unit.additionalLearningPreviews)','isPublicStudyOnly(u)','Unit 7 and 8 study lessons are navigable'])assert.ok(n.includes(s),'Missing drawer '+s);
 assert.ok(builder.includes('const liveBanks=Object.fromEntries([1,2,3,4,5,6,7]'));
 const pub=g.units.filter(u=>u.status==='available'),preview=g.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
 assert.deepEqual([pub.length,preview.length],[5,1]);
