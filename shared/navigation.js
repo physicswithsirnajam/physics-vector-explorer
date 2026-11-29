@@ -136,6 +136,7 @@
     link('portal/exam-quick-access.html#unit8-unscored-study-preview','Unit 8 · 10 study lessons (unscored)','unit8-study'),
     link('portal/unit-08-v322-independent-selfcheck.html','Unit 8 · 12 original self-checks (ungraded)','unit8-selfcheck'),
     link('portal/unit-08-v324-application-selfcheck.html','Unit 8 · 12 application checks (ungraded)','unit8-application-checks'),
+    link('portal/unit-08-v332-guide-set3-selfcheck.html','Unit 8 · Set 3 · 12 original guide MCQs (ungraded)','unit8-guide-set3-v332'),
     link('build-your-physics-test.html?unit=8','Unit 8 · 36 MCQs / 3 scenarios · Build Your Test (ungraded)','unit8-builder-v326'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
