@@ -1,0 +1,62 @@
+name: Grade XI V332 Unit8 Guidebook Set3 Ungraded Student Self-Check
+
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-08-v332-original-guide-set3-12-ungraded.json"
+      - "portal/unit-08-v332-guide-set3-selfcheck.html"
+      - "portal/unit-08-v332-guide-set3-selfcheck.js"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/exam-quick-access.html"
+      - "student-guide.html"
+      - "shared/navigation.js"
+      - "portal/learning-hub.js"
+      - "scripts/test_grade11_v332_guide_set3_static.cjs"
+      - "scripts/test_grade11_v332_guide_set3_browser.cjs"
+      - ".github/workflows/validate-grade11-v332-guide-set3.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-08-v332-original-guide-set3-12-ungraded.json"
+      - "portal/unit-08-v332-guide-set3-selfcheck.html"
+      - "portal/unit-08-v332-guide-set3-selfcheck.js"
+      - "scripts/test_grade11_v332_guide_set3_static.cjs"
+      - "scripts/test_grade11_v332_guide_set3_browser.cjs"
+      - ".github/workflows/validate-grade11-v332-guide-set3.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  source-boundaries-and-browser-journeys:
+    name: source-boundaries-and-browser-journeys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source continuity, numbers, holds and no-score rules
+        run: |
+          node --check portal/unit-08-v332-guide-set3-selfcheck.js
+          node --check portal/learning-hub.js
+          node --check shared/navigation.js
+          node --check scripts/test_grade11_v332_guide_set3_static.cjs
+          node --check scripts/test_grade11_v332_guide_set3_browser.cjs
+          node scripts/test_grade11_v331_first12_guide_candidate_qc.cjs
+          node scripts/test_grade11_v332_guide_set3_static.cjs
+          node scripts/test_grade11_v326_unit08_36_practice_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium to test actual HTML / JS student interactions
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Test the new guide self-check, previous eight-unit navigation and mobile
+        run: |
+          node scripts/test_grade11_v332_guide_set3_browser.cjs
+          node scripts/test_grade11_v327_navigation8_browser.cjs
