@@ -45,5 +45,5 @@ assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCo
 assert.equal(catalog.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
 const builder=fs.readFileSync(path.join(ROOT,'build-your-physics-test.html'),'utf8');
 assert.doesNotMatch(builder,/practice-bank-unit7-v315\.js|unit07-v315-next12/);
-assert.match(builder,/2,292/);
+assert.match(builder,/2,304/);
 console.log('V315 historical QC PASS: 12 original reviewed (1 required display correction, 4 optional) without exposing private key data; current V318 student practice 54/2304, Unit8 zero.');
