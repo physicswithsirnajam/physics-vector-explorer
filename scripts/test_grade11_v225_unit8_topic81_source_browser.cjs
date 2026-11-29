@@ -117,7 +117,7 @@ async function browse(browser,base,width,route){
    const area=page.locator('#unit8-unscored-study-preview');
    assert.equal(await area.count(),1);
    assert.equal(await area.locator('a[href="'+lesson+'"]').count(),1);
-   assert.equal(await area.locator('a[href*="build-your-physics-test"]').count(),0);
+   assert.equal(await area.locator('a[href*="build-your-physics-test"]').count(),1);
    await area.locator('a[href="'+lesson+'"]').click();
   }else if(route==='sidebar'){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);

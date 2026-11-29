@@ -110,7 +110,7 @@ async function browserCheck(browser,base,width,entry){
    const link=group.locator('a[href*="unit-08-topic87-second-law-v231.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await group.locator('a[href*="unit-08-topic86-reversible-processes-v230.html"]').count(),1);
-   assert.equal(await group.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.equal(await group.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await link.click();
   }else if(entry==='quick'){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);

@@ -146,7 +146,7 @@ async function browserCase(browser,base,width,route){
    const link=future.locator('a[href*="unit-08-topic83-gas-laws-v227.html"]');
    assert.equal(await link.count(),1);
    assert.equal(await future.locator('a[href*="unit-08-topic82-kinetic-gases-work-v226.html"]').count(),1);
-   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),0);
+   assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
    await link.click();
   }else if(route==='quick'){
    assert.equal((await page.goto(base+'portal/exam-quick-access.html',{waitUntil:'domcontentloaded'})).status(),200);
