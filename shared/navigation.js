@@ -137,6 +137,7 @@
     link('portal/unit-08-v322-independent-selfcheck.html','Unit 8 · 12 original self-checks (ungraded)','unit8-selfcheck'),
     link('portal/unit-08-v324-application-selfcheck.html','Unit 8 · 12 application checks (ungraded)','unit8-application-checks'),
     link('portal/unit-08-v332-guide-set3-selfcheck.html','Unit 8 · Set 3 · 12 original guide MCQs (ungraded)','unit8-guide-set3-v332'),
+     link('portal/unit-08-v337-topic82-83-set4-selfcheck.html','Unit 8 · Set 4 · 12 gas work and gas-law MCQs (ungraded, standalone)','unit8-original-set4-v337'),
     link('build-your-physics-test.html?unit=8','Unit 8 · 48 MCQs / 3 scenarios · Build Your Test (ungraded)','unit8-builder-v334'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
@@ -417,6 +418,9 @@
       add({id:'v324-u08-twelve-application-ungraded-checks',category:'PRACTISE',
         title:'Unit 8 · 12 further application & numerical checks · Ungraded',
         href:'./unit-08-v324-application-selfcheck.html',access:'public-link'});
+       add({id:'v337-u08-set4-12-original-ungraded-standalone',category:'PRACTISE',
+         title:'Unit 8 · Set 4 · 12 gas work and gas-law checks · Ungraded standalone',
+         href:'./unit-08-v337-topic82-83-set4-selfcheck.html',access:'public-link'});
     }
     /* V216 — one honest per-unit original textbook exercise status route.
      * Source categories are visibly separate from teacher-prepared practice,
