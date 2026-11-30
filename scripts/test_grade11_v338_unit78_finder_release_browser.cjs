@@ -67,9 +67,9 @@ const server=http.createServer((req,res)=>{
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     assert.ok(overflow<=4,'Exam Quick Access width '+width+' overflow '+overflow);
     await page.goto(base+'portal/release-check-v338.html',{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>[...document.querySelectorAll('#release-results .status')].length===8&&[...document.querySelectorAll('#release-results .status')].every(x=>!x.textContent.includes('Checking')),null,{timeout:18000});
+    await page.waitForFunction(()=>[...document.querySelectorAll('#release-results .status')].length===11&&[...document.querySelectorAll('#release-results .status')].every(x=>!x.textContent.includes('Checking')),null,{timeout:18000});
     const report=await page.locator('#release-results .status').allTextContents();
-    assert.equal(report.length,8);
+    assert.equal(report.length,11);
     assert.ok(report.every(x=>x==='Latest source detected'),'Release check must verify the current local source: '+report.join(' | '));
     const overflow2=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     assert.ok(overflow2<=4,'Release checker overflow '+width+' '+overflow2);
@@ -78,6 +78,6 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(errors,[],'Browser JavaScript exception: '+errors.join(' ; '));
    }finally{await page.close();}
   }
-  console.log('V338 CHROMIUM PASS: live Unit7/8 selectable; numerical, descriptive and SLO finders expose real original-source-based ungraded lessons; public release inspector confirms eight file revisions on 1280/390/320 px; no submission or overflow.');
+  console.log('V338 CHROMIUM PASS: live Unit7/8 selectable; numerical, descriptive and SLO finders expose real original-source-based ungraded lessons; public release inspector confirms eleven V338/V339/V340 file fingerprints on 1280/390/320 px; no submission or overflow.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 })().catch(e=>{console.error('V338 CHROMIUM FAIL',e.stack||e);process.exitCode=1;try{server.close()}catch{}});
