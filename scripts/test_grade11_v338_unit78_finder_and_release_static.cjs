@@ -64,7 +64,7 @@ assert.equal(hold50.length,51);assert.equal(hold14.length,15);
 assert.ok(hold50.slice(1).every(x=>x.endsWith(',HOLD')));assert.ok(hold14.slice(1).every(x=>x.includes(',NO,NO,HOLD,')));
 const version=read('portal/release-check-v338.html');
 assert.match(version,/V338 source-linked Units 7–8 navigation/);
-for (const marker of ['V339 · Mix Units 7 + 8 button','V339 · Grouped scenarios preserve mixed-unit allocation','V339 · Unit 7/8 results cannot upload grades','?units=7%2C8']) assert.ok(version.includes(marker),'V340 release checker missing: '+marker);
+for (const marker of ['V339 · Mix Units 7 + 8 button','V339 · Grouped scenarios preserve mixed-unit allocation','V339 · Unit 7/8 results cannot upload grades','?units=7%2C8','V342 · New 60-MCQ adapter released','V342 · Manifest 2,364 and Set4 source']) assert.ok(version.includes(marker),'V340 release checker missing: '+marker);
 assert.match(version,/<img\s+src="\.\/assets\/physics-with-sir-najam-official-logo\.png"[^>]+alt="[^"]+"/,'V338 must retain the exact official image branding with meaningful alt text');
 assert.equal((version.match(/sitewide-science-print-v112\.js\?v=112/g)||[]).length,1,'V338 public checker must load the official science/print-watermark layer exactly once');
 assert.doesNotMatch(version,/shared\/navigation\.js/,'V338 release checker uses a direct science/print loader rather than two competing loaders');
