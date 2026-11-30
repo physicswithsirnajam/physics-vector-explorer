@@ -7,7 +7,7 @@
  */
 (function(root){
 'use strict';
-const MAX_UNIT=8; // V326: Unit7 54 + Unit8 36 provisional, original ungraded, no school exam.
+const MAX_UNIT=8; // V339: Unit7 54 + Unit8 48 provisional, ungraded only; no school-scored release.
 function isValidUnits(input){
  return Array.isArray(input)&&input.length>=1&&input.length<=MAX_UNIT&&
   input.every(Number.isInteger)&&input.every(n=>n>=1&&n<=MAX_UNIT)&&
@@ -62,7 +62,7 @@ function unitOptions(all,eligible,unit,arrangement,count,order){
    arrangement==='grouped'?singles.length+groups.reduce((n,g)=>n+g.length,0):qs.length};
 }
 function plan(all,eligible,units,arrangement,count,order){
- if(!isValidUnits(units))return {possible:false,available:0,reason:'Choose at least one supported bank among Units 1–7 (Unit 7 is 30-item provisional practice only).'};
+ if(!isValidUnits(units))return {possible:false,available:0,reason:'Choose one or more supported units among Units 1–8 (Units 7–8 are ungraded practice only).'};
  if(!Array.isArray(all)||!Array.isArray(eligible))return {possible:false,available:0,reason:'Question banks are not ready.'};
  if(!['random','grouped','scenario'].includes(arrangement))return {possible:false,available:0,reason:'Unknown question arrangement.'};
  if(!Number.isInteger(count)||count<1||count>60)return {possible:false,available:0,reason:'Choose a supported number of questions.'};
@@ -72,11 +72,11 @@ function plan(all,eligible,units,arrangement,count,order){
  const noItems=per.find(x=>x.eligible===0);
  if(noItems)return {possible:false,available,reason:'Unit '+noItems.unit+' has no eligible MCQs for the selected filters. Change scope, SLO, difficulty or cognitive level.'};
  if(count<chosen.length)return {possible:false,available,reason:'Select at least '+chosen.length+' questions to include all '+chosen.length+' selected units.'};
- if(available<count)return {possible:false,available,reason:'Only '+available+' eligible questions are available for this arrangement and filters; '+count+' were requested.'};
  if(arrangement==='scenario'){
   const noGroups=per.find(x=>x.readyGroups===0);
-  if(noGroups)return {possible:false,available,reason:'Unit '+noGroups.unit+' has no complete eligible scenario group; broaden the filters or choose another arrangement.'};
+  if(noGroups)return {possible:false,available,reason:'Unit '+noGroups.unit+' has no complete eligible scenario group. Scenario-only tests cannot represent every selected unit; use Ordinary random MCQs or Mixed practice (keep scenarios intact) for Units 7 + 8.'};
  }
+ if(available<count)return {possible:false,available,reason:'Only '+available+' eligible questions are available for this arrangement and filters; '+count+' were requested.'};
  let dp=new Map([['0:0',{total:0,hasGroup:false,score:0,allocations:[]}]]);
  const target=count/chosen.length;
  for(const u of per){
@@ -97,7 +97,12 @@ function plan(all,eligible,units,arrangement,count,order){
   dp=next;
   if(!dp.size)break;
  }
- const result=dp.get(count+':1')||(arrangement==='random'?dp.get(count+':0'):null);
+ // Grouped means keep any selected scenarios intact, NOT require a scenario in
+  // every test: a mix containing Unit 7 (independent MCQs only) must work.
+  // Prefer a valid complete-scenario allocation where possible, otherwise
+  // permit independent questions from EVERY selected unit. Scenario-only
+  // keeps the hard requirement and never silently mixes in standalone items.
+  const result=dp.get(count+':1')||(arrangement==='scenario'?null:dp.get(count+':0'));
  if(!result)return {possible:false,available,reason:
   'Cannot assemble exactly '+count+' questions while including every selected unit and keeping scenario sets complete. Try a larger count, different arrangement or broader filters.'};
  return {

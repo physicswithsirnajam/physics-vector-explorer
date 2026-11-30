@@ -70,7 +70,7 @@
 <script src="../shared/practice-bank-unit8-v326.js?v=326"></script>
  <script src="../shared/practice-bank-unit8-v334-live.js?v=334"></script>
 <script src="../portal/unit06-figure-card-v93.js?v=93"></script>
-<script src="../shared/multi-unit-planner-v56.js?v=77"></script>
+<script src="../shared/multi-unit-planner-v56.js?v=339"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -135,7 +135,10 @@ function groupedSelection(all,eligible,arrangement,count,orderGroups){
       if(next<=count&&!ways.has(next))ways.set(next,[...selection,g]);
     }
   }
-  const possibleSums=[...ways.keys()].filter(n=>n>0&&(arrangement==='scenario'?n===count:n<=count&&count-n<=singles.length));
+  // Grouped means all *selected* scenarios remain complete. When a unit
+   // has only independent MCQs (Unit 7), a group-free selection is valid.
+   // 'Scenario sets only' still requires a complete nonempty group.
+   const possibleSums=[...ways.keys()].filter(n=>arrangement==='scenario'?n>0&&n===count:n>=0&&n<=count&&count-n<=singles.length);
   const target=arrangement==='scenario'?count:count*0.30;
   possibleSums.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target)||a-b);
   const chosen=possibleSums.length?ways.get(possibleSums[0]):[];
@@ -419,7 +422,7 @@ function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearI
  const issueFallback=node('textarea','review-issue-fallback hidden no-print');issueFallback.readOnly=true;issueFallback.rows=7;issueFallback.setAttribute('aria-label','Copyable MCQ issue report');
  issueBtn.addEventListener('click',()=>writeIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),issueStatus,issueFallback));
  downloadBtn.addEventListener('click',()=>downloadMcqIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),q.id,issueStatus));
- p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason,issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
+ p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason,issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.some(u=>u===7||u===8))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
   schemaVersion:1,kind:'self-practice',grade:11,unit:cfg.unit,units:cfg.units.slice(),
   bankVersion:String(bank.bankVersion||'unknown').slice(0,120),
   questionCount:test.length,correctCount:right,skippedCount:skipped,
