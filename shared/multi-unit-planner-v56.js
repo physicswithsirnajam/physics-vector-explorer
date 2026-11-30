@@ -72,11 +72,11 @@ function plan(all,eligible,units,arrangement,count,order){
  const noItems=per.find(x=>x.eligible===0);
  if(noItems)return {possible:false,available,reason:'Unit '+noItems.unit+' has no eligible MCQs for the selected filters. Change scope, SLO, difficulty or cognitive level.'};
  if(count<chosen.length)return {possible:false,available,reason:'Select at least '+chosen.length+' questions to include all '+chosen.length+' selected units.'};
- if(available<count)return {possible:false,available,reason:'Only '+available+' eligible questions are available for this arrangement and filters; '+count+' were requested.'};
  if(arrangement==='scenario'){
   const noGroups=per.find(x=>x.readyGroups===0);
   if(noGroups)return {possible:false,available,reason:'Unit '+noGroups.unit+' has no complete eligible scenario group. Scenario-only tests cannot represent every selected unit; use Ordinary random MCQs or Mixed practice (keep scenarios intact) for Units 7 + 8.'};
  }
+ if(available<count)return {possible:false,available,reason:'Only '+available+' eligible questions are available for this arrangement and filters; '+count+' were requested.'};
  let dp=new Map([['0:0',{total:0,hasGroup:false,score:0,allocations:[]}]]);
  const target=count/chosen.length;
  for(const u of per){
