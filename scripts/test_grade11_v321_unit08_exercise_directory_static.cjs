@@ -15,13 +15,13 @@ const catalogue=json('portal/learning-catalog.json');
 const unit8=catalogue.grades.find(x=>x.grade===11).units.find(x=>x.unit===8);
 const unit7=catalogue.grades.find(x=>x.grade===11).units.find(x=>x.unit===7);
 const gb=manifest.grades.find(x=>x.grade===11);
-assert.equal(gb.totalPublicBrowserPracticeMcqCount,2340);
+assert.equal(gb.totalPublicBrowserPracticeMcqCount,2352);
 assert.equal(unit7.partialTestBuilderMcqCount,54);
 assert.equal(unit8.questionBankCount,0);
 assert.equal(unit8.assessmentStatus,'not-published');
 assert.notEqual(unit8.examReady,true,'No school-scored Unit8 exam may be enabled');
 assert.equal(unit8.simulationCount,4);
-assert.equal(unit8.partialTestBuilderMcqCount,36); // independent ungraded practice; original NBF exercises remain held
+assert.equal(unit8.partialTestBuilderMcqCount,48); // independent ungraded practice; original NBF exercises remain held
 const originalRows=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
 const independentRows=read('quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
 assert.equal(originalRows.length,51,'Source review should contain 50 original NBF items plus header');
