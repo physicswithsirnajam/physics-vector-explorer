@@ -58,7 +58,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await option8.isDisabled(),false,'Unit8 must be selectable in ordinary ungraded Learn & Practise');
     assert.equal(await option7.isDisabled(),false,'Unit7 must be selectable in ordinary ungraded Learn & Practise');
     assert.equal(await option8.isChecked(),true,'?unit=8 should preselect actual Unit8');
-    assert.match(await page.locator('.unit-option').nth(7).innerText(),/48 provisional MCQs/);
+    assert.match(await page.locator('.unit-option').nth(7).innerText(),/60 provisional MCQs/);
     await page.goto(base+'portal/exam-quick-access.html?unit=8',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('#unit-filter').inputValue(),'8');
     assert.equal(await page.locator('#unit-filter option[value="7"]').count(),1);
