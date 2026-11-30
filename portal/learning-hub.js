@@ -257,7 +257,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
   link.href=targetedPracticeUrl(target.code)||fallbackBuilder;
   link.textContent=focus?'Practise suggested SLO ↗':'Collect more SLO practice ↗';
  }else{
-  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. You can practise across available Units 1–8; combined-unit results can be printed but do not automatically become saved school scores. Units 7–8 remain ungraded.';
+  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. You can practise across available Units 1–8; combined-unit results can be printed but are not saved automatically as school scores. Units 7–8 remain ungraded.';
   link.href=fallbackBuilder;link.textContent='Choose another practice test ↗';
  }
  note.textContent=hasOlder
