@@ -1,5 +1,5 @@
 /* V337: original NBF-based Topic 8.2/8.3 standalone self-check Set 4.
- * No account, grades, storage, Firebase, analytics or central Test Builder import.
+ * No account, grades, stored result, analytics or central Test Builder import.
  * Only textContent/DOM nodes are used for untrusted JSON display.
  */
 (function(){
