@@ -64,15 +64,15 @@ assert.ok(correct(8).includes('320 J')); // 240+80
 assert.ok(correct(9)==='3'); // cooling COP
 assert.ok(correct(10).includes('0.18')); // (320/300)-(240/270)=0.1778 J/K
 assert.ok(correct(11)==='9'); // Carnot refrigeration 270/(300-270)
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2340);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2352);
 assert.equal(g.coreReleasedBankMcqCount,2250);
 assert.equal(u7.partialTestBuilderMcqCount,54);
-assert.equal(u8.partialTestBuilderMcqCount,36);
+assert.equal(u8.partialTestBuilderMcqCount,48);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.equal(u8.examReady,false);
 assert.equal(u8.cloudResultSaving,false);
-assert.equal(sup.liveMcqCount,36);
+assert.equal(sup.liveMcqCount,48);
 assert.equal(sup.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(sup.independentTeacherAlternativesHeldCount,14);
 const heldOriginal=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
@@ -84,7 +84,7 @@ assert.ok(heldAlternative.slice(1).every(r=>r.includes(',NO,NO,HOLD,')));
 const builder=read('build-your-physics-test.html'),engine=read('practice-engine/index.html');
 const nav=read('shared/navigation.js'),guide=read('student-guide.html');
 const quick=read('portal/exam-quick-access.html'),desk=read('portal/unit-08-learning-desk-v320.html'),sync=read('portal/attempt-sync.js');
-for(const [name,s] of [['builder',builder],['engine',engine]])assert.ok(s.includes('practice-bank-unit8-v326.js'),'runtime adapter missing from '+name);
+for(const [name,s] of [['builder',builder],['engine',engine]])assert.ok(s.includes('practice-bank-unit8-v326.js')&&s.includes('practice-bank-unit8-v334-live.js'),'original adapter and V334 48-item runtime overlay missing from '+name);
 for(const [name,s] of [['builder',builder],['nav',nav],['guide',guide],['quick',quick],['desk',desk]])
  assert.ok(s.includes('build-your-physics-test.html?unit=8')||name==='builder','Unit8 direct practice link missing from '+name);
 assert.ok(builder.includes('value="8"')===false||builder.includes('live=n<=8')); // generated checkbox valid
