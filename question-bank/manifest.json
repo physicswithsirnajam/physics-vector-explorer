@@ -210,16 +210,20 @@
         },
         {
           "unit": 8,
-          "name": "Heat and Thermodynamics (Topics 8.1–8.10; 36 provisional browser MCQs including 3 original scenario groups)",
+          "name": "Heat and Thermodynamics (Topics 8.1–8.10; 48 provisional browser MCQs including 3 original scenario groups)",
           "path": "grade-11/unit-08-v326-36-provisional-practice.json",
           "sourceFiles": [
             "grade-11/unit-08-v322-independent-selfcheck12.json",
             "grade-11/unit-08-v324-independent-application12.json",
-            "grade-11/unit-08-v326-36-provisional-practice.json"
+            "grade-11/unit-08-v326-36-provisional-practice.json",
+            "grade-11/unit-08-v332-original-guide-set3-12-ungraded.json"
           ],
-          "publicRuntimeLoader": "shared/practice-bank-unit8-v326.js",
-          "liveMcqCount": 36,
-          "independentlyAuthoredCount": 36,
+          "publicRuntimeLoader": "shared/practice-bank-unit8-v334-live.js",
+          "liveMcqCount": 48,
+          "independentlyAuthoredCount": 48,
+          "underlyingV326OriginalCount": 36,
+          "additionalV332GuideTopicCount": 12,
+          "runtimeIntegration": "v334-live-overlay-preserves-v326-36-and-reuses-v332-12-for-public-ungraded-practice",
           "earlierIndependentStudyQuestionCount": 24,
           "newGuideAndNbfAnchoredScenarioQuestionCount": 12,
           "sourceOriginalNbfEndExerciseCount": 50,
@@ -233,14 +237,14 @@
           "exactFbiseModeReady": false,
           "schoolScoredEligible": false,
           "cloudResultSaving": false,
-          "bankVersion": "v326-24-original-independent-study-plus12-guide-and-nbf-anchored-situations",
-          "importNote": "24 previously independently authored self-study checks (V322/V324) are reused with science explanations, plus twelve entirely new original non-verbatim scenario MCQs in three complete groups based on user-provided NBF Grade XI Unit8 textbook and Federal XI College Physics guidebook. No held NBF 50 original end exercises, 14 prior unsigned teacher alternative candidates, official per-item FBISE certifications, school-scored papers or Firebase grade writes are released.",
+          "bankVersion": "v334-immutable-v326-36-plus-v332-12-guide-topic-ungraded",
+          "importNote": "V334 preserves all 36 independently authored V326 ungraded questions (24 standalone and 12 in three intact four-question scenarios), then overlays the 12 original source-reviewed V332 guide Topic 8.1 checks with two-step solutions. V332 standalone Set 3 and central Test Builder share those 12; they are NOT an additional 12 unique questions. All 50 original NBF end exercises and 14 unsigned alternatives remain held. No school scoring, Firebase result writes, original publisher answers, independent teacher certification, or official individual FBISE SLO certification.",
           "registryRole": "supplemental-provisional-ungraded-public-practice-not-fully-certified-original-textbook-bank"
         }
       ],
-      "totalPublicBrowserPracticeMcqCount": 2340
+      "totalPublicBrowserPracticeMcqCount": 2352
     }
   ],
-  "bankVersion": "v326-core2250-plus-unit7-54-plus-unit8-36-browser-ungraded-total2340",
-  "lastUpdated": "2026-11-29"
+  "bankVersion": "v334-core2250-plus-unit7-54-plus-unit8-48-browser-ungraded-total2352",
+  "lastUpdated": "2026-11-30"
 }
