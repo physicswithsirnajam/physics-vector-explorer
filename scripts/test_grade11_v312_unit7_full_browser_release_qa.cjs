@@ -44,7 +44,7 @@ function sourceGates(){
  assert.equal(stage.questions.length,30);
  assert.equal(original.size,54,'V306 first30, V312 12 and V318 12 original source questions');
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
- assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
 }
 async function pageContext(browser,width){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:false});
