@@ -94,7 +94,8 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').getAttribute('open'),null,'Advanced links collapsed initially');
   assert.equal(await page.locator('.hub-optional-guide').getAttribute('open'),null,'Learning path collapsed initially');
   await page.locator('#hub-unit-filter').selectOption('8');
-   assert.equal(await page.locator('#hub-resources .hub-resource').count(),12);
+   assert.equal(await page.locator('#hub-resources .hub-resource').count(),13,'Unit8 should include 10 lessons + central ungraded builder + Set3 + new standalone Set4');
+    assert.equal(await page.locator('#hub-resources a[href*="unit-08-v337-topic82-83-set4-selfcheck.html"]').count(),1,'Unit8 Set4 must appear exactly once in Learning Hub');
    assert.equal(await page.locator('#hub-units article').count(),1);
    await page.locator('#hub-unit-filter').selectOption('7');
    assert.equal(await page.locator('#hub-units article').count(),1);
@@ -123,7 +124,7 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-units article').count(),8);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),78,'59 source resources, three Unit6 previews, thirteen Unit7/8 lessons and three additional provisional study/practice links');
+  assert.equal(await page.locator('#hub-resources .hub-resource').count(),79,'Retain 78 previous resources plus one standalone original Unit8 Set4 study link');
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
@@ -134,7 +135,7 @@ async function browserChecks(){
   const rect=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth}));
   assert.ok(rect.sw<=rect.vw+2,'390px mobile horizontal overflow '+JSON.stringify(rect));
   assert.deepEqual(errors,[],'No browser JavaScript exceptions');
-  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit7 3 study + 1 ungraded MCQ link, Unit8 10 study links, Unit2 8 links; all 78 opt-in resource links, search and mobile 390px.');
+  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit7 3 study + 1 ungraded MCQ link, Unit8 10 study links, Unit2 8 links; all 79 opt-in resource links, search and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 async function main(){staticChecks();await browserChecks()}
