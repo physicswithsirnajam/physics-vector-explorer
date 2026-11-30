@@ -135,7 +135,10 @@ function groupedSelection(all,eligible,arrangement,count,orderGroups){
       if(next<=count&&!ways.has(next))ways.set(next,[...selection,g]);
     }
   }
-  const possibleSums=[...ways.keys()].filter(n=>n>0&&(arrangement==='scenario'?n===count:n<=count&&count-n<=singles.length));
+  // Grouped means all *selected* scenarios remain complete. When a unit
+   // has only independent MCQs (Unit 7), a group-free selection is valid.
+   // 'Scenario sets only' still requires a complete nonempty group.
+   const possibleSums=[...ways.keys()].filter(n=>arrangement==='scenario'?n>0&&n===count:n>=0&&n<=count&&count-n<=singles.length);
   const target=arrangement==='scenario'?count:count*0.30;
   possibleSums.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target)||a-b);
   const chosen=possibleSums.length?ways.get(possibleSums[0]):[];
