@@ -1,0 +1,45 @@
+name: Grade XI V333 Unit8 Central48 Academic Overlay Preflight (Unpublished)
+
+on:
+  pull_request:
+    paths:
+      - "shared/practice-bank-unit8-v333-staged.js"
+      - "scripts/test_grade11_v333_central48_overlay_preflight.cjs"
+      - "quality/unit08/unit08-v333-central48-overlay-preflight-audit.md"
+      - ".github/workflows/validate-grade11-v333-central48-overlay-preflight.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/practice-bank-unit8-v333-staged.js"
+      - "scripts/test_grade11_v333_central48_overlay_preflight.cjs"
+      - ".github/workflows/validate-grade11-v333-central48-overlay-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  isolated-36-plus-12-science-security-compatibility:
+    name: isolated-36-plus-12-science-security-compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate staged adapter syntax and QA test
+        run: |
+          node --check shared/practice-bank-unit8-v333-staged.js
+          node --check scripts/test_grade11_v333_central48_overlay_preflight.cjs
+      - name: Exercise isolated V333 combination without publishing to student UI
+        run: node scripts/test_grade11_v333_central48_overlay_preflight.cjs
+      - name: Re-run V332 science and existing scored-bank holds
+        run: |
+          node scripts/test_grade11_v331_first12_guide_candidate_qc.cjs
+          node scripts/test_grade11_v332_guide_set3_static.cjs
+          node scripts/test_grade11_v326_unit08_36_practice_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
