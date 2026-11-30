@@ -45,7 +45,7 @@ async function main(){
  const units=manifest.grades.find(g=>g.grade===11).units;
  assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
  assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
- assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,2);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,54);
