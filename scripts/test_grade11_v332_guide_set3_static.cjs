@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+'use strict';
+/* V332: published standalone ungraded Set3 is entirely distinct from central Test Builder,
+ * teacher-held original NBF 50, teacher-held 14 alternatives, and V331 frozen source draft.
+ */
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const json=p=>JSON.parse(read(p));
+const pub=json('question-bank/grade-11/unit-08-v332-original-guide-set3-12-ungraded.json');
+const frozen=json('quality/unit08/unit08-v331-first12-guide-anchored-teacher-qc-candidates.json');
+const central=json('question-bank/grade-11/unit-08-v326-36-provisional-practice.json');
+const m=json('question-bank/manifest.json'),cat=json('portal/learning-catalog.json');
+const g=m.grades.find(x=>x.grade===11),units=cat.grades.find(x=>x.grade===11).units;
+const u7=units.find(x=>x.unit===7),u8=units.find(x=>x.unit===8);
+assert.equal(pub.bankId,'PSN-XI-U08-V332-INDEPENDENT-GUIDE-ANCHORED-UNSCORED-SET3-12');
+assert.equal(pub.status,'public-original-ungraded-source-anchored-study-self-check-only');
+assert.equal(pub.schemaVersion,1);
+assert.equal(pub.grade,11);assert.equal(pub.unit,8);assert.equal(pub.questionCount,12);
+assert.equal(pub.questions.length,12);assert.equal(frozen.questions.length,12);
+for(const k of ['testBuilderEligible','schoolScoredEligible','officialIndividualQuestionSloCertified','independentQualifiedTeacherCertified','studentAccountOrCloudResultSaving','originalNbfEndExerciseBank'])assert.equal(pub[k],false,'public release boundary: '+k);
+assert.equal(pub.originalNbfHeldExerciseCount,50);
+assert.equal(pub.priorTeacherAlternativesHeldCount,14);
+assert.equal(pub.liveTestBuilderUnit8QuestionsUnchanged,36);
+assert.equal(pub.liveTestBuilderTotalUnchanged,2340);
+assert.equal(frozen.publicStudentPractice,false);
+assert.ok(frozen.questions.every(q=>q.status==='HOLD_FOR_SEPARATE_UNGRADED_RELEASE_QC'),'frozen review archive remains untouched');
+const a=new Set(central.questions.map(q=>q.id)),stems=new Set(central.questions.map(q=>q.stem.toLowerCase().trim())),newIds=new Set(),letters={A:0,B:0,C:0,D:0};
+for(const [i,q] of pub.questions.entries()){
+ const src=frozen.questions[i];assert.equal(q.id,'XI-U08-V332-GUIDE-SC'+String(i+1).padStart(2,'0'));
+ assert.equal(q.reviewCandidateId,src.id);
+ for(const k of ['stem','focus','topic','correctOptionId','explanation'])assert.deepEqual(q[k],src[k],'V331 reviewed text/key not changed '+q.id);
+ assert.deepEqual(q.options,src.options,'V331 choices must remain immutable');
+ assert.deepEqual(q.solutionSteps,src.solutionSteps,'V331 two-step work must remain immutable');
+ assert.equal(q.sourcePages,src.source.nbfPrintedPages);assert.equal(q.sourceGuidePages,src.source.guidePrintedPages);
+ assert.equal(q.sourceLesson,'./unit-08-topic81-thermal-equilibrium-v225.html');
+ assert.equal(q.unit,8);assert.equal(q.grade,11);
+ assert.equal(q.solutionSteps.length,2);
+ assert.deepEqual(q.options.map(x=>x.id),['A','B','C','D']);
+ assert.equal(new Set(q.options.map(x=>x.text)).size,4);
+ assert.ok(q.options.some(x=>x.id===q.correctOptionId));
+ assert.ok(!a.has(q.id)&&!stems.has(q.stem.toLowerCase().trim()));
+ assert.ok(!newIds.has(q.id));newIds.add(q.id);letters[q.correctOptionId]++;
+ for(const k of ['testBuilderEligible','schoolScoredEligible','studentAccountOrCloudResultSaving','officialIndividualSloCertified','cognitiveCertified','qualifiedIndependentTeacherCertified','originalTextbookExercise','originalGuidebookExercise'])assert.equal(q[k],false,q.id+' '+k);
+ assert.equal(q.publicUngradedLessonSelfCheck,true);
+}
+assert.deepEqual(letters,{A:3,B:3,C:3,D:3});
+assert.deepEqual(pub.questions.map(x=>x.correctOptionId),['B','C','A','D','C','B','D','A','B','D','A','C']);
+// Numerical answer sanity using stated inputs and units.
+const p=(0.500*8.314*300.0)/0.0125,k=8.314/(6.022e23),n=(1e5*0.024)/(1.38e-23*300),mean=1.5*1.38e-23*300;
+assert.ok(Math.abs(p/1000-99.8)<0.1);
+assert.ok(Math.abs(k/1e-23-1.38)<0.01);
+assert.ok(Math.abs(n/1e23-5.80)<0.01);
+assert.ok(Math.abs(mean/1e-21-6.21)<1e-10);
+assert.equal(pub.questions[8].options.find(x=>x.id==='B').text,'99.8 kPa');
+assert.equal(pub.questions[9].options.find(x=>x.id==='D').text,'1.38 × 10⁻²³ J K⁻¹');
+assert.equal(pub.questions[10].options.find(x=>x.id==='A').text,'5.80 × 10²³ molecules');
+assert.equal(pub.questions[11].options.find(x=>x.id==='C').text,'6.21 × 10⁻²¹ J');
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2340);
+assert.equal(u7.partialTestBuilderMcqCount,54);assert.equal(u8.partialTestBuilderMcqCount,36);
+assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');assert.equal(u8.cloudResultSaving,false);
+assert.equal(central.questionCount,36);assert.equal(central.questions.length,36);
+const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
+const held14=read('quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
+assert.equal(held50.length,51);assert.equal(held14.length,15);
+assert.ok(held50.slice(1).every(x=>x.endsWith(',HOLD')));
+assert.ok(held14.slice(1).every(x=>x.includes(',NO,NO,HOLD,')));
+const page=read('portal/unit-08-v332-guide-set3-selfcheck.html');
+const app=read('portal/unit-08-v332-guide-set3-selfcheck.js');
+const links=['portal/unit-08-learning-desk-v320.html','portal/exam-quick-access.html','student-guide.html','shared/navigation.js','portal/learning-hub.js'];
+for(const entry of links)assert.ok(read(entry).includes('unit-08-v332-guide-set3-selfcheck.html'),'Set3 student route absent: '+entry);
+assert.match(page,/data-school-scored-release="false"/);
+assert.match(page,/data-independent-study="true"/);
+assert.match(page,/src="\.\/unit-08-v332-guide-set3-selfcheck\.js"/);
+assert.match(app,/unit-08-v332-original-guide-set3-12-ungraded\.json/);
+assert.match(page,/not part of the central 36-question Test Builder bank/);
+assert.match(page,/Original textbook questions remain separate/);
+assert.match(app,/el\.feedback\.focus/);
+assert.match(app,/solutionSteps/);
+for(const source of [page,app])for(const unsafe of [/localStorage/i,/sessionStorage/i,/indexedDB/i,/firebase/i,/firestore/i,/uploadResult/i,/studentUid/i,/scoreTotal/i,/innerHTML\s*=/])assert.doesNotMatch(source,unsafe,'standalone study must never save scores or inject unsanitized JSON');
+const testBuilder=read('build-your-physics-test.html'),engine=read('practice-engine/index.html');
+for(const content of [testBuilder,engine])assert.ok(!content.includes(pub.bankId)&&!content.includes('unit-08-v332-original-guide-set3-12-ungraded.json'),'Set3 must not silently appear in 36-item central scored/ungraded bank');
+console.log('V332 PASS: 12 new original guide Set3 questions with two-step solutions; all student links, zero cloud/scoring, immutable original 50+14 holds and unchanged 2,340 central count.');

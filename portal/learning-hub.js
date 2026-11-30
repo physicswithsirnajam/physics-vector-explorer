@@ -54,7 +54,11 @@ function renderResourceList(grade,active){
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===36)
      .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 36 provisional MCQs · 12 scenario questions · Ungraded',
        description:'Independent authored browser practice from NBF and supplied guidebook; original NBF 50 end exercises remain held; no school scores or individually certified FBISE SLO.',
-       category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'}))];
+       category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'})),
+   ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===36)
+     .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
+       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; not in central Test Builder and not original publisher exercises.',
+       category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'}))];
  const filter=byId('hub-resource-filter')?.value||'all';
  const term=(byId('hub-resource-search')?.value||'').trim().toLowerCase();
  const browseButton=byId('hub-browse-all');
