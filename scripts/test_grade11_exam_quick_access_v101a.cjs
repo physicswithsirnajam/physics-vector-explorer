@@ -29,7 +29,7 @@ function audit(){
  pass('unit and study-type dropdowns are labelled and announce filtered results');
  const groups=[...html.matchAll(/<section class="resource-group" data-kind="([^"]+)">([\s\S]*?)<\/section>/g)];
  const resourceLinks=groups.flatMap(g=>[...g[2].matchAll(/<a href="([^"]+)">([^<]+)</g)].map(m=>({category:g[1],href:m[1],label:m[2]})));
- assert.equal(resourceLinks.length,68,'Expected previous 55 source links plus 13 verified Unit7/8 study/practice entries, including independent V332 Set3');
+ assert.equal(resourceLinks.length,69,'Expected 55 original source links plus 14 verified Unit7/8 study/practice entries, including standalone original V337 Set4');
  for(const link of resourceLinks){
   const target=local(link.href).split('?')[0];
   let file=path.resolve(root,target);
@@ -68,7 +68,10 @@ function audit(){
   'Existing topic chooser anchor must not be invented');
  assert.ok(fs.readFileSync(path.join(root,'portal/unit-06-balanced-mcq-v95c1.html'),'utf8').includes('Seven-Topic Balanced MCQ Practice'),
   'Balanced destination must remain honest provisional self-practice');
- pass('all 68 public links resolve locally: 55 preserved plus 13 Unit7/8 study and provisional self-practice entries');
+ assert.equal(resourceLinks.filter(x=>x.href==='./unit-08-v337-topic82-83-set4-selfcheck.html'&&x.category==='mcq').length,1,'New V337 standalone Set4 must be present exactly once under Unit 8 MCQ practice');
+  const set4Page=fs.readFileSync(path.join(root,'portal/unit-08-v337-topic82-83-set4-selfcheck.html'),'utf8');
+  assert.ok(set4Page.includes('data-school-scored-release="false"')&&set4Page.includes('not yet included'),'Set4 must clearly remain standalone and ungraded');
+  pass('all 69 public links resolve locally: 55 preserved plus 14 Unit7/8 study and provisional self-practice entries (including Set4)');
  assert.ok(nav.includes("link('portal/exam-quick-access.html','Exam Quick Access','revision')"));
  assert.ok(nav.includes('permitNavigation(event)')||nav.includes('permitNavigation'));
  assert.ok(html.includes('shared/navigation.js?v=68')&&html.includes('shared/navigation.css?v=58'));
@@ -197,6 +200,6 @@ async function main(){
  await browserAudit();
  console.log('V101-A COMPLETE:',checks,'groups passed; independent academic answer-key signoff not claimed; all data remains unmodified.');
  fs.mkdirSync(out,{recursive:true});
- fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:8,resourceLinks:68,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
+ fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:8,resourceLinks:69,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
 }
 main().catch(e=>{console.error('V101-A FAILED:',e?.stack||String(e));process.exitCode=1;try{server.close()}catch{}});

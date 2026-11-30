@@ -58,7 +58,11 @@ function renderResourceList(grade,active){
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===48)
      .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
        description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central 48 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
-       category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'}))];
+       category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'})),
+    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===48)
+      .map(u=>({id:'v337-unit8-original-set4-gas-work-and-laws',title:'Unit 8 · Set 4 · 12 original gas work and gas-law checks · Ungraded',
+        description:'Standalone original NBF-based Topics 8.2–8.3 self-checks (including four linked scenario questions) with reviewed stepwise explanations. These 12 are not yet counted in central Test Builder. No scores, cloud results or official per-item SLO certification.',
+        category:'PRACTISE',href:'./unit-08-v337-topic82-83-set4-selfcheck.html',access:'public-link'}))];
  const filter=byId('hub-resource-filter')?.value||'all';
  const term=(byId('hub-resource-search')?.value||'').trim().toLowerCase();
  const browseButton=byId('hub-browse-all');
