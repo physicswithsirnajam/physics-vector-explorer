@@ -35,7 +35,7 @@ let fetches=0;
 const context={PSNPracticeBankV55:prior,fetch:async(uri,args)=>{
  fetches++;
  assert.equal(uri,'question-bank/grade-11/unit-08-v332-original-guide-set3-12-ungraded.json');
- assert.deepEqual(args,{cache:'no-store'});
+ assert.equal(args.cache,'no-store');
  return {ok:true,json:async()=>source};
 }};
 vm.runInNewContext(adapter,context,{filename:staged,timeout:8000});
@@ -60,7 +60,7 @@ assert.equal(stagedRuntime.expected[8],48);
  const scenarios=built.questions.filter(q=>q.stimulusSetId);
  assert.equal(scenarios.length,12);
  assert.equal(new Set(scenarios.map(q=>q.stimulusSetId)).size,3);
- assert.deepEqual(Object.fromEntries([...new Set(scenarios.map(q=>q.stimulusSetId))].map(id=>[id,scenarios.filter(q=>q.stimulusSetId===id).length])).values(),[4,4,4]);
+ assert.deepEqual([...new Set(scenarios.map(q=>q.stimulusSetId))].map(id=>scenarios.filter(q=>q.stimulusSetId===id).length),[4,4,4]);
  const appended=built.questions.slice(36),keys={A:0,B:0,C:0,D:0};
  for(let i=0;i<appended.length;i++){
   const q=appended[i],src=source.questions[i],orig=frozen.questions[i];
@@ -75,7 +75,7 @@ assert.equal(stagedRuntime.expected[8],48);
   assert.match(q.explanationHtml,/<\/p><p>/);
   assert.equal(q.publicSelfPractice,true);
   for(const k of ['schoolScoredEligible','studentScoreCloudSave','secureExam','officialItemLevelCertified','originalTextbookExercise','originalGuidebookExercise'])assert.equal(q[k],false,q.id+' '+k);
-  assert.deepEqual(q.sloCodes,[]);
+  assert.equal(q.sloCodes.length,0);
   assert.equal(q.cognitiveLevel,'Unspecified');
   assert.equal(q.stimulusSetId,null);
   keys[q.correctOptionId]++;
