@@ -26,7 +26,7 @@ assert.equal(unit8.questionBankCount,0);
 assert.equal(unit8.assessmentStatus,'not-published');
 assert.equal(unit8.resourceIds.length,0);
 assert.equal(unit7.partialTestBuilderMcqCount,54);
-assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2340);
+assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2352);
 assert.match(nav,/link\('portal\/unit-08-v322-independent-selfcheck\.html','Unit 8 · 12 original self-checks \(ungraded\)','unit8-selfcheck'\)/);
 assert.match(nav,/if\(unit\.unit===8&&studyOnly\)\{[\s\S]*?id:'v323-u08-twelve-original-ungraded-checks',category:'PRACTISE',[\s\S]*?href:'\.\/unit-08-v322-independent-selfcheck\.html',access:'public-link'/);
 assert.match(nav,/const \[stage,subgroup\]=learningStage\(record\)/);
