@@ -1,0 +1,61 @@
+name: Grade XI V342 Unit8 60 Live Ungraded Builder Release
+on:
+  pull_request:
+    paths:
+      - "shared/practice-bank-unit8-v342-live60.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "shared/navigation.js"
+      - "portal/exam-quick-access.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "student-guide.html"
+      - "portal/release-check-v338.html"
+      - "scripts/test_grade11_v342_unit8_live60_static.cjs"
+      - "scripts/test_grade11_v342_unit8_live60_browser.cjs"
+      - ".github/workflows/validate-grade11-v342-unit8-live60.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/practice-bank-unit8-v342-live60.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "scripts/test_grade11_v342_unit8_live60_static.cjs"
+      - "scripts/test_grade11_v342_unit8_live60_browser.cjs"
+permissions:
+  contents: read
+jobs:
+  unit8-60-original-ungraded-four-scenarios:
+    name: unit8-60-original-ungraded-four-scenarios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Code syntax, live 60 mapped original items and publisher holds
+        run: |
+          node --check shared/practice-bank-unit8-v342-live60.js
+          node --check scripts/test_grade11_v342_unit8_live60_static.cjs
+          node --check scripts/test_grade11_v342_unit8_live60_browser.cjs
+          node scripts/test_grade11_v342_unit8_live60_static.cjs
+          node scripts/test_grade11_v341_unit8_staged60_static.cjs
+          node scripts/test_grade11_v337_unit8_set4_standalone_static.cjs
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v339_unit78_mixed_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium for real student tests
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Chromium at desktop/390/320 — 16 scenario MCQs, all 60 source IDs, no cloud events
+        run: |
+          node scripts/test_grade11_v342_unit8_live60_browser.cjs
+          node scripts/test_grade11_v339_unit78_mixed_browser.cjs
+          node scripts/test_grade11_v338_unit78_finder_release_browser.cjs
+          node scripts/test_grade11_v334_live48_browser.cjs
