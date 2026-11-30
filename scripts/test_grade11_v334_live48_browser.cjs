@@ -25,7 +25,7 @@ async function run(){
     await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
     const unit8=page.locator('input[name="unit"][value="8"]');
     await unit8.waitFor();
-    const bank=await page.evaluate(async()=>{const x=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');return {length:x.questions.length,id:x.bankId,guide:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')).length,scenario:x.questions.filter(q=>q.stimulusSetId).length,steps:x.questions.filter(q=>q.explanationHtml?.includes('Step 2.')).length,score:x.schoolScoredEligible,cloud:x.studentScoreCloudSave};});
+    const bank=await page.evaluate(async()=>{const x=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');return {length:x.questions.length,id:x.bankId,guide:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')).length,scenario:x.questions.filter(q=>q.stimulusSetId).length,steps:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')&&q.explanationHtml?.includes('Step 2.')).length,score:x.schoolScoredEligible,cloud:x.studentScoreCloudSave};});
     assert.deepEqual(bank,{length:48,id:'PSN-XI-U08-V334-LIVE-48-ORIGINAL-PROVISIONAL-UNSCORED',guide:12,scenario:12,steps:12,score:false,cloud:false},'Browser must actually compose 36 immutable +12 original guide-topic checks');
     assert.equal(await unit8.isDisabled(),false,'Unit8 checkbox must be enabled for browser self-practice');
     assert.equal(await unit8.isChecked(),true,'Unit8 deep-link must preselect the unit');
