@@ -51,13 +51,13 @@ function renderResourceList(grade,active){
      .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise 54 provisional MCQs · Unscored',
        description:'Original-source-linked, provisional browser self-practice with four enrichment questions; no school score, cloud saving or certified per-question SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=7',access:'public-link'})),
-   ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===36)
-     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 36 provisional MCQs · 12 scenario questions · Ungraded',
+   ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===48)
+     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 48 provisional MCQs · 12 scenario questions · Ungraded',
        description:'Independent authored browser practice from NBF and supplied guidebook; original NBF 50 end exercises remain held; no school scores or individually certified FBISE SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'})),
-   ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===36)
+   ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===48)
      .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
-       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; not in central Test Builder and not original publisher exercises.',
+       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central 48 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
        category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'}))];
  const filter=byId('hub-resource-filter')?.value||'all';
  const term=(byId('hub-resource-search')?.value||'').trim().toLowerCase();
@@ -138,7 +138,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 36 independently authored provisional ungraded MCQs (12 grouped scenario questions); formal school-scored bank remains held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 48 independently authored provisional ungraded MCQs (12 grouped scenario questions); formal school-scored bank remains held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
