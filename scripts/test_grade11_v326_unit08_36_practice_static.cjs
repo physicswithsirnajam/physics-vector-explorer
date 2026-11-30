@@ -64,15 +64,15 @@ assert.ok(correct(8).includes('320 J')); // 240+80
 assert.ok(correct(9)==='3'); // cooling COP
 assert.ok(correct(10).includes('0.18')); // (320/300)-(240/270)=0.1778 J/K
 assert.ok(correct(11)==='9'); // Carnot refrigeration 270/(300-270)
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2352);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
 assert.equal(g.coreReleasedBankMcqCount,2250);
 assert.equal(u7.partialTestBuilderMcqCount,54);
-assert.equal(u8.partialTestBuilderMcqCount,48);
+assert.equal(u8.partialTestBuilderMcqCount,60);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.equal(u8.examReady,false);
 assert.equal(u8.cloudResultSaving,false);
-assert.equal(sup.liveMcqCount,48);
+assert.equal(sup.liveMcqCount,60);
 assert.equal(sup.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(sup.independentTeacherAlternativesHeldCount,14);
 const heldOriginal=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
