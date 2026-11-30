@@ -143,7 +143,7 @@ async function rejectionCase(browser,base,width){
   await page.locator('#arrangement').selectOption('scenario');
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreleased Unit7 shared-scenario sets cannot be invented');
   await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('36 eligible MCQ'),null,{timeout:30000});
+  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('48 eligible MCQ'),null,{timeout:30000});
   assert.equal(await page.locator('input[name="unit"][value="8"]').isDisabled(),false);
   assert.equal(await page.locator('input[name="unit"][value="8"]').isChecked(),true);
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Unit8 independent ungraded practice is available');
