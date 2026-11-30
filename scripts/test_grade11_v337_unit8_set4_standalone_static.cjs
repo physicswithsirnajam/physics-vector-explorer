@@ -64,9 +64,9 @@ const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,'Incorrect scientific calculatio
 close(1.2*8.314*300/0.028/1000,106.8942857142857);
 close(150000*(5-2)/1000,450);close(200000*(4.8-6)/1000,-240);
 close(120*5/3,200);close(5*450/300,7.5);close(5*600/300,10);close(100*300/250,120);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2352);assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(m8.liveMcqCount,48);assert.equal(m8.publicRuntimeLoader,'shared/practice-bank-unit8-v334-live.js');
-assert.equal(c8.partialTestBuilderMcqCount,48);assert.equal(c8.questionBankCount,0);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);assert.equal(g.coreReleasedBankMcqCount,2250);
+assert.equal(m8.liveMcqCount,60);assert.equal(m8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
+assert.equal(c8.partialTestBuilderMcqCount,60);assert.equal(c8.questionBankCount,0);
 assert.equal(c8.assessmentStatus,'not-published');assert.equal(c8.examReady,false);assert.equal(c8.cloudResultSaving,false);
 assert.equal(prior.questionCount,36);assert.equal(guide.questionCount,12);
 const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
@@ -78,9 +78,11 @@ const links=['portal/unit-08-learning-desk-v320.html','portal/exam-quick-access.
 for(const p of links)assert.ok(read(p).includes('unit-08-v337-topic82-83-set4-selfcheck.html'),'Missing student route '+p);
 const page=read('portal/unit-08-v337-topic82-83-set4-selfcheck.html');
 const app=read('portal/unit-08-v337-topic82-83-set4-selfcheck.js');
-for(const t of ['data-school-scored-release="false"','data-independent-study="true"','id="sc-stimulus"','id="sc-stimulus-text"','not yet included','work done BY the gas','unit-08-v337-topic82-83-set4-selfcheck.js'])assert.ok(page.includes(t),'Missing practice claim/control '+t);
+for(const t of ['data-school-scored-release="false"','data-independent-study="true"','id="sc-stimulus"','id="sc-stimulus-text"','also included','work done BY the gas','unit-08-v337-topic82-83-set4-selfcheck.js'])assert.ok(page.includes(t),'Missing practice claim/control '+t);
 for(const t of ['unit-08-v337-original-topic82-83-set4-12-ungraded.json','el.feedback.focus','stimulusSetId','solutionSteps'])assert.ok(app.includes(t),'Missing interactive safeguard '+t);
 for(const s of [page,app])for(const bad of [/localStorage/i,/sessionStorage/i,/indexedDB/i,/firebase/i,/firestore/i,/saveResult/i,/uploadResult/i,/studentUid/i,/scoreTotal/i,/innerHTML\s*=/])assert.doesNotMatch(s,bad,'Standalone self-check must not save grades or inject unsanitized strings');
-for(const p of ['build-your-physics-test.html','practice-engine/index.html','question-bank/manifest.json','portal/learning-catalog.json'])assert.ok(!read(p).includes(pub.bankId)&&!read(p).includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'No accidental central Test Builder import '+p);
-assert.match(read('student-guide.html'),/Build a Unit 8 MCQ Test · 48 provisional questions/);
+for(const p of ['build-your-physics-test.html','practice-engine/index.html'])assert.ok(!read(p).includes(pub.bankId)&&!read(p).includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Source must load only via guarded V342 adapter, not direct HTML '+p);
+assert.ok(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).sourceFiles.includes('grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'New V342 source registration missing');
+assert.ok(read('shared/practice-bank-unit8-v342-live60.js').includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Standalone Set4 must be reused by V342 guarded live adapter');
+assert.match(read('student-guide.html'),/Build a Unit 8 MCQ Test · 60 provisional questions/);
 console.log('V337 PASS: 12 new exact source-anchored standalone items; V336 keys+steps, 4-item scenario, zero scores or storage, all student links, original 50+14 still held, central 48/2352 unchanged.');
