@@ -173,9 +173,9 @@
             <div class="field"><label class="label" for="scope">Assessment coverage</label><select id="scope"><option value="all">All learning outcomes (practice)</option><option value="summative">Summative theory SLOs only</option><option value="formative">Formative learning SLOs only</option></select></div>
           </div>
           <div class="field">
-            <div class="unit-toolbar"><span class="label">Choose Units 1–8 for MCQ practice (Units 7–8 provisional)</span><div class="inline-actions"><button type="button" class="text-button" id="allUnits">Select all eight</button><button type="button" class="text-button" id="clearUnits">Clear</button></div></div>
+            <div class="unit-toolbar"><span class="label">Choose Units 1–8 for MCQ practice (Units 7–8 provisional)</span><div class="inline-actions"><button type="button" class="text-button" id="mixU7U8">Mix Units 7 + 8</button><button type="button" class="text-button" id="allUnits">Select all eight</button><button type="button" class="text-button" id="clearUnits">Clear</button></div></div>
             <div id="units" class="units" role="group" aria-label="Grade XI Physics units"></div>
-            <small class="help">Unit 7 supplies 54 provisional MCQs; Unit 8 supplies 48 independently authored provisional MCQs, both for ungraded Learn &amp; Practise only. Unit 8 is selectable for ungraded Learn &amp; Practise with 48 independently authored source-anchored MCQs. Select one or several of Units 1–8. Unit 6 provides Topics 6.1–6.7 only (560 selectable MCQs), not full-unit coverage. Default balanced selection shares MCQs between selected units. Each selected unit must contribute an eligible question.</small>
+            <small class="help">Unit 7 supplies 54 provisional MCQs; Unit 8 supplies 48 independently authored provisional MCQs, both for ungraded Learn &amp; Practise only. <strong>Use “Mix Units 7 + 8” for a balanced 20-question practice test drawing from both units.</strong> Unit 8 is selectable for ungraded Learn &amp; Practise with 48 independently authored source-anchored MCQs. Select one or several of Units 1–8. Unit 6 provides Topics 6.1–6.7 only (560 selectable MCQs), not full-unit coverage. Default balanced selection shares MCQs between selected units. Each selected unit must contribute an eligible question.</small>
           </div>
           <div class="field"><label class="label" for="slo">Specific SLO code (optional)</label><input type="text" id="slo" maxlength="40" placeholder="Example: P-11-B-05" spellcheck="false"><small class="help">Leave blank for all eligible SLOs. <strong>Unit 4 caution:</strong> the additional 560 corrected MCQs currently carry topic-level SLO candidates, NOT individually verified FBISE mappings. A specific SLO filter can include related questions from the wider topic. Scores are not certified individual-SLO mastery. <strong>Unit 6 caution:</strong> its topic-level B-33/B-34 and B-41/B-42 references are verified, but per-question SLO and cognitive mappings are NOT verified. Use All learning outcomes, no specific SLO, and Unclassified in source for this partial bank. <strong>Unit 7 caution:</strong> all 54 provisional source-matched MCQs (30 earlier + 12 V312 + 12 V318, including 4 enrichment) lack verified individual SLO/cognitive labels, and only All learning outcomes plus Unclassified can include them. Unit 7 cannot launch in Class Test mode or as a secure/scored exam.</small></div>
         </section>
@@ -226,7 +226,7 @@
         <div class="buttons" style="margin-top:12px"><a id="quickStartLink" class="primary" style="display:none;text-decoration:none" href="practice-engine/index.html">Start MCQ Practice →</a></div>
         <div id="board-note" class="micro-note"></div>
         <div id="validation" role="status" aria-live="polite"></div>
-        <div class="plan-output" id="plan-output" aria-live="polite"><h3>✓ Test plan reviewed</h3><p id="plan-description"></p><p>Select any combination of Units 1–8 in Learn &amp; Practise. Unit 7 adds 54 independent provisional MCQs and has no shared-stimulus groups; Unit 7 alone has no stimulus groups; Unit 8 offers three complete four-question scenario sets. Class Test is unavailable when Unit 7 is included.</p><div class="buttons" style="margin-top:13px"><button type="button" id="copy" class="secondary">Copy test plan</button><button type="button" id="download" class="secondary">Save plan (.json)</button></div><p id="copy-status" class="help" role="status" aria-live="polite"></p><div id="pilotLaunch" class="plan-output" style="display:block;margin-top:12px"><strong>Grade XI Single- and Mixed-Unit MCQ Practice</strong><p id="pilotAvailability">Pilot available for selected settings only.</p><a id="pilotStartLink" class="primary" style="display:none;text-decoration:none" href="practice-engine/index.html">Start My MCQ Practice →</a></div></div>
+        <div class="plan-output" id="plan-output" aria-live="polite"><h3>✓ Test plan reviewed</h3><p id="plan-description"></p><p>Select any combination of Units 1–8 in Learn &amp; Practise. Mix Units 7 + 8 for an ungraded practice test with questions from both. Unit 7 adds 54 independent provisional MCQs and has no shared-stimulus groups; Unit 7 alone has no stimulus groups; Unit 8 offers three complete four-question scenario sets. Class Test is unavailable when Unit 7 is included.</p><div class="buttons" style="margin-top:13px"><button type="button" id="copy" class="secondary">Copy test plan</button><button type="button" id="download" class="secondary">Save plan (.json)</button></div><p id="copy-status" class="help" role="status" aria-live="polite"></p><div id="pilotLaunch" class="plan-output" style="display:block;margin-top:12px"><strong>Grade XI Single- and Mixed-Unit MCQ Practice</strong><p id="pilotAvailability">Pilot available for selected settings only.</p><a id="pilotStartLink" class="primary" style="display:none;text-decoration:none" href="practice-engine/index.html">Start My MCQ Practice →</a></div></div>
       </aside>
     </div>
     <footer class="footer">Physics with Sir Najam • NBF Physics XI • Provisional MCQ Test Builder: Units 1–8 (2,352 provisional browser practice MCQs, including Unit 7's 54 and Unit 8's 48); official exam release held • Official full exam mode not yet active</footer>
@@ -429,7 +429,7 @@
       $('feedback').disabled=full || unit;
       document.querySelectorAll('input[name="cognitive"]').forEach(el=>el.disabled=full);
       document.querySelectorAll('input[name="unit"]').forEach(el=>el.disabled=full||Number(el.value)>8);
-      $('allUnits').disabled=full; $('clearUnits').disabled=full;
+      $('allUnits').disabled=full; $('mixU7U8').disabled=full; $('clearUnits').disabled=full;
       if (unit) $('scope').value='summative';
       if (full) $('scope').value='summative';
       if (!full && lastMode==='full') {
@@ -491,7 +491,19 @@
       setupUnits();
       $('builderForm').addEventListener('change',()=>{update();$('plan-output').classList.remove('visible');});
       $('slo').addEventListener('input',()=>{update();$('plan-output').classList.remove('visible');});
-      $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=8;});update();$('plan-output').classList.remove('visible');});
+      $('mixU7U8').addEventListener('click',()=>{
+         // Guaranteed ungraded two-unit study preset. Never enable Class Test,
+         // official per-item SLO certification, or school-scored result saving.
+         $('mode-practice').checked=true;lastMode='practice';
+         $('scope').value='all';$('type').value='mcq';$('quantity').value='20';
+         $('arrangement').value='grouped';$('selection').value='balanced';
+         $('difficulty').value='balanced';$('timer').value='none';$('slo').value='';
+         document.querySelectorAll('input[name="cognitive"]').forEach(el=>{el.checked=true;});
+         document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=el.value==='7'||el.value==='8';});
+         update();$('plan-output').classList.remove('visible');
+         $('availabilityPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+       });
+       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=8;});update();$('plan-output').classList.remove('visible');});
       $('clearUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>el.checked=false);update();$('plan-output').classList.remove('visible');});
       $('resetButton').addEventListener('click',()=>{
         $('builderForm').reset();lastMode='practice';$('type').value='mcq';$('scope').value='all';$('quantity').value='20';$('timer').value='none';$('slo').value='';$('arrangement').value='random';$('selection').value='balanced';$('preferUnseen').checked=true;setupUnits();update();$('plan-output').classList.remove('visible');
