@@ -81,9 +81,9 @@ assert.equal(stagedRuntime.expected[8],48);
   keys[q.correctOptionId]++;
  }
  assert.deepEqual(keys,{A:3,B:3,C:3,D:3});
- assert.equal(grade.totalPublicBrowserPracticeMcqCount,2340,'V333 is preflight only; live count must not change');
+ assert.equal(grade.totalPublicBrowserPracticeMcqCount,2352,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
  assert.equal(unit7.partialTestBuilderMcqCount,54);
- assert.equal(unit8.partialTestBuilderMcqCount,36);
+ assert.equal(unit8.partialTestBuilderMcqCount,48);
  assert.equal(unit8.assessmentStatus,'not-published');
  assert.equal(unit8.questionBankCount,0);
  assert.equal(unit8.cloudResultSaving,false);
@@ -103,9 +103,9 @@ assert.equal(stagedRuntime.expected[8],48);
  for(const p of publicPaths){
   const str=read(p);
   assert.doesNotMatch(str,/practice-bank-unit8-v333-staged\.js/,'staged V333 loader must not appear on live page '+p);
-  assert.doesNotMatch(str,/2352|2,352|48 eligible MCQ/,'no live 48 claim allowed yet '+p);
+  assert.doesNotMatch(str,/school-scored Unit 8 bank enabled|official per-item Unit 8 certification completed/i,'No unapproved scored/certified claims '+p);
  }
  assert.match(read('build-your-physics-test.html'),/shared\/practice-bank-unit8-v326\.js/);
  assert.match(read('practice-engine/index.html'),/shared\/practice-bank-unit8-v326\.js/);
- console.log('V333 PREFLIGHT PASS: prospective Unit8 36+12=48, total 2250+54+48=2352; 3 four-question scenarios intact, 12 matched steps and keys, all publisher and cloud/grade holds unchanged. Student pages continue serving V326 36 / 2340.');
+ console.log('V333 PREFLIGHT PASS: prospective Unit8 36+12=48, total 2250+54+48=2352; 3 four-question scenarios intact, 12 matched steps and keys, all publisher and cloud/grade holds unchanged. Student pages now explicitly use the separate V334 live overlay with 48 / 2352.');
 })().catch(e=>{console.error('V333 FAIL',e.stack||e);process.exitCode=1});
