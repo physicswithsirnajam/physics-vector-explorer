@@ -246,7 +246,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
  const needs=analytics?.needsEvidence?.[0];
  const target=focus||needs;
  if(!analytics?.attempts){
-  message.textContent='Practise MCQs from any published Grade XI Unit 1–5, or combine units. To build a private saved history, start with an individual Unit 1 or Unit 2 test and choose Save after submitting.';
+  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 54 ungraded Unit 7 and 48 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
   note.textContent='No saved practice results have been loaded yet.';
   link.href=fallbackBuilder;link.textContent='Build my first test ↗';return;
  }
@@ -257,7 +257,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
   link.href=targetedPracticeUrl(target.code)||fallbackBuilder;
   link.textContent=focus?'Practise suggested SLO ↗':'Collect more SLO practice ↗';
  }else{
-  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. You can practise any of Units 1–5; combined-unit results can be printed but are not saved to your account yet.';
+  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. You can practise across available Units 1–8; combined-unit results can be printed but are not saved automatically as school scores. Units 7–8 remain ungraded.';
   link.href=fallbackBuilder;link.textContent='Choose another practice test ↗';
  }
  note.textContent=hasOlder

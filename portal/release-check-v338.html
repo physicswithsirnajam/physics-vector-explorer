@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="psn-release" content="V338 source-linked Units 7–8 navigation">
+<meta name="description" content="Read-only public release-check for Physics with Sir Najam Grade XI Units 7 and 8 student access">
+<title>Portal Release Check · V338 | Physics with Sir Najam</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f0f5fb;color:#152c44}
+*{box-sizing:border-box}body{margin:0}.top{background:#102741;color:#fff;padding:19px max(18px,calc((100vw - 940px)/2));}
+.top strong{color:#dfb96f;font-size:1.08rem}.wrap{max-width:940px;margin:24px auto 45px;padding:0 18px}
+h1{font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.2}h2{font-size:1.14rem}
+.panel{background:#fff;border:1px solid #cad8e8;border-radius:12px;padding:18px 20px;margin:18px 0;line-height:1.65;overflow-wrap:anywhere}
+.note{border-left:4px solid #ba872d;background:#fff8ea;padding:13px 16px}
+a{color:#12557e;text-decoration:underline;text-underline-offset:3px}
+.item{padding:11px 0;border-bottom:1px solid #e0e8f0}.item:last-child{border-bottom:0}
+.status{font-weight:750}.yes{color:#156b43}.no{color:#af3131}.wait{color:#5b6a7b}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.link-grid a{background:#eff4fb;border-radius:8px;padding:13px;display:block;font-weight:700}
+button{background:#143d64;border:0;color:white;border-radius:8px;cursor:pointer;min-height:44px;padding:10px 16px;font:inherit;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid #c08829;outline-offset:3px}
+.top img{width:44px;height:44px;object-fit:contain;flex-shrink:0}
+.top .brand-line{display:flex;align-items:center;gap:12px}
+@media print{.panel{break-inside:avoid}}
+</style>
+<script src="../shared/sitewide-science-print-v112.js?v=112" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand-line"><img src="./assets/physics-with-sir-najam-official-logo.png" width="44" height="44" alt="Official Physics with Sir Najam logo, unaltered"><div><strong>PHYSICS WITH SIR NAJAM</strong><div>From Fundamentals to Frontiers.</div></div></div></header>
+<main class="wrap">
+<h1>Student portal release check <small>V338</small></h1>
+<p>Use this read-only checker to see whether the current website is serving the newest Unit 7–8 navigation. It makes only same-site GET requests and does not read accounts, private progress, grades or Firebase records.</p>
+<div class="panel note"><strong>What is currently available in the repository:</strong> Units 7 and 8 provisional, ungraded practice (54 and 48 central MCQs), source-linked study lessons, Unit 8 standalone Set 4 with 12 further original MCQs, and topic-level formula/numerical/answer-finder navigation. Original end-exercise solutions, full school-scored assessments and official individual SLO certifications are still held.</div>
+<section class="panel" aria-labelledby="heading-check">
+<h2 id="heading-check">Pages served by this website</h2>
+<p>Each check fetches its page with a fresh version parameter, so an old browser tab alone will not determine the result.</p>
+<div id="release-results" aria-live="polite" role="status">Checking public page revisions…</div>
+<p><button id="check-again" type="button">Check again</button></p>
+</section>
+<section class="panel">
+<h2>Open the updated resources directly</h2>
+<div class="link-grid">
+<a href="../build-your-physics-test.html?unit=7">Unit 7 · Build Your Test (ungraded)</a>
+<a href="../build-your-physics-test.html?unit=8">Unit 8 · Build Your Test (ungraded)</a>
+<a href="./exam-quick-access.html?unit=8">Exam Quick Access · Unit 8</a>
+<a href="./unit-07-learning-desk-v320.html">Unit 7 Learning Desk</a>
+<a href="./unit-08-learning-desk-v320.html">Unit 8 Learning Desk</a>
+<a href="./unit-08-v337-topic82-83-set4-selfcheck.html">Unit 8 · Standalone Set 4</a>
+<a href="./textbook-resource-finder.html?unit=8">Example &amp; numerical finder · Unit 8</a>
+<a href="./descriptive-answer-finder.html?unit=7">Answer finder · Unit 7</a>
+<a href="./slo-study-finder.html?unit=8">Formulas &amp; SLO study · Unit 8</a>
+</div>
+</section>
+<section class="panel">
+<h2>Still seeing Units 1–6?</h2>
+<p>Open these links in a new tab and refresh with <strong>Ctrl + Shift + R</strong> on Windows (or <strong>Cmd + Shift + R</strong> on Mac). If the checks above still report an older version, GitHub Pages may not be publishing the latest <code>main</code> commit. Check the repository's <strong>Settings → Pages → Build and deployment</strong> and the latest Pages deployment status. The source code being merged does not itself confirm that a public deployment has completed.</p>
+</section>
+</main>
+<script>
+'use strict';
+const checks=[
+ {name:'Build Your Test · Unit 7/8 enabled',url:'../build-your-physics-test.html',need:['Choose Units 1–8 for MCQ practice','const n=i+1,live=n<=8']},
+ {name:'Exam Quick Access · Unit 8 listed',url:'./exam-quick-access.html',need:['Unit 8 — Heat and Thermodynamics (ungraded practice)']},
+ {name:'Learning Hub · Unit 8 Set 4 linked',url:'./learning-hub.js',need:['v337-unit8-original-set4-gas-work-and-laws']},
+ {name:'Dashboard · current Unit 1–8 copy',url:'./index.html',need:['Explore Units 1–8 (Units 7–8 provisional, ungraded)']},
+ {name:'Numerical and example finder · Unit 8',url:'./textbook-resource-finder.html',need:['data-psn-finder-scope="numericals"','<option value="8">']},
+ {name:'Short/comprehensive finder · Unit 7',url:'./descriptive-answer-finder.html',need:['data-psn-finder-scope="descriptive"','<option value="7">']},
+ {name:'SLO/formula finder · Unit 8',url:'./slo-study-finder.html',need:['data-psn-finder-scope="slo"','<option value="8">']},
+ {name:'Shared finder source navigation',url:'./unit78-finder-v338.js',need:['sourceNotice','datasets']}
+];
+async function runChecks(){
+ const wrap=document.getElementById('release-results');wrap.replaceChildren();
+ await Promise.all(checks.map(async check=>{
+  const row=document.createElement('div');row.className='item';
+  const name=document.createElement('strong');name.textContent=check.name+' · ';
+  const status=document.createElement('span');status.className='status wait';status.textContent='Checking…';
+  row.append(name,status);wrap.append(row);
+  try{
+   const url=new URL(check.url,location.href);
+   url.searchParams.set('psn-release','v338');
+   const response=await fetch(url,{cache:'no-store',credentials:'omit'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const text=await response.text();
+   const upToDate=check.need.every(t=>text.includes(t));
+   status.textContent=upToDate?'Latest source detected':'Older source detected — refresh or check Pages deployment';
+   status.className=upToDate?'status yes':'status no';
+  }catch(e){status.textContent='Could not verify ('+(e?.message||'request failed')+')';status.className='status no';}
+ }));
+}
+document.getElementById('check-again').addEventListener('click',runChecks);
+runChecks();
+</script>
+</body></html>

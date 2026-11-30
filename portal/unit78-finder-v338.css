@@ -1,0 +1,11 @@
+/* V338 — strictly supplemental, source-labelled Units 7–8 finder shortcuts */
+.unit78-discovery{box-sizing:border-box;margin:18px 0 22px;padding:18px 20px;border:1px solid #c8d6e5;border-left:5px solid #bb8734;border-radius:12px;background:#f5f8fc;color:#14314f}
+.unit78-discovery[hidden]{display:none!important}
+.unit78-discovery h2{font-size:clamp(1.08rem,2vw,1.33rem);line-height:1.38;margin:0 0 10px;color:#0e2e4e}
+.unit78-discovery p{line-height:1.6;margin:8px 0}
+.unit78-links{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:9px}
+.unit78-links li{padding:11px 13px;border:1px solid #d5dfed;background:#fff;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.unit78-links a,.unit78-original-status{font-weight:700;color:#12517b;text-decoration:underline;text-underline-offset:3px}
+.unit78-links a:focus-visible,.unit78-original-status:focus-visible{outline:3px solid #bd8738;outline-offset:4px;border-radius:3px}
+.unit78-warning{font-size:.89rem;color:#475569}
+@media(max-width:420px){.unit78-discovery{padding:14px}.unit78-links{grid-template-columns:1fr}}

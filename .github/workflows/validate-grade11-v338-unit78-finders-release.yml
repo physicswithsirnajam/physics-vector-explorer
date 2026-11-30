@@ -1,0 +1,66 @@
+name: Grade XI V338 Units7-8 Finder Navigation & Live Release Verification
+on:
+  pull_request:
+    paths:
+      - "portal/textbook-resource-finder.html"
+      - "portal/descriptive-answer-finder.html"
+      - "portal/slo-study-finder.html"
+      - "portal/unit78-finder-v338.js"
+      - "portal/unit78-finder-v338.css"
+      - "portal/release-check-v338.html"
+      - ".nojekyll"
+      - "portal/index.html"
+      - "portal/learning-hub.js"
+      - "scripts/test_grade11_v338_unit78_finder_and_release_static.cjs"
+      - "scripts/test_grade11_v338_unit78_finder_release_browser.cjs"
+      - "quality/unit78/unit78-v338-student-navigation-and-pages-release-audit.md"
+      - ".github/workflows/validate-grade11-v338-unit78-finders-release.yml"
+  push:
+    branches: [main]
+    paths:
+      - "portal/unit78-finder-v338.js"
+      - "portal/release-check-v338.html"
+      - ".nojekyll"
+      - "portal/textbook-resource-finder.html"
+      - "portal/descriptive-answer-finder.html"
+      - "portal/slo-study-finder.html"
+      - "scripts/test_grade11_v338_unit78_finder_and_release_static.cjs"
+      - "scripts/test_grade11_v338_unit78_finder_release_browser.cjs"
+      - ".github/workflows/validate-grade11-v338-unit78-finders-release.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  current-eight-unit-access-and-held-exercise-safety:
+    name: current-eight-unit-access-and-held-exercise-safety
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax and source anchors — retain original 28/64/48 indexes and 50+14 holds
+        run: |
+          node --check portal/unit78-finder-v338.js
+          node --check portal/learning-hub.js
+          node --check scripts/test_grade11_v338_unit78_finder_and_release_static.cjs
+          node --check scripts/test_grade11_v338_unit78_finder_release_browser.cjs
+          node scripts/test_grade11_v338_unit78_finder_and_release_static.cjs
+          node scripts/test_grade11_v337_unit8_set4_standalone_static.cjs
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Browser — new Unit7/8 finder paths, eight served source checks and previous source-finder regressions
+        run: |
+          node scripts/test_grade11_v338_unit78_finder_release_browser.cjs
+          node scripts/test_grade11_textbook_finder_v103.cjs
+          node scripts/test_grade11_descriptive_finder_v104.cjs
+          node scripts/test_grade11_slo_study_finder_v106.cjs
+          node scripts/test_grade11_exam_quick_access_v101a.cjs
+          node scripts/test_grade11_learning_hub_compact_v96b.cjs
