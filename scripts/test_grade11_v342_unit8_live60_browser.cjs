@@ -51,7 +51,7 @@ const ensureReady=async page=>{
     });
     assert.deepEqual(result,{id:'PSN-XI-U08-V342-LIVE-60-ORIGINAL-PROVISIONAL-UNSCORED',
      count:60,unique:60,set3:12,set4:12,scenario:16,groups:4,keys:12,score:false,cloud:false,secure:false});
-    assert.ok(await page.locator('#pilotStartLink').isVisible());
+    assert.ok(await page.locator('#quickStartLink').isVisible(),'Student-facing primary test link must be visible');
     const builderOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     assert.ok(builderOverflow<=4,'Builder overflow '+width);
     await page.goto(base+'practice-engine/index.html?unit=8&count=16&scope=all&arrangement=scenario&feedback=end&timer=0',{waitUntil:'domcontentloaded'});
