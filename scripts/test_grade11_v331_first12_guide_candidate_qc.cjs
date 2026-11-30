@@ -90,7 +90,7 @@ const nav=read('shared/navigation.js'),hub=read('portal/learning-hub.js'),quick=
 assert.ok(builder.includes('live=n<=8')&&builder.includes('Number(el.value)>8'));
 assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
 assert.ok(engine.includes('practice-bank-unit8-v326.js'));
-assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===48'));
+assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===60'));
 assert.ok(hub.includes('u.unit===8&&u.practicePreviewStatus'));
 assert.ok(quick.includes('<option value="8">Unit 8'));
 for(const page of [builder,engine,nav,hub,quick,read('student-guide.html')])
