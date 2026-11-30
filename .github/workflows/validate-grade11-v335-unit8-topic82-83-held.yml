@@ -1,0 +1,41 @@
+name: Grade XI V335 Unit8 Topics8.2-8.3 Twelve Keyless Held Source Candidates
+
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v335-topic82-83-twelve-original-keyless-teacher-candidates.json"
+      - "quality/unit08/unit08-v335-topic82-83-source-science-hold-audit.md"
+      - "scripts/test_grade11_v335_unit08_topic82_83_held_keyless.cjs"
+      - ".github/workflows/validate-grade11-v335-unit8-topic82-83-held.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v335-topic82-83-twelve-original-keyless-teacher-candidates.json"
+      - "scripts/test_grade11_v335_unit08_topic82_83_held_keyless.cjs"
+      - ".github/workflows/validate-grade11-v335-unit8-topic82-83-held.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  original-source-keyless-holds-and-stable-public-bank:
+    name: original-source-keyless-holds-and-stable-public-bank
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax and original source/keyless candidate safeguards
+        run: |
+          node --check scripts/test_grade11_v335_unit08_topic82_83_held_keyless.cjs
+          node scripts/test_grade11_v335_unit08_topic82_83_held_keyless.cjs
+      - name: Keep V334 public browser totals, V319 merge gate and science held
+        run: |
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
