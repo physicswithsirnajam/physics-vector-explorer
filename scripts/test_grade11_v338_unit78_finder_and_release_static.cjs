@@ -11,6 +11,8 @@ const finders=[
  ['portal/slo-study-finder.html','slo','verified-slo-study-index-v106.json',48]
 ];
 const common=read('portal/unit78-finder-v338.js'),css=read('portal/unit78-finder-v338.css');
+assert.ok(fs.existsSync(path.join(root,'.nojekyll')),'GitHub Pages static publishing must bypass Jekyll: otherwise Unit8 teacher-review Markdown containing TeX braces fails the Pages build');
+assert.equal(fs.readFileSync(path.join(root,'.nojekyll'),'utf8'),'','The .nojekyll marker should be an empty file at publishing root');
 assert.ok(common.includes('unit78-discovery')&&common.includes('datasets')&&common.includes('sourceNotice'));
 assert.match(common,/NOT a verified original textbook end-exercise answer/);
 assert.ok(!/localStorage|sessionStorage|indexedDB|initializeApp|firebaseConfig|uploadResult|sendBeacon|innerHTML\s*=/.test(common));
