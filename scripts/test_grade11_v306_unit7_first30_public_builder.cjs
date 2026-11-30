@@ -73,7 +73,7 @@ async function main(){
  assert.ok(builder.includes("Number(el.value)>8"));
  assert.ok(builder.includes("Unit 7 supplies 54 provisional MCQs"));
  assert.ok(engine.includes("/^[1-8]$/.test(params.get('unit'))"));
- assert.ok(engine.includes("if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"));
+ assert.ok(engine.includes("if(!cfg.units.some(u=>u===7||u===8))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));
  assert.ok(uploader.includes('if(v306ContainsUnit7){updateButton();return;}'));
  assert.ok(engine.includes('unit7SloAuditNote'));
