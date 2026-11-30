@@ -88,10 +88,10 @@ async function runPage(browser,base,width,kind){
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
    assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*54 provisional MCQs/);
-   assert.match(await page.locator('[data-unit="8"]').innerText(),/10 topic lessons.*36 provisional MCQs/);
+   assert.match(await page.locator('[data-unit="8"]').innerText(),/10 topic lessons.*48 provisional MCQs/);
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),1);
-   assert.equal(await page.locator('#question-total').innerText(),'2340');
+   assert.equal(await page.locator('#question-total').innerText(),'2352');
   }else{
    const unit=kind==='builder7'?7:8;
    assert.equal((await page.goto(base+'build-your-physics-test.html?unit='+unit,{waitUntil:'domcontentloaded'})).status(),200);
@@ -109,7 +109,7 @@ async function runPage(browser,base,width,kind){
    }else{
     assert.equal(await c7.isChecked(),false);
     assert.equal(await page.locator('#units input[name="unit"]:checked').count(),1);
-    assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/2,340 provisional MCQs/);
+    assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/2,352 provisional MCQs/);
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true);
     assert.match(await page.locator('#pilotStartLink').getAttribute('href'),/unit=8/,'Unit8 independent browser-only practice must be a real engine URL');
@@ -127,7 +127,7 @@ async function runPage(browser,base,width,kind){
   const results=[];
   for(const [width,entry] of [[1280,'sidebar'],[390,'sidebar'],[390,'guide'],[1280,'builder7'],[390,'builder8']])
    results.push(await runPage(browser,base,width,entry));
-  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6,7,8],liveMcqs:2340,unit7PilotMcqs:54,unit8BankStatus:'36-INDEPENDENT-UNGRADED-PRACTICE-ORIGINAL-EXERCISES-HELD',teacherApproval:'PENDING',results},null,2)+'\n');
+  fs.writeFileSync(path.join(outDir,'evidence.json'),JSON.stringify({version:'V236',unit7PublicUnscoredLessons:3,unit8PublicUnscoredLessons:10,liveMcqUnits:[1,2,3,4,5,6,7,8],liveMcqs:2352,unit7PilotMcqs:54,unit8BankStatus:'48-INDEPENDENT-UNGRADED-PRACTICE-ORIGINAL-EXERCISES-HELD',teacherApproval:'PENDING',results},null,2)+'\n');
   console.log('V236 PASS: Unit7/8 discoverable from left nav, Student Guide and Test Builder; 54 Unit7 provisional browser practice MCQs unlocked; Unit8 exam bank withheld.');
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 })().catch(e=>{console.error('V236 FAILED:',e.stack||e);process.exitCode=1;try{server.close()}catch{}});
