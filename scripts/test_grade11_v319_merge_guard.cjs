@@ -49,7 +49,10 @@ assert.equal(c7.assessmentStatus,'not-published');
 assert.equal(c8.questionBankCount,0,'No fabricated Unit 8 student bank');
 const u8=supp.find(x=>x.unit===8);
 assert.ok(u8,'Unit8 must have a separate provisional self-practice inventory');
-assert.equal(u8.liveMcqCount,36);
+assert.equal(u8.liveMcqCount,48);
+assert.equal(u8.underlyingV326OriginalCount,36);
+assert.equal(u8.additionalV332GuideTopicCount,12);
+assert.equal(u8.runtimeIntegration,'v334-live-overlay-preserves-v326-36-and-reuses-v332-12-for-public-ungraded-practice');
 assert.equal(c8.partialTestBuilderMcqCount,u8.liveMcqCount,'Unit8 catalogue and manifest practice count disagree');
 assert.equal(c8.assessmentStatus,'not-published','school-scored Unit8 originals remain held');
 assert.equal(c8.examReady,false);
@@ -70,6 +73,18 @@ assert.equal(u8bank.heldTeacherAlternativeCount,14);
 assert.equal(u8bank.schoolScoredEligible,false);
 assert.equal(u8bank.studentScoreCloudSave,false);
 assert.equal(u8bank.officialFbisePerItemSloCertified,false);
+const u8guide=json('question-bank/grade-11/unit-08-v332-original-guide-set3-12-ungraded.json');
+assert.equal(u8guide.questionCount,12);
+assert.equal(u8guide.testBuilderEligible,false,'source standalone Set3 remains ungraded-only; V334 uses an explicit adapter');
+assert.equal(u8guide.schoolScoredEligible,false);
+assert.equal(u8guide.studentAccountOrCloudResultSaving,false);
+assert.equal(u8guide.originalNbfHeldExerciseCount,50);
+assert.equal(u8guide.priorTeacherAlternativesHeldCount,14);
+assert.equal(new Set([...u8bank.questions,...u8guide.questions].map(q=>q.id)).size,48,'central 48 must be 36 + 12 distinct original IDs');
+assert.ok(u8guide.questions.every(q=>q.officialIndividualSloCertified===false&&q.cognitiveCertified===false&&
+  q.qualifiedIndependentTeacherCertified===false&&q.originalTextbookExercise===false&&
+  q.originalGuidebookExercise===false&&q.solutionSteps?.length===2),'No publisher-original, certification or missing worked solution');
+assert.ok(u8.sourceFiles.includes('grade-11/unit-08-v332-original-guide-set3-12-ungraded.json'),'V334 must explicitly register both source files');
 assert.equal(u8bank.questions.filter(q=>q.stimulusSetId).length,12);
 assert.equal(new Set(u8bank.questions.filter(q=>q.stimulusSetId).map(q=>q.stimulusSetId)).size,3);
 assert.ok(u8bank.questions.every(q=>q.schoolScoredEligible===false&&q.studentScoreCloudSave===false&&
@@ -91,11 +106,11 @@ assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
 assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
-assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded Unit 7 MCQs (4 enrichment), plus 36 independent provisional Unit 8 MCQs'),
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded Unit 7 MCQs (4 enrichment), plus 48 independent provisional Unit 8 MCQs'),
  'Student guide source inventory summary must match the current Unit7 count');
 assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
  'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
-assert.ok(guide.includes('String(total+90)'),'Student guide JS aggregate must match 54 Unit7 + 36 Unit8 provisional counts');
+assert.ok(guide.includes('String(total+102)'),'Student guide JS aggregate must match 54 Unit7 + 48 Unit8 provisional counts');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
 assert.ok(nav.includes('partialTestBuilderMcqCount==='+expectedUnit),
@@ -115,11 +130,15 @@ assert.ok(sync.includes('if(v306ContainsUnit7){updateButton();return;}')&&
 assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"),
  'Units 7–8 Class Test must remain blocked');
 assert.ok(builder.includes("Number(el.value)>8"),'Units 7 and 8 browser practice must be selectable');
-assert.ok(builder.includes('practice-bank-unit8-v326.js')&&engine.includes('practice-bank-unit8-v326.js'),'Unit8 runtime not loaded in builder and engine');
+assert.ok(builder.includes('practice-bank-unit8-v326.js')&&engine.includes('practice-bank-unit8-v326.js'),'Original Unit8 36 runtime must remain');
+assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-v334-live.js');
+assert.ok(builder.includes('practice-bank-unit8-v334-live.js')&&engine.includes('practice-bank-unit8-v334-live.js'),'V334 48-question browser-only overlay must be loaded in both entry points');
+assert.ok(builder.indexOf('practice-bank-unit8-v326.js')<builder.indexOf('practice-bank-unit8-v334-live.js')&&
+ engine.indexOf('practice-bank-unit8-v326.js')<engine.indexOf('practice-bank-unit8-v334-live.js'),'V334 overlay must follow original V326 adapter');
 assert.ok(sync.includes("if(v326ContainsUnit8){updateButton();return;}")&&
    sync.includes("if(v326ContainsUnit8)return;"),'No Unit8 cloud grade writes or auth init');
-assert.ok(guide.includes('Unit 8 offers 36 original provisional MCQs'),'Guide has stale Unit8 release message');
-assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===36'),'Unit8 Build Your Test missing from unit drawer');
+assert.ok(guide.includes('Unit 8 offers 48 original provisional MCQs'),'Guide has stale Unit8 release message');
+assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===48'),'Unit8 Build Your Test missing from unit drawer');
 const receipt=json('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json');
 const sources=json('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json');
 assert.equal(sources.status,'STAGED-NOT-PUBLISHED','Original V318 source remains unchanged');

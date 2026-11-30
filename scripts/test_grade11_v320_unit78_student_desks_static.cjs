@@ -15,7 +15,7 @@ const hub=read('portal/learning-hub.js'),nav=read('shared/navigation.js');
 const directory=read('portal/textbook-exercise-status-v216.html');
 const css=read('portal/unit78-learning-desk-v320.css');
 const core=manifest.grades.find(g=>g.grade===11);
-assert.equal(core.totalPublicBrowserPracticeMcqCount,2340);
+assert.equal(core.totalPublicBrowserPracticeMcqCount,2352);
 assert.equal(core.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(u7.ungradedEnrichmentMcqCount,4);
@@ -26,7 +26,7 @@ assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.equal(u8.simulationCount,4);
 assert.equal(u7.simulationCount,2);
-assert.equal(catalogue.catalogVersion,'pilot-v326-unit8-36-independent-provisional-browser-practice-preserve-50-14-held');
+assert.equal(catalogue.catalogVersion,'pilot-v334-unit8-48-independent-provisional-browser-practice-preserve-50-14-held');
 assert.deepEqual([u7.landingHref,u8.landingHref],['./unit-07-learning-desk-v320.html','./unit-08-learning-desk-v320.html']);
 assert.equal(u7.status,'planned');assert.equal(u8.status,'planned');
 assert.deepEqual(u7.resourceIds,[]);assert.deepEqual(u8.resourceIds,[]);
@@ -77,7 +77,7 @@ assert.match(page7,/same applied load/);
 assert.ok(page7.includes('href="../build-your-physics-test.html?unit=7"'));
 assert.ok(page8.includes('build-your-physics-test.html?unit=8'),'Independent ungraded Unit8 practice must be accessible; original NBF exercises remain held');
 assert.match(page8,/original end-of-unit exercise answers/);
-assert.match(page8,/36 ungraded Unit 8 Test Builder MCQs/i);
+assert.match(page8,/48 ungraded Unit 8 Test Builder MCQs/i);
 const pairs=[
  ['81','unit-08-topic81-thermal-equilibrium-v225.html'],
  ['82','unit-08-topic82-kinetic-gases-work-v226.html'],
@@ -95,7 +95,7 @@ for(const [number,file] of pairs){
 }
 assert.equal((page8.match(/class="topic-card"/g)||[]).length,10);
 assert.ok(hub.includes("id:'v320-unit7-provisional-practice'"),'Unit7 MCQs not indexed in learning-hub practice list');
-assert.match(hub,/Unit 8 has 36 independently authored provisional ungraded MCQs/);
+assert.match(hub,/Unit 8 has 48 independently authored provisional ungraded MCQs/);
 assert.match(hub,/u\.unit===7&&u\.practicePreviewStatus==='public-provisional'&&bankCount===54/);
 assert.match(nav,/unit\.landingHref\|\|unit\.learningPreviewHref/);
 assert.match(quick,/54 original-source|54 source-linked/);

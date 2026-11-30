@@ -100,7 +100,7 @@ async function verifyBrowser(){
   assert.equal(await page.locator('#psn-global-nav').count(),1);
   assert.equal(await page.locator('.hero .brand img').evaluate(img=>img.complete&&img.naturalWidth>0),true,'unchanged official logo must load');
   assert.equal(await page.locator('.unit .count').allTextContents().then(x=>x.join('|')),
-   '275 MCQs|206 MCQs|220 MCQs|640 MCQs|349 MCQs|560 provisional MCQs|3 unscored lessons · '+expectedUnit7+' provisional MCQs|10 topic lessons · 36 provisional MCQs · 3 scenarios',
+   '275 MCQs|206 MCQs|220 MCQs|640 MCQs|349 MCQs|560 provisional MCQs|3 unscored lessons · '+expectedUnit7+' provisional MCQs|10 topic lessons · 48 provisional MCQs · 3 scenarios',
    'Keep all eight learning desks and their correct live/study-only counts');
   await page.screenshot({path:path.join(qa,'01-student-guide-desktop.png'),fullPage:true});
   const expectedLinks=[

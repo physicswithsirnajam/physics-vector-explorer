@@ -1,0 +1,66 @@
+name: Grade XI V334 Unit8 48 Source-Reviewed MCQs — Public Ungraded Activation
+on:
+  pull_request:
+    paths:
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "shared/practice-bank-unit8-v334-live.js"
+      - "shared/practice-bank-unit8-v326.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "student-guide.html"
+      - "portal/exam-quick-access.html"
+      - "portal/unit-08-learning-desk-v320.html"
+      - "portal/unit-08-v332-guide-set3-selfcheck.html"
+      - "portal/learning-hub.js"
+      - "shared/navigation.js"
+      - "scripts/test_grade11_v334_live48_static.cjs"
+      - "scripts/test_grade11_v334_live48_browser.cjs"
+      - "quality/unit08/unit08-v334-live48-source-academic-safety-audit.md"
+      - ".github/workflows/validate-grade11-v334-live48-ungraded.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "shared/practice-bank-unit8-v334-live.js"
+      - "scripts/test_grade11_v334_live48_static.cjs"
+      - "scripts/test_grade11_v334_live48_browser.cjs"
+      - ".github/workflows/validate-grade11-v334-live48-ungraded.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  central-48-academic-source-and-browser:
+    name: central-48-academic-source-and-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax, immutable sources, exact count and school-score hold checks
+        run: |
+          node --check shared/practice-bank-unit8-v334-live.js
+          node --check scripts/test_grade11_v334_live48_static.cjs
+          node --check scripts/test_grade11_v334_live48_browser.cjs
+          node --check portal/learning-hub.js
+          node --check shared/navigation.js
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v333_central48_overlay_preflight.cjs
+          node scripts/test_grade11_v332_guide_set3_static.cjs
+          node scripts/test_grade11_v326_unit08_36_practice_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install real Chromium for full eight-unit student journey
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Browser — central 48, mobile 320/390, scenario, original Set3, navigation and no cloud grades
+        run: |
+          node scripts/test_grade11_v334_live48_browser.cjs
+          node scripts/test_grade11_v326_unit08_36_browser.cjs
+          node scripts/test_grade11_v327_navigation8_browser.cjs
+          node scripts/test_grade11_v332_guide_set3_browser.cjs

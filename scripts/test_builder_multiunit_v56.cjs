@@ -100,7 +100,7 @@ async function actualBrowser(){
 
   await page.goto(base+'build-your-physics-test.html',{waitUntil:'networkidle'});
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2340 eligible MCQ'));
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2352 eligible MCQ'));
   assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
   await page.locator('input[name="unit"][value="6"]').uncheck();
   await page.locator('input[name="unit"][value="7"]').uncheck();

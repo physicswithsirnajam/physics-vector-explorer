@@ -90,8 +90,8 @@ function checks(){
  assert.ok(Math.abs(0.5*200*0.10**2-1)<1e-12);
  const g=manifest.grades.find(x=>x.grade===11),u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
  assert.equal(g.coreReleasedBankMcqCount,2250);
- assert.equal(g.totalPublicBrowserPracticeMcqCount,2340);
- assert.equal(manifest.bankVersion,'v326-core2250-plus-unit7-54-plus-unit8-36-browser-ungraded-total2340');
+ assert.equal(g.totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(manifest.bankVersion,'v334-core2250-plus-unit7-54-plus-unit8-48-browser-ungraded-total2352');
  assert.equal(u7.liveMcqCount,54);
  assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
  assert.equal(u7.originalNbfEndExerciseStillHeld,34);
@@ -107,11 +107,11 @@ function checks(){
  assert.equal(c7.examReady,false);
  assert.equal(c7.cloudResultSaving,false);
  assert.equal(c8.questionBankCount,0);
- assert.match(catalog.accessNote,/2,340/);
- assert.match(builder,/2,340/);
+ assert.match(catalog.accessNote,/2,352/);
+ assert.match(builder,/2,352/);
  assert.match(builder,/all 54 provisional source-matched MCQs/);
- assert.match(guide,/question-total">2340/);
- assert.match(guide,/String\(total\+90\)/); // U7 54 + U8 36 ungraded in public guide
+ assert.match(guide,/question-total">2352/);
+ assert.match(guide,/String\(total\+102\)/); // U7 54 + U8 48 ungraded in public guide
  assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(framework,/54 original-source/);
  assert.match(framework,/same fixed applied load/i);

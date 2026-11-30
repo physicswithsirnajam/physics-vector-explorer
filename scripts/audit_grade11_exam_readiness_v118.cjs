@@ -91,7 +91,7 @@ function pageNavigationAudit(catalog,active){
  }
  assert.ok(quick.includes('Full Unit 6 course')||quick.includes('Seven-topic provisional preview'));
  const provisional=load('portal/learning-catalog.json').grades.find(g=>g.grade===11).units.filter(u=>u.unit===7||u.unit===8);
-  assert.deepEqual(provisional.map(u=>[u.unit,u.partialTestBuilderMcqCount,u.questionBankCount,u.assessmentStatus,u.cloudResultSaving]),[[7,54,0,'not-published',false],[8,36,0,'not-published',false]]);
+  assert.deepEqual(provisional.map(u=>[u.unit,u.partialTestBuilderMcqCount,u.questionBankCount,u.assessmentStatus,u.cloudResultSaving]),[[7,54,0,'not-published',false],[8,48,0,'not-published',false]]);
   for(const u of provisional){
    const segment=quick.split('<details class="unit" data-unit="'+u.unit+'"')[1]?.split('</details>')[0]||'';
    assert.ok(segment.includes('provisional')&&segment.includes('ungraded')&&segment.includes('build-your-physics-test.html?unit='+u.unit),'Unit '+u.unit+' provisional self-practice only');

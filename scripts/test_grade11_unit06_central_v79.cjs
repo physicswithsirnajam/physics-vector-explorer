@@ -180,7 +180,7 @@ async function verifyBrowser(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'No falsely certified item-level SLOs');
   await page.locator('#scope').selectOption('all');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2340 eligible MCQ'));
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2352 eligible MCQ'));
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);
   await page.setViewportSize({width:390,height:844});

@@ -45,7 +45,7 @@ async function main(){
  const units=manifest.grades.find(g=>g.grade===11).units;
  assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
  assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
- assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2340);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2352);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,2);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,54);
@@ -62,7 +62,7 @@ async function main(){
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
- assert.ok(catalog.accessNote.includes('2,340 provisional browser practice questions total'));
+ assert.ok(catalog.accessNote.includes('2,352 provisional browser practice questions total'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8]'));
