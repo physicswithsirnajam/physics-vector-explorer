@@ -1,0 +1,35 @@
+name: Grade XI V341 Unit8 Staged 60 Original Ungraded MCQs
+on:
+  pull_request:
+    paths:
+      - "shared/practice-bank-unit8-v341-staged60.js"
+      - "scripts/test_grade11_v341_unit8_staged60_static.cjs"
+      - "quality/unit08/unit08-v341-staged60-original-ungraded-audit.md"
+      - ".github/workflows/validate-grade11-v341-unit8-staged60.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/practice-bank-unit8-v341-staged60.js"
+      - "scripts/test_grade11_v341_unit8_staged60_static.cjs"
+      - ".github/workflows/validate-grade11-v341-unit8-staged60.yml"
+permissions:
+  contents: read
+jobs:
+  original60-preview-not-live-or-scored:
+    name: original60-preview-not-live-or-scored
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: V341 source provenance, exact 60 preview, intact 4 scenarios, held 50+14, live 48
+        run: |
+          node --check shared/practice-bank-unit8-v341-staged60.js
+          node --check scripts/test_grade11_v341_unit8_staged60_static.cjs
+          node scripts/test_grade11_v341_unit8_staged60_static.cjs
+          node scripts/test_grade11_v337_unit8_set4_standalone_static.cjs
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v339_unit78_mixed_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
