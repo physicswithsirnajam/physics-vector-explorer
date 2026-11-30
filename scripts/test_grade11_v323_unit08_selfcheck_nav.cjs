@@ -32,7 +32,7 @@ assert.match(nav,/if\(unit\.unit===8&&studyOnly\)\{[\s\S]*?id:'v323-u08-twelve-o
 assert.match(nav,/const \[stage,subgroup\]=learningStage\(record\)/);
 assert.match(nav,/if\(cat==='PRACTISE'\|\|\/mcq\|practice\|test/);
 assert.match(nav,/if\(unit\.unit<=6\|\|\(unit\.unit===7&&preview&&unit\.partialTestBuilderMcqCount===54\)\)/);
-assert.match(nav,/unit\.unit===8&&preview&&unit\.partialTestBuilderMcqCount===36/); // separately original ungraded; scored publisher bank still held
+assert.match(nav,/unit\.unit===8&&preview&&unit\.partialTestBuilderMcqCount===48/); // separately original ungraded; scored publisher bank still held
 assert.match(nav,/const href=safeHref\(record\.href,portalBase\)/);
 assert.match(nav,/if\(studyOnly\)for\(const t of unit\.additionalLearningPreviews\)/);
 assert.match(read('portal/unit-08-learning-desk-v320.html'),/unit-08-v322-independent-selfcheck\.html/);
