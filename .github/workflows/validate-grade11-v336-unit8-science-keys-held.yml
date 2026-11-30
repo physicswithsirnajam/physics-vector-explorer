@@ -1,0 +1,40 @@
+name: Grade XI V336 Unit8 Topics8.2-8.3 Held Keyed Science and Worked-Solution QC
+
+on:
+  pull_request:
+    paths:
+      - "quality/unit08/unit08-v335-topic82-83-twelve-original-keyless-teacher-candidates.json"
+      - "quality/unit08/unit08-v336-topic82-83-keyed-science-solutions-review-held.json"
+      - "quality/unit08/unit08-v336-topic82-83-science-key-solution-hold-audit.md"
+      - "scripts/test_grade11_v336_unit8_topic82_83_science_solutions_hold.cjs"
+      - ".github/workflows/validate-grade11-v336-unit8-science-keys-held.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/unit08/unit08-v336-topic82-83-keyed-science-solutions-review-held.json"
+      - "scripts/test_grade11_v336_unit8_topic82_83_science_solutions_hold.cjs"
+      - ".github/workflows/validate-grade11-v336-unit8-science-keys-held.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  held-science-keys-and-unchanged-practice:
+    name: held-science-keys-and-unchanged-practice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate structure, science, calculations and teacher holds
+        run: |
+          node --check scripts/test_grade11_v336_unit8_topic82_83_science_solutions_hold.cjs
+          node scripts/test_grade11_v336_unit8_topic82_83_science_solutions_hold.cjs
+          node scripts/test_grade11_v335_unit08_topic82_83_held_keyless.cjs
+      - name: Check untouched V334 live bank and protected V319 merge gate
+        run: |
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
