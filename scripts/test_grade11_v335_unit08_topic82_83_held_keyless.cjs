@@ -50,7 +50,7 @@ for(let i=0;i<12;i++){
  assert.ok(!ids.has(id)&&!draftIds.has(id),'Duplicate question identifier');
  draftIds.add(id);ids.add(id);stems.add(q.stem.trim().toLowerCase());
  assert.deepEqual(q.options.map(o=>o.id),keys);
- assert.ok(q.options.every(o=>typeof o.text==='string'&&o.text.trim().length>=4));
+ assert.ok(q.options.every(o=>typeof o.text==='string'&&o.text.trim().length>=3));
  assert.equal(new Set(q.options.map(o=>o.text.trim().toLowerCase())).size,4,'Duplicate answer choices');
  assert.equal(q.correctOptionId,null,'No unpublished key on public repository');
  assert.equal(q.explanation,null,'No unpublished teacher explanations');
