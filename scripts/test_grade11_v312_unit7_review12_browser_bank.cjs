@@ -87,7 +87,7 @@ async function run(){
  assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
  for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);assert.match(page,/practice-bank-unit7-v318\.js\?v=318/);}
  assert.match(builder,/2,352/);assert.match(guide,/question-total">2352/);
- assert.match(guide,/String\(total\+90\)/);assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
+ assert.match(guide,/String\(total\+102\)/);assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(engine,/figure714TeachingCaution/);
  assert.match(engine,/unit7SloAuditNote/);
  assert.match(af,/P-11-B-22/);assert.match(af,/P-11-B-28/);assert.match(af,/50% MCQ marks and 50% descriptive marks/);
