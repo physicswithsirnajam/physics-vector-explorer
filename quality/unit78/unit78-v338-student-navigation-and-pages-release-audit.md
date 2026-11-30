@@ -8,6 +8,24 @@ Repository source on `main` immediately after V337 merge already contains `const
 
 Three *other* original source finders were genuinely still restricted to six-unit dropdowns. That is fixed here, but without mislabelling non-approved individual exercises as approved.
 
+## Confirmed root cause of public-site staleness — deployment was failing
+
+After the user reported that the merged Unit7/8 features were still unavailable, the GitHub `pages build and deployment` run **46358793575**, triggered on main at **2026-11-30 05:19 UTC**, was inspected. Its **Build with Jekyll** job failed, and the **deploy job was skipped**. Earlier main runs **46356473536**, **46355812067** and **46355236980** failed the same way.
+
+The decisive Jekyll log shows:
+
+```
+Liquid Exception: Liquid syntax error (line 52):
+Variable '{{\\rm COP}' was not properly terminated ...
+in quality/unit08/unit08-v286-two-p0-work-cop-source-vs-candidates-teacher-guide.md
+```
+
+This is **Jekyll/Liquid interpreting mathematical TeX braces in teacher-review Markdown**, not a broken scientific calculation, missing Unit8 browser questions or an account permission error.
+
+**Fix:** V338 adds an **empty `.nojekyll` at the GitHub Pages publishing root (`main:/`)**, preserving mathematical QA records and serving this existing static HTML/CSS/JS/JSON site without Jekyll transformations. GitHub documents this as the supported way to disable Jekyll for a site publishing directly from a branch. No teacher-review wording needs to be altered. The V338 static CI now refuses to pass if the publishing-root marker is missing.
+
+**Acceptance condition:** after V338 is merged and the new main Pages run is triggered, GitHub's `pages build and deployment` must show **success** (not only the code/academic PR checks). Then open `portal/release-check-v338.html` and verify all eight served-file fingerprints. Do not claim the live site was fixed from the marker's presence alone.
+
 ## What's now accessible — without claiming textbook-exercise certification
 
 - Build Your Test (merged V334): **Unit 7 = 54 provisional ungraded MCQs; Unit 8 = 48 provisional ungraded MCQs**. Original Unit 8 50 NBF exercises and 14 independently authored alternatives remain held. The separate **Set 4** adds 12 standalone original ungraded questions, **not** 12 more to the central Test Builder.
