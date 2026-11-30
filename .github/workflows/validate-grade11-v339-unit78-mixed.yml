@@ -1,0 +1,55 @@
+name: Grade XI V339 Unit7+8 Combined Ungraded Builder and Practice Engine
+on:
+  pull_request:
+    paths:
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "scripts/test_grade11_v339_unit78_mixed_static.cjs"
+      - "scripts/test_grade11_v339_unit78_mixed_browser.cjs"
+      - "quality/unit78/unit78-v339-mixed-unit7-unit8-mcq-selection-audit.md"
+      - ".github/workflows/validate-grade11-v339-unit78-mixed.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "scripts/test_grade11_v339_unit78_mixed_static.cjs"
+      - "scripts/test_grade11_v339_unit78_mixed_browser.cjs"
+      - ".github/workflows/validate-grade11-v339-unit78-mixed.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  mixed-unit78-mcq-selection-and-no-cloud-scores:
+    name: mixed-unit78-mcq-selection-and-no-cloud-scores
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax, exact mixed planner cases, 50+14 original holds, and no cloud result saving
+        run: |
+          node --check shared/multi-unit-planner-v56.js
+          node --check scripts/test_grade11_v339_unit78_mixed_static.cjs
+          node --check scripts/test_grade11_v339_unit78_mixed_browser.cjs
+          node scripts/test_grade11_v339_unit78_mixed_static.cjs
+          node scripts/test_grade11_v334_live48_static.cjs
+          node scripts/test_grade11_v337_unit8_set4_standalone_static.cjs
+          node scripts/test_grade11_v338_unit78_finder_and_release_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Real 1280/390/320 browser — U7+U8 joint 20 and 4, grouped scenarios, no grade write
+        run: |
+          node scripts/test_grade11_v339_unit78_mixed_browser.cjs
+          node scripts/test_grade11_v334_live48_browser.cjs
+          node scripts/test_grade11_v327_navigation8_browser.cjs
+          node scripts/test_builder_multiunit_v56.cjs
