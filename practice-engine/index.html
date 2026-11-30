@@ -419,7 +419,7 @@ function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearI
  const issueFallback=node('textarea','review-issue-fallback hidden no-print');issueFallback.readOnly=true;issueFallback.rows=7;issueFallback.setAttribute('aria-label','Copyable MCQ issue report');
  issueBtn.addEventListener('click',()=>writeIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),issueStatus,issueFallback));
  downloadBtn.addEventListener('click',()=>downloadMcqIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),q.id,issueStatus));
- p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason,issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.includes(7))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
+ p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason,issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.some(u=>u===7||u===8))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
   schemaVersion:1,kind:'self-practice',grade:11,unit:cfg.unit,units:cfg.units.slice(),
   bankVersion:String(bank.bankVersion||'unknown').slice(0,120),
   questionCount:test.length,correctCount:right,skippedCount:skipped,
