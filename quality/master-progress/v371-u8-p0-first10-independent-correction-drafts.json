@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V371-U08-FIRST10-P0-INDEPENDENT-DRAFTS",
+  "date": "2026-12-01",
+  "purpose": "First ten high-priority Unit8 source key and ambiguous scientific cases from V370, each with one independently authored draft MCQ and an independent physics answer. These are NOT original publisher transcriptions or ready-to-release student items.",
+  "inputReviewQueuePath": "quality/master-progress/v370-u8-teacher-science-priority-queue.json",
+  "sourceBankType": "teacher-only-independent-corrections",
+  "draftCount": 10,
+  "sourceIssuePriority": "P0",
+  "firstPassSourceIndexedTotal": 318,
+  "residualP0SourceIssuesWithoutDraft": 12,
+  "sourceKeyHumanSignoffCount": 0,
+  "independentDraftQualifiedTeacherSignoffCount": 0,
+  "officialFbiseItemSummativeMappingCertifiedCount": 0,
+  "studentPublicMcqAdditionCount": 0,
+  "existingGrade11PublicProvisionalMcqCount": 2364,
+  "existingUnit8PublicProvisionalMcqCount": 60,
+  "requirementsBeforeRelease": [
+    "Qualified physics teacher must inspect independent stem, all four distractors, model assumptions, units, calculations and the teacher explanation.",
+    "Confirm official current FBISE Grade XI summative theory SLO ID and cognitive level, avoiding formative and PBA-only objectives.",
+    "Confirm copied-source exclusion and all reuse rights; this packet contains no original printed publisher stems/options or figures.",
+    "Assign a permanent NEW student question ID only after qualified teacher signoff; then integrate through a separately audited student-bank PR.",
+    "Do not enable scored exams or cloud result saving as a side-effect of a science-review draft."
+  ],
+  "corrections": [
+    {
+      "correctionId": "XI-U08-V371-DRAFT-01",
+      "sourceIssueId": "XI-U08-QC-001",
+      "sourceId": "XI-GB-U08-B09-Q007",
+      "sourceOriginalPrintedPage": "275",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Adiabaticity is defined by zero heat transfer",
+      "originalSourceProblem": "The printed all-of-these key bundles false necessary conditions with conditional reversible ideal-gas PV^γ.",
+      "independentCorrectionRationale": "Original key combined unnecessary rapid expansion with a reversible ideal-gas relation. This independently worded question tests the defining boundary condition only.",
+      "question": {
+        "stem": "A closed gas is compressed slowly by a frictionless piston inside a perfectly insulated cylinder. Which condition makes this particular process adiabatic?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The piston moves slowly"
+          },
+          {
+            "label": "B",
+            "text": "No heat crosses the system boundary"
+          },
+          {
+            "label": "C",
+            "text": "The piston is frictionless"
+          },
+          {
+            "label": "D",
+            "text": "The gas is being compressed rather than expanded"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "No heat transfer means Q=0, which defines an adiabatic process. Neither a slow speed, low friction, nor a particular direction of volume change alone establishes Q=0.",
+      "deterministicPhysicsPreflight": null,
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-02",
+      "sourceIssueId": "XI-U08-QC-002",
+      "sourceId": "XI-GB-U08-B09-Q008",
+      "sourceOriginalPrintedPage": "276",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Closed-system first-law heat balance",
+      "originalSourceProblem": "Printed isobaric selection contradicts a closed simple system satisfying W_by=−ΔU, which implies Q=0.",
+      "independentCorrectionRationale": "Original publisher key selected isobaric despite a heat balance that yields Q=0 under a closed-system model.",
+      "question": {
+        "stem": "A closed gas system loses 240 J of internal energy while doing 240 J of boundary work on its surroundings. There are no other energy transfers. With heat positive into the gas, how much heat crosses its boundary?",
+        "options": [
+          {
+            "label": "A",
+            "text": "−480 J"
+          },
+          {
+            "label": "B",
+            "text": "−240 J"
+          },
+          {
+            "label": "C",
+            "text": "0 J"
+          },
+          {
+            "label": "D",
+            "text": "+240 J"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Using ΔU = Q_in − W_by gives Q_in = ΔU + W_by = −240 J + 240 J = 0 J. Therefore the process has zero heat transfer. Constant pressure is not implied.",
+      "deterministicPhysicsPreflight": {
+        "deltaUJ": -240,
+        "workByJ": 240,
+        "heatInJ": 0,
+        "model": "closed-system; boundary work only"
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-03",
+      "sourceIssueId": "XI-U08-QC-003",
+      "sourceId": "XI-GB-U08-B13-Q001",
+      "sourceOriginalPrintedPage": "281",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Friction causes irreversible dissipation",
+      "originalSourceProblem": "Printed adiabatic choice incorrectly classifies frictional dissipation that establishes irreversibility.",
+      "independentCorrectionRationale": "The publisher's adiabatic selection confuses the Q=0 definition with dissipation/irreversibility.",
+      "question": {
+        "stem": "A gas is compressed by a piston that slides with appreciable dry friction. Which statement is necessarily supported by the presence of that friction?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The process is thermodynamically reversible"
+          },
+          {
+            "label": "B",
+            "text": "The temperature must remain constant"
+          },
+          {
+            "label": "C",
+            "text": "The process includes an irreversible dissipative mechanism"
+          },
+          {
+            "label": "D",
+            "text": "The cylinder must be perfectly thermally insulated"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Dry friction dissipates mechanical energy and generates entropy, so the ideal reversibility condition is not satisfied. Friction does not, by itself, establish the heat flow or gas temperature path.",
+      "deterministicPhysicsPreflight": null,
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-04",
+      "sourceIssueId": "XI-U08-QC-004",
+      "sourceId": "XI-GB-U08-B13-Q002",
+      "sourceOriginalPrintedPage": "281",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Spontaneous mixing and entropy production",
+      "originalSourceProblem": "Source calls spontaneous hot-tea/cold-milk mixing cyclic; this irreversible mixing is not a thermodynamic cycle.",
+      "independentCorrectionRationale": "The original cyclic classification was scientifically incorrect; this independent version tests irreversible spontaneous mixing.",
+      "question": {
+        "stem": "Warm water and colder milk are allowed to mix spontaneously in a thermally insulated cup. They approach one common temperature. Which description fits the overall process?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is completely reversible without any compensating changes"
+          },
+          {
+            "label": "B",
+            "text": "It is irreversible because mixing and finite-temperature equilibration generate entropy"
+          },
+          {
+            "label": "C",
+            "text": "It is a complete thermodynamic cycle"
+          },
+          {
+            "label": "D",
+            "text": "Its total entropy production must be zero"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Unforced mixing and thermal equilibration across a finite temperature difference are irreversible. Their entropy production is positive in the isolated combination; the original state does not re-form spontaneously.",
+      "deterministicPhysicsPreflight": null,
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-005",
+      "sourceId": "XI-GB-U08-B14-Q002",
+      "sourceOriginalPrintedPage": "283",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Kelvin–Planck single-reservoir heat-engine ban",
+      "originalSourceProblem": "Broad Second Law stem and printed output-work key conflict with direction-of-heat-flow alternative.",
+      "independentCorrectionRationale": "The source broad second-law stem lacked a defensible unique key; this independent stem specifies the exact forbidden sole net effect.",
+      "question": {
+        "stem": "An inventor claims that a cyclic machine receives 450 J of heat from a single reservoir and delivers 450 J of net work, with no other net change anywhere. Which statement prohibits the claim?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The Zeroth Law of thermodynamics"
+          },
+          {
+            "label": "B",
+            "text": "The First Law of thermodynamics alone"
+          },
+          {
+            "label": "C",
+            "text": "The Kelvin–Planck statement of the Second Law"
+          },
+          {
+            "label": "D",
+            "text": "The ideal-gas equation of state"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "The proposed energy balance Q_in = W_out satisfies the numerical First Law, but the sole net effect of extracting heat from one reservoir and converting it entirely to cyclic work is forbidden by Kelvin–Planck.",
+      "deterministicPhysicsPreflight": {
+        "heatInputJ": 450,
+        "workOutJ": 450,
+        "otherNetEffects": false,
+        "firstLawNumericallySatisfied": true,
+        "kelvinPlanckForbidden": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-06",
+      "sourceIssueId": "XI-U08-QC-006",
+      "sourceId": "XI-GB-U08-B15-Q007",
+      "sourceOriginalPrintedPage": "287",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Carnot efficiency for positive-temperature reservoirs",
+      "originalSourceProblem": "Printed unconditional maximum Carnot efficiency of one requires an unattainable zero-kelvin sink.",
+      "independentCorrectionRationale": "Original answer treated unity efficiency as generally attainable, missing the physically inaccessible zero-kelvin limiting case.",
+      "question": {
+        "stem": "A reversible Carnot engine operates between a hot reservoir at 650 K and a cold reservoir at 260 K. What is its maximum theoretical thermal efficiency?",
+        "options": [
+          {
+            "label": "A",
+            "text": "40%"
+          },
+          {
+            "label": "B",
+            "text": "60%"
+          },
+          {
+            "label": "C",
+            "text": "65%"
+          },
+          {
+            "label": "D",
+            "text": "100%"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "The Carnot bound is η_C = 1 − T_c/T_h = 1 − 260/650 = 0.60, or 60%. For two positive-temperature reservoirs the efficiency is below 100%.",
+      "deterministicPhysicsPreflight": {
+        "hotK": 650,
+        "coldK": 260,
+        "efficiency": 0.6
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-07",
+      "sourceIssueId": "XI-U08-QC-007",
+      "sourceId": "XI-GB-U08-B15-Q012",
+      "sourceOriginalPrintedPage": "287",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Internal-energy change over a completed cycle",
+      "originalSourceProblem": "The source confuses constant internal energy at every instant with zero ΔU after a complete cycle.",
+      "independentCorrectionRationale": "Original publisher item conflated U staying constant during every leg with net ΔU=0 over a closed cycle.",
+      "question": {
+        "stem": "An ideal-gas working fluid completes a four-stage heat-engine cycle and returns exactly to its starting thermodynamic state. What must be true?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Its internal energy equals zero throughout the cycle"
+          },
+          {
+            "label": "B",
+            "text": "Its net internal-energy change over the full cycle is zero"
+          },
+          {
+            "label": "C",
+            "text": "No net work can be delivered in a cycle"
+          },
+          {
+            "label": "D",
+            "text": "Its internal energy is constant at every point along the cycle"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Internal energy U is a state function, so returning to the original state means ΔU_cycle = U_final − U_initial = 0. U may vary during individual stages, and a cyclic heat engine can deliver work.",
+      "deterministicPhysicsPreflight": {
+        "isCyclic": true,
+        "netDeltaUJ": 0
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-08",
+      "sourceIssueId": "XI-U08-QC-008",
+      "sourceId": "XI-GB-U08-B17-Q006",
+      "sourceOriginalPrintedPage": "295",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Reversible heat transfer and system entropy",
+      "originalSourceProblem": "Reversible system entropy can change during reversible heat exchange despite zero total entropy production.",
+      "independentCorrectionRationale": "The original source key claimed constant system entropy for all reversible changes; the independent calculation distinguishes system entropy from total generation.",
+      "question": {
+        "stem": "An ideal gas expands reversibly and isothermally at 300 K while absorbing 600 J of heat from a reservoir at the same temperature. What is the entropy change of the gas?",
+        "options": [
+          {
+            "label": "A",
+            "text": "0 J/K"
+          },
+          {
+            "label": "B",
+            "text": "−2 J/K"
+          },
+          {
+            "label": "C",
+            "text": "+2 J/K"
+          },
+          {
+            "label": "D",
+            "text": "+600 J/K"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "For a reversible isothermal path, ΔS_gas = Q_rev/T = 600 J / 300 K = +2 J/K. The reservoir loses 2 J/K, and combined entropy generation is zero; the gas entropy itself changes.",
+      "deterministicPhysicsPreflight": {
+        "temperatureK": 300,
+        "heatIntoGasJ": 600,
+        "deltaSystemEntropyJPerK": 2,
+        "deltaReservoirEntropyJPerK": -2,
+        "combinedEntropyChangeJPerK": 0
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-09",
+      "sourceIssueId": "XI-U08-QC-009",
+      "sourceId": "XI-GB-U08-B17-Q007",
+      "sourceOriginalPrintedPage": "295",
+      "originalIssueType": "wrong-key",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Second Law nonnegative total entropy change",
+      "originalSourceProblem": "Printed universe entropy always increases ignores reversible processes with equality.",
+      "independentCorrectionRationale": "The original always-increases publisher answer excluded reversible equality.",
+      "question": {
+        "stem": "A complete isolated composite system undergoes a thermodynamic change. Which statement is consistent with the Second Law?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Its total entropy change is always negative"
+          },
+          {
+            "label": "B",
+            "text": "Its total entropy change is nonnegative, with equality possible in the reversible limit"
+          },
+          {
+            "label": "C",
+            "text": "Its total entropy change is exactly zero for every process"
+          },
+          {
+            "label": "D",
+            "text": "Its total entropy change must be strictly positive even for an ideal reversible change"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "For an isolated whole, ΔS_total ≥ 0. Equality corresponds to ideal reversible changes; irreversible processes generate positive entropy. A universal strictly positive sign is too strong.",
+      "deterministicPhysicsPreflight": null,
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V371-DRAFT-10",
+      "sourceIssueId": "XI-U08-QC-010",
+      "sourceId": "XI-GB-U08-B17-Q011",
+      "sourceOriginalPrintedPage": "296",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Equal-temperature reservoirs and Carnot efficiency",
+      "originalSourceProblem": "The original maximum entropy-change key for equal-temperature engine reservoirs omits the entropy-bearing system.",
+      "independentCorrectionRationale": "Original source asked about entropy change without specifying a system and stated maximum at equal temperatures; this independently worded item instead asks for the defined efficiency.",
+      "question": {
+        "stem": "A proposed cyclic heat engine can exchange heat only with two reservoirs maintained at the same absolute temperature, 320 K. What is its maximum Carnot efficiency?",
+        "options": [
+          {
+            "label": "A",
+            "text": "0%"
+          },
+          {
+            "label": "B",
+            "text": "25%"
+          },
+          {
+            "label": "C",
+            "text": "50%"
+          },
+          {
+            "label": "D",
+            "text": "100%"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "A",
+      "workedTeacherExplanation": "η_C = 1 − T_c/T_h = 1 − 320/320 = 0, so such reservoirs cannot drive positive cyclic work output as a heat engine. This replaces an undefined 'maximum entropy change' query with a specified measurable quantity.",
+      "deterministicPhysicsPreflight": {
+        "hotK": 320,
+        "coldK": 320,
+        "efficiency": 0,
+        "positiveNetCyclicWorkPossible": false
+      },
+      "educationClassification": {
+        "suggestedFocus": "Conceptual physics and mathematical reasoning; candidate official FBISE SLO to be mapped by a teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; independently validate unique answer, all distractors, official SLO/cognitive mapping, source rights and readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    }
+  ]
+}
