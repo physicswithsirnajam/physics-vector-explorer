@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V374-U08-FIRST10-FBISE-SLO-CANDIDATE-REVIEW",
+  "reviewDate": "2026-12-01",
+  "purpose": "Official FBISE framework METADATA verification and preliminary, explicitly NONCERTIFIED item-level scientific/SLO fit triage for 10 previously independently authored Unit8 V371 teacher drafts. No publisher original source item certification or student-bank release.",
+  "referenceFramework": {
+    "userProvidedFileName": "11_Physics_HSSC_I_model_paper_50_percent(20261129-091605).pdf",
+    "sourceDescription": "FBISE HSSC-I Physics Grade XI Assessment Framework, National Curriculum 2022–23, Inclusive Scheme of Studies 2024, combined with user-provided 50%-MCQ model paper",
+    "frameworkTablePrintedPages": [
+      7,
+      8
+    ],
+    "frameworkTablePdfPages": [
+      13,
+      14
+    ],
+    "officialFBISECrosscheckUrl": "https://www.fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/HSSC-I/Final%20Assessment%20Framework%20Model%20Question%20Paper%20Physics%20HSSC-I.pdf",
+    "verification": "User supplied original document's page images 13–14 directly visually inspected, parsed row statuses and cognitive levels checked; FBISE official PDF source separately located. Framework listing is not qualified individual-item endorsement."
+  },
+  "officialFrameworkSloMetadata": {
+    "P-11-C-08": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "officialCognitiveLabel": "Knowledge + Understanding + Application",
+      "frameworkPrintedPage": 7,
+      "frameworkPdfPage": 13,
+      "scopeSummary": "Use the First Law of thermodynamics with heat transfer, internal energy change and work; the displayed work-sign wording requires care."
+    },
+    "P-11-C-14": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Understanding"
+      ],
+      "officialCognitiveLabel": "Understanding",
+      "frameworkPrintedPage": 7,
+      "frameworkPdfPage": 13,
+      "scopeSummary": "Describe and differentiate reversible and irreversible thermodynamic processes."
+    },
+    "P-11-C-15": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Understanding"
+      ],
+      "officialCognitiveLabel": "Understanding",
+      "frameworkPrintedPage": 7,
+      "frameworkPdfPage": 13,
+      "scopeSummary": "State and explain the Second Law of thermodynamics."
+    },
+    "P-11-C-16": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Knowledge",
+        "Understanding"
+      ],
+      "officialCognitiveLabel": "Knowledge + Understanding",
+      "frameworkPrintedPage": 7,
+      "frameworkPdfPage": 13,
+      "scopeSummary": "State and explain the working principle of Carnot’s heat engine."
+    },
+    "P-11-C-22": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Understanding"
+      ],
+      "officialCognitiveLabel": "Understanding",
+      "frameworkPrintedPage": 8,
+      "frameworkPdfPage": 14,
+      "scopeSummary": "Explain entropy as a thermodynamic quantity associated with particle disorder; no explicit numeric ΔS=Q_rev/T application in this printed SLO."
+    },
+    "P-11-C-23": {
+      "assessment": "Summative",
+      "cognitiveLevels": [
+        "Knowledge"
+      ],
+      "officialCognitiveLabel": "Knowledge",
+      "frameworkPrintedPage": 8,
+      "frameworkPdfPage": 14,
+      "scopeSummary": "State the Carnot efficiency ceiling between two reservoir temperatures; the equation 1−T_c/T_h is printed under Knowledge."
+    }
+  },
+  "frameworkEditorialReviewFlags": [
+    {
+      "affectedCode": "P-11-C-08",
+      "severity": "notation-check-required",
+      "issue": "Printed framework shows Q=ΔU+W but descriptive bracket says work done on the system. Under Q positive into gas, Q=ΔU+W_by; for W_on positive into gas, Q=ΔU−W_on. This is a work-sign wording inconsistency, not a change to the official source. Keep drafted item sign convention explicit."
+    },
+    {
+      "affectedCode": "P-11-C-23",
+      "severity": "cognitive-demand-check-required",
+      "issue": "Official listed cognitive level is Knowledge even though numerical η substitution in draft06/10 is Application. Summative status of the outcome does not automatically make an application-demand item board-ready."
+    },
+    {
+      "affectedCode": "P-11-C-22",
+      "severity": "content-coverage-check-required",
+      "issue": "Framework describes entropy concept and degree of disorder at Understanding; it does not explicitly list calculating ΔS=Q_rev/T. The numerical entropy draft08 is scientifically consistent but should remain held pending curricular confirmation."
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "tentativeDirectContentFit": 7,
+    "tentativePartialContentFit": 3,
+    "candidateForQualifiedTeacherReview": 5,
+    "frameworkFitOrCognitiveHolds": 5,
+    "cognitiveLevelBeyondListed": 3,
+    "formalItemSloCertified": 0,
+    "qualifiedHumanTeacherSigned": 0,
+    "studentPublished": 0
+  },
+  "reviewItems": [
+    {
+      "reviewId": "XI-U08-V374-REVIEW-01",
+      "independentDraftId": "XI-U08-V371-DRAFT-01",
+      "originalSourceIssueId": "XI-U08-QC-001",
+      "originalSourceId": "XI-GB-U08-B09-Q007",
+      "proposedFrameworkSloId": "P-11-C-08",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "partial",
+      "initialAssessmentRecommendation": "hold-framework-fit-or-cognitive",
+      "provisionalDraftAnswer": "B",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Adiabatic Q=0 is scientifically clear but is not a separately explicit summative SLO; possible contextual link via C08 First Law requires teacher confirmation.",
+      "requiredTeacherAction": "Confirm First Law SLO C08 legitimately assesses the adiabatic no-heat condition, rather than an out-of-scope standalone definition.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-02",
+      "independentDraftId": "XI-U08-V371-DRAFT-02",
+      "originalSourceIssueId": "XI-U08-QC-002",
+      "originalSourceId": "XI-GB-U08-B09-Q008",
+      "proposedFrameworkSloId": "P-11-C-08",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemProposedCognitiveLevel": "Application",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "teacher-review-candidate",
+      "provisionalDraftAnswer": "C",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "The closed gas energy balance Q_in=ΔU+W_by uses the listed First Law and is an application-level MCQ.",
+      "requiredTeacherAction": "Explicitly check energy-transfer signs; framework C08 text displays Q=ΔU+W but also refers to work done ON system, so adopt a clearly stated W_by convention in the student item.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-03",
+      "independentDraftId": "XI-U08-V371-DRAFT-03",
+      "originalSourceIssueId": "XI-U08-QC-003",
+      "originalSourceId": "XI-GB-U08-B13-Q001",
+      "proposedFrameworkSloId": "P-11-C-14",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "teacher-review-candidate",
+      "provisionalDraftAnswer": "C",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Frictional dissipation is an example of a thermodynamically irreversible process, directly addressing C14.",
+      "requiredTeacherAction": "Verify wording distinguishes irreversible friction from lack of heat transfer (adiabatic).",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-04",
+      "independentDraftId": "XI-U08-V371-DRAFT-04",
+      "originalSourceIssueId": "XI-U08-QC-004",
+      "originalSourceId": "XI-GB-U08-B13-Q002",
+      "proposedFrameworkSloId": "P-11-C-14",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "teacher-review-candidate",
+      "provisionalDraftAnswer": "B",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Spontaneous mixing and finite-temperature equilibration demonstrate irreversibility under C14.",
+      "requiredTeacherAction": "Check boundaries and finite-temperature mixing are explicit; avoid claiming that all mixing scenarios necessarily share identical entropy accounting.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-05",
+      "independentDraftId": "XI-U08-V371-DRAFT-05",
+      "originalSourceIssueId": "XI-U08-QC-005",
+      "originalSourceId": "XI-GB-U08-B14-Q002",
+      "proposedFrameworkSloId": "P-11-C-15",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "teacher-review-candidate",
+      "provisionalDraftAnswer": "C",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Kelvin–Planck statement is a direct explicit Second Law conceptual test at Understanding level.",
+      "requiredTeacherAction": "Confirm the sole-net-effect and cyclic single-reservoir restrictions remain stated; the First Law alone does not forbid the claimed conversion.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-06",
+      "independentDraftId": "XI-U08-V371-DRAFT-06",
+      "originalSourceIssueId": "XI-U08-QC-006",
+      "originalSourceId": "XI-GB-U08-B15-Q007",
+      "proposedFrameworkSloId": "P-11-C-23",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Knowledge"
+      ],
+      "itemProposedCognitiveLevel": "Application",
+      "cognitiveLevelWithinFrameworkListing": false,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "hold-framework-fit-or-cognitive",
+      "provisionalDraftAnswer": "B",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Draft evaluates η=1−260/650 numerically. Official SLO C23 is marked Summative but its listed cognitive level is Knowledge, not Application.",
+      "requiredTeacherAction": "Decide whether a numerical substitution belongs in an HSSC-I summative exam despite C23 Knowledge label; otherwise retain for ungraded enrichment or independently recast to Knowledge with a new version.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-07",
+      "independentDraftId": "XI-U08-V371-DRAFT-07",
+      "originalSourceIssueId": "XI-U08-QC-007",
+      "originalSourceId": "XI-GB-U08-B15-Q012",
+      "proposedFrameworkSloId": "P-11-C-08",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "partial",
+      "initialAssessmentRecommendation": "hold-framework-fit-or-cognitive",
+      "provisionalDraftAnswer": "B",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "The cyclic state-function fact ΔU_cycle=0 is correct but is not separately stated as an outcome in C08's First Law wording.",
+      "requiredTeacherAction": "Confirm whether the textbook and C08 summative scope permit full-cycle internal-energy state-function reasoning; otherwise classify as learning enrichment.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-08",
+      "independentDraftId": "XI-U08-V371-DRAFT-08",
+      "originalSourceIssueId": "XI-U08-QC-008",
+      "originalSourceId": "XI-GB-U08-B17-Q006",
+      "proposedFrameworkSloId": "P-11-C-22",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "itemProposedCognitiveLevel": "Application",
+      "cognitiveLevelWithinFrameworkListing": false,
+      "contentFit": "partial",
+      "initialAssessmentRecommendation": "hold-framework-fit-or-cognitive",
+      "provisionalDraftAnswer": "C",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Draft calculates ΔS_gas=Q_rev/T=+2 J/K and contrasts total entropy generation. Official C22 covers entropy as a conceptual disorder-related quantity at Understanding, not this formula.",
+      "requiredTeacherAction": "Do not certify numerical entropy calculation under C22 without explicit current framework or curricular source support; consider an independently authored conceptual question about entropy and reversibility.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-09",
+      "independentDraftId": "XI-U08-V371-DRAFT-09",
+      "originalSourceIssueId": "XI-U08-QC-009",
+      "originalSourceId": "XI-GB-U08-B17-Q007",
+      "proposedFrameworkSloId": "P-11-C-15",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "itemProposedCognitiveLevel": "Understanding",
+      "cognitiveLevelWithinFrameworkListing": true,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "teacher-review-candidate",
+      "provisionalDraftAnswer": "B",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "The nonnegative entropy change of an isolated whole is a qualitative Second Law consequence and is used here to correct the overly strict printed source claim.",
+      "requiredTeacherAction": "Verify that the intended HSSC-I treatment permits ΔS_universe≥0 with reversible equality as a qualitative interpretation of C15.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "reviewId": "XI-U08-V374-REVIEW-10",
+      "independentDraftId": "XI-U08-V371-DRAFT-10",
+      "originalSourceIssueId": "XI-U08-QC-010",
+      "originalSourceId": "XI-GB-U08-B17-Q011",
+      "proposedFrameworkSloId": "P-11-C-23",
+      "frameworkSloSummative": true,
+      "frameworkListedCognitiveLevels": [
+        "Knowledge"
+      ],
+      "itemProposedCognitiveLevel": "Application",
+      "cognitiveLevelWithinFrameworkListing": false,
+      "contentFit": "direct",
+      "initialAssessmentRecommendation": "hold-framework-fit-or-cognitive",
+      "provisionalDraftAnswer": "A",
+      "oneBestAnswerAutomatedPreflight": "provisional-physics-plausible-no-independent-human-signoff",
+      "originalQuestionOptionAudit": "not-performed-original-guidebook-answer-key-remains-pending",
+      "teacherReviewReason": "Calculation of a zero Carnot efficiency bound for equal temperature reservoirs uses the C23 formula but demands application beyond its Knowledge cognitive label.",
+      "requiredTeacherAction": "Verify assessment suitability and avoid implying that an actual positive-work engine operates at two equal-temperature reservoirs; recast for Knowledge if needed.",
+      "originalPublisherKeyCertified": false,
+      "formalIndividualFBISESloCertified": false,
+      "qualifiedTeacherScientificSignoff": false,
+      "teacherCopyrightClearance": false,
+      "studentReleaseApproved": false,
+      "studentItemPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    }
+  ],
+  "releaseGuards": {
+    "originalSourceItemsCertified": 0,
+    "officialIndividualSloApprovals": 0,
+    "signedTeacherApprovals": 0,
+    "studentPublishedQuestionCount": 0,
+    "publicGrade11ProvisionalQuestionCount": 2364,
+    "publicUnit8QuestionCount": 60,
+    "originalNbfUnit8HeldExercises": 50,
+    "heldIndependentUnit8Alternatives": 14,
+    "schoolScoredEligibility": false,
+    "cloudResultSaving": false
+  }
+}
