@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Master Production Dashboard — Physics with Sir Najam</title>
+<style>
+:root{--navy:#0c1b34;--gold:#d9b56f;--paper:#f5f7fb;--text:#182a45;--muted:#5a6a80;--border:#dce4ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#075b8e}a:focus-visible,select:focus-visible{outline:3px solid #bd8936;outline-offset:3px}
+header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}.header-inner{max-width:1350px;margin:auto;padding:26px 22px}.eyebrow{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:750}h1{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:9px 0}header p{margin:8px 0 0;color:#d7e0ec}
+main{max-width:1350px;margin:0 auto;padding:22px}.intro{max-width:900px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.metric{background:white;border:1px solid var(--border);padding:18px;border-radius:13px;min-width:0}.metric b{display:block;font-size:clamp(22px,2.4vw,31px);color:var(--navy);font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}
+section{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;margin:20px 0}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}p{margin:8px 0}.note{font-size:13px;color:var(--muted)}.notice{background:#fff8ed;border:1px solid #eac58e;border-radius:9px;padding:12px 14px;color:#69470b}
+.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:16px 0}.controls label{font-weight:700;display:grid;gap:4px}.controls select{font:inherit;padding:9px 11px;min-width:190px;border:1px solid #93a7c0;border-radius:8px;background:white}.table-wrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;min-width:960px;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #e7ebf1;vertical-align:top}thead th{background:#eaf0f8;color:#203653;position:sticky;top:0}td:first-child{font-weight:700;white-space:nowrap}.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;font-size:11px;background:#edf3fa;border-radius:15px;padding:3px 8px;color:#29486c}.warn{background:#fff0ce;color:#774b00}.ok{background:#e4f6e9;color:#225e36}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.audit{border:1px solid var(--border);border-radius:11px;padding:16px}.audit strong{font-size:22px;color:var(--navy)}.audit small{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.actions a{display:inline-flex;padding:8px 11px;border:1px solid #adc0d7;border-radius:9px;text-decoration:none;background:#f7fbff;font-weight:650}.foot{font-size:12px;color:var(--muted);padding:12px 0 25px}
+@media(max-width:850px){.metrics,.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:12px}section{padding:14px}.metrics,.grid2{grid-template-columns:1fr}.header-inner{padding:23px 15px}.controls select{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="eyebrow">Physics with Sir Najam · Editorial quality operations</div><h1>Master Production Dashboard</h1><p>One source of truth for released MCQ counts, guidebook crosswalk progress and seven production stages.</p></div></header>
+<main>
+<p class="intro">This is a read-only quality dashboard. It uses the repository's live manifest and learning catalog; it contains no student accounts, personal results, unpublished question text or secret answer keys. Published practice does not imply independent teacher or FBISE certification.</p>
+<div id="load" class="notice" role="status" aria-live="polite">Reading repository inventories…</div>
+<div class="metrics" aria-label="Current Grade XI inventory">
+ <div class="metric"><b id="totalMcqs">—</b><span>Grade XI published browser-practice MCQs</span></div>
+ <div class="metric"><b id="activeUnits">—</b><span>Grade XI units with central MCQ practice</span></div>
+ <div class="metric"><b id="sourceVisible">—</b><span>Preliminary guidebook MCQ slots (Units 7–8)</span></div>
+ <div class="metric"><b id="sourceMatched">—</b><span>Source slots verified as matched to portal IDs</span></div>
+</div>
+<section>
+<h2>Unit-by-unit production tracker</h2>
+<p class="note">Seven stages: (1) MCQ bank, (2) end-of-unit numericals, (3) examples and assignments, (4) SRQs, (5) ERQs, (6) simulations and interactive numerical labs, (7) complete SLO notes and derivations. Unreviewed stages are explicitly marked <em>not audited</em>; this does not claim content is absent.</p>
+<div class="controls">
+<label for="grade">Class <select id="grade"><option value="11">Grade XI / HSSC-I</option><option value="9">Grade IX / SSC-I</option><option value="all">Both classes</option></select></label>
+<label for="filter">Show <select id="filter"><option value="all">All units</option><option value="published">Units with published central MCQs</option><option value="audit">Units awaiting crosswalk</option></select></label>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Class / unit</th><th>MCQ bank (Stage 1)</th><th>End-unit numericals</th><th>Examples / assignments</th><th>SRQs</th><th>ERQs</th><th>Simulations + labs</th><th>SLO notes</th><th>Academic status</th></tr></thead><tbody id="unitsBody"></tbody></table></div>
+</section>
+<section>
+<h2>Guidebook → portal source crosswalk</h2>
+<p class="notice"><strong>Source count ≠ imported count.</strong> The 317 rows below are <em>initial visual source slots</em>, not 317 verified guidebook imports. Each exact question match needs separate transcription, scientific QC, unique portal ID and teacher review. The Unit 8 source scan needs a recheck of printed pages 267 and 274.</p>
+<div class="grid2" id="auditCards"></div>
+<div class="actions"><a href="./guidebook-crosswalk-v344.csv" download>Download 317-row source crosswalk (CSV)</a><a href="./guidebook-source-blocks-v344.json">Inspect source-block inventory (JSON)</a><a href="https://github.com/physicswithsirnajam/physics-vector-explorer/pulls">Review release PRs on GitHub</a></div>
+</section>
+<section>
+<h2>Next QC milestones</h2>
+<p><strong>1.</strong> Independently inspect the two ambiguous printed source pages (Unit 8 pages 267 and 274). Reconcile source block counts before certifying any inventory.</p>
+<p><strong>2.</strong> Crosswalk each Unit 7 and Unit 8 source ID against existing portal question IDs; flag exact matches, conceptual equivalents, genuine gaps, duplicates and scientific issues separately.</p>
+<p><strong>3.</strong> Review and release eligible original/adapted MCQs in small QC-approved batches. Preserve all previously held NBF exercise items until source and academic permissions are resolved.</p>
+<p><strong>4.</strong> Continue Unit 9–10 MCQ production. Add each new unit to individual and mixed-unit Test Builder selection with all quantity/mode regressions and accurate navigation.</p>
+<p><strong>5.</strong> Develop learner-authenticated attempt autosave and cross-unit personalization through separate privacy- and Firebase-rules-approved milestones, never as an accidental effect of this dashboard.</p>
+</section>
+<div class="foot">Source of live Grade XI counts: question-bank/manifest.json and portal/learning-catalog.json. Source crosswalk is an internal editorial work queue, with zero individual exact matches assumed. Grade IX is shown for planning only until its content source and portal catalog are formally connected.</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const set=(el,value)=>{el.textContent=String(value)};
+function elt(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)set(n,txt);if(cls)n.className=cls;return n}
+async function loadJson(p){const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('Unable to load '+p+': HTTP '+r.status);return r.json()}
+async function loadText(p){const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('Unable to load '+p+': HTTP '+r.status);return r.text()}
+function parseCSVRow(line){const row=[];let field='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){field+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(field);field=''}else field+=c}row.push(field);return row}
+function auditCSV(csv){const lines=csv.replace(/\r/g,'').trimEnd().split('\n');const headers=parseCSVRow(lines[0]),cols=Object.fromEntries(headers.map((x,i)=>[x,i]));for(const k of ['source_id','unit','portal_match_status','portal_question_id'])if(cols[k]===undefined)throw Error('Source crosswalk missing column '+k);const result={};const ids=new Set();
+ for(const raw of lines.slice(1)){const r=parseCSVRow(raw);const unit=Number(r[cols.unit]),id=r[cols.source_id];if(ids.has(id)||![7,8].includes(unit))throw Error('Duplicate or unexpected source crosswalk ID');ids.add(id);result[unit]??={total:0,matched:0,unreviewed:0};result[unit].total++;
+ const status=r[cols.portal_match_status],portalID=r[cols.portal_question_id];
+ if(status==='verified-exact'&&portalID)result[unit].matched++;
+ if(status==='not-audited')result[unit].unreviewed++;
+ if(status==='verified-exact'&&!portalID)throw Error('Invalid exact match without portal ID');
+ }
+ return result}
+function stageLabel(s){return s==='published'?'Published provisional MCQs':s==='not-released'?'Not released':'Not yet integrated'}
+function addCell(tr,txt,klass){const cell=elt('td',txt);if(klass){const pill=elt('span',txt,'pill '+klass);cell.replaceChildren(pill)}tr.append(cell)}
+function renderUnitRows(rows){const grade=$('grade').value,filter=$('filter').value,body=$('unitsBody');body.replaceChildren();let count=0;
+ for(const item of rows){
+  if(grade!=='all'&&Number(grade)!==item.grade)continue;
+  if(filter==='published'&&item.liveCount<=0)continue;
+  if(filter==='audit'&&!item.crosswalk)continue;
+  const tr=document.createElement('tr');addCell(tr,'Grade '+item.grade+' · Unit '+item.unit);
+  addCell(tr,item.grade===9?'Not connected':item.liveCount>0?item.liveCount.toLocaleString()+' published · coverage QC pending':'No central MCQs released');
+  for(let i=0;i<5;i++)addCell(tr,'Not audited');
+  addCell(tr,item.simCount===null?'Not audited':item.simCount+' catalogued · quality audit pending');
+  addCell(tr,'Not audited');
+  addCell(tr,item.grade===9?'Grade IX sources to connect':item.liveCount>0?'Provisional practice · item approval varies':'Unit not yet released');
+  body.append(tr);count++;
+ }
+ if(!count){const tr=document.createElement('tr'),td=elt('td','No units match this filter.');td.colSpan=9;tr.append(td);body.append(tr)}
+}
+function sourceCard(unit,meta,roll,published){const card=elt('div',undefined,'audit');const h=elt('h3','Grade XI · Unit '+unit);card.append(h);
+ const total=meta.categoryTally.total,match=roll?.matched||0,pending=total-match;
+ card.append(elt('strong',total+' preliminary source MCQs'));
+ card.append(elt('p',meta.categoryTally.straightIncludingEndUnit+' straight/end-unit · '+meta.categoryTally.scenario+' scenario questions'));
+ card.append(elt('p','Portal central: '+published+' independently tracked MCQs. Exact source-ID matches verified: '+match+'.'));
+ card.append(elt('p','Source slots without verified exact match: '+pending+' (NOT equivalent to missing questions).','note'));
+ card.append(elt('small','Source scan: '+meta.sourceFilename+'; second visual audit pending.'));
+ return card}
+let cached=[];
+Promise.all([loadJson('../../question-bank/manifest.json'),loadJson('../../portal/learning-catalog.json'),loadJson('./guidebook-source-blocks-v344.json'),loadText('./guidebook-crosswalk-v344.csv')]).then(([manifest,catalog,ledger,csv])=>{
+ const grade=manifest.grades.find(g=>g.grade===11),learning=catalog.grades.find(g=>g.grade===11);
+ if(!grade||!learning||!Array.isArray(ledger.units))throw Error('The required Grade XI source inventory is unavailable');
+ const roll=auditCSV(csv),published=new Map();
+ for(const u of learning.units)if(u.unit<=5&&u.questionBankCount>0)published.set(u.unit,u.questionBankCount);
+ for(const u of grade.provisionalBrowserPracticeAdditions)published.set(u.unit,u.liveMcqCount);
+ const sum=[...published.values()].reduce((a,b)=>a+b,0);
+ if(sum!==grade.totalPublicBrowserPracticeMcqCount)throw Error('Published MCQ inventory does not reconcile with manifest');
+ for(const u of ledger.units){
+  const expected=u.blocks.reduce((n,b)=>n+b.visibleCount,0)+u.scenarioSets.reduce((n,s)=>n+s.visibleCount,0);
+  if(expected!==u.categoryTally.total||roll[u.unit]?.total!==expected)throw Error('Source ledger and crosswalk do not agree for Unit '+u.unit);
+ }
+ $('totalMcqs').textContent=sum.toLocaleString();
+ $('activeUnits').textContent=String(published.size);
+ $('sourceVisible').textContent=ledger.units.reduce((n,u)=>n+u.categoryTally.total,0);
+ $('sourceMatched').textContent=ledger.units.reduce((n,u)=>n+(roll[u.unit]?.matched||0),0);
+ cached=[...learning.units.map(u=>({grade:11,unit:u.unit,liveCount:published.get(u.unit)||0,simCount:u.simulationCount??null,crosswalk:ledger.units.some(x=>x.unit===u.unit)})),
+   ...Array.from({length:9},(_,i)=>({grade:9,unit:i+1,liveCount:0,simCount:null,crosswalk:false}))];
+ renderUnitRows(cached);
+ $('auditCards').replaceChildren(...ledger.units.map(u=>sourceCard(u.unit,u,roll[u.unit],published.get(u.unit)||0)));
+ $('load').textContent='Live repository metadata loaded. Source slots remain preliminary; no teacher signoff is inferred.';
+ $('load').style.background='#eaf7ec';$('load').style.borderColor='#b3dcb5';
+}).catch(err=>{$('load').textContent='Dashboard unavailable: '+String(err.message||err)+'. Do not rely on cached totals.'});
+$('grade').addEventListener('change',()=>renderUnitRows(cached));
+$('filter').addEventListener('change',()=>renderUnitRows(cached));
+</script>
+</body></html>
