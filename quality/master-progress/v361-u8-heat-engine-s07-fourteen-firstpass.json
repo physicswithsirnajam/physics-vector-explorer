@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V361-U08-B12-S07-14",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 guidebook printed p279, PDF14 right: ten ordinary Heat Engine MCQs B12 Q1–Q10 plus four linked Scenario 7 MCQs S07 Q1–Q4 sharing one heat-reservoir diagram.",
+  "sourceEvidencePolicy": "Only independent conceptual summaries, stable source IDs, science cautions, verified page positions and tentative existing independent practice-item IDs; source stems, distractors, diagrams and publisher answer-key tables are not reproduced or published.",
+  "basis": "Original user-provided image-only guidebook PDF page14 right manually inspected at high resolution with source hash anchored to Unit8 inventory. All 60 existing independent Unit8 provisional browser-practice items checked for concept overlap, without certifying exact source matches or options.",
+  "scienceCautions": [
+    "B12 Q2 identifies steam engines as earlier than petrol/diesel among the given options; broad 'earliest heat engine' historical attribution should be qualified, including earlier experimental steam devices and the meaning of practical engine.",
+    "B12 Q5's 'properly tuned petrol engine' efficiency percentage band is technology- and operating-condition-dependent rather than universal. The printed answer key selects a mid-20-percent range; source choices and percentages are not certified for current engineering practice.",
+    "B12 Q6 marks the ignition as occurring during the compression stroke. In a typical four-stroke spark-ignition petrol engine spark occurs toward the end of compression, while the expanding combustion gases drive the piston during the power stroke. Wording must distinguish spark timing from work-producing stroke.",
+    "B12 Q7 concerns four mechanical piston strokes (intake/compression/power/exhaust), not a proof that a thermodynamic Otto cycle literally has four identical strokes to its idealized state processes.",
+    "B12 Q9's suggested 25-percent heat-to-work figure is illustrative only, depends strongly on engine and conditions, and overlaps source Q5.",
+    "B12 Q1 and Q10 substantially duplicate the basic function of a heat engine; S07 Q1 again uses the same function. Do not multiply independent SLO coverage by these repetitions.",
+    "A standard cyclic heat engine exchanges energy with a hot source and a cold sink; useful net work W=Q_hot-Q_cold with heat magnitudes taken positive. The cycle's change in state-function U is zero.",
+    "S07 is exactly one source-shared heat-flow diagram with four linked MCQs; preserve the original shared-stimulus identity, without importing the publisher's image or treating each question as its own authenticated standalone scenario.",
+    "S07 printed data: heat input 800 J and heat rejection 500 J per cycle. Independently W=300 J, thermal efficiency W/Q_hot=0.375=37.5%, and ΔU_cycle=0. Neither calculation certifies a source option-letter answer key.",
+    "S07 Q4 cold river-water sink receives waste heat rejected by engine; physical site near Lahore is merely narrative context and does not alter the source flow balance.",
+    "Per-item official FBISE summative SLO/cognitive-level certification, reproduction rights, source distractor/key science approval and human teacher signoff are still pending. These fourteen source positions cannot be promoted to scored or public guidebook questions."
+  ],
+  "physicsPreflight": {
+    "cycle": {
+      "heatFromHotJ": 800,
+      "heatRejectedToColdJ": 500,
+      "workOutJ": 300,
+      "thermalEfficiency": 0.375,
+      "thermalEfficiencyPercent": 37.5,
+      "changeInInternalEnergyCycleJ": 0,
+      "engineSecondLaw": "cannot convert all absorbed heat to work in ordinary cyclic two-reservoir heat engine"
+    },
+    "sparkIgnition": {
+      "sparkNearEndOf": "compression",
+      "principalOutwardWorkStroke": "power",
+      "sourceIgnitionChoiceNeedsTimingCaveat": true
+    },
+    "sourceEfficiencyClaims": {
+      "q5BandPercent": "25–30",
+      "q9ApproxPercent": 25,
+      "universallyFixed": false
+    },
+    "scenarioGroupIntegrity": "one-shared-heat-flow-diagram-four-linked-source-questions"
+  },
+  "count": {
+    "reviewed": 14,
+    "straightReviewed": 10,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 8,
+    "noIdenticalStemObserved": 6,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "regularReviews": [
+    {
+      "sourceId": "XI-GB-U08-B12-Q001",
+      "blockId": "B12",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "A heat engine converts some thermal energy received from a hotter source into mechanical work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V326-GUIDE-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Original public heat-engine operation question treats thermal conversion conceptually; there is no publisher stem duplication or approved source key."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q002",
+      "blockId": "B12",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "Steam-powered engines preceded petrol and diesel combustion engines in conventional engine history",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source asks for earliest among steam, petrol and diesel engines. Distinguish the oldest historical heat-engine examples from the first commercially successful steam engines; no identical independently authored portal history question."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q003",
+      "blockId": "B12",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "In a heat engine the high-temperature reservoir supplies the incoming heat input",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC19"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing independent heat-engine energy-balance item treats heat input and cold sink; source component naming is a concept candidate only."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q004",
+      "blockId": "B12",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "A cyclic heat engine operates between a hot energy source and a colder thermal sink",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC19"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A hot-source/cold-sink statement is related to an independently authored cyclic-engine item; a real device must reject heat under the standard two-reservoir engine model."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q005",
+      "blockId": "B12",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "A petrol engine's practical thermal efficiency is not a universal narrow percentage band",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed source selects roughly 25–30% for a properly tuned petrol engine. Real efficiency varies with cycle, engine design, load, speed and technology; do not certify historical percentage as a universal value."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q006",
+      "blockId": "B12",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "In the four-stroke spark-ignition engine the fuel-air charge is sparked near the end of compression, preceding the power stroke",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed key marks compression as the ignition stroke. Clarify spark timing near top dead center versus sustained combustion and positive piston work during the power stroke; no identical public petrol-engine timing item."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q007",
+      "blockId": "B12",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "A standard four-stroke petrol engine cycle consists of intake, compression, power and exhaust strokes",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source tests the number of strokes per standard cycle. This does not by itself establish all thermodynamic processes of a real Otto-cycle model, and no identical independent public stem is observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q008",
+      "blockId": "B12",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "Expanding combustion gases exert force on the piston during the engine's power stroke",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source identifies piston outward motion as the power stroke; actual spark near the end of compression must not be confused with the principal work-producing stroke."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q009",
+      "blockId": "B12",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "Reported conversion efficiency of a generic petrol engine varies and cannot be fixed at a universal 25% value",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q9 suggests approximately 25% and Q5 gives an overlapping range of 25–30%; avoid treating either as an invariant physics constant or importing near-duplicate empirical-efficiency questions."
+    },
+    {
+      "sourceId": "XI-GB-U08-B12-Q010",
+      "blockId": "B12",
+      "sourceSlotNumber": 10,
+      "printedQuestionNumber": 10,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "The purpose of a heat engine is to convert part of absorbed heat into useful mechanical work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Concept duplicates B12 Q1 within the source; independently authored heat-engine cycle numerical relates to useful work, but source wording/options are neither exact match nor certified."
+    }
+  ],
+  "scenarioReviews": [
+    {
+      "sourceId": "XI-GB-U08-S07-Q01",
+      "blockId": "S07",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "One shared cyclic-engine heat-flow stimulus illustrates partial conversion of reservoir heat input into useful work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V326-GUIDE-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Scenario question restates the thermal-to-work function; retain one scenario context and do not split the publisher figure across separate public standalone questions."
+    },
+    {
+      "sourceId": "XI-GB-U08-S07-Q02",
+      "blockId": "S07",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "Heat received per cycle 800 J less heat rejected 500 J gives 300 J net output work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Independent public cyclic engine question also computes source minus sink heat; current source uses different numbers and a shared diagram, so no exact publisher import is asserted."
+    },
+    {
+      "sourceId": "XI-GB-U08-S07-Q03",
+      "blockId": "S07",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "Working substance returning to its original thermodynamic state after one complete engine cycle has zero net internal-energy change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC07"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Public independent complete-cycle question covers state function U; this source's scenario question remains linked to the shared heat-engine diagram."
+    },
+    {
+      "sourceId": "XI-GB-U08-S07-Q04",
+      "blockId": "S07",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 14,
+        "printedPage": 279,
+        "side": "right"
+      },
+      "topicSummary": "The cold reservoir receives the heat rejected by an operating cyclic heat engine",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC19"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Independent cyclic engine rejection item is related; source figure/source answer letters are not copied or independently signed."
+    }
+  ]
+}

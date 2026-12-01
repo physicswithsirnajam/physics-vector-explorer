@@ -157,8 +157,13 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(t,{unit7Indexed:117,unit8Indexed:86,unit8Pending:115,conceptual:144,
- exact:0,sourceLinked:0,keys:0,approved:0});
+assert.equal(t.unit7Indexed,117);
+assert.equal(t.unit8Indexed+t.unit8Pending,201,
+ 'All initial 201 Unit8 source slots remain under the same source provenance');
+assert.ok(t.unit8Indexed>=86,'The prior 86 Unit8 reviewed sources must remain');
+assert.ok(t.conceptual>=144,'V360 historical 144 conceptual links must remain');
+for(const k of ['exact','sourceLinked','keys','approved'])
+ assert.equal(t[k],0,'Do not silently certify publisher keys, imports or teacher approvals');
 const expectedIds=[
  'XI-GB-U08-B10-Q001','XI-GB-U08-B11-Q001',
  'XI-GB-U08-S05-Q01','XI-GB-U08-S05-Q02','XI-GB-U08-S05-Q03','XI-GB-U08-S05-Q04'
