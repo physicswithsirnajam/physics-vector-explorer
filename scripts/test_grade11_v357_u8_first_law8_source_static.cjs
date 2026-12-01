@@ -148,8 +148,15 @@ for(const line of csv){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Reviewed:59,u8Pending:142,
- conceptual:126,exact:0,linked:0,keys:0,teacherSignoffs:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Reviewed+totals.u8Pending,201,
+ 'The Unit8 source inventory remains 201 with later source-only batches');
+assert.ok(totals.u8Reviewed>=59,
+ 'The first 59 Unit8 visually indexed questions through V357 remain recorded');
+assert.ok(totals.conceptual>=126,
+ 'Historical 126 tentative conceptual links must not be lost');
+for(const key of ['exact','linked','keys','teacherSignoffs'])
+ assert.equal(totals[key],0,'No unverified publisher imports/keys/teacher approvals');
 const b7rows=[...rows.entries()].filter(([id,r])=>r[ix.unit]==='8'&&r[ix.block_id]==='B07');
 assert.equal(b7rows.length,8,'Do not invent source MCQs from skipped B07 printed labels');
 assert.deepEqual(b7rows.map(([id,r])=>Number(r[ix.printed_question_number])).sort((a,b)=>a-b),printed);

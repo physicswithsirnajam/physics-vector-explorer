@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V358-U08-B08-9",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 guidebook B08 Isothermal Process: nine numbered ordinary MCQs on printed page 275, original scanned PDF page 12 right.",
+  "sourceEvidencePolicy": "Store copyright-safe original conceptual summaries and review flags, stable printed source positions, physics conditions and independent portal candidate IDs only. Do not copy publisher stems, answer options, source sketches or the answer key into public bank.",
+  "basis": "Original scanned 29-page image-only guidebook visually reviewed at high resolution; source SHA-256 verified against original local PDF, concepts compared with all 60 independently authored published provisional Unit8 MCQs. No exact imported source stems or approved source key.",
+  "scienceCautions": [
+    "B08 printed Q1 asks about a controlling factor for pressure in isothermal expansion and presents compressibility-only/temperature alternatives. At constant n and T, ideal-gas P=nRT/V varies with volume; compression or compressibility by itself is not an adequate unique pressure condition. Compulsory source wording/distractor review.",
+    "B08 printed Q2 and Q3 substantially repeat 'isothermal means temperature constant'; deduplicate pedagogically before considering independently written student questions.",
+    "B08 printed Q4 says internal energy remains unchanged in an isothermal process without limiting this to an ideal gas of fixed amount. For a real gas, changes in intermolecular potential energy can make ΔU nonzero even at fixed T; add model assumptions.",
+    "B08 printed Q5 PV=constant requires a fixed amount of ideal gas at constant absolute T (or a process where the Boyle relation applies), not an unconditional definition for all materials.",
+    "B08 printed Q6 volume versus reciprocal pressure yields a straight line for ideal gas at fixed n,T. It duplicates the source concept of Unit8 B06 printed Q1; cross-unit source redundancy must not inflate published coverage.",
+    "B08 printed Q7 isotherm on P versus V plot is a decreasing rectangular hyperbola under the ideal gas/Boyle law conditions. This must not be confused with a straight V versus 1/P plot.",
+    "B08 printed Q8 references gas state positions 1 and 2 'shown above', but the four nearby P-V schematic alternatives are not labeled with positions 1 and 2. The reference is incomplete. For a fixed quantity of ideal gas isothermally changing equilibrium state, ΔU=0 independently of the absent diagram labels.",
+    "B08 printed Q9 offers both Q=W and Q=ΔU+W among its choices. Under the work-by-system convention and fixed-n ideal-gas isothermal ΔU=0, both relations hold. This is an ambiguous single-best-answer MCQ and must be rewritten before student assessment; the original printed answer strip is not scientific signoff.",
+    "Both compatible First Law forms must be explicit: ΔU=Q−W_by or ΔU=Q+W_on, with W_on=−W_by. 'Q=W' is only a special-case result, not the general definition of isothermal behavior for every thermodynamic system.",
+    "Author approval, complete source option-by-option assessment, official individual FBISE summative SLO/cognitive classification and original-text usage rights remain pending. No source items or graphics are released to students."
+  ],
+  "physicsPreflight": {
+    "fixedIdealGasIsotherm": {
+      "model": "closed fixed amount ideal gas at equilibrium",
+      "temperatureConstant": true,
+      "pvConstant": true,
+      "changeInternalEnergyJ": 0,
+      "heatEqualsWorkBySystem": true,
+      "graphPV": "decreasing rectangular hyperbola",
+      "graphVVsInverseP": "straight line"
+    },
+    "firstLaw": {
+      "workBySystem": "DeltaU=Q-W_by",
+      "workOnSystem": "DeltaU=Q+W_on",
+      "generalWorkByForm": "Q=DeltaU+W_by",
+      "specialIsothermalIdealGasForm": "Q=W_by",
+      "bothSourceQ9OptionsDefensible": true
+    },
+    "missingDiagramReference": {
+      "printedQuestionNumber": 8,
+      "positionsReferenced": [
+        1,
+        2
+      ],
+      "labeledPositionsFoundInNeighboringSketches": false
+    }
+  },
+  "count": {
+    "reviewed": 9,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 2,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B08-Q001",
+      "blockId": "B08",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Source asks which factor controls pressure during an isothermal expansion; the provided compressibility-versus-temperature alternatives do not uniquely determine pressure",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory editorial hold: for fixed n,T ideal gas pressure varies inversely with volume, P=nRT/V. Compressibility alone is not enough to determine the instantaneous pressure; source option/key not certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q002",
+      "blockId": "B08",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Definition of an isothermal process as a process carried out at constant temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing independent public ideal-gas isothermal expansion question addresses the same condition; source has the same educational concept as printed Q3, but is not a text import."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q003",
+      "blockId": "B08",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "During an isothermal process the gas temperature remains constant by definition, whereas pressure and volume can vary",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Overlaps strongly with printed Q2. Existing independently authored item addresses an isothermal ideal-gas change; no exact stem copied."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q004",
+      "blockId": "B08",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Internal energy is unchanged in an isothermal process for a fixed quantity of ideal gas, not in all substances",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source broadly claims isothermal internal energy remains constant: this depends on ideal-gas internal energy being a function of temperature alone. Real gases and other materials may change internal energy at unchanged temperature."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q005",
+      "blockId": "B08",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For fixed amount of ideal gas at constant absolute temperature, pressure-volume product PV remains constant",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing independent Boyle-law question addresses the inverse P–V relation. Constant PV depends on fixed n and ideal-gas conditions, not the definition of an isothermal process for every possible medium."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q006",
+      "blockId": "B08",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For fixed amount of ideal gas at constant temperature, volume versus reciprocal pressure forms a straight line",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical released straight-line V-versus-1/P stem observed, although it duplicates the subject of the already reviewed guidebook Gas Laws B06 printed Q1. No new original MCQ should be justified from redundant source coverage alone."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q007",
+      "blockId": "B08",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The ideal-gas isotherm drawn on a pressure–volume plot is a decreasing rectangular hyperbola",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A published independent P-versus-V isothermal graph question is a conceptual candidate, not the identical publisher-owned schematic."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q008",
+      "blockId": "B08",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Fixed quantity of ideal gas undergoing an isothermal change has zero internal-energy change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source refers to diagram positions 1 and 2 as shown above, but the nearby sketches have no corresponding labeled positions. The missing graph reference is an editorial flaw; ΔU=0 requires ideal-gas fixed amount."
+    },
+    {
+      "sourceId": "XI-GB-U08-B08-Q009",
+      "blockId": "B08",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For isothermal ideal-gas expansion, Q equals work done by the gas, while the general First Law Q=ΔU+W_by also remains valid",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC18"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory single-best-answer hold: source choices include both Q=W and Q=ΔU+W. With ΔU=0 for fixed n ideal gas, both are true; the latter is the general first-law identity. Sign convention and ideal-gas assumptions must be stated."
+    }
+  ]
+}
