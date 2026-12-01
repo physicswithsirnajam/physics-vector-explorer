@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V366-U08-B17-S13-19",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 original guidebook: B17 Entropy 15 ordinary MCQs printed p295 Q1–9 / scanned PDF21 right and p296 Q10–15 / PDF22 left, plus S13 one intact four-item ice-and-warm-water entropy scenario on p296/PDF22 left. Independently checked entropy examples 8.6 and assignment 8.6 p295.",
+  "sourceEvidencePolicy": "Copyright-safe original topic summaries, science cautions, source IDs and locators, teacher-review holds and independent physical calculations only. Publisher source question text, option sets, printed answer table, scenario image and publisher worked explanations are not copied into public student practice.",
+  "basis": "High-resolution direct visual review of the same original image-only 29-spread guidebook PDF SHA-256 verified in the repository. Compared source topics against all 60 already published independently authored Unit8 pilot MCQs. No original publisher answer keys independently signed or exact publisher stems imported.",
+  "sourceQuestionGroups": [
+    {
+      "blockId": "B17",
+      "kind": "straight",
+      "printedPages": [
+        295,
+        296
+      ],
+      "scanSpreads": [
+        "21R",
+        "22L"
+      ],
+      "printedQuestionsFirstPage": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "printedQuestionsSecondPage": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sourceCount": 15
+    },
+    {
+      "blockId": "S13",
+      "kind": "scenario",
+      "printedPages": [
+        296
+      ],
+      "scanSpreads": [
+        "22L"
+      ],
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "portalLinkedScenarioVerified": false
+    }
+  ],
+  "originalSourceKeyCautions": [
+    {
+      "blockId": "B17",
+      "printedQuestionNumber": 5,
+      "status": "unqualified-adiabatic-isentropic-confusion",
+      "note": "No entropy change only for reversible adiabatic or zero entropy generation, not every adiabatic path."
+    },
+    {
+      "blockId": "B17",
+      "printedQuestionNumber": 6,
+      "observedLetter": "c",
+      "status": "compulsory-source-key-error",
+      "note": "A reversible process can have ΔS_system positive/negative with reversible heat exchange. The source claims constant system entropy for every reversible change."
+    },
+    {
+      "blockId": "B17",
+      "printedQuestionNumber": 7,
+      "observedLetter": "b",
+      "status": "compulsory-universal-second-law-correction",
+      "note": "Universe total entropy is nondecreasing (ΔS_universe≥0), not strictly increasing for an ideal reversible change."
+    },
+    {
+      "blockId": "B17",
+      "printedQuestionNumber": 11,
+      "observedLetter": "b",
+      "status": "compulsory-undefined-entropy-change-key-hold",
+      "note": "Source says 'entropy change will be maximum' for equal hot/cold temperatures but does not identify entropy of what; zero temperature gradient yields no efficient cyclic engine and no entropy production by reversible exchange."
+    },
+    {
+      "blockId": "S13",
+      "printedQuestionNumber": 4,
+      "observedLetter": "a",
+      "status": "compulsory-under-specified-numerical-hold",
+      "note": "Printed +61 J/K assumes 303 K constant warm reservoir; isolated finite warm-water mass, final T, and melting-water sensible heat are unspecified."
+    }
+  ],
+  "scienceCautions": [
+    "B17 Q1: heat is path dependent and not a state function; internal energy, pressure and temperature are equilibrium state properties.",
+    "B17 Q2 Clausius attribution is historical and should be separately fact checked before an original student-history item.",
+    "B17 Q3 energy-quality degradation describes irreversible entropy production for the total isolated system, not a guarantee that every individual subsystem's entropy always increases.",
+    "B17 Q4 net entropy change of the working gas on any complete thermodynamic cycle is zero because entropy is a state function, even when its entropy changes during intermediate legs.",
+    "B17 Q5 falsely suggests adiabatic automatically means no entropy change; only a reversible adiabatic process has ΔS_system=0, whereas an irreversible adiabatic process can have entropy generation.",
+    "B17 Q6 printed key c says system entropy remains constant for every reversible process; false. A reversible isothermal process absorbing Q_rev has ΔS_system=Q_rev/T>0; the surroundings have compensating entropy decrease, so total generation is zero.",
+    "B17 Q7 printed key b says entropy of universe 'always increases'; correct second law ΔS_universe≥0 with equality for ideal reversible processes and positive generation for irreversible changes.",
+    "B17 Q8 the SI entropy unit is joule per kelvin, J/K; do not confuse with joules of heat or kJ alone.",
+    "B17 Q9 treats disorder and unavailable energy as exact universal entropy measures; these are qualitative teaching heuristics. The thermodynamic definition involves dS=δQ_rev/T and statistical mechanics involves microstate multiplicity.",
+    "B17 Q10 actual irreversible finite-temperature-gradient heat transfer destroys exergy relative to an environment; broad all-real-process wording must include boundary and reference conditions rather than claim every heat transfer is necessarily irreversible.",
+    "B17 Q11 printed key b declares maximum entropy change at equal source/sink temperatures but no entropy-defined system or heat quantity is given; the two-reservoir heat-engine work limit is zero when T_h=T_c, while reversible zero-gradient transfer generates zero entropy. Mandatory wording/key hold.",
+    "B17 Q12 proposed heat death/entropy crisis is motivated by the Second Law but the cosmological fate of the actual universe requires additional cosmological assumptions; it is not a simple universal proven prediction.",
+    "B17 Q13 with BOTH reversible and adiabatic conditions, ΔS_system=0; this distinction corrects source Q5 and Q6.",
+    "B17 Q14 direct-order visual disorder is not a universal mathematical entropy definition; entropy depends on the number of accessible microstates and conditions.",
+    "B17 Q15 increasing temperature often increases entropy of stable material under fixed constraints but does not translate to a universal visually measurable 'disorder' rule.",
+    "S13 is ONE intact four-question original source scenario: 0.5 kg ice at 0°C placed in a finite insulated glass of initially 30°C water, latent heat 334 kJ/kg. Water mass and final equilibrium temperature are not supplied.",
+    "S13 Q1 isolated system total entropy never decreases; warm water alone can lose entropy while ice melting gains entropy.",
+    "S13 Q2 for ice melting isothermally at 273 K, ΔS_ice,melting=(0.5×334000)/273≈611.72 J/K, closest 612 J/K. If melted water later warms, that further positive entropy change must be included in the total.",
+    "S13 Q3 warm water entropy decreases as it transfers heat to melting ice, though quantitative change needs warm-water heat capacity, mass and final temperature.",
+    "S13 Q4 printed numerical +61 J/K comes from (0.5×334000)(1/273−1/303)≈60.57 J/K, using a constant 303 K warm reservoir that the insulated finite-water story does NOT specify. There is no unique numerical total entropy without water mass, heat capacity, final temperature and possible melted-ice warming. The correct qualitative result is ΔS_total≥0 for the isolated system.",
+    "On guidebook printed p295 Example 8.6, melting 700 g ice at 0°C with latent heat 336 kJ/kg gives approximately +861.5 J/K (using 273 K). Assignment 8.6 at 150°C removing 7373 J reversibly gives ΔS≈−17.4 J/K (using 423 K). These are independently calculated and are not teacher-approved publisher keys.",
+    "No original image, question text, distractors or published solution content is imported. Human teacher answer/option review, exact-source-matching rights, official per-question FBISE summative SLO/cognitive classification, school scoring and cloud-save remain on hold."
+  ],
+  "physicsPreflight": {
+    "secondLaw": {
+      "isolatedTotalEntropyNeverDecreases": true,
+      "entropyUniverseDeltaSMin": 0,
+      "strictIncreaseNotUniversal": true,
+      "reversibleTotalEntropyGenerationJPerK": 0,
+      "reversibleSystemEntropyMayBeNonzero": true,
+      "reversibleAdiabaticSystemDeltaSJPerK": 0,
+      "irreversibleAdiabaticSystemEntropyMayIncrease": true,
+      "cycleWorkingSystemDeltaSJPerK": 0
+    },
+    "exerciseS13": {
+      "iceMassKg": 0.5,
+      "iceInitialCelsius": 0,
+      "warmWaterInitialCelsius": 30,
+      "latentHeatFusionJPerKg": 334000,
+      "iceMeltingTemperatureK": 273,
+      "warmInitialTemperatureK": 303,
+      "iceMeltingEntropyJPerK": 611.7216117216117,
+      "printedApproxReservoirTotalEntropyJPerK": 60.566496210060556,
+      "printedQ4ResultRoundedJPerK": 61,
+      "warmWaterMassGiven": false,
+      "finalEquilibriumTemperatureGiven": false,
+      "iceWarmingAfterMeltingPossible": true,
+      "uniqueTotalEntropyNumberDeterminate": false,
+      "wholeSystemQualitativeEntropyChange": "nonnegative"
+    },
+    "page295ExampleAndAssignment": {
+      "exampleIceMassKg": 0.7,
+      "exampleLatentHeatJPerKg": 336000,
+      "exampleTemperatureK": 273,
+      "exampleEntropyGainJPerK": 861.5384615384614,
+      "assignmentRemovedHeatJ": -7373,
+      "assignmentBodyTemperatureK": 423,
+      "assignmentEntropyChangeJPerK": -17.430260047281322
+    }
+  },
+  "count": {
+    "reviewed": 19,
+    "straightReviewed": 15,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 13,
+    "noIdenticalStemObserved": 6,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "regularReviews": [
+    {
+      "sourceId": "XI-GB-U08-B17-Q001",
+      "blockId": "B17",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Heat is a path-dependent transfer quantity and is not a state function, whereas pressure, temperature and internal energy describe state",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q1 distinguishes heat from equilibrium state properties; the existing independent path-versus-state practice item is a conceptual link only, not an identical source question."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q002",
+      "blockId": "B17",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Rudolf Clausius introduced and developed the physical entropy concept in nineteenth-century thermodynamics",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q2 is historical attribution rather than a quantitative or general scientific entropy relation. No identical published independent attribution stem observed; verify historical wording separately."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q003",
+      "blockId": "B17",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Irreversible degradation of energy quality is associated with positive entropy production for the overall isolated system",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q3 generalizes entropy as energy degradation; distinguish entropy generation in a closed total system from entropy change of a subsystem that can decrease through heat export."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q004",
+      "blockId": "B17",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Entropy is a state function, so a system returning to the same equilibrium state after a complete Carnot cycle has zero net entropy change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC07"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q4 net cyclic ΔS_system=0 is valid even though system entropy can rise and fall on the four legs; source should not imply all individual Carnot legs are isentropic."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q005",
+      "blockId": "B17",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Zero entropy change for an adiabatic process requires reversibility or no entropy generation, not merely absence of heat flow",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q5 source appears to single out all adiabatic changes as no-entropy-change, which is untrue for irreversible adiabatic compression/friction. The precise qualifying case is reversible adiabatic or isentropic."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q006",
+      "blockId": "B17",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "During a reversible heat-exchange process system entropy may increase or decrease, so reversibility alone does not force ΔS_system=0",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory publisher-key flaw: B17 Q6 keyed c ('remains constant') for system entropy in any reversible process. In a reversible isothermal heat exchange ΔS_system=Q_rev/T can be nonzero; only total system-plus-surroundings entropy generation vanishes."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q007",
+      "blockId": "B17",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "The entropy of an isolated universe is nondecreasing, remaining constant for ideal reversible changes and increasing for irreversible ones",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory universal-quantifier flaw: B17 Q7 printed key b ('increases') for entropy of universe 'always'. The mathematically correct rule is ΔS_universe≥0; equality is allowed for reversible limiting processes."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q008",
+      "blockId": "B17",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "The SI unit of entropy and entropy change is joule per kelvin, J/K",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC11"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q8 asks units; independent released numerical entropy-change question uses J/K but is not an identical guidebook unit-question stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q009",
+      "blockId": "B17",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 295,
+        "pdfPage": 21,
+        "side": "right"
+      },
+      "topicSummary": "Entropy is defined thermodynamically through reversible heat divided by temperature; disorder and unavailable energy are limited heuristics",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q9 printed heuristic links disorder and unavailable energy; neither is a universal precise definition. In statistical mechanics S=k_B ln Ω for equiprobable states and entropy can be defined beyond simple 'disorder'."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q010",
+      "blockId": "B17",
+      "sourceSlotNumber": 10,
+      "printedQuestionNumber": 10,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "Irreversible heat transfer across finite temperature gradients tends to destroy available work relative to a specified environment",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC24"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q10 broadly says all real heat transfers reduce energy available for work. Exergy loss depends on reference environment, entropy generation and boundaries; finite-gradient transfer generates entropy whereas ideal reversible transfer need not."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q011",
+      "blockId": "B17",
+      "sourceSlotNumber": 11,
+      "printedQuestionNumber": 11,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "When engine hot and cold reservoirs are equal in temperature no positive-efficiency two-reservoir cyclic engine can operate",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC24"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory ambiguity/key concern: B17 Q11 asks for 'entropy change' without naming the system or exchange. Printed key b ('maximum') is unsupported. With infinitesimal reversible heat transfer across equal temperatures, total ΔS=0, and Carnot η=0."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q012",
+      "blockId": "B17",
+      "sourceSlotNumber": 12,
+      "printedQuestionNumber": 12,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "The textbook's entropy crisis or heat death concept is motivated by the Second Law rather than a proven forecast of cosmological destiny",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q12 keys the Second Law and discusses heat death. Present it as a thermodynamic idealization under specified universe assumptions, not a settled conclusion about the evolving cosmological universe."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q013",
+      "blockId": "B17",
+      "sourceSlotNumber": 13,
+      "printedQuestionNumber": 13,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "For an ideal reversible adiabatic process, the system entropy remains unchanged: ΔS=0",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q13 explicitly includes reversibility and adiabaticity, unlike Q5/Q6; ΔS=0 is then valid for a closed simple system, and the environment's entropy change also vanishes if adiabatic."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q014",
+      "blockId": "B17",
+      "sourceSlotNumber": 14,
+      "printedQuestionNumber": 14,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "Disorder can be a useful qualitative intuition for entropy but does not provide a universally reliable one-to-one order relation",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q14 printed key a 'direct relationship' should be contextualized; macroscopically entropy depends on microstate multiplicity and thermodynamic constraints, not a simple universal visual-disorder measure."
+    },
+    {
+      "sourceId": "XI-GB-U08-B17-Q015",
+      "blockId": "B17",
+      "sourceSlotNumber": 15,
+      "printedQuestionNumber": 15,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "Raising temperature often increases accessible microstates but a universal increase in visual disorder is not a precise thermodynamic rule",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B17 Q15 printed key suggests increased disorder; state entropy normally increases with temperature at fixed volume/pressure for stable positive-heat-capacity phases, but 'disorder' is not a rigorous standalone observable and transitions need care."
+    }
+  ],
+  "scenarioReviews": [
+    {
+      "sourceId": "XI-GB-U08-S13-Q01",
+      "blockId": "S13",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "For an isolated whole system, the total entropy cannot decrease; equality is possible in a reversible limit",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S13 Q1 source letter B 'never decreases' is physically consistent for an isolated complete system; do not confuse this with possible decreases in entropy of just the warm-water subsystem."
+    },
+    {
+      "sourceId": "XI-GB-U08-S13-Q02",
+      "blockId": "S13",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "The reversible entropy change of 0.5 kg of ice melting at 0°C is about 612 J/K for latent heat 334 kJ/kg",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC11"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S13 Q2 ΔS_ice=mL_f/T_m=(0.5×334000)/273≈611.72 J/K, nearest printed 612 J/K. This covers the phase change only, not the subsequent warming of meltwater to equilibrium."
+    },
+    {
+      "sourceId": "XI-GB-U08-S13-Q03",
+      "blockId": "S13",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "Warm water giving heat to colder melting ice decreases its own entropy, even while the entire isolated system gains entropy",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC11"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S13 Q3 water entropy falls as heat leaves it; evaluate its total change using the warm-water mass, heat capacity and temperature path for quantitative work."
+    },
+    {
+      "sourceId": "XI-GB-U08-S13-Q04",
+      "blockId": "S13",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 296,
+        "pdfPage": 22,
+        "side": "left"
+      },
+      "topicSummary": "An insulated mixture of ice at 0°C and a finite quantity of warm water at 30°C cannot yield a unique numeric total entropy change from latent heat alone",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC24"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory S13 Q4 source-answer hold: key A reports roughly +61 J/K from Q*(1/273−1/303), treating warm water as a 303 K reservoir. The actual insulated finite warm-water mass and final equilibrium temperature are not given; melted ice may also warm above 0°C. Total entropy production is nonnegative but its numeric magnitude is underdetermined."
+    }
+  ]
+}
