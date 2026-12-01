@@ -83,7 +83,7 @@ const lines=csv.trimEnd().replace(/\r/g,'').split('\n');
 const fields=parseCsv(lines.shift()),idx=Object.fromEntries(fields.map((f,i)=>[f,i]));
 const required=['source_id','grade','unit','kind','block_id','topic_or_scenario','printed_pages','scan_spread','printed_question_number','transcription_status','portal_match_status','portal_question_id','answer_qc_status','teacher_signoff_status','review_note'];
 assert.deepEqual(fields,required,'Source crosswalk has a stable schema');
-const seen=new Set(),unitCounts=new Map(),unmatched=new Map();
+const seen=new Set(),unitCounts=new Map(),unmatched=new Map();let visuallyIndexed=0;
 for(const line of lines){
  const row=parseCsv(line);assert.equal(row.length,fields.length,'Malformed source CSV row');
  const id=row[idx.source_id],known=details.get(id);
@@ -93,8 +93,15 @@ for(const line of lines){
  assert.equal(u,known.unit);assert.equal(Number(row[idx.grade]),11);
  assert.equal(row[idx.kind],known.kind);assert.equal(row[idx.block_id],known.block);
  assert.equal(row[idx.printed_question_number],known.printed);
- assert.equal(row[idx.transcription_status],'not-transcribed','No source text independently transcribed yet');
- assert.equal(row[idx.portal_match_status],'not-audited','Do not claim a guidebook portal exact match until individually verified');
+ const transcription=row[idx.transcription_status],match=row[idx.portal_match_status];
+ assert.ok(['not-transcribed','visual-indexed'].includes(transcription),'Unknown source review status');
+ if(transcription==='not-transcribed'){
+  assert.equal(match,'not-audited','Unaudited source may not claim a portal match');
+ }else{
+  visuallyIndexed++;
+  assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(match),'First-pass review is not exact, certified publisher import');
+ }
+ assert.notEqual(match,'verified-exact','No unverified exact source import is allowed');
  assert.equal(row[idx.portal_question_id],'','Do not guess a portal ID');
  assert.equal(row[idx.answer_qc_status],'not-reviewed','No academic review was conducted on these source slots');
  assert.equal(row[idx.teacher_signoff_status],'not-signed','No human teacher certification was given');
@@ -127,4 +134,4 @@ assert.ok(page.includes('for(let i=0;i<4;i++)addCell(tr,'));
 assert.equal((page.match(/<script\s+src=/g)||[]).length,1,'Dashboard should load exactly one approved sitewide print source');
 assert.ok(page.includes('src="../../shared/sitewide-science-print-v112.js?v=112"'),'Dashboard must keep trusted sitewide print/science formatting loader');
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/i.test(page),'This editorial dashboard must never read or write private learner data');
-console.log('V344 STATIC PASS: Grade XI '+grade.totalPublicBrowserPracticeMcqCount+' manifest-derived MCQs, 317 preliminary guidebook source slots, zero unverified imported IDs and no student data or false human approval.');
+console.log('V344 STATIC PASS: Grade XI '+grade.totalPublicBrowserPracticeMcqCount+' manifest-derived MCQs, 317 preliminary guidebook source slots, '+visuallyIndexed+' first-pass visual indices, zero false imported IDs and no student data or human approval.');

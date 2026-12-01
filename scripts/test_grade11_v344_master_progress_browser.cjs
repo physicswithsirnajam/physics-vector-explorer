@@ -45,6 +45,11 @@ const server=http.createServer((req,res)=>{
     const u8=await page.locator('#unitsBody tr').nth(7).innerText();
     assert.match(u8,new RegExp(grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount+' published'));
     assert.equal(await page.locator('#auditCards .audit').count(),2);
+    const evidence=JSON.parse(fs.readFileSync(path.join(root,'quality/master-progress/v345-u7-p223-firstpass-13.json'),'utf8'));
+    const u7Audit=await page.locator('#auditCards .audit').first().innerText();
+    assert.ok(u7Audit.includes('First-pass visual index: '+evidence.count.reviewed+' of 116'),'U7 source indexing progress not displayed');
+    assert.ok(u7Audit.includes('conceptual candidates: '+evidence.count.conceptualCandidates),'Conceptual candidates not reported');
+    assert.ok(u7Audit.includes('No candidate is an exact imported match.'),'Potential candidates must not masquerade as exact publisher imports');
     await page.locator('#grade').selectOption('9');
     assert.equal(await page.locator('#unitsBody tr').count(),9);
     assert.match(await page.locator('#unitsBody tr').first().innerText(),/Not connected/);
