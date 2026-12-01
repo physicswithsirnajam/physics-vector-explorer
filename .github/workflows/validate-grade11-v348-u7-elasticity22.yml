@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V355)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V356)
 on:
   pull_request:
     paths:
@@ -11,6 +11,7 @@ on:
       - "scripts/test_grade11_v353_u8_ideal_gas10_source_static.cjs"
       - "scripts/test_grade11_v354_u8_kinetic_theory9_source_static.cjs"
       - "scripts/test_grade11_v355_u8_gas_work_pv_scenario8_source_static.cjs"
+      - "scripts/test_grade11_v356_u8_gas_laws8_numbering_source_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -29,6 +30,7 @@ on:
       - "scripts/test_grade11_v353_u8_ideal_gas10_source_static.cjs"
       - "scripts/test_grade11_v354_u8_kinetic_theory9_source_static.cjs"
       - "scripts/test_grade11_v355_u8_gas_work_pv_scenario8_source_static.cjs"
+      - "scripts/test_grade11_v356_u8_gas_laws8_numbering_source_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -60,6 +62,8 @@ jobs:
           node scripts/test_grade11_v354_u8_kinetic_theory9_source_static.cjs
           node --check scripts/test_grade11_v355_u8_gas_work_pv_scenario8_source_static.cjs
           node scripts/test_grade11_v355_u8_gas_work_pv_scenario8_source_static.cjs
+          node --check scripts/test_grade11_v356_u8_gas_laws8_numbering_source_static.cjs
+          node scripts/test_grade11_v356_u8_gas_laws8_numbering_source_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
