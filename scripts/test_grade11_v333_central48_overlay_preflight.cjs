@@ -81,9 +81,9 @@ assert.equal(stagedRuntime.expected[8],48);
   keys[q.correctOptionId]++;
  }
  assert.deepEqual(keys,{A:3,B:3,C:3,D:3});
- assert.equal(grade.totalPublicBrowserPracticeMcqCount,2352,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
+ assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
  assert.equal(unit7.partialTestBuilderMcqCount,54);
- assert.equal(unit8.partialTestBuilderMcqCount,48);
+ assert.equal(unit8.partialTestBuilderMcqCount,60);
  assert.equal(unit8.assessmentStatus,'not-published');
  assert.equal(unit8.questionBankCount,0);
  assert.equal(unit8.cloudResultSaving,false);

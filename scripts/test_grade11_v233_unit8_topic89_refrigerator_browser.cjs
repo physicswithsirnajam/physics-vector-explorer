@@ -44,7 +44,7 @@ function sourceScience(){
   access:'public-unscored-study-teacher-review'
  });
  assert.match(u8.summary,/Ten source-based, unscored study lessons/);
- assert.match(u8.studentNotice,/48 original provisional browser MCQs/);
+ assert.match(u8.studentNotice,/60 original provisional browser MCQs/);
  assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');
  assert.equal(u7.questionBankCount,0);assert.equal(u7.assessmentStatus,'not-published');
  assert.equal(cat.resources.length,59);

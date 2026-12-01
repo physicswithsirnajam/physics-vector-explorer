@@ -33,9 +33,9 @@ assert.equal(originals.length,51);
 assert.equal(alternatives.length,15);
 assert.ok(originals.slice(1).every(row=>row.endsWith(',HOLD')),'Original NBF exercises all remain HOLD');
 assert.ok(alternatives.slice(1).every(row=>row.includes(',NO,NO,HOLD,')),'Prior 14 alternative candidates remain HOLD');
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2352);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
 assert.equal(u7.partialTestBuilderMcqCount,54);
-assert.equal(u8.partialTestBuilderMcqCount,48);
+assert.equal(u8.partialTestBuilderMcqCount,60);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.equal(u8.examReady,false);
@@ -90,7 +90,7 @@ const nav=read('shared/navigation.js'),hub=read('portal/learning-hub.js'),quick=
 assert.ok(builder.includes('live=n<=8')&&builder.includes('Number(el.value)>8'));
 assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
 assert.ok(engine.includes('practice-bank-unit8-v326.js'));
-assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===48'));
+assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===60'));
 assert.ok(hub.includes('u.unit===8&&u.practicePreviewStatus'));
 assert.ok(quick.includes('<option value="8">Unit 8'));
 for(const page of [builder,engine,nav,hub,quick,read('student-guide.html')])

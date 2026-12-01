@@ -25,8 +25,8 @@ async function run(){
     await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
     const unit8=page.locator('input[name="unit"][value="8"]');
     await unit8.waitFor();
-    const bank=await page.evaluate(async()=>{const x=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');return {length:x.questions.length,id:x.bankId,guide:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')).length,scenario:x.questions.filter(q=>q.stimulusSetId).length,steps:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')&&q.explanationHtml?.includes('Step 2.')).length,score:x.schoolScoredEligible,cloud:x.studentScoreCloudSave};});
-    assert.deepEqual(bank,{length:48,id:'PSN-XI-U08-V334-LIVE-48-ORIGINAL-PROVISIONAL-UNSCORED',guide:12,scenario:12,steps:12,score:false,cloud:false},'Browser must actually compose 36 immutable +12 original guide-topic checks');
+    const bank=await page.evaluate(async()=>{const x=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');return {length:x.questions.length,id:x.bankId,guide:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')).length,scenario:x.questions.filter(q=>q.stimulusSetId).length,set4:x.questions.filter(q=>q.id.startsWith('XI-U08-V337-SET4-SC')).length,steps:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')&&q.explanationHtml?.includes('Step 2.')).length,score:x.schoolScoredEligible,cloud:x.studentScoreCloudSave};});
+    assert.deepEqual(bank,{length:60,id:'PSN-XI-U08-V342-LIVE-60-ORIGINAL-PROVISIONAL-UNSCORED',guide:12,scenario:16,set4:12,steps:12,score:false,cloud:false},'Browser must actually compose 36 immutable +12 original guide-topic checks');
     assert.equal(await unit8.isDisabled(),false,'Unit8 checkbox must be enabled for browser self-practice');
     assert.equal(await unit8.isChecked(),true,'Unit8 deep-link must preselect the unit');
     await page.waitForFunction(()=>{
@@ -57,7 +57,7 @@ async function run(){
    await p.locator('#quiz:not(.hidden)').waitFor({timeout:20000});
    assert.equal(await p.locator('#stimulusPanel').isVisible(),true,'scenario stimulus must display for the question');
    assert.ok((await p.locator('#stimulusPanel').innerText()).includes('Original practice scenario'));
-   assert.deepEqual(errors,[],'Practice engine must load 48-item composed bank without JS exceptions');
+   assert.deepEqual(errors,[],'Practice engine must load 60-item composed bank without JS exceptions');
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
    assert.ok(overflow<=4,'practice engine mobile horizontal overflow');
   }finally{await p.close();}

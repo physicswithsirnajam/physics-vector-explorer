@@ -86,7 +86,7 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('.unit[data-unit="8"] a[href="./unit-08-v337-topic82-83-set4-selfcheck.html"]').count()>=1,'Quick Access Set4 link missing');
     await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('.unit[data-unit="8"] a[href="portal/unit-08-v337-topic82-83-set4-selfcheck.html"]').count(),1,'Student Guide Set4 missing');
-    assert.match(await page.locator('.unit[data-unit="8"]').innerText(),/48 provisional/);
+    assert.match(await page.locator('.unit[data-unit="8"]').innerText(),/60 provisional/);
    }finally{await page.close();}
   }
   console.log('V337 BROWSER PASS: original 12 Set4 choices, correct/incorrect two-step feedback, negative compression work, identical four-question scenario, last-question completion, mobile 390/320, no POST/grade saving and direct student navigation.');

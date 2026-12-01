@@ -15,7 +15,7 @@ const q=(unit,i,group=null)=>({
  sloCodes:[],cognitiveLevel:'Unspecified',difficulty:'Unspecified'
 });
 const u7=Array.from({length:54},(_,i)=>q(7,i+1));
-const u8=Array.from({length:48},(_,i)=>q(8,i+1,i<12?'U8-scenario-'+Math.floor(i/4):null));
+const u8=Array.from({length:60},(_,i)=>q(8,i+1,i<16?'U8-scenario-'+Math.floor(i/4):null));
 const u1=Array.from({length:50},(_,i)=>q(1,i+1));
 const all=[...u1,...u7,...u8];
 const cases=[
@@ -64,16 +64,16 @@ assert.match(builder,/el\.checked=el\.value==='7'\|\|el\.value==='8'/);
 assert.match(builder,/\$\('mode-practice'\)\.checked=true/);
 assert.match(builder,/const n=i\+1,live=n<=8/);
 assert.match(builder,/n===7\?'54 provisional MCQs/);
-assert.match(builder,/n===8\?'48 provisional MCQs/);
+assert.match(builder,/n===8\?'60 provisional MCQs/);
 assert.match(engine,/cfg\.units\.some\(u=>u===7\|\|u===8\)/);
 assert.match(engine,/PSNMultiUnitV56\.plan\(bank\.questions,eligible,cfg\.units,cfg\.arrangement,cfg\.count/);
 assert.match(engine,/!cfg\.units\.every\(u=>test\.some\(q=>q\.unit===u\)\)/);
 for(const src of [builder,engine])assert.match(src,/arrangement==='scenario'\?n>0&&n===count/,'Scenario-only exclusion of zero group must persist');
 const meta=json('question-bank/manifest.json').grades.find(g=>g.grade===11);
 assert.equal(meta.coreReleasedBankMcqCount,2250);
-assert.equal(meta.totalPublicBrowserPracticeMcqCount,2352);
+assert.equal(meta.totalPublicBrowserPracticeMcqCount,2364);
 const m7=meta.provisionalBrowserPracticeAdditions.find(u=>u.unit===7),m8=meta.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
-assert.equal(m7.liveMcqCount,54);assert.equal(m8.liveMcqCount,48);
+assert.equal(m7.liveMcqCount,54);assert.equal(m8.liveMcqCount,60);
 const catalog=json('portal/learning-catalog.json').grades.find(g=>g.grade===11).units;
 for(const u of [7,8]){
  const row=catalog.find(x=>x.unit===u);

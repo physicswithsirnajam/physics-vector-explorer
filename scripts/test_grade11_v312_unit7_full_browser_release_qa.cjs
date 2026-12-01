@@ -44,7 +44,7 @@ function sourceGates(){
  assert.equal(stage.questions.length,30);
  assert.equal(original.size,54,'V306 first30, V312 12 and V318 12 original source questions');
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
- assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
 }
 async function pageContext(browser,width){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:false});
@@ -143,7 +143,9 @@ async function rejectionCase(browser,base,width){
   await page.locator('#arrangement').selectOption('scenario');
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreleased Unit7 shared-scenario sets cannot be invented');
   await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('48 eligible MCQ'),null,{timeout:30000});
+  const currentUnit8Count=JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.find(u=>u.unit===8).liveMcqCount;
+   assert.ok(currentUnit8Count>0,'Unit 8 browser-practice inventory must be present');
+   await page.waitForFunction(count=>document.getElementById('availabilityCount')?.textContent.includes(count+' eligible MCQ'),currentUnit8Count,{timeout:30000});
   assert.equal(await page.locator('input[name="unit"][value="8"]').isDisabled(),false);
   assert.equal(await page.locator('input[name="unit"][value="8"]').isChecked(),true);
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Unit8 independent ungraded practice is available');

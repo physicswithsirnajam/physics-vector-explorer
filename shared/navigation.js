@@ -138,7 +138,7 @@
     link('portal/unit-08-v324-application-selfcheck.html','Unit 8 · 12 application checks (ungraded)','unit8-application-checks'),
     link('portal/unit-08-v332-guide-set3-selfcheck.html','Unit 8 · Set 3 · 12 original guide MCQs (ungraded)','unit8-guide-set3-v332'),
      link('portal/unit-08-v337-topic82-83-set4-selfcheck.html','Unit 8 · Set 4 · 12 gas work and gas-law MCQs (ungraded, standalone)','unit8-original-set4-v337'),
-    link('build-your-physics-test.html?unit=8','Unit 8 · 48 MCQs / 3 scenarios · Build Your Test (ungraded)','unit8-builder-v334'),
+    link('build-your-physics-test.html?unit=8','Unit 8 · 60 MCQs / 4 scenarios · Build Your Test (ungraded)','unit8-builder-v342'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
     link('build-your-physics-test.html','Build a Physics Test','builder'),
@@ -148,7 +148,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 54 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 48 independently authored ungraded questions, including three intact four-question scenario groups and 12 guide-topic checks. Original exercise answers and school-scored assessments remain unreleased.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 54 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 60 independently authored ungraded questions, including four intact four-question scenario groups, 12 Set 3 guide-topic checks, and 12 Set 4 gas-law checks. Original exercise answers and school-scored assessments remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -295,7 +295,7 @@
       category:'STUDY',href:unit.landingHref||unit.learningPreviewHref,access:'public-link'});
     if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===54))add({id:'v140-practise-'+unit.unit,title:'Unit '+unit.unit+' · Build an MCQ Practice Test',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
-    if(unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===48)add({id:'v334-practise-u8',title:'Unit 8 · Build an MCQ Practice Test · 48 ungraded MCQs',
+    if(unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===60)add({id:'v342-practise-u8',title:'Unit 8 · Build an MCQ Practice Test · 60 ungraded MCQs',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit=8',access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
@@ -652,7 +652,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 54 provisional ungraded Test Builder MCQs, and Unit 8 has 48 original provisional ungraded Test Builder MCQs. No school-scored bank is released.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 study lessons are navigable; Unit 7 has 54 provisional ungraded Test Builder MCQs, and Unit 8 has 60 original provisional ungraded Test Builder MCQs. No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.

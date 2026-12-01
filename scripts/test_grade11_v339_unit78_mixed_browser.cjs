@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{
 const waitBuilder=async p=>{
  await p.waitForFunction(()=>{
   const s=document.getElementById('availabilityCount')?.textContent||'';
-  return s.includes('102 eligible MCQ')&&document.getElementById('pilotAvailability')?.textContent?.includes('Ready:');
+  return s.includes('114 eligible MCQ')&&document.getElementById('pilotAvailability')?.textContent?.includes('Ready:');
  },null,{timeout:60000});
  assert.equal(await p.locator('input[name="unit"]:checked').count(),2);
  for(const u of [7,8])assert.equal(await p.locator('input[name="unit"][value="'+u+'"]').isChecked(),true);

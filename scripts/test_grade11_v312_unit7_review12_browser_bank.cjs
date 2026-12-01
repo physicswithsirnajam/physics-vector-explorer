@@ -60,7 +60,7 @@ async function run(){
  assert.equal(map.get('XI-U07-T073-Q027').frameworkParentCognitive,'Application');
  const g=manifest.grades.find(g=>g.grade===11);
  assert.equal(g.coreReleasedBankMcqCount,2250);
- assert.equal(g.totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
  const u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
  assert.equal(u7.liveMcqCount,54);
  assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
@@ -74,20 +74,20 @@ async function run(){
  assert.equal(c7.newlyReviewedUnscoredCount,24);assert.equal(c7.ungradedEnrichmentMcqCount,4);
  assert.equal(c8.questionBankCount,0);
  // V313: prevent stale post-merge public counts while preserving 0 school-scored Unit 7/8 items.
- assert.equal(manifest.bankVersion,'v334-core2250-plus-unit7-54-plus-unit8-48-browser-ungraded-total2352');
- assert.equal(catalog.catalogVersion,'pilot-v334-unit8-48-independent-provisional-browser-practice-preserve-50-14-held');
+ assert.equal(manifest.bankVersion,'v342-core2250-plus-unit7-54-plus-unit8-60-browser-ungraded-total2364');
+ assert.equal(catalog.catalogVersion,'pilot-v342-unit8-60-independent-provisional-browser-practice-preserve-50-14-held');
  assert.match(catalog.accessNote,/54 source-matched provisional Unit 7 MCQs/);
- assert.match(catalog.accessNote,/2,352 provisional browser practice questions total/);
+ assert.match(catalog.accessNote,/2,364 provisional browser practice questions total/);
  assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);
  assert.match(builder,/Unit 7 caution:<\/strong> all 54 provisional source-matched MCQs/);
  assert.doesNotMatch(builder,/Unit 7 caution:<\/strong> all 30 provisional/);
  assert.match(builder,/Unit 7 cannot launch in Class Test mode or as a secure\/scored exam/);
- assert.match(builder,/Unit 8 now adds 48 original provisional questions/);assert.equal(c8.partialTestBuilderMcqCount,48);assert.equal(c8.questionBankCount,0);
+ assert.match(builder,/Unit 8 now adds 60 original provisional questions/);assert.equal(c8.partialTestBuilderMcqCount,60);assert.equal(c8.questionBankCount,0);
  assert.equal(c7.assessmentStatus,'not-published');
  assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
  for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);assert.match(page,/practice-bank-unit7-v318\.js\?v=318/);}
- assert.match(builder,/2,352/);assert.match(guide,/question-total">2352/);
- assert.match(guide,/String\(total\+102\)/);assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
+ assert.match(builder,/2,364/);assert.match(guide,/question-total">2364/);
+ assert.match(guide,/String\(total\+114\)/);assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(engine,/figure714TeachingCaution/);
  assert.match(engine,/unit7SloAuditNote/);
  assert.match(af,/P-11-B-22/);assert.match(af,/P-11-B-28/);assert.match(af,/50% MCQ marks and 50% descriptive marks/);
