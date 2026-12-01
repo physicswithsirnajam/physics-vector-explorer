@@ -97,7 +97,7 @@ Promise.all([loadJson('../../question-bank/manifest.json'),loadJson('../../porta
  const grade=manifest.grades.find(g=>g.grade===11),learning=catalog.grades.find(g=>g.grade===11);
  if(!grade||!learning||!Array.isArray(ledger.units))throw Error('The required Grade XI source inventory is unavailable');
  const roll=auditCSV(csv),published=new Map();
- for(const u of learning.units)if(u.unit<=5&&u.questionBankCount>0)published.set(u.unit,u.questionBankCount);
+ for(const u of learning.units){const count=u.questionBankCount>0?u.questionBankCount:(u.unit===6?u.partialTestBuilderMcqCount:0);if(u.unit<=6&&count>0)published.set(u.unit,count);}
  for(const u of grade.provisionalBrowserPracticeAdditions)published.set(u.unit,u.liveMcqCount);
  const sum=[...published.values()].reduce((a,b)=>a+b,0);
  if(sum!==grade.totalPublicBrowserPracticeMcqCount)throw Error('Published MCQ inventory does not reconcile with manifest');
