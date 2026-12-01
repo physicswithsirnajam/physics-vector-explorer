@@ -76,7 +76,7 @@ function renderUnitRows(rows){const grade=$('grade').value,filter=$('filter').va
   if(filter==='audit'&&!item.crosswalk)continue;
   const tr=document.createElement('tr');addCell(tr,'Grade '+item.grade+' · Unit '+item.unit);
   addCell(tr,item.grade===9?'Not connected':item.liveCount>0?item.liveCount.toLocaleString()+' published · coverage QC pending':'No central MCQs released');
-  for(let i=0;i<5;i++)addCell(tr,'Not audited');
+  for(let i=0;i<4;i++)addCell(tr,'Not audited');
   addCell(tr,item.simCount===null?'Not audited':item.simCount+' catalogued · quality audit pending');
   addCell(tr,'Not audited');
   addCell(tr,item.grade===9?'Grade IX sources to connect':item.liveCount>0?'Provisional practice · item approval varies':'Unit not yet released');
