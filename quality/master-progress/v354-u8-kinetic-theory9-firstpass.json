@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V354-U08-B04-9",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit 8 source guidebook B04, Kinetic Theory, all nine ordinary numbered MCQs on printed page 262, source PDF spread 6 left.",
+  "sourceEvidencePolicy": "Copyright-safe source identities, independent conceptual paraphrases, scientific caveats and candidate links only; no publisher-owned stems, answer choices, photographs, figures or original answer-key letters.",
+  "basis": "Verified original 29-spread image-only guidebook scan SHA-256; inspected printed p262 (PDF page6 left) at high resolution, comparing nine distinct numbered MCQ positions against all 60 currently released independently-authored Unit8 provisional practice stems.",
+  "scienceCautions": [
+    "B04 Q1 numeric translational mean energy at 27°C: (3/2)k_B T gives about 6.21e-21 J using 300 K and k_B=1.38e-23 J/K. 27°C = 300.15 K in precise SI conversion; school-level 300 K is acceptable when stated. Scientific calculation is independent of publisher key.",
+    "B04 Q2 asks for average *velocity*. A vector average is zero for an isotropic equilibrium gas with no bulk flow; mean *speed* is nonzero. Zero is not universal for flowing gases.",
+    "B04 Q3 is ambiguously phrased as 'average kinetic energy of an ideal gas' instead of per molecule; 3k_B T/2 applies per molecule and 3RT/2 per mole for translational kinetic energy, so the source should be clarified before any adaptation.",
+    "B04 Q4: RMS speed scales as square root of absolute T when molecular mass is fixed. The source labels v_rms a velocity; teach the scalar speed distinction.",
+    "B04 Q5 and Q9 substantially overlap in the no-intermolecular-force ideal-gas approximation. Source redundancy is not evidence of an exact portal duplicate.",
+    "B04 Q7: after halving particle number, both pressure and density halve only if volume and absolute temperature remain unchanged and the remaining gas re-equilibrates; generic removal can affect temperature if conditions are not controlled.",
+    "B04 Q8: adding heat increases a system's microscopic internal energy only under suitable process/energy-balance assumptions (e.g. no offsetting work); heat input does not necessarily imply rising temperature during a phase change.",
+    "B04 Q9's broad language about gas molecules lacking attraction applies to the idealized model, not to every real gas.",
+    "Source options and printed answer key, per-item official FBISE summative SLO/level, reproduction permissions and independent teacher approval remain pending; no automatic student release."
+  ],
+  "sciencePreflight": {
+    "meanTranslationalKineticEnergyJ": 6.2099999999999996e-21,
+    "temperatureSchoolApproxK": 300,
+    "rmsScaling": "v_rms = sqrt(3RT/M), proportional to sqrt(T) for constant molecular mass",
+    "gasRemovalCondition": "fixed absolute T and volume, particle count halves; pressure and density halve"
+  },
+  "count": {
+    "reviewed": 9,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 2,
+    "exactImportedMatches": 0,
+    "humanApproved": 0,
+    "sourceAnswerKeysVerified": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B04-Q001",
+      "blockId": "B04",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Mean translational kinetic energy per ideal-gas molecule at a given Celsius temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The public independent molecular-energy calculation at 300 K addresses the same physics; the printed 27°C requires 300.15 K or the school-level approximation 300 K. Correct scale is about 6.21 × 10^-21 J, but original guidebook answer key is not certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q002",
+      "blockId": "B04",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Vector mean molecular velocity in isotropic equilibrium without overall bulk flow",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A nonzero typical molecular speed coexists with approximately zero vector mean velocity under isotropic no-bulk-flow conditions; not interchangeable with mean speed or RMS speed. No identical public question observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q003",
+      "blockId": "B04",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Per-molecule translational mean kinetic energy formula of an ideal gas",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Correct model expression is (3/2)k_B T per molecule. Contrast with (3/2)RT per mole; source wording omits the per-molecule qualifier, so options need context-specific editorial review."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q004",
+      "blockId": "B04",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Root-mean-square molecular speed scaling with square root of absolute temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "At fixed molecular species, v_rms = sqrt(3RT/M) and therefore proportional to sqrt(T). Existing public set lacks an identical RMS-temperature stem; distinguish speed from velocity vector."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q005",
+      "blockId": "B04",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Negligible intermolecular attraction in the ideal-gas particle model",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A released original question about the ideal kinetic model's assumptions is a conceptual candidate; force-free travel between collisions is an approximation, not a description of all real gases."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q006",
+      "blockId": "B04",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Kinetic-model assumption excludes substantial intrinsic molecule volume",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Original public model-assumptions question is conceptually related; ideal particles are pointlike relative to vessel volume and collisions elastic."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q007",
+      "blockId": "B04",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Removing half the ideal-gas molecules from a rigid container at unchanged temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related independently authored density-pressure relation exists; at fixed T and V both mass density and pressure scale with particle number, whereas temperature is unchanged only if it is specifically held fixed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q008",
+      "blockId": "B04",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Heating and microscopic energy of the system's particles",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Temperature-dependent translational energy in the original released ideal-gas question relates to this idea, but the guidebook's broad 'heated substance' wording must not be equated with a temperature rise during phase change."
+    },
+    {
+      "sourceId": "XI-GB-U08-B04-Q009",
+      "blockId": "B04",
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 6,
+        "printedPage": 262,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Ideal kinetic model neglects intermolecular attractions or repulsions during free flight",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The independent ideal-gas assumptions question is related. The source generalizes the ideal-model premise to all gases; it overlaps strongly with B04 Q5 and requires explicit ideal-gas qualification."
+    }
+  ]
+}
