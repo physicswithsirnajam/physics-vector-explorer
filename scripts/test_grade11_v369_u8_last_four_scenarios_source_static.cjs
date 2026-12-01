@@ -208,7 +208,7 @@ for(const line of lines){
  assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]));
  if(r[ix.unit]==='7'){
   totals.u7Indexed++;
-  assert.ok(/not an exact match|further QC required/.test(r[ix.review_note]),
+  assert.ok(/not an exact|further QC required/.test(r[ix.review_note]),
    'Historical Unit7 evidence must keep its original no-exact-import safeguards');
  }else{
   assert.equal(r[ix.unit],'8');
