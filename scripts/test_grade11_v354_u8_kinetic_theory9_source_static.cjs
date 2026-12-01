@@ -82,7 +82,7 @@ function parse(line){
 const lines=read('quality/master-progress/guidebook-crosswalk-v344.csv').trimEnd().replace(/\r/g,'').split('\n');
 const headers=parse(lines.shift()),ix=Object.fromEntries(headers.map((x,i)=>[x,i]));
 assert.equal(headers.length,15);
-const rows=new Map(),counts={unit7:0,b01:0,b02:0,b03:0,b04:0,u8Pending:0,conceptual:0,exact:0,linked:0,scienceKey:0,signoffs:0};
+const rows=new Map(),counts={unit7:0,b01:0,b02:0,b03:0,b04:0,u8AdditionalIndexed:0,u8Pending:0,conceptual:0,exact:0,linked:0,scienceKey:0,signoffs:0};
 for(const line of lines){
  const r=parse(line),id=r[ix.source_id];
  assert.equal(r.length,15);
@@ -104,6 +104,12 @@ for(const line of lines){
    assert.equal(r[ix.transcription_status],'visual-indexed');
    assert.ok(r[ix.review_note].includes('V'+(350+block)),
     'Each prior source block retains its original version marker');
+  }else if(r[ix.transcription_status]==='visual-indexed'){
+   counts.u8AdditionalIndexed++;
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]),
+     'Future Unit8 indexing cannot declare exact publisher imports');
+   assert.ok(r[ix.review_note].includes('not an exact source import'),
+     'Later source reviews must preserve provenance of copied versus original questions');
   }else{
    counts.u8Pending++;
    assert.equal(r[ix.transcription_status],'not-transcribed');
@@ -112,8 +118,16 @@ for(const line of lines){
  }else throw Error('Unexpected grade-unit source '+id);
 }
 assert.equal(rows.size,318);
-assert.deepEqual(counts,{unit7:117,b01:8,b02:8,b03:10,b04:9,u8Pending:166,
- conceptual:107,exact:0,linked:0,scienceKey:0,signoffs:0});
+assert.equal(counts.unit7,117);
+assert.equal(counts.b01,8);
+assert.equal(counts.b02,8);
+assert.equal(counts.b03,10);
+assert.equal(counts.b04,9);
+assert.equal(counts.u8AdditionalIndexed+counts.u8Pending,166,
+ 'V354 historical B01-B04 reviewed source counts must remain unchanged');
+assert.ok(counts.conceptual>=107,'Prior 107 conceptual links must remain');
+for(const key of ['exact','linked','scienceKey','signoffs'])
+ assert.equal(counts[key],0,'No independently certified source imports, keys or teacher approvals');
 let candidates=0;
 for(let i=0;i<9;i++){
  const q=review.reviews[i],n=i+1,id='XI-GB-U08-B04-Q'+String(n).padStart(3,'0');
