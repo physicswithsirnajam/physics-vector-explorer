@@ -81,9 +81,18 @@ for(const line of columns){
   if(item.candidatePortalIds.length)conceptual++;else notExact++;
   reviewed.add(id);indexed++;
  }else{
-  // All other source slots are still deliberately unreviewed.
-  assert.ok(line.includes(',not-transcribed,not-audited,'),
-   'An unlisted source record claims a review or import: '+id);
+  // Later versioned first-pass batches may be indexed; the original V345 13 must remain unchanged.
+  const other=line.split(',');
+  assert.equal(other.length,15);
+  assert.equal(other[position.portal_question_id],'','No later source may claim exact imported identity without a certified workflow');
+  assert.equal(other[position.answer_qc_status],'not-reviewed');
+  assert.equal(other[position.teacher_signoff_status],'not-signed');
+  if(other[position.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(other[position.portal_match_status]),'Only non-certified source indexing may follow V345');
+  }else{
+   assert.equal(other[position.transcription_status],'not-transcribed');
+   assert.equal(other[position.portal_match_status],'not-audited');
+  }
  }
  total++;
 }
