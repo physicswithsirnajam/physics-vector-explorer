@@ -1,5 +1,23 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current progress — V349 (1 December 2026): Unit 7's 89 straight/end-of-unit guidebook questions are now all visually indexed.** The 28 questions in seven guidebook scenarios remain pending; Unit 8 has 201 preliminary source questions not yet indexed. Across both scanned chapters, the authoritative *preliminary* crosswalk remains **318 source slots**, **89 visually indexed** (all ordinary Unit 7 items), **59 conceptual portal-candidate links**, **229 not yet visually reviewed**, **zero verified exact publisher imports**, **zero source answer-key approvals or human signoffs**. This is not a claim that 89 guidebook questions were added to Build Your Test; the actual provisional Grade XI public bank remains **2,364** (Unit7 54; Unit8 60).
+
+## V349 — Final 29 ordinary / end-of-unit Unit 7 MCQs
+
+Direct high-resolution reinspection of the user's uploaded scanned **Unit 7 guidebook** establishes the following stable source blocks:
+- **B07:** Ductility/Deformation ordinary MCQs 1–13. Questions 1–6 appear on printed page **235**, PDF spread **10 right**; questions 7–13 appear on printed page **236**, spread **11 left**.
+- **B08:** Strain/Elastic Potential Energy ordinary MCQs 1–6 on printed page **239**, PDF spread **12 right**.
+- **B09:** End-of-unit MCQs 1–10 on printed page **241**, PDF spread **13 right**. V344 had incorrectly recorded printed **p242**; V349 corrects the page locator without changing any source-question count. The guidebook's end-of-unit block remains a separate collection from original NBF textbook end exercises that are still on academic HOLD.
+
+All **29** source IDs are now marked `visual-indexed`, not transcribed or imported. **21** have provisional, non-exact conceptual links to previously published 54 Unit 7 MCQ IDs, and **8** have no identical released stem observed. Across V345–V349, there are **59 conceptual-candidate records**, **zero exact imported records** and **zero independent science/teacher approvals**.
+
+**Science / answer-key caution flags:** brittle failure vs elastic limit and yielding (B07 Q3–Q6); strain-energy *density* versus total work/energy for stress–strain and force–extension graphs (B07 Q7 and B08 Q2–Q4); composition-dependent brittleness (B07 Q9–Q11); changes in spring-balance calibration after long use (B08 Q6); glue/amorphous classification and silicon network bonding (B09 Q1–Q3); and numerical assumptions for a weighted hanging wire, brass rod, cantilever bending and compressed rubber (B09 Q4–Q8). These are **review risks**, not automatically erroneous answers or authorization to republish protected stems. Preserve full source/answer-QC approval before public MCQ creation.
+
+**Efficiency improvement:** the existing V348 progressive source-QC workflow is extended to run the new V349 static verification. We did **not** create an additional near-duplicate GitHub Actions workflow. Historical V345–V348 checks still validate their own original records and allow subsequent noncertified visual indexing.
+
+Next: index and QC all **seven Unit 7 source scenarios (28 linked MCQs)** together as a single stable scenario-block batch, then tackle the Unit 8 source in topic groups. After source coverage, conduct option-by-option, calculation, source-rights and teacher approval checks before adding original, scientifically verified gap questions to Build Your Test.
+
+
 > **Current source-count correction — V348 (1 December 2026).** A high-resolution recheck of the original Unit 7 guidebook confirmed **22 ordinary questions in the Elasticity/Stress/Strain block**, not the 21 in our initial visual tally. Printed page 231 holds Q1–20 and page 232 holds Q21–22. The authoritative *preliminary* source-slot inventory is now **318** across the two uploaded guidebook chapters: **Unit 7 = 117** (89 straight/end-unit + 28 scenario), **Unit 8 = 201** (149 straight/end-unit + 52 scenario). **60/318** slots are now visually indexed through V348; **258** await first review. Earlier V344–V347 sections below retain their historical 317-denominator reports for transparency, not as current counts. This correction does **not** add any MCQ to Build Your Test.
 
 ## V348 — Unit 7 Elasticity/Stress/Strain, full 22-question source audit
