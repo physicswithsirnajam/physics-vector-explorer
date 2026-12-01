@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V353-U08-B03-10",
+  "reviewDate": "2026-12-01",
+  "scope": "Unit 8 guidebook B03 Ideal Gas Equation, ten numbered ordinary MCQs on printed p259 / PDF spread 4 right; associated Assignment 8.1 on the same page checked separately.",
+  "sourceEvidencePolicy": "Only independent conceptual summaries, stable source identifiers and page locators, mathematical preflight and editorial flags; publisher text, source options, keys and figures are not reproduced.",
+  "basis": "Direct manual inspection of the user-provided image-only College Physics Federal XI guidebook at high resolution; file SHA-256 verified and concepts matched provisionally against 60 independently authored Unit8 central bank items.",
+  "scienceCautions": [
+    "B03 Q3 and Q5 ask substantially the same ideal-gas-regime concept (higher temperature and lower pressure), although the stems differ. Check redundant coverage before writing new original items.",
+    "B03 Q7 contrasts the general law PV=nRT with PV=RT and P=RT/V, which are one-mole special cases. Distinguish general formula versus n=1 and verify unambiguous option framing before any classroom adaptation.",
+    "B03 Q10's phrase 'energy per particle per degree' is imprecise: k_B has dimensions J K^-1 and scales microscopic energies with absolute temperature; model-specific energy averages such as 3/2 k_B T must be stated explicitly.",
+    "B03 Q2 idealized assumptions neglect interactions except during elastic collisions and treat molecules as pointlike; they are not universal properties of real gases.",
+    "The worked Assignment 8.1 above the source MCQs uses P=1.013e5 Pa, V=20.0 m^3, k=1.38e-23 J/K and T=300 K. Independent calculation yields N=4.893719806763285e26 molecules; the scan appears to print 4.89e25, a factor-of-ten exponent inconsistency. Hold the printed worked result for teacher correction. This is separate from the ten indexed MCQs.",
+    "Do not assert publisher answer-key, options, individual FBISE summative SLO or independent human teacher certification from this first source-identity review."
+  ],
+  "assignmentCheck": {
+    "label": "Assignment 8.1, worked number of air molecules",
+    "printedPage": 259,
+    "pdfPage": 4,
+    "scanSide": "right",
+    "pressurePa": 101300,
+    "volumeM3": 20,
+    "temperatureK": 300,
+    "boltzmannJPerK": 1.38e-23,
+    "recomputedMoleculeCount": 4.893719806763285e+26,
+    "recomputedRounded": "4.89 × 10^26 molecules",
+    "sourcePrintedResultAppears": "4.89 × 10^25 molecules",
+    "status": "mathematical-discrepancy-held-for-manual-signoff",
+    "note": "Original paper scan manually inspected; no source example or result copied into public student practice."
+  },
+  "count": {
+    "reviewed": 10,
+    "conceptualCandidates": 8,
+    "noIdenticalStemObserved": 2,
+    "exactImportedMatches": 0,
+    "humanApproved": 0,
+    "sourceAnswerKeysVerified": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B03-Q001",
+      "blockId": "B03",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Molar amount n in the general ideal-gas equation PV=nRT",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A released calculation involving 0.500 mol conceptually uses the amount-of-substance variable, but its independently authored stem and options differ."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q002",
+      "blockId": "B03",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Idealized gas assumes negligible molecular volume and ignores intermolecular forces between collisions",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The independent kinetic-model assumptions question is conceptually related; it is not an exact source match or an approved source option."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q003",
+      "blockId": "B03",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Low-pressure and high-temperature regime usually makes a real gas behave more ideally",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical independently authored public question about combined high-temperature low-pressure ideality conditions observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q004",
+      "blockId": "B03",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Universal molar gas constant R in ideal-gas relation",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "An independently written gas-equation numerical cites R; concept overlaps but not an identical source question."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q005",
+      "blockId": "B03",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Real gases approach ideal behavior at comparatively high temperature and low pressure",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Rephrases source B03 Q3, creating source-internal redundancy, but no identical released public stem about the regime observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q006",
+      "blockId": "B03",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Numerical value and SI energy-per-temperature units of Boltzmann constant k",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Published calculation of k from R and Avogadro constant is a related concept, not a source-key certification."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q007",
+      "blockId": "B03",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "General ideal-gas equation PV=nRT and special one-mole cases",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "General PV=nRT applies to variable n; PV=RT and P=RT/V are valid only for n=1 mol and should not be presented as universally equivalent without a condition."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q008",
+      "blockId": "B03",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Correct SI unit of universal molar gas constant R, energy per mole per kelvin",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A released question explicitly states R with molar energy-per-temperature units in its givens; no identical source option/stem is certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q009",
+      "blockId": "B03",
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Relation between Boltzmann constant and molar gas constant, k=R/N_A",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Independent released MCQ calculates k from R and Avogadro number, a plausible conceptual match but not imported guidebook text."
+    },
+    {
+      "sourceId": "XI-GB-U08-B03-Q010",
+      "blockId": "B03",
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 4,
+        "printedPage": 259,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Boltzmann constant connects per-particle thermal energy scale with absolute temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Independent published per-molecule mean kinetic energy calculation illustrates the role of k; source phrasing 'energy per particle per degree' is imprecise without the relevant factor and physical model."
+    }
+  ]
+}
