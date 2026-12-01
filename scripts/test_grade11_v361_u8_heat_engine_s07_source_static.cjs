@@ -145,8 +145,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(counts,{unit7:117,unit8:100,unit8Pending:101,
- conceptual:152,exact:0,assigned:0,keyed:0,signed:0});
+assert.equal(counts.unit7,117);
+assert.equal(counts.unit8+counts.unit8Pending,201,
+ 'Unit8 source slots remain 201 as later visual reviews are added');
+assert.ok(counts.unit8>=100,
+ 'The first 100 visually indexed Unit8 questions through V361 remain intact');
+assert.ok(counts.conceptual>=152,
+ 'Earlier 152 tentative conceptual overlaps must not be lost');
+for(const key of ['exact','assigned','keyed','signed'])
+ assert.equal(counts[key],0,'Publisher imports or certified original keys remain withheld');
 const all=[...evidence.regularReviews,...evidence.scenarioReviews],sourceIds=new Set();
 let conceptual=0;
 for(const q of all){
