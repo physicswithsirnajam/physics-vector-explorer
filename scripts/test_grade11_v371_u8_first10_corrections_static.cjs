@@ -114,9 +114,10 @@ assert.equal(notDrafted.filter(x=>x.priority==='P0').length,12);
 assert.equal(notDrafted.filter(x=>x.priority==='P1').length,12);
 for(const issue of notDrafted){
  if(issue.independentCorrectionDraftId){
-  assert.equal(issue.priority,'P0');
-  assert.ok(issue.independentCorrectionDraftId.startsWith('XI-U08-V372-DRAFT-'),
-   'Only later separately audited P0 teacher drafts may be linked');
+  assert.ok(issue.priority==='P0'||issue.priority==='P1');
+  assert.ok(issue.independentCorrectionDraftId.startsWith(
+   issue.priority==='P0'?'XI-U08-V372-DRAFT-':'XI-U08-V373-DRAFT-'),
+   'Only separately audited later teacher drafts may be linked');
   assert.equal(issue.correctionDraftStatus,'teacher-only-draft-not-yet-approved');
  }else{
   assert.equal(issue.independentCorrectionDraftId,undefined);
