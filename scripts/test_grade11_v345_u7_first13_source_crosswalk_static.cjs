@@ -110,11 +110,11 @@ for(const line of columns){
  }
  total++;
 }
-assert.equal(total,317);
+assert.equal(total,318);
 assert.equal(indexed,13);assert.equal(conceptual,5);assert.equal(notExact,8);
 assert.equal(reviewed.size,reviewMap.size);
 assert.ok(dashboard.includes("First-pass visual index: "));
 assert.ok(dashboard.includes("No candidate is an exact imported match."));
 assert.ok(dashboard.includes("status==='conceptual-candidate'"));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dashboard));
-console.log('V345 PASS: first 13/317 separate guidebook source slots visually indexed, 5 conceptual candidates valid in released Unit7 source, 8 no-identical-stem observations, 0 exact imports, keys and human approvals unchanged, all source holds intact.');
+console.log('V345 PASS: first 13/318 corrected guidebook source slots visually indexed, 5 conceptual candidates valid in released Unit7 source, 8 no-identical-stem observations, 0 exact imports, keys and human approvals unchanged, all source holds intact.');

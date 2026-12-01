@@ -28,10 +28,10 @@ assert.ok(Number.isInteger(grade.totalPublicBrowserPracticeMcqCount)&&grade.tota
 for(const unit of [6,7,8])assert.ok(Number.isInteger(released.get(unit))&&released.get(unit)>0,'Unit '+unit+' should remain active after any sanctioned content expansion');
 
 assert.equal(source.schemaVersion,1);
-assert.equal(source.evidenceStatus,'initial-visual-tally-needs-independent-rescan');
+assert.equal(source.evidenceStatus,'preliminary-visual-tally-partially-rescanned-needs-independent-verification');
 assert.equal(source.studentReleasePolicy,'no-publisher-question-import-without-authorization-and-scientific-human-QC');
 assert.deepEqual(source.units.map(u=>u.unit),[7,8]);
-const correctTallies=new Map([[7,{straight:88,scenario:28,total:116,groups:7,blocks:9}],
+const correctTallies=new Map([[7,{straight:89,scenario:28,total:117,groups:7,blocks:9}],
                              [8,{straight:149,scenario:52,total:201,groups:13,blocks:18}]]);
 const ids=new Set(),details=new Map(),blocks=new Map();
 for(const u of source.units){
@@ -68,7 +68,7 @@ for(const u of source.units){
  }
  blocks.set(u.unit,{straight,scenario});
 }
-assert.equal(ids.size,317,'Every visible question slot must have exactly one stable ID');
+assert.equal(ids.size,318,'Every visible question slot must have exactly one stable ID');
 // Crosswalk intentionally stores question locator fields only, not copyrighted question text/answers.
 function parseCsv(line){
  const fields=[];let value='',quoted=false;
@@ -109,8 +109,8 @@ for(const line of lines){
  unmatched.set(u,(unmatched.get(u)||0)+1);
 }
 assert.equal(seen.size,ids.size,'Some guidebook source IDs were lost');
-assert.deepEqual([...unitCounts].sort((a,b)=>a[0]-b[0]),[[7,116],[8,201]]);
-assert.deepEqual([...unmatched].sort((a,b)=>a[0]-b[0]),[[7,116],[8,201]]);
+assert.deepEqual([...unitCounts].sort((a,b)=>a[0]-b[0]),[[7,117],[8,201]]);
+assert.deepEqual([...unmatched].sort((a,b)=>a[0]-b[0]),[[7,117],[8,201]]);
 const m7=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===7);
 const m8=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
 assert.equal(m7.originalNbfEndExerciseStillHeld,34);
@@ -134,4 +134,4 @@ assert.ok(page.includes('for(let i=0;i<4;i++)addCell(tr,'));
 assert.equal((page.match(/<script\s+src=/g)||[]).length,1,'Dashboard should load exactly one approved sitewide print source');
 assert.ok(page.includes('src="../../shared/sitewide-science-print-v112.js?v=112"'),'Dashboard must keep trusted sitewide print/science formatting loader');
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/i.test(page),'This editorial dashboard must never read or write private learner data');
-console.log('V344 STATIC PASS: Grade XI '+grade.totalPublicBrowserPracticeMcqCount+' manifest-derived MCQs, 317 preliminary guidebook source slots, '+visuallyIndexed+' first-pass visual indices, zero false imported IDs and no student data or human approval.');
+console.log('V344 STATIC PASS: Grade XI '+grade.totalPublicBrowserPracticeMcqCount+' manifest-derived MCQs, 318 corrected preliminary guidebook source slots, '+visuallyIndexed+' first-pass visual indices, zero false imported IDs and no student data or human approval.');

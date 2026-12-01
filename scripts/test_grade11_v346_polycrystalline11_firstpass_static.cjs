@@ -92,7 +92,7 @@ for(const line of csv){
   }
  }
 }
-assert.equal(rows.size,317);assert.deepEqual(status,{v345:13,v346:11,other:293});
+assert.equal(rows.size,318);assert.deepEqual(status,{v345:13,v346:11,other:294});
 const dashboard=read('quality/master-progress/dashboard.html');
 assert.ok(dashboard.includes('First-pass visual index: ')&&dashboard.includes('conceptual candidates: '));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dashboard));
