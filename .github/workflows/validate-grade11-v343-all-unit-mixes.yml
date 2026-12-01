@@ -1,0 +1,48 @@
+name: Grade XI V343 All-Unit Build Your Test Combinations
+on:
+  pull_request:
+    paths:
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "scripts/test_grade11_v343_all_unit_mix_static.cjs"
+      - "scripts/test_grade11_v343_all_unit_mix_browser.cjs"
+      - "quality/grade11-v343-unit6-mix-and-student-history-roadmap.md"
+      - ".github/workflows/validate-grade11-v343-all-unit-mixes.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "scripts/test_grade11_v343_all_unit_mix_static.cjs"
+      - "scripts/test_grade11_v343_all_unit_mix_browser.cjs"
+      - ".github/workflows/validate-grade11-v343-all-unit-mixes.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  solo-and-mixed-all-8-unit-practice:
+    name: solo-and-mixed-all-8-unit-practice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Static planner, inventory, safety guards
+        run: |
+          node --check scripts/test_grade11_v343_all_unit_mix_static.cjs
+          node --check scripts/test_grade11_v343_all_unit_mix_browser.cjs
+          node scripts/test_grade11_v343_all_unit_mix_static.cjs
+          node scripts/test_grade11_v339_unit78_mixed_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Real 4-to-60 Unit6 combinations and all eight unit browser regression
+        run: |
+          node scripts/test_grade11_v343_all_unit_mix_browser.cjs
+          node scripts/test_grade11_v339_unit78_mixed_browser.cjs
