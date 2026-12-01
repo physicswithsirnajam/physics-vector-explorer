@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V372-U08-FINAL12-P0-INDEPENDENT-DRAFTS",
+  "date": "2026-12-01",
+  "purpose": "Remaining twelve P0 source-science problems from V370, each with an independently authored teacher-only replacement MCQ. All 22 P0 cases now have DRAFT proposals, not human scientific certification, SLO mapping or permission for student publication.",
+  "inputReviewQueuePath": "quality/master-progress/v370-u8-teacher-science-priority-queue.json",
+  "priorTeacherDraftPath": "quality/master-progress/v371-u8-p0-first10-independent-correction-drafts.json",
+  "sourceBankType": "teacher-only-independent-corrections",
+  "sourceIssuePriority": "P0",
+  "draftCount": 12,
+  "cumulativeP0DraftCount": 22,
+  "remainingP0UndraftedCount": 0,
+  "remainingP1UndraftedCount": 12,
+  "firstPassSourceIndexedTotal": 318,
+  "sourceKeyHumanSignoffCount": 0,
+  "independentDraftQualifiedTeacherSignoffCount": 0,
+  "officialFbiseItemSummativeMappingCertifiedCount": 0,
+  "studentPublicMcqAdditionCount": 0,
+  "existingGrade11PublicProvisionalMcqCount": 2364,
+  "existingUnit8PublicProvisionalMcqCount": 60,
+  "requirementsBeforeRelease": [
+    "Qualified Grade XI Physics teacher must independently verify all four options, single unique answer, physical model, mathematical derivations and explanatory wording.",
+    "Confirm the official FBISE HSSC-I Grade XI framework summative theory SLO ID and cognitive demand; do not substitute formative/PBA-only outcomes.",
+    "Preserve original publisher source stem, figure and printed key outside the independent student bank; confirm rights for any adapted content.",
+    "Require explicit individual teacher signoff, new permanent student question ID and separate future student-bank pull request after complete QC.",
+    "Do not activate school-scored exams, account/class results or cloud grade saving in this scientific review phase."
+  ],
+  "corrections": [
+    {
+      "correctionId": "XI-U08-V372-DRAFT-01",
+      "sourceIssueId": "XI-U08-QC-011",
+      "sourceId": "XI-GB-U08-S13-Q04",
+      "sourceOriginalPrintedPage": "296",
+      "sourceOriginalScan": "22L",
+      "originalIssueType": "missing-data",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Entropy production during melting in a fixed-temperature reservoir",
+      "originalSourceProblem": "Printed +61 J/K total assumes a constant 303 K hot reservoir, contrary to a finite insulated warm-water mass.",
+      "independentCorrectionRationale": "The original insulated finite-water source omitted the water mass and final equilibrium conditions while using a constant-temperature-bath calculation. This independently authored version states the required idealization and uses new numerical inputs.",
+      "question": {
+        "stem": "A very large water bath maintained at 300 K transfers 54,600 J to ice that melts at 273 K. Treat the bath temperature as constant, the ice as melting isothermally and the two bodies as the only heat-exchanging parts. What is the total entropy change of the ice and bath?",
+        "options": [
+          {
+            "label": "A",
+            "text": "−182 J/K"
+          },
+          {
+            "label": "B",
+            "text": "0 J/K"
+          },
+          {
+            "label": "C",
+            "text": "+18 J/K"
+          },
+          {
+            "label": "D",
+            "text": "+200 J/K"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Ice gains ΔS_ice = 54,600/273 = +200 J/K. The constant-temperature bath loses ΔS_bath = −54,600/300 = −182 J/K. Therefore ΔS_total = +18 J/K. An initially finite insulated glass of water would require additional equilibrium information; this new question explicitly uses a constant-temperature reservoir.",
+      "deterministicPhysicsPreflight": {
+        "heatToIceJ": 54600,
+        "iceMeltingK": 273,
+        "bathK": 300,
+        "iceEntropyJPerK": 200,
+        "bathEntropyJPerK": -182,
+        "totalEntropyJPerK": 18,
+        "constantHotReservoir": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-02",
+      "sourceIssueId": "XI-U08-QC-012",
+      "sourceId": "XI-GB-U08-B18-Q010",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "missing-data",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Ideal refrigerator COP and specified reservoir temperatures",
+      "originalSourceProblem": "Refrigerator COP 5 cannot yield 250 K without specifying the warm-side temperature silently set to 300 K.",
+      "independentCorrectionRationale": "The original guidebook's 250 K result silently assumed room temperature 300 K, which was absent from the printed problem. This newly worded version supplies that essential temperature.",
+      "question": {
+        "stem": "A reversible Carnot refrigerator operates between a room at 300 K and a colder compartment. Its cooling coefficient of performance is 5.0. What is the compartment temperature?",
+        "options": [
+          {
+            "label": "A",
+            "text": "200 K"
+          },
+          {
+            "label": "B",
+            "text": "250 K"
+          },
+          {
+            "label": "C",
+            "text": "275 K"
+          },
+          {
+            "label": "D",
+            "text": "360 K"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "For an ideal reversible refrigerator, COP_c = T_c/(T_h−T_c). Solving 5 = T_c/(300−T_c) gives 1500−5T_c=T_c, hence T_c=250 K. The hot-side temperature and ideal-model assumption are both explicitly supplied.",
+      "deterministicPhysicsPreflight": {
+        "coolingCOP": 5,
+        "hotKelvin": 300,
+        "coldKelvin": 250,
+        "model": "reversible-Carnot",
+        "coldFromCOPKelvin": 250
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-03",
+      "sourceIssueId": "XI-U08-QC-013",
+      "sourceId": "XI-GB-U08-B18-Q011",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "missing-data",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Non-universal Carnot efficiency scaling when hot temperature doubles",
+      "originalSourceProblem": "A fixed efficiency multiplier cannot follow solely from doubling T_h; explanation invents 200 K and 100 K.",
+      "independentCorrectionRationale": "The original published stem omitted the starting temperatures but the worked key invented them to claim a fixed efficiency multiplier. This independent example supplies both absolute temperatures and the fixed cold-side condition.",
+      "question": {
+        "stem": "A reversible Carnot engine operates between 500 K and 200 K. The hot-reservoir temperature is then doubled while the cold-reservoir temperature remains fixed. By what factor does its maximum thermal efficiency change?",
+        "options": [
+          {
+            "label": "A",
+            "text": "1.2"
+          },
+          {
+            "label": "B",
+            "text": "4/3"
+          },
+          {
+            "label": "C",
+            "text": "3/2"
+          },
+          {
+            "label": "D",
+            "text": "2"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Initially η_1=1−200/500=0.60. After increasing the hot temperature to 1000 K, η_2=1−200/1000=0.80. The factor is η_2/η_1=0.80/0.60=4/3. The factor depends on the stated initial reservoir ratio; it is not universal.",
+      "deterministicPhysicsPreflight": {
+        "initialHotK": 500,
+        "coldK": 200,
+        "newHotK": 1000,
+        "oldEfficiency": 0.6,
+        "newEfficiency": 0.8,
+        "efficiencyRatio": 1.3333333333333333
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-04",
+      "sourceIssueId": "XI-U08-QC-014",
+      "sourceId": "XI-GB-U08-B18-Q012",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "wrong-definition",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Open versus closed thermodynamic systems",
+      "originalSourceProblem": "Original thermodynamics definition ignores open systems exchanging mass and energy.",
+      "independentCorrectionRationale": "The source's definition wrongly treated constant mass as a universal condition of thermodynamic systems. These independently authored distractors distinguish open, closed and isolated boundary conditions.",
+      "question": {
+        "stem": "Which statement correctly describes an open thermodynamic system?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is unable to exchange energy with its surroundings"
+          },
+          {
+            "label": "B",
+            "text": "Its boundary allows energy exchange but never matter exchange"
+          },
+          {
+            "label": "C",
+            "text": "Its boundary permits both matter and energy to cross"
+          },
+          {
+            "label": "D",
+            "text": "Its total mass must remain constant at every instant"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "An open system/control volume permits mass to cross its boundary and can exchange energy through heat, work and flowing matter. A closed system excludes matter transfer, and an isolated system excludes both matter and energy transfer. An open system does not need constant contained mass.",
+      "deterministicPhysicsPreflight": {
+        "correctSystemKind": "open",
+        "massCrossingPermitted": true,
+        "energyCrossingPermitted": true,
+        "containedMassAlwaysConstant": false
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-015",
+      "sourceId": "XI-GB-U08-S04-Q01",
+      "sourceOriginalPrintedPage": "268",
+      "sourceOriginalScan": "9L",
+      "originalIssueType": "unsupported-model",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Compressed ideal gas transferred between two fixed volumes",
+      "originalSourceProblem": "The cylinder is called room-temperature LNG while every question applies ideal-gas relations.",
+      "independentCorrectionRationale": "The original uses LNG near room temperature yet applies ideal-gas equations. This independent version states an ideal compressed gas and a transfer between two distinct rigid tanks at equal initial/final absolute temperature.",
+      "question": {
+        "stem": "A compressed gas is assumed to behave ideally. The entire sample initially occupies a 12 L tank at an absolute pressure of 2.0 MPa. All the gas is transferred to an 8 L tank and returns to the same absolute temperature, with no gas lost. What is its final absolute pressure?",
+        "options": [
+          {
+            "label": "A",
+            "text": "1.33 MPa"
+          },
+          {
+            "label": "B",
+            "text": "2.0 MPa"
+          },
+          {
+            "label": "C",
+            "text": "3.0 MPa"
+          },
+          {
+            "label": "D",
+            "text": "4.0 MPa"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "The gas amount and temperature are unchanged, so Boyle's relation P_1V_1=P_2V_2 applies to the initial and final equilibrium states. P_2=2.0×12/8=3.0 MPa. The question explicitly describes gas rather than liquid LNG and avoids implying that a rigid tank physically changes volume.",
+      "deterministicPhysicsPreflight": {
+        "initialPressureMPa": 2,
+        "initialVolumeL": 12,
+        "finalVolumeL": 8,
+        "finalPressureMPa": 3,
+        "gasPhase": "assumed-ideal-compressed-gas",
+        "gasMassConserved": true,
+        "temperatureSame": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-06",
+      "sourceIssueId": "XI-U08-QC-016",
+      "sourceId": "XI-GB-U08-S06-Q02",
+      "sourceOriginalPrintedPage": "277",
+      "sourceOriginalScan": "13R",
+      "originalIssueType": "unsupported-model",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Internal-energy change in a genuinely closed rigid container",
+      "originalSourceProblem": "Sealed rigid pressure cooker that vents steam is not closed; 800−200 J simple heat subtraction is unjustified.",
+      "independentCorrectionRationale": "The original pressure-cooker scenario was described as sealed while allowing steam/energy to escape through a valve. This independent question removes the vent, explicitly states wall heat losses and excludes other work.",
+      "question": {
+        "stem": "A rigid sealed vessel contains a gas and does not vent any matter. During a process it absorbs 900 J of heat through one wall and loses 250 J of heat through another wall. No shaft, electrical or other work or energy transfers occur. What is the change in the gas internal energy?",
+        "options": [
+          {
+            "label": "A",
+            "text": "+1150 J"
+          },
+          {
+            "label": "B",
+            "text": "+250 J"
+          },
+          {
+            "label": "C",
+            "text": "+650 J"
+          },
+          {
+            "label": "D",
+            "text": "0 J"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "The container is a closed system with no mass crossing its boundary. Its fixed volume means boundary work is zero, and the problem excludes other work. Net heat into the gas is Q_net=900−250=+650 J, so ΔU=+650 J. In contrast, a valve releasing steam would require an open-control-volume energy balance.",
+      "deterministicPhysicsPreflight": {
+        "heatIntoGasJ": 900,
+        "heatLostThroughWallJ": 250,
+        "netHeatIntoGasJ": 650,
+        "netWorkByJ": 0,
+        "deltaInternalEnergyJ": 650,
+        "massOutflow": false
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-07",
+      "sourceIssueId": "XI-U08-QC-017",
+      "sourceId": "XI-GB-U08-S02-Q02",
+      "sourceOriginalPrintedPage": "260",
+      "sourceOriginalScan": "5L",
+      "originalIssueType": "solution-arithmetic",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Correct ideal-gas amount calculation",
+      "originalSourceProblem": "Original worked explanation prints 4.6 for PV/(RT), while source choice and correct calculation give about 406 mol.",
+      "independentCorrectionRationale": "The original guidebook option gave about 406 mol but its published working incorrectly stated 4.6. This independent example uses new P and V data, confirms the units, and produces a self-consistent result.",
+      "question": {
+        "stem": "An ideal gas occupies 40 L at an absolute pressure of 150 atm and a temperature of 300 K. Take the gas constant as R = 0.0821 L·atm·mol⁻¹·K⁻¹. Approximately how many moles of gas are present?",
+        "options": [
+          {
+            "label": "A",
+            "text": "2.44 mol"
+          },
+          {
+            "label": "B",
+            "text": "24.4 mol"
+          },
+          {
+            "label": "C",
+            "text": "244 mol"
+          },
+          {
+            "label": "D",
+            "text": "2440 mol"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Use PV=nRT: n=PV/(RT)=(150 atm×40 L)/(0.0821 L·atm·mol⁻¹·K⁻¹×300 K)=6000/24.63≈243.61 mol≈244 mol. The arithmetic shows the complete units and does not reproduce the source's erroneous worked numerical result.",
+      "deterministicPhysicsPreflight": {
+        "pressureAtm": 150,
+        "volumeL": 40,
+        "temperatureK": 300,
+        "gasConstantLAtmPerMolK": 0.0821,
+        "moles": 243.60535931790497,
+        "nearestMoles": 244
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-08",
+      "sourceIssueId": "XI-U08-QC-018",
+      "sourceId": "XI-GB-U08-B18-Q003",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "unsupported-model",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "An exchanging human body is an open system",
+      "originalSourceProblem": "Fasting human metabolism does not imply zero heat transfer; living organisms exchange matter and heat.",
+      "independentCorrectionRationale": "The original source called fasting metabolism adiabatic without heat-boundary assumptions. This independently worded item describes explicit matter and heat exchange and asks for a defined system classification.",
+      "question": {
+        "stem": "A person's body exchanges oxygen and carbon dioxide with the surrounding air and transfers heat to that air. If the body is considered the thermodynamic system, which classification is appropriate?",
+        "options": [
+          {
+            "label": "A",
+            "text": "An isolated system"
+          },
+          {
+            "label": "B",
+            "text": "A perfectly closed system"
+          },
+          {
+            "label": "C",
+            "text": "An open system"
+          },
+          {
+            "label": "D",
+            "text": "A thermodynamically reversible system"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Mass enters and leaves the body through breathing, and energy is exchanged through heat and other processes. A system permitting matter and energy exchange is open. Fasting is not evidence that the body is adiabatic, closed, isolated or reversible.",
+      "deterministicPhysicsPreflight": {
+        "matterExchange": true,
+        "heatExchange": true,
+        "classification": "open",
+        "adiabaticByFastingAlone": false
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-09",
+      "sourceIssueId": "XI-U08-QC-019",
+      "sourceId": "XI-GB-U08-B18-Q009",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "missing-data",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Work comparison for specified expansion paths",
+      "originalSourceProblem": "Maximum gas work depends on common initial conditions, final state and allowed paths, absent from stem.",
+      "independentCorrectionRationale": "The original asked for maximum work without a common starting state, final volume, ideal-gas model or allowed paths. This independently authored comparison includes those conditions and identifies work done by the gas.",
+      "question": {
+        "stem": "The same amount of ideal gas starts at the same initial pressure, temperature and volume. In three separate reversible processes, it expands to the same larger final volume: (I) constant pressure at its initial pressure, (II) constant temperature and (III) adiabatically, with γ>1. For which path is the work done BY the gas greatest?",
+        "options": [
+          {
+            "label": "A",
+            "text": "I: constant-pressure expansion"
+          },
+          {
+            "label": "B",
+            "text": "II: isothermal expansion"
+          },
+          {
+            "label": "C",
+            "text": "III: reversible adiabatic expansion"
+          },
+          {
+            "label": "D",
+            "text": "The work is equal on all three paths"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "A",
+      "workedTeacherExplanation": "For V>V_initial, P_isobaric=P_initial, P_isothermal=P_initial(V_initial/V), and P_adiabatic=P_initial(V_initial/V)^γ with γ>1. Thus P_isobaric>P_isothermal>P_adiabatic throughout the common expansion interval, and W_by=∫P dV is largest along the constant-pressure path. The final temperatures are not constrained to be equal.",
+      "deterministicPhysicsPreflight": {
+        "initialStateCommon": true,
+        "finalVolumeCommon": true,
+        "expansion": true,
+        "gammaGreaterThanOne": true,
+        "workOrdering": [
+          "isobaric",
+          "isothermal",
+          "reversible-adiabatic"
+        ]
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-10",
+      "sourceIssueId": "XI-U08-QC-020",
+      "sourceId": "XI-GB-U08-B18-Q015",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Path-independent energy states versus path-dependent heat",
+      "originalSourceProblem": "Both gravitational potential-energy and kinetic-energy changes are path independent between fixed states.",
+      "independentCorrectionRationale": "The source permitted both potential- and kinetic-energy changes as defensible path-independent answers. The new question instead asks for the single path-dependent transfer quantity, making heat uniquely correct.",
+      "question": {
+        "stem": "A closed system follows two different processes between exactly the same initial and final thermodynamic and mechanical states. Which quantity may differ between the two paths?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Change in internal energy"
+          },
+          {
+            "label": "B",
+            "text": "Heat transferred across the boundary"
+          },
+          {
+            "label": "C",
+            "text": "Change in kinetic energy"
+          },
+          {
+            "label": "D",
+            "text": "Change in gravitational potential energy"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Internal energy, kinetic energy and gravitational potential energy are state-dependent, so their changes are fixed by the same initial and final full states. Heat transferred is a path-dependent energy transfer; it can differ between processes, balanced by differing work in the First Law.",
+      "deterministicPhysicsPreflight": {
+        "fixedEndpoints": true,
+        "pathDependentQuantity": "heat",
+        "stateChangeQuantities": [
+          "internal",
+          "kinetic",
+          "gravitational-potential"
+        ]
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-11",
+      "sourceIssueId": "XI-U08-QC-021",
+      "sourceId": "XI-GB-U08-B17-Q005",
+      "sourceOriginalPrintedPage": "295",
+      "sourceOriginalScan": "21R",
+      "originalIssueType": "wrong-condition",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Entropy production in an insulated irreversible gas process",
+      "originalSourceProblem": "Adiabatic does not imply isentropic when internal irreversibility produces entropy.",
+      "independentCorrectionRationale": "The source treated every adiabatic process as having constant entropy. This independent process explicitly establishes internal irreversibility and a temperature rise, so positive gas entropy change is physically supported.",
+      "question": {
+        "stem": "An ideal gas in a closed, rigid, thermally insulated vessel is stirred by a paddle wheel. Mechanical work is dissipated into the gas and its temperature rises from one equilibrium state to another. No mass or heat crosses the vessel boundary. What happens to the gas entropy?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It remains constant because Q=0"
+          },
+          {
+            "label": "B",
+            "text": "It increases due to internal entropy production"
+          },
+          {
+            "label": "C",
+            "text": "It decreases because the process involves work input"
+          },
+          {
+            "label": "D",
+            "text": "Its change must equal the entropy change of the surroundings"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Although the process is adiabatic (Q=0), paddle-wheel dissipation is irreversible. For a fixed amount of ideal gas at constant volume with positive heat capacity and T_final>T_initial, ΔS_gas=nC_v ln(T_final/T_initial)>0. Adiabatic does not by itself imply isentropic; reversible adiabatic would give ΔS=0.",
+      "deterministicPhysicsPreflight": {
+        "closed": true,
+        "rigid": true,
+        "adiabatic": true,
+        "irreversible": true,
+        "finalTemperatureGreater": true,
+        "systemEntropyIncrease": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V372-DRAFT-12",
+      "sourceIssueId": "XI-U08-QC-022",
+      "sourceId": "XI-GB-U08-B15-Q013",
+      "sourceOriginalPrintedPage": "287",
+      "sourceOriginalScan": "18R",
+      "originalIssueType": "ambiguous-answer",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Net work as area enclosed by a clockwise P–V cycle",
+      "originalSourceProblem": "The net work of a P–V cycle is signed area enclosed, not an unspecified area under one graph.",
+      "independentCorrectionRationale": "The original source described unspecified area under a P–V graph rather than the net area enclosed by the full cycle. This independent problem states every leg, direction and pressure–volume unit.",
+      "question": {
+        "stem": "A gas follows a clockwise rectangular cycle on a pressure–volume diagram: it expands from 1 L to 3 L at 300 kPa, its pressure drops to 100 kPa at fixed volume, it compresses to 1 L at 100 kPa and finally returns to the initial pressure at fixed volume. What is its net work done BY the gas per cycle?",
+        "options": [
+          {
+            "label": "A",
+            "text": "−400 J"
+          },
+          {
+            "label": "B",
+            "text": "0 J"
+          },
+          {
+            "label": "C",
+            "text": "+400 J"
+          },
+          {
+            "label": "D",
+            "text": "+600 J"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Expansion at 300 kPa gives W_exp=300 kPa×(3−1)L=+600 J. Compression at 100 kPa gives W_comp=100 kPa×(1−3)L=−200 J. The constant-volume legs contribute zero, so W_cycle=+400 J. Equivalently, the positive enclosed loop area is (300−100)kPa×(3−1)L=400 J, since 1 kPa·L=1 J.",
+      "deterministicPhysicsPreflight": {
+        "highPressureKPa": 300,
+        "lowPressureKPa": 100,
+        "initialVolumeL": 1,
+        "finalExpansionVolumeL": 3,
+        "workExpansionJ": 600,
+        "workCompressionJ": -200,
+        "netWorkByJ": 400,
+        "clockwise": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Original independent physics concept; map to current FBISE Grade XI framework through qualified teacher",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; inspect one best answer, all four options, science solution, current official FBISE summative SLO/cognitive classification, original source rights and student readiness",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    }
+  ]
+}
