@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V371)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V372)
 on:
   pull_request:
     paths:
@@ -27,6 +27,7 @@ on:
       - "scripts/test_grade11_v369_u8_last_four_scenarios_source_static.cjs"
       - "scripts/test_grade11_v370_u8_teacher_review_queue_static.cjs"
       - "scripts/test_grade11_v371_u8_first10_corrections_static.cjs"
+      - "scripts/test_grade11_v372_u8_final12_corrections_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -61,6 +62,7 @@ on:
       - "scripts/test_grade11_v369_u8_last_four_scenarios_source_static.cjs"
       - "scripts/test_grade11_v370_u8_teacher_review_queue_static.cjs"
       - "scripts/test_grade11_v371_u8_first10_corrections_static.cjs"
+      - "scripts/test_grade11_v372_u8_final12_corrections_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -124,6 +126,8 @@ jobs:
           node scripts/test_grade11_v370_u8_teacher_review_queue_static.cjs
           node --check scripts/test_grade11_v371_u8_first10_corrections_static.cjs
           node scripts/test_grade11_v371_u8_first10_corrections_static.cjs
+          node --check scripts/test_grade11_v372_u8_final12_corrections_static.cjs
+          node scripts/test_grade11_v372_u8_final12_corrections_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs

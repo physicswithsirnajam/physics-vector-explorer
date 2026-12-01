@@ -43,10 +43,11 @@ assert.ok(original.includes('teacher review required'));
 assert.equal(queue.queueCount,34);
 assert.deepEqual(queue.countByPriority,{P0:22,P1:12});
 assert.equal(queue.issues.length,34);
-assert.equal(queue.secondRoundCorrectionPhase.latestBatch,'V371');
-assert.equal(queue.secondRoundCorrectionPhase.teacherDraftsPrepared,10);
-assert.equal(queue.secondRoundCorrectionPhase.highPriorityIssuesStillWithoutIndependentDraft,12);
-assert.equal(queue.secondRoundCorrectionPhase.remainingAllIssuesWithoutIndependentDraft,24);
+assert.ok(['V371','V372'].includes(queue.secondRoundCorrectionPhase.latestBatch),
+ 'Historical ten teacher drafts remain valid after subsequent independently audited batches');
+assert.ok(queue.secondRoundCorrectionPhase.teacherDraftsPrepared>=10);
+assert.ok(queue.secondRoundCorrectionPhase.highPriorityIssuesStillWithoutIndependentDraft<=12);
+assert.ok(queue.secondRoundCorrectionPhase.remainingAllIssuesWithoutIndependentDraft<=24);
 assert.equal(queue.secondRoundCorrectionPhase.fullAnswerOptionReviewComplete,false);
 assert.equal(queue.secondRoundCorrectionPhase.qualifiedTeacherApprovals,0);
 assert.equal(queue.secondRoundCorrectionPhase.publicationsApproved,0);
@@ -111,7 +112,18 @@ const notDrafted=queue.issues.filter(q=>!seenQueue.has(q.issueId));
 assert.equal(notDrafted.length,24);
 assert.equal(notDrafted.filter(x=>x.priority==='P0').length,12);
 assert.equal(notDrafted.filter(x=>x.priority==='P1').length,12);
-assert.ok(notDrafted.every(x=>!x.independentCorrectionDraftId));
+for(const issue of notDrafted){
+ if(issue.independentCorrectionDraftId){
+  assert.equal(issue.priority,'P0');
+  assert.ok(issue.independentCorrectionDraftId.startsWith('XI-U08-V372-DRAFT-'),
+   'Only later separately audited P0 teacher drafts may be linked');
+  assert.equal(issue.correctionDraftStatus,'teacher-only-draft-not-yet-approved');
+ }else{
+  assert.equal(issue.independentCorrectionDraftId,undefined);
+ }
+}
+assert.ok(queue.issues.filter(x=>x.independentCorrectionDraftId).length>=10,
+ 'Original first ten linked drafts must remain retained');
 assert.ok(notDrafted.every(x=>x.status==='awaiting-qualified-teacher-review'));
 assert.ok(queue.issues.every(x=>x.qualifiedHumanSignoff===false));
 assert.ok(queue.issues.every(x=>x.studentPublicationApproved===false));
