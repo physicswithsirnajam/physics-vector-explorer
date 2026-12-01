@@ -27,7 +27,7 @@ function main(){
  assert.equal(index.officialFrameworkSourceSha256,'b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950');
  const baseline=index.existingPublishedPracticeBaseline;
  assert.deepEqual(baseline,{units1to6:2250,unit7:42,total:2292,unit8:0});
- assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2352);
+ assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2364);
  assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
  assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
  assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
@@ -84,7 +84,7 @@ function main(){
  const builder=file('build-your-physics-test.html'),engine=file('practice-engine/index.html');
  assert.doesNotMatch(builder,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
  assert.doesNotMatch(engine,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
- assert.match(builder,/2,352/);
+ assert.match(builder,/2,364/);
  console.log('V314 historical audit PASS: 12 original keyless source review IDs; prior 42/2292 baseline preserved; subsequent V318 live bank 54/2304 and Unit8 held.');
 }
 main();

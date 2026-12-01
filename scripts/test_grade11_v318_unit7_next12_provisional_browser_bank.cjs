@@ -108,10 +108,10 @@ function checks(){
  assert.equal(c7.cloudResultSaving,false);
  assert.equal(c8.questionBankCount,0);
  assert.match(catalog.accessNote,/2,364/);
- assert.match(builder,/2,352/);
+ assert.match(builder,/2,364/);
  assert.match(builder,/all 54 provisional source-matched MCQs/);
  assert.match(guide,/question-total">2364/);
- assert.match(guide,/String\(total\+114\)/); // U7 54 + U8 48 ungraded in public guide
+ assert.match(guide,/String\(total\+114\)/); // U7 54 + U8 60 ungraded in public guide
  assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(framework,/54 original-source/);
  assert.match(framework,/same fixed applied load/i);

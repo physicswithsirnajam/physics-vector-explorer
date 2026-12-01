@@ -113,7 +113,7 @@ assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded
  'Student guide source inventory summary must match the current Unit7 count');
 assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
  'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
-assert.ok(guide.includes('String(total+114)'),'Student guide JS aggregate must match 54 Unit7 + 48 Unit8 provisional counts');
+assert.ok(guide.includes('String(total+114)'),'Student guide JS aggregate must match 54 Unit7 + 60 Unit8 provisional counts');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
 assert.ok(nav.includes('partialTestBuilderMcqCount==='+expectedUnit),
