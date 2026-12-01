@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V362-U08-B13-S08-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Original Grade XI Unit8 guidebook printed p281 / PDF page15 right: B13 four ordinary Reversible/Irreversible MCQs and one intact S08 four-question linked frictionless-piston scenario.",
+  "sourceEvidencePolicy": "Store only source positions and original conceptual paraphrases, published independent topical candidates, teacher QC cautions, and printed-key disagreement without reproducing the source MCQ texts, options, image or answer strip.",
+  "basis": "Manual high-resolution source scan inspection, SHA-256 checked against original user-provided image-only guidebook. Conceptual comparison to 60 existing independently authored Unit8 provisional browser questions; neither exact publisher reproduction nor independent answer-key approval.",
+  "sourceQuestionGroups": [
+    {
+      "blockId": "B13",
+      "kind": "straight",
+      "sourceCount": 4,
+      "printedPage": 281,
+      "scanSpread": "15R"
+    },
+    {
+      "blockId": "S08",
+      "kind": "scenario",
+      "sourceCount": 4,
+      "printedPage": 281,
+      "scanSpread": "15R",
+      "sharedStimulus": true,
+      "portalLinkedScenarioVerified": false
+    }
+  ],
+  "printedKeyQc": [
+    {
+      "blockId": "B13",
+      "printedQuestionNumber": 1,
+      "printedKeyLetterObserved": "c",
+      "scientificallyExpectedConditionalOptionLetter": "b",
+      "status": "compulsory-source-key-error",
+      "reason": "Irreversibility is associated with friction/entropy production, whereas adiabatic describes Q=0; the universal 'all sudden' phrasing is itself overbroad."
+    },
+    {
+      "blockId": "B13",
+      "printedQuestionNumber": 2,
+      "printedKeyLetterObserved": "c",
+      "scientificallyExpectedConditionalOptionLetter": "b",
+      "status": "compulsory-source-key-error",
+      "reason": "Mixing milk and tea is an irreversible mixing/thermal equilibration event; it is not a thermodynamic cycle."
+    },
+    {
+      "blockId": "B13",
+      "printedQuestionNumber": 3,
+      "printedKeyLetterObserved": "d",
+      "status": "editorial-underdetermined-all-of-these",
+      "reason": "One example is printed with unclear term 'rapid lignifications'; speed alone does not guarantee all examples are thermodynamically irreversible in an unqualified universal sense."
+    },
+    {
+      "blockId": "B13",
+      "printedQuestionNumber": 4,
+      "printedKeyLetterObserved": "b",
+      "status": "definition-incomplete",
+      "reason": "A reversible process requires both system and surroundings to be completely restored, not merely a return of system state."
+    }
+  ],
+  "scienceCautions": [
+    "B13 printed Q1 groups all sudden changes with frictional/dissipative events and marks key c 'adiabatic'. This is scientifically incorrect: friction/dissipation indicates irreversibility; adiabatic means zero heat transfer. Printed b is the relevant classification, but wording 'all sudden' remains too sweeping.",
+    "B13 printed Q2 describes spontaneous mixing and cooling and marks key c 'cyclic'. This is wrong: cold liquid mixing with hotter liquid is irreversible under ordinary spontaneous conditions; source option b is the defensible choice.",
+    "B13 printed Q3 includes the malformed expression 'rapid lignifications'. The broad all-of-these key d needs editorial correction and a specific thermodynamic process definition before student reuse.",
+    "B13 printed Q4 describes a reversible process solely as a system returning to initial state without net change. Truly reversible means system AND surroundings can be restored with no residual change; a cyclic system can return to its initial state through an irreversible process.",
+    "S08 shared source stimulus is a frictionless-piston ideal-gas expansion in thermal contact with a large heat reservoir at constant temperature, idealized to be reversed through infinitesimal parameter changes. Reversibility also presumes no finite gradient/friction/dissipation.",
+    "S08 Q1 distinguishes reversibility; the answer definition must mention system and surroundings restoration. The printed question's relevant option is B, but original source-key signoff is not granted.",
+    "S08 Q2 switches to most natural spontaneous processes rather than specifically testing the shared piston experimental conditions; general spontaneity typically signals irreversibility and positive total entropy production.",
+    "S08 Q3 switches from the original expansion to a hypothetical quasistatic frictionless compression. Infinite slowness and no friction do not automatically guarantee reversibility if finite-gradient heat flow or another dissipative mechanism remains.",
+    "S08 Q4 switches from piston apparatus to hot-tea cooling in cold air. Heat flow across a finite temperature difference is intrinsically irreversible, and this off-stimulus question weakens the coherence of the linked scenario.",
+    "No publisher answer choices or diagram have been copied; keys are not formally teacher-approved; no exact guidebook imports, per-question official summative SLO classification, or student scored/public release is authorized."
+  ],
+  "physicsPreflight": {
+    "reversibleDefinition": {
+      "systemRestored": true,
+      "surroundingsRestored": true,
+      "noNetResidualChange": true,
+      "returningSystemOnlySufficient": false
+    },
+    "friction": {
+      "dissipationGeneratesEntropy": true,
+      "adiabaticEquivalentToIrreversible": false
+    },
+    "mixing": {
+      "spontaneousThermalMixingIrreversible": true,
+      "cyclicProcess": false
+    },
+    "scenario": {
+      "stimulus": "slow ideal-gas expansion frictionless piston in contact with isothermal heat bath",
+      "originalQuestionCount": 4,
+      "finiteTemperatureDifferenceProducesIrreversibility": true,
+      "quasistaticAndFrictionlessAloneSufficient": false,
+      "offStimulusPrintedNumbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    "printedKeyErrors": [
+      {
+        "blockId": "B13",
+        "printedQuestionNumber": 1,
+        "observed": "c",
+        "defensible": "b"
+      },
+      {
+        "blockId": "B13",
+        "printedQuestionNumber": 2,
+        "observed": "c",
+        "defensible": "b"
+      }
+    ]
+  },
+  "count": {
+    "reviewed": 8,
+    "straightReviewed": 4,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "regularReviews": [
+    {
+      "sourceId": "XI-GB-U08-B13-Q001",
+      "blockId": "B13",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Rapid nonequilibrium changes and frictional/dissipative processes are typically irreversible, not categorically adiabatic",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory printed-key contradiction: B13 Q1 key c selects 'adiabatic', but relevant classification of friction and dissipation is 'irreversible' (printed option b). 'All sudden changes' is an overbroad assertion."
+    },
+    {
+      "sourceId": "XI-GB-U08-B13-Q002",
+      "blockId": "B13",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Mixing a colder liquid into a hotter one spontaneously generates entropy and is an irreversible process, not a thermodynamic cycle",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory original answer-key error: printed B13 Q2 key c (cyclic) conflicts with printed option b (irreversible); mixing/thermal equilibration does not return both ingredients and environment to original states."
+    },
+    {
+      "sourceId": "XI-GB-U08-B13-Q003",
+      "blockId": "B13",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Explosions and some fast compressions are often irreversible, but the source bundles heterogeneous poorly specified examples under 'all' without clean scientific wording",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The printed B13 Q3 first option uses an unclear expression resembling 'rapid lignifications'; accompanying rapid compression and explosion are not sufficient to certify an unqualified all-of-these key. Editorial hold."
+    },
+    {
+      "sourceId": "XI-GB-U08-B13-Q004",
+      "blockId": "B13",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Complete reversibility requires restoring both the system and surroundings to their original states without residual change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source B13 Q4 key b says only that the system can return to its own initial state 'without any net change'; this is insufficient as a definition unless surroundings are restored as well. Reversible is not equivalent to merely cyclic."
+    }
+  ],
+  "scenarioReviews": [
+    {
+      "sourceId": "XI-GB-U08-S08-Q01",
+      "blockId": "S08",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "Reversible idealized quasistatic piston expansion can be reversed through infinitesimal changes with no net change to system and surroundings",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Shared S08 stimulus uses a frictionless piston and a heat bath at constant temperature. The genuinely reversible limit additionally requires negligible gradients and no other dissipation; candidate item covers reversibility versus dissipative friction."
+    },
+    {
+      "sourceId": "XI-GB-U08-S08-Q02",
+      "blockId": "S08",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "Naturally spontaneous macroscopic processes generally increase total entropy and cannot be exactly reversed without residual change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "This source scenario question asks about general natural spontaneous processes instead of the particular frictionless-piston apparatus; preserve it as linked source provenance but note stimulus-topic looseness."
+    },
+    {
+      "sourceId": "XI-GB-U08-S08-Q03",
+      "blockId": "S08",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "Quasistatic frictionless compression can be reversible provided heat exchange and other mechanisms are also nondissipative",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source S08 Q3 changes from the shared experimental expansion to a hypothetical compression. Infinite slowness and lack of piston friction alone are necessary but not sufficient if finite-temperature gradients or other dissipation persist."
+    },
+    {
+      "sourceId": "XI-GB-U08-S08-Q04",
+      "blockId": "S08",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 15,
+        "printedPage": 281,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "Finite temperature differences driving spontaneous heat flow cause irreversibility and total entropy production",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source S08 Q4 switches to hot tea cooling in cooler air, unrelated to the piston experiment; finite rather than infinitesimal temperature difference is the decisive irreversibility mechanism. Preserve source group but note off-stimulus framing."
+    }
+  ]
+}
