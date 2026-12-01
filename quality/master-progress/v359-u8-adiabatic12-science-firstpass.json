@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V359-U08-B09-12",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 original guidebook B09 Adiabatic Process: 12 sequential ordinary MCQs (source printed labels 1–12) spanning printed p275 Q1–7 (PDF12 right) and p276 Q8–12 (PDF13 left).",
+  "sourceEvidencePolicy": "Original authorship and provenance protected: independent topic summaries, stable source positions, science cautions, candidate existing public question IDs and conditional formulas only. No publisher-owned stems, options, answers, figures or uploaded page images added to student bank.",
+  "basis": "Direct high-resolution visual inspection of the original user-provided scanned 29-spread guidebook, SHA-256 verified in earlier source inventory; topic-level comparison against all 60 existing independently authored provisional Unit8 public questions. Entire source option and key validity not independently teacher-certified.",
+  "scanBlockDistribution": [
+    {
+      "printedPage": 275,
+      "pdfPage": 12,
+      "side": "right",
+      "printedQuestionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "printedPage": 276,
+      "pdfPage": 13,
+      "side": "left",
+      "printedQuestionNumbers": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "sourcePrintedAnswerKeyConcerns": [
+    {
+      "printedQuestionNumber": 7,
+      "printedKeyLetterObserved": "d",
+      "status": "compulsory-science-key-hold",
+      "reason": "'All of these' includes rapid expansion as necessary and PV^gamma validity without reversibility, both unsupported."
+    },
+    {
+      "printedQuestionNumber": 8,
+      "printedKeyLetterObserved": "b",
+      "physicallyExpectedOptionLetterConditional": "c",
+      "status": "compulsory-science-key-contradiction",
+      "reason": "With W_by=-DeltaU, a closed-system First Law implies Q=0; printed option c says adiabatic, while key b names isobaric."
+    },
+    {
+      "printedQuestionNumber": 4,
+      "printedKeyLetterObserved": "c",
+      "status": "compulsory-science-model-hold",
+      "reason": "Cooling in an escaping-gas example cannot be generally attributed to dissipation alone or guaranteed without defining the gas flow and process."
+    }
+  ],
+  "scienceCautions": [
+    "B09 Q1 names an adiabatic pressure-volume curve an adiabat; that name alone does not certify a reversible ideal-gas PV^gamma relationship.",
+    "B09 Q2 states Q=DeltaU; this follows when total work and other exchange modes vanish. An isochoric closed system with pressure-volume work only has W=0, but shaft work could still occur.",
+    "B09 Q3 tyre rupture involves a transient open system; cooling is plausible but neither instantaneous temperature nor final gas temperature is universally determined by the wording. Free expansion of a thermally isolated ideal gas has no temperature change.",
+    "B09 Q4 compressed air escaping through a football puncture is a nonquasistatic open-flow process. A simple reversible adiabatic-expansion explanation is conditional; printed key c labels energy dissipation, not a universal explanation.",
+    "B09 Q5 zero heat transfer Q=0 defines adiabaticity for the chosen system; adiabatic does not mean constant temperature, pressure or volume.",
+    "B09 Q6 asks whether insulation is necessary. Complete insulation suffices for Q=0 but is not required; sufficiently rapid processes can be approximately adiabatic. Choice d cannot be treated as a universal necessity.",
+    "B09 Q7 printed key d 'all of these' is a compulsory error: fast expansion is not required for adiabaticity, and PV^gamma constant holds only for a reversible ideal-gas path with appropriate constant gamma. W_by=-DeltaU follows from the closed-system adiabatic first law with no other transfers.",
+    "B09 Q8 printed key b selects isobaric even though its stem states W_by equals the decrease in U and option c is adiabatic. Under DeltaU=Q-W_by, W_by=-DeltaU implies Q=0; there is no implication that P is constant. This printed key should not be taught unchanged.",
+    "B09 Q9 does not require constant internal energy, volume or temperature; additionally for a reversible adiabatic process entropy remains constant, but entropy was not an option.",
+    "B09 Q10 First Law is universal and applies to isothermal, metabolic and adiabatic examples; broad coverage is not per-item FBISE summative SLO certification.",
+    "B09 Q11 DeltaU=-W_by is not unique to compression: it also describes simple closed adiabatic expansion with work-by positive. Source option 'adiabatic compression' is a possible example but the stem implies unwarranted exclusivity.",
+    "B09 Q12 PV^gamma=constant assumes an ideal gas with constant n undergoing a reversible adiabatic/quasistatic change and suitable gamma; it is not valid for arbitrary rapid irreversible expansions.",
+    "Full source answer-option and publisher-key reconciliation, reproduction rights, individual official FBISE summative SLO/cognitive mapping and independent human teacher signoff remain pending. Do not promote these source positions to new public MCQs."
+  ],
+  "physicsPreflight": {
+    "closedSimpleSystemWorkBy": "DeltaU=Q-W_by",
+    "closedSimpleSystemWorkOn": "DeltaU=Q+W_on",
+    "adiabaticHeatTransferJ": 0,
+    "adiabaticClosedSystemWorkByRelation": "DeltaU=-W_by",
+    "isochoricClosedSystemNoOtherWork": "Q=DeltaU",
+    "reversibleIdealGasWithConstantGamma": "P*V^gamma=constant",
+    "adiabaticDoesNotRequireFastExpansion": true,
+    "q8KeyConflict": {
+      "publisherOptionObserved": "b",
+      "scientificallyExpectedConditionalOption": "c",
+      "bySystemWorkEqualsNegativeInternalEnergyChange": true,
+      "isobaricImplied": false
+    },
+    "q7AllOfTheseSupported": false
+  },
+  "count": {
+    "reviewed": 12,
+    "printedPage275": 7,
+    "printedPage276": 5,
+    "conceptualCandidates": 6,
+    "noIdenticalStemObserved": 6,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B09-Q001",
+      "blockId": "B09",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Adiabatic pressure-volume curves are called adiabats",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "An adiabat is a curve associated with a specified adiabatic path. It does not imply all adiabatic paths have the same simple PV-gamma equation; no identical independent released public stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q002",
+      "blockId": "B09",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "In a constant-volume closed process with only pressure-volume work, heat equals internal-energy change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing independently authored isochoric boundary-work question is a conceptual candidate. Q=ΔU requires no other work or energy exchanges; it is not a universal identity for every isochoric system."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q003",
+      "blockId": "B09",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Rapid tyre rupture does not, without boundary and flow assumptions, uniquely determine the temperature history of escaping air",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "An explosive rupture is unsteady and open. Expansion cooling is possible, but ideal-gas free expansion can leave T unchanged; no source-key certification or identical published public question."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q004",
+      "blockId": "B09",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Cooling of compressed air exiting a punctured ball is condition-dependent and not guaranteed solely by an adiabatic label",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Gas escaping a puncture may cool under certain expansion conditions, but a real transient flow is not automatically a reversible adiabatic expansion; the source answer strip appears to choose energy dissipation, which is not an adequate universal mechanism."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q005",
+      "blockId": "B09",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The defining feature of an adiabatic process is no heat transfer across the selected system boundary",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related independent public question explicitly models adiabatic compression and internal energy. Fast speed or physical insulation is not part of the universal definition."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q006",
+      "blockId": "B09",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Complete thermal insulation is sufficient but not necessary for negligible heat transfer in an adiabatic process",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source treats perfect insulation as the only generally true condition. Adiabatic behavior may also approximate rapid processes or arise from a specified zero-heat-flow boundary; no identical released public stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q007",
+      "blockId": "B09",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 275,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Ideal-gas reversible adiabatic PV^gamma relation and first-law W_by=-DeltaU are conditional, but fast expansion is not required",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory single-answer hold: source selects 'all of these'. PV^gamma=const requires quasistatic reversible ideal-gas assumptions and constant gamma; fast irreversible expansion does not generally satisfy that relation. W_by=-DeltaU follows from Q=0 for a closed simple system."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q008",
+      "blockId": "B09",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For a closed simple system, W_by equal to a decrease of U implies Q=0, identifying adiabatic rather than isobaric behavior",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory publisher-key contradiction: the printed answer strip marks option b (isobaric), but the printed options identify c as adiabatic. From DeltaU=Q-W_by and W_by=-DeltaU we get Q=0; isobaric pressure is not implied."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q009",
+      "blockId": "B09",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Adiabatic operation by itself does not require constant U, V or T",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The three listed state quantities generally vary; an additional condition such as reversibility would make entropy constant, but entropy is not one of the source options. No identical public stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q010",
+      "blockId": "B09",
+      "sourceSlotNumber": 10,
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Energy conservation governs thermal, biological and mechanical processes including isothermal and adiabatic systems",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A related independently authored First Law energy-balance question exists. This broad source item is not a substitute for distinct summative SLO coverage."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q011",
+      "blockId": "B09",
+      "sourceSlotNumber": 11,
+      "printedQuestionNumber": 11,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "DeltaU=-W_by describes the closed-system adiabatic energy balance, not uniquely adiabatic compression",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source answer selects adiabatic compression as an example, but the relation also holds for adiabatic expansion (W_by>0, DeltaU<0); specify sign convention and ask what process class satisfies it."
+    },
+    {
+      "sourceId": "XI-GB-U08-B09-Q012",
+      "blockId": "B09",
+      "sourceSlotNumber": 12,
+      "printedQuestionNumber": 12,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "PV^gamma=constant is a conditional reversible ideal-gas adiabatic relation, not a law of every adiabatic gas process",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The original page includes multiple exponent-style distractors. Correct formula requires ideal-gas reversible/quasistatic path with fixed amount and gamma appropriate to the temperature range; source answer-key letters remain unapproved."
+    }
+  ]
+}
