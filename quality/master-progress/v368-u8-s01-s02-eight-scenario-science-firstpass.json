@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V368-U08-S01-S02-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Two distinct intact 4-question scenario groups on original guidebook printed page 260 / PDF spread 5 left: S01 lemonade/vacuum thermos and S02 CNG ideal-gas cylinder. S02 printed answer/explanations are on printed p261/PDF5R, not source questions. Correct the preliminary source locator mistakenly putting all S02 questions on p261.",
+  "sourceEvidencePolicy": "Independent physics/topic summaries, source position identifiers, original scan locators, qualified review holds and reproducible science calculations only. Publisher stems, options, answer strips, figures and original explanations are NOT copied to student bank.",
+  "basis": "Manual 3x–5x image scan inspection of original user-uploaded image-only guidebook PDF, original SHA-256 validated. Source S01 printed answer table beneath its 4 MCQs on p260; S02 original four MCQs at bottom of p260 and answer/explanation strip at top of p261. Conservative conceptual comparison with all 60 already-public original independent Unit8 pilot MCQs.",
+  "originalSourceKeyObservations": {
+    "S01": [
+      "c",
+      "a",
+      "b",
+      "b"
+    ],
+    "S02": [
+      "b",
+      "a",
+      "c",
+      "a"
+    ],
+    "scientificallyQualifiedTeacherSignoff": false
+  },
+  "groupEvidence": [
+    {
+      "blockId": "S01",
+      "name": "Vacuum thermos: two-temperature lemonade scenario",
+      "printedQuestionPage": 260,
+      "questionScan": "5L",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerTablePage": 260,
+      "sourceAnswerScan": "5L",
+      "verifiedIndependentStudentScenario": false
+    },
+    {
+      "blockId": "S02",
+      "name": "CNG station: 50 L cylinder at 200 atm and 300 K",
+      "printedQuestionPage": 260,
+      "questionScan": "5L",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerTablePage": 261,
+      "sourceAnswerScan": "5R",
+      "correctedPreliminaryPrintedQuestionPage": 261,
+      "correctedPreliminaryScan": "5R",
+      "verifiedIndependentStudentScenario": false
+    }
+  ],
+  "scienceCautions": [
+    "S01 all four questions belong to one lemonade-in-thermos source stimulus (inside 5°C and outside 35°C), not four separate independently authored or fully audited student scenarios.",
+    "S01 Q1 different temperatures imply no mutual thermal equilibrium even if the substances or quantities had matched. Source answer C is conditionally consistent.",
+    "S01 Q2 vacuum reduces gas-mediated conduction/convection between walls but does not prevent thermal radiation or all conduction through thermal bridges; source answer A is only valid as the PRIMARY function of the evacuated wall gap.",
+    "S01 Q3 introduces a gas molecule outside the thermos at 27°C despite the shared narrative's outside air being 35°C. The original calculation at 27°C is mathematically valid but the mismatch needs scenario-wording clarification. Classical <KE_trans>=3k_BT/2 with 300 K gives 6.21×10^-21 J.",
+    "S01 Q4 mean classical translational kinetic energy rises in proportion to kelvin absolute temperature; the factor for 5°C→15°C is (288.15)/(278.15)≈1.03595, compatible with original 1.036. This does not imply total liquid internal energy simply equals molecular translational KE.",
+    "S02 four CNG-cylinder questions are actually printed on p260/PDF5L below S01, despite initial source ledger's incorrect p261/PDF5R locator. Original p261/PDF5R contains only the S02 answer/explanation table and then the next topic. Correct the source evidence in this batch.",
+    "S02 Q1 ideal-gas internal energy U depends on temperature and gas amount for fixed composition. Pressure and volume are thermodynamically related rather than independent additional state variables in this simple model.",
+    "S02 Q2 COMPULSORY arithmetic correction: source key A correctly indicates approximately 406 mol but source p261 worked equation displays about 4.6. Actual n=PV/(RT)=200 atm×50 L/(0.0821 L atm mol^-1 K^-1×300 K)=405.999 mol. Do not propagate the original worked-result typo to students.",
+    "S02 Q3 P_2=P_1×T_2/T_1=200 atm×330/300=220 atm in a rigid fixed-amount ideal gas. Printed key C observed, not independently approved.",
+    "S02 Q4 cooling fixed-n ideal gas at constant pressure to 250 K reduces its internal energy despite variable volume. The cooling trial is distinct from Q3's rigid fixed-volume heating scenario; the shared narrative alone is not a basis for treating both trials as identical.",
+    "All original publisher option letters, diagram and prose remain held. Every conceptual overlap is a tentative link, not a verified exact publisher import, original student MCQ or qualified teacher approval. SLO/cognitive mapping, item-key review, scored exams and cloud-result saving remain pending."
+  ],
+  "physicsPreflight": {
+    "S01": {
+      "lemonadeInitialC": 5,
+      "surroundingAmbientC": 35,
+      "question3GasOutsideC": 27,
+      "sourceAmbientMismatchRequiresClarification": true,
+      "q3Kelvin": 300,
+      "q3BoltzmannJPerK": 1.38e-23,
+      "q3AverageTranslationalKineticEnergyJ": 6.2099999999999996e-21,
+      "q4InitialKelvin": 278.15,
+      "q4FinalKelvin": 288.15,
+      "q4KineticEnergyFactor": 1.0359518245550963,
+      "doubleWallVacuumSuppresses": [
+        "conduction-via-gap-gas",
+        "convection-via-gap-gas"
+      ],
+      "radiationStillPossible": true
+    },
+    "S02": {
+      "initialPressureAtm": 200,
+      "cylinderVolumeL": 50,
+      "initialKelvin": 300,
+      "idealGasRLatmPerMolK": 0.0821,
+      "gasMoles": 406.0089321965083,
+      "sourceAnswerChoiceMoles": 406,
+      "sourceErroneousExplanationMoles": 4.6,
+      "q3FinalKelvin": 330,
+      "q3FinalPressureAtm": 220,
+      "q4FinalKelvin": 250,
+      "q4ConstantPressure": true,
+      "q4InternalEnergyDecreasesForIdealGas": true,
+      "answerExplanationPrintedPage": 261,
+      "answerExplanationScan": "5R",
+      "questionPrintedPage": 260,
+      "questionScan": "5L"
+    }
+  },
+  "count": {
+    "reviewed": 8,
+    "scenarioReviewed": 8,
+    "scenarioGroupCount": 2,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-S01-Q01",
+      "blockId": "S01",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "Lemonade inside a thermos at 5°C and ambient air at 35°C are not in thermal equilibrium because their temperatures differ",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC01"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source Q1 answer C temperature difference is scientifically justified; neither composition nor different volumes alone precludes thermal equilibrium."
+    },
+    {
+      "sourceId": "XI-GB-U08-S01-Q02",
+      "blockId": "S01",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "The evacuated double-wall gap in a thermos greatly reduces conduction and convection across the gap, but does not eliminate radiative transfer",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source Q2 answer A is about conduction/convection across the evacuated gap, not the claim that an entire flask has literally zero conduction or radiation. Thermal bridges and reflective coatings require separate treatment."
+    },
+    {
+      "sourceId": "XI-GB-U08-S01-Q03",
+      "blockId": "S01",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "Mean translational molecular kinetic energy at a given absolute temperature is 3k_B T/2 in the classical equilibrium model",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Editorial source-context conflict: S01 outdoor air is given as 35°C, but Q3 independently describes a gas molecule outside the flask at 27°C without identifying a separate sample. The 27°C numerical calculation is nonetheless 6.21×10^-21 J at 300 K. Source key B observed, not approved."
+    },
+    {
+      "sourceId": "XI-GB-U08-S01-Q04",
+      "blockId": "S01",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "In the classical equipartition model mean translational kinetic energy scales with kelvin temperature; warming from 5°C to 15°C multiplies it by about 1.036",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Numerical preflight 288.15/278.15=1.03595; source key B ~1.036 is consistent. Distinguish translational kinetic energy from the liquid's total intermolecular internal energy."
+    },
+    {
+      "sourceId": "XI-GB-U08-S02-Q01",
+      "blockId": "S02",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "An ideal gas has internal energy dependent on absolute temperature and amount of substance, not independent pressure and volume once those variables are fixed",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "For a fixed chemical composition and degrees of freedom U=n u_m(T). Source key B notes temperature and number of moles; for a fixed n, U changes with T."
+    },
+    {
+      "sourceId": "XI-GB-U08-S02-Q02",
+      "blockId": "S02",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "A cylinder of 50 litres at 200 atmospheres and 300 K contains about 406 mol ideal gas by PV=nRT",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "COMPULSORY worked-answer arithmetic typo: source key A lists 406 mol but p261/PDF5R explanation incorrectly evaluates (200×50)/(0.0821×300) as 4.6. Correct result ≈406 mol, over two orders of magnitude larger. Keep key provisional and fix worked step."
+    },
+    {
+      "sourceId": "XI-GB-U08-S02-Q03",
+      "blockId": "S02",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "A sealed rigid cylinder heating from 300 K at 200 atm to 330 K reaches 220 atm by the ideal-gas pressure law",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC16"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "For constant n,V ideal-gas P/T is constant, giving 200×330/300=220 atm. Source key C observed, not signed; distinguish total pressure from gauge or nonideal gas effects."
+    },
+    {
+      "sourceId": "XI-GB-U08-S02-Q04",
+      "blockId": "S02",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 260,
+        "pdfPage": 5,
+        "side": "left"
+      },
+      "topicSummary": "Ideal-gas internal energy falls when temperature drops to 250 K for a fixed amount of gas, even if pressure is held constant by changing volume",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source key A (decreases) is thermodynamically consistent for fixed n and stable ideal gas. Its constant-pressure cooling process is separate from the previous rigid-cylinder pressure-rise trial."
+    }
+  ]
+}

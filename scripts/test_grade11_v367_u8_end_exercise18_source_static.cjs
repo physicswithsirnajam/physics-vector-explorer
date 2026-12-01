@@ -121,11 +121,20 @@ for(const id of ['S03','S05','S07','S08','S09','S12','S13']){
  assert.equal(sc.portalScenarioMatchStatus,'not-published');
 }
 const remaining=['S01','S02','S04','S06','S10','S11'];
-assert.deepEqual(u8.scenarioSets.filter(x=>!x.sourceReviewBatch).map(x=>x.id).sort(),remaining);
+const stillPendingGroups=u8.scenarioSets.filter(x=>!x.sourceReviewBatch).map(x=>x.id).sort();
+assert.ok(stillPendingGroups.every(x=>remaining.includes(x)),
+ 'Later source-only scenario batches may clear, never add to, the six pending groups');
 for(const id of remaining){
  const sc=u8.scenarioSets.find(x=>x.id===id);
  assert.equal(sc.visibleCount,4);
- assert.equal(sc.sourceReviewBatch,undefined);
+ if(sc.sourceReviewBatch!==undefined){
+  assert.equal(sc.sourceVisualIndexStatus,'visual-indexed-only');
+  assert.equal(sc.groupIntegrity,'intact-four-questions-must-share-one-stimulus');
+  assert.equal(sc.portalScenarioMatchStatus,'not-published');
+  assert.equal(sc.exactImportedQuestionCount,0);
+  assert.equal(sc.scienceKeyQcStatus,'pending');
+  assert.equal(sc.teacherApprovalStatus,'pending');
+ }
 }
 assert.deepEqual(u8.blocks.find(x=>x.id==='B06').missingPrintedNumbersVerified,[7,9]);
 assert.deepEqual(u8.blocks.find(x=>x.id==='B07').missingPrintedNumbersVerified,[2,6,7]);
@@ -199,8 +208,13 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Indexed:177,u8Pending:24,conceptual:214,
- exact:0,linked:0,keys:0,signed:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Indexed+totals.u8Pending,201,
+ 'Unit8 source inventory remains exactly 201 after successor indexing batches');
+assert.ok(totals.u8Indexed>=177,'Preserve all 177 original V367 Unit8 source indices');
+assert.ok(totals.conceptual>=214,'Preserve all 214 tentative links at the V367 checkpoint');
+for(const key of ['exact','linked','keys','signed'])
+ assert.equal(totals[key],0,'Publisher source imports/keys/teacher approval remain zero');
 let candidates=0;
 const ids=new Set();
 for(let i=0;i<18;i++){
@@ -239,8 +253,9 @@ for(let i=0;i<18;i++){
 assert.equal(ids.size,18);
 assert.equal(candidates,13);
 const pending=[...rows.values()].filter(r=>r[idx.unit]==='8'&&r[idx.transcription_status]==='not-transcribed');
-assert.equal(pending.length,24);
-assert.deepEqual([...new Set(pending.map(r=>r[idx.block_id]))].sort(),remaining);
+assert.equal(pending.length,stillPendingGroups.length*4);
+assert.ok(pending.length<=24);
+assert.deepEqual([...new Set(pending.map(r=>r[idx.block_id]))].sort(),stillPendingGroups);
 assert.ok(pending.every(r=>r[idx.kind]==='scenario'));
 assert.ok(pending.every(r=>r[idx.review_note].includes('intact four-question')));
 const dashboard=read('quality/master-progress/dashboard.html');
