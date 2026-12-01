@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V357-U08-B07-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 guidebook B07 First Law of Thermodynamics: eight physically present ordinary MCQs on printed page 274, scanned PDF page 12 left; original printed labels 1,3,4,5,8,9,10,11.",
+  "sourceEvidencePolicy": "Source-only visual provenance, original conceptual summaries, separate mathematical checks, caution flags and existing independent portal-item candidates. Do not reproduce publisher stems/options/images/answer-key letters or authorize student release.",
+  "basis": "Direct visual inspection of original 29-spread user-supplied image-only guidebook, page 12 left at high resolution, with original SHA-256 known from verified source inventory; compared against 60 independently authored Unit8 pilot questions. Source's small answer row not approved as a mapping to irregular printed labels.",
+  "originalPrintedQuestionNumbers": [
+    1,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11
+  ],
+  "missingPrintedLabels": [
+    2,
+    6,
+    7
+  ],
+  "sourceIdNumberingPolicy": "Eight sequential source slots XI-GB-U08-B07-Q001..Q008 map in order to original printed Q1,Q3,Q4,Q5,Q8,Q9,Q10,Q11. Do not create phantom printed labels 2,6,7; do not alter previous source IDs.",
+  "scienceCautions": [
+    "B07 printed labels verified visually: [1,3,4,5,8,9,10,11]; printed Q2, Q6 and Q7 do not appear in this section. The answer-key strip below the MCQs is numbered sequentially 1–8 and must not be assumed to correspond to the irregular printed question numbering without separate publisher clarification.",
+    "B07 printed Q1 historical attribution to a named scientist should not be certified from the source's options alone; teacher reference checking remains pending.",
+    "B07 printed Q3 explicitly uses ΔU=Q+W with W as work done ON the system. A rapid bursting balloon is an open, nonquasistatic flow process with potentially escaping gas and kinetic/enthalpy outflow, so treating it as a closed-system adiabatic expansion without assumptions is scientifically questionable. A simplified model Q≈0,W_on<0,ΔU<0 is only conditional, not a rigorous guaranteed source option.",
+    "B07 printed Q4 says heat input is 110 J while the system's internal energy *is* 40 J, but does not state ΔU or final energy. Therefore boundary work cannot be uniquely calculated from the data. If the intended statement was an *increase* of internal energy by 40 J, work done BY the system would be W=110−40=70 J. This is a compulsory source-stem/option correction before any assessment use.",
+    "B07 printed Q5, Q10 and Q11 repeat closely related energy-conservation / first-law recognition and should not be triple imported as independent concept coverage.",
+    "B07 printed Q8 states 200 J heat added with 80 J work done BY the system; under ΔU=Q−W_by, internal energy increases by 120 J. The guidebook's answer-key letters require separate source reconciliation.",
+    "B07 printed Q9 states heat is added yet internal energy decreases; with Q>0 and ΔU<0, W_by=Q−ΔU exceeds Q. This is only a first-law energy-balance conclusion for the specified closed system.",
+    "Sign conventions must be explicit across the unit: ΔU=Q−W_by when W is work by system; equivalently ΔU=Q+W_on when W is work on system.",
+    "Original distractors, printed authorial answers, official per-item FBISE summative classification/cognitive levels, copyright permissions and qualified independent teacher signoff remain withheld."
+  ],
+  "signConventionPreflight": {
+    "bySystem": "DeltaU=Q-W_by",
+    "onSystem": "DeltaU=Q+W_on",
+    "onAndByOpposite": true
+  },
+  "numericalPreflight": {
+    "questionPrinted4": {
+      "heatAddedJ": 110,
+      "statedInternalEnergyJ": 40,
+      "internalEnergyChangeSpecified": false,
+      "workDeterminate": false,
+      "ifInternalEnergyRiseWere40J": {
+        "hypotheticalWorkBySystemJ": 70
+      },
+      "status": "compulsory-source-wording-hold"
+    },
+    "questionPrinted8": {
+      "heatAddedJ": 200,
+      "workBySystemJ": 80,
+      "changeInternalEnergyJ": 120
+    },
+    "questionPrinted9": {
+      "heatDirection": "into-system",
+      "changeInternalEnergy": "negative",
+      "workBySystemConstraint": "greater-than-heat-input"
+    }
+  },
+  "count": {
+    "reviewed": 8,
+    "visiblePrintedLabels": 8,
+    "skippedPrintedLabels": 3,
+    "conceptualCandidates": 5,
+    "noIdenticalStemObserved": 3,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B07-Q001",
+      "blockId": "B07",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Historical attribution for the First Law in differential heat/work form",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Publisher asks which scientist stated the energy-balance form. A history-of-physics attribution requires independent primary-source verification and is not represented by a known identical public Unit8 practice stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q002",
+      "blockId": "B07",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Balloon rupture as a non-equilibrium gas expansion with a work-on-system sign convention",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The published independent adiabatic-compression question is a first-law sign-convention conceptual candidate, not an exact analogue. A rupturing balloon loses gas and may exchange energy with its surroundings; treating it as a closed-mass adiabatic process needs explicit modeling assumptions."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q003",
+      "blockId": "B07",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Heat added and the *absolute* initial internal energy do not uniquely specify work without a final state or internal-energy change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory correction: 110 J supplied with 'internal energy is 40 J' is insufficient for W. A conditional 70 J result follows only if the *increase* in internal energy is 40 J, not if current internal energy merely equals 40 J."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q004",
+      "blockId": "B07",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The First Law is an expression of energy conservation for thermal and mechanical transfers",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing public independent energy-balance calculation is related. This guidebook source is a qualitative restatement, not a verified duplicate or key match."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q005",
+      "blockId": "B07",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For heat input 200 J and mechanical work done by the system 80 J, its internal-energy change is +120 J",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released independent gas energy-balance MCQ uses a different heat/work pair; formula ΔU=Q-W_by gives +120 J for this source setup. This is arithmetic preflight only."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q006",
+      "blockId": "B07",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "If heat enters the system but its internal energy still falls, the system must do more work than the supplied heat in the closed-system model",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "For ΔU<0 and Q>0, work done BY the gas W_by=Q-ΔU>Q; there is a related independently authored energy-balance question but no identical publisher stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q007",
+      "blockId": "B07",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Generic statement that energy is conserved during natural thermodynamic processes",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "This is a near-duplicate *within the guidebook* of its own printed Q5 and Q11, but no identical independently authored published question was observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B07-Q008",
+      "blockId": "B07",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 11,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 12,
+        "printedPage": 274,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The First Law expresses conservation of energy, another wording of printed Q5 and Q10",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source-internal repeated conservation principle should be consolidated pedagogically; no verified exact source import or identical public wording."
+    }
+  ]
+}
