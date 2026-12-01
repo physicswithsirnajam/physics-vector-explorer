@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V362)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V363)
 on:
   pull_request:
     paths:
@@ -18,6 +18,7 @@ on:
       - "scripts/test_grade11_v360_u8_isochoric_isobaric_s05_source_static.cjs"
       - "scripts/test_grade11_v361_u8_heat_engine_s07_source_static.cjs"
       - "scripts/test_grade11_v362_u8_reversibility_s08_source_static.cjs"
+      - "scripts/test_grade11_v363_u8_second_law_s09_source_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -43,6 +44,7 @@ on:
       - "scripts/test_grade11_v360_u8_isochoric_isobaric_s05_source_static.cjs"
       - "scripts/test_grade11_v361_u8_heat_engine_s07_source_static.cjs"
       - "scripts/test_grade11_v362_u8_reversibility_s08_source_static.cjs"
+      - "scripts/test_grade11_v363_u8_second_law_s09_source_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -88,6 +90,8 @@ jobs:
           node scripts/test_grade11_v361_u8_heat_engine_s07_source_static.cjs
           node --check scripts/test_grade11_v362_u8_reversibility_s08_source_static.cjs
           node scripts/test_grade11_v362_u8_reversibility_s08_source_static.cjs
+          node --check scripts/test_grade11_v363_u8_second_law_s09_source_static.cjs
+          node scripts/test_grade11_v363_u8_second_law_s09_source_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
