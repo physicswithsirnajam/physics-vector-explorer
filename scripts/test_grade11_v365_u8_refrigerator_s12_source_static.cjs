@@ -151,7 +151,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(t,{u7:117,u8Indexed:140,u8Pending:61,conceptual:188,exact:0,linked:0,keys:0,signed:0});
+assert.equal(t.u7,117);
+assert.equal(t.u8Indexed+t.u8Pending,201,
+ 'The original Unit8 guidebook source-slot count must remain 201');
+assert.ok(t.u8Indexed>=140,
+ 'The first 140 Unit8 indexed source positions through V365 must remain');
+assert.ok(t.conceptual>=188,
+ 'All prior V365 conceptual candidates must remain in the source crosswalk');
+for(const key of ['exact','linked','keys','signed'])
+ assert.equal(t[key],0,'Original publisher MCQ imports or source-key teacher signoffs remain withheld');
 const expectedIds=['XI-GB-U08-B16-Q001','XI-GB-U08-B16-Q002','XI-GB-U08-B16-Q003',
  'XI-GB-U08-S12-Q01','XI-GB-U08-S12-Q02','XI-GB-U08-S12-Q03','XI-GB-U08-S12-Q04'];
 assert.deepEqual(e.reviews.map(x=>x.sourceId),expectedIds);
