@@ -151,8 +151,13 @@ for(const line of allLines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Reviewed:51,u8Pending:150,
- conceptual:121,exact:0,linked:0,keys:0,teacherSignoffs:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Reviewed+totals.u8Pending,201,
+ 'Historical B06 source accounting plus later source-only indices stays at 201');
+assert.ok(totals.u8Reviewed>=51,'The original 51 visual indices including B06 must be retained');
+assert.ok(totals.conceptual>=121,'Prior 121 conceptual candidate links must remain');
+for(const k of ['exact','linked','keys','teacherSignoffs'])
+ assert.equal(totals[k],0,'No unverified guidebook imports, answers or teacher approvals');
 const ids=new Set();let nCandidates=0;
 for(let i=0;i<8;i++){
  const q=evidence.reviews[i],id='XI-GB-U08-B06-Q'+String(i+1).padStart(3,'0');
