@@ -31,7 +31,7 @@ function staticReview(){
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI Units 1–8/);
  assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,/question-total">2352/);
+ assert.match(guide,/question-total">2364/);
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);
