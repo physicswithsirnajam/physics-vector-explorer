@@ -1,0 +1,46 @@
+name: Grade XI V344 Master Progress and Guidebook Crosswalk Audit
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/**"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "scripts/test_grade11_v344_master_progress_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_browser.cjs"
+      - ".github/workflows/validate-grade11-v344-master-progress.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/**"
+      - "question-bank/manifest.json"
+      - "portal/learning-catalog.json"
+      - "scripts/test_grade11_v344_master_progress_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_browser.cjs"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  source-ledger-live-release-and-stage-dashboard:
+    name: source-ledger-live-release-and-stage-dashboard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify unique guidebook slots, current released counts, academic holds and safety
+        run: |
+          node --check scripts/test_grade11_v344_master_progress_static.cjs
+          node --check scripts/test_grade11_v344_master_progress_browser.cjs
+          node scripts/test_grade11_v344_master_progress_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Interactive master dashboard reads live manifest and grade filters at desktop/mobile
+        run: |
+          node scripts/test_grade11_v344_master_progress_browser.cjs
