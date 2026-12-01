@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V356-U08-B06-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit8 guidebook Gas Laws B06, eight visible ordinary MCQs printed on p267 / PDF spread 8 right; original printed labels 1,2,3,4,5,6,8,10, with missing labels 7 and 9 verified by inspection.",
+  "sourceEvidencePolicy": "Only copyright-safe original summaries, exact printed label mapping, source locators, calculations and editorial cautions; do not publish guidebook stems, options, answer-key letters, figures or scanned page images.",
+  "basis": "Higher-resolution direct visual inspection of the original 29-page image-only guidebook PDF; SHA-256 independently verified in container. Compared concepts against all 60 independently authored Unit8 provisional central browser-practice question IDs. No exact matching or answer-key certification.",
+  "originalPrintedQuestionNumbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "missingPrintedLabels": [
+    7,
+    9
+  ],
+  "sourceIdNumberingPolicy": "B06-Q001..Q008 are eight stable source-slot identifiers; printed-question-number field preserves 1–6,8,10. Do not create phantom Q7/Q9 or renumber existing source IDs to printed labels.",
+  "scienceCautions": [
+    "B06 source printed question numbers visibly skip 7 and 9; there are eight real source items, not ten. Existing B06-Q007 and B06-Q008 source slots represent printed questions 8 and 10, respectively.",
+    "B06 printed Q1 graph of V versus 1/P is a straight line (through origin for ideal gas with fixed n,T). Do not confuse with P versus V, a rectangular hyperbola.",
+    "B06 printed Q2, Q8, and Q10 test near-duplicate Boyle law inverse pressure-volume dependence. Avoid merely duplicating those same simple ideas in an expanded public MCQ set.",
+    "B06 printed Q3 V versus T at constant pressure is linear for ideal gas and fixed amount; directly proportional through origin only if T is in kelvin. If the horizontal axis is Celsius, the line extrapolates to around -273.15°C rather than passing through (0°C,0).",
+    "B06 printed Q4's sealed jar pressure calculation assumes rigid volume. For initial 100 kPa, 20°C and final 32°C, result ≈104.09 kPa; the source statement does not explicitly say rigid.",
+    "B06 printed Q5 assumes constant pressure and fixed amount of helium for Charles's law. Using absolute temperatures 293.15 K and 313.15 K, predicted new volume ≈2.1365 L, rounding 2.14 L.",
+    "B06 printed Q6 Boyle-law isothermal compression of 0.25 m³ gas at 10^5 Pa to 0.1 m³ predicts 2.5×10^5 Pa = 250 kPa for unchanged n and T.",
+    "No verified source answer key, original distractors, official per-item FBISE summative SLO/cognitive level, reproduction rights or independent human teacher signoff is being claimed."
+  ],
+  "numericalPreflight": {
+    "sealedJar": {
+      "initialTemperatureC": 20,
+      "finalTemperatureC": 32,
+      "initialPressurePa": 100000,
+      "assumption": "rigid sealed jar, constant gas quantity and volume",
+      "computedFinalPressurePa": 104093.46750810165,
+      "roundedPressureKPa": 104
+    },
+    "heliumBalloon": {
+      "initialTemperatureC": 20,
+      "finalTemperatureC": 40,
+      "initialVolumeLiters": 2,
+      "assumption": "constant pressure and fixed amount of helium",
+      "computedFinalVolumeLiters": 2.136448916936722,
+      "roundedFinalVolumeLiters": 2.14
+    },
+    "isothermalCompression": {
+      "initialPressurePa": 100000,
+      "initialVolumeM3": 0.25,
+      "finalVolumeM3": 0.1,
+      "assumption": "constant absolute temperature and gas quantity",
+      "computedFinalPressurePa": 250000,
+      "roundedFinalPressureKPa": 250
+    }
+  },
+  "count": {
+    "reviewed": 8,
+    "visiblePrintedLabels": 8,
+    "skippedPrintedLabels": 2,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B06-Q001",
+      "blockId": "B06",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "At fixed ideal-gas temperature and amount, plotting volume against reciprocal pressure yields a straight line through the origin",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source asks for V versus 1/P graph, not the ordinary P versus V hyperbola. No identical independently authored graph question observed, although Boyle-law concept is related."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q002",
+      "blockId": "B06",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "At constant temperature and fixed gas amount, doubling pressure halves volume",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Public independent Boyle-law doubling-volume question reverses the situation but tests the same inverse relationship; not an exact copied source stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q003",
+      "blockId": "B06",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "At fixed pressure and gas amount, volume plotted against absolute temperature forms a straight line",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Public original Charles-law numerical question is conceptually related. Direct proportionality V ∝ T holds for kelvin T, with a zero intercept under ideal-gas extrapolation."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q004",
+      "blockId": "B06",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Heating an enclosed rigid gas sample from 20°C to 32°C increases pressure from 100 kPa to about 104.1 kPa",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC11"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Near an independently authored fixed-volume pressure–temperature calculation; assume the sealed jar is rigid, gas amount fixed and temperature measured in kelvin."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q005",
+      "blockId": "B06",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Helium gas volume rises from 2.0 L at 20°C to about 2.14 L at 40°C when gas quantity and pressure are fixed",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released independent Charles-law numerical question is a related topic only. The source calculation uses approximately 293 K and 313 K."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q006",
+      "blockId": "B06",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Isothermal compression from 0.25 m³ to 0.10 m³ raises ideal-gas pressure from 100 kPa to 250 kPa",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC07"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Public independently authored isothermal pressure–volume trial is conceptually related; original source assumes constant temperature and fixed gas amount."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q007",
+      "blockId": "B06",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "At constant temperature and gas quantity, halving volume doubles pressure",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A public original inverse pressure-volume question covers the same proportionality. Source printed question label is 8; label 7 is absent on the scanned page."
+    },
+    {
+      "sourceId": "XI-GB-U08-B06-Q008",
+      "blockId": "B06",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 8,
+        "printedPage": 267,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The gas pressure and volume are inversely proportional at fixed absolute temperature and amount",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "This summarizes the same Boyle-law principle already probed in source printed Q2 and Q8, so redundancy should be reviewed before new questions are authored. Source printed label is 10; label 9 is absent."
+    }
+  ]
+}
