@@ -118,11 +118,20 @@ for(const id of ['S03','S05','S07','S08','S09','S12','S13']){
  assert.equal(sc.portalScenarioMatchStatus,'not-published');
 }
 const remaining=['S04','S06','S10','S11'];
-assert.deepEqual(u8.scenarioSets.filter(x=>!x.sourceReviewBatch).map(x=>x.id).sort(),remaining);
+const pendingGroups=u8.scenarioSets.filter(x=>!x.sourceReviewBatch).map(x=>x.id).sort();
+assert.ok(pendingGroups.every(id=>remaining.includes(id)),
+ 'Later source-only scenario batches may clear, never add to, the historical four unreviewed groups');
 for(const id of remaining){
  const sc=u8.scenarioSets.find(x=>x.id===id);
  assert.equal(sc.visibleCount,4);
- assert.equal(sc.sourceReviewBatch,undefined);
+ if(sc.sourceReviewBatch!==undefined){
+  assert.equal(sc.sourceVisualIndexStatus,'visual-indexed-only');
+  assert.equal(sc.groupIntegrity,'intact-four-questions-must-share-one-stimulus');
+  assert.equal(sc.portalScenarioMatchStatus,'not-published');
+  assert.equal(sc.exactImportedQuestionCount,0);
+  assert.equal(sc.scienceKeyQcStatus,'pending');
+  assert.equal(sc.teacherApprovalStatus,'pending');
+ }
 }
 assert.deepEqual(u8.blocks.find(x=>x.id==='B06').missingPrintedNumbersVerified,[7,9]);
 assert.deepEqual(u8.blocks.find(x=>x.id==='B07').missingPrintedNumbersVerified,[2,6,7]);
@@ -195,8 +204,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(t,{u7:117,u8Indexed:185,u8Pending:16,conceptual:221,
- exact:0,assigned:0,keys:0,signed:0});
+assert.equal(t.u7,117);
+assert.equal(t.u8Indexed+t.u8Pending,201,
+ 'All 201 Unit8 original source positions remain after follow-up visual indexing');
+assert.ok(t.u8Indexed>=185,
+ 'All original 185 Unit8 V368 visual indices must persist');
+assert.ok(t.conceptual>=221,
+ 'All 221 historical tentative conceptual links must persist');
+for(const key of ['exact','assigned','keys','signed'])
+ assert.equal(t[key],0,'No exact publisher imports, approved keys or human teacher signoffs');
 assert.equal(e.reviews.length,8);
 const expectedIds=[
  'XI-GB-U08-S01-Q01','XI-GB-U08-S01-Q02','XI-GB-U08-S01-Q03','XI-GB-U08-S01-Q04',
@@ -236,8 +252,9 @@ for(const q of e.reviews){
 assert.equal(candidates,7);
 assert.equal(e.reviews[1].firstPassPortalStatus,'no-identical-stem-observed');
 const pending=[...rows.values()].filter(r=>r[idx.unit]==='8'&&r[idx.transcription_status]==='not-transcribed');
-assert.equal(pending.length,16);
-assert.deepEqual([...new Set(pending.map(r=>r[idx.block_id]))].sort(),remaining);
+assert.equal(pending.length,pendingGroups.length*4);
+assert.ok(pending.length<=16);
+assert.deepEqual([...new Set(pending.map(r=>r[idx.block_id]))].sort(),pendingGroups);
 assert.ok(pending.every(r=>r[idx.kind]==='scenario'));
 const dashboard=read('quality/master-progress/dashboard.html');
 assert.ok(dashboard.includes('Source count ≠ imported count'));
