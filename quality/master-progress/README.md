@@ -1,5 +1,20 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current source-review status — V353 (1 December 2026): 143 of 318 preliminary Unit 7–8 guidebook MCQ slots visually indexed** (Unit 7: **117/117**, Unit 8: **26/201**), comprising **100 tentative conceptual portal candidate links** and **175 Unit 8 source slots awaiting initial indexing**. The new Unit 8 B03 Ideal Gas Equation block adds ten source MCQs (printed p259 / scanned PDF spread 4 right) without importing publisher stems/options/keys. **Zero independently certified publisher answer keys, exact guidebook imports, official per-item SLO certifications or human teacher signoffs.** The existing **2,364 independently authored/provisional student practice MCQs** (Unit 7 54, Unit 8 60) and all school-scoring/cloud-saving/HOLD restrictions are unchanged.
+
+## V353 — Unit 8: Ideal Gas Equation, ten source MCQs and worked-example math
+
+- **Image-backed source index:** all ten numbered MCQs in guidebook B03 were inspected on printed **p259 / PDF 4R**, source SHA-256 unchanged. Ten existing source IDs now show `visual-indexed`. **Eight** have related concepts in already released independent Unit 8 stems; **two** have no identical released item observed. These are not identical publisher copies, authorized source imports, or verified guidebook-answer matches. Original publisher question text/options/figures are not copied into GitHub.
+- **Source redundancy:** B03 Q3 and Q5 both test ideal-gas approximations at high temperature and low pressure. Deduplicate pedagogically before creating new original assessment items.
+- **Scientific qualification:** B03 Q7 compares the general ideal gas law with formulae valid for a one-mole special case; teaching and new distractors must distinguish the quantity of gas. B03 Q10 loosely describes Boltzmann constant as an energy-per-particle-per-degree scale; the precise units are J/K and individual energy formulae depend on the molecular model and degrees of freedom.
+- **Worked example discrepancy (separate from MCQs):** the nearby printed Assignment 8.1 states `P=1.013e5 Pa`, `V=20.0 m³`, `T=300 K`, and `k=1.38e-23 J/K`. Therefore `N=PV/(kT)=4.8937e26` molecules. The print appears to show `4.89e25`, a **factor-of-ten error**. The mathematical result is independently verified; the printed worked answer remains flagged for source/teacher correction before any instructional reuse.
+- **Academic safeguards:** the new V353 static regression checks the full 318-row source ledger, all eight conceptual-link candidate IDs, math, the 2,364-item public manifest, earlier V351–V352 source evidence, and original Unit 8 end-of-unit HOLD counts. Earlier V352 historical audit now accommodates later source-only Unit 8 indexing without lowering safeguards. All checks run within the existing progressive source workflow.
+
+**Next source group:** Unit 8 B04 Kinetic Theory (9 ordinary guidebook MCQs), printed p262 / scanned spread 6 left. Recheck skipped question labels on guidebook pp267 and 274 before finalizing any full-guidebook count.
+
+---
+
+
 > **Current source-review status — V352 (1 December 2026): 133 of 318 preliminary guidebook source MCQ slots are visually indexed: Unit 7 = 117/117, Unit 8 = 16/201.** The new Unit 8 B02 Internal Energy block adds eight image-confirmed guidebook source MCQ positions at printed p257 / scanned PDF spread 3 right. Across both chapters: **92 tentative conceptual portal candidate links**; **185 initial Unit 8 source positions not yet visually indexed**. **Zero verified exact guidebook imports, independently verified source answer keys, qualified teacher approvals, or released source questions.** The central Grade XI provisional student self-practice bank remains **2,364** (Unit 7: 54; Unit 8: 60) and none of its items or access controls changes in this PR.
 
 ## V352 — Unit 8 Internal Energy: eight visually indexed guidebook MCQs
