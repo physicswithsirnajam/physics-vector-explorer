@@ -29,7 +29,7 @@ for(const k of ['schoolScoredEligibility','automaticPublication','automaticAnswe
 assert.ok(queue.teacherDecisionProtocol.length>=5);
 assert.ok(queue.teacherDecisionProtocol.some(s=>s.includes('REWRITE-INDEPENDENTLY')));
 assert.ok(queue.teacherDecisionProtocol.some(s=>s.includes('summative/theory SLO')));
-assert.ok(queue.teacherDecisionProtocol.some(s=>s.includes('rights')));
+assert.ok(queue.teacherDecisionProtocol.some(s=>s.includes('permissions')));
 assert.ok(guide.includes('teacher review required'));
 assert.ok(guide.includes('not an approved question bank'));
 assert.ok(guide.includes('FBISE summative versus formative/PBA SLO'));
@@ -128,7 +128,7 @@ for(let i=0;i<queue.issues.length;i++){
  p0+=Number(q.priority==='P0');p1+=Number(q.priority==='P1');
  assert.ok(['wrong-key','ambiguous-answer','unsupported-model','missing-data','solution-arithmetic',
    'context-conflict','wrong-definition','wrong-condition','editorial','missing-domain',
-   'scenario-mismatch','definition-heuristic','apparatus-conflict'].includes(q.issueType),
+   'scenario-mismatch','definition-heuristic','apparatus-conflict','missing-conditions'].includes(q.issueType),
    'Unexpected original source issue category '+q.issueType);
  assert.equal(q.status,'awaiting-qualified-teacher-review');
  assert.equal(q.publishingDisposition,'block-original-source-use-and-any-derived-scored-question-until-independent-QC');
