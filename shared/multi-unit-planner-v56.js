@@ -7,7 +7,7 @@
  */
 (function(root){
 'use strict';
-const MAX_UNIT=8; // V339: Unit7 54 + Unit8 48 provisional, ungraded only; no school-scored release.
+const MAX_UNIT=8; // Current authorized Grade XI browser-practice units; QC must expand before a new unit is released.
 function isValidUnits(input){
  return Array.isArray(input)&&input.length>=1&&input.length<=MAX_UNIT&&
   input.every(Number.isInteger)&&input.every(n=>n>=1&&n<=MAX_UNIT)&&
@@ -74,7 +74,7 @@ function plan(all,eligible,units,arrangement,count,order){
  if(count<chosen.length)return {possible:false,available,reason:'Select at least '+chosen.length+' questions to include all '+chosen.length+' selected units.'};
  if(arrangement==='scenario'){
   const noGroups=per.find(x=>x.readyGroups===0);
-  if(noGroups)return {possible:false,available,reason:'Unit '+noGroups.unit+' has no complete eligible scenario group. Scenario-only tests cannot represent every selected unit; use Ordinary random MCQs or Mixed practice (keep scenarios intact) for Units 7 + 8.'};
+  if(noGroups)return {possible:false,available,reason:'Unit '+noGroups.unit+' has no complete eligible scenario group. Scenario-only requires a complete linked scenario from EVERY selected unit. Use Ordinary random MCQs or Mixed practice (keep scenarios intact) when a selected unit has no released scenario groups (currently Units 6 and 7).'};
  }
  if(available<count)return {possible:false,available,reason:'Only '+available+' eligible questions are available for this arrangement and filters; '+count+' were requested.'};
  let dp=new Map([['0:0',{total:0,hasGroup:false,score:0,allocations:[]}]]);
