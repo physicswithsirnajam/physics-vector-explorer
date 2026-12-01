@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V355-U08-B05-S03-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Unit8 guidebook B05 Work Done by a Gas 4 ordinary MCQs and S03 one complete linked P–V diagram scenario of 4 MCQs, all on printed p265, image-backed PDF page7 right.",
+  "sourceEvidencePolicy": "Only separately authored conceptual summaries, verified source IDs/page locators, physics calculations, and editorial hold notes. No publisher stems, distractors, source image, source answer key or original question wording copied to the student repository.",
+  "basis": "Original scanned 29-page guidebook inspected at high resolution, including its graphic and labeled path endpoints; compared source topics to all 60 published independent Unit 8 provisional MCQs, with image-based arithmetic preflight.",
+  "count": {
+    "reviewed": 8,
+    "ordinaryReviewed": 4,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "humanApproved": 0,
+    "sourceAnswerKeysVerified": 0
+  },
+  "scienceCautions": [
+    "B05 Q1 arithmetic: constant pressure 101325 Pa times volume increase 0.003 m³ equals 303.975 J, rounded 304 J. Two mol is background, not needed once P and volume change are supplied.",
+    "B05 Q2 asks what determines the work done by a gas; the selected volume-change-only choice omits the pressure dependence. Pressure–volume work follows integral(P_ext dV), so the context must state constant external pressure before W=P deltaV.",
+    "B05 Q3 broadly equates work done on a gas with contraction. This conclusion applies to compression boundary work in the stated picture; shaft/stirrer work can be supplied without a volume decrease.",
+    "B05 Q4 product of pressure and volume has SI units Pa m³ = joule; this is dimensionally correct.",
+    "S03 introductory narrative claims different paths start and finish at the same thermodynamic state. However the printed graph has path X ending at (V=2e-3 m³,P=3e5 Pa), while path Y ends at (V=4e-3 m³,P=3e5 Pa). Thus their final states are different. Compulsory editorial correction before student scenario release.",
+    "S03 constant-volume path X has boundary work 0 J. Diagonal path Y rises linearly from (2e-3 m³,1e5 Pa) to (4e-3 m³,3e5 Pa), so W_Y=(P_i+P_f)/2*(V_f-V_i)=400 J. Consequently W_Y>W_X. These are independent source-data calculations, not source-answer-key signoff.",
+    "The source-linked stimulus has four distinct numbered subquestions and one shared graph. Do not count them as four independent standalone portal stems or label them verified linked public practice scenarios.",
+    "Publisher options/keys, source figures, per-item FBISE SLO/cognitive certifications, reproduction rights and qualified teacher signoff remain unapproved."
+  ],
+  "graphPreflight": {
+    "processX": {
+      "initial": {
+        "volumeM3": 0.002,
+        "pressurePa": 100000
+      },
+      "final": {
+        "volumeM3": 0.002,
+        "pressurePa": 300000
+      },
+      "workByGasJ": 0
+    },
+    "processY": {
+      "initial": {
+        "volumeM3": 0.002,
+        "pressurePa": 100000
+      },
+      "final": {
+        "volumeM3": 0.004,
+        "pressurePa": 300000
+      },
+      "workByGasJ": 400
+    },
+    "equalInitialStates": true,
+    "equalFinalStates": false,
+    "sourceNarrativeClaim": "same final state",
+    "verifiedConsequence": "different final volumes; introductory scenario claim conflicts with plotted coordinates",
+    "groupIntegrity": "one-shared-stimulus-four-linked-questions-must-remain-together"
+  },
+  "ordinaryWorkPreflight": {
+    "pressurePa": 101325,
+    "initialVolumeM3": 0.003,
+    "finalVolumeM3": 0.006,
+    "computedWorkByGasJ": 303.975,
+    "roundedWorkJ": 304
+  },
+  "ordinaryReviews": [
+    {
+      "sourceId": "XI-GB-U08-B05-Q001",
+      "blockId": "B05",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Constant-pressure expansion from 3 L to 6 L at one atmosphere gives about 304 J boundary work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source includes a worked conversion with P=101325 Pa and deltaV=0.003 m³ giving 303.975 J; a released original gas-expansion work question is related but not identical."
+    },
+    {
+      "sourceId": "XI-GB-U08-B05-Q002",
+      "blockId": "B05",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Boundary work of a gas depends on its pressure–volume path, not volume change alone",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The guidebook single-option premise that deltaV alone determines work is incomplete; W=integral P_ext dV, or P deltaV only if the appropriate pressure is constant. Compulsory physics wording review."
+    },
+    {
+      "sourceId": "XI-GB-U08-B05-Q003",
+      "blockId": "B05",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Compression by surroundings can correspond to work done on the gas with a negative change in volume",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source answer assumes compression-type pressure-volume boundary work; work done on a gas is not universally equivalent to a volume reduction without specifying the mechanical process."
+    },
+    {
+      "sourceId": "XI-GB-U08-B05-Q004",
+      "blockId": "B05",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Dimensional analysis: pressure multiplied by volume has the SI unit of energy, the joule",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The original released expansion calculation supplies a related pressure-times-volume concept. Formula and units can be checked without copying source choices."
+    }
+  ],
+  "scenarioReviews": [
+    {
+      "sourceId": "XI-GB-U08-S03-Q01",
+      "blockId": "S03",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "For a quasistatic pressure–volume graph, signed area under the P–V path gives boundary work by the gas",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "A prior independent constant-pressure work question is related, but this source introduces a linked graphical stimulus and must not be flattened into a standalone imported item."
+    },
+    {
+      "sourceId": "XI-GB-U08-S03-Q02",
+      "blockId": "S03",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "The vertical constant-volume path X from the common initial point produces zero pressure–volume work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing independently authored rigid-vessel work question is conceptually close. W_X=0 even when pressure changes; same-end-state description in original source is inaccurate."
+    },
+    {
+      "sourceId": "XI-GB-U08-S03-Q03",
+      "blockId": "S03",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "The slanted path Y's trapezoidal area yields 400 J of work for P from 1e5 to 3e5 Pa and V from 2e-3 to 4e-3 m³",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical independent released diagonal P–V trapezoid question observed in the 60-item Unit8 bank. Source graphical labels are checked for mathematical preflight only."
+    },
+    {
+      "sourceId": "XI-GB-U08-S03-Q04",
+      "blockId": "S03",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 7,
+        "printedPage": 265,
+        "side": "right"
+      },
+      "sourceCategory": "scenario",
+      "topicSummary": "Work along diagonal path Y exceeds zero work along vertical path X even though they begin at the same state",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The reference graph has W_Y=400 J and W_X=0; process endpoints differ, so the introductory claim of identical final thermodynamic states is incorrect."
+    }
+  ]
+}
