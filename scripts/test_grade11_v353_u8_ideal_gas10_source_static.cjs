@@ -89,7 +89,7 @@ function parse(line){
 const lines=read('quality/master-progress/guidebook-crosswalk-v344.csv').trimEnd().replace(/\r/g,'').split('\n');
 const header=parse(lines.shift()),ix=Object.fromEntries(header.map((x,i)=>[x,i]));
 assert.equal(header.length,15);
-const rows=new Map(),stat={u7:0,b01:0,b02:0,b03:0,u8Pending:0,conceptual:0,exact:0,sourceLinked:0,keyReviewed:0,approved:0};
+const rows=new Map(),stat={u7:0,b01:0,b02:0,b03:0,u8AdditionalIndexed:0,u8Pending:0,conceptual:0,exact:0,sourceLinked:0,keyReviewed:0,approved:0};
 for(const line of lines){
  const r=parse(line),id=r[ix.source_id];
  assert.equal(r.length,15);
@@ -110,6 +110,12 @@ for(const line of lines){
  }else if(id.startsWith('XI-GB-U08-B03-Q')){
   stat.b03++;assert.equal(r[ix.transcription_status],'visual-indexed');
   assert.ok(r[ix.review_note].includes('V353'));
+ }else if(r[ix.unit]==='8'&&r[ix.transcription_status]==='visual-indexed'){
+  stat.u8AdditionalIndexed++;
+  assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]),
+    'Future Unit8 source-only reviews must not assert imported publisher items');
+  assert.ok(r[ix.review_note].includes('not an exact source import'),
+    'Source-only review must retain original-versus-portal distinction');
  }else{
   stat.u8Pending++;
   assert.equal(r[ix.unit],'8');
@@ -118,8 +124,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(stat,{u7:117,b01:8,b02:8,b03:10,u8Pending:175,
- conceptual:100,exact:0,sourceLinked:0,keyReviewed:0,approved:0});
+assert.equal(stat.u7,117);
+assert.equal(stat.b01,8);
+assert.equal(stat.b02,8);
+assert.equal(stat.b03,10);
+assert.equal(stat.u8AdditionalIndexed+stat.u8Pending,175,
+ 'The original V353 B01-B03 26/201 historical source review remains unchanged');
+assert.ok(stat.conceptual>=100,'Previous 100 tentative conceptual links must be preserved');
+for(const key of ['exact','sourceLinked','keyReviewed','approved'])
+ assert.equal(stat[key],0,'No exact publisher imports, verified keys or teacher approvals');
 let candidateCount=0,sourceIds=new Set();
 for(let i=0;i<10;i++){
  const q=evidence.reviews[i],n=i+1,id='XI-GB-U08-B03-Q'+String(n).padStart(3,'0');
