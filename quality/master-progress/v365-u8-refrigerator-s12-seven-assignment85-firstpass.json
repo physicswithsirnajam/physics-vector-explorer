@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V365-U08-B16-S12-7",
+  "reviewDate": "2026-12-01",
+  "scope": "Original user-supplied Grade XI Unit8 guidebook printed p291 / scanned PDF20 right: 3 B16 Refrigerator MCQs, and printed p292 / PDF21 left: one complete S12 shared four-question mall-refrigeration scenario; additionally independent worked-solution QC of Assignment 8.5 p291.",
+  "sourceEvidencePolicy": "Original independent concept summaries, source IDs, physics checks and selected printed answer-key observations solely for quality control. No publisher-owned question stems/alternatives, scanned diagrams, answer key tables or explanations released to students.",
+  "basis": "High-resolution visual inspection of original image-only 29-spread PDF with verified SHA-256 and exact two-page print/scan locators. Compared topical overlap with existing original independent Unit8 60-item student practice. No exact reproduced guidebook MCQs, approved source keys or official item-level SLO claims.",
+  "sourceQuestionGroups": [
+    {
+      "blockId": "B16",
+      "kind": "straight",
+      "sourceCount": 3,
+      "printedPage": 291,
+      "pdfPage": 20,
+      "side": "right"
+    },
+    {
+      "blockId": "S12",
+      "kind": "scenario",
+      "sourceCount": 4,
+      "printedPage": 292,
+      "pdfPage": 21,
+      "side": "left",
+      "sharedStimulus": true,
+      "portalLinkedScenarioVerified": false
+    }
+  ],
+  "sourcePrintedAnswerKeyObservations": {
+    "B16": [
+      "b",
+      "b",
+      "c"
+    ],
+    "S12": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "publisherKeysScientificallyVerified": false
+  },
+  "scienceCautions": [
+    "B16 Q1: a powered refrigerator transfers heat from cold interior to warmer exterior with work input; spontaneous passive heat flow proceeds from hot to cold. Source Q1 and Q3 duplicate the same basic refrigeration idea.",
+    "B16 Q2: a reversed Carnot cycle is the ideal reversible refrigerator benchmark, not an assertion that every real vapor-compression refrigerator follows a perfectly reversible Carnot path.",
+    "B16 Q3: a refrigerator is a reversed work-driven heat engine in the energy-flow sense, transferring heat from cold to hot with external work; rejected heat Q_h=Q_c+W, so merely converting electric energy to heat is incomplete.",
+    "S12 is one linked four-question source scenario with a shopping mall heat-extraction/cooling system. Preserve common illustration/stimulus identity without copying or publishing the publisher original image.",
+    "S12 Q1: the Clausius statement rules out a cyclic device whose sole net effect moves heat from colder to hotter body; include 'sole effect' or 'without external work and other compensating effects' to avoid false equivalence with powered refrigeration.",
+    "S12 Q2: real mall cooling equipment supplies electric/compressor work, so cold-to-hot heat transport need not violate Second Law.",
+    "S12 Q3: hypothetical cold-to-hot heat transfer without work or any other compensating net effect would violate the Clausius statement of the Second Law; it is not by itself an arithmetic First Law contradiction.",
+    "S12 Q4: cooling COP_c=Q_c/W=4 and Q_c=8000 J give W=2000 J. Hot-side rejection would be Q_h=Q_c+W=10000 J; do not confuse cooling COP_c=4 with heating COP_h=5.",
+    "Source Assignment 8.5 p291 contains an intermediate algebra/sign typography error: from (t_c+273)+(t_h−t_c), the numerator must be t_h+273, but the printed intermediary appears t_h−273. The final displayed heating-delivery formula uses the correct plus sign and is not itself wrong.",
+    "Refrigerator assignment formulas require room temperature t_h to be above inside temperature t_c and temperatures in kelvin for ideal reversible cooling COP_c=(t_c+273.15)/(t_h−t_c). Heating COP_h=(t_h+273.15)/(t_h−t_c). The source uses rounded 273 and t1/t2 labels; preserve sign and model assumptions.",
+    "The worked example at p291 uses T_c=279 K and T_h=310 K, so ideal COP_c=9, Q_h/W=10, and 1 J of external work permits 10 J room heat rejection; the distinction between Q_h and extracted Q_c is fundamental.",
+    "Publisher option letters and entire scenario source keys remain held for independent per-option teacher signoff. Original NBF end exercises, exact reproduction, item-level official FBISE summative SLO mapping, formal scoring and cloud results are unchanged."
+  ],
+  "physicsPreflight": {
+    "refrigerator": {
+      "coldHeatDirection": "cold-to-hot-with-work",
+      "coolingCOPDefinition": "COP_c=Q_c/W",
+      "heatingCOPDefinition": "COP_h=Q_h/W",
+      "hotSideHeatBalance": "Q_h=Q_c+W",
+      "idealCarnotCooling": "COP_c=T_c/(T_h-T_c)",
+      "idealCarnotHeating": "COP_h=T_h/(T_h-T_c)"
+    },
+    "scenarioS12": {
+      "coolingCOP": 4,
+      "heatRemovedFromColdJ": 8000,
+      "compressorWorkJ": 2000,
+      "heatRejectedToHotJ": 10000,
+      "sourceQuestionCount": 4,
+      "sharedStimulus": true
+    },
+    "printedExampleP291": {
+      "coldKelvin": 279,
+      "hotKelvin": 310,
+      "idealCoolingCOP": 9,
+      "idealHeatingCOP": 10,
+      "workJ": 1,
+      "heatExtractedColdJ": 9,
+      "heatReleasedHotJ": 10
+    },
+    "assignment85P291": {
+      "coldSymbol": "t_c",
+      "hotSymbol": "t_h",
+      "sourceErroneousIntermediateNumerator": "t_h-273",
+      "correctedNumerator": "t_h+273",
+      "printedFinalExpressionIsCorrect": true,
+      "hotCelsiusMustExceedColdCelsius": true,
+      "idealHeatingCOPThermodynamicExpression": "(t_h+273.15)/(t_h-t_c)",
+      "correctionPriority": "compulsory worked-step typography correction"
+    }
+  },
+  "count": {
+    "reviewed": 7,
+    "straightReviewed": 3,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 7,
+    "noIdenticalStemObserved": 0,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B16-Q001",
+      "blockId": "B16",
+      "sourceCategory": "straight",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 20,
+        "printedPage": 291,
+        "side": "right"
+      },
+      "topicSummary": "A powered refrigerator transfers energy as heat from a colder region into a warmer environment, against spontaneous heat flow",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Publisher option b is consistent only for active refrigeration with external work; in a passive system heat flows spontaneously from hot to cold."
+    },
+    {
+      "sourceId": "XI-GB-U08-B16-Q002",
+      "blockId": "B16",
+      "sourceCategory": "straight",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 20,
+        "printedPage": 291,
+        "side": "right"
+      },
+      "topicSummary": "The ideal reversible vapor-free refrigeration comparison is a reversed Carnot cycle, with its theoretical COP limited by absolute reservoir temperatures",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V326-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The ideal reversed Carnot refrigerator is a benchmark; actual refrigeration circuits need not follow a perfectly reversed Carnot cycle. Source key b not independently approved."
+    },
+    {
+      "sourceId": "XI-GB-U08-B16-Q003",
+      "blockId": "B16",
+      "sourceCategory": "straight",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 20,
+        "printedPage": 291,
+        "side": "right"
+      },
+      "topicSummary": "A refrigerator acting as a reverse heat engine uses external work to move heat from a colder space to warmer surroundings",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC23"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The answer focuses on cold-to-hot heat movement; Q1 and Q3 overlap conceptually, and energy rejection also includes compressor work. Source option c is only observed, not teacher-certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-S12-Q01",
+      "blockId": "S12",
+      "sourceCategory": "scenario",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 21,
+        "printedPage": 292,
+        "side": "left"
+      },
+      "topicSummary": "Clausius statement forbids heat transfer from cold to hot as the only net effect of a device without external work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC21"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The publisher's statement needs the key sole-effect qualification: spontaneous cold-to-hot heat movement without compensating input is forbidden; ordinary refrigerators with work are allowed."
+    },
+    {
+      "sourceId": "XI-GB-U08-S12-Q02",
+      "blockId": "S12",
+      "sourceCategory": "scenario",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 21,
+        "printedPage": 292,
+        "side": "left"
+      },
+      "topicSummary": "An actively powered mall refrigeration system does not violate the Second Law because work is supplied to the compressor",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Original shared S12 stimulus shows an air-conditioning refrigeration system in a shopping mall. Preserve one four-question linked source context; do not copy source diagram or publish its options."
+    },
+    {
+      "sourceId": "XI-GB-U08-S12-Q03",
+      "blockId": "S12",
+      "sourceCategory": "scenario",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 21,
+        "printedPage": 292,
+        "side": "left"
+      },
+      "topicSummary": "A cyclic refrigerator that transports heat from cold to hot with no work input or other net effects would contradict Clausius's Second Law",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC21"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No-work condition must mean no other compensating net effects; cannot claim zero-work cold-to-hot heat transfer always violates the First Law merely from those quantities."
+    },
+    {
+      "sourceId": "XI-GB-U08-S12-Q04",
+      "blockId": "S12",
+      "sourceCategory": "scenario",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 21,
+        "printedPage": 292,
+        "side": "left"
+      },
+      "topicSummary": "Cooling coefficient of performance 4.0 and 8000 joules extracted from a cold space requires 2000 joules compressor work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Independently calculate W=Q_c/COP_c=8000 J/4=2000 J. Heat discharged outdoors would be 10000 J, but that value is not the asked-for compressor work; avoid mixing cooling and heating COP definitions."
+    }
+  ]
+}

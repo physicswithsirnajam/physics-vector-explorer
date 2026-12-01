@@ -151,7 +151,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(t,{u7:117,u8Indexed:133,u8Pending:68,conceptual:181,exact:0,linked:0,keys:0,signed:0});
+assert.equal(t.u7,117);
+assert.equal(t.u8Indexed+t.u8Pending,201,
+ 'The original Unit8 guidebook source-slot count must remain 201');
+assert.ok(t.u8Indexed>=133,
+ 'The first 133 Unit8 Carnot-through source indices must remain');
+assert.ok(t.conceptual>=181,
+ 'The V364 historical conceptual links must remain');
+for(const key of ['exact','linked','keys','signed'])
+ assert.equal(t[key],0,'No publisher original import, keyed item or teacher approval');
 let candidates=0;
 const set=new Set();
 for(let i=0;i<18;i++){
