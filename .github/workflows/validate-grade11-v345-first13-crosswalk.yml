@@ -1,0 +1,40 @@
+name: Grade XI V345 Guidebook First-13 Source Crosswalk
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/**"
+      - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_browser.cjs"
+      - ".github/workflows/validate-grade11-v345-first13-crosswalk.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/**"
+      - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
+      - ".github/workflows/validate-grade11-v345-first13-crosswalk.yml"
+permissions:
+  contents: read
+jobs:
+  first-13-source-reconciliation:
+    name: first-13-source-reconciliation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: First visual guidebook indexing, no exact import or academic signoff, protected holds
+        run: |
+          node --check scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
+          node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
+          node scripts/test_grade11_v344_master_progress_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Grade XI and IX progress display on desktop / 390px / 320px
+        run: |
+          node scripts/test_grade11_v344_master_progress_browser.cjs
