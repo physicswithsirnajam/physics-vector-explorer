@@ -159,8 +159,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(counts,{unit7:117,unit8Indexed:115,unit8Pending:86,conceptual:165,
- exact:0,assigned:0,keys:0,teacherSigned:0});
+assert.equal(counts.unit7,117);
+assert.equal(counts.unit8Indexed+counts.unit8Pending,201,
+ 'Unit8 guidebook source inventory remains 201 after future source-only reviews');
+assert.ok(counts.unit8Indexed>=115,
+ 'All 115 historical V363 Unit8 source positions must remain indexed');
+assert.ok(counts.conceptual>=165,
+ 'V363 historical 165 tentative conceptual overlaps must remain recorded');
+for(const key of ['exact','assigned','keys','teacherSigned'])
+ assert.equal(counts[key],0,'Publisher imports, uncertified original keys and teacher signoffs remain withheld');
 const reviewed=[...evidence.regularReviews,...evidence.scenarioReviews],ids=new Set();
 let links=0;
 for(const q of reviewed){
