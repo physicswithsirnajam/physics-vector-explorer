@@ -32,3 +32,15 @@ A proposed new central question must have a unique source ID, four valid options
 - It cannot issue teacher approvals, update unit catalogs, change public MCQ counts or perform Firebase writes; all progress changes require reviewed source commits and release CI.
 - V343 Unit6 mixing and full-length selection QC is a separate PR. A passing V344 does not imply V343 is merged, nor does a PR merge prove live Pages deployment.
 - Personalized saved attempts, private progress and teacher dashboards remain behind the separately approved authenticated security roadmap.
+
+## V345 — first 13 Unit 7 questions visually indexed (not imported)
+
+On 1 December 2026, the first 13 visible MCQ positions on Unit 7 guidebook printed p.223 (scan PDF p.3, right side), consisting of two Classification of Solids questions and eleven Crystalline Solids questions, were visually checked against **all 54 currently published Unit 7 source question stems**. The source PDF's SHA-256 is stored in the source-block inventory. The guidebook itself has not been committed to the public repository.
+
+- **13 of 317** guidebook slots are now `visual-indexed`. Another 304 are not yet inspected. This is an initial visual/source-identity pass, not answer-key QC or teacher signoff.
+- **Five** source questions have one plausible **conceptual** portal candidate each. Their portal IDs are documented in `v345-u7-p223-firstpass-13.json` and independently checked against the real 54-item published Unit 7 source bank. These are NOT verified exact imported questions and may not have the same options or target precisely the same skill.
+- **Eight** source questions have no identical published question stem observed in the 54-item bank. This is NOT proof of a missing learning objective, nor authorization to copy or republish publisher-owned stems.
+- **Zero** exact imported guidebook matches, official per-item SLO certifications, independently reviewed answer keys, and human teacher approvals have been asserted. The `portal_question_id` field remains blank for all 317 source records; candidate IDs are retained only in the separate first-pass evidence file.
+- Existing teacher HOLD counts, provisional ungraded flags, and the Grade XI 2,364-MCQ central inventory remain unchanged by this metadata-only PR.
+
+The dashboard now shows both the **first-pass source indexing count** and the number of conceptual candidates without increasing the count of exact imports. New inspections should extend the crosswalk in small batches with an evidence file and re-run source, scientific and browser quality gates. The next blocks are Unit7 B03 (polycrystalline solids, printed pp.223–224) and the remaining Unit7 guidebook categories. Unit8 guidebook printed pp.267 and 274 require high-resolution rescan before count certification.
