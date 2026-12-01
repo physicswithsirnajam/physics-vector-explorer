@@ -148,8 +148,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Indexed:80,u8Pending:121,conceptual:139,
- exact:0,linked:0,keys:0,signoffs:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Indexed+totals.u8Pending,201,
+ 'Unit8 total source positions remain 201 after later source-only indexing');
+assert.ok(totals.u8Indexed>=80,
+ 'All 80 historical V359 Unit8 reviewed positions are preserved');
+assert.ok(totals.conceptual>=139,
+ 'V359 historical 139 tentative conceptual links are preserved');
+for(const key of ['exact','linked','keys','signoffs'])
+ assert.equal(totals[key],0,'Never certify exact source imports, publisher keys or teacher approvals');
 let candidateCount=0;
 const ids=new Set();
 for(let i=0;i<12;i++){
