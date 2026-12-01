@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
       document.getElementById('load')?.textContent?.includes('loaded'),null,{timeout:30000});
     assert.equal((await page.locator('#totalMcqs').innerText()).replaceAll(',',''),String(grade.totalPublicBrowserPracticeMcqCount));
     assert.equal(await page.locator('#activeUnits').innerText(),'8');
-    assert.equal(await page.locator('#sourceVisible').innerText(),'317');
+    assert.equal(await page.locator('#sourceVisible').innerText(),'318');
     assert.equal(await page.locator('#sourceMatched').innerText(),'0');
     assert.equal(await page.locator('#unitsBody tr').count(),14,'Grade XI requires 14 unit-stage rows');
     const u6=await page.locator('#unitsBody tr').nth(5).innerText();
@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{
     const u7Indexed=sourceCrosswalk.filter(line=>line.startsWith('XI-GB-U07-')&&line.includes(',visual-indexed,')).length;
     const u7Conceptual=sourceCrosswalk.filter(line=>line.startsWith('XI-GB-U07-')&&line.includes(',conceptual-candidate,')).length;
     const u7Audit=await page.locator('#auditCards .audit').first().innerText();
-    assert.ok(u7Audit.includes('First-pass visual index: '+u7Indexed+' of 116'),'U7 source indexing progress not displayed');
+    assert.ok(u7Audit.includes('First-pass visual index: '+u7Indexed+' of 117'),'U7 source indexing progress not displayed');
     assert.ok(u7Audit.includes('conceptual candidates: '+u7Conceptual),'Conceptual candidates not reported');
     assert.ok(u7Audit.includes('No candidate is an exact imported match.'),'Potential candidates must not masquerade as exact publisher imports');
     await page.locator('#grade').selectOption('9');
@@ -67,12 +67,12 @@ const server=http.createServer((req,res)=>{
     assert.equal(await csvLink.count(),1);
     const csv=await page.request.get(base+'quality/master-progress/guidebook-crosswalk-v344.csv');
     assert.equal(csv.status(),200);
-    assert.equal((await csv.text()).trimEnd().split('\n').length,318);
+    assert.equal((await csv.text()).trimEnd().split('\n').length,319);
     assert.deepEqual(errors,[]);
     assert.deepEqual(unauthorized,[],'No third-party/account data requests are allowed');
     const horizontal=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     assert.ok(horizontal<=4,'Dashboard root horizontal overflow at '+width+'px: '+horizontal);
-    console.log('V344 CHROMIUM '+width+'px PASS: dynamic manifest count, 14+9 stage rows, 317 source IDs, audit filters, no student data.');
+    console.log('V344 CHROMIUM '+width+'px PASS: dynamic manifest count, 14+9 stage rows, 318 source IDs, audit filters, no student data.');
    }finally{await page.close()}
   }
   console.log('V344 MASTER DASHBOARD BROWSER PASS.');

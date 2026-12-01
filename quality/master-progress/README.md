@@ -1,11 +1,24 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current source-count correction — V348 (1 December 2026).** A high-resolution recheck of the original Unit 7 guidebook confirmed **22 ordinary questions in the Elasticity/Stress/Strain block**, not the 21 in our initial visual tally. Printed page 231 holds Q1–20 and page 232 holds Q21–22. The authoritative *preliminary* source-slot inventory is now **318** across the two uploaded guidebook chapters: **Unit 7 = 117** (89 straight/end-unit + 28 scenario), **Unit 8 = 201** (149 straight/end-unit + 52 scenario). **60/318** slots are now visually indexed through V348; **258** await first review. Earlier V344–V347 sections below retain their historical 317-denominator reports for transparency, not as current counts. This correction does **not** add any MCQ to Build Your Test.
+
+## V348 — Unit 7 Elasticity/Stress/Strain, full 22-question source audit
+
+The source scan was reopened at high resolution. Unit 7 guidebook **printed p231 / PDF 8R** contains numbered ordinary MCQs 1–20. **Printed p232 / PDF 9L** continues the block with ordinary MCQs **21 and 22**, followed by a separately counted four-question scenario. The earlier B06 source inventory undercounted the ordinary block by one. Record `XI-GB-U07-B06-Q022` was added, preserving every prior source ID and the source/portal distinction.
+
+- V348 visually indexed **22** ordinary MCQs; **16** have tentative conceptual candidate links in the existing 54-item Unit7 released bank, and **6** have no identical published stem observed. This does *not* certify duplicates, missing SLOs, original publisher imports, or correct answer keys.
+- Cumulative V345–V348 source work: **60/318 visually indexed**, **38 conceptual candidates**, **258 not visually reviewed**, **zero exact imported source records**, **zero human approvals**.
+- Source QC risks: apparent duplicate source definition stems (Q2/Q4), ambiguity in tensile/compressive deformation wording (Q8/Q9), a shear deformation described using a rigid cube (Q15), and formula/term distinctions for Young, shear and bulk moduli (Q16–22).
+- No copyrighted question stems/options/keys or source page images are committed. The complete science review, permission check, per-question SLO/cognitive mapping and qualified human approval remain pending. Original NBF exercises and alternatives remain on HOLD.
+- The **live central bank remains 2,364 provisional Grade XI MCQs** (Unit 7: 54, Unit 8: 60) and is unchanged in this metadata-only correction.
+
+
 This is a **read-only editorial dashboard**, not a teacher-login rollout or a learning resource with official approval. No student accounts, personal records, teacher names, private source scans or copyrighted question stems/answer keys are published by this feature.
 
 ## Where to find it
 
 - [Dashboard (live manifest-backed)](./dashboard.html)
-- [317-row guidebook source-ID crosswalk](./guidebook-crosswalk-v344.csv)
+- [318-row guidebook source-ID crosswalk (corrected V348)](./guidebook-crosswalk-v344.csv)
 - [Preliminary guidebook source-block inventory](./guidebook-source-blocks-v344.json)
 - CI: `scripts/test_grade11_v344_master_progress_static.cjs` and `scripts/test_grade11_v344_master_progress_browser.cjs`
 
@@ -16,7 +29,7 @@ The HTML is self-contained; when hosted from the repository root (for example by
 - Grade XI **2,364 current central provisional practice MCQs** at V344 creation: original core Units1–6 = 2,250; Unit7 = 54; Unit8 = 60. After later approved releases, the dashboard automatically reads the new counts.
 - Grade IX has **nine placeholders** for the future SSC-I production workflow. 'Not connected' does **not** mean its existing Word/PDF notes are missing or that its underlying MCQ bank contains zero items.
 - Production stages are tracked across every unit (1) MCQ bank, (2) end-unit numericals, (3) examples/assignments, (4) SRQ, (5) ERQ, (6) simulations/interactive numerical labs, (7) topic SLO notes/derivations. Only central MCQ-release counts and catalog simulation counts are currently machine verified; other stages say 'Not audited'.
-- Initial visual guidebook count (not independently certified) for the **separate** Unit7 and Unit8 guidebook scans: Unit7 = 88 straight/end-unit + 28 scenario = 116; Unit8 = 149 straight/end-unit + 52 scenario = 201, together **317 source slots**. These do NOT equal publisher-original NBF exercise counts or the existing independently authored MCQs in the public portal.
+- **Historical V344 pre-correction snapshot:** initial visual guidebook count (not independently certified) for the **separate** Unit7 and Unit8 guidebook scans: Unit7 = 88 straight/end-unit + 28 scenario = 116; Unit8 = 149 straight/end-unit + 52 scenario = 201, together **317 source slots**. These do NOT equal publisher-original NBF exercise counts or the existing independently authored MCQs in the public portal.
 - Every guidebook slot has its own stable source ID in the CSV. All 317 initial `portal_match_status` values are `not-audited`; all portal IDs are empty. A conceptual near-match, unmatched source question, prior source-bank item, or scenario group cannot be mislabeled an exact match. **No guidebook MCQ is declared imported by this PR.**
 - Unit8 guidebook printed pp. 267 and 274 have five apparent missing label positions. Please independently inspect high-resolution scans before certifying the final source total; do not create phantom question rows based on answer-key numbers.
 

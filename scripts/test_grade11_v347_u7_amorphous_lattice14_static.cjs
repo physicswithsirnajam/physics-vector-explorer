@@ -86,13 +86,18 @@ for(const line of lines){
   assert.ok(row[idx.review_note].includes(b345.reviews.some(x=>x.sourceId===id)?'V345':'V346'));
  }else{
   counts.other++;
-  assert.equal(row[idx.transcription_status],'not-transcribed');
-  assert.equal(row[idx.portal_match_status],'not-audited');
+  if(row[idx.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(row[idx.portal_match_status]),'Later source review is not a certified exact import');
+   assert.ok(row[idx.review_note].includes('not an exact'),'Later source must acknowledge unverified matching');
+  }else{
+   assert.equal(row[idx.transcription_status],'not-transcribed');
+   assert.equal(row[idx.portal_match_status],'not-audited');
+  }
  }
  counts.candidates+=Number(row[idx.portal_match_status]==='conceptual-candidate');
 }
-assert.equal(seen.size,317);
-assert.deepEqual(counts,{old:24,new:14,other:279,candidates:22});
+assert.equal(seen.size,318);
+assert.equal(counts.old,24);assert.equal(counts.new,14);assert.equal(counts.other,280);assert.ok(counts.candidates>=22,'Original V347 conceptual candidates must remain');
 assert.equal(manifest.totalPublicBrowserPracticeMcqCount,manifest.coreReleasedBankMcqCount+manifest.provisionalBrowserPracticeAdditions.reduce((t,u)=>t+u.liveMcqCount,0));
 const u7=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const u8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
@@ -101,4 +106,4 @@ assert.equal(u7.originalNbfEndExerciseStillHeld,34);
 assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
 assert.equal(u8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8.independentTeacherAlternativesHeldCount,14);
-console.log('V347 PASS: 38/317 visible guidebook sources indexed, 22 conceptual candidates, 279 unreviewed; 0 exact imports or teacher approvals; no changed bank or academic holds.');
+console.log('V347 HISTORICAL QC PASS: original 38 indexed sources and 22 conceptual candidates preserved; later corrected source count cannot imply official imports or change academic holds.');

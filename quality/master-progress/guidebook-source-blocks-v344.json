@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "title": "Physics with Sir Najam — Grade XI source crosswalk (preliminary, not a certification)",
-  "evidenceStatus": "initial-visual-tally-needs-independent-rescan",
-  "originNote": "Source block inventory comes from the user's uploaded scanned Grade XI guidebook Unit 7 and Unit 8 PDFs. Counts concern visible question stems, not answer-key slots. Printed numbering can restart in topic sections. This is not a statement of exact imported portal questions. Source PDF SHA-256 fingerprints are included solely for future source-version rechecks; neither PDF nor its publisher-owned question text is included in this public repository.",
+  "evidenceStatus": "preliminary-visual-tally-partially-rescanned-needs-independent-verification",
+  "originNote": "Source block inventory comes from the user's uploaded scanned Grade XI guidebook Unit 7 and Unit 8 PDFs. Counts concern visible question stems, not answer-key slots. Printed numbering can restart in topic sections. This is not a statement of exact imported portal questions. Source PDF SHA-256 fingerprints are included solely for future source-version rechecks; neither PDF nor its publisher-owned question text is included in this public repository. V348 source correction: Unit7 B06 was preliminarily counted as 21 but includes 22 visible numbered ordinary MCQs (the final two on printed p232). Current combined Unit7+8 source-slot count is 318, not the historical V344 317; no question was added to the released central bank.",
   "studentReleasePolicy": "no-publisher-question-import-without-authorization-and-scientific-human-QC",
   "units": [
     {
@@ -11,9 +11,9 @@
       "sourceFilename": "unit 7 (Guide Book) physics 11.pdf",
       "visiblePdfSpreads": 19,
       "categoryTally": {
-        "straightIncludingEndUnit": 88,
+        "straightIncludingEndUnit": 89,
         "scenario": 28,
-        "total": 116
+        "total": 117
       },
       "sourceBlockAudit": "preliminary-needs-second-review",
       "blocks": [
@@ -63,7 +63,8 @@
           "printedPages": "231–232",
           "scanSpread": "8R–9L",
           "kind": "straight",
-          "visibleCount": 21
+          "visibleCount": 22,
+          "reviewNote": "V348 high-resolution check: numbered ordinary MCQs 1–20 on guidebook p231 (PDF 8R), questions 21–22 on p232 (PDF 9L); previous preliminary count of 21 omitted question 22. Separate Scenario 4 remains in the scenario bank."
         },
         {
           "id": "B07",

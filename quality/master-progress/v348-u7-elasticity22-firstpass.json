@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V348-U07-P231-232-B06-22",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI guidebook Unit7 B06, Elasticity, Stress and Strain: 20 MCQs on printed p231, PDF spread 8 right; two more (21–22) on printed p232, PDF spread 9 left.",
+  "sourceEvidencePolicy": "The evidence contains concise concept summaries and numbered page references; no full publisher MCQ stems, answer options, official key, or scanned source page is republished.",
+  "countCorrection": {
+    "priorVisualTotal": 21,
+    "verifiedVisibleTotal": 22,
+    "addedStableSourceId": "XI-GB-U07-B06-Q022",
+    "reason": "The printed MCQ sequence continues with question 21 and 22 at the top of printed page 232. Preliminary crosswalk V344 omitted the latter.",
+    "unit7StraightPrior": 88,
+    "unit7StraightCorrected": 89,
+    "unit7TotalPrior": 116,
+    "unit7TotalCorrected": 117,
+    "allScannedSourcesPrior": 317,
+    "allScannedSourcesCorrected": 318
+  },
+  "basis": "Direct high-resolution rendering and visual check of the user's original image-only Grade XI Unit7 guidebook PDF pages 8 and 9, compared against the 54 original MCQ stems published for Unit7 in the repository.",
+  "limitations": [
+    "First-pass visual indexing and conceptual-source comparison only. No scientific answer-key verification, publisher text import, item-level official SLO certification or teacher signoff.",
+    "Source Q2 and Q4 appear to repeat the same defining stem with different options; do not mark both as separate, independently useful bank questions without an explicit duplication and ambiguity review.",
+    "Source Q8's implication that any change in length is tensile needs care because compression can also change length.",
+    "Source Q9's volume-deformation classification needs precise treatment of compressive stress versus uniform pressure/bulk stress.",
+    "Source Q15 describes a rigid cube with shear strain, a physically inconsistent simplification.",
+    "Source Q16's general modulus statement must not be mistaken for the formula of every specific elastic modulus.",
+    "Source Q22 is visibly present on printed p232 and must be added to the source record; the prior crosswalk count was preliminary, not approved.",
+    "None of the 16 conceptual candidates are claimed as guidebook imports or identical MCQs; the six other questions are not automatically certified missing learning objectives.",
+    "The four linked questions of guidebook Scenario 4 on printed p232 remain a separate scenario-set block; they are not part of B06's 22 ordinary MCQs."
+  ],
+  "count": {
+    "reviewed": 22,
+    "conceptualCandidates": 16,
+    "noIdenticalStemObserved": 6,
+    "exactImportedMatches": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U07-B06-Q001",
+      "blockId": "B06",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Types of deformation resulting from applied external forces",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q001"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Concept covers deformation; guidebook alternatives include non-mechanical phenomena. Verify exact wording/options before treating as duplicate."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q002",
+      "blockId": "B06",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Return to original dimensions when external load is removed",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q014"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released elastic-recovery concept is similar; the source stem appears to recur at question 4 with different distractors."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q003",
+      "blockId": "B06",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Dependence of extension on load, dimensions and material",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q021"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released area-versus-stress MCQ captures one dependence only; source includes force and elastic properties, so this is not equivalent overall."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q004",
+      "blockId": "B06",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Recovery of original shape after unloading versus ideal elasticity",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q014"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source appears to repeat question 2's wording while changing options. 'Perfect elasticity' versus 'elasticity' may be ambiguous; do not publish without teacher decision."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q005",
+      "blockId": "B06",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Expression for stress as force divided by cross-sectional area",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q002"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related definition and stress formula; no exact published source identity established."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q006",
+      "blockId": "B06",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Applied force per unit area as definition of stress",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q002"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Closely related to question 5 and existing portal stress definition; potential redundancy in the source block."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q007",
+      "blockId": "B06",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Equivalent SI stress units in base and derived forms",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q003"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Cross-check derived pascal and base kg m^-1 s^-2; an answer may have multiple equivalent formats."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q008",
+      "blockId": "B06",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Categorizing stress associated with a change in length",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q005"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Guidebook's unqualified change-in-length wording may also include compressive strain; source keyed category requires review."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q009",
+      "blockId": "B06",
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Categorizing stress associated with volume deformation",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q006"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Published compressive-stress question is related but source volume claim is oversimplified compared with volumetric stress/bulk modulus."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q010",
+      "blockId": "B06",
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Identifying shear stress from shape distortion",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical released Unit7 stem observed for shear stress; check mechanical definition and options."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q011",
+      "blockId": "B06",
+      "printedQuestionNumber": 11,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Stress unit compared with pressure unit",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q003"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Pressure and stress both use pascals; source comparison differs from portal SI-unit definition."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q012",
+      "blockId": "B06",
+      "printedQuestionNumber": 12,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Dimensional character of strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q010"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Portal explicitly explains dimensionless strain; source choices should be independently checked."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q013",
+      "blockId": "B06",
+      "printedQuestionNumber": 13,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Longitudinal strain as extension divided by original length",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q011"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Very closely related formula; still not a source-identical portal question."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q014",
+      "blockId": "B06",
+      "printedQuestionNumber": 14,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Shear strain expressed from lateral displacement over height",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical released shear-strain formula stem observed; geometry and symbols need scientific verification."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q015",
+      "blockId": "B06",
+      "printedQuestionNumber": 15,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Angular expression of shear strain in a sheared cube",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Guidebook uses a rigid-cube description and tan(theta); a truly rigid object cannot shear. Explain deformation and small-angle approximation before adaptation."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q016",
+      "blockId": "B06",
+      "printedQuestionNumber": 16,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Generic elastic modulus as stress divided by strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q016"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released Young modulus topic is narrower than a universal modulus statement; do not conflate all moduli."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q017",
+      "blockId": "B06",
+      "printedQuestionNumber": 17,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Bulk modulus as normal pressure change over volumetric strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical published Unit7 bulk-modulus item observed; definition and sign convention require independent QC."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q018",
+      "blockId": "B06",
+      "printedQuestionNumber": 18,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Young modulus as longitudinal stress divided by longitudinal strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q016"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing question asks about Young modulus; conceptual match only, not identical options."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q019",
+      "blockId": "B06",
+      "printedQuestionNumber": 19,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Modulus of elasticity uses the same SI unit as stress",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q003"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Portal stress-unit question supplies relevant unit principle; does not assess modulus directly."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q020",
+      "blockId": "B06",
+      "printedQuestionNumber": 20,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 8,
+        "printedPage": 231,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Young modulus formula in terms of force, length, area and extension",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q016"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related Young modulus concept; check dimensions and notation in the pictured formula."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q021",
+      "blockId": "B06",
+      "printedQuestionNumber": 21,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 9,
+        "printedPage": 232,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Shear modulus formula in terms of shear stress and angular strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Continues onto printed page 232; no equivalent released shear-modulus formula stem found."
+    },
+    {
+      "sourceId": "XI-GB-U07-B06-Q022",
+      "blockId": "B06",
+      "printedQuestionNumber": 22,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 9,
+        "printedPage": 232,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Bulk modulus formula in terms of pressure change and volume strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Previously OMITTED from the preliminary 21-item B06 tally. Visibly printed as question 22 on page 232; source notation/answer needs independent review."
+    }
+  ]
+}
