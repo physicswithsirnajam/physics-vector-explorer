@@ -184,8 +184,16 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Indexed:159,u8Pending:42,conceptual:201,
- exact:0,linked:0,keys:0,signed:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Indexed+totals.u8Pending,201,
+ 'Keep full Unit8 source inventory at 201 during additional source-only audits');
+assert.ok(totals.u8Indexed>=159,
+ 'Preserve all 159 historical Unit8 visual indices through V366');
+assert.ok(totals.conceptual>=201,
+ 'Preserve all 201 historical tentative topic-level links through V366');
+for(const key of ['exact','linked','keys','signed'])
+ assert.equal(totals[key],0,
+  'No original publisher MCQ imports, verified keys, or human teacher signoffs');
 const newly=[...evidence.regularReviews,...evidence.scenarioReviews],newIds=new Set();
 let conceptual=0;
 for(const q of newly){
