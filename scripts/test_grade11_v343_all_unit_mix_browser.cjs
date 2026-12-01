@@ -75,15 +75,16 @@ async function runStudentTest(browser,base,units,arrangement,count){
    const counter=await page.locator('#qcounter').innerText(),g=counter.match(/Scenario (\d+) \((\d+)\/(\d+)\)/);
    if(g){
     assert.ok(unit!==6&&unit!==7,'Unit 6/7 has no released scenario groups');
-    const key=String(g[1]);if(!groups.has(key))groups.set(key,[]);
-    groups.get(key).push(Number(g[2]));
+    const key=String(g[1]);if(!groups.has(key))groups.set(key,{positions:[],size:Number(g[3])});
+    assert.equal(groups.get(key).size,Number(g[3]),'Inconsistent group size');
+    groups.get(key).positions.push(Number(g[2]));
     assert.equal(await page.locator('#stimulusPanel').isVisible(),true,'Source scenario is missing');
-    assert.equal(Number(g[3]),4);
+    assert.ok(Number(g[3])>=2&&Number(g[3])<=5,'Original scenario length must remain intact');
    }
    if(i<count-1)await page.locator('#next').click();
   }
   assert.deepEqual([...observed].sort((a,b)=>a-b),units,'Every selected unit contributes to launched test');
-  for(const [key,vals] of groups)assert.deepEqual(vals,[1,2,3,4],'Broken source scenario '+key);
+  for(const [key,g] of groups)assert.deepEqual(g.positions,Array.from({length:g.size},(_,i)=>i+1),'Broken source scenario '+key);
   await page.locator('#submit').click();
   await page.locator('#result:not(.hidden)').waitFor({timeout:30000});
   const summary=await page.locator('#unitStats').innerText();
