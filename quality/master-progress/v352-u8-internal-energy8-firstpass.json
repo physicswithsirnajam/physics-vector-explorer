@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V352-U08-B02-8",
+  "reviewDate": "2026-12-01",
+  "scope": "Unit8 scanned guidebook B02 Internal Energy: eight numbered ordinary MCQs, printed p257, scan PDF spread 3 right.",
+  "sourceEvidencePolicy": "Original summaries, source IDs, locators, conceptual links and editorial science flags only; no publisher question wording, answer options, answer-key letters or figures reproduced.",
+  "basis": "Direct higher-resolution inspection of user's original scanned guidebook printed p257, PDF page3 right, and conceptual comparison with all 60 current independent Unit8 student self-practice items. SHA-256 checked against master inventory.",
+  "scienceCautions": [
+    "B02 Q2 offers energy/pressure-based answer choices, but heat-transfer direction is determined by temperature difference, not by total internal energy, total kinetic energy, total potential energy, or pressure alone. This source item must be held pending scientifically valid rewritten options and independent review.",
+    "B02 Q1 and B02 Q8 repeat the same core definition of internal energy; distinguish source duplicates from separate portal duplicates.",
+    "B02 Q3 and Q7 assert temperature rises always imply internal energy rises; this is normally expected for a fixed amount of ordinary matter with stable composition/phase and ordinary positive heat capacity, not a universally context-free claim.",
+    "B02 Q4's multi-mode molecular-energy wording should qualify thermally populated rotational/vibrational degrees of freedom rather than imply every degree is equally excited at all temperatures.",
+    "B02 Q5's ideal-gas internal energy depends solely on temperature for a fixed quantity of a specified ideal-gas composition.",
+    "B02 Q6 concerns the microscopic internal energy of a monoatomic ideal gas; no intermolecular interaction potential contributes in the ideal-gas model.",
+    "No full source answer key, correct-option set, official summative item SLO or human teacher verdict has been independently certified; do not auto-release source questions to students."
+  ],
+  "count": {
+    "reviewed": 8,
+    "conceptualCandidates": 5,
+    "noIdenticalStemObserved": 3,
+    "exactImportedMatches": 0,
+    "humanApproved": 0,
+    "sourceAnswerKeysVerified": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B02-Q001",
+      "blockId": "B02",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Internal energy as combined microscopic kinetic and potential contributions",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source definition overlaps another question in this same source block; no matching public question stem was observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q002",
+      "blockId": "B02",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Thermal contact heat-transfer direction governed by temperature difference rather than total internal, kinetic or potential energy",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing original public two-block question compares different temperatures; source's listed choices do not explicitly supply temperature difference, so an option/key ambiguity requires compulsory teacher correction before any adaptation."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q003",
+      "blockId": "B02",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Internal energy response when temperature of an ordinary object rises",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "An original published ideal-gas temperature-versus-translational-energy question provides a related but narrower model; the guidebook's general statement needs a fixed physical-system and material-state assumption."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q004",
+      "blockId": "B02",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Polyatomic real-gas molecule has translational, rotational and possible vibrational energy components",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical public question observed on polyatomic degrees of freedom; whether vibrational modes are appreciably excited depends on temperature and molecular structure."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q005",
+      "blockId": "B02",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "For fixed amount of an ideal gas, internal energy is a function of temperature and not path or volume independently",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing original ideal-gas isothermal internal-energy question supports the temperature-only ideal-model concept, but has different wording and options."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q006",
+      "blockId": "B02",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Monoatomic ideal gas internal energy represented by translational molecular kinetic energy",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Existing original public average-translational-energy question is related, not an exact published version of the source item."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q007",
+      "blockId": "B02",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Under fixed-composition ordinary-system assumptions, a temperature rise corresponds to increased internal energy",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Conceptually near an independently authored energy–temperature question, but source language overgeneralizes without process/material assumptions."
+    },
+    {
+      "sourceId": "XI-GB-U08-B02-Q008",
+      "blockId": "B02",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 3,
+        "printedPage": 257,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Definition of internal energy repeated within same source block as B02 Q1",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "This is a near-duplicate *within the guidebook itself*, distinct from any identical published portal stem; record editorial redundancy rather than publishing both."
+    }
+  ]
+}

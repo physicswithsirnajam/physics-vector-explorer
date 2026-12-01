@@ -1,5 +1,20 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current source-review status — V352 (1 December 2026): 133 of 318 preliminary guidebook source MCQ slots are visually indexed: Unit 7 = 117/117, Unit 8 = 16/201.** The new Unit 8 B02 Internal Energy block adds eight image-confirmed guidebook source MCQ positions at printed p257 / scanned PDF spread 3 right. Across both chapters: **92 tentative conceptual portal candidate links**; **185 initial Unit 8 source positions not yet visually indexed**. **Zero verified exact guidebook imports, independently verified source answer keys, qualified teacher approvals, or released source questions.** The central Grade XI provisional student self-practice bank remains **2,364** (Unit 7: 54; Unit 8: 60) and none of its items or access controls changes in this PR.
+
+## V352 — Unit 8 Internal Energy: eight visually indexed guidebook MCQs
+
+- **Original scan verified:** the scanned source file's SHA-256 matches the existing Unit 8 inventory. All B02 Q1–8 appear on printed **p257**, PDF spread **3R**. The existing eight stable source IDs now have `visual-indexed` status, with **five tentative conceptual links** to existing independently authored Unit 8 practice questions and three without an identical public stem observed. No question text/options/key is copied or imported.
+- **Compulsory science flag — B02 Q2:** the item asks what determines heat-transfer direction but lists energy/pressure-based alternatives instead of explicitly giving the physically correct determining condition, **temperature difference**. No answer option is independently certified as valid. The item is on editorial HOLD pending original scientifically defensible wording and independently reviewed options.
+- **Redundancy flag:** B02 Q1 and Q8 both define internal energy; do not reproduce both as separate routine public MCQs without a pedagogical reason.
+- **Assumption cautions:** B02 Q3/Q7 generalize internal-energy increase with temperature, Q4 includes molecular rotational/vibrational energy modes whose excitation depends on conditions, and Q5 implicitly concerns a fixed amount/composition of ideal gas. These need careful textbook-aligned review before classroom assessment.
+- **Safety and build checks:** V352 adds an independent source/portal/academic-hold validation and updates the existing progressive V348–V352 workflow. V351's historical test is future-proofed so later Unit 8 visual indexing cannot falsely make earlier completed batches fail. This remains editorial/source-only work, not official FBISE SLO certification, original textbook exercise publication, school scoring, or student-data storage.
+
+**Next:** Unit 8 B03 — Ideal Gas Equation (10 ordinary source MCQs, printed p259, scanned spread 4R). Independently reinspect skipped source question numbers on printed pp267 and 274 before publishing any 'complete guidebook count' claim.
+
+---
+
+
 > **Current source-review status — V351 (1 December 2026): 125 of 318 preliminary guidebook source MCQ slots are visually indexed (Unit 7: 117 of 117; Unit 8: 8 of 201).** The new Unit 8 B01 thermal-equilibrium block contains eight indexed source questions (printed pp254–255, scanned PDF spread 2 left/right). 87 tentative *conceptual* portal candidates have been observed across both units; 193 Unit 8 source slots remain without this visual indexing pass. **Zero exact guidebook MCQ imports, zero independently approved source keys, zero qualified teacher signoffs.** No additional question has been added to Build Your Test by this source-review PR; the Grade XI central provisional self-practice inventory remains **2,364** (Unit 7: 54, Unit 8: 60).
 
 ## V351 — First Unit 8 guidebook source block, Thermal Equilibrium / Zeroth Law

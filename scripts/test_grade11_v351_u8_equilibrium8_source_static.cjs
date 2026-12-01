@@ -123,7 +123,7 @@ const risky=records.reviews[1];
 assert.equal(risky.sourceId,'XI-GB-U08-B01-Q002');
 assert.equal(risky.candidatePortalIds.length,0);
 assert.ok(records.scienceCautions.some(s=>s.includes('balloon')&&s.includes('assumptions')));
-let stat={unit7Reviewed:0,unit8Reviewed:0,unit8Unreviewed:0,conceptual:0,verified:0};
+let stat={unit7Reviewed:0,unit8Reviewed:0,unit8AdditionalIndexed:0,unit8Unreviewed:0,conceptual:0,verified:0};
 for(const [id,r] of rows){
  if(r[col.unit]==='7'){
   stat.unit7Reviewed++;
@@ -131,7 +131,13 @@ for(const [id,r] of rows){
  } else {
   assert.equal(r[col.unit],'8');
   if(expectedIds.has(id))stat.unit8Reviewed++;
-  else{
+  else if(r[col.transcription_status]==='visual-indexed'){
+   stat.unit8AdditionalIndexed++;
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[col.portal_match_status]),
+    'Later Unit8 visual indices must not assert imported keys or source duplicates');
+   assert.ok(r[col.review_note].includes('not an exact source import'),
+    'All later Unit8 visual index batches preserve source-versus-portal provenance');
+  }else{
    stat.unit8Unreviewed++;
    assert.equal(r[col.transcription_status],'not-transcribed');
    assert.equal(r[col.portal_match_status],'not-audited');
@@ -140,7 +146,12 @@ for(const [id,r] of rows){
  stat.conceptual+=Number(r[col.portal_match_status]==='conceptual-candidate');
  stat.verified+=Number(r[col.portal_match_status]==='verified-exact');
 }
-assert.deepEqual(stat,{unit7Reviewed:117,unit8Reviewed:8,unit8Unreviewed:193,conceptual:87,verified:0});
+assert.equal(stat.unit7Reviewed,117);
+assert.equal(stat.unit8Reviewed,8);
+assert.equal(stat.unit8AdditionalIndexed+stat.unit8Unreviewed,193,
+ 'V351 B01 historical evidence remains separate from later Unit8 source batches');
+assert.ok(stat.conceptual>=87,'V351 historic conceptual links have not been lost');
+assert.equal(stat.verified,0,'Unverified guidebook exact imports must remain zero');
 const dash=read('quality/master-progress/dashboard.html');
 assert.ok(dash.includes('Source count ≠ imported count'));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dash));
