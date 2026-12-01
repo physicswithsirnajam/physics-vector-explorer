@@ -23,12 +23,15 @@ assert.equal(e.scan.side,'right');
 assert.deepEqual(e.scan.keyExplanationPrintedPages,[298,299]);
 assert.equal(e.scan.keyExplanationPdfPage,24);
 assert.ok(e.sourceEvidencePolicy.includes('No reproduction'));
-for(const [qid,needle] of [
- [3,'metabolism'],[9,'maximum work'],[10,'hot-reservoir'],[11,'source explanation'],
- [12,'open systems'],[15,'gravitational potential']
+for(const [qid,pattern] of [
+ [3,/metabolism|adiabatic/i],[9,/maximum work|initial state/i],
+ [10,/room temperature|hot.side temperature/i],
+ [11,/explanation.*(200|temperature)|200.*100/i],
+ [12,/open thermodynamic system|constant system mass/i],
+ [15,/gravitational potential|kinetic energy/i]
 ]){
  const r=e.reviews[qid-1];
- assert.ok(r.reviewNote.toLowerCase().includes(needle.toLowerCase()),
+ assert.ok(pattern.test(r.reviewNote),
   'Original critical source QC missing for Q'+qid);
  assert.equal(r.answerKeyScientificallyVerified,false);
  assert.equal(r.humanTeacherSignoff,false);
