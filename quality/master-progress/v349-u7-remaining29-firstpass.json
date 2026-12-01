@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V349-U07-B07-B09-29",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit7 remaining ordinary MCQ blocks B07 Ductility/Deformation Q1–13 (guidebook pp235–236), B08 Strain/Elastic Potential Energy Q1–6 (p239) and B09 end-of-unit exercise Q1–10 (p241).",
+  "sourceEvidencePolicy": "Only nonverbatim conceptual summaries and printed question locators; publisher text, distractors, answer keys and scanned pages are not republished in this public repo.",
+  "basis": "Direct visual inspection of the exact user-uploaded image-only Grade XI guidebook spreads 10–13 at higher resolution and comparison with all 54 published Unit7 MCQ stems (three versioned original source files).",
+  "locatorCorrection": {
+    "blockId": "B09",
+    "historicalPrintedPage": "242",
+    "verifiedPrintedPage": "241",
+    "reason": "The scanned chapter's 'TEXT BOOK EXERCISE' multiple-choice questions appear on printed p241, PDF spread13 right. The preliminary block metadata incorrectly stated p242. No source question number or released portal MCQ is changed."
+  },
+  "count": {
+    "reviewed": 29,
+    "conceptualCandidates": 21,
+    "noIdenticalStemObserved": 8,
+    "exactImportedMatches": 0,
+    "humanApproved": 0
+  },
+  "limitations": [
+    "First-pass indexing does not certify an answer, publisher text import, exact duplicate, FBISE SLO/cognitive classification, human signoff or copyright reuse.",
+    "The source guidebook's B07 Q3/Q4/Q6 use overly broad elastic-limit, brittle-fracture and yield-point statements; verify with the NBF textbook and established material physics before any public adaptation.",
+    "The source B07 Q7 uses a stress–strain graph. Its area corresponds to strain energy per unit volume for relevant loading; do not equate this unqualified with total work from the force–extension graph.",
+    "The B08 energy expressions require dimensional consistency checks and a linear-elastic assumption; B08 Q6's explanation of spring-balance ageing may depend on creep, fatigue or plasticity.",
+    "The B09 exercises include formula/numerical questions for a loaded vertical wire, a brass rod and bulk modulus of rubber; each needs independently checked arithmetic, assumptions and units.",
+    "The B09 source Q1 glue classification and Q2 glass transition may depend on material formulation; silicon as a network solid and cantilever bending energy require their own exact conceptual review.",
+    "Conceptual candidates are not publisher imports or exact duplicates; absence of an identical stem is not proof of a missing summative SLO.",
+    "The end-of-unit source block in this scanned guidebook is distinct from the original NBF end-exercise records held in the portal and should not be released by copying protected stems/options."
+  ],
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U07-B07-Q001",
+      "blockId": "B07",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Recognizing examples of ductile materials",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Lead and copper examples are material-dependent; source includes an option allowing both. Related to released ductile behavior, not exact stem."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q002",
+      "blockId": "B07",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Ductile substances as materials undergoing considerable plastic deformation before fracture",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Portal discusses ductile material behavior; source is a terminology question, not confirmed identical."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q003",
+      "blockId": "B07",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Brittle failure after comparatively little plastic deformation",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source equates brittle breaking with the elastic limit, an overgeneralization. Verify terminology and key before adapting."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q004",
+      "blockId": "B07",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Maximum stress without permanent deformation and the elastic limit",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q032"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related to irrecoverable deformation beyond elastic limit, but the source's maximum-stress formulation may need qualification."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q005",
+      "blockId": "B07",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Identifying a brittle material from examples such as glass",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical published Unit7 brittle-example stem observed. Source contrasts lead, copper and glass."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q006",
+      "blockId": "B07",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 10,
+        "printedPage": 235,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Physical meaning of the yield point on a stress–strain curve",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Yielding begins at the yield point, not necessarily fracture or an unqualified cessation of extension; inspect printed choices closely."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q007",
+      "blockId": "B07",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Strain-energy density from area under a stress–strain graph",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q008"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Portal asks for energy under a force-extension graph; the plotted axes differ and stress–strain area gives energy per volume, not necessarily total energy."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q008",
+      "blockId": "B07",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Classifying a substance that does not undergo appreciable plastic deformation",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released ductile behavior is conceptually related, but the source asks for a brittle/nonplastic example."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q009",
+      "blockId": "B07",
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Identifying a material that is not ductile",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related to ductility; behavior depends on material conditions and is not identical to the released question."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q010",
+      "blockId": "B07",
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Comparing brittle behavior of wrought iron, copper, high-carbon steel and tungsten",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Conceptual contrast only; brittle/ductile behavior varies with heat treatment and operating conditions."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q011",
+      "blockId": "B07",
+      "printedQuestionNumber": 11,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Glass and high-carbon steel as examples of brittle materials",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q035"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Only a conceptual contrast with the published ductility definition; do not treat materials as universally brittle."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q012",
+      "blockId": "B07",
+      "printedQuestionNumber": 12,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Conceptual interpretation of Hooke's law",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q026"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Portal asks about a linear force-extension graph; Hooke's law applies only over the proportional region, not every stress state."
+    },
+    {
+      "sourceId": "XI-GB-U07-B07-Q013",
+      "blockId": "B07",
+      "printedQuestionNumber": 13,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 11,
+        "printedPage": 236,
+        "side": "left"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Material-dependence of the stress–strain relationship",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q023"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related to material elastic modulus under fixed stress. Source distractors about geometry need review before key approval."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q001",
+      "blockId": "B08",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Formula for elastic strain energy of an axially loaded wire",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q020"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related portal derivation of strain energy from Young's modulus; check all formula dimensions and square of extension."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q002",
+      "blockId": "B08",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Work under the force–extension graph",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q008"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Same physical concept, but direct source-import equivalence is not established."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q003",
+      "blockId": "B08",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Elastic strain-energy density expressed using stress and strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q020"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Total energy differs from energy density; 1/2 stress × strain assumes linear elastic loading from zero."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q004",
+      "blockId": "B08",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Work needed to extend a wire expressed through modulus, area, length and extension",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q020"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related derivation; verify original formula symbols, exponent and dimensions before certifying an answer."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q005",
+      "blockId": "B08",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Elastic deformation identified by recovery after unloading",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q014"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related to released elastic-recovery definition, not confirmed as an identical MCQ."
+    },
+    {
+      "sourceId": "XI-GB-U07-B08-Q006",
+      "blockId": "B08",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 12,
+        "printedPage": 239,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Spring balance calibration deteriorates after prolonged use",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source attributes calibration drift to changes in elasticity; fatigue, creep and permanent deformation must not be oversimplified."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q001",
+      "blockId": "B09",
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Identifying glue as an example of a solid classification",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T071-Q004"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "An adhesive's cured structure depends on formulation; amorphous classification may be intended but needs material context."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q002",
+      "blockId": "B09",
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Glass-transition behavior as a characteristic of amorphous solids",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T071-Q024"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related to glass/amorphous classification; guidebook's distractors and universal-scope wording need separate QC."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q003",
+      "blockId": "B09",
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Silicon's structure as a covalent-network solid",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "No identical published Unit7 silicon-structure MCQ observed; must distinguish crystal type from bonding topology."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q004",
+      "blockId": "B09",
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Stress at a specified point in a vertical wire supporting a load and its own weight",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Requires the correct load-bearing wire segment and stated wire-weight distribution; no identical released calculation stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q005",
+      "blockId": "B09",
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Instantaneous tensile stress when a loaded wire changes length",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q002"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Related stress F/A definition; whether area is initial/current and strain magnitude require careful interpretation."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q006",
+      "blockId": "B09",
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Required force from Young's modulus for a specified brass-rod tensile strain",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T072-Q016"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Young's modulus and strain concept overlap; the numerical force calculation itself is not published identically."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q007",
+      "blockId": "B09",
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Physical source of strain energy in a loaded cantilever beam",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Bending energy involves flexural deformation; do not conflate with uniform axial strain."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q008",
+      "blockId": "B09",
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Bulk modulus of compressed rubber from atmospheric pressure and fractional volume change",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Volume fraction and pressure conversion require numerical QC; no identical released bulk-modulus numerical."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q009",
+      "blockId": "B09",
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Material property describing the capacity to store and release elastic strain energy",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q001"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Energy storage relates to resilience but the question is about a property, not the name of stored elastic energy."
+    },
+    {
+      "sourceId": "XI-GB-U07-B09-Q010",
+      "blockId": "B09",
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 7 (Guide Book) physics 11.pdf",
+        "fileSha256": "b22c2cd425a9d08aac9d2ee59e92e33dada7d77f8700d08912d1dd237c16dc2a",
+        "pdfPage": 13,
+        "printedPage": 241,
+        "side": "right"
+      },
+      "sourceCategory": "end-of-unit",
+      "topicSummary": "Slope of a force–extension graph in the elastic and nonlinear regions",
+      "firstPassSourceStatus": "visually-indexed-only",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U07-T073-Q026"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Released graph question covers linear response. Source diagram appears to show a varying slope outside the proportional region; inspect the specified portion before key approval."
+    }
+  ]
+}
