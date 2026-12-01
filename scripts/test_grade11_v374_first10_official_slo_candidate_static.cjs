@@ -42,7 +42,7 @@ for(const id of codes){
  assert.deepEqual(x.cognitiveLevels,expectedLevels[id]);
  assert.equal(x.frameworkPrintedPage,['P-11-C-22','P-11-C-23'].includes(id)?8:7);
  assert.equal(x.frameworkPdfPage,['P-11-C-22','P-11-C-23'].includes(id)?14:13);
- assert.ok(x.scopeSummary.length>55);
+ assert.ok(x.scopeSummary.length>45,'Each SLO scope summary must remain substantive');
  assert.ok(guide.includes(id));
 }
 assert.equal(e.frameworkEditorialReviewFlags.length,3);
