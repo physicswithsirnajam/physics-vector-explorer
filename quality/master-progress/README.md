@@ -1,5 +1,21 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current guidebook source-index status — V354 (1 December 2026): 152 of 318 preliminary Unit 7–8 MCQ source positions visually indexed** (Unit 7: **117/117**; Unit 8: **35/201**). There are **107 tentative conceptual links** to existing independent portal questions and **166 Unit 8 positions not yet visually indexed**. This is NOT an imported-question count or an official answer-key audit. **Zero verified exact guidebook imports, zero independently certified publisher keys, zero individual official FBISE SLO certifications and zero human teacher approvals.** The central provisional Grade XI browser-practice bank remains **2,364 MCQs** (Unit 7: 54; Unit 8: 60), with all original NBF exercise and cloud-result holds intact.
+
+## V354 — Kinetic Theory: nine source MCQs, scientific clarity before student reuse
+
+- **Original source check:** all nine numbered Kinetic Theory MCQs are visible at guidebook printed **p262**, scanned PDF **page 6 left**. The source SHA-256 matches the previously verified Unit 8 PDF; stable source IDs `XI-GB-U08-B04-Q001` to `Q009` are indexed individually, with no publisher stem/options/key copied.
+- **Conceptual mapping only:** **seven** plausible topic-level correspondences to the 60 existing independently authored Unit 8 practice questions; **two** with no identical released stem observed. Neither category establishes an exact source match or a genuine missing officially assessed SLO.
+- **Physics distinctions:** B04 Q2 asks for vector-average *velocity*, which is zero for an isotropic equilibrium gas with no bulk flow, unlike average *speed*. B04 Q3 mixes general 'gas kinetic energy' phrasing with the **per-molecule** formula `3k_B T/2`; the molar form is `3RT/2`. B04 Q4 should call `v_rms` a scalar speed, and its square-root temperature dependence assumes fixed molecular mass.
+- **Numerical preflight:** B04 Q1 mean translational kinetic energy at roughly 300 K is `3/2 × 1.38e-23 × 300 = 6.21e-21 J`. This verifies the arithmetic only—not the source's complete choices or teacher key.
+- **Science/HOLD flags:** B04 Q5 and Q9 overlap in ignoring intermolecular attraction as an **ideal-gas** approximation; the claim is not universal for real gases. B04 Q7's 'half the particles removed' implies both pressure and density halve **only at fixed volume and temperature after re-equilibration**. B04 Q8's heating/particle-energy wording needs an energy-balance and phase-change caveat. None is auto-released to the student bank.
+- **QC integration:** the older V353 static source test has been made forward-compatible with separately indexed later Unit 8 blocks; the new V354 source QC and formula checks join the same progressive workflow without duplicating Actions pipelines.
+
+**Next:** Unit 8 B05 Work Done by a Gas, four ordinary source MCQs (printed p265 / scanned PDF 7R); separately audit the complete four-question scenario on that same printed page as its own intact stimulus group. The initially skipped guidebook question labels on pp267 and 274 still require high-resolution inspection before certifying the full 201-slot initial count.
+
+---
+
+
 > **Current source-review status — V353 (1 December 2026): 143 of 318 preliminary Unit 7–8 guidebook MCQ slots visually indexed** (Unit 7: **117/117**, Unit 8: **26/201**), comprising **100 tentative conceptual portal candidate links** and **175 Unit 8 source slots awaiting initial indexing**. The new Unit 8 B03 Ideal Gas Equation block adds ten source MCQs (printed p259 / scanned PDF spread 4 right) without importing publisher stems/options/keys. **Zero independently certified publisher answer keys, exact guidebook imports, official per-item SLO certifications or human teacher signoffs.** The existing **2,364 independently authored/provisional student practice MCQs** (Unit 7 54, Unit 8 60) and all school-scoring/cloud-saving/HOLD restrictions are unchanged.
 
 ## V353 — Unit 8: Ideal Gas Equation, ten source MCQs and worked-example math
