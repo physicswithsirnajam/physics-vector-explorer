@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V363-U08-B14-S09-7",
+  "reviewDate": "2026-12-01",
+  "scope": "Unit 8 guidebook printed page 283 (original 29-spread PDF page 16 right): 3 ordinary Second Law questions B14 and one intact four-question S09 Kelvin–Planck/Clausius heat-engine scenario.",
+  "sourceEvidencePolicy": "Record source identity, original conceptual summaries, page locators, independently verified physics caveats and existing portal conceptual candidates. Do not reproduce publisher MCQ stems, option sets, answer tables, diagram or original explanatory passages in the public source repository.",
+  "basis": "Direct manual high-resolution review of the user-supplied image-only guidebook PDF and its original source checksum; comparison with existing independent Unit8 provisional bank of 60 published MCQs. Publisher answer letters observed for quality control, not independently teacher-approved.",
+  "sourceQuestionGroups": [
+    {
+      "blockId": "B14",
+      "kind": "straight",
+      "sourceCount": 3,
+      "scanSpread": "16R"
+    },
+    {
+      "blockId": "S09",
+      "kind": "scenario",
+      "sourceCount": 4,
+      "scanSpread": "16R",
+      "sharedStimulus": true,
+      "portalLinkedScenarioVerified": false
+    }
+  ],
+  "printedKeyReview": [
+    {
+      "blockId": "B14",
+      "printedQuestionNumber": 1,
+      "observedLetter": "c",
+      "status": "wording-ambiguous-pending-teacher-review",
+      "note": "Stem reads as a fragment about heat-to-work conversion while printed choice c specifies direction of heat flow."
+    },
+    {
+      "blockId": "B14",
+      "printedQuestionNumber": 2,
+      "observedLetter": "a",
+      "competingPrintedLetter": "d",
+      "status": "compulsory-question-key-reconciliation",
+      "note": "Key a output work is not an adequate general statement of the Second Law; direction of heat flow (option d) is relevant to Clausius form, but stem too broad to certify any unique corrected answer."
+    },
+    {
+      "blockId": "B14",
+      "printedQuestionNumber": 3,
+      "observedLetter": "a",
+      "status": "provisionally-physics-consistent-not-teacher-approved",
+      "note": "Kelvin–Planck prohibition against sole effect of converting single-reservoir heat into work in a cycle."
+    },
+    {
+      "blockId": "S09",
+      "printedQuestionNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observedLetters": [
+        "a",
+        "a",
+        "b",
+        "a"
+      ],
+      "status": "source-letters-observed-not-approved",
+      "note": "Source key strip recorded only for error triage; all four linked questions remain under one publisher heat-engine diagram."
+    }
+  ],
+  "scienceCautions": [
+    "B14 Q1 is syntactically incomplete/ambiguous: the stem mentions conversion of heat into work but its keyed choice c indicates the direction of heat flow; reformulate so the intended Second Law focus is clear.",
+    "B14 Q2 printed key a ('output work') is not a defensible unique statement of the broad second law; choice d ('direction of heat flow') expresses the Clausius constraint. Because the original stem lacks specificity, do not automatically change to d as a verified answer; flag the item and source key for mandatory editing.",
+    "B14 Q3 accurately tests the Kelvin–Planck impossibility of a cyclic device whose sole net effect is extracting heat from a single source and turning it entirely into work. Printed alternative describing spontaneous cold-to-hot transfer belongs to Clausius statement, which is equivalent but differently worded.",
+    "S09's diagram describes hot source, cyclic heat engine delivering useful work, and cold sink receiving rejected heat; this is one shared context for four linked source MCQs, not four independent public stimuli.",
+    "S09 Q1 is nearly redundant with B14 Q3's Kelvin–Planck single-reservoir ban, so do not treat this as new independent SLO coverage.",
+    "S09 Q2: for the conventional two-reservoir cyclic engine, positive heat rejection is required; 100 percent conversion in a one-reservoir sole-effect cycle is forbidden by Kelvin–Planck.",
+    "S09 Q3: engine receiving 500 J and delivering 500 J useful cyclic work with no other effect would satisfy numerical first-law equality but violate Kelvin–Planck. The source key b identifies the Second Law; no reproduction or human signoff is implied.",
+    "S09 Q4: Clausius (no sole spontaneous cold-to-hot transfer) and Kelvin–Planck (no one-source-to-work only engine) are logically equivalent by coupling hypothetical devices and accounting for all net reservoir/work effects. Do not overstate a one-step proof without describing the coupling.",
+    "The original guidebook states a heat engine burning fuel cannot convert all heat into work; the exact Kelvin–Planck statement is about the sole net effect of a cyclic device extracting heat from a single reservoir. Chemical fuel input is context, not a proof of an unconditional percentage for every converter.",
+    "Publisher source keys, all options and scanned diagram remain withheld. Official FBISE per-item summative SLO/cognitive review, original content rights and qualified teacher signoffs are pending; no new student-public question or scored/cloud saving is authorized."
+  ],
+  "physicsPreflight": {
+    "kelvinPlanck": {
+      "cyclicDevice": true,
+      "soleEffectSingleReservoirHeatToWorkForbidden": true,
+      "completeOneReservoirConversionForbidden": true
+    },
+    "clausius": {
+      "soleEffectColdToHotHeatTransferForbidden": true,
+      "equivalentToKelvinPlanck": true
+    },
+    "engine": {
+      "hotSource": true,
+      "coldSink": true,
+      "heatRejectedForOrdinaryTwoReservoirCycle": true,
+      "efficiencyStrictlyLessThanOne": true
+    },
+    "thoughtExperiment": {
+      "heatAbsorbedJ": 500,
+      "workDeliveredJ": 500,
+      "otherNetEffects": false,
+      "violatesSecondLaw": true,
+      "violatesFirstLawSolelyFromEnergyNumbers": false
+    },
+    "sourceQuestionB14Q2": {
+      "observedKey": "a",
+      "moreRelevantPrintedAlternative": "d",
+      "uniqueTeacherApprovedCorrectedLetter": null,
+      "status": "hold-ambiguous-source-question"
+    }
+  },
+  "count": {
+    "reviewed": 7,
+    "straightReviewed": 3,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 6,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "regularReviews": [
+    {
+      "sourceId": "XI-GB-U08-B14-Q001",
+      "blockId": "B14",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "The second law constrains spontaneous heat-transfer direction and limits cyclic conversion of heat into work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC21"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source B14 printed Q1 reads as a sentence fragment about heat-to-work conversion while the keyed choice c concerns the direction of heat flow. The topic is valid, but rewrite the stem to make the question and single correct option unambiguous."
+    },
+    {
+      "sourceId": "XI-GB-U08-B14-Q002",
+      "blockId": "B14",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "The broad second-law question does not uniquely establish output work as its central subject",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory source key review: B14 Q2 answer strip selects a ('output work'), but printed option d ('direction of heat flow') expresses a better-known Clausius direction constraint. The item is under-specified and source key a is not independently reliable."
+    },
+    {
+      "sourceId": "XI-GB-U08-B14-Q003",
+      "blockId": "B14",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "Kelvin–Planck forbids a cyclic engine whose sole effect is to extract heat from one reservoir and convert all of it into work",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "B14 printed Q3 keyed a matches the Kelvin–Planck form, while alternative c is the distinct Clausius formulation. Conditions must include cyclic operation and sole net effect; source key not formally teacher certified."
+    }
+  ],
+  "scenarioReviews": [
+    {
+      "sourceId": "XI-GB-U08-S09-Q01",
+      "blockId": "S09",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "The Kelvin–Planck statement rules out a cyclic device that converts all heat extracted from one reservoir into work as its sole effect",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S09 Q1 uses the same Kelvin–Planck principle as source B14 printed Q3. Original S09 heat-engine diagram stays a single shared stimulus, not a new public MCQ."
+    },
+    {
+      "sourceId": "XI-GB-U08-S09-Q02",
+      "blockId": "S09",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "A conventional cyclic heat engine receiving heat from a hot source must reject some heat to a cooler sink",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC19"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S09 Q2 source choice a is compatible with the two-reservoir heat-engine model. More generally Kelvin–Planck rules out 100 percent single-reservoir heat-to-work conversion; no original publisher key certification."
+    },
+    {
+      "sourceId": "XI-GB-U08-S09-Q03",
+      "blockId": "S09",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "A hypothetical cyclic engine absorbing 500 J from one hot reservoir and delivering 500 J work with no other effect violates the Second Law but is consistent with energy conservation",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S09 Q3 printed key b (Kelvin–Planck) reflects the Second Law. Q_hot=W_out=500 J is not by itself a First Law arithmetic violation; zero rejection and one reservoir are the prohibition."
+    },
+    {
+      "sourceId": "XI-GB-U08-S09-Q04",
+      "blockId": "S09",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 16,
+        "printedPage": 283,
+        "side": "right"
+      },
+      "topicSummary": "The Clausius and Kelvin–Planck formulations are equivalent via coupled cyclic device arguments",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC21"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "S09 Q4 source imagines spontaneous cold-to-hot heat flow, then uses coupling with an engine to obtain a forbidden one-reservoir complete heat-to-work conversion. This equivalence proof needs explicit net effects and cyclic devices; source answer key not signed."
+    }
+  ]
+}
