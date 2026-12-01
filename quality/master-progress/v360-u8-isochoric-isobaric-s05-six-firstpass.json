@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V360-U08-B10-B11-S05-6",
+  "reviewDate": "2026-12-01",
+  "scope": "Original Grade XI Unit8 guidebook printed p276 / scan PDF spread13 left: B10 Isochoric one MCQ, B11 Isobaric one MCQ, and S05 exactly four MCQs sharing one isothermal-compression diagram. Printed p277 / scan PDF13 right carries a source answer/explanation table, retained only as unapproved provenance.",
+  "sourceEvidencePolicy": "Index stable source position IDs, original independent topic summaries and scientific cautions. Do not copy the publisher question stems, answer choices, image, option key or explanation prose into the public student bank.",
+  "basis": "Direct close-up inspection of the original page 276 source and the adjacent printed p277 answer explanation, with unchanged verified original-source SHA-256. Independently compared six concepts against the already published independent Unit8 60-item provisional bank; conceptual links are not exact guidebook imports or verified publisher answers.",
+  "sourceQuestionGroups": [
+    {
+      "blockId": "B10",
+      "sourceCount": 1,
+      "kind": "straight",
+      "scanPage": 13,
+      "side": "left"
+    },
+    {
+      "blockId": "B11",
+      "sourceCount": 1,
+      "kind": "straight",
+      "scanPage": 13,
+      "side": "left"
+    },
+    {
+      "blockId": "S05",
+      "sourceCount": 4,
+      "kind": "scenario",
+      "scanPage": 13,
+      "side": "left",
+      "sharedStimulus": true,
+      "portalLinkedScenarioVerified": false
+    }
+  ],
+  "scienceCautions": [
+    "B10 Q1: fixed volume ensures pressure–volume boundary work zero. Q=DeltaU for supplied heat requires a closed simple system and absence of other work mechanisms/energy transfers; a rigid vessel can still have shaft/electrical work.",
+    "B11 Q1: for a fixed amount of ideal gas with common initial P,V,T and same larger final volume, reversible/quasistatic work is W_isobaric>W_isothermal>W_reversible_adiabatic. Do not extend the ranking to arbitrary irreversible adiabatic paths.",
+    "S05 stimulus describes a slow isothermal COMPRESSION in a water bath at 300 K, initial pressure 1.0e5 Pa, volume 0.020 m3, final volume 0.010 m3. Retain this one shared source stimulus for four linked subquestions.",
+    "S05 Q2: fixed temperature and amount imply P_final=P_initial*(V_initial/V_final)=2.0e5 Pa. Verify units and factor of two without certifying publisher option keys.",
+    "S05 Q3 incorrectly calls the scenario an isothermal EXPANSION even though the given vessel is COMPRESSED. This is a compulsory stem/stimulus inconsistency. For a fixed quantity of an ideal gas the independently correct conclusion DeltaU=0 holds for either direction, but the wording must be rewritten before student use.",
+    "S05 Q4 switches to a separate hypothetical expansion from 5 L to 20 L rather than the original 20 L to 10 L compression. Under Q=0 and W_by>0 in a closed ideal-gas system, DeltaU<0 and T falls. But ideal-gas free expansion into vacuum can give W=0 and temperature unchanged; state the work/process assumption explicitly.",
+    "Printed p277 provides source answer table with option letter C on four entries, but no qualified teacher verification of source distractors or formal key is claimed; do not treat the table as approved teaching answers.",
+    "Neither these six source positions nor the original diagram or publisher answer explanations are added to student-facing practice. Complete option-level science, originality, framework SLO and human teacher signoff remain pending."
+  ],
+  "physicsPreflight": {
+    "isochoric": {
+      "volumeConstant": true,
+      "boundaryWorkBySystemJ": 0,
+      "heatEqualsInternalEnergyChangeOnlyIfNoOtherWork": true
+    },
+    "isobaricWorkComparison": {
+      "model": "fixed-n ideal gas; common initial P,V,T; same final larger V; quasi-static/reversible comparison",
+      "ranking": [
+        "W_isobaric",
+        "W_isothermal",
+        "W_reversible_adiabatic"
+      ],
+      "validForArbitraryIrreversiblePaths": false
+    },
+    "sharedS05": {
+      "temperatureK": 300,
+      "initialPressurePa": 100000,
+      "initialVolumeM3": 0.02,
+      "finalVolumeM3": 0.01,
+      "originalProcessDirection": "compression",
+      "computedFinalPressurePa": 200000,
+      "isothermalIdealGasDeltaUJ": 0
+    },
+    "q3SourceDirectionContradiction": {
+      "originalStimulus": "compression",
+      "questionTerm": "expansion",
+      "stemCorrectionRequired": true
+    },
+    "q4Hypothetical": {
+      "initialVolumeL": 5,
+      "finalVolumeL": 20,
+      "heatTransferJ": 0,
+      "positiveWorkRequiredForCooling": true,
+      "freeExpansionMayLeaveIdealGasTemperatureUnchanged": true
+    }
+  },
+  "count": {
+    "reviewed": 6,
+    "straightReviewed": 2,
+    "scenarioReviewed": 4,
+    "scenarioGroupCount": 1,
+    "conceptualCandidates": 5,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B10-Q001",
+      "blockId": "B10",
+      "printedQuestionNumber": 1,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "At fixed volume, a closed simple system has zero pressure–volume boundary work; if no other work or energy-transfer modes operate, heat supplied changes internal energy by the same amount",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source's all-heat-to-internal-energy wording must state a closed system and absence of other work/energy transfers; Q=DeltaU is conditional on W_total=0 rather than the universal definition of constant volume."
+    },
+    {
+      "sourceId": "XI-GB-U08-B11-Q001",
+      "blockId": "B11",
+      "printedQuestionNumber": 1,
+      "sourceCategory": "straight",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "For ideal-gas quasistatic expansion from the same initial state to a common greater final volume, boundary work by the gas ranks constant pressure highest, then isothermal, then reversible adiabatic",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The work ranking W_isobaric > W_isothermal > W_reversible_adiabatic requires fixed amount ideal gas, common initial state, final V2>V1, and reversible/quasistatic compared paths. The adiabatic comparison is not established for arbitrary irreversible processes; no identical public ranking stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-S05-Q01",
+      "blockId": "S05",
+      "printedQuestionNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "Shared isothermal compression example in a temperature-controlled water bath: classification of the gas process by its constant absolute temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC18"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The source explicitly describes cooling bath temperature held 300 K while the idealized gas volume halves. This concept corresponds to existing independent isothermal ideal-gas practice but source stimulus/figure and answer choices are not copied."
+    },
+    {
+      "sourceId": "XI-GB-U08-S05-Q02",
+      "blockId": "S05",
+      "printedQuestionNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "Ideal gas at unchanged absolute temperature compressed from 0.020 to 0.010 cubic metres starting at 100 kPa reaches 200 kPa by Boyle's law",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Physics preflight verifies P_final=100000 Pa*(0.020/0.010)=200000 Pa; assumes fixed gas amount, ideal-gas applicability, and quasistatic equilibrium state comparisons. The shared original source diagram and options remain withheld."
+    },
+    {
+      "sourceId": "XI-GB-U08-S05-Q03",
+      "blockId": "S05",
+      "printedQuestionNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "For fixed quantity ideal gas undergoing any isothermal change, the internal energy change is zero even during a compression",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory editorial flag: source calls the illustrated process an isothermal expansion, although shared stimulus explicitly compresses the sample from 0.020 to 0.010 cubic metres. Correct the direction of process before publishing, while retaining DeltaU=0 for fixed-n ideal gas."
+    },
+    {
+      "sourceId": "XI-GB-U08-S05-Q04",
+      "blockId": "S05",
+      "printedQuestionNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 13,
+        "printedPage": 276,
+        "side": "left"
+      },
+      "topicSummary": "A separate hypothetical adiabatic expansion from five to twenty litres can lower ideal-gas temperature if positive work is performed without heat input",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC17"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "The printed item switches from initial scenario compression to a distinct 5-to-20 litre expansion. Q=0 alone does not force a temperature decrease under every adiabatic process: ideal-gas free expansion may have DeltaU=0 and T unchanged. Require positive boundary work and appropriate model assumptions."
+    }
+  ]
+}
