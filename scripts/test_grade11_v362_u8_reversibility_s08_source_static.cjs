@@ -154,8 +154,15 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(totals,{u7:117,u8Reviewed:108,u8Pending:93,conceptual:159,
- exact:0,assigned:0,keys:0,signoffs:0});
+assert.equal(totals.u7,117);
+assert.equal(totals.u8Reviewed+totals.u8Pending,201,
+ 'Unit8 source-slot inventory remains 201 after later visual-only indexing');
+assert.ok(totals.u8Reviewed>=108,
+ 'Original V362 source evidence must retain its 108 indexed Unit8 slots');
+assert.ok(totals.conceptual>=159,
+ 'Historical 159 tentative conceptual links remain recorded');
+for(const key of ['exact','assigned','keys','signoffs'])
+ assert.equal(totals[key],0,'No uncertified source keys, publisher imports or teacher signoffs');
 const newRecords=[...ev.regularReviews,...ev.scenarioReviews];
 assert.equal(newRecords.length,8);
 assert.deepEqual(newRecords.map(x=>x.sourceId),[
