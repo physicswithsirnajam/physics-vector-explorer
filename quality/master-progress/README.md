@@ -1,5 +1,28 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current source-review status — V350 (1 December 2026): All 117 preliminary Unit7 guidebook MCQ source slots are visually indexed (89 ordinary/end-unit plus 28 scenario-linked in seven intact four-question source scenarios).** Across both scanned Unit7+Unit8 chapters: **117 of 318** source slots visually indexed, **80 provisional conceptual portal links**, **201 Unit8 source slots awaiting first-pass review**, **zero verified exact guidebook imports**, **zero independently certified source answer keys and teacher approvals**. None of these 117 guidebook source questions was automatically published to Build Your Test. The actual Grade XI central provisional practice bank is **2,364** (Unit7 **54 independent MCQs, zero released linked scenario groups**; Unit8 **60 provisional MCQs with four linked groups**).
+
+## V350 — Seven intact Unit7 guidebook scenarios (28 source MCQs)
+
+The source guidebook PDF was reopened and its image-backed spreads inspected at higher resolution, **without copying full protected question text/options, keys, original stimulus pictures or scanned page images into the public repository**. The source scenario IDs, four numbered subquestions and page/span locators are tracked in `v350-u7-seven-scenarios-28-firstpass.json` and the 318-row source crosswalk:
+
+| Source group | Source context | Printed pages | PDF spreads | Source-linked subquestions |
+| --- | --- | --- | --- | --- |
+| S01 | Khewra salt and crystal structure/cleavage | 225 | 4 right | 4 |
+| S02 | Hammered copper and polycrystalline grain boundaries | 225–226 | 4 right–5 left | 4 |
+| S03 | Amorphous/glassy solid produced by rapid cooling | 226 | 5 left | 4 |
+| S04 | Copper/steel bridge-wire stretching under equal loads | 232 | 9 left | 4 |
+| S05 | Ductile stress–strain graph, elastic/plastic regions | 233 | 9 right | 4 |
+| S06 | Vertical spring extension and stored elastic energy | 239–240 | 12 right–13 left | 4 |
+| S07 | Spring force–extension graph and energy | 240 | 13 left | 4 |
+
+Of 28 new visually indexed source slots, **21** have a plausible *conceptual* candidate in the previously published 54 independent Unit7 portal stems; **seven** have no identical released stem observed. All source-group and question identities remain linked in the source evidence, while the **portal's Unit7 linked-scenario count remains zero**. No guidebook group is relabeled as an imported or authorized student scenario, and the Unit7 scenario-only Build Your Test restriction is unchanged.
+
+**Scientific checks and cautions:** S02's own stimulus/question naming mismatch (Farman versus Rehman), S03's oversimplified frozen/supercooled-liquid glass analogy and plastic-microstructure inference, and S05's treatment of an elastic limit and yield point as interchangeable require editorial review. The numeric relationships are consistent with the printed conditions: S04 copper/steel ratio **5:3** when Y copper is 1.2×10¹¹ Pa and Y steel is 2.0×10¹¹ Pa; S06 k = **50 N/m**, energy at 0.15 m = **0.5625 J**, energy ratio at 0.10 m versus 0.20 m = **1/4**; S07 k = **200 N/m**, energy at 0.10 m = **1.0 J**, and doubling extension increases energy **fourfold** within the stated elastic region. These are *source-based arithmetic preflight checks*, not independent teacher validation of complete questions and answer keys. S06's question 4 also needs a wording review.
+
+**Next:** Unit8 guidebook source inventory, starting with clear topic blocks and the correct printed page locators; review original Unit8 skipped question labels at printed pp267 and 274 before any count certification. Then source/options/answer-key/summative-SLO and human QA to classify genuine duplicate or new questions. Use original permission-safe authored versions for public release, preserving existing copyright and academic HOLD restrictions.
+
+
 > **Current progress — V349 (1 December 2026): Unit 7's 89 straight/end-of-unit guidebook questions are now all visually indexed.** The 28 questions in seven guidebook scenarios remain pending; Unit 8 has 201 preliminary source questions not yet indexed. Across both scanned chapters, the authoritative *preliminary* crosswalk remains **318 source slots**, **89 visually indexed** (all ordinary Unit 7 items), **59 conceptual portal-candidate links**, **229 not yet visually reviewed**, **zero verified exact publisher imports**, **zero source answer-key approvals or human signoffs**. This is not a claim that 89 guidebook questions were added to Build Your Test; the actual provisional Grade XI public bank remains **2,364** (Unit7 54; Unit8 60).
 
 ## V349 — Final 29 ordinary / end-of-unit Unit 7 MCQs
