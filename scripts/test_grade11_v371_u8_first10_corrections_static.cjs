@@ -81,7 +81,8 @@ for(let i=0;i<pack.corrections.length;i++){
  assert.equal(d.question.options.length,4);
  assert.deepEqual(d.question.options.map(o=>o.label),labels);
  assert.equal(new Set(d.question.options.map(o=>o.text)).size,4);
- assert.ok(d.question.options.every(o=>o.text.length>=4));
+ assert.ok(d.question.options.every(o=>o.text.trim().length>=2),
+  'Allow short valid numeric/unit choices such as 0 J and 60% while disallowing blanks');
  assert.equal(d.provisionalScienceAnswer,expectedOptions[i],
   'Independently derived provisional draft answer changed at '+sourceId);
  assert.ok(d.workedTeacherExplanation.length>110);
