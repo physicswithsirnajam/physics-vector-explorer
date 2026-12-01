@@ -125,7 +125,7 @@ const lines=read('quality/master-progress/guidebook-crosswalk-v344.csv').trimEnd
 const headers=parse(lines.shift()),ix=Object.fromEntries(headers.map((x,i)=>[x,i]));
 assert.equal(headers.length,15);
 const source=new Map();
-const tally={u7:0,b01:0,b02:0,b03:0,b04:0,b05:0,s03:0,u8Pending:0,
+const tally={u7:0,b01:0,b02:0,b03:0,b04:0,b05:0,s03:0,u8AdditionalIndexed:0,u8Pending:0,
  conceptual:0,imported:0,linked:0,keys:0,signed:0};
 for(const line of lines){
  const r=parse(line),id=r[ix.source_id];
@@ -148,6 +148,12 @@ for(const line of lines){
    const version=b==='S03'?'V355':'V'+(350+Number(b.slice(1)));
    assert.ok(r[ix.review_note].includes(version),'Review version omitted: '+id);
    assert.ok(r[ix.review_note].includes('not an exact source import'));
+  }else if(r[ix.transcription_status]==='visual-indexed'){
+   tally.u8AdditionalIndexed++;
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]),
+     'Later Unit8 visual indexing cannot certify exact imported publisher items');
+   assert.ok(r[ix.review_note].includes('not an exact source import'),
+     'Source versus portal identity must remain distinct for future batches');
   }else{
    tally.u8Pending++;
    assert.equal(r[ix.transcription_status],'not-transcribed');
@@ -156,10 +162,18 @@ for(const line of lines){
  }else throw Error('Unexpected guidebook unit for source '+id);
 }
 assert.equal(source.size,318);
-assert.deepEqual(tally,{
- u7:117,b01:8,b02:8,b03:10,b04:9,b05:4,s03:4,u8Pending:158,
- conceptual:114,imported:0,linked:0,keys:0,signed:0
-});
+assert.equal(tally.u7,117);
+assert.equal(tally.b01,8);
+assert.equal(tally.b02,8);
+assert.equal(tally.b03,10);
+assert.equal(tally.b04,9);
+assert.equal(tally.b05,4);
+assert.equal(tally.s03,4);
+assert.equal(tally.u8AdditionalIndexed+tally.u8Pending,158,
+ 'V355 historical source-scope is fixed; later separate Unit8 visual-index batches are allowed');
+assert.ok(tally.conceptual>=114,'Earlier 114 tentative conceptual links must be retained');
+for(const key of ['imported','linked','keys','signed'])
+ assert.equal(tally[key],0,'No copied guidebook imports or unsanctioned teacher approvals');
 const all=evidence.ordinaryReviews.concat(evidence.scenarioReviews),ids=new Set();
 let candidates=0;
 for(const q of all){
