@@ -41,7 +41,7 @@ const flags=ev.criticalScienceHolds;
 for(const [id,num,part] of [
  ['S04',1,'LNG'],['S04',2,'movable'],
  ['S06',2,'open control'],['S06',3,'separate'],
- ['S06',4,'C_p>C_v'],['S10',4,'strictly'],
+ ['S06',4,'Cp>Cv'],['S10',4,'strictly'],
  ['S11',2,'74.4']
 ]){
  assert.ok(flags.some(f=>f.blockId===id&&f.printedQuestionNumber===num&&f.issue.includes(part)),
