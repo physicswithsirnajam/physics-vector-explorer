@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V364-U08-B15-18",
+  "reviewDate": "2026-12-01",
+  "scope": "Grade XI Unit 8 original guidebook Carnot Engine 18 ordinary numbered MCQs, all visible on printed page 287 / scanned PDF spread 18 right.",
+  "sourceEvidencePolicy": "Copyright-safe original conceptual summaries, source slots, independent calculations and printed-key problem descriptions only. Do not copy source question stems, answer alternatives, original figures, printed answer-key table or explanatory prose into student-facing bank.",
+  "basis": "Direct high-resolution local inspection of user-supplied 29-spread image-only guidebook PDF printed p287 (scan PDF page 18 right), with source SHA-256 from original verified checksum. Compared independently paraphrased topics against the existing 60 independently authored Unit8 provisional published question stems. Original publisher keys are observed but not qualified teacher-certified.",
+  "sourcePrintedNumbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "scan": {
+    "file": "unit 8 (guide book) 11 physics(1).pdf",
+    "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+    "pdfPage": 18,
+    "printedPage": 287,
+    "side": "right"
+  },
+  "scienceCautions": [
+    "B15 Q1, Q10, Q14 and Q16 are near-duplicate dependences of Carnot efficiency on the ratio of two reservoir kelvin temperatures; do not use the count as independent summative-SLO coverage.",
+    "B15 Q2 source singles out friction to explain real engines' shortfall relative to ideal Carnot efficiency; heat flow across finite temperature differences and other dissipative effects also cause irreversibility.",
+    "B15 Q3 η=1−290.15/473.15≈38.67%, so 38% is a closest printed option, not a precision-exact numerical result. Kelvin conversion is necessary.",
+    "B15 Q4 and Q6 use a sink at absolute zero to produce η=1 algebraically. Such a cold sink is physically unattainable; label it an ideal mathematical limit rather than possible working engine. Question pair duplicates the same concept.",
+    "B15 Q5 lowering the sink temperature increases Carnot efficiency only with hot reservoir temperature held fixed.",
+    "B15 Q7 printed key b asserts the maximum Carnot efficiency can equal 1 without conditions; for strictly positive reservoirs η<1. Algebraic η=1 requires unattainable T_c=0 K. Mandatory key/context reconciliation rather than blindly adopting b.",
+    "B15 Q8 an engine between 100°C and 0°C has maximum Carnot efficiency ≈26.8%, so its advertised 100% achievement is unjustified.",
+    "B15 Q9 the only clearly false source option claims Carnot efficiency above one; generic statements that larger temperature difference always means higher efficiency need an explicit fixed-temperature or reservoir-ratio context.",
+    "B15 Q11 conventional presentation starts the forward Carnot engine cycle at isothermal expansion, but cycles have no uniquely privileged initial stage.",
+    "B15 Q12 source asks about internal energy during a completed cycle and keys b constant; actual U may change along cycle, although ΔU_cycle=0. If the intended tested quantity is change in U, revise stem; do not automatically accept b or d against the original wording.",
+    "B15 Q13 net work represented by a full P–V Carnot loop is the signed area ENCLOSED by the cycle; wording about area under the diagram is incomplete and risks confusing one path leg's integral with the full cycle.",
+    "B15 Q15 steam reservoirs 427°C and 77°C give Carnot efficiency 1−350.15/700.15≈49.99%, nearest 50%; actual turbine performance need not equal this theoretical bound.",
+    "B15 Q17 efficiency 0.2 comes from Q_in=5×W_out, not from the Carnot reservoir ratio; thermal efficiency W_out/Q_in is a general engine ratio.",
+    "B15 Q18 subtracting 100 K from both hot and cold reservoirs increases Carnot efficiency if both new reservoirs remain physically positive: T_h>T_c>100 K. Without that input-domain qualification the printed stem is underspecified.",
+    "Every source option/key, independent exact-source match, original rights, official per-item FBISE summative SLO/cognitive status and qualified human teacher signoff remain pending. There is no student publication, school scoring or cloud result saving."
+  ],
+  "numericalPreflight": {
+    "q03": {
+      "coldTemperatureC": 17,
+      "hotTemperatureC": 200,
+      "coldTemperatureK": 290.15,
+      "hotTemperatureK": 473.15,
+      "efficiency": 0.38676952340695336,
+      "efficiencyPercent": 38.67695234069534,
+      "nearestPrintedChoicePercent": 38
+    },
+    "q08": {
+      "coldTemperatureC": 0,
+      "hotTemperatureC": 100,
+      "coldTemperatureK": 273.15,
+      "hotTemperatureK": 373.15,
+      "efficiency": 0.26798874447273213,
+      "efficiencyPercent": 26.798874447273214
+    },
+    "q15": {
+      "coldTemperatureC": 77,
+      "hotTemperatureC": 427,
+      "coldTemperatureK": 350.15,
+      "hotTemperatureK": 700.15,
+      "efficiency": 0.49989288009712207,
+      "efficiencyPercent": 49.989288009712205,
+      "nearestPrintedChoicePercent": 50
+    },
+    "q17": {
+      "heatInputToWorkRatio": 5,
+      "thermalEfficiency": 0.2,
+      "thermalEfficiencyPercent": 20
+    },
+    "q18": {
+      "exampleHotTemperatureK": 500,
+      "exampleColdTemperatureK": 300,
+      "temperatureReductionK": 100,
+      "initialEfficiency": 0.4,
+      "afterReductionEfficiency": 0.5,
+      "requiresColdTemperatureAboveReduction": true
+    }
+  },
+  "publisherAnswerKeyObservation": {
+    "printedOptionLetters": [
+      "a",
+      "d",
+      "d",
+      "d",
+      "b",
+      "c",
+      "b",
+      "b",
+      "c",
+      "b",
+      "a",
+      "b",
+      "d",
+      "d",
+      "b",
+      "b",
+      "c",
+      "c"
+    ],
+    "keyReviewHolds": [
+      {
+        "printedQuestionNumber": 7,
+        "printedLetter": "b",
+        "status": "compulsory-physical-efficiency-bound-hold",
+        "note": "Letter b corresponds to η=1 as general maximum; physically between 0<T_c<T_h efficiency is strictly less than one, and η=1 is an unattainable zero-kelvin limit."
+      },
+      {
+        "printedQuestionNumber": 12,
+        "printedLetter": "b",
+        "status": "compulsory-internal-energy-versus-delta-u-hold",
+        "note": "Key b states constant internal energy throughout cycle though U changes on Carnot paths; net ΔU_cycle=0. Source item needs explicit change wording and new option-level review."
+      },
+      {
+        "printedQuestionNumber": 13,
+        "printedLetter": "d",
+        "status": "compulsory-pv-enclosed-area-clarification",
+        "note": "Correct net cyclic work is signed area enclosed by closed P–V loop, not undefined area under curve."
+      },
+      {
+        "printedQuestionNumber": 18,
+        "printedLetter": "c",
+        "status": "reservoir-temperature-domain-qualification",
+        "note": "η increases on simultaneous minus-100 K change only if T_c>100 K and T_h remains larger; source lacks physical temperature-domain constraints."
+      }
+    ]
+  },
+  "count": {
+    "reviewed": 18,
+    "conceptualCandidates": 16,
+    "noIdenticalStemObserved": 2,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B15-Q001",
+      "blockId": "B15",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Carnot engine ideal reversible efficiency depends on the absolute temperatures of its hot and cold reservoirs",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Carnot efficiency η=1−T_c/T_h, independent of the particular reversible working substance; both reservoir temperatures are required. Independent public numeric Carnot MCQ is a conceptual candidate."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q002",
+      "blockId": "B15",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Irreversible losses such as friction make actual heat engines less efficient than a reversible engine between the same reservoirs",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC20"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Publisher singles out friction; friction is one example among finite-temperature-gradient heat transfer and other irreversibilities. The public friction-and-reversibility question is only a topic-level link."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q003",
+      "blockId": "B15",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "A reversible engine between a hot reservoir of 200°C and a cold reservoir of 17°C has about 38.7 percent Carnot efficiency",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compute T_h=473.15 K, T_c=290.15 K; η=1−290.15/473.15≈0.3868. Publisher option about 38 percent is the closest printed choice; not exactly 38 percent and not an independently signed key."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q004",
+      "blockId": "B15",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "A mathematical Carnot efficiency of unity requires a cold-reservoir temperature of absolute zero at positive hot-reservoir temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Publisher asks about 100 percent efficiency if exhaust temperature reaches 0 K. Carnot formula gives unity in the unattainable ideal limit, but the Third Law prevents reaching absolute zero with a finite physical process; do not present 100 percent as an achievable engine."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q005",
+      "blockId": "B15",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "At fixed hot-reservoir temperature, lowering the cold sink temperature increases Carnot efficiency",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "η=1−T_c/T_h. Holding T_h fixed and reducing positive T_c increases efficiency; source does not explicitly say hot reservoir stays fixed, so document the assumption."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q006",
+      "blockId": "B15",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The ideal Carnot formula yields unit efficiency only if the cold sink is at 0 K, an unattainable physical limit",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source duplicates B15 Q4's mathematical zero-kelvin sink case. Celsius 0°C and Fahrenheit 0°F are not absolute zero; explain unattainability and source redundancy."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q007",
+      "blockId": "B15",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "A Carnot engine between any two strictly positive absolute reservoir temperatures has an efficiency below one",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory printed-key/physical-model hold: publisher key b claims η=1 as the maximum. Formula η=1−T_c/T_h gives η<1 for 0<T_c<T_h, with η→1 only in unattainable T_c→0 limit. Source stem omits physical constraints."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q008",
+      "blockId": "B15",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "An engine between 100°C and 0°C has Carnot efficiency near 26.8 percent, not 100 percent",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "η=1−273.15/373.15≈0.268; therefore a claim of perfect efficiency is unjustified. Source printed key b aligns with unjustified assessment, but source key is not independently certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q009",
+      "blockId": "B15",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The claim that Carnot efficiency can exceed 100 percent contradicts η=1−T_c/T_h for positive reservoirs",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Publisher asks which statement is incorrect; an efficiency above one is impossible. Its separate claim about larger temperature differences requires interpreting the reservoir ratio, not just raw difference."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q010",
+      "blockId": "B15",
+      "sourceSlotNumber": 10,
+      "printedQuestionNumber": 10,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "All reversible engines between identical fixed reservoir temperatures have the same theoretical efficiency irrespective of their working fluid",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source options include independence from working substance. Efficiency is still temperature-dependent; do not claim independence from hot/cold temperatures or internal-energy histories."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q011",
+      "blockId": "B15",
+      "sourceSlotNumber": 11,
+      "printedQuestionNumber": 11,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "A canonical Carnot heat-engine cycle can be described starting with reversible isothermal expansion at the hot temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q11 calls isothermal expansion the first operation. A closed cycle has no unique beginning; this is a textbook phase-order convention, not a physical restriction. No identical released public item about cycle phase ordering observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q012",
+      "blockId": "B15",
+      "sourceSlotNumber": 12,
+      "printedQuestionNumber": 12,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "After one complete cyclic Carnot process the working substance has zero net change in internal energy, although its U need not be constant at all intermediate states",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC07"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory publisher-key and wording hold: original asks about internal energy 'in one cycle' and keys b 'constant'. U can vary during the four legs, and need not equal zero; only ΔU over the completed cycle equals zero. Option d 'zero' would match a revised change-in-U stem, not the literal U."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q013",
+      "blockId": "B15",
+      "sourceSlotNumber": 13,
+      "printedQuestionNumber": 13,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The enclosed area of the clockwise Carnot pressure–volume cycle represents net work delivered, whereas area under one leg gives only the work on that leg",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory diagram terminology: printed Q13 calls area under the P–V diagram work done. For an entire cyclic path, net work equals the enclosed signed area, not area under an unspecified curve. No identical published Carnot P–V area stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q014",
+      "blockId": "B15",
+      "sourceSlotNumber": 14,
+      "printedQuestionNumber": 14,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "The theoretical Carnot efficiency is a function of both the hot and cold reservoir temperatures measured in kelvin",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q14 asks dependence on T1 and T2; related to already-indexed Q1, Q10 and Q16 and to the independently authored public Carnot efficiency calculation."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q015",
+      "blockId": "B15",
+      "sourceSlotNumber": 15,
+      "printedQuestionNumber": 15,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Steam plant taking heat near 427°C and rejecting heat near 77°C has about 50 percent maximum Carnot efficiency",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Numerical preflight T_h=700.15 K and T_c=350.15 K: η≈49.99 percent, nearest printed option 50 percent. Ideal upper bound, not a prediction of real steam-plant efficiency."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q016",
+      "blockId": "B15",
+      "sourceSlotNumber": 16,
+      "printedQuestionNumber": 16,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Reversible Carnot efficiency does not depend on fuel type, engine dimensions or operating rate when reservoir temperatures are fixed",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Source repeats reservoir-temperature dependence and working-fluid independence; distinguish an actual engine's design/fuel and irreversibilities from ideal reversible efficiency."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q017",
+      "blockId": "B15",
+      "sourceSlotNumber": 17,
+      "printedQuestionNumber": 17,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "If heat input is five times mechanical work output, heat-engine thermal efficiency is 0.20 or 20 percent",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "η=W_out/Q_in, so when Q_in=5W_out, η=1/5=0.20. This does not by itself imply the engine is Carnot or reversible; independent cyclic-engine numeric item is a conceptual candidate."
+    },
+    {
+      "sourceId": "XI-GB-U08-B15-Q018",
+      "blockId": "B15",
+      "sourceSlotNumber": 18,
+      "printedQuestionNumber": 18,
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 18,
+        "printedPage": 287,
+        "side": "right"
+      },
+      "sourceCategory": "straight",
+      "topicSummary": "Reducing both reservoir kelvin temperatures by the same positive amount increases η only when the new hot and cold temperatures remain physically positive and ordered",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "With T_h>T_c>100 K, η'=1−(T_c−100)/(T_h−100)>η. Source key c increases is conditionally valid, but original stem omits the requirement T_c>100 K; cannot define a negative-kelvin new reservoir for ordinary thermal engine."
+    }
+  ]
+}
