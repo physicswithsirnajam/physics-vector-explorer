@@ -124,6 +124,7 @@ assert.ok(page.includes('Grade IX'));
 assert.ok(page.includes('not audited'));
 assert.ok(page.includes('Not connected'));
 assert.ok(page.includes('for(let i=0;i<4;i++)addCell(tr,'));
-assert.ok(!/<script[^>]+src=/i.test(page),'Dashboard must have no external scripts');
+assert.equal((page.match(/<script\s+src=/g)||[]).length,1,'Dashboard should load exactly one approved sitewide print source');
+assert.ok(page.includes('src="../../shared/sitewide-science-print-v112.js?v=112"'),'Dashboard must keep trusted sitewide print/science formatting loader');
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/i.test(page),'This editorial dashboard must never read or write private learner data');
 console.log('V344 STATIC PASS: Grade XI '+grade.totalPublicBrowserPracticeMcqCount+' manifest-derived MCQs, 317 preliminary guidebook source slots, zero unverified imported IDs and no student data or false human approval.');
