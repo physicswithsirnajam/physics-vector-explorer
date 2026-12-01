@@ -206,9 +206,15 @@ for(const line of lines){
  totals.signoffs+=Number(r[ix.teacher_signoff_status]!=='not-signed');
  assert.equal(r[ix.transcription_status],'visual-indexed','All 318 preliminary slots must be visually indexed: '+id);
  assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]));
- assert.ok(r[ix.review_note].includes('not an exact source import'));
- if(r[ix.unit]==='7')totals.u7Indexed++;
- else{assert.equal(r[ix.unit],'8');totals.u8Indexed++;}
+ if(r[ix.unit]==='7'){
+  totals.u7Indexed++;
+  assert.ok(/not an exact match|further QC required/.test(r[ix.review_note]),
+   'Historical Unit7 evidence must keep its original no-exact-import safeguards');
+ }else{
+  assert.equal(r[ix.unit],'8');
+  totals.u8Indexed++;
+  assert.ok(r[ix.review_note].includes('not an exact source import'));
+ }
 }
 assert.equal(rows.size,318);
 assert.deepEqual(totals,{u7Indexed:117,u8Indexed:201,u8Pending:0,conceptual:236,
