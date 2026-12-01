@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V369-U08-S04-S06-S10-S11-16",
+  "reviewDate": "2026-12-01",
+  "scope": "Four remaining user-supplied guidebook source scenarios, each exactly four linked MCQs: S04 printed p268 / PDF9L; S06 p277/PDF13R; S10 p288/PDF19L; S11 p289/PDF19R. Completion of first-pass 318-slot initial Unit7–8 visual source inventory, NOT answer-key or student-release approval.",
+  "sourceEvidencePolicy": "Only independent topic paraphrases, original IDs and page locators, mathematical preflight, conditional physics/source-key risk notes and tentative existing independently authored topical candidates. Do not reproduce publisher question stems, four-way answer option arrays, source diagrams or original publisher explanation pages into public bank.",
+  "basis": "All four original pages visually inspected directly from the user-provided 29-spread scanned image-only guidebook PDF at roughly 3x zoom. Verified title, four printed question slots and answer-strip locations, original SHA-256 stable. Public topical comparisons are conservative based on existing 60 independently authored Unit8 practice stems.",
+  "scannedGroups": [
+    {
+      "blockId": "S04",
+      "printedPage": 268,
+      "pdfPage": 9,
+      "side": "left",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerStripPresent": true,
+      "verifiedIndependentPortalLinkedScenario": false,
+      "topic": "15 L pressurized natural-gas cylinder and ideal gas laws"
+    },
+    {
+      "blockId": "S06",
+      "printedPage": 277,
+      "pdfPage": 13,
+      "side": "right",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerStripPresent": true,
+      "verifiedIndependentPortalLinkedScenario": false,
+      "topic": "Pressure cooker rigid volume with stated heat input and valve vent"
+    },
+    {
+      "blockId": "S10",
+      "printedPage": 288,
+      "pdfPage": 19,
+      "side": "left",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerStripPresent": true,
+      "verifiedIndependentPortalLinkedScenario": false,
+      "topic": "Carnot reversible engine operating between 400 K and 300 K"
+    },
+    {
+      "blockId": "S11",
+      "printedPage": 289,
+      "pdfPage": 19,
+      "side": "right",
+      "sourceCount": 4,
+      "sharedStimulus": true,
+      "sourceAnswerStripPresent": true,
+      "verifiedIndependentPortalLinkedScenario": false,
+      "topic": "CNG-fueled car heat engine between nominal 900°C and 27°C reservoirs"
+    }
+  ],
+  "observedPublisherAnswerLetters": {
+    "S04": [
+      "c",
+      "b",
+      "c",
+      "b"
+    ],
+    "S06": [
+      "d",
+      "b",
+      "c",
+      "a"
+    ],
+    "S10": [
+      "b",
+      "a",
+      "a",
+      "c"
+    ],
+    "S11": [
+      "c",
+      "b",
+      "b",
+      "b"
+    ],
+    "publisherKeysScientificallyVerified": false
+  },
+  "criticalScienceHolds": [
+    {
+      "blockId": "S04",
+      "printedQuestionNumber": 1,
+      "severity": "compulsory-model-correction",
+      "issue": "Source calls a cylinder LNG at +27°C but calculations assume compressed ideal gaseous natural gas (CNG); actual LNG cannot be liquefied methane-rich natural gas at this ambient temperature."
+    },
+    {
+      "blockId": "S04",
+      "printedQuestionNumber": 2,
+      "severity": "compulsory-apparatus-qualification",
+      "issue": "Constant-pressure Charles expansion requires a movable boundary, inconsistent with a completely rigid cylinder unless the experiment uses a separate movable piston."
+    },
+    {
+      "blockId": "S06",
+      "printedQuestionNumber": 2,
+      "severity": "compulsory-open-versus-closed-system-correction",
+      "issue": "Sealed cooker with valve releasing steam is an open control volume; treating 200 J through the valve as simple heat loss in ΔU=800−200 assumes no mass outflow and is not physically established."
+    },
+    {
+      "blockId": "S06",
+      "printedQuestionNumber": 3,
+      "severity": "separate-hypothetical-process",
+      "issue": "Question changes the rigid cooker to a gas at constant pressure doing expansion work; answer 450 J valid only as separate closed-system First Law case."
+    },
+    {
+      "blockId": "S06",
+      "printedQuestionNumber": 4,
+      "severity": "clarify-ideal-gas-apparatus",
+      "issue": "Equal ΔT comparison requires equal gas quantity, identical initial conditions, Q input, no other losses, and Cp>Cv; a fixed-pressure apparatus needs a moving boundary."
+    },
+    {
+      "blockId": "S10",
+      "printedQuestionNumber": 4,
+      "severity": "strict-irreversible-efficiency-inequality",
+      "issue": "Carnot equality can hold only in reversible limit; a strictly irreversible engine between same reservoirs has η<η_C, although original choice wording states at most equal."
+    },
+    {
+      "blockId": "S11",
+      "printedQuestionNumber": 2,
+      "severity": "real-engine-versus-ideal-reservoir",
+      "issue": "74.4% describes theoretical two-reservoir upper bound using 900°C/27°C, not the actual CNG car-engine efficiency and not necessarily true constant hot/cold reservoir temperatures."
+    }
+  ],
+  "scienceCautions": [
+    "S04 original narrative calls a 15 L gas supply at 2.5 MPa, 27°C 'LNG'; LNG means liquefied natural gas stored cryogenically, not a room-temperature ideal gas. Clarify as CNG / compressed natural gas or an ideal gas before using Boyle, Charles or fixed-volume pressure formulas.",
+    "S04 Q1 conditional Boyle ideal-gas transfer 15 L→10 L at 2.5 MPa and fixed kelvin temperature gives P2=3.75 MPa, only if all gas remains within the compared system and no phase change or gas leakage occurs.",
+    "S04 Q2 Charles law 15 L at 27°C→57°C constant P gives V2≈16.5 L, requiring a variable-volume cylinder/piston; a rigid steel LNG container cannot have this expansion as described.",
+    "S04 Q3 at fixed n,V the 2.5 MPa pressure increases to 2.75 MPa on heating 27°C→57°C; fixed-volume gas pressure law is applicable to gas, not liquid LNG.",
+    "S04 Q4 doubling 27°C on the Celsius scale to 54°C corresponds to absolute 300→327 K, hence pressure only increases by roughly 9.0% at fixed V,n, not 100%.",
+    "S06 pressure-cooker shared stimulus contradictory: it says sealed fixed-volume cooker with 800 J heat supplied while 200 J 'escapes through the valve'. A venting safety valve releases mass and enthalpy, requiring a control-volume balance; a fixed-volume closed system with no mass exchange is a different idealized model.",
+    "S06 Q1 rigid boundary work W=0, but other forms of work and escaping steam cannot automatically be excluded by this statement.",
+    "S06 Q2 printed ΔU=800−200=600 J only conditional on 200 J being heat lost through the boundary by a closed stationary rigid system and no mass transfer or other work. Not established by a valve-venting cooker.",
+    "S06 Q3 the hypothetical distinct closed-system constant-pressure expansion with Q_net=600 J and W_by=150 J implies ΔU=450 J, but the original rigid sealed cooker cannot perform simultaneous boundary expansion.",
+    "S06 Q4 equal Q into same fixed number of moles of ideal gas yields ΔT at fixed V greater than at fixed P since Cp>Cv; this requires a piston for constant-P case and all relevant initial/heat-loss assumptions.",
+    "S10 four questions share one reversible Carnot heat-engine and pressure-volume cycle depiction, but the source illustration is not imported or independently licensed into the student bank.",
+    "S10 Q1 Carnot is the ideal reversible maximum-efficiency engine between the same specified reservoirs; actual diesel/Otto/turbine machines generally have irreversibilities.",
+    "S10 Q2 η=1−300/400=0.25 (25%) from absolute kelvin reservoir temperatures; S10 Q3 W=0.25×800=200 J and rejected heat is 600 J by cyclic balance.",
+    "S10 Q4 a *genuinely irreversible* heat engine at fixed hot/cold temperatures has strictly η<η_C; the original answer 'always lower or at most equal' is logically nonexceedance but a weaker statement than strict irreversibility implies.",
+    "S11 car source treats fuel-burning hot side as 900°C (1173.15 K) and atmospheric cold side as 27°C (300.15 K); these are an idealized two-reservoir comparison, not actual constant-temperature car reservoirs.",
+    "S11 Q2 theoretical η_C=1−300.15/1173.15≈0.74415 (74.4%). A real CNG internal combustion engine is not expected to approach this ideal limit because of entropy generation and practical limits.",
+    "S11 Q3 1000 J heat input with 250 J net work yields 750 J rejected heat for a simplified cyclic engine model, not an unrestricted open-system fuel/exhaust enthalpy balance.",
+    "S11 Q4 raising ambient cold-reservoir temperature with unchanged hot-reservoir temperature decreases η_C. Seasonal engine efficiency in practice additionally depends on load, losses and actual reservoir conditions.",
+    "All 16 original answer choices, option letters, publisher explanations and source diagrams remain unapproved by a qualified teacher. Independent publisher reproduction rights, per-item official FBISE summative SLO/cognitive verification and student releases remain held."
+  ],
+  "physicsPreflight": {
+    "S04": {
+      "sourceGasDescription": "LNG at 27 C",
+      "gasPhaseModelMustBeCorrected": true,
+      "initialPressureMPa": 2.5,
+      "initialVolumeL": 15,
+      "newVolumeBoyleL": 10,
+      "finalPressureBoyleMPa": 3.75,
+      "initialTemperatureC": 27,
+      "hotTemperatureC": 57,
+      "initialTemperatureRoundedK": 300,
+      "hotTemperatureRoundedK": 330,
+      "finalVolumeConstantPressureL": 16.5,
+      "finalPressureConstantVolumeMPa": 2.75,
+      "doubledCelsiusTemperatureC": 54,
+      "doubledCelsiusTemperatureRoundedK": 327,
+      "pressureAfterCelsiusDoublingMPa": 2.725,
+      "pressureIncreasePercent": 9.000000000000007
+    },
+    "S06": {
+      "sourceSealedButValveVents": true,
+      "sourceActuallyOpenIfSteamVents": true,
+      "fixedVolumeBoundaryWorkJ": 0,
+      "heatInputStatedJ": 800,
+      "energyEscapingThroughValveStatedJ": 200,
+      "conditionalClosedSystemDeltaUJ": 600,
+      "sourceValveLossCannotAutomaticallyBeHeatOnly": true,
+      "separateIsobaricHypotheticalNetHeatJ": 600,
+      "separateIsobaricWorkByJ": 150,
+      "separateIsobaricDeltaUJ": 450,
+      "sameMolesHeatCapacityRelation": "C_p>C_v",
+      "isochoricTemperatureRiseLargerAssumingEqualQAndN": true
+    },
+    "S10": {
+      "hotKelvin": 400,
+      "coldKelvin": 300,
+      "carnotEfficiency": 0.25,
+      "receivedHeatJ": 800,
+      "workOutJ": 200,
+      "heatRejectedJ": 600,
+      "irreversibleEfficiencyStrictlyLessThanCarnot": true
+    },
+    "S11": {
+      "hotCelsius": 900,
+      "coldCelsius": 27,
+      "hotKelvin": 1173.15,
+      "coldKelvin": 300.15,
+      "carnotUpperBoundEfficiency": 0.744150364403529,
+      "heatReceivedJ": 1000,
+      "workOutJ": 250,
+      "heatRejectedJ": 750,
+      "hotReservoirHeldFixedForSummerComparison": true,
+      "ambientIncreaseReducesCarnotBound": true
+    }
+  },
+  "count": {
+    "reviewed": 16,
+    "scenarioReviewed": 16,
+    "scenarioGroupCount": 4,
+    "conceptualCandidates": 15,
+    "noIdenticalStemObserved": 1,
+    "exactImportedMatches": 0,
+    "linkedPortalScenarioMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-S04-Q01",
+      "blockId": "S04",
+      "printedQuestionNumber": 1,
+      "sourceSlotNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 268,
+        "pdfPage": 9,
+        "side": "left"
+      },
+      "topicSummary": "At fixed gas amount and temperature, transferring gas from 15 L at 2.5 MPa into 10 L gives 3.75 MPa under the ideal-gas Boyle model",
+      "reviewNote": "The original p268 narrative calls the material LNG at 27°C. LNG means liquefied natural gas and does not stay a liquefied methane-rich fluid near ambient 27°C; the ideal gas calculation requires a CNG/compressed gas model. The transfer must retain the complete gas amount and unchanged T.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC03"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S04-Q02",
+      "blockId": "S04",
+      "printedQuestionNumber": 2,
+      "sourceSlotNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 268,
+        "pdfPage": 9,
+        "side": "left"
+      },
+      "topicSummary": "At constant pressure, warming a fixed gas amount from 27°C to 57°C increases the 15 L container volume to 16.5 L",
+      "reviewNote": "Charles law V_2=15×330/300=16.5 L using rounded kelvin conversion and a movable-volume container. A physically rigid original cylinder could not maintain constant pressure and increase its container volume; specify piston/cylinder with moving boundary.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC15"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S04-Q03",
+      "blockId": "S04",
+      "printedQuestionNumber": 3,
+      "sourceSlotNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 268,
+        "pdfPage": 9,
+        "side": "left"
+      },
+      "topicSummary": "For fixed gas quantity and volume, increasing 27°C to 57°C at initial 2.5 MPa raises pressure to about 2.75 MPa, consistent with the pressure-temperature gas law",
+      "reviewNote": "Gay–Lussac or Amontons fixed-volume relation P/T=constant gives 2.5×330/300=2.75 MPa; reservoir-source gas phase still must be gaseous, not literal liquefied LNG.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC16"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S04-Q04",
+      "blockId": "S04",
+      "printedQuestionNumber": 4,
+      "sourceSlotNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 268,
+        "pdfPage": 9,
+        "side": "left"
+      },
+      "topicSummary": "For fixed volume ideal gas, raising temperature from 27°C to 54°C increases absolute gas pressure by only about 9%, not a doubling",
+      "reviewNote": "Original source question rebuts doubling Celsius temperature. Convert 300 K to 327 K: P_2/P_1≈1.09. Gauge/absolute pressure must not be conflated and kelvin rather than Celsius ratios are necessary.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC16"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S06-Q01",
+      "blockId": "S06",
+      "printedQuestionNumber": 1,
+      "sourceSlotNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 277,
+        "pdfPage": 13,
+        "side": "right"
+      },
+      "topicSummary": "A fixed-volume closed-system idealization has zero pressure-volume boundary work because the external boundary does not move",
+      "reviewNote": "Source S06 Q1 W_boundary=∫P dV=0 with V constant. But a pressure cooker that vents mass through a safety valve is an open control volume; this boundary-work statement alone cannot establish the whole system's energy balance.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S06-Q02",
+      "blockId": "S06",
+      "printedQuestionNumber": 2,
+      "sourceSlotNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 277,
+        "pdfPage": 13,
+        "side": "right"
+      },
+      "topicSummary": "Under an idealized closed rigid-system model, 800 J heat in and 200 J heat out would produce a 600 J internal-energy gain if no other energy transfer occurs",
+      "reviewNote": "Compulsory source-model contradiction: story says a 'sealed' fixed-volume pressure cooker also loses 200 J 'through the valve'. An actual releasing valve vents mass carrying enthalpy and possibly kinetic energy; cannot simply subtract this as heat transfer from a closed system without specifying no mass flows. Original printed source answer B=600 J is conditional, not universally valid.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S06-Q03",
+      "blockId": "S06",
+      "printedQuestionNumber": 3,
+      "sourceSlotNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 277,
+        "pdfPage": 13,
+        "side": "right"
+      },
+      "topicSummary": "For a hypothetical separate closed-system expansion receiving net 600 J heat and doing 150 J boundary work, internal energy increases by 450 J",
+      "reviewNote": "Original Q3 modifies the scenario into an isobaric expansion: ΔU=Q_net−W_by=600−150=450 J. This cannot simultaneously be the original cooker fixed-volume process; clearly mark it as a separate hypothetical closed-system trial.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC04"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S06-Q04",
+      "blockId": "S06",
+      "printedQuestionNumber": 4,
+      "sourceSlotNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 277,
+        "pdfPage": 13,
+        "side": "right"
+      },
+      "topicSummary": "For equal moles of the same ideal gas with identical initial conditions, equal heat input causes a larger temperature rise at constant volume than at constant pressure",
+      "reviewNote": "Source answer A is conditionally supported by C_p>C_v: ΔT_V=Q/(nC_v)>ΔT_P=Q/(nC_p) for equal n, no losses and simple quasistatic closed processes. 'Identical containers' wording is incompatible if one must have a moving piston and the other rigid; clarify apparatus. No matching independent public final-temperature comparison item was observed.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S10-Q01",
+      "blockId": "S10",
+      "printedQuestionNumber": 1,
+      "sourceSlotNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 288,
+        "pdfPage": 19,
+        "side": "left"
+      },
+      "topicSummary": "For given fixed hot and cold reservoirs, an ideal reversible Carnot engine establishes the maximum achievable heat-engine efficiency",
+      "reviewNote": "Source answer B selects Carnot rather than diesel, Otto or turbine examples. This is an ideal reversible upper bound at specified reservoir temperatures, not evidence a practical engine actually attains Carnot efficiency.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S10-Q02",
+      "blockId": "S10",
+      "printedQuestionNumber": 2,
+      "sourceSlotNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 288,
+        "pdfPage": 19,
+        "side": "left"
+      },
+      "topicSummary": "An ideal Carnot engine with T_h=400 K and T_c=300 K has efficiency η=0.25 or 25%",
+      "reviewNote": "Independent calculation η=1−300/400=0.25; original printed key A (25%) is consistent as an observation only. Temperatures must be absolute kelvin.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S10-Q03",
+      "blockId": "S10",
+      "printedQuestionNumber": 3,
+      "sourceSlotNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 288,
+        "pdfPage": 19,
+        "side": "left"
+      },
+      "topicSummary": "At efficiency 25%, a Carnot engine receiving 800 J from its hot source delivers 200 J net useful work",
+      "reviewNote": "Independent W_out=ηQ_hot=(0.25)(800 J)=200 J. The original printed key A agrees, but actual rejected heat would be 600 J, and this is a hypothetical reversible engine.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S10-Q04",
+      "blockId": "S10",
+      "printedQuestionNumber": 4,
+      "sourceSlotNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 288,
+        "pdfPage": 19,
+        "side": "left"
+      },
+      "topicSummary": "For two fixed reservoirs, an irreversible heat engine cannot exceed Carnot efficiency and, if genuinely irreversible, must have strictly lower efficiency",
+      "reviewNote": "Source key C wording 'always lower or at most equal' states a non-strict bound. Reversible equality requires no net entropy generation; the irreversibility explicitly assumed in the question makes the inequality strict for comparable operating engines. Preserve distinction in teacher explanation.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S11-Q01",
+      "blockId": "S11",
+      "printedQuestionNumber": 1,
+      "sourceSlotNumber": 1,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 289,
+        "pdfPage": 19,
+        "side": "right"
+      },
+      "topicSummary": "A device receiving thermal energy and delivering useful mechanical work in a cyclic power-producing process is a heat engine",
+      "reviewNote": "Source key C identifies a heat engine as distinct from refrigerator or heat pump. Combustion in an actual car is open and internal irreversible, unlike the ideal two-reservoir reversible reference.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V326-GUIDE-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S11-Q02",
+      "blockId": "S11",
+      "printedQuestionNumber": 2,
+      "sourceSlotNumber": 2,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 289,
+        "pdfPage": 19,
+        "side": "right"
+      },
+      "topicSummary": "The theoretical Carnot efficiency bound between 900°C hot and 27°C cold reservoirs is approximately 74.4%",
+      "reviewNote": "Independent conversion T_h=1173.15 K, T_c=300.15 K gives 1−300.15/1173.15≈0.74415 (74.4%). Source key B is a rounded ideal upper bound, not an achievable efficiency of the actual car engine; actual combustion flame cannot simply be treated as a constant-temperature reservoir without an idealization.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S11-Q03",
+      "blockId": "S11",
+      "printedQuestionNumber": 3,
+      "sourceSlotNumber": 3,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 289,
+        "pdfPage": 19,
+        "side": "right"
+      },
+      "topicSummary": "A cyclic engine taking in 1000 J of heat and delivering 250 J net useful work must reject 750 J of heat under the simple heat-engine energy balance",
+      "reviewNote": "Independent Q_c=Q_h−W_out=1000−250=750 J, consistent with source observed key B. This assumes complete cyclic energy accounting and does not include additional energy carried in by fuel mass as a separately modeled open system.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC19"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    },
+    {
+      "sourceId": "XI-GB-U08-S11-Q04",
+      "blockId": "S11",
+      "printedQuestionNumber": 4,
+      "sourceSlotNumber": 4,
+      "sourceCategory": "scenario",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "printedPage": 289,
+        "pdfPage": 19,
+        "side": "right"
+      },
+      "topicSummary": "With the hot reservoir temperature unchanged, a hotter outdoor sink in summer reduces an engine's maximum theoretical Carnot efficiency",
+      "reviewNote": "Source key B (decreases) is conditional on keeping the hot side fixed while cold atmospheric temperature rises. At real car operating conditions hot temperature and losses may also change, so the source does not establish a universal seasonal efficiency measurement.",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "linkedPortalScenarioConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false
+    }
+  ]
+}
