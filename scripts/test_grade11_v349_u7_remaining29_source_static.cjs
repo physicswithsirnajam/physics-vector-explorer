@@ -94,14 +94,23 @@ for(const str of lines){
   assert.ok(r[idx.review_note].includes('V349'));
   assert.ok(r[idx.review_note].includes('not an exact guidebook import'));
  }else{
+  // Later approved visual-index-only source batches may be added, but never
+  // alter V345-V349's original 89 source records or claim exact imports.
   count.unreviewed++;
-  assert.equal(r[idx.transcription_status],'not-transcribed');
-  assert.equal(r[idx.portal_match_status],'not-audited');
+  if(r[idx.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[idx.portal_match_status]),
+     'Source-only index cannot certify identical publisher import');
+   assert.ok(r[idx.review_note].includes('not an exact'),
+     'Source-only index must explicitly distinguish overlap from exact import');
+  }else{
+   assert.equal(r[idx.transcription_status],'not-transcribed');
+   assert.equal(r[idx.portal_match_status],'not-audited');
+  }
  }
  count.conceptual+=Number(r[idx.portal_match_status]==='conceptual-candidate');
 }
 assert.equal(seen.size,318);
-assert.deepEqual(count,{prior:60,current:29,unreviewed:229,conceptual:59});
+assert.equal(count.prior,60);assert.equal(count.current,29);assert.equal(count.unreviewed,229);assert.ok(count.conceptual>=59,'The original 59 V345–V349 conceptual candidate rows remain');
 const unit7=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const unit8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 for(const u of [unit7,unit8]){assert.equal(u.schoolScoredEligible,false);assert.equal(u.cloudResultSaving,false);assert.equal(u.individualSloVerifiedCount,0);assert.equal(u.officialSummativeCountCertified,0)}
@@ -112,4 +121,4 @@ assert.equal(manifest.totalPublicBrowserPracticeMcqCount,
 const dashboard=read('quality/master-progress/dashboard.html');
 assert.ok(dashboard.includes('Source count ≠ imported count'));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dashboard));
-console.log('V349 SOURCE QC PASS: Unit7 all 89 straight/end-unit questions indexed; 89/318 reviewed, 59 conceptual candidates, 229 pending guidebook slots, zero exact imports or teacher approvals; no change to student practice MCQs.');
+console.log('V349 HISTORICAL QC PASS: all original 89 straight/end-unit source rows remain indexed, plus optional future first-pass scenarios; 318 unique source IDs, no false exact-import claim or change to academic holds.');
