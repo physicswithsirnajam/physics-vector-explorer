@@ -83,7 +83,7 @@ const lines=read('quality/master-progress/guidebook-crosswalk-v344.csv').trimEnd
 const headers=parse(lines.shift()),ix=Object.fromEntries(headers.map((name,i)=>[name,i]));
 assert.equal(headers.length,15);
 const rows=new Map();
-let stats={unit7:0,unit8B01:0,unit8B02:0,unit8Pending:0,conceptual:0,verified:0,assigned:0,answerQc:0,teacherQc:0};
+let stats={unit7:0,unit8B01:0,unit8B02:0,unit8AdditionalIndexed:0,unit8Pending:0,conceptual:0,verified:0,assigned:0,answerQc:0,teacherQc:0};
 for(const line of lines){
  const r=parse(line),id=r[ix.source_id];
  assert.equal(r.length,15);
@@ -105,6 +105,12 @@ for(const line of lines){
   stats.unit8B02++;
   assert.equal(r[ix.transcription_status],'visual-indexed');
   assert.ok(r[ix.review_note].includes('V352'));
+ }else if(r[ix.unit]==='8'&&r[ix.transcription_status]==='visual-indexed'){
+  stats.unit8AdditionalIndexed++;
+  assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]),
+    'Future source-index rows cannot assert exact source imports');
+  assert.ok(r[ix.review_note].includes('not an exact source import'),
+    'Later source batches must distinguish publisher sources from portal records');
  }else{
   stats.unit8Pending++;
   assert.equal(r[ix.transcription_status],'not-transcribed');
@@ -112,10 +118,14 @@ for(const line of lines){
  }
 }
 assert.equal(rows.size,318);
-assert.deepEqual(stats,{
- unit7:117,unit8B01:8,unit8B02:8,unit8Pending:185,
- conceptual:92,verified:0,assigned:0,answerQc:0,teacherQc:0
-});
+assert.equal(stats.unit7,117);
+assert.equal(stats.unit8B01,8);
+assert.equal(stats.unit8B02,8);
+assert.equal(stats.unit8AdditionalIndexed+stats.unit8Pending,185,
+ 'Historical V352 counts must be preserved independently of later Unit8 batches');
+assert.ok(stats.conceptual>=92,'Earlier 92 conceptual candidate links cannot disappear');
+for(const key of ['verified','assigned','answerQc','teacherQc'])
+ assert.equal(stats[key],0,'No certified source imports, keys or approvals');
 const ids=new Set(),candidateCount={count:0};
 for(let i=0;i<8;i++){
  const q=evidence.reviews[i],n=i+1;
