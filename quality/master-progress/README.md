@@ -1,5 +1,19 @@
 # V344 — Master progress dashboard and source-to-portal crosswalk
 
+> **Current source-review status — V351 (1 December 2026): 125 of 318 preliminary guidebook source MCQ slots are visually indexed (Unit 7: 117 of 117; Unit 8: 8 of 201).** The new Unit 8 B01 thermal-equilibrium block contains eight indexed source questions (printed pp254–255, scanned PDF spread 2 left/right). 87 tentative *conceptual* portal candidates have been observed across both units; 193 Unit 8 source slots remain without this visual indexing pass. **Zero exact guidebook MCQ imports, zero independently approved source keys, zero qualified teacher signoffs.** No additional question has been added to Build Your Test by this source-review PR; the Grade XI central provisional self-practice inventory remains **2,364** (Unit 7: 54, Unit 8: 60).
+
+## V351 — First Unit 8 guidebook source block, Thermal Equilibrium / Zeroth Law
+
+- **Source verification:** the user-provided image-only guidebook's SHA-256 matches the previous Unit 8 inventory. Printed p254 / PDF 2L holds B01 Q1–3; p255 / PDF 2R holds B01 Q4–8. Eight distinct stable source IDs have now been marked `visual-indexed` in the 318-row crosswalk.
+- **Conceptual match candidates:** seven have a plausible related concept in the existing 60 independently authored Unit 8 provisional browser-practice questions; one has no identical released stem observed. These links are **not** evidence of verbatim duplication, publisher-authorized import, or the original guidebook's answer-key validity. See `v351-u8-thermal-equilibrium8-firstpass.json` for source IDs, page sides and original editorial concept summaries.
+- **Scientific hold:** B01 Q2 describes a cold-air balloon placed in a warmer room and asks about an observed outcome. Its movement/expansion cannot be uniquely determined from the stated thermal nonequilibrium alone; additional buoyancy and process assumptions are needed. This source question is flagged rather than automatically keyed. B01 Q7's intermediate-temperature intuition also requires the usual isolation and heat-capacity assumptions.
+- **Release safeguard:** all eight are guidebook **source-inventory** records, not new student questions. Publisher stems, options, figures and keys are not reproduced. Existing 50 held original NBF Unit 8 end exercises, 14 held teacher alternatives, and all student-score/cloud-save restrictions remain in place.
+
+**Next:** review Unit 8 B02 (Internal Energy, printed p257, 8 MCQs), then B03 (Ideal Gas Equation, printed p259, 10 MCQs). Reinspect the skipped printed question labels at pp267 and 274 before certifying the source inventory count. Complete full answer-option/science/SLO/cognitive and reproduction-rights checks before considering separately authored additions to the student bank.
+
+---
+
+
 > **Current source-review status — V350 (1 December 2026): All 117 preliminary Unit7 guidebook MCQ source slots are visually indexed (89 ordinary/end-unit plus 28 scenario-linked in seven intact four-question source scenarios).** Across both scanned Unit7+Unit8 chapters: **117 of 318** source slots visually indexed, **80 provisional conceptual portal links**, **201 Unit8 source slots awaiting first-pass review**, **zero verified exact guidebook imports**, **zero independently certified source answer keys and teacher approvals**. None of these 117 guidebook source questions was automatically published to Build Your Test. The actual Grade XI central provisional practice bank is **2,364** (Unit7 **54 independent MCQs, zero released linked scenario groups**; Unit8 **60 provisional MCQs with four linked groups**).
 
 ## V350 — Seven intact Unit7 guidebook scenarios (28 source MCQs)
