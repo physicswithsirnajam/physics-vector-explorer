@@ -136,8 +136,13 @@ for(const line of lines){
  }
 }
 assert.equal(map.size,318);
-assert.deepEqual(tally,{u7:117,u8Reviewed:68,u8Pending:133,
- conceptual:133,exact:0,linked:0,keys:0,approved:0});
+assert.equal(tally.u7,117);
+assert.equal(tally.u8Reviewed+tally.u8Pending,201,
+ 'Source inventory remains at 201 Unit8 positions after later source-only audits');
+assert.ok(tally.u8Reviewed>=68,'All 68 previously indexed Unit8 positions remain');
+assert.ok(tally.conceptual>=133,'Prior 133 tentative conceptual links remain');
+for(const k of ['exact','linked','keys','approved'])
+ assert.equal(tally[k],0,'Original publisher imports and teacher-key approvals remain zero');
 const b8Rows=[...map.entries()].filter(([id,r])=>r[ix.unit]==='8'&&r[ix.block_id]==='B08');
 assert.equal(b8Rows.length,9);
 assert.deepEqual(b8Rows.map(([id,r])=>Number(r[ix.printed_question_number])).sort((a,b)=>a-b),
