@@ -1,9 +1,10 @@
-name: Grade XI V348 Corrected Unit7 Elasticity 22-MCQ Source Audit
+name: Grade XI Source Crosswalk Progressive Audit (V348–V349)
 on:
   pull_request:
     paths:
       - "quality/master-progress/**"
       - "scripts/test_grade11_v348_elasticity22_source_correction_static.cjs"
+      - "scripts/test_grade11_v349_u7_remaining29_source_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -15,6 +16,7 @@ on:
     paths:
       - "quality/master-progress/**"
       - "scripts/test_grade11_v348_elasticity22_source_correction_static.cjs"
+      - "scripts/test_grade11_v349_u7_remaining29_source_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -32,6 +34,8 @@ jobs:
         run: |
           node --check scripts/test_grade11_v348_elasticity22_source_correction_static.cjs
           node scripts/test_grade11_v348_elasticity22_source_correction_static.cjs
+          node --check scripts/test_grade11_v349_u7_remaining29_source_static.cjs
+          node scripts/test_grade11_v349_u7_remaining29_source_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
