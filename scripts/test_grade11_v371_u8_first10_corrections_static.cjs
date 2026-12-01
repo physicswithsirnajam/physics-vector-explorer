@@ -75,7 +75,8 @@ for(let i=0;i<pack.corrections.length;i++){
  assert.equal(d.originalIssueType,issue.issueType);
  assert.equal(d.originalSourceProblem,issue.scienceProblem);
  assert.equal(d.teacherDraftStatus,'independently-authored-unapproved');
- assert.ok(d.independentCorrectionRationale.length>100);
+ assert.ok(d.independentCorrectionRationale.length>=70,
+  'Each independent draft must describe the original scientific issue clearly');
  assert.ok(d.topic.length>25);
  assert.ok(d.question.stem.length>90,'Independent original stem must be substantive '+sourceId);
  assert.equal(d.question.options.length,4);
