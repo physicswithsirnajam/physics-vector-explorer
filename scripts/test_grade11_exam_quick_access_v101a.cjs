@@ -70,7 +70,7 @@ function audit(){
   'Balanced destination must remain honest provisional self-practice');
  assert.equal(resourceLinks.filter(x=>x.href==='./unit-08-v337-topic82-83-set4-selfcheck.html'&&x.category==='mcq').length,1,'New V337 standalone Set4 must be present exactly once under Unit 8 MCQ practice');
   const set4Page=fs.readFileSync(path.join(root,'portal/unit-08-v337-topic82-83-set4-selfcheck.html'),'utf8');
-  assert.ok(set4Page.includes('data-school-scored-release="false"')&&set4Page.includes('not yet included'),'Set4 must clearly remain standalone and ungraded');
+  assert.ok(set4Page.includes('data-school-scored-release="false"')&&set4Page.includes('also included')&&set4Page.includes('not additional unique questions'),'Set4 standalone page must remain ungraded and truthfully disclose central reuse without duplication');
   pass('all 69 public links resolve locally: 55 preserved plus 14 Unit7/8 study and provisional self-practice entries (including Set4)');
  assert.ok(nav.includes("link('portal/exam-quick-access.html','Exam Quick Access','revision')"));
  assert.ok(nav.includes('permitNavigation(event)')||nav.includes('permitNavigation'));

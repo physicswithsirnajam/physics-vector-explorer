@@ -62,7 +62,7 @@ async function main(){
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
- assert.ok(catalog.accessNote.includes('2,352 provisional browser practice questions total'));
+ assert.ok(catalog.accessNote.includes('2,364 provisional browser practice questions total'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8]'));

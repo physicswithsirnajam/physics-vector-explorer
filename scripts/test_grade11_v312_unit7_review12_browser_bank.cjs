@@ -77,7 +77,7 @@ async function run(){
  assert.equal(manifest.bankVersion,'v342-core2250-plus-unit7-54-plus-unit8-60-browser-ungraded-total2364');
  assert.equal(catalog.catalogVersion,'pilot-v342-unit8-60-independent-provisional-browser-practice-preserve-50-14-held');
  assert.match(catalog.accessNote,/54 source-matched provisional Unit 7 MCQs/);
- assert.match(catalog.accessNote,/2,352 provisional browser practice questions total/);
+ assert.match(catalog.accessNote,/2,364 provisional browser practice questions total/);
  assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);
  assert.match(builder,/Unit 7 caution:<\/strong> all 54 provisional source-matched MCQs/);
  assert.doesNotMatch(builder,/Unit 7 caution:<\/strong> all 30 provisional/);
