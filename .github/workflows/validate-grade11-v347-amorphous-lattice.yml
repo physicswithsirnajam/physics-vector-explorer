@@ -1,0 +1,44 @@
+name: Grade XI V347 Amorphous + Crystal Lattice Source Crosswalk
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/**"
+      - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
+      - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
+      - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_static.cjs"
+      - "scripts/test_grade11_v344_master_progress_browser.cjs"
+      - ".github/workflows/validate-grade11-v347-amorphous-lattice.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/**"
+      - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
+      - ".github/workflows/validate-grade11-v347-amorphous-lattice.yml"
+permissions:
+  contents: read
+jobs:
+  source-14-and-academic-safety:
+    name: source-14-and-academic-safety
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: No duplicate source IDs or exact-import claims; prior 24 intact
+        run: |
+          node --check scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
+          node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
+          node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
+          node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
+          node scripts/test_grade11_v344_master_progress_static.cjs
+          node scripts/test_grade11_v319_merge_guard.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Read-only dashboard desktop/390/320px review-progress audit
+        run: |
+          node scripts/test_grade11_v344_master_progress_browser.cjs

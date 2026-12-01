@@ -56,3 +56,15 @@ The exact uploaded source was reinspected at higher resolution: guidebook printe
 - No stems, options, scores, official SLO certifications, source-bank MCQs, academic holds, login settings or Firebase state are changed by this metadata-only update.
 
 Next: complete the remaining Unit7 source blocks with page-by-page review, then reconcile the source against the portal's question content and correct keys before designing original copyright-safe gap questions.
+
+## V347 — Amorphous/Glassy Solids and Crystal Lattice source indexing (14 MCQs)
+
+The exact uploaded Unit7 scanned guidebook was examined at printed page **224**, PDF spread **4 left**, at high resolution. Source B04 contains six numbered ordinary questions about amorphous/glassy solids; B05 contains eight numbered ordinary questions about the crystal lattice and unit cell. The guidebook itself, its copyrighted question text, answer alternatives and official-looking answer key are **not** included in this public repository.
+
+- **Fourteen more source slots** are visually indexed. Combining V345 (13), V346 (11), and V347 (14), **38 / 317 preliminary source MCQ positions** have first-pass summaries, 279 remain without visual indexing.
+- V347 identifies **12 conceptually related central Unit7 portal question candidates** and **2 sources without an identical released stem observed**. Across all three batches, **22 conceptual candidate links, zero verified exact guidebook imports**, zero publisher original keys approved and zero qualified human teacher signoffs. Portal question IDs in the authoritative exact-match crosswalk remain blank.
+- **Science cautions:** (i) an amorphous solid is not literally structureless—it may retain short-range order; (ii) glass viscosity/softening does not occur at one universally fixed temperature for every glass composition; (iii) primitive cells and bases should not be confused with a claimed minimum atom count; (iv) lattice points are not universally the direct positions of every atom in every structure.
+- These points are **editorial verification flags**, not amendments to the original source, not a verified answer key and not permission to republish guidebook exercise text. Any original, student-facing MCQ derived later from these ideas must be independently written, fact-checked and reviewed against source permissions.
+- Current central bank remains Unit7 **54**, Unit8 **60**, Grade XI **2,364** provisional browser MCQs. The protected original NBF exercises and alternatives retain their HOLD status; no Firebase or authentication settings change.
+
+Next source block after V347: Unit7 elasticity/stress-and-strain questions (B06, preliminary count 21) and other Unit7 source categories. Continue in grouped page-aware batches, not one source question per pull request.

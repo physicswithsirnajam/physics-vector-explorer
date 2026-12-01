@@ -82,12 +82,18 @@ for(const line of csv){
   assert.equal(Number(row[idx.printed_question_number]),ref.printedQuestionNumber);
  } else {
   status.other++;
-  assert.equal(row[idx.transcription_status],'not-transcribed');
-  assert.equal(row[idx.portal_match_status],'not-audited');
+  // Newer visual-index batches must not change the original V345/V346 evidence.
+  if(row[idx.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(row[idx.portal_match_status]),'Visual indexing is not an exact publisher import');
+   assert.ok(row[idx.review_note].includes('not an exact'),'Source review note must disclose non-exact status');
+  }else{
+   assert.equal(row[idx.transcription_status],'not-transcribed');
+   assert.equal(row[idx.portal_match_status],'not-audited');
+  }
  }
 }
 assert.equal(rows.size,317);assert.deepEqual(status,{v345:13,v346:11,other:293});
 const dashboard=read('quality/master-progress/dashboard.html');
 assert.ok(dashboard.includes('First-pass visual index: ')&&dashboard.includes('conceptual candidates: '));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dashboard));
-console.log('V346 SOURCE QC PASS: 24/317 visual slots indexed, 10 non-identical concept candidates, 293 pending; 0 exact imports, teacher approvals or new central MCQs; original academic HOLDs intact.');
+console.log('V346 SOURCE QC PASS: original V345 13 and V346 11 source rows remain consistent; all later visual indices remain non-certified and no exact imports/teacher approvals are invented.');
