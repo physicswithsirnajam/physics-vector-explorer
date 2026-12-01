@@ -105,14 +105,22 @@ for(const line of lines){
   assert.ok(r[idx.review_note].includes('V348'));
   assert.ok(r[idx.review_note].includes('not an exact publisher import'));
  }else{
+  // Subsequent visual batches must not alter the first 60 V345–V348 source records.
   count.unindexed++;
-  assert.equal(r[idx.transcription_status],'not-transcribed');
-  assert.equal(r[idx.portal_match_status],'not-audited');
+  if(r[idx.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[idx.portal_match_status]),
+    'Later source index may not claim exact publisher import');
+   assert.ok(r[idx.review_note].includes('not an exact'),
+    'Later source evidence must retain no-exact-import disclosure');
+  }else{
+   assert.equal(r[idx.transcription_status],'not-transcribed');
+   assert.equal(r[idx.portal_match_status],'not-audited');
+  }
  }
  count.conceptual+=Number(r[idx.portal_match_status]==='conceptual-candidate');
 }
 assert.equal(seen.size,318);
-assert.deepEqual(count,{previous:38,b06:22,unindexed:258,conceptual:38});
+assert.equal(count.previous,38);assert.equal(count.b06,22);assert.equal(count.unindexed,258);assert.ok(count.conceptual>=38,'Original 38 conceptual candidates remain');
 const official=manifest.provisionalBrowserPracticeAdditions.filter(u=>[7,8].includes(u.unit));
 assert.equal(official.length,2);
 for(const u of official){
@@ -132,4 +140,4 @@ const dashboard=read('quality/master-progress/dashboard.html');
 assert.ok(dashboard.includes('giving 318 source slots across Units 7–8'));
 assert.ok(dashboard.includes('Source count ≠ imported count'));
 assert.ok(!/firebaseConfig|initializeApp\(|addDoc\(|setDoc\(|updateDoc\(/.test(dashboard));
-console.log('V348 SOURCE QC PASS: corrected B06 22 instead of 21; 318 source slots; 60 visual-indexed, 38 non-certified conceptual candidates, 258 awaiting review, zero exact imports/approved science keys; held original items and privacy safeguards preserved.');
+console.log('V348 HISTORICAL QC PASS: the corrected 22-question B06, first 60 source records, 318 stable IDs, academic HOLDS and no-exact-import rules remain intact.');
