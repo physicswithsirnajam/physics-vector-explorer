@@ -43,7 +43,7 @@ assert.ok(original.includes('teacher review required'));
 assert.equal(queue.queueCount,34);
 assert.deepEqual(queue.countByPriority,{P0:22,P1:12});
 assert.equal(queue.issues.length,34);
-assert.ok(['V371','V372'].includes(queue.secondRoundCorrectionPhase.latestBatch),
+assert.ok(['V371','V372','V373'].includes(queue.secondRoundCorrectionPhase.latestBatch),
  'Historical ten teacher drafts remain valid after subsequent independently audited batches');
 assert.ok(queue.secondRoundCorrectionPhase.teacherDraftsPrepared>=10);
 assert.ok(queue.secondRoundCorrectionPhase.highPriorityIssuesStillWithoutIndependentDraft<=12);
