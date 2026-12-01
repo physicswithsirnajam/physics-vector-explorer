@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V350)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V351)
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - "scripts/test_grade11_v348_elasticity22_source_correction_static.cjs"
       - "scripts/test_grade11_v349_u7_remaining29_source_static.cjs"
       - "scripts/test_grade11_v350_u7_seven_scenarios_source_static.cjs"
+      - "scripts/test_grade11_v351_u8_equilibrium8_source_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -19,6 +20,7 @@ on:
       - "scripts/test_grade11_v348_elasticity22_source_correction_static.cjs"
       - "scripts/test_grade11_v349_u7_remaining29_source_static.cjs"
       - "scripts/test_grade11_v350_u7_seven_scenarios_source_static.cjs"
+      - "scripts/test_grade11_v351_u8_equilibrium8_source_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -40,6 +42,8 @@ jobs:
           node scripts/test_grade11_v349_u7_remaining29_source_static.cjs
           node --check scripts/test_grade11_v350_u7_seven_scenarios_source_static.cjs
           node scripts/test_grade11_v350_u7_seven_scenarios_source_static.cjs
+          node --check scripts/test_grade11_v351_u8_equilibrium8_source_static.cjs
+          node scripts/test_grade11_v351_u8_equilibrium8_source_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
