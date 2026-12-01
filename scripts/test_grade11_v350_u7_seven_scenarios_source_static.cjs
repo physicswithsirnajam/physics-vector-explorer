@@ -139,7 +139,7 @@ function csvParse(line){
 const lines=read('quality/master-progress/guidebook-crosswalk-v344.csv').trimEnd().replace(/\r/g,'').split('\n');
 const cols=csvParse(lines.shift()),ix=Object.fromEntries(cols.map((x,i)=>[x,i]));
 assert.equal(cols.length,15);
-const seen=new Set(),state={previous:0,scenario:0,unit8Pending:0,conceptual:0,imported:0};
+const seen=new Set(),state={previous:0,scenario:0,unit8Pending:0,unit8Indexed:0,conceptual:0,imported:0};
 const perGroup=new Map();
 for(const line of lines){
  const r=csvParse(line),id=r[ix.source_id],p=prior.get(id),q=review.get(id);
@@ -165,16 +165,28 @@ for(const line of lines){
   assert.ok(r[ix.review_note].includes('not an exact source import'));
   perGroup.set(q.scenarioId,(perGroup.get(q.scenarioId)||0)+1);
  }else{
-  state.unit8Pending++;
   assert.equal(r[ix.unit],'8','All Unit7 source questions must be visually indexed');
-  assert.equal(r[ix.transcription_status],'not-transcribed');
-  assert.equal(r[ix.portal_match_status],'not-audited');
+  if(r[ix.transcription_status]==='visual-indexed'){
+   state.unit8Indexed++;
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(r[ix.portal_match_status]),
+    'Future indexed Unit8 source row is not an exact publisher import');
+   assert.ok(r[ix.review_note].includes('not an exact source import'),
+    'Indexed Unit8 rows must retain distinct source/portal identity');
+  }else{
+   state.unit8Pending++;
+   assert.equal(r[ix.transcription_status],'not-transcribed');
+   assert.equal(r[ix.portal_match_status],'not-audited');
+  }
  }
  state.conceptual+=Number(r[ix.portal_match_status]==='conceptual-candidate');
  state.imported+=Number(r[ix.portal_match_status]==='verified-exact');
 }
 assert.equal(seen.size,318);
-assert.deepEqual(state,{previous:89,scenario:28,unit8Pending:201,conceptual:80,imported:0});
+assert.equal(state.previous,89);
+assert.equal(state.scenario,28);
+assert.equal(state.unit8Pending+state.unit8Indexed,201);
+assert.ok(state.conceptual>=80,'Historical 80 Unit7 tentative conceptual matches remain');
+assert.equal(state.imported,0,'No unverified publisher imports permitted');
 assert.equal(perGroup.size,7);
 for(const [k,n] of perGroup)assert.equal(n,4,'Truncated source scenario '+k);
 const dashboard=read('quality/master-progress/dashboard.html');
