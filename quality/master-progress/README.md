@@ -44,3 +44,15 @@ On 1 December 2026, the first 13 visible MCQ positions on Unit 7 guidebook print
 - Existing teacher HOLD counts, provisional ungraded flags, and the Grade XI 2,364-MCQ central inventory remain unchanged by this metadata-only PR.
 
 The dashboard now shows both the **first-pass source indexing count** and the number of conceptual candidates without increasing the count of exact imports. New inspections should extend the crosswalk in small batches with an evidence file and re-run source, scientific and browser quality gates. The next blocks are Unit7 B03 (polycrystalline solids, printed pp.223–224) and the remaining Unit7 guidebook categories. Unit8 guidebook printed pp.267 and 274 require high-resolution rescan before count certification.
+
+## V346 — the next 11 Unit 7 guidebook positions (Polycrystalline Solids)
+
+The exact uploaded source was reinspected at higher resolution: guidebook printed page 223, PDF scan spread 3 **right**, MCQs 1–5; and printed page 224, scan spread 4 **left**, MCQs 6–11. These 11 visible positions belong to source block B03 under the guidebook's original "Polycrystalline Solids" heading. The block itself ranges across polymers, amorphous order, polycrystalline isotropy and grain-boundary corrosion; source labeling has not been silently normalized.
+
+- V346 indexed **11 additional positions** (total Unit7 first-pass coverage now **24 of 116**, combined guidebook coverage **24 of 317**). The other **293** source records remain unreviewed.
+- **Five** V346 items have conceptual candidate IDs already present in the 54 published Unit7 source records; **six** have no identical published stem observed. Across V345+V346, there are **ten conceptual candidates** and **fourteen without identical observed stems**; zero verified exact imports.
+- Question B03-1 classification is potentially ambiguous; B03-5 relative specific gravity and B03-10 corrosion/grain-boundary generalization may require nuanced science checking; B03-7 natural-rubber chemical-formula choices need a clearer scan to certify notation.
+- Every portal ID is intentionally blank in the exact-import crosswalk. Candidate portal IDs appear only in `v346-u7-polycrystalline-11-firstpass.json`; they do not prove duplicate questions, identical solutions, academic approval or authorization to republish the protected source.
+- No stems, options, scores, official SLO certifications, source-bank MCQs, academic holds, login settings or Firebase state are changed by this metadata-only update.
+
+Next: complete the remaining Unit7 source blocks with page-by-page review, then reconcile the source against the portal's question content and correct keys before designing original copyright-safe gap questions.

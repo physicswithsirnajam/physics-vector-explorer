@@ -50,6 +50,20 @@ for(const file of [
 assert.equal(portalIds.size,54);
 const reviewMap=new Map(memo.reviews.map(x=>[x.sourceId,x]));
 assert.equal(reviewMap.size,13,'No duplicate review IDs');
+function parseQuotedCSV(line){
+ const row=[];let value='',quoted=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(ch==='"'){
+   if(quoted&&line[i+1]==='"'){value+='"';i++;}
+   else quoted=!quoted;
+  }else if(ch===','&&!quoted){row.push(value);value='';}
+  else value+=ch;
+ }
+ row.push(value);
+ assert.equal(quoted,false,'Unclosed CSV quoted field');
+ return row;
+}
 const reviewed=new Set();let total=0,indexed=0,conceptual=0,notExact=0;
 for(const line of columns){
  const id=line.slice(0,line.indexOf(','));
@@ -58,7 +72,7 @@ for(const line of columns){
  // all other legacy rows may contain CSV-escaped content.
  const item=reviewMap.get(id);
  if(item){
-  const row=raw.split(',');
+  const row=parseQuotedCSV(raw);
   assert.equal(row.length,15,'First-pass row unexpectedly requires advanced CSV quoting: '+id);
   assert.equal(row[position.unit],'7');assert.equal(row[position.grade],'11');
   assert.equal(row[position.printed_pages],'223');assert.equal(row[position.scan_spread],'3R');
@@ -81,9 +95,18 @@ for(const line of columns){
   if(item.candidatePortalIds.length)conceptual++;else notExact++;
   reviewed.add(id);indexed++;
  }else{
-  // All other source slots are still deliberately unreviewed.
-  assert.ok(line.includes(',not-transcribed,not-audited,'),
-   'An unlisted source record claims a review or import: '+id);
+  // Later versioned first-pass batches may be indexed; the original V345 13 must remain unchanged.
+  const other=parseQuotedCSV(line);
+  assert.equal(other.length,15);
+  assert.equal(other[position.portal_question_id],'','No later source may claim exact imported identity without a certified workflow');
+  assert.equal(other[position.answer_qc_status],'not-reviewed');
+  assert.equal(other[position.teacher_signoff_status],'not-signed');
+  if(other[position.transcription_status]==='visual-indexed'){
+   assert.ok(['conceptual-candidate','no-identical-stem-observed'].includes(other[position.portal_match_status]),'Only non-certified source indexing may follow V345');
+  }else{
+   assert.equal(other[position.transcription_status],'not-transcribed');
+   assert.equal(other[position.portal_match_status],'not-audited');
+  }
  }
  total++;
 }

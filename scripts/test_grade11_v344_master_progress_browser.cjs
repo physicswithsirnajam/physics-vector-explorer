@@ -45,10 +45,12 @@ const server=http.createServer((req,res)=>{
     const u8=await page.locator('#unitsBody tr').nth(7).innerText();
     assert.match(u8,new RegExp(grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount+' published'));
     assert.equal(await page.locator('#auditCards .audit').count(),2);
-    const evidence=JSON.parse(fs.readFileSync(path.join(root,'quality/master-progress/v345-u7-p223-firstpass-13.json'),'utf8'));
+    const sourceCrosswalk=fs.readFileSync(path.join(root,'quality/master-progress/guidebook-crosswalk-v344.csv'),'utf8').trimEnd().split('\n').slice(1);
+    const u7Indexed=sourceCrosswalk.filter(line=>line.startsWith('XI-GB-U07-')&&line.includes(',visual-indexed,')).length;
+    const u7Conceptual=sourceCrosswalk.filter(line=>line.startsWith('XI-GB-U07-')&&line.includes(',conceptual-candidate,')).length;
     const u7Audit=await page.locator('#auditCards .audit').first().innerText();
-    assert.ok(u7Audit.includes('First-pass visual index: '+evidence.count.reviewed+' of 116'),'U7 source indexing progress not displayed');
-    assert.ok(u7Audit.includes('conceptual candidates: '+evidence.count.conceptualCandidates),'Conceptual candidates not reported');
+    assert.ok(u7Audit.includes('First-pass visual index: '+u7Indexed+' of 116'),'U7 source indexing progress not displayed');
+    assert.ok(u7Audit.includes('conceptual candidates: '+u7Conceptual),'Conceptual candidates not reported');
     assert.ok(u7Audit.includes('No candidate is an exact imported match.'),'Potential candidates must not masquerade as exact publisher imports');
     await page.locator('#grade').selectOption('9');
     assert.equal(await page.locator('#unitsBody tr').count(),9);
