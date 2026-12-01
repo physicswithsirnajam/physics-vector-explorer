@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Physics with Sir Najam — Grade XI source crosswalk (preliminary, not a certification)",
   "evidenceStatus": "preliminary-visual-tally-partially-rescanned-needs-independent-verification",
-  "originNote": "Source block inventory comes from the user's uploaded scanned Grade XI guidebook Unit 7 and Unit 8 PDFs. Counts concern visible question stems, not answer-key slots. Printed numbering can restart in topic sections. This is not a statement of exact imported portal questions. Source PDF SHA-256 fingerprints are included solely for future source-version rechecks; neither PDF nor its publisher-owned question text is included in this public repository. V348 source correction: Unit7 B06 was preliminarily counted as 21 but includes 22 visible numbered ordinary MCQs (the final two on printed p232). Current combined Unit7+8 source-slot count is 318, not the historical V344 317; no question was added to the released central bank.",
+  "originNote": "Source block inventory comes from the user's uploaded scanned Grade XI guidebook Unit 7 and Unit 8 PDFs. Counts concern visible question stems, not answer-key slots. Printed numbering can restart in topic sections. This is not a statement of exact imported portal questions. Source PDF SHA-256 fingerprints are included solely for future source-version rechecks; neither PDF nor its publisher-owned question text is included in this public repository. V348 source correction: Unit7 B06 was preliminarily counted as 21 but includes 22 visible numbered ordinary MCQs (the final two on printed p232). Current combined Unit7+8 source-slot count is 318, not the historical V344 317; no question was added to the released central bank. V349 locator correction: Unit7 B09 guidebook end-exercise 10-MCQ block is printed p241 (PDF13R), not historical p242; source count unchanged at Unit7 117 and Unit7+8 318.",
   "studentReleasePolicy": "no-publisher-question-import-without-authorization-and-scientific-human-QC",
   "units": [
     {
@@ -85,10 +85,11 @@
         {
           "id": "B09",
           "topic": "End-of-unit textbook MCQs",
-          "printedPages": "242",
+          "printedPages": "241",
           "scanSpread": "13R",
           "kind": "end-of-unit",
-          "visibleCount": 10
+          "visibleCount": 10,
+          "reviewNote": "V349 direct scan recheck: the guidebook TEXT BOOK EXERCISE MCQs 1–10 are on printed page 241 (PDF spread 13 right), not the historical preliminary page 242. Distinct from original NBF end-exercise MCQs on academic HOLD."
         }
       ],
       "scenarioSets": [
