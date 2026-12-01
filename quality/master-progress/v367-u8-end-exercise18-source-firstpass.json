@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V367-U08-B18-18",
+  "reviewDate": "2026-12-01",
+  "scope": "18 ordinary guidebook 'TEXT BOOK EXERCISE' MCQs numbered 1–18 on printed p297 / original scanned PDF page23 right, with source answer and teacher explanation pages printed pp298–299 / scanned PDF24 left and right.",
+  "sourceEvidencePolicy": "Original source visual indexing and science-risk triage only: independent topic summaries, original non-verbatim cautions, provenance, numerical checks and provisional topic matches. No reproduction of publisher source stems, distractors, answer tables, diagrams or explanations in public student practice.",
+  "basis": "Original image-backed 29-spread Unit 8 guidebook personally inspected at 3–3.5x resolution with source SHA256 confirmed. Printed source question page297 and printed answer/explanation pages298–299 checked against physics, then topic level compared to existing 60 independent provisional Unit8 MCQs. Publisher answer letters remain unapproved.",
+  "scan": {
+    "file": "unit 8 (guide book) 11 physics(1).pdf",
+    "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+    "printedPage": 297,
+    "pdfPage": 23,
+    "side": "right",
+    "keyExplanationPrintedPages": [
+      298,
+      299
+    ],
+    "keyExplanationPdfPage": 24
+  },
+  "sourcePrintedNumberSequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "scienceCautions": [
+    "B18 Q1 ideal gas approximation at low density/pressure and higher temperature is generally valid when gas intermolecular interaction effects can be neglected.",
+    "B18 Q2 insulated milk shaken vigorously gains internal energy by mechanical work dissipation. Adiabatic Q≈0 may be a good heat-transfer boundary approximation, but work input—not an 'adiabatic process' itself—is the reason temperature increases.",
+    "B18 Q3 severe biological-model error: fasting metabolism in an open, dissipative living organism includes mass and heat exchanges, so without an explicit defined system and heat-transfer assumptions it is not necessarily an adiabatic thermodynamic process. The printed source explanation is not a valid general law.",
+    "B18 Q4 rigid vessel has no pressure–volume boundary work; ΔU=Q if the gas system is closed and other work/energy transfers are absent.",
+    "B18 Q5 P=6×10^5 Pa and V changes 5→20 m³, so quasistatic constant-pressure expansion W_by=+9×10^6 J. Negative work would correspond to work ON gas.",
+    "B18 Q6 sublimation generally raises entropy of a substance relative to its solid phase. Distinguish idealized phase transition from the entire universe entropy change.",
+    "B18 Q7 Carnot engine between T_h=600 K and T_c=300 K has η=0.5; W=800 J per cycle requires Q_h=1600 J per cycle.",
+    "B18 Q8 requires correct hot-versus-cold reservoir assignment in both temperature pairs. For 200°C/0°C η1≈0.4227 and for 0°C/−200°C η2≈0.7322. Ratio η1/η2≈0.5773; the second case does not have a 200°C hot source.",
+    "B18 Q9 'maximum work' cannot be uniquely selected among process labels without a shared initial state, final volume, work sign convention, and allowed paths. The source explanation adds an unstated P–V comparison with isobaric expansion above isothermal and adiabatic curves.",
+    "B18 Q10 missing required hot-reservoir temperature: the printed COP=5 refrigerator question omits numeric room temperature, but its solution silently adopts 300 K to obtain 250 K. COP_c=5 implies T_c=5 T_h/6 only for ideal reversible refrigeration.",
+    "B18 Q11 no universal doubling factor: when the Carnot hot reservoir temperature doubles and cold reservoir stays fixed, η_after/η_before=(1−(T_c/2T_h))/(1−(T_c/T_h)), dependent on initial ratio. Publisher explanation invents T_h=200 K and T_c=100 K not in the question to get 1.5.",
+    "B18 Q12 thermodynamics is not restricted to systems of constant mass: open systems exchange matter and energy, closed systems exchange energy but not matter, and isolated systems exchange neither. The listed alternatives do not define the branch of physics; original textbook/explanation key is scientifically inadequate.",
+    "B18 Q13 thermal equilibrium excludes different body temperatures, but does not imply identical velocities, pressures or a ban on mechanical collisions.",
+    "B18 Q14 pictured P–V isotherm has zero ΔU only when the working fluid is a fixed amount of ideal gas; T constant need not yield ΔU zero for every real substance.",
+    "B18 Q15 path-independent internal-energy changes are analogous to gravitational potential energy but also kinetic energy changes between specified mechanical endpoint states. More than one mechanical energy option may be defensible; source needs a uniquely distinguishing stem/distractors.",
+    "B18 Q16 k_B=R/N_A with SI units J K^−1; independent arithmetic gives ~1.3806×10^−23 J/K.",
+    "B18 Q17 hollow and solid spheres expand equally in outer diameter for equal initial sizes, same isotropic material and same uniform temperature change; cavity expands as if filled with same material. Source assumptions should be stated.",
+    "B18 Q18 heating expansion differs by material, thermal state and expansion coefficient. Mass of a closed heated sample is not created by heating; density can be affected in material-specific ways.",
+    "Original printed key/explanation pages298–299 have not been per-option approved by a qualified teacher; no exact guidebook imports, protected NBF end-of-unit items, official per-question FBISE summative/cognitive certification or new school-scored/grade-saving release is authorized."
+  ],
+  "physicsPreflight": {
+    "q05": {
+      "pressurePa": 600000,
+      "initialVolumeM3": 5,
+      "finalVolumeM3": 20,
+      "workByJ": 9000000,
+      "assumesQuasistaticConstantPressure": true
+    },
+    "q07": {
+      "hotK": 600,
+      "coldK": 300,
+      "workPerCycleJ": 800,
+      "efficiency": 0.5,
+      "heatInputPerCycleJ": 1600
+    },
+    "q08": {
+      "firstHotK": 473.15,
+      "firstColdK": 273.15,
+      "secondHotK": 273.15,
+      "secondColdK": 73.15,
+      "firstEfficiency": 0.422698932685195,
+      "secondEfficiency": 0.7321984257733846,
+      "firstOverSecond": 0.577301067314805,
+      "printedNearestOption": 0.577
+    },
+    "q10": {
+      "coolingCOP": 5,
+      "hotReservoirTemperatureGivenInStem": false,
+      "hotReservoirTemperatureAssumedBySourceSolutionK": 300,
+      "conditionalColdReservoirK": 250,
+      "formula": "T_c=5*T_h/6",
+      "numericalAnswerWithoutThDeterminate": false
+    },
+    "q11": {
+      "hotTempDoubled": true,
+      "coldTempHeldFixedAssumption": true,
+      "sourceInventedHotK": 200,
+      "sourceInventedColdK": 100,
+      "sourceClaimedFactor": 1.5,
+      "temperatureRatioDependency": true,
+      "universalFactor": false
+    },
+    "q12": {
+      "openThermodynamicSystemsExist": true,
+      "massConservationWithinArbitraryOpenControlVolumeNotRequired": true,
+      "printedOptionsSufficientToDefineThermodynamics": false
+    },
+    "q14": {
+      "isothermalIdealGasDeltaUJ": 0,
+      "realGasSameTDoesNotEnsureDeltaUZero": true
+    },
+    "q15": {
+      "internalEnergyChangePathIndependent": true,
+      "gravitationalPotentialEnergyChangePathIndependent": true,
+      "kineticEnergyChangeBetweenMechanicalStatesPathIndependent": true,
+      "sourceNeedsSingleBestAnswerRewrite": true
+    },
+    "q16": {
+      "gasConstantJPerMolK": 8.314,
+      "avogadroPerMol": 6.022e+23,
+      "boltzmannJPerK": 1.3806044503487214e-23
+    }
+  },
+  "count": {
+    "reviewed": 18,
+    "conceptualCandidates": 13,
+    "noIdenticalStemObserved": 5,
+    "exactImportedMatches": 0,
+    "sourceAnswerKeysVerified": 0,
+    "humanApproved": 0
+  },
+  "reviews": [
+    {
+      "sourceId": "XI-GB-U08-B18-Q001",
+      "blockId": "B18",
+      "sourceSlotNumber": 1,
+      "printedQuestionNumber": 1,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Real gases more closely approximate ideal gas behavior at low density or low pressure and sufficiently high temperature",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V337-SET4-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q1 low-density choice is conceptually valid for a dilute gas but the limiting behavior requires weak intermolecular interaction effects; original source option/key not certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q002",
+      "blockId": "B18",
+      "sourceSlotNumber": 2,
+      "printedQuestionNumber": 2,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Vigorous agitation of liquid in an insulated flask can warm it due to dissipative mechanical work, not heat transfer from the environment",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC07"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q2 calls the process adiabatic. This may approximate negligible Q across well-insulated boundary; actual temperature rise is caused by work input and viscous dissipation. Do not equate adiabatic directly with an internal-energy increase absent work."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q003",
+      "blockId": "B18",
+      "sourceSlotNumber": 3,
+      "printedQuestionNumber": 3,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Metabolic energy conversion in fasting humans cannot universally be modeled as an adiabatic simple closed system",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q3 calls fasting metabolism adiabatic, but a person exchanges heat, mass, work and matter with surroundings; no heat-transfer conditions or time scale are provided. Compulsory invalid blanket classification, no equivalent released public stem."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q004",
+      "blockId": "B18",
+      "sourceSlotNumber": 4,
+      "printedQuestionNumber": 4,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Fixed-volume gas in a rigid closed vessel receiving heat Q has ΔU=Q only if no other work or mass-energy transfer occurs",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC05"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q4 rigid vessel implies zero pressure-volume boundary work. General first law includes any shaft/electrical work; qualify closed simple system for unique ΔU=Q."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q005",
+      "blockId": "B18",
+      "sourceSlotNumber": 5,
+      "printedQuestionNumber": 5,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "For quasistatic constant-pressure expansion, boundary work is pressure multiplied by volume change",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC02"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q5: P=6×10^5 Pa and volume increases from 5 to 20 m³. Work BY gas W=PΔV=9×10^6 J. Signs and units verified, not publisher key certified."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q006",
+      "blockId": "B18",
+      "sourceSlotNumber": 6,
+      "printedQuestionNumber": 6,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Sublimation of a solid to gas ordinarily increases material entropy under equilibrium transition conditions",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q6 sublimation entropy increase contrasted with freezing, condensation and crystallization. Direction is generally correct for phase-change comparisons, but exact quantitative behavior is material-dependent."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q007",
+      "blockId": "B18",
+      "sourceSlotNumber": 7,
+      "printedQuestionNumber": 7,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Heat input to a reversible Carnot engine operating between 600 K and 300 K must be 1600 J when useful work is 800 J",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC09"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q7 η=1−300/600=0.5, Q_h=W/η=800/0.5=1600 J per cycle. Confirm absolute temperatures and efficiency definition."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q008",
+      "blockId": "B18",
+      "sourceSlotNumber": 8,
+      "printedQuestionNumber": 8,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Ratio of Carnot efficiencies for reservoirs 200°C/0°C and 0°C/−200°C is approximately 0.577",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q8 should specify which reservoir is hotter in each pair. η1=1−273.15/473.15≈0.4227, η2=1−73.15/273.15≈0.7322, η1/η2≈0.5773. This is not an inverted negative-temperature efficiency."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q009",
+      "blockId": "B18",
+      "sourceSlotNumber": 9,
+      "printedQuestionNumber": 9,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "The process delivering maximum gas boundary work cannot be identified without specified initial/final states and allowed process paths",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory source Q9 condition hold: the printed explanation assumes equal initial pressure/volume and a common expanded final volume, then isobaric produces more work than isothermal or reversible adiabatic for ideal gas. The isolated stem 'maximum work' does not give such comparison constraints."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q010",
+      "blockId": "B18",
+      "sourceSlotNumber": 10,
+      "printedQuestionNumber": 10,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "A refrigerator with cooling COP 5 can have a cold side of 250 K only if its hot-side reservoir is 300 K and it operates reversibly",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V326-GUIDE-SC12"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory Q10 missing-datum flaw: original stem says room temperature but supplies no numerical hot-side temperature; printed worked answer silently sets T_h=300 K. Ideal COP_c=T_c/(T_h−T_c)=5 implies T_c=5 T_h/6; do not certify 250 K without explicit 300 K."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q011",
+      "blockId": "B18",
+      "sourceSlotNumber": 11,
+      "printedQuestionNumber": 11,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Doubling a Carnot engine hot-reservoir absolute temperature does not yield a universal fixed multiple of its efficiency",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V324-SC22"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory source Q11 underdetermination: with r=T_c/T_h, η_before=1−r and η_after=1−r/2, so ratio=(1−r/2)/(1−r) varies with r. Printed explanation inserts T_h=200 K and T_c=100 K not in the stem to justify factor 1.5."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q012",
+      "blockId": "B18",
+      "sourceSlotNumber": 12,
+      "printedQuestionNumber": 12,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Thermodynamics concerns heat, work, energy and equilibrium, and may describe open, closed or isolated systems",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory Q12 no-valid-definition problem: offered options describe excluding heat, mass or dissipation; an open thermodynamic system can exchange matter, a closed system can exchange heat/work, and an isolated system exchanges neither. The guidebook explanation falsely treats constant system mass as universal. No identical independent public stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q013",
+      "blockId": "B18",
+      "sourceSlotNumber": 13,
+      "printedQuestionNumber": 13,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Two bodies in mutual thermal equilibrium have the same thermodynamic temperature even if other mechanical properties differ",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V322-SC01"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q13 has the unique thermal-equilibrium implication that temperatures cannot differ; they may move, collide or have different pressures while thermalized."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q014",
+      "blockId": "B18",
+      "sourceSlotNumber": 14,
+      "printedQuestionNumber": 14,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "An isothermal ideal-gas path has zero change of internal energy because ideal gas U is a function of temperature alone",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC06"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q14 uses a P–V graph labeled constant T. ΔU=0 follows for a fixed amount of ideal gas; for a nonideal gas isothermal ΔU need not vanish. Original diagram and choices remain withheld."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q015",
+      "blockId": "B18",
+      "sourceSlotNumber": 15,
+      "printedQuestionNumber": 15,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Changes in internal energy and gravitational potential energy are path independent, as are changes in kinetic energy between fixed mechanical endpoint states",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC08"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Compulsory single-best-answer ambiguity Q15: printed explanation prefers gravitational potential energy but kinetic energy is also a state-dependent mechanical quantity. A stem contrasting internal-energy state change against path-dependent heat/work needs stronger distractors."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q016",
+      "blockId": "B18",
+      "sourceSlotNumber": 16,
+      "printedQuestionNumber": 16,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Boltzmann constant k_B equals the universal gas constant divided by Avogadro's constant",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "conceptual-candidate",
+      "candidatePortalIds": [
+        "XI-U08-V332-GUIDE-SC10"
+      ],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q16: k_B=R/N_A≈8.314/(6.022×10^23)=1.3806×10^−23 J/K. Clarify N_A units mol^−1 and R units J mol^−1 K^−1."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q017",
+      "blockId": "B18",
+      "sourceSlotNumber": 17,
+      "printedQuestionNumber": 17,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Hollow and solid spheres of the same isotropic material and equal external size expand equally in external radius for the same uniform temperature increase",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q17 assumes same initial temperature, equal starting outer radius, same material and uniform final temperature. The hollow cavity also expands; shape alone does not change linear expansion coefficient. No identical released public stem observed."
+    },
+    {
+      "sourceId": "XI-GB-U08-B18-Q018",
+      "blockId": "B18",
+      "sourceSlotNumber": 18,
+      "printedQuestionNumber": 18,
+      "sourceCategory": "end-of-unit",
+      "scan": {
+        "file": "unit 8 (guide book) 11 physics(1).pdf",
+        "fileSha256": "343d17c7e6a6ec5991bc786fb6276c3df6e95bf2d27e8cf887cd9540682709e3",
+        "pdfPage": 23,
+        "printedPage": 297,
+        "side": "right"
+      },
+      "topicSummary": "Linear and volumetric thermal expansion coefficients vary among different materials and temperatures",
+      "firstPassSourceStatus": "visual-indexed",
+      "firstPassPortalStatus": "no-identical-stem-observed",
+      "candidatePortalIds": [],
+      "exactImportedMatchConfirmed": false,
+      "answerKeyScientificallyVerified": false,
+      "humanTeacherSignoff": false,
+      "reviewNote": "Printed Q18 varying expansion rates among materials is correct. Mass and weight do not increase solely from heating a fixed sample; most materials decrease density on warming but exceptions exist. No identical independent public stem observed."
+    }
+  ]
+}
