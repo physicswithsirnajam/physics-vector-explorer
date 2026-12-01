@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V373-U08-ALL12-P1-INDEPENDENT-DRAFTS",
+  "date": "2026-12-01",
+  "purpose": "Teacher-only original independent corrections for twelve P1 assumption and editorial source issues; all 34 high-risk and editorial source issues now have an independently worded draft proposal, NOT a qualified teacher approval or student release.",
+  "inputReviewQueuePath": "quality/master-progress/v370-u8-teacher-science-priority-queue.json",
+  "priorP0DraftPaths": [
+    "quality/master-progress/v371-u8-p0-first10-independent-correction-drafts.json",
+    "quality/master-progress/v372-u8-p0-final12-independent-correction-drafts.json"
+  ],
+  "sourceBankType": "teacher-only-independent-corrections",
+  "sourceIssuePriority": "P1",
+  "draftCount": 12,
+  "cumulativeP0DraftCount": 22,
+  "cumulativeP1DraftCount": 12,
+  "allSourceIssueDraftCount": 34,
+  "remainingSourceIssueUndraftedCount": 0,
+  "firstPassSourceIndexedTotal": 318,
+  "sourceKeyHumanSignoffCount": 0,
+  "independentDraftQualifiedTeacherSignoffCount": 0,
+  "officialFbiseItemSummativeMappingCertifiedCount": 0,
+  "studentPublicMcqAdditionCount": 0,
+  "existingGrade11PublicProvisionalMcqCount": 2364,
+  "existingUnit8PublicProvisionalMcqCount": 60,
+  "requirementsBeforeRelease": [
+    "Qualified Physics teacher must verify each independent stem, scientific model, all four options, one-best-answer validity, computations and written solution.",
+    "Record current official FBISE Grade XI summative theory SLO IDs and cognitive level; do not certify formative or PBA-only outcomes as summative theory.",
+    "Do not copy any original guidebook question, publisher option arrays, diagram or answer table into public bank; any rights clearance must be explicitly reviewed.",
+    "Any independently approved question needs a new permanent student ID and separate future PR with scientific and grading checks.",
+    "Keep school-scored use, cloud result saving and class/account publishing locked until qualified item-level approval."
+  ],
+  "corrections": [
+    {
+      "correctionId": "XI-U08-V373-DRAFT-01",
+      "sourceIssueId": "XI-U08-QC-023",
+      "sourceId": "XI-GB-U08-B13-Q003",
+      "sourceOriginalPrintedPage": "281",
+      "sourceOriginalScan": "15R",
+      "originalIssueType": "editorial",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Recognizing an irreversible gas expansion",
+      "originalSourceProblem": "Malformed printed terminology and broad all-of-these alternatives make irreversibility identification unreliable.",
+      "independentCorrectionRationale": "Original malformed terminology and an indiscriminate all-of-these key were replaced with four clearly qualified processes and a unique irreversible case.",
+      "question": {
+        "stem": "Which of these idealized gas processes is necessarily irreversible under the conditions described?",
+        "options": [
+          {
+            "label": "A",
+            "text": "A quasistatic isothermal expansion exchanging heat reversibly with a reservoir"
+          },
+          {
+            "label": "B",
+            "text": "A frictionless reversible adiabatic expansion"
+          },
+          {
+            "label": "C",
+            "text": "An unrestrained free expansion into an evacuated part of an insulated rigid vessel"
+          },
+          {
+            "label": "D",
+            "text": "An infinitesimally slow reversible isothermal compression"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "An unrestrained free expansion into vacuum cannot be exactly reversed without compensating changes to the surroundings. The separately specified reversible processes have no entropy generation. Merely calling a process rapid is not a complete scientific test of all possible processes.",
+      "deterministicPhysicsPreflight": null,
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-02",
+      "sourceIssueId": "XI-U08-QC-024",
+      "sourceId": "XI-GB-U08-B13-Q004",
+      "sourceOriginalPrintedPage": "281",
+      "sourceOriginalScan": "15R",
+      "originalIssueType": "wrong-condition",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Complete-system test of thermodynamic reversibility",
+      "originalSourceProblem": "System alone returning to initial conditions is cyclic but insufficient for thermodynamic reversibility.",
+      "independentCorrectionRationale": "The original equated recovery of the system with reversibility, ignoring the required absence of residual environmental change.",
+      "question": {
+        "stem": "A device completes a process and its working gas returns to its original equilibrium state, but the surroundings retain a permanent change. Which statement is correct?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The process is necessarily reversible because the gas state is restored"
+          },
+          {
+            "label": "B",
+            "text": "The process is reversible whenever it is very slow"
+          },
+          {
+            "label": "C",
+            "text": "The process is not thermodynamically reversible unless both system and surroundings can be restored with no net change"
+          },
+          {
+            "label": "D",
+            "text": "Every process with a cyclic working substance produces zero entropy"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "Returning the working substance to its original state is sufficient for a cycle in that substance, not for complete reversibility. An ideal reversible process can be undone so that both the system and its surroundings are restored without residual changes. In a dissipative cycle the working substance can return while the surroundings retain changes.",
+      "deterministicPhysicsPreflight": {
+        "systemRestored": true,
+        "surroundingsRestored": false,
+        "thermodynamicallyReversible": false
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-03",
+      "sourceIssueId": "XI-U08-QC-025",
+      "sourceId": "XI-GB-U08-B14-Q001",
+      "sourceOriginalPrintedPage": "283",
+      "sourceOriginalScan": "16R",
+      "originalIssueType": "editorial",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Clausius statement of the Second Law",
+      "originalSourceProblem": "Source Second Law stem is a fragment about heat-to-work conversion paired with heat-flow-direction key.",
+      "independentCorrectionRationale": "The source's incomplete heat-engine language has been replaced by one explicitly stated Clausius prohibition, avoiding conflict with the Kelvin–Planck wording.",
+      "question": {
+        "stem": "Which statement expresses the Clausius form of the Second Law of thermodynamics for a cyclic device?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Heat can never be transferred from cold to hot, even when work is supplied"
+          },
+          {
+            "label": "B",
+            "text": "Heat cannot spontaneously pass from a colder body to a hotter body as the sole net effect"
+          },
+          {
+            "label": "C",
+            "text": "Energy is created whenever heat moves between bodies"
+          },
+          {
+            "label": "D",
+            "text": "A refrigerator transfers heat from hot to cold without external work"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "The Clausius statement forbids a cyclic device whose sole net effect is heat transfer from cold to hot without compensating changes such as work input. Work-powered refrigerators may legitimately move heat from cold to hot; the Second Law does not ban those devices.",
+      "deterministicPhysicsPreflight": {
+        "clausiusSoleEffectColdToHotForbidden": true,
+        "workDrivenRefrigerationAllowed": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-04",
+      "sourceIssueId": "XI-U08-QC-026",
+      "sourceId": "XI-GB-U08-B15-Q018",
+      "sourceOriginalPrintedPage": "287",
+      "sourceOriginalScan": "18R",
+      "originalIssueType": "missing-domain",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Carnot efficiency when both positive reservoir temperatures decrease",
+      "originalSourceProblem": "Reducing both reservoir temperatures by 100 K gives increased η only if cold reservoir remains positive.",
+      "independentCorrectionRationale": "The publisher's unqualified simultaneous temperature decrease omitted the positivity constraint; this independent draft explicitly uses positive kelvin temperatures and valid final reservoirs.",
+      "question": {
+        "stem": "An ideal reversible Carnot engine initially operates between a 600 K hot reservoir and a 350 K cold reservoir. Both temperatures are then reduced by 100 K, with the new hot temperature still greater than the cold temperature. How does maximum efficiency change?",
+        "options": [
+          {
+            "label": "A",
+            "text": "From 41.7% to 33.3%"
+          },
+          {
+            "label": "B",
+            "text": "From 41.7% to 50.0%"
+          },
+          {
+            "label": "C",
+            "text": "It stays 41.7%"
+          },
+          {
+            "label": "D",
+            "text": "It reaches exactly 100%"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Initially η_1=1−350/600=5/12≈41.7%. The new reservoirs are 500 K and 250 K, so η_2=1−250/500=50%. Efficiency rises by about 8.33 percentage points. Both cold temperatures are positive, so the Carnot formula remains within its valid domain.",
+      "deterministicPhysicsPreflight": {
+        "hotInitialK": 600,
+        "coldInitialK": 350,
+        "temperatureDecreaseK": 100,
+        "hotFinalK": 500,
+        "coldFinalK": 250,
+        "initialEfficiency": 0.41666666666666663,
+        "finalEfficiency": 0.5
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-027",
+      "sourceId": "XI-GB-U08-S06-Q03",
+      "sourceOriginalPrintedPage": "277",
+      "sourceOriginalScan": "13R",
+      "originalIssueType": "scenario-mismatch",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Separate moving-piston First Law process",
+      "originalSourceProblem": "Original rigid cooker is changed to a separate isobaric expansion process without explicitly identifying the new system.",
+      "independentCorrectionRationale": "The source switched from a rigid fixed-volume cooker to an isobaric expansion without identifying a different system; the independent problem states a movable-piston closed apparatus.",
+      "question": {
+        "stem": "A new, separate closed gas sample is held in a frictionless movable-piston cylinder. It receives a net 700 J of heat and does 200 J of expansion work on the surroundings. No other work or energy transfer occurs. What is its change in internal energy?",
+        "options": [
+          {
+            "label": "A",
+            "text": "+900 J"
+          },
+          {
+            "label": "B",
+            "text": "+700 J"
+          },
+          {
+            "label": "C",
+            "text": "+500 J"
+          },
+          {
+            "label": "D",
+            "text": "−500 J"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "With positive heat into the gas and positive boundary work by the gas, the First Law gives ΔU=Q_net−W_by=700−200=+500 J. The moving boundary permits expansion; this is a separate apparatus rather than the original rigid pressure cooker.",
+      "deterministicPhysicsPreflight": {
+        "netHeatJ": 700,
+        "workByJ": 200,
+        "deltaInternalEnergyJ": 500,
+        "closedSystem": true,
+        "movingBoundary": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-06",
+      "sourceIssueId": "XI-U08-QC-028",
+      "sourceId": "XI-GB-U08-S01-Q03",
+      "sourceOriginalPrintedPage": "260",
+      "sourceOriginalScan": "5L",
+      "originalIssueType": "context-conflict",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Thermal molecular kinetic energy with a consistent ambient temperature",
+      "originalSourceProblem": "Shared thermos ambient air is 35°C but one subquestion treats gas outside as 27°C without explanation.",
+      "independentCorrectionRationale": "The original shared scenario specified 35°C outdoors but a linked subquestion unexpectedly used 27°C. This standalone draft uses one explicitly consistent temperature.",
+      "question": {
+        "stem": "A small sample of classical ideal gas outside an insulated flask is at the same temperature as the surrounding air, 35°C. Using k_B=1.38×10⁻²³ J/K and 308 K for this temperature, what is the mean translational kinetic energy per molecule?",
+        "options": [
+          {
+            "label": "A",
+            "text": "4.25×10⁻²¹ J"
+          },
+          {
+            "label": "B",
+            "text": "6.38×10⁻²¹ J"
+          },
+          {
+            "label": "C",
+            "text": "1.38×10⁻²³ J"
+          },
+          {
+            "label": "D",
+            "text": "9.57×10⁻²¹ J"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "For a classical ideal gas at thermal equilibrium, ⟨K_trans⟩=(3/2)k_B T=(3/2)(1.38×10⁻²³ J/K)(308 K)=6.3756×10⁻²¹ J≈6.38×10⁻²¹ J. Both the scene and calculation consistently use 35°C.",
+      "deterministicPhysicsPreflight": {
+        "ambientC": 35,
+        "temperatureK": 308,
+        "boltzmannJPerK": 1.38e-23,
+        "averageTranslationalKineticEnergyJ": 6.3755999999999995e-21
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-07",
+      "sourceIssueId": "XI-U08-QC-029",
+      "sourceId": "XI-GB-U08-S10-Q04",
+      "sourceOriginalPrintedPage": "288",
+      "sourceOriginalScan": "19L",
+      "originalIssueType": "wrong-condition",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Strict Carnot bound for genuinely irreversible heat engines",
+      "originalSourceProblem": "A genuinely irreversible engine must be strictly less efficient than the reversible Carnot limit between identical reservoirs.",
+      "independentCorrectionRationale": "The source used a weak at-most-equal statement even though it explicitly described an irreversible machine; the new wording distinguishes strict and inclusive inequalities.",
+      "question": {
+        "stem": "A heat engine is known to operate irreversibly between two fixed reservoirs at 500 K and 300 K. Which statement must hold for its thermal efficiency?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It must be exactly 40%"
+          },
+          {
+            "label": "B",
+            "text": "It must exceed 40%"
+          },
+          {
+            "label": "C",
+            "text": "It must be strictly less than 40%"
+          },
+          {
+            "label": "D",
+            "text": "It must always be exactly 0%"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "The reversible Carnot upper bound is η_C=1−300/500=40%. A genuinely irreversible cyclic heat engine between the same two reservoirs produces entropy and cannot attain that limit, so η_irreversible<40%. The inclusive inequality η≤η_C applies to general engines, including the reversible equality case.",
+      "deterministicPhysicsPreflight": {
+        "hotK": 500,
+        "coldK": 300,
+        "carnotEfficiency": 0.4,
+        "irreversibleStrictlyBelowCarnot": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-08",
+      "sourceIssueId": "XI-U08-QC-030",
+      "sourceId": "XI-GB-U08-S11-Q02",
+      "sourceOriginalPrintedPage": "289",
+      "sourceOriginalScan": "19R",
+      "originalIssueType": "unsupported-model",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Car heat-engine theoretical rather than actual efficiency",
+      "originalSourceProblem": "The nominal 74.4% calculation is a reversible theoretical bound, not an actual CNG car efficiency.",
+      "independentCorrectionRationale": "The original CNG-car scene blurred an ideal two-reservoir upper bound with attainable real car performance. This newly authored item explicitly asks for the Carnot bound.",
+      "question": {
+        "stem": "An ideal reversible engine is compared with reservoirs maintained at 800°C and 20°C. What is the approximate maximum theoretical Carnot efficiency between those two idealized reservoirs?",
+        "options": [
+          {
+            "label": "A",
+            "text": "27.3%"
+          },
+          {
+            "label": "B",
+            "text": "72.7%"
+          },
+          {
+            "label": "C",
+            "text": "80.0%"
+          },
+          {
+            "label": "D",
+            "text": "100%"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "Convert to absolute temperature: T_h=1073.15 K and T_c=293.15 K. The reversible Carnot upper bound is 1−293.15/1073.15≈0.72683, or 72.7%. An actual combustion engine is irreversible and this calculation is not its measured operating efficiency.",
+      "deterministicPhysicsPreflight": {
+        "hotCelsius": 800,
+        "coldCelsius": 20,
+        "hotKelvin": 1073.15,
+        "coldKelvin": 293.15,
+        "carnotEfficiency": 0.7268322228952151
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-09",
+      "sourceIssueId": "XI-U08-QC-031",
+      "sourceId": "XI-GB-U08-B18-Q014",
+      "sourceOriginalPrintedPage": "297",
+      "sourceOriginalScan": "23R",
+      "originalIssueType": "wrong-condition",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Isothermal ideal-gas internal energy",
+      "originalSourceProblem": "Isothermal zero change of internal energy follows for a fixed amount of ideal gas, not any real substance.",
+      "independentCorrectionRationale": "The original did not sufficiently distinguish ideal from nonideal materials; this draft explicitly states a fixed amount of ideal gas.",
+      "question": {
+        "stem": "A fixed amount of ideal gas expands isothermally in a closed cylinder at 300 K. Which statement about its internal energy is necessarily correct?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The gas has zero internal energy throughout the process"
+          },
+          {
+            "label": "B",
+            "text": "Its internal energy increases whenever the gas volume increases"
+          },
+          {
+            "label": "C",
+            "text": "Its net change in internal energy is zero because temperature is unchanged"
+          },
+          {
+            "label": "D",
+            "text": "Its internal-energy change equals the boundary work it performs"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "For a fixed amount of ideal gas, internal energy is a function of temperature alone: U=U(T). On an isothermal path, ΔT=0 and therefore ΔU=0. Internal energy itself need not be zero. A real fluid need not have temperature-only internal energy.",
+      "deterministicPhysicsPreflight": {
+        "fixedMoles": true,
+        "idealGas": true,
+        "isothermal": true,
+        "deltaInternalEnergyJ": 0
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-10",
+      "sourceIssueId": "XI-U08-QC-032",
+      "sourceId": "XI-GB-U08-B17-Q009",
+      "sourceOriginalPrintedPage": "295",
+      "sourceOriginalScan": "21R",
+      "originalIssueType": "definition-heuristic",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Thermodynamic entropy change and reversible heat",
+      "originalSourceProblem": "Disorder and unavailable energy are limited teaching analogies rather than a universal mathematical entropy definition.",
+      "independentCorrectionRationale": "The source loosely equated entropy with disorder or unavailable energy. This independently worded problem uses the thermodynamic reversible-heat relation with explicit units.",
+      "question": {
+        "stem": "A system reversibly absorbs 900 J of heat while it is held at a uniform temperature of 300 K. What is its entropy change during this process?",
+        "options": [
+          {
+            "label": "A",
+            "text": "−3 J/K"
+          },
+          {
+            "label": "B",
+            "text": "0 J/K"
+          },
+          {
+            "label": "C",
+            "text": "+3 J/K"
+          },
+          {
+            "label": "D",
+            "text": "+900 J/K"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "For reversible heat input at constant absolute temperature, ΔS_system=Q_rev/T=+900 J / 300 K=+3 J/K. The entropy statement is quantitative and conditions-based; informal labels such as visual disorder do not replace the thermodynamic calculation.",
+      "deterministicPhysicsPreflight": {
+        "reversibleHeatInJ": 900,
+        "temperatureK": 300,
+        "entropyChangeJPerK": 3
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-11",
+      "sourceIssueId": "XI-U08-QC-033",
+      "sourceId": "XI-GB-U08-S04-Q02",
+      "sourceOriginalPrintedPage": "268",
+      "sourceOriginalScan": "9L",
+      "originalIssueType": "apparatus-conflict",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Constant-pressure ideal-gas expansion with a moving piston",
+      "originalSourceProblem": "Isobaric expansion requires changing volume, unlike a single rigid 15 L storage cylinder.",
+      "independentCorrectionRationale": "The source asked a rigid storage tank to expand at constant pressure. This independent example specifies a piston and a consistent variable-volume boundary.",
+      "question": {
+        "stem": "A fixed amount of ideal gas is held beneath a frictionless movable piston at constant external pressure. Its volume is initially 10.0 L at 300 K. On heating to 360 K while pressure remains constant, what is the final volume?",
+        "options": [
+          {
+            "label": "A",
+            "text": "8.0 L"
+          },
+          {
+            "label": "B",
+            "text": "12.0 L"
+          },
+          {
+            "label": "C",
+            "text": "10.0 L"
+          },
+          {
+            "label": "D",
+            "text": "36.0 L"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "B",
+      "workedTeacherExplanation": "With unchanged amount of ideal gas and constant pressure, Charles' law gives V_2=V_1(T_2/T_1)=10.0×(360/300)=12.0 L. The movable piston permits the gas volume to increase; a sealed rigid tank could not undergo this same constant-pressure expansion.",
+      "deterministicPhysicsPreflight": {
+        "initialVolumeL": 10,
+        "initialKelvin": 300,
+        "finalKelvin": 360,
+        "finalVolumeL": 12,
+        "constantPressure": true,
+        "movablePiston": true
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    },
+    {
+      "correctionId": "XI-U08-V373-DRAFT-12",
+      "sourceIssueId": "XI-U08-QC-034",
+      "sourceId": "XI-GB-U08-S06-Q04",
+      "sourceOriginalPrintedPage": "277",
+      "sourceOriginalScan": "13R",
+      "originalIssueType": "missing-conditions",
+      "teacherDraftStatus": "independently-authored-unapproved",
+      "topic": "Temperature rise at equal heat input under constant volume or pressure",
+      "originalSourceProblem": "Comparing temperature rises at fixed V and fixed P requires identical amounts, heat inputs, starting states and C_p>C_v.",
+      "independentCorrectionRationale": "The source compared fixed-volume and fixed-pressure temperature rises without clearly specifying matched gas amounts, heat inputs and apparatuses. This independent comparison supplies all essential assumptions.",
+      "question": {
+        "stem": "Two identical samples each contain 2.0 mol of the same monatomic ideal gas at the same initial temperature. Each absorbs 600 J of heat without losses: sample V is in a rigid vessel at constant volume, while sample P is under a movable piston at constant pressure. With C_V=3R/2 and C_P=5R/2, what is ΔT_V/ΔT_P?",
+        "options": [
+          {
+            "label": "A",
+            "text": "3/5"
+          },
+          {
+            "label": "B",
+            "text": "1"
+          },
+          {
+            "label": "C",
+            "text": "5/3"
+          },
+          {
+            "label": "D",
+            "text": "5/2"
+          }
+        ]
+      },
+      "provisionalScienceAnswer": "C",
+      "workedTeacherExplanation": "For equal n and Q, ΔT_V=Q/(nC_V) and ΔT_P=Q/(nC_P), so ΔT_V/ΔT_P=C_P/C_V=(5R/2)/(3R/2)=5/3. At n=2 and Q=600 J, using R=8.314 gives ΔT_V≈24.06 K and ΔT_P≈14.44 K. The different apparatuses make both boundary conditions physically consistent.",
+      "deterministicPhysicsPreflight": {
+        "molesEach": 2,
+        "heatInputEachJ": 600,
+        "gasConstantJPerMolK": 8.314,
+        "CvPerMoleR": 1.5,
+        "CpPerMoleR": 2.5,
+        "ratioDeltaTVoverDeltaTP": 1.6666666666666667,
+        "deltaTVK": 24.055809477988934,
+        "deltaTPK": 14.433485686793361
+      },
+      "educationClassification": {
+        "suggestedFocus": "Candidate independently written Physics Grade XI concept; qualified teacher mapping to official FBISE framework required",
+        "officialSummativeSloId": null,
+        "officialSloCognitiveLevel": null,
+        "qualifiedTeacherValidated": false
+      },
+      "copyrightAndStudentRelease": {
+        "publisherOriginalQuestionCopied": false,
+        "publisherOriginalOptionSetCopied": false,
+        "publisherFigureUsed": false,
+        "publicStudentQuestionId": null,
+        "studentPublicationApproved": false,
+        "schoolScoredEligibility": false,
+        "cloudResultSaving": false
+      },
+      "requiredTeacherDecision": "REWRITE-INDEPENDENTLY / RETIRE / DEFER; check all options, unique key, worked science, current official FBISE summative vs formative/PBA SLO/cognitive mapping, rights and suitability",
+      "finalTeacherDisposition": null,
+      "humanTeacherSignoff": false
+    }
+  ]
+}
