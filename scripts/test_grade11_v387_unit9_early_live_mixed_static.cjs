@@ -44,7 +44,7 @@ for(const [i,q] of bank.questions.entries()){
  assert.equal(q.options.length,4);
  assert.deepEqual(q.options.map(x=>x.id),['A','B','C','D']);
  assert.equal(new Set(q.options.map(x=>x.text)).size,4);
- assert.ok(q.options.every(x=>x.text.length>=5));
+ assert.ok(q.options.every(x=>x.text.trim().length>=2),'Short numerical answers such as 0 cm are valid options');
  assert.ok(['A','B','C','D'].includes(q.correctOptionId));keys[q.correctOptionId]++;
  assert.equal(q.fourOptionScientificRationales.length,4);
  for(let n=0;n<4;n++){
