@@ -170,7 +170,7 @@
 | p.332 Scenario9 reference 256Hz and 4 beats higher possible tone | `256+4` | **260 Hz** | consistent; Both 252 and 260 are initially possible. |
 | p.332 Scenario10 500Hz reference and 3 beats, lower alternative | `500-3` | **497 Hz** | consistent; Higher alternative 503Hz is equally possible. |
 | p.332 Scenario10 500Hz reference and 5 beats, higher alternative | `500+5` | **505 Hz** | consistent; Lower alternative 495Hz equally possible without further context. |
-| p.337 stretched string Q4 wave speed when tension quadrupled | `sqrt(4)` | **2 × original speed** | consistent; Only with same linear density. |
+| p.337 stretched string Q4 wave speed when tension quadrupled | `sqrt(4)` | **2 × original speed** | consistent; This 2× wave-speed result requires unchanged string linear density and unchanged wave medium. |
 | p.337 stretched string Q5 second segment frequency given fifth mode 460Hz | `460*2/5` | **184 Hz** | consistent-but-cognitive-gate; Calculation is Application, while official D12 only Understanding. |
 | p.337 stretched string Q7 node spacing L=2m and two loops | `2/2` | **1 m** | consistent-but-cognitive-gate; Concept or numeric Application assessment classification requires exact evidence. |
 | p.337 stretched string Q12 fourth mode at 120Hz fundamental | `120/4` | **30 Hz** | consistent-but-cognitive-gate; D12's listed cognitive level is Understanding. |
