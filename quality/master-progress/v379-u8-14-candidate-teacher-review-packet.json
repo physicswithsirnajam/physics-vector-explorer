@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V379-U08-14-QUALIFIED-TEACHER-CANDIDATE-PACKET",
+  "preparedDate": "2026-12-02",
+  "basis": "V371–V373 independently authored draft questions; V375/V376/V378 all-four-choice provisional science reviews; V377 unchanged 34-item teacher disposition ledger.",
+  "notice": "This is a teacher-review packet for fourteen preliminary candidates, not an academic approval or release authorization. Original publisher questions/keys/source-page evidence are not independently certified. Academic decisions require authenticated qualified-human evidence outside this public repository.",
+  "summary": {
+    "preliminaryTeacherCandidates": 14,
+    "fourChoiceExplanations": 56,
+    "applicationTrack": 6,
+    "conceptualTrack": 8,
+    "originalFrameworkOrCognitiveHoldsRemaining": 20,
+    "totalIndependentDraftsOptionPreflight": 34,
+    "qualifiedHumanSignoffs": 0,
+    "itemLevelFBISESloCertifications": 0,
+    "publisherKeyCertifications": 0,
+    "newStudentReleases": 0
+  },
+  "sourceInventory": {
+    "indexedGuidebookSlots": 318,
+    "existingGradeXIProvisionalBrowserBank": 2364,
+    "existingUnit8ProvisionalBrowserBank": 60,
+    "originalUnit8EndExerciseHolds": 50,
+    "independentTeacherAlternativesHeld": 14
+  },
+  "releaseGuards": {
+    "oldV377SnapshotNeverMutated": true,
+    "studentBankUnchanged": true,
+    "schoolScoredEligible": false,
+    "cloudResultSaving": false,
+    "noAutomaticHumanApproval": true
+  },
+  "candidates": [
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-01",
+      "independentDraftId": "XI-U08-V371-DRAFT-02",
+      "sourceIssueId": "XI-U08-QC-002",
+      "sourceId": "XI-GB-U08-B09-Q008",
+      "printedPageInherited": "276",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V374-REVIEW-02",
+      "optionEvidenceSource": "V378",
+      "topic": "Closed-system first-law heat balance",
+      "stem": "A closed gas system loses 240 J of internal energy while doing 240 J of boundary work on its surroundings. There are no other energy transfers. With heat positive into the gas, how much heat crosses its boundary?",
+      "options": [
+        {
+          "label": "A",
+          "text": "−480 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "−480 J double-counts the 240 J loss of internal energy and the 240 J of work output as if both were energy removed by heat, violating the stated first-law sign balance."
+        },
+        {
+          "label": "B",
+          "text": "−240 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "−240 J equates the heat transfer with ΔU and ignores 240 J of work done by the system; in a closed first-law balance both terms must be included."
+        },
+        {
+          "label": "C",
+          "text": "0 J",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: ΔU = Q_in − W_by, so Q_in = −240 J + 240 J = 0 J. The internal energy loss is completely accounted for by work done on the surroundings."
+        },
+        {
+          "label": "D",
+          "text": "+240 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "+240 J would be obtained by ignoring the negative ΔU or applying a mismatched sign convention; it does not satisfy ΔU = Q_in − W_by."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "Using ΔU = Q_in − W_by gives Q_in = ΔU + W_by = −240 J + 240 J = 0 J. Therefore the process has zero heat transfer. Constant pressure is not implied.",
+      "scientificEditorialCaution": "The official framework's wording mixes work ON versus BY conventions in surrounding context. Explicitly state BY-system work and heat-positive-into-system on the student item and marking scheme.",
+      "firstPassSloCandidate": "P-11-C-08",
+      "firstPassFrameworkListing": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Explicitly check energy-transfer signs; framework C08 text displays Q=ΔU+W but also refers to work done ON system, so adopt a clearly stated W_by convention in the student item.",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-02",
+      "independentDraftId": "XI-U08-V371-DRAFT-03",
+      "sourceIssueId": "XI-U08-QC-003",
+      "sourceId": "XI-GB-U08-B13-Q001",
+      "printedPageInherited": "281",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V374-REVIEW-03",
+      "optionEvidenceSource": "V378",
+      "topic": "Friction causes irreversible dissipation",
+      "stem": "A gas is compressed by a piston that slides with appreciable dry friction. Which statement is necessarily supported by the presence of that friction?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The process is thermodynamically reversible",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Dry friction is dissipative and produces entropy, so a process that includes it cannot be fully thermodynamically reversible even when piston motion is slow."
+        },
+        {
+          "label": "B",
+          "text": "The temperature must remain constant",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Frictional mechanical energy dissipation alone does not impose constant gas temperature; the temperature history depends on energy balance and heat exchange."
+        },
+        {
+          "label": "C",
+          "text": "The process includes an irreversible dissipative mechanism",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: appreciable dry friction gives irreversible dissipation of mechanical work and entropy generation, preventing complete reversal without net changes."
+        },
+        {
+          "label": "D",
+          "text": "The cylinder must be perfectly thermally insulated",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Friction at the moving contact does not imply thermal insulation. A cylinder with friction can be insulated or thermally conducting."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "Dry friction dissipates mechanical energy and generates entropy, so the ideal reversibility condition is not satisfied. Friction does not, by itself, establish the heat flow or gas temperature path.",
+      "scientificEditorialCaution": "If teaching entropy location, distinguish contact/surroundings dissipation from heat transfer across the gas boundary. Friction does not automatically prove Q≠0 or a particular temperature change.",
+      "firstPassSloCandidate": "P-11-C-14",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Verify wording distinguishes irreversible friction from lack of heat transfer (adiabatic).",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-03",
+      "independentDraftId": "XI-U08-V371-DRAFT-04",
+      "sourceIssueId": "XI-U08-QC-004",
+      "sourceId": "XI-GB-U08-B13-Q002",
+      "printedPageInherited": "281",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V374-REVIEW-04",
+      "optionEvidenceSource": "V378",
+      "topic": "Spontaneous mixing and entropy production",
+      "stem": "Warm water and colder milk are allowed to mix spontaneously in a thermally insulated cup. They approach one common temperature. Which description fits the overall process?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is completely reversible without any compensating changes",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Spontaneous mixing of initially different substances and equilibration across a finite temperature difference cannot be undone with no compensating changes elsewhere; thus it is not completely reversible."
+        },
+        {
+          "label": "B",
+          "text": "It is irreversible because mixing and finite-temperature equilibration generate entropy",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: mixing and spontaneous thermal equilibration between warm water and colder milk in an insulated overall cup increase entropy of the isolated combination."
+        },
+        {
+          "label": "C",
+          "text": "It is a complete thermodynamic cycle",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "The final mixed, equilibrated state differs from the initial separated, different-temperature state, so there is no return to the same thermodynamic state and thus no full cycle."
+        },
+        {
+          "label": "D",
+          "text": "Its total entropy production must be zero",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "For spontaneous mixing and finite-temperature heat exchange within an isolated combination the total generated entropy is positive, not zero."
+        }
+      ],
+      "provisionalIndependentKey": "B",
+      "firstPassExplanation": "Unforced mixing and thermal equilibration across a finite temperature difference are irreversible. Their entropy production is positive in the isolated combination; the original state does not re-form spontaneously.",
+      "scientificEditorialCaution": "Avoid asserting a numeric entropy gain or assuming an isolated milk–water system has a universally simple ideal-mixture formula. Focus on irreversibility.",
+      "firstPassSloCandidate": "P-11-C-14",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Check boundaries and finite-temperature mixing are explicit; avoid claiming that all mixing scenarios necessarily share identical entropy accounting.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-04",
+      "independentDraftId": "XI-U08-V371-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-005",
+      "sourceId": "XI-GB-U08-B14-Q002",
+      "printedPageInherited": "283",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V374-REVIEW-05",
+      "optionEvidenceSource": "V378",
+      "topic": "Kelvin–Planck single-reservoir heat-engine ban",
+      "stem": "An inventor claims that a cyclic machine receives 450 J of heat from a single reservoir and delivers 450 J of net work, with no other net change anywhere. Which statement prohibits the claim?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The Zeroth Law of thermodynamics",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "The Zeroth Law concerns consistency of thermal equilibrium and temperature, not whether a cyclic device can turn all single-reservoir heat into work."
+        },
+        {
+          "label": "B",
+          "text": "The First Law of thermodynamics alone",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "The First Law alone permits Q_in = W_out when net ΔU over a cycle is zero; it cannot exclude the proposed device despite the unrealistic physical claim."
+        },
+        {
+          "label": "C",
+          "text": "The Kelvin–Planck statement of the Second Law",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: Kelvin–Planck rules out a cyclic engine whose sole net effect is absorbing heat from one reservoir and converting all of it to work, with no other net changes."
+        },
+        {
+          "label": "D",
+          "text": "The ideal-gas equation of state",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "The ideal-gas equation of state relates pressure, volume, amount and temperature, not the Second-Law ban on a single-reservoir cyclic heat engine."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "The proposed energy balance Q_in = W_out satisfies the numerical First Law, but the sole net effect of extracting heat from one reservoir and converting it entirely to cyclic work is forbidden by Kelvin–Planck.",
+      "scientificEditorialCaution": "Keep the qualifications 'cyclic', 'single reservoir', and 'no other net change' to prevent incorrect blanket claim that heat can never be entirely converted into work.",
+      "firstPassSloCandidate": "P-11-C-15",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Confirm the sole-net-effect and cyclic single-reservoir restrictions remain stated; the First Law alone does not forbid the claimed conversion.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-05",
+      "independentDraftId": "XI-U08-V371-DRAFT-09",
+      "sourceIssueId": "XI-U08-QC-009",
+      "sourceId": "XI-GB-U08-B17-Q007",
+      "printedPageInherited": "295",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V374-REVIEW-09",
+      "optionEvidenceSource": "V378",
+      "topic": "Second Law nonnegative total entropy change",
+      "stem": "A complete isolated composite system undergoes a thermodynamic change. Which statement is consistent with the Second Law?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Its total entropy change is always negative",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Negative total entropy change for a complete isolated system would violate the Second Law for the stated thermodynamic process."
+        },
+        {
+          "label": "B",
+          "text": "Its total entropy change is nonnegative, with equality possible in the reversible limit",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: the total entropy change of an isolated composite is ΔS_total ≥ 0; equality may occur in the reversible ideal limit, while irreversible evolution produces ΔS_total > 0."
+        },
+        {
+          "label": "C",
+          "text": "Its total entropy change is exactly zero for every process",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Exact zero applies only in the ideal reversible limit, not in every irreversible process such as spontaneous equilibration or frictional dissipation."
+        },
+        {
+          "label": "D",
+          "text": "Its total entropy change must be strictly positive even for an ideal reversible change",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Strictly positive excludes the reversible limit. The Second Law gives nonnegative total entropy change, so equality is permitted for ideal reversible processes."
+        }
+      ],
+      "provisionalIndependentKey": "B",
+      "firstPassExplanation": "For an isolated whole, ΔS_total ≥ 0. Equality corresponds to ideal reversible changes; irreversible processes generate positive entropy. A universal strictly positive sign is too strong.",
+      "scientificEditorialCaution": "Avoid casually equating 'all reversible processes' with strictly positive entropy generation; emphasize the difference between total entropy change and subsystem entropy change.",
+      "firstPassSloCandidate": "P-11-C-15",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Verify that the intended HSSC-I treatment permits ΔS_universe≥0 with reversible equality as a qualitative interpretation of C15.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-06",
+      "independentDraftId": "XI-U08-V372-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-015",
+      "sourceId": "XI-GB-U08-S04-Q01",
+      "printedPageInherited": "268",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V375-REVIEW-05",
+      "optionEvidenceSource": "V375",
+      "topic": "Compressed ideal gas transferred between two fixed volumes",
+      "stem": "A compressed gas is assumed to behave ideally. The entire sample initially occupies a 12 L tank at an absolute pressure of 2.0 MPa. All the gas is transferred to an 8 L tank and returns to the same absolute temperature, with no gas lost. What is its final absolute pressure?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.33 MPa",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Using inverted initial/final volume ratio lowers pressure incorrectly."
+        },
+        {
+          "label": "B",
+          "text": "2.0 MPa",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Keeping the original pressure ignores the smaller final tank."
+        },
+        {
+          "label": "C",
+          "text": "3.0 MPa",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: P2=2.0×12/8=3.0 MPa."
+        },
+        {
+          "label": "D",
+          "text": "4.0 MPa",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "4.0 MPa is not supported by P1V1=P2V2."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "The gas amount and temperature are unchanged, so Boyle's relation P_1V_1=P_2V_2 applies to the initial and final equilibrium states. P_2=2.0×12/8=3.0 MPa. The question explicitly describes gas rather than liquid LNG and avoids implying that a rigid tank physically changes volume.",
+      "scientificEditorialCaution": "P2=P1 V1/V2=(2.0 MPa)(12 L)/(8 L)=3.0 MPa; alternatives yield different incorrect pressures.",
+      "firstPassSloCandidate": "P-11-C-10",
+      "firstPassFrameworkListing": [
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Teacher verify the two rigid tanks are separate equilibrium states of the same unchanged sample and temperature, not a literal constant-volume deformation.",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-07",
+      "independentDraftId": "XI-U08-V372-DRAFT-06",
+      "sourceIssueId": "XI-U08-QC-016",
+      "sourceId": "XI-GB-U08-S06-Q02",
+      "printedPageInherited": "277",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V375-REVIEW-06",
+      "optionEvidenceSource": "V375",
+      "topic": "Internal-energy change in a genuinely closed rigid container",
+      "stem": "A rigid sealed vessel contains a gas and does not vent any matter. During a process it absorbs 900 J of heat through one wall and loses 250 J of heat through another wall. No shaft, electrical or other work or energy transfers occur. What is the change in the gas internal energy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "+1150 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Adding instead of subtracting the heat loss would give 1150 J."
+        },
+        {
+          "label": "B",
+          "text": "+250 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "250 J is the magnitude of the heat lost, not the net heating."
+        },
+        {
+          "label": "C",
+          "text": "+650 J",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: ΔU=900−250=+650 J for a closed rigid vessel."
+        },
+        {
+          "label": "D",
+          "text": "0 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Zero would ignore the positive net heat flow."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "The container is a closed system with no mass crossing its boundary. Its fixed volume means boundary work is zero, and the problem excludes other work. Net heat into the gas is Q_net=900−250=+650 J, so ΔU=+650 J. In contrast, a valve releasing steam would require an open-control-volume energy balance.",
+      "scientificEditorialCaution": "Qnet=900−250=+650 J, W_by=0, ΔU=+650 J; venting steam would require mass enthalpy bookkeeping.",
+      "firstPassSloCandidate": "P-11-C-08",
+      "firstPassFrameworkListing": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Confirm the work sign convention against the official C08 wording, plus the nonventing rigid physical model.",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-08",
+      "independentDraftId": "XI-U08-V372-DRAFT-07",
+      "sourceIssueId": "XI-U08-QC-017",
+      "sourceId": "XI-GB-U08-S02-Q02",
+      "printedPageInherited": "260",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V375-REVIEW-07",
+      "optionEvidenceSource": "V375",
+      "topic": "Correct ideal-gas amount calculation",
+      "stem": "An ideal gas occupies 40 L at an absolute pressure of 150 atm and a temperature of 300 K. Take the gas constant as R = 0.0821 L·atm·mol⁻¹·K⁻¹. Approximately how many moles of gas are present?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2.44 mol",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "2.44 mol is a factor 100 too small."
+        },
+        {
+          "label": "B",
+          "text": "24.4 mol",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "24.4 mol is a factor 10 too small."
+        },
+        {
+          "label": "C",
+          "text": "244 mol",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: 6000/24.63≈244 mol."
+        },
+        {
+          "label": "D",
+          "text": "2440 mol",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "2440 mol is a factor 10 too large."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "Use PV=nRT: n=PV/(RT)=(150 atm×40 L)/(0.0821 L·atm·mol⁻¹·K⁻¹×300 K)=6000/24.63≈243.61 mol≈244 mol. The arithmetic shows the complete units and does not reproduce the source's erroneous worked numerical result.",
+      "scientificEditorialCaution": "n=(150 atm)(40 L)/(0.0821×300)=243.6 mol≈244 mol; only option C.",
+      "firstPassSloCandidate": "P-11-C-03",
+      "firstPassFrameworkListing": [
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Check units and rounding and ensure pressures are absolute, volumes in L and R in consistent L·atm/(mol·K).",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-09",
+      "independentDraftId": "XI-U08-V372-DRAFT-11",
+      "sourceIssueId": "XI-U08-QC-021",
+      "sourceId": "XI-GB-U08-B17-Q005",
+      "printedPageInherited": "295",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V375-REVIEW-11",
+      "optionEvidenceSource": "V375",
+      "topic": "Entropy production in an insulated irreversible gas process",
+      "stem": "An ideal gas in a closed, rigid, thermally insulated vessel is stirred by a paddle wheel. Mechanical work is dissipated into the gas and its temperature rises from one equilibrium state to another. No mass or heat crosses the vessel boundary. What happens to the gas entropy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It remains constant because Q=0",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Adiabatic Q=0 does not guarantee zero entropy generation."
+        },
+        {
+          "label": "B",
+          "text": "It increases due to internal entropy production",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: irreversible stirring generates entropy and raises T."
+        },
+        {
+          "label": "C",
+          "text": "It decreases because the process involves work input",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Paddle-work dissipation cannot make this ideal-gas final hotter yet reduce its entropy at fixed n,V."
+        },
+        {
+          "label": "D",
+          "text": "Its change must equal the entropy change of the surroundings",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Gas entropy need not equal the surroundings' entropy change; entropy generation is internal."
+        }
+      ],
+      "provisionalIndependentKey": "B",
+      "firstPassExplanation": "Although the process is adiabatic (Q=0), paddle-wheel dissipation is irreversible. For a fixed amount of ideal gas at constant volume with positive heat capacity and T_final>T_initial, ΔS_gas=nC_v ln(T_final/T_initial)>0. Adiabatic does not by itself imply isentropic; reversible adiabatic would give ΔS=0.",
+      "scientificEditorialCaution": "A closed rigid adiabatic ideal gas stirred by work input has T2>T1 and ΔS>0; Q=0 does not imply reversible/isentropic.",
+      "firstPassSloCandidate": "P-11-C-15",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Teacher verify whether explaining entropy production versus merely conceptual degradation fits local summative scope; no numeric entropy formula is required.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-10",
+      "independentDraftId": "XI-U08-V372-DRAFT-12",
+      "sourceIssueId": "XI-U08-QC-022",
+      "sourceId": "XI-GB-U08-B15-Q013",
+      "printedPageInherited": "287",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V375-REVIEW-12",
+      "optionEvidenceSource": "V375",
+      "topic": "Net work as area enclosed by a clockwise P–V cycle",
+      "stem": "A gas follows a clockwise rectangular cycle on a pressure–volume diagram: it expands from 1 L to 3 L at 300 kPa, its pressure drops to 100 kPa at fixed volume, it compresses to 1 L at 100 kPa and finally returns to the initial pressure at fixed volume. What is its net work done BY the gas per cycle?",
+      "options": [
+        {
+          "label": "A",
+          "text": "−400 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "−400 J has the wrong sign for a clockwise work-output cycle."
+        },
+        {
+          "label": "B",
+          "text": "0 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "Zero ignores noncanceling high/low isobaric legs."
+        },
+        {
+          "label": "C",
+          "text": "+400 J",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "Correct: +600−200=+400 J."
+        },
+        {
+          "label": "D",
+          "text": "+600 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "600 J counts only the high-pressure expansion, omitting compression work."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "Expansion at 300 kPa gives W_exp=300 kPa×(3−1)L=+600 J. Compression at 100 kPa gives W_comp=100 kPa×(1−3)L=−200 J. The constant-volume legs contribute zero, so W_cycle=+400 J. Equivalently, the positive enclosed loop area is (300−100)kPa×(3−1)L=400 J, since 1 kPa·L=1 J.",
+      "scientificEditorialCaution": "300 kPa×2 L gives +600 J, 100 kPa×(−2 L) gives −200 J; total +400 J, matching clockwise enclosed loop area.",
+      "firstPassSloCandidate": "P-11-C-06",
+      "firstPassFrameworkListing": [
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Teacher decide whether combining legs into a loop exceeds current C06 examination scope; the independent math and pressure-volume units are explicitly defined.",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-11",
+      "independentDraftId": "XI-U08-V373-DRAFT-01",
+      "sourceIssueId": "XI-U08-QC-023",
+      "sourceId": "XI-GB-U08-B13-Q003",
+      "printedPageInherited": "281",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V376-REVIEW-01",
+      "optionEvidenceSource": "V376",
+      "topic": "Recognizing an irreversible gas expansion",
+      "stem": "Which of these idealized gas processes is necessarily irreversible under the conditions described?",
+      "options": [
+        {
+          "label": "A",
+          "text": "A quasistatic isothermal expansion exchanging heat reversibly with a reservoir",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "A: The isothermal expansion is explicitly reversible, so it is not the requested irreversible process."
+        },
+        {
+          "label": "B",
+          "text": "A frictionless reversible adiabatic expansion",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "B: The frictionless reversible adiabatic expansion is explicitly reversible; zero heat transfer is not synonymous with irreversibility."
+        },
+        {
+          "label": "C",
+          "text": "An unrestrained free expansion into an evacuated part of an insulated rigid vessel",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "C: Unrestrained expansion into vacuum is irreversible; it cannot be undone without other net effects."
+        },
+        {
+          "label": "D",
+          "text": "An infinitesimally slow reversible isothermal compression",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "D: The infinitesimally slow reversible isothermal compression is explicitly reversible."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "An unrestrained free expansion into vacuum cannot be exactly reversed without compensating changes to the surroundings. The separately specified reversible processes have no entropy generation. Merely calling a process rapid is not a complete scientific test of all possible processes.",
+      "scientificEditorialCaution": "The word unrestrained makes free expansion irreversible, while the alternatives explicitly state reversible processes.",
+      "firstPassSloCandidate": "P-11-C-14",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Inspect whether the official C-14 Understanding scope and textbook treatment includes unrestrained free expansion.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-12",
+      "independentDraftId": "XI-U08-V373-DRAFT-02",
+      "sourceIssueId": "XI-U08-QC-024",
+      "sourceId": "XI-GB-U08-B13-Q004",
+      "printedPageInherited": "281",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V376-REVIEW-02",
+      "optionEvidenceSource": "V376",
+      "topic": "Complete-system test of thermodynamic reversibility",
+      "stem": "A device completes a process and its working gas returns to its original equilibrium state, but the surroundings retain a permanent change. Which statement is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The process is necessarily reversible because the gas state is restored",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "A: Restoring only the working gas does not restore the surroundings."
+        },
+        {
+          "label": "B",
+          "text": "The process is reversible whenever it is very slow",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "B: Slow execution is not sufficient; dissipative processes can be slow."
+        },
+        {
+          "label": "C",
+          "text": "The process is not thermodynamically reversible unless both system and surroundings can be restored with no net change",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "C: A reversible process allows recovery of system AND surroundings without net effects."
+        },
+        {
+          "label": "D",
+          "text": "Every process with a cyclic working substance produces zero entropy",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "D: A cyclic system may still generate entropy in its surroundings."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "Returning the working substance to its original state is sufficient for a cycle in that substance, not for complete reversibility. An ideal reversible process can be undone so that both the system and its surroundings are restored without residual changes. In a dissipative cycle the working substance can return while the surroundings retain changes.",
+      "scientificEditorialCaution": "The gas can return to its starting state in an irreversible cycle; reversibility additionally requires no net change to the environment.",
+      "firstPassSloCandidate": "P-11-C-14",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Confirm wording of complete system-plus-surroundings restoration against original NBF teaching.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-13",
+      "independentDraftId": "XI-U08-V373-DRAFT-03",
+      "sourceIssueId": "XI-U08-QC-025",
+      "sourceId": "XI-GB-U08-B14-Q001",
+      "printedPageInherited": "283",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V376-REVIEW-03",
+      "optionEvidenceSource": "V376",
+      "topic": "Clausius statement of the Second Law",
+      "stem": "Which statement expresses the Clausius form of the Second Law of thermodynamics for a cyclic device?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Heat can never be transferred from cold to hot, even when work is supplied",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "A: Work-powered cold-to-hot heat transfer is allowed; the absolute ban is false."
+        },
+        {
+          "label": "B",
+          "text": "Heat cannot spontaneously pass from a colder body to a hotter body as the sole net effect",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "B: Spontaneous cold-to-hot heat transfer as the sole net effect is forbidden by Clausius."
+        },
+        {
+          "label": "C",
+          "text": "Energy is created whenever heat moves between bodies",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "C: Heat transfer conserves energy and does not create it."
+        },
+        {
+          "label": "D",
+          "text": "A refrigerator transfers heat from hot to cold without external work",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "D: A refrigerator operates by using work to move heat from cold to hot, not as the claimed work-free hot-to-cold description."
+        }
+      ],
+      "provisionalIndependentKey": "B",
+      "firstPassExplanation": "The Clausius statement forbids a cyclic device whose sole net effect is heat transfer from cold to hot without compensating changes such as work input. Work-powered refrigerators may legitimately move heat from cold to hot; the Second Law does not ban those devices.",
+      "scientificEditorialCaution": "The original written Clausius form must retain the sole-net-effect and work-input distinction.",
+      "firstPassSloCandidate": "P-11-C-15",
+      "firstPassFrameworkListing": [
+        "Understanding"
+      ],
+      "itemCognitiveDemand": "Understanding",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Verify explanation distinguishes a passive flow from a work-powered refrigerator.",
+      "teacherReviewTrack": "conceptual-interpretation",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    },
+    {
+      "teacherPacketId": "XI-U08-V379-TEACHER-CANDIDATE-14",
+      "independentDraftId": "XI-U08-V373-DRAFT-05",
+      "sourceIssueId": "XI-U08-QC-027",
+      "sourceId": "XI-GB-U08-S06-Q03",
+      "printedPageInherited": "277",
+      "originalSourceReinspectedForV379": false,
+      "originReviewId": "XI-U08-V376-REVIEW-05",
+      "optionEvidenceSource": "V376",
+      "topic": "Separate moving-piston First Law process",
+      "stem": "A new, separate closed gas sample is held in a frictionless movable-piston cylinder. It receives a net 700 J of heat and does 200 J of expansion work on the surroundings. No other work or energy transfer occurs. What is its change in internal energy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "+900 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "A: +900 J improperly adds work output to heat input."
+        },
+        {
+          "label": "B",
+          "text": "+700 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "B: +700 J ignores the 200 J of work delivered by the gas."
+        },
+        {
+          "label": "C",
+          "text": "+500 J",
+          "preliminaryCorrect": true,
+          "independentScientificRationale": "C: ΔU = Q_net−W_by = 700−200 = +500 J."
+        },
+        {
+          "label": "D",
+          "text": "−500 J",
+          "preliminaryCorrect": false,
+          "independentScientificRationale": "D: −500 J uses the wrong sign with positive net heat input."
+        }
+      ],
+      "provisionalIndependentKey": "C",
+      "firstPassExplanation": "With positive heat into the gas and positive boundary work by the gas, the First Law gives ΔU=Q_net−W_by=700−200=+500 J. The moving boundary permits expansion; this is a separate apparatus rather than the original rigid pressure cooker.",
+      "scientificEditorialCaution": "A distinct closed moving-piston apparatus avoids conflating this process with the original rigid cooker.",
+      "firstPassSloCandidate": "P-11-C-08",
+      "firstPassFrameworkListing": [
+        "Knowledge",
+        "Understanding",
+        "Application"
+      ],
+      "itemCognitiveDemand": "Application",
+      "firstPassContentFit": "direct",
+      "teacherSpecificRequiredDecision": "Teacher must reconcile framework work ON/BY sign convention and inspect all four answer choices.",
+      "teacherReviewTrack": "numeric-or-model-application",
+      "requiredEvidence": [
+        "Physically inspect original source page and source issue against original source, distinct from independent draft review",
+        "Independently solve and validate stem, assumptions, answer and all four options; ensure unique best answer",
+        "Verify current official FBISE summative theory SLO and exact cognitive demand; do not accept Formative or PBA-only as exam eligible",
+        "Confirm textbook/physics scope and editorial clarity; check sign conventions and model limitations",
+        "Confirm independently authored content and legally sufficient source/publisher rights before any public use",
+        "Record qualified teacher's authenticated verdict, date, evidence and corrections in a controlled teacher workflow, not a public JSON toggle"
+      ],
+      "decisionTemplate": {
+        "allowedHumanDecisions": [
+          "accept-subject-to-independent-verification",
+          "revise-and-resubmit",
+          "keep-teacher-only",
+          "reject"
+        ],
+        "decision": "pending",
+        "qualifiedReviewerEvidenceId": null,
+        "reviewedAt": null,
+        "sourcePageIndependentlyChecked": false,
+        "physicsVerified": false,
+        "fourOptionsAndKeyVerified": false,
+        "frameworkSloExactScopeAndCognitionVerified": false,
+        "independenceAndRightsVerified": false,
+        "evidenceLocation": null,
+        "reviewerRemarks": null
+      },
+      "qualifiedHumanAcademicApproved": false,
+      "officialItemFBISESummativeCertified": false,
+      "sourcePublisherKeyApproved": false,
+      "rightsClearanceApproved": false,
+      "studentReleaseApproved": false,
+      "studentBankPermanentId": null,
+      "schoolScoredEligible": false,
+      "cloudResultSaving": false
+    }
+  ]
+}
