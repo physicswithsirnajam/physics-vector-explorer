@@ -30,4 +30,4 @@ No individual item is claimed to be *officially certified* to its topic lead. Al
 ## Required next step before publishing
 A qualified teacher should examine **each of the 16 stems, all 64 options/rationales, the unique provisional answer, the official topic lead and its actual cognitive demand**, and mark retain/revise/hold with a source-independent justification. Following approval, a **separate V390 PR** may explicitly extend the provisional ungraded Unit 9 runtime, preserve the original 24 as immutable upstream, update dynamic live counts, test all 4/10/20/30/40/60 options honestly, and run 1–9 mixed-unit browser/CI checks. Do not auto-merge a publishing PR based on draft presence or green tests alone.
 
-**V389 expected immediate student-visible count change: zero.**
+**V389 expected immediate student-portal count change: zero.** The GitHub repository is public, so held candidate files committed here can be read on GitHub; `teacher hold` means they are disabled and not included in the student portal or Build Your Test, not that they are access-restricted or confidential.
