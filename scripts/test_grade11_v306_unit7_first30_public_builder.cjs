@@ -65,12 +65,12 @@ async function main(){
  assert.ok(catalog.accessNote.includes('2,364 provisional browser practice questions total'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
- assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8]'));
- assert.ok(builder.includes('await Promise.all([1,2,3,4,5,6,7,8]'));
- assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
- assert.ok(builder.includes("const selected=raw===null?[/^[1-8]$/.test(requestedUnit)"));
- assert.ok(builder.includes("n>=1&&n<=8"));
- assert.ok(builder.includes("Number(el.value)>8"));
+ assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8,9]'));
+ assert.ok(builder.includes('await Promise.all([1,2,3,4,5,6,7,8,9]'));
+ assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8||u===9)"));
+ assert.ok(builder.includes("const selected=raw===null?[/^[1-9]$/.test(requestedUnit)"));
+ assert.ok(builder.includes("n>=1&&n<=9"));
+ assert.ok(builder.includes("Number(el.value)>9"));
  assert.ok(builder.includes("Unit 7 supplies 54 provisional MCQs"));
  assert.ok(engine.includes("/^[1-8]$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.some(u=>u===7||u===8))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
