@@ -270,7 +270,7 @@
 
 - **A. 0%** — Correct: T_h = T_c = 320 K gives η_C = 1 − T_c/T_h = 1 − 1 = 0, so no positive work output can be sustained as a heat engine without a temperature gradient.
 - **B. 25%** — 25% would require T_c/T_h=0.75, but the given reservoirs have equal absolute temperatures and ratio 1.
-- **C. 50%** — 50% would require T_c/T_h=0.50, contrary to T_c/T_h = 320/320=1.
+- **C. 50%** — A 50% Carnot efficiency requires T_c/T_h=0.50, meaning a cold reservoir at half the absolute temperature of the hot reservoir; both given baths are at 320 K, so their temperature ratio is 1 and the ideal bound is zero.
 - **D. 100%** — 100% would require T_c=0 K with finite T_h, not equal reservoirs at 320 K. Thermal energy cannot produce cyclic positive work from reservoirs at equal temperature.
 
 **Independent physics check:** Formal Carnot upper bound with equal-temperature reservoirs: η_C=1−320/320=0. A physically operational positive-work engine cannot run between equal-temperature baths.
