@@ -221,7 +221,7 @@
 | XI-U09-V385-MATH-01 | 338 | 3 ft with 3 segments gives nearest node separation 1 ft | 1 feet | rubab-fixed-string-three-loops |
 | XI-U09-V385-MATH-02 | 338 | 0.60m at 240m/s string speed | 200 Hz | rubab-fundamental |
 | XI-U09-V385-MATH-03 | 338 | third fixed-string harmonic | 600 Hz | rubab-third-harmonic |
-| XI-U09-V385-MATH-04 | 338 | 0.40m at same speed | 300 Hz | rubab-shortened-fundamental |
+| XI-U09-V385-MATH-04 | 338 | Rubab shortened to 0.40m while string wave speed remains constant | 300 Hz | rubab-shortened-fundamental |
 | XI-U09-V385-MATH-05 | 339 | guitar string 0.65m and speed430m/s | 330.76923 Hz | guitar-fundamental |
 | XI-U09-V385-MATH-06 | 339 | shorten guitar to .325m, fundamental doubles | 661.53846 Hz | guitar-half-length-frequency |
 | XI-U09-V385-MATH-07 | 343 | guide p343 example string 0.80m speed400m/s | 250 Hz | example9-4-string-fundamental |
@@ -230,13 +230,13 @@
 | XI-U09-V385-MATH-10 | 344 | guide p344 first frequency587Hz, wave speed600m/s | 0.51107 m | assignment9-3-fundamental-length |
 | XI-U09-V385-MATH-11 | 344 | same pipe/speed doubles fundamental by opening other end | 1024 Hz | pipe-open-from-closed512 |
 | XI-U09-V385-MATH-12 | 345 | initial .6m open pipe | 283.33333 Hz | flute-open-original |
-| XI-U09-V385-MATH-13 | 345 | after open-key 0.4m | 425 Hz | flute-open-shortened |
+| XI-U09-V385-MATH-13 | 345 | Open flute after key effectively shortens vibrating air-column length to 0.4m | 425 Hz | flute-open-shortened |
 | XI-U09-V385-MATH-14 | 345 | Q4 if length remains .4m; guide prints 141.7 in this expression | 212.50000 Hz | flute-closed-after-shortening |
 | XI-U09-V385-MATH-15 | 345 | Q4 if length resets to original .6m, but reset not explicit | 141.66667 Hz | flute-closed-if-reset |
 | XI-U09-V385-MATH-16 | 346 | bottle behaves like closed pipe of length .25m | 340 Hz | bottle-closed-fundamental |
 | XI-U09-V385-MATH-17 | 346 | third harmonic closed bottle | 1020 Hz | bottle-first-overtone |
 | XI-U09-V385-MATH-18 | 346 | first 512Hz resonance at .165m | 0.66000 m | water-resonance-wavelength |
-| XI-U09-V385-MATH-19 | 346 | v=fλ with λ=.66m | 337.92000 m/s | water-resonance-sound-speed |
+| XI-U09-V385-MATH-19 | 346 | Resonance tube speed calculated from 512Hz and independently inferred λ=0.66m | 337.92000 m/s | water-resonance-sound-speed |
 | XI-U09-V385-MATH-20 | 346 | second closed resonance at 3 times first length | 0.49500 m | water-resonance-next-level |
 | XI-U09-V385-MATH-21 | 349 | guide Example9.5 unpolarized input 16, first ideal filter; formative calculation | 8 W/m² | malus-example-unpolarized-first-filter |
 | XI-U09-V385-MATH-22 | 349 | first output 8, analyzer relative30 degrees | 6.00000 W/m² | malus-example-second-analyzer |
@@ -253,7 +253,7 @@
 |---|---:|---|---|---|
 | `XI-GB-U09-P338-STRING-TAIL-02-Q13` | 338 | PDF 15 left | `P-11-D-12` | P0: guitar not the only option, because drum/piano/xylophone also support normal standing-wave modes |
 | `XI-GB-U09-P338-STRING-TAIL-02-Q14` | 338 | PDF 15 left | `P-11-D-12` | 3-foot string with 3 equal loops: adjacent nodes separated by 1 foot |
-| `XI-GB-U09-P338-S11-04-Q01` | 338 | PDF 15 left | `P-11-D-12` | Fixed ends must be nodes |
+| `XI-GB-U09-P338-S11-04-Q01` | 338 | PDF 15 left | `P-11-D-12` | A string fixed at both ends has zero-displacement nodes at the endpoints |
 | `XI-GB-U09-P338-S11-04-Q02` | 338 | PDF 15 left | `P-11-D-12` | Fundamental for 0.60m string and 240m/s is 200Hz |
 | `XI-GB-U09-P338-S11-04-Q03` | 338 | PDF 15 left | `P-11-D-12` | Third harmonic at 3×200=600Hz |
 | `XI-GB-U09-P338-S11-04-Q04` | 338 | PDF 15 left | `P-11-D-12` | Shortened string 0.40m at same wave speed yields fundamental 300Hz |
