@@ -14,7 +14,7 @@
 | 319 | 5, right | `S03-04` — ambulance siren Doppler moving-source stationary listener | 4 | preliminary-moving-source-candidate; Approaching gives approximately 877.4 Hz, receding approximately 735.1 Hz. Printed approximate options are 878 and 730; ask for explicit rounding convention. |
 | 319 | 5, right | `S04-04` — reflected police radar and moving vehicle | 4 | source-physics-and-slo-hold; Two-way reflection is not modeled consistently: Q3 uses v/c while Q4 uses 2v/c. D03 source-moving SOUND-wave formula is not automatic authorization for monostatic radar numeric questions; D04 is Understanding applications. |
 
-**Total = 8 intro + 5 intensity + 9 Doppler + four 4-item scenario sets (16) = 38 original MCQ slots.** These are original publisher sources indexed by stable *identifiers only*, not 38 approved answers. Twenty introductory/standalone items and sixteen scenario questions are separated for later topic-level quality control. Current first six spreads contain **7 distinct MCQ/scenario blocks**.
+**Total = 8 intro + 5 intensity + 9 Doppler + four 4-item scenario sets (16) = 38 original MCQ slots.** These are original publisher sources indexed by stable *identifiers only*, not 38 approved answers. Twenty-two introductory/standalone items and sixteen scenario questions are separated for later topic-level quality control. Current first six spreads contain **7 distinct MCQ/scenario blocks**.
 
 ## Eight scan/source science and assessment cautions plus one rounding caution
 
