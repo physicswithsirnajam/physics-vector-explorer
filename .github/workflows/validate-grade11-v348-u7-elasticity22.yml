@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V380)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V381)
 on:
   pull_request:
     paths:
@@ -36,6 +36,7 @@ on:
       - "scripts/test_grade11_v378_first10_four_option_science_static.cjs"
       - "scripts/test_grade11_v379_14_candidate_teacher_packet_static.cjs"
       - "scripts/test_grade11_v380_20_held_draft_remediation_static.cjs"
+      - "scripts/test_grade11_v381_u9_three_pdf_source_intake_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -45,6 +46,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/test_grade11_v381_u9_three_pdf_source_intake_static.cjs"
       - "quality/master-progress/**"
       - "scripts/test_grade11_v348_elasticity22_source_correction_static.cjs"
       - "scripts/test_grade11_v349_u7_remaining29_source_static.cjs"
@@ -156,6 +158,8 @@ jobs:
           node scripts/test_grade11_v379_14_candidate_teacher_packet_static.cjs
           node --check scripts/test_grade11_v380_20_held_draft_remediation_static.cjs
           node scripts/test_grade11_v380_20_held_draft_remediation_static.cjs
+          node --check scripts/test_grade11_v381_u9_three_pdf_source_intake_static.cjs
+          node scripts/test_grade11_v381_u9_three_pdf_source_intake_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
