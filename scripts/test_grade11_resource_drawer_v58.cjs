@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('Not found')}
 });
 function audit(){
- assert.equal(units.length,8);assert.equal(data.resources.length,59);
+ assert.equal(units.length,9);assert.equal(data.resources.length,59);
  assert.equal(units.reduce((n,u)=>n+u.resourceIds.length,0),59);
  assert.ok(read('shared/navigation.js').includes("portal/learning-catalog.json"),'public catalog must be source');
  assert.ok(read('shared/navigation.js').includes('permitNavigation'),'unfinished quiz protection must remain');
@@ -60,13 +60,13 @@ async function main(){
   assert.equal(await trigger.getAttribute('aria-expanded'),'false');
   assert.equal(await page.locator('#psn-resource-drawer').isHidden(),true);
   await trigger.click();
-  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
+  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===9);
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');
   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),true);
    for(const n of [7,8]){const section=page.locator('#psn-resource-drawer .psn-drawer-unit[data-psn-unit="'+n+'"]');assert.equal(await section.count(),1);assert.equal(await section.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),1,'Unit7 and Unit8 provisional ungraded practice; school scoring still held');}
   assert.equal(await page.locator('#psn-nav-backdrop').isVisible(),true);
   assert.ok((await page.locator('#psn-resource-drawer .psn-drawer-stage-links a').count())>=62,'all original catalogue resources plus existing video and unit links must remain in drawer');
-  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/8 available or provisional Grade XI unit menus/);
+  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/9 available or provisional Grade XI unit menus/);
   await page.locator('[data-psn-unit="4"] > summary').click();
   assert.equal(await page.locator('[data-psn-unit="4"]').evaluate(x=>x.open),true);
   assert.deepEqual(await page.locator('[data-psn-unit="4"] [data-psn-stage]').evaluateAll(els=>els.map(e=>e.dataset.psnStage)),['LEARN','EXPLORE','PRACTISE','PREPARE','TRACK'],'five-stage sidebar order must be consistent');
@@ -99,7 +99,7 @@ async function main(){
 
   await page.setViewportSize({width:390,height:844});
   await trigger.click();
-  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
+  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===9);
   const size=await page.evaluate(()=>{
    const drawer=document.getElementById('psn-resource-drawer');
    return {vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,
@@ -119,7 +119,7 @@ async function main(){
    await page.goto(base+file,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('psn-global-nav')!==null);
    await page.locator('#psn-global-nav .psn-nav-menu-button').click();
-   await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
+   await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===9);
    assert.equal(await page.locator('[data-psn-unit="1"]').count(),1,'drawer missing '+file);
    await page.keyboard.press('Escape');
    console.log('PASS previously missing nav: '+file);

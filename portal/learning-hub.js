@@ -63,6 +63,12 @@ function renderResourceList(grade,active){
       .map(u=>({id:'v337-unit8-original-set4-gas-work-and-laws',title:'Unit 8 · Set 4 · 12 original gas work and gas-law checks · Ungraded',
         description:'Standalone original NBF-based Topics 8.2–8.3 self-checks (including four linked scenario questions) with reviewed stepwise explanations. These same 12 are now also in the 60-question ungraded central Test Builder (not additional unique questions). No scores, cloud results or official per-item SLO certification.',
         category:'PRACTISE',href:'./unit-08-v337-topic82-83-set4-selfcheck.html',access:'public-link'}))];
+ // New publicly provisional units automatically gain a direct, live-count builder route.
+ const seenHref=new Set(records.map(x=>x?.href));
+ for(const u of visibleUnits.filter(x=>x.unit>=7&&x.practicePreviewStatus==='public-provisional'&&Number(x.partialTestBuilderMcqCount)>0)){
+  const href=u.practiceHref||'../build-your-physics-test.html?unit='+u.unit;
+  if(!seenHref.has(href))records.push({id:'v387-u'+u.unit+'-dynamic-builder',title:'Unit '+u.unit+' · '+u.partialTestBuilderMcqCount+' current provisional MCQs · Ungraded',category:'PRACTISE',href,access:'public-link'});
+ }
  const filter=byId('hub-resource-filter')?.value||'all';
  const term=(byId('hub-resource-search')?.value||'').trim().toLowerCase();
  const browseButton=byId('hub-browse-all');
@@ -123,7 +129,7 @@ function renderGrade(){
  const grade=catalogue.grades.find(g=>g.grade===11);
  if(!grade){line.textContent='Grade XI catalogue is not available.';return;}
  const published=grade.units.filter(u=>u.status==='available');
- const previews=grade.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
+ const previews=grade.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0);
  const studyOnly=grade.units.filter(isPublicStudyOnly);
  // A unit can qualify both as a practice preview and as a study-preview.
  // De-duplicate unit identities to avoid two cards/options for Unit 7.
@@ -142,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (16 grouped scenario questions); formal school-scored bank remains held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (16 grouped scenario questions); Unit 9 Waves has 24 original ungraded MCQs. Grade XI live total 2,388 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -169,7 +175,7 @@ function renderGrade(){
   card.append(top,desc,meta,note);
   const unitHref=(u.landingHref|| (isPublicStudyOnly(u)?u.learningPreviewHref:null))?safeHref(u.landingHref||u.learningPreviewHref):null;
   if(unitHref){const link=document.createElement('a');link.href=unitHref;link.className='btn btn-secondary btn-small';link.textContent=`Open Unit ${u.unit} ${u.practicePreviewStatus==='public-provisional'?'Learning Desk Preview':'Learning Desk'} ↗`;card.append(link);}
-  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount===60))){
+  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount===60)||(u.unit>=9&&u.practicePreviewStatus==='public-provisional'&&bankCount>0))){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
     if(practiceHref){const practice=document.createElement('a');practice.href=practiceHref;practice.className='btn btn-primary btn-small';practice.textContent=`Practise Unit ${u.unit} MCQs ↗`;card.append(practice);}
   }

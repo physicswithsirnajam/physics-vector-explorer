@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V386)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V387 · Unit 9 Early Practice)
 on:
   pull_request:
     paths:
@@ -42,6 +42,19 @@ on:
       - "scripts/test_grade11_v384_u9_83_source_slots_static.cjs"
       - "scripts/test_grade11_v385_u9_59_source_positions_static.cjs"
       - "scripts/test_grade11_v386_u9_final_source_closeout_static.cjs"
+      - "scripts/test_grade11_v387_unit9_early_live_mixed_static.cjs"
+      - "scripts/test_grade11_v387_unit9_early_live_mixed_browser.cjs"
+      - "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json"
+      - "question-bank/manifest.json"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "shared/navigation.js"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "portal/unit-09-learning-desk-v387.html"
+      - "portal/exam-quick-access.html"
+      - "practice-engine/index.html"
+      - "build-your-physics-test.html"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -175,6 +188,10 @@ jobs:
           node scripts/test_grade11_v385_u9_59_source_positions_static.cjs
           node --check scripts/test_grade11_v386_u9_final_source_closeout_static.cjs
           node scripts/test_grade11_v386_u9_final_source_closeout_static.cjs
+          node --check scripts/test_grade11_v387_unit9_early_live_mixed_static.cjs
+          node scripts/test_grade11_v387_unit9_early_live_mixed_static.cjs
+          node --check scripts/test_grade11_v343_all_unit_mix_static.cjs
+          node scripts/test_grade11_v343_all_unit_mix_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
@@ -187,3 +204,4 @@ jobs:
       - name: Live manifest, corrected 318-source dashboard and all grade filters
         run: |
           node scripts/test_grade11_v344_master_progress_browser.cjs
+          node scripts/test_grade11_v387_unit9_early_live_mixed_browser.cjs

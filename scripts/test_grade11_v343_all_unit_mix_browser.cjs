@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'question-bank/manifest.json'),'utf8'));
-const total=manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount;
+const total=manifest.grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount; // V387 actual 1–9, historical V343 eight-unit subset still tested
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8',
  '.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg',
  '.svg':'image/svg+xml','.woff2':'font/woff2','.b64':'text/plain; charset=utf-8'};
@@ -109,7 +109,7 @@ async function runStudentTest(browser,base,units,arrangement,count){
    try{
     await page.goto(base+'build-your-physics-test.html',{waitUntil:'domcontentloaded'});
     await page.locator('#allUnits').click();await ready(page);
-    assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
+    assert.equal(await page.locator('input[name="unit"]:checked').count(),9); // V387 all-units button exposes the newly released Waves starter bank
     // Use actual fetched banks, rather than only the synthetic planner fixture.
     const stats=await page.evaluate(()=>{
      const questions=Object.values(liveBanks).flatMap(bank=>bank.questions);

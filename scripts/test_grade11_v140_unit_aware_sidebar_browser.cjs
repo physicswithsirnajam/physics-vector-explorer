@@ -105,7 +105,7 @@ async function openMenu(page){
  },null,{timeout:18000});
  const label=await page.locator('.psn-drawer-loading').innerText();
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
- assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),8,'Two existing Unit7/8 public study-only menus now complement six earlier practice menus');
+ assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),9,'Unit9 early-access practice menu now complements preserved eight earlier unit menus');
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),2);
 }
 async function assertStages(page,unitNumber){
@@ -134,7 +134,7 @@ async function main(){
    await page.getByRole('button',{name:'Open unit resources menu'}).waitFor({state:'visible',timeout:10000});
    await openMenu(page);
    const units=page.locator('.psn-drawer-unit');
-   for(let n=1;n<=8;n++)await assertStages(page,n);
+   for(let n=1;n<=9;n++)await assertStages(page,n);
     for(const n of [7,8]){
       const study=page.locator('.psn-drawer-unit[data-psn-unit="'+n+'"]');
       assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),1,'Unit7 54 and Unit8 36 provisional browser self-practice; original textbook and school-scored banks still held');
@@ -143,9 +143,9 @@ async function main(){
    const u6=units.nth(5);
    assert.ok((await u6.textContent()).includes('individual teacher signoffs'));
    const future=page.locator('.psn-drawer-future');
-   assert.ok((await future.first().innerText()).includes('9–10'));
+   assert.ok((await future.first().innerText()).includes('10'));
    await future.first().locator('summary').click();
-   assert.ok((await future.first().innerText()).includes('Unit 9'));
+   assert.ok(!(await future.first().innerText()).includes('Unit 9'),'Unit9 now belongs in the playable provisional unit menu');
    assert.ok((await future.first().innerText()).includes('Unit 10'));
    assert.equal(await future.first().getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
     'Planned unit cannot show an unpublished MCQ bank');
@@ -162,7 +162,7 @@ async function main(){
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
    assert.deepEqual(errors.filter(e=>/navigation|drawer/i.test(e)),[]);
-   results.push({width,scenario:'existing public guide',stages:5,availableUnits:8,plannedUnits:6,
+   results.push({width,scenario:'existing public guide',stages:5,availableUnits:9,plannedUnits:5,
     supplementalLinksPresent:true,privateSourceNotUsed:true});
    await page.close();
 
@@ -234,6 +234,6 @@ async function main(){
   screenshots,liveTeacherAuthTested:false,officialVideosPublished:false,
   grade11Unit6FormalExamReleased:false,originalPublicMCQsUnchanged:true
  },null,2)+'\n');
- console.log('V140 PASS: unit-aware 5-stage drawer, 6 public/provisional units, 8 planned units, supplementary video routes, filter changes, 1280/390/320px and 3 screenshots.');
+ console.log('V140 PASS: unit-aware 5-stage drawer, 9 public/provisional units, 5 planned units, supplementary video routes, filter changes, 1280/390/320px and 3 screenshots.');
 }
 main().catch(err=>{console.error('V140 FAILED:',err.stack||err);process.exitCode=1;try{server.close()}catch{}});

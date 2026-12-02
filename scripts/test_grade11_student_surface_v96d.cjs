@@ -97,7 +97,7 @@ async function browserAudit(){
   const base='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   await page.locator('#psn-nav-menu-button, #psn-global-nav .psn-nav-menu-button').first().click();
-  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===8);
+  await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===9);
   assert.equal(await page.locator('#psn-resource-drawer a[href*="sites.google.com"]').count(),0);
   assert.equal(await page.locator('#psn-resource-drawer').getByRole('link',{name:'Notes & Concept Videos'}).count(),1);
   await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'});

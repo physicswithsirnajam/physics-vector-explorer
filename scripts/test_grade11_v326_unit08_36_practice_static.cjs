@@ -87,11 +87,11 @@ const quick=read('portal/exam-quick-access.html'),desk=read('portal/unit-08-lear
 for(const [name,s] of [['builder',builder],['engine',engine]])assert.ok(s.includes('practice-bank-unit8-v326.js')&&s.includes('practice-bank-unit8-v334-live.js'),'original adapter and V334 48-item runtime overlay missing from '+name);
 for(const [name,s] of [['builder',builder],['nav',nav],['guide',guide],['quick',quick],['desk',desk]])
  assert.ok(s.includes('build-your-physics-test.html?unit=8')||name==='builder','Unit8 direct practice link missing from '+name);
-assert.ok(builder.includes('value="8"')===false||builder.includes('live=n<=8')); // generated checkbox valid
-assert.ok(builder.includes('live=n<=8'));
-assert.ok(builder.includes('Number(el.value)>8'));
-assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
+assert.ok(builder.includes('value="8"')===false||builder.includes('live=n<=9')); // generated checkbox valid
+assert.ok(builder.includes('live=n<=9'));
+assert.ok(builder.includes('Number(el.value)>9'));
+assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8||u===9)"));
 assert.ok(engine.includes('unit8SloAuditNote'));
 assert.ok(sync.includes('v326ContainsUnit8')&&sync.includes('if(v326ContainsUnit8){updateButton();return;}'));
-assert.ok(read('shared/multi-unit-planner-v56.js').includes('const MAX_UNIT=8;'));
+assert.ok(read('shared/multi-unit-planner-v56.js').includes('const MAX_UNIT=9;'));
 console.log('V326 PASS: Unit7 54 + Unit8 36 (24 unchanged and 12 new/three 4-item scenarios), 2,340 total; arithmetic and original-held 50+14, Unit8 scored bank zero, browser-only no cloud, all entry points.');
