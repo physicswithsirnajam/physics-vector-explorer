@@ -54,6 +54,9 @@ async function smokeOne(browser,base,units,arrangement,count){
   assert.deepEqual([...selected].sort((a,b)=>a-b),units,'Every selected unit must contribute to the completed test');
   if(arrangement==='scenario')assert.ok(cases.size>=1,'Scenario-only must retain a full source context');
   for(const items of cases.values())assert.deepEqual(items,[1,2,3,4],'No split or reordered scenario');
+  // Every unattempted practice test requests confirmation; accept that dialog
+  // rather than having Playwright silently dismiss it and skip the result view.
+  page.once('dialog',dialog=>dialog.accept());
   await page.locator('#submit').click();
   await page.locator('#result:not(.hidden)').waitFor({timeout:30000});
   assert.equal(await page.locator('#save-result').isDisabled(),true,'Unit9 and mixed ungraded grades must never upload');
@@ -95,6 +98,9 @@ async function smokeOne(browser,base,units,arrangement,count){
     await page.goto(base+'build-your-physics-test.html?units=6,8,9',{waitUntil:'domcontentloaded'});
     await waitLive(page);
     assert.deepEqual(await page.locator('input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value))),[6,8,9]);
+    // A mixed test is not ready until all three independently fetched unit banks resolve.
+    await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('644 eligible MCQ'),null,{timeout:90000});
+    await page.locator('#quickStartLink').waitFor({state:'visible',timeout:15000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Mix Unit6 + 8 + 9 at 20 MCQs');
     await page.locator('#arrangement').selectOption('grouped');
     assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Mixed intact scenarios must be available');
