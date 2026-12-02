@@ -168,7 +168,7 @@ async function main(){
   // design; expand it before asserting an accessible learner link.
   await future.locator('summary.psn-drawer-unit-summary').click();
   assert.equal(await future.locator('a[href*="unit-07-learning-intro-v145.html"]').count(),1);
-  assert.equal(await guide.locator('.psn-drawer-unit').count(),8);
+  assert.equal(await guide.locator('.psn-drawer-unit').count(),9);
    assert.equal(await guide.locator('.psn-drawer-unit[data-psn-unit="7"] a[href*="build-your-physics-test.html?unit=7"]').count(),1,'First30 provisional Unit7 pilot link');
   await guide.close();
  }finally{
