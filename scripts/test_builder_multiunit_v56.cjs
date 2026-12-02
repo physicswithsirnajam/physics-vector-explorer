@@ -100,11 +100,12 @@ async function actualBrowser(){
 
   await page.goto(base+'build-your-physics-test.html',{waitUntil:'networkidle'});
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2364 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2388 eligible MCQ'));
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
   await page.locator('input[name="unit"][value="6"]').uncheck();
   await page.locator('input[name="unit"][value="7"]').uncheck();
-   await page.locator('input[name="unit"][value="8"]').uncheck(); // Preserve original 5-unit scenario regression.
+   await page.locator('input[name="unit"][value="8"]').uncheck();
+   await page.locator('input[name="unit"][value="9"]').uncheck(); // Preserve original 5-unit scenario regression.
   await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('1690 eligible MCQ'));
   assert.equal(await page.locator('input[name="unit"]:checked').count(),5);
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);
@@ -162,9 +163,9 @@ async function actualBrowser(){
   await page.goto(base+'practice-engine/index.html?units=1%2C1&count=20',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
   assert.equal(await page.locator('#start').isVisible(),false,'duplicate unit requests fail closed');
-  await page.goto(base+'practice-engine/index.html?units=1%2C9&count=20',{waitUntil:'networkidle'});
+  await page.goto(base+'practice-engine/index.html?units=1%2C10&count=20',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
-  assert.equal(await page.locator('#start').isVisible(),false,'unit 9 still unavailable: invalid direct URLs fail closed');
+  assert.equal(await page.locator('#start').isVisible(),false,'unit 10 still unavailable: invalid direct URLs fail closed');
 
   await page.goto(base+'build-your-physics-test.html?units=1,3,5',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
