@@ -1,0 +1,41 @@
+name: Grade XI V388 Student Unit2 Q119 Standalone Context Regression
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-02.json"
+      - "question-bank/manifest.json"
+      - "shared/practice-bank-adapter-v55.js"
+      - "practice-engine/index.html"
+      - "scripts/validate_unit02_bank.py"
+      - "scripts/check_grade11_mcq_context.py"
+      - "scripts/test_grade11_v388_unit02_q119_student_context.cjs"
+      - ".github/workflows/validate-grade11-v388-unit02-q119-context.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-02.json"
+      - "question-bank/manifest.json"
+      - "shared/practice-bank-adapter-v55.js"
+      - "practice-engine/index.html"
+      - "scripts/validate_unit02_bank.py"
+      - "scripts/check_grade11_mcq_context.py"
+      - "scripts/test_grade11_v388_unit02_q119_student_context.cjs"
+      - ".github/workflows/validate-grade11-v388-unit02-q119-context.yml"
+  workflow_dispatch:
+jobs:
+  validate-reported-context-and-source-provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify student Q119 browser context, option shuffling and issue reporting
+        run: node scripts/test_grade11_v388_unit02_q119_student_context.cjs
+      - name: Validate complete pinned original Unit2 bank and checksum
+        run: python3 scripts/validate_unit02_bank.py
+      - name: Validate all source-dependent Grade XI question contexts
+        run: python3 scripts/check_grade11_mcq_context.py
