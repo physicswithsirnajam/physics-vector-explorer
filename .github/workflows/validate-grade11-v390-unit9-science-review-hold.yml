@@ -1,0 +1,39 @@
+name: Grade XI V390 Unit9 Independent Candidate Science Review (HOLD)
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json"
+      - "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json"
+      - "quality/master-progress/v390-u9-science-qc-handoff.md"
+      - "scripts/audit_grade11_v390_unit9_science_review_proposals.cjs"
+      - ".github/workflows/validate-grade11-v390-unit9-science-review-hold.yml"
+      - "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json"
+      - "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json"
+      - "quality/master-progress/v390-u9-science-qc-handoff.md"
+      - "scripts/audit_grade11_v390_unit9_science_review_proposals.cjs"
+      - ".github/workflows/validate-grade11-v390-unit9-science-review-hold.yml"
+      - "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json"
+  workflow_dispatch:
+jobs:
+  validate-proposed-edits-without-publishing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check V390 science review, original keys, and human signoff holds
+        run: node scripts/audit_grade11_v390_unit9_science_review_proposals.cjs
+      - name: Confirm the 16 original candidates remain held
+        run: node scripts/audit_grade11_v389_u9_four_gap_slo_teacher_hold.cjs
+      - name: Protect 24 original Waves live items and all-unit selection
+        run: node scripts/test_grade11_v387_unit9_early_live_mixed_static.cjs
+      - name: Preserve actual Unit 2 Q119 student context in the practice adapter
+        run: node scripts/test_grade11_v388_unit02_q119_student_context.cjs
