@@ -85,8 +85,11 @@ for(const arrangement of ['random','grouped']){
  assert.match(p.reason,/Unit 6 has no eligible MCQs/);
 }
 assert.equal(planner.isValidUnits([6,6]),false);
-assert.equal(planner.isValidUnits([6,9]),false);
+// V387: original V343 source-bank fixture remains eight units, but the live
+// planner now allows Unit9 once its independent 24-question starter bank loads.
+assert.equal(planner.isValidUnits([6,9]),true);
+assert.equal(planner.isValidUnits([6,10]),false);
 assert.match(engine,/PSNMultiUnitV56\.plan\(bank\.questions,eligible,cfg\.units,cfg\.arrangement,cfg\.count/);
 assert.match(engine,/!cfg\.units\.every\(u=>test\.some\(q=>q\.unit===u\)\)/);
 assert.match(engine,/cfg\.units\.some\(u=>u===7\|\|u===8\)/,'Provisional Unit7/8 results must never trigger school-result saving');
-console.log('V343 STATIC PASS: '+randomChecks+' random + '+groupedChecks+' grouped 20-MCQ subset combinations; '+shortChecks+' Unit6 count/mode cases; strict scenario-only rejection, complete groups, 8 live activation checks, inventory '+manifest.totalPublicBrowserPracticeMcqCount+'.');
+console.log('V343 STATIC PASS: '+randomChecks+' random + '+groupedChecks+' grouped 20-MCQ subset combinations; '+shortChecks+' Unit6 count/mode cases; strict scenario-only rejection, complete groups, 8 historical baseline activation checks (V387 Waves overlay separately tested), inventory '+manifest.totalPublicBrowserPracticeMcqCount+'.');
