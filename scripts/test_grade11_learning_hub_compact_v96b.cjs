@@ -37,8 +37,8 @@ function staticChecks(){
  assert.equal(catalog.resources.length,59);
  assert.equal(grade.units.filter(u=>u.status==='available').length,5);
  const provisional=grade.units.filter(u=>u.practicePreviewStatus==='public-provisional');
- assert.deepEqual(provisional.map(u=>u.unit),[6,7,8],'Units 6–8 now have independently described provisional self-practice');
- assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,60]);
+ assert.deepEqual(provisional.map(u=>u.unit),[6,7,8,9],'Units 6–9 have independently described provisional self-practice');
+ assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,60,24]);
  assert.equal(unit7.questionBankCount,0,'Unit7 provisional practice must not be represented as certified scored bank');
  assert.equal(unit7.examReady,false);
  assert.equal(unit7.cloudResultSaving,false);
@@ -87,9 +87,9 @@ async function browserChecks(){
   const page=await browser.newPage({viewport:{width:1240,height:860}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/portal/__v96b_test__.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('hub-linked-units')?.textContent==='8');
-  assert.equal(await page.locator('#hub-unit-filter option').count(),9,'All plus eight study/practice units');
-  assert.equal(await page.locator('#hub-units article').count(),8);
+  await page.waitForFunction(()=>document.getElementById('hub-linked-units')?.textContent==='9');
+  assert.equal(await page.locator('#hub-unit-filter option').count(),10,'All plus nine study/practice units');
+  assert.equal(await page.locator('#hub-units article').count(),9);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0,'Do not eagerly list 62 links');
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').getAttribute('open'),null,'Advanced links collapsed initially');
   assert.equal(await page.locator('.hub-optional-guide').getAttribute('open'),null,'Learning path collapsed initially');
@@ -121,10 +121,10 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),8);
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),true,'Unit6 extras hidden for other unit');
   await page.locator('#hub-unit-filter').selectOption('all');
-  assert.equal(await page.locator('#hub-units article').count(),8);
+  assert.equal(await page.locator('#hub-units article').count(),9);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),79,'Retain 78 previous resources plus one standalone original Unit8 Set4 study link');
+  assert.equal(await page.locator('#hub-resources .hub-resource').count(),83,'Retain original 79 resources and add four original Unit9 Waves study/practice routes');
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
@@ -135,7 +135,7 @@ async function browserChecks(){
   const rect=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth}));
   assert.ok(rect.sw<=rect.vw+2,'390px mobile horizontal overflow '+JSON.stringify(rect));
   assert.deepEqual(errors,[],'No browser JavaScript exceptions');
-  console.log('V96-B browser PASS: 8 compact study/practice units; Unit6 3 links, Unit7 3 study + 1 ungraded MCQ link, Unit8 10 study links, Unit2 8 links; all 79 opt-in resource links, search and mobile 390px.');
+  console.log('V96-B browser PASS: 9 compact study/practice units; Unit6 3 links, Unit7 3 study + 1 ungraded MCQ link, Unit8 10 study links, Unit2 8 links; all 83 opt-in resource links, search and mobile 390px.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 async function main(){staticChecks();await browserChecks()}
