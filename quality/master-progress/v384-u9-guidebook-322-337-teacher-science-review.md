@@ -13,6 +13,21 @@
 | New independent selected physics checks | — | 16 | Not full option audit |
 | New academic/scientific issue flags | — | 10 | Original source holds maintained |
 
+## Exact printed-page / photographed-spread navigation
+
+| Guidebook PDF page | Printed left | Printed right | Left-page visual topic | Right-page visual topic | Required caution |
+|---:|---:|---:|---|---|---|
+| 7 | 322 | 323 | Doppler ultrasound for heart/blood flow and sonar applications; Doppler applications MCQs 1–4 | Doppler application MCQs 5–10 and 4-item medical ultrasound Scenario 5; first 2 kHz/5 MHz/1540 m/s reflected-blood numerical | Distinguish D-04 conceptual applications from additional two-way blood-flow Application calculations. Animal hearing question is not an assessed SLO. |
+| 8 | 324 | 325 | 9.3 Superposition; vector addition, coherence and direct D-07/D-14 examples | 7 superposition/coherence standalone MCQs and four-item Rawal Lake displacement Scenario 6 | Some source items overgeneralize stationary waves/interference/beats without coherence, amplitude and frequency-closeness conditions. |
+| 9 | 326 | 327 | 9.4 Interference, path and phase differences with diagrams | Sound-interference U-tube experiment, noise-canceling headphones and standalone interference MCQs 1–3 | Source condition saying all interfering waves must travel in same direction is not generally necessary. |
+| 10 | 328 | 329 | Interference standalone MCQs 4–12, four-item two-speaker Scenario 7 | Four-item active-noise-cancelling Scenario 8; 9.5 Beats introduction | Headphone scenario distinguishes destructive opposite-phase cancellation from an explicitly same-phase amplitude sum. |
+| 11 | 330 | 331 | Beat-frequency theory and practical instrument tuning to a reference tone | Nine beat standalone MCQs and reproduced textbook Example 9.3 with incorrect subtraction | 750–390 is 360 Hz not source's 380 Hz; two far-separated tones are a poor illustration of perceptually distinct slow beats. |
+| 12 | 332 | 333 | Four-item tabla 256Hz Scenario 9 and four-item mosque speakers 500Hz Scenario 10 | Reflection-phase reference table and 9.6 stationary wave formation with graphical sequence (D-11) | Beats ± differences have two possible frequencies until another observation is provided. Graphical formation D-11 is Summative. |
+| 13 | 334 | 335 | Stationary-wave characteristics, nine standalone MCQs and vibrating-milk demo | 9.6.1 stretched string setup, first and second modes, relation between string tension, mass per length and wave speed | Source hands-on demonstration and microwave demonstration correspond to D-10 Formative; harmonic concepts D-12 Summative Understanding. |
+| 14 | 336 | 337 | Stretched-string third and n-th harmonics; fundamental f1=(1/2L)√(T/μ) | Harmonics/overtones table and twelve string-mode MCQs including numerical f_n, tension, segments and node spacing | Most string calculations are Application but D-12 lists Understanding; cognitive/SLO evidence required before scored assessment. |
+
+These page labels were verified against the uploaded photographed guidebook; topic summaries are first-pass observations, not publisher question/answer reproductions.
+
 ## Original source block navigation (IDs only, no publisher question reproduction)
 
 | Source block | Printed pages | Standalone or scenario | Items | Provisional focus |
