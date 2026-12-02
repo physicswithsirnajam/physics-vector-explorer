@@ -27,6 +27,8 @@
 
 ### 01 · XI-U08-V371-DRAFT-01
 
+**Inherited original source index:** `XI-GB-U08-B09-Q007`, printed page 275; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** A closed gas is compressed slowly by a frictionless piston inside a perfectly insulated cylinder. Which condition makes this particular process adiabatic?
 
 **Preliminary key B** · Proposed SLO `P-11-C-08`, Understanding · **HOLD — curriculum/cognition**
@@ -49,6 +51,8 @@
 ---
 
 ### 02 · XI-U08-V371-DRAFT-02
+
+**Inherited original source index:** `XI-GB-U08-B09-Q008`, printed page 276; publisher page/keys not freshly inspected in V378.
 
 **Independent question (teacher-only):** A closed gas system loses 240 J of internal energy while doing 240 J of boundary work on its surroundings. There are no other energy transfers. With heat positive into the gas, how much heat crosses its boundary?
 
@@ -75,6 +79,8 @@
 
 ### 03 · XI-U08-V371-DRAFT-03
 
+**Inherited original source index:** `XI-GB-U08-B13-Q001`, printed page 281; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** A gas is compressed by a piston that slides with appreciable dry friction. Which statement is necessarily supported by the presence of that friction?
 
 **Preliminary key C** · Proposed SLO `P-11-C-14`, Understanding · Candidate for teacher review
@@ -98,6 +104,8 @@
 
 ### 04 · XI-U08-V371-DRAFT-04
 
+**Inherited original source index:** `XI-GB-U08-B13-Q002`, printed page 281; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** Warm water and colder milk are allowed to mix spontaneously in a thermally insulated cup. They approach one common temperature. Which description fits the overall process?
 
 **Preliminary key B** · Proposed SLO `P-11-C-14`, Understanding · Candidate for teacher review
@@ -120,6 +128,8 @@
 ---
 
 ### 05 · XI-U08-V371-DRAFT-05
+
+**Inherited original source index:** `XI-GB-U08-B14-Q002`, printed page 283; publisher page/keys not freshly inspected in V378.
 
 **Independent question (teacher-only):** An inventor claims that a cyclic machine receives 450 J of heat from a single reservoir and delivers 450 J of net work, with no other net change anywhere. Which statement prohibits the claim?
 
@@ -146,6 +156,8 @@
 
 ### 06 · XI-U08-V371-DRAFT-06
 
+**Inherited original source index:** `XI-GB-U08-B15-Q007`, printed page 287; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** A reversible Carnot engine operates between a hot reservoir at 650 K and a cold reservoir at 260 K. What is its maximum theoretical thermal efficiency?
 
 **Preliminary key B** · Proposed SLO `P-11-C-23`, Application · **HOLD — curriculum/cognition**
@@ -170,6 +182,8 @@
 ---
 
 ### 07 · XI-U08-V371-DRAFT-07
+
+**Inherited original source index:** `XI-GB-U08-B15-Q012`, printed page 287; publisher page/keys not freshly inspected in V378.
 
 **Independent question (teacher-only):** An ideal-gas working fluid completes a four-stage heat-engine cycle and returns exactly to its starting thermodynamic state. What must be true?
 
@@ -196,6 +210,8 @@
 
 ### 08 · XI-U08-V371-DRAFT-08
 
+**Inherited original source index:** `XI-GB-U08-B17-Q006`, printed page 295; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** An ideal gas expands reversibly and isothermally at 300 K while absorbing 600 J of heat from a reservoir at the same temperature. What is the entropy change of the gas?
 
 **Preliminary key C** · Proposed SLO `P-11-C-22`, Application · **HOLD — curriculum/cognition**
@@ -221,6 +237,8 @@
 
 ### 09 · XI-U08-V371-DRAFT-09
 
+**Inherited original source index:** `XI-GB-U08-B17-Q007`, printed page 295; publisher page/keys not freshly inspected in V378.
+
 **Independent question (teacher-only):** A complete isolated composite system undergoes a thermodynamic change. Which statement is consistent with the Second Law?
 
 **Preliminary key B** · Proposed SLO `P-11-C-15`, Understanding · Candidate for teacher review
@@ -243,6 +261,8 @@
 ---
 
 ### 10 · XI-U08-V371-DRAFT-10
+
+**Inherited original source index:** `XI-GB-U08-B17-Q011`, printed page 296; publisher page/keys not freshly inspected in V378.
 
 **Independent question (teacher-only):** A proposed cyclic heat engine can exchange heat only with two reservoirs maintained at the same absolute temperature, 320 K. What is its maximum Carnot efficiency?
 
