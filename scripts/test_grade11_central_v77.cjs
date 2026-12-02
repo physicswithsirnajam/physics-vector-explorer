@@ -136,8 +136,8 @@ async function browserCheck(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Do not invent individual B33 tags');
   await page.locator('#slo').fill('');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2364 eligible MCQ'));
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),8);
+  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2388 eligible MCQ'));
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'six-unit 30-MCQ plan not feasible');
   await page.locator('#arrangement').selectOption('scenario');
