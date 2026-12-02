@@ -192,7 +192,7 @@ The photographed publisher answer table labels question3 **D**. However Scenario
 
 | Review identifier | Printed/exercise context | Recomputed physics result | Source / summative disposition |
 |---|---|---|---|
-| XI-U09-V386-CHECK-01 | Scenario19 original λ2m gap2m | 1 gap-to-wavelength ratio | noticeable diffraction |
+| XI-U09-V386-CHECK-01 | Printed p354 Scenario19 original 2m water wavelength through a 2m opening | 1 gap-to-wavelength ratio | noticeable diffraction |
 | XI-U09-V386-CHECK-02 | Scenario19 Q3 original λ2m gap0.10m | 0.05 gap-to-wavelength ratio | P0 wrong printed D; provisional source answer C |
 | XI-U09-V386-CHECK-03 | Scenario19 Q4 original λ2m gap1.5cm | 0.0075 gap-to-wavelength ratio | strong spreading, conceptual |
 | XI-U09-V386-CHECK-04 | Textbook exercise amplitude doubles | 4 intensity factor | preflight correct |
@@ -207,7 +207,7 @@ The photographed publisher answer table labels question3 **D**. However Scenario
 | XI-U09-V386-CHECK-13 | Textbook numerical9.3 second mode λ string1.2m | 1.2 m | preflight correct |
 | XI-U09-V386-CHECK-14 | Textbook numerical9.3 third mode λ string1.2m | 0.8 m | preflight correct |
 | XI-U09-V386-CHECK-15 | Numerical9.4 third mode f from 45cycles/10sec | 4.5 Hz | preflight correct |
-| XI-U09-V386-CHECK-16 | Numerical9.4 period at f4.5 | 0.2222222222222222 s | source rounded to0.22 |
+| XI-U09-V386-CHECK-16 | Printed p369 numerical9.4 period of the third string harmonic at 4.5Hz | 0.2222222222222222 s | source rounded to0.22 |
 | XI-U09-V386-CHECK-17 | Numerical9.4 wavelength of third harmonic with L6m | 4 m | preflight correct |
 | XI-U09-V386-CHECK-18 | Numerical9.4 wave speed 4.5Hz×4m | 18 m/s | preflight correct |
 | XI-U09-V386-CHECK-19 | Numerical9.5 sound speed at18.6C | 343.346 m/s | source rounded343 |
