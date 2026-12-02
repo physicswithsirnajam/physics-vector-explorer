@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V390-U09-V389-16-CANDIDATE-FIRST-PASS-SCIENCE-QC",
+  "sourceCandidateFile": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+  "priorCandidateCount": 16,
+  "proposedRevisionCount": 11,
+  "compulsoryRevisionQuestionNumbers": [
+    32,
+    39
+  ],
+  "optionalRevisionQuestionNumbers": [
+    25,
+    27,
+    28,
+    29,
+    30,
+    31,
+    36,
+    37,
+    38
+  ],
+  "originalsRetainedWithoutProposedChange": [
+    26,
+    33,
+    34,
+    35,
+    40
+  ],
+  "allSixteenReviewedForKeyAndTopicLead": true,
+  "qualifiedTeacherHumanSignoff": false,
+  "teacherApprovalStatus": "ALL-PENDING",
+  "studentPublishingAllowed": false,
+  "sourcePublisherMCQsImported": false,
+  "originalV389CandidatesMutated": false,
+  "publicV38724Mutated": false,
+  "expectedLiveUnit9Count": 24,
+  "expectedTotalLivePracticeCount": 2388,
+  "strictNotes": "Proposals are not a scientific publisher approval or actual qualified teacher signoff. Keep the V389 source records intact and apply approved revisions only in a separate student-release PR after teacher review.",
+  "proposedRevisions": [
+    {
+      "sourceQuestionNumber": 25,
+      "questionId": "XI-U09-V389-25",
+      "originalCorrectOptionId": "A",
+      "topicLead": "P-11-D-04",
+      "priority": "optional",
+      "reason": "Original non-key choices (device casing, pavement temperature, car length) are implausibly unrelated to Doppler instrumentation; replace with authentic signal-based misconceptions.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "A roadside Doppler radar compares the outgoing microwave signal with the echo from a car moving along the radar beam. Which measured difference is used to infer the car's radial speed?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "A frequency shift between the outgoing and returned microwaves",
+          "rationale": "The Doppler frequency difference is related to the component of target velocity along the radar beam; reflection can produce a shifted return.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "The round-trip delay from a single transmitted pulse, without comparing successive distances",
+          "rationale": "One round-trip travel delay can estimate range but does not by itself identify the target's radial speed without changes over time.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "A change in the echo's strength caused solely by the reflecting surface",
+          "rationale": "Echo strength depends on several factors, including reflectivity and distance, and is not the Doppler frequency difference used here.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "The total number of pulses that the radar is configured to transmit",
+          "rationale": "The preset number of radar pulses is a transmitter setting, not the observed frequency shift that reveals radial target motion.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "A",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 27,
+      "questionId": "XI-U09-V389-27",
+      "originalCorrectOptionId": "C",
+      "topicLead": "P-11-D-04",
+      "priority": "optional",
+      "reason": "Original false options about blood group, total body-cell count and cell mass are too implausible for HSSC-I; use related ultrasound/flow quantities.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "A clinician uses Doppler ultrasound to assess moving blood. Which quantity is obtained most directly from the returned ultrasound frequency change?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "The beam-to-flow angle without any additional directional information",
+          "rationale": "A Doppler shift alone provides information about beam-aligned motion but cannot separately determine the beam-to-flow angle.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "The local blood pressure from the Doppler frequency change alone",
+          "rationale": "Blood pressure is not uniquely determined by the Doppler frequency shift; other measurements and physical information would be needed.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "The component of blood-flow velocity along the sound beam",
+          "rationale": "The returned Doppler shift is associated with the velocity component along the ultrasound beam, with frequency and beam geometry considerations.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "The total volume of blood passing through the heart each minute, without vessel information",
+          "rationale": "Volumetric cardiac flow needs additional area and flow-profile information; the Doppler frequency shift alone does not directly provide it.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "C",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 28,
+      "questionId": "XI-U09-V389-28",
+      "originalCorrectOptionId": "D",
+      "topicLead": "P-11-D-04",
+      "priority": "optional",
+      "reason": "Replace dimensionally impossible amplitude-frequency distractor and obviously impossible zero-frequency distractor with common reflection misconceptions.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "A stationary sonar transmitter receives an echo reflected from a submarine moving directly toward it through still water. Compared with the echo from the same submarine held stationary, what happens to the received echo frequency?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "It stays at the transmitted frequency because reflection can never shift wave frequency",
+          "rationale": "A moving reflecting surface can impose a Doppler shift on a returned wave, even when the transmitter is stationary.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "It becomes lower because a reflected echo always has a lower frequency",
+          "rationale": "A reflected wave does not invariably have a lower frequency; the direction of the reflecting target's motion matters.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "It changes only in intensity while its frequency necessarily remains unchanged",
+          "rationale": "An echo's frequency can change when it is reflected from a moving target, not just its amplitude or intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "It becomes higher because the approaching reflector produces a Doppler shift",
+          "rationale": "An approaching moving reflector causes a higher returned echo frequency than an otherwise identical stationary reflector.",
+          "provisionalCorrect": true
+        }
+      ],
+      "proposedKey": "D",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 29,
+      "questionId": "XI-U09-V389-29",
+      "originalCorrectOptionId": "A",
+      "topicLead": "P-11-D-15",
+      "priority": "optional",
+      "reason": "Improve unrealistically absurd temperature-doubling distractor while preserving the unique relative-phase interpretation of beats.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "Two nearby but unequal audio frequencies are sounded together at a fixed point. What produces the regularly changing loudness commonly called beats?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "The relative phase changes gradually, alternately reinforcing and cancelling sound",
+          "rationale": "Nearby unequal frequencies make the phase relation drift, leading to alternating constructive and destructive superposition at a listener.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "Each individual source must periodically change its own emitted frequency",
+          "rationale": "Ordinary beats can occur with both emitters holding constant but slightly different frequencies; neither must change its pitch periodically.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "The speed of sound must alternate whenever the loudness reaches a minimum",
+          "rationale": "A changing speed of sound is not necessary to create a beat envelope when two stable nearby frequencies interfere.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "The two source frequencies must be exactly identical to create repeated beats",
+          "rationale": "Identical frequencies with fixed phase difference do not cause a slow drifting beat envelope; a small difference in frequency is required.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "A",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 30,
+      "questionId": "XI-U09-V389-30",
+      "originalCorrectOptionId": "B",
+      "topicLead": "P-11-D-15",
+      "priority": "optional",
+      "reason": "Original options involving negative sound speed and permanently stopped sources are too easy; use misconceptions about phase, source amplitude and changing pitch.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "At a quiet interval of a regular beat pattern produced by two similar-frequency tones, what is happening to the sound disturbances at the listener?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "The two arriving waves are reinforcing in phase, so their resultant amplitude is smallest",
+          "rationale": "In-phase addition produces reinforcement rather than a quiet beat minimum, so this contradicts superposition of the waves.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "Their displacements are partially or nearly completely cancelling",
+          "rationale": "At a beat minimum, the instantaneous phase relationship causes destructive superposition and a smaller resultant displacement amplitude.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "The amplitude of each source must briefly become zero at the quiet interval",
+          "rationale": "The sources may continue emitting with steady amplitudes; minima occur in the resulting combination at the listener.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "Both source frequencies must momentarily fall at every minimum in the beat envelope",
+          "rationale": "Both source frequencies can stay constant while their relative phase changes and produces the alternating loudness of beats.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "B",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 31,
+      "questionId": "XI-U09-V389-31",
+      "originalCorrectOptionId": "C",
+      "topicLead": "P-11-D-15",
+      "priority": "optional",
+      "reason": "Replace the blinking-based distractor and clarify that a constant phase relation does not generate a slow difference-frequency beat.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "Two steady sound sources emit exactly the same frequency and maintain a fixed phase difference at a listener. Which statement about a slow beat pattern due to a frequency difference is correct?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "Their beat envelope must oscillate at twice the common source frequency",
+          "rationale": "Two equal frequencies do not create a slow difference-frequency envelope; doubling the common frequency is not the beat rate.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "A changing beat envelope is guaranteed whenever the source amplitudes differ",
+          "rationale": "Unequal amplitudes can change the net amplitude, but with a fixed phase relation they do not produce a drifting beat envelope.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "No slow periodic beat envelope arises from a frequency difference",
+          "rationale": "Because the frequencies are equal, the difference frequency is zero and no slow periodic beat envelope is generated.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "The beat rate equals the common frequency of either source",
+          "rationale": "The beat rate depends on the difference between source frequencies; it is not automatically equal to either source frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "C",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 32,
+      "questionId": "XI-U09-V389-32",
+      "originalCorrectOptionId": "D",
+      "topicLead": "P-11-D-15",
+      "priority": "compulsory",
+      "reason": "The original says the frequency difference becomes smaller but permits reaching zero; at zero beat rate, the interval between successive beat maxima is not defined. Explicitly require a positive nonzero difference.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": false,
+      "proposedStem": "Two steady, audible tones have different but close frequencies. If their positive frequency difference becomes smaller but remains nonzero, what happens to the interval between successive beat loudness maxima?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "It becomes shorter because the source frequencies are close",
+          "rationale": "A smaller difference frequency leads to a longer rather than shorter interval between successive loudness maxima.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "It approaches zero as the tones approach the same frequency",
+          "rationale": "The interval is inversely proportional to the nonzero frequency difference, so it does not approach zero as the tones converge.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "It stays fixed as long as the two tones are individually audible",
+          "rationale": "Simply keeping both tones audible does not make their changing difference frequency or beat interval constant.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "It becomes longer because the beat frequency is reduced",
+          "rationale": "The beat rate equals the magnitude of the difference frequency, so a smaller nonzero rate means maxima are farther apart.",
+          "provisionalCorrect": true
+        }
+      ],
+      "proposedKey": "D",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 36,
+      "questionId": "XI-U09-V389-36",
+      "originalCorrectOptionId": "D",
+      "topicLead": "P-11-D-16",
+      "priority": "optional",
+      "reason": "Original distractor about string length suddenly becoming infinite is not a realistic tuning misconception.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "While tuning a string against a steady reference tone, beats slow to nearly zero and then speed up as the musician continues tightening. What is the best interpretation?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "The reference tone must stop vibrating at the moment the beats nearly disappear",
+          "rationale": "The reference can continue vibrating steadily even when the instrument and reference briefly match in pitch.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "The string is guaranteed to remain below the reference pitch after the beat minimum",
+          "rationale": "A minimum followed by increasing beat rate under continued tightening suggests the string may have passed above the reference pitch.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "Faster beats after the minimum prove the reference changed its pitch",
+          "rationale": "A stable reference can remain at fixed frequency while the instrument crosses its value and the beat rate rises again.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "The string likely passed through the matching pitch, so the musician should reverse slightly",
+          "rationale": "As the tightened string's frequency crosses the reference, their difference first reaches a minimum then increases.",
+          "provisionalCorrect": true
+        }
+      ],
+      "proposedKey": "D",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 37,
+      "questionId": "XI-U09-V389-37",
+      "originalCorrectOptionId": "A",
+      "topicLead": "P-11-D-17",
+      "priority": "optional",
+      "reason": "Three original distractors involve impossible effects on the Sun or atmosphere and do not test the actual polarization mechanism.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "A photographer rotates a polarizing filter while viewing a clear portion of the daylight sky. Why can the sky's apparent contrast change?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "Some scattered skylight is polarized, and the filter selects a transmission direction",
+          "rationale": "Scattered sky light can be partially polarized, so rotating a polarizer changes transmission and the perceived contrast.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "The filter alters how strongly sunlight is scattered by atmospheric molecules before reaching the camera",
+          "rationale": "A camera-mounted polarizer changes the light admitted into the lens; it does not rearrange how the atmosphere scattered the light.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "The filter changes the frequency of scattered skylight so that blue becomes red",
+          "rationale": "Ordinary linear polarizers select electric-field orientations rather than changing the frequency of transmitted skylight.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "All skylight is entirely unpolarized and is transmitted equally for every filter orientation",
+          "rationale": "Daylight scattered by the atmosphere is often partially polarized, and its transmission can depend strongly on filter angle.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "A",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 38,
+      "questionId": "XI-U09-V389-38",
+      "originalCorrectOptionId": "B",
+      "topicLead": "P-11-D-17",
+      "priority": "optional",
+      "reason": "Original distractors about zero density and nuclear radiation are unconvincing; replace with plausible but incorrect optical interpretations.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": true,
+      "proposedStem": "A transparent plastic specimen is placed between polarizing filters while mechanical load is applied. Colored or bright–dark patterns appear in a suitable optical setup. What is the useful principle?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "The load produces visible fringes directly, without changing the light's polarization state",
+          "rationale": "The displayed fringes in photoelasticity arise because stress changes optical retardation between polarization components, not because loading produces them directly without polarization effects.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "Applied stress can cause birefringence that changes transmitted polarized light",
+          "rationale": "Stress-induced birefringence changes relative optical phase and polarization, producing the visible photoelastic fringes in an appropriate polarized-light setup.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "The colored fringes identify only the thickness of the model, independently of applied stress",
+          "rationale": "Thickness can influence retardation, but stress-dependent birefringence is essential to the loading-related fringe changes in this demonstration.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "D",
+          "text": "The filters measure stress by changing the material's electrical resistance",
+          "rationale": "Photoelastic polarizers analyze transmitted light; they do not need to alter the specimen's electrical resistance to reveal stress patterns.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "B",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    },
+    {
+      "sourceQuestionNumber": 39,
+      "questionId": "XI-U09-V389-39",
+      "originalCorrectOptionId": "C",
+      "topicLead": "P-11-D-17",
+      "priority": "compulsory",
+      "reason": "Near-duplicate of MCQ37: both ask whether rotating a polarizer changes sky contrast. Replace with an independently discriminating question on viewing-angle dependence of skylight polarization.",
+      "originalMayRemainAndRevisedVersionBeAddedInstead": false,
+      "proposedStem": "In a clear sky where Rayleigh scattering is dominant, a photographer notices a polarizing filter affects skylight brightness more strongly when looking roughly 90° away from the Sun than when looking close to it. What best explains this?",
+      "proposedOptions": [
+        {
+          "id": "A",
+          "text": "Skylight has no linear polarization at any viewing angle",
+          "rationale": "Scattered skylight can be partially linearly polarized, especially near a right-angle scattering geometry, so zero polarization at all directions is incorrect.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "B",
+          "text": "The polarizer changes the Sun's direction whenever the camera rotates",
+          "rationale": "A polarizing filter selects field orientations at the camera; it does not physically change the location or direction of the Sun.",
+          "provisionalCorrect": false
+        },
+        {
+          "id": "C",
+          "text": "Scattered skylight is generally more strongly linearly polarized near a 90° scattering angle",
+          "rationale": "For Rayleigh scattering, the degree of linear polarization is greatest around a 90° scattering angle, making polarizer rotation more effective.",
+          "provisionalCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "The polarization of skylight is exactly the same in every viewing direction",
+          "rationale": "The degree and direction of skylight polarization vary with scattering geometry, so equal polarization in every direction is false.",
+          "provisionalCorrect": false
+        }
+      ],
+      "proposedKey": "C",
+      "teacherApprovalStatus": "PENDING",
+      "independentScienceReview": "AI-analytical-preflight-not-qualified-human-signoff",
+      "studentPublishApproved": false
+    }
+  ]
+}
