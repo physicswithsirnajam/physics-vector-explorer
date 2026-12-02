@@ -147,7 +147,7 @@ async function main(){
    assert.ok((await future.innerText()).includes('Provisional self-practice only'));
     assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1);
    assert.equal(await future.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1);
-   assert.equal(await page.locator('.psn-drawer-unit').count(),8,
+   assert.equal(await page.locator('.psn-drawer-unit').count(),9,
     'Unit7 study lessons are visible but its scored MCQ bank remains withheld');
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
