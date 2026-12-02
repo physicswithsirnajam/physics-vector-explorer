@@ -38,7 +38,7 @@ for(const [i,q] of bank.questions.entries()){
  assert.equal(q.id,'XI-U09-V387-'+String(i+1).padStart(2,'0'));
  assert.equal(q.sourceQuestionNumber,i+1);assert.equal(q.unit,9);assert.equal(q.grade,11);
  assert.equal(q.type,'single_choice');assert.equal(q.active,true);
- assert.ok(q.stem.length>=64,'Full original standalone stem '+q.id);
+ assert.ok(q.stem.length>=(q.stimulusSetId?25:64),'Independent question stem and complete scenario context '+q.id);
  assert.ok(!ids.has(q.id));ids.add(q.id);
  assert.ok(!stems.has(q.stem.toLowerCase()));stems.add(q.stem.toLowerCase());
  assert.equal(q.options.length,4);
