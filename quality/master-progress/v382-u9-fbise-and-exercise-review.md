@@ -86,7 +86,7 @@
 
 **Source evidence:** Frequencies of 750 Hz and 390 Hz with printed result 380 Hz.
 
-**Separate physics/framework audit:** Beat-frequency arithmetic gives |750−390|=360 Hz, not the textbook's printed 380 Hz.
+**Separate physics/framework audit:** Using the source's own beat-frequency rule f_b = |f_1−f_2|, the stated 750 Hz and 390 Hz give |750−390|=360 Hz, not the textbook's printed 380 Hz. The discrepancy is numerical, not a change to the physics formula.
 
 **Proposed action:** Retain the source as a provenance record; teacher solution should annotate 360 Hz. Check matching guidebook example and resulting MCQ keys before any release.
 
