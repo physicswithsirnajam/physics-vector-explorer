@@ -27,13 +27,13 @@ assert.equal(draft.publicLiveCountChange,0);
 assert.equal(draft.originalGuidebookSourceSlotsHeld,202);
 assert.equal(draft.originalTextbookExerciseMcqsHeld,11);
 assert.equal(old.questions.length,24);
-assert.equal(manifest.currentLiveBrowserPracticeMcqCount,2388);
-assert.equal(manifest.currentLiveUnitCount,9);
-assert.equal(manifest.liveEarlyAccessOverlays.length,1);
-assert.equal(manifest.liveEarlyAccessOverlays[0].unit,9);
-assert.equal(manifest.liveEarlyAccessOverlays[0].liveMcqCount,24);
-assert.equal(u9.partialTestBuilderMcqCount,24);
-assert.equal(u9.questionBankCount,0);
+// Historical V389 candidate review must remain valid after future separately
+// approved public bank growth. Enforce a lower bound, not a permanent 24 cap.
+assert.ok(manifest.currentLiveBrowserPracticeMcqCount>=2388);
+assert.ok(manifest.currentLiveUnitCount>=9);
+const unit9Live=manifest.liveEarlyAccessOverlays.find(u=>u.unit===9);
+assert.ok(unit9Live?.liveMcqCount>=24);
+assert.ok(u9.partialTestBuilderMcqCount>=24);
 assert.equal(u9.cloudResultSaving,false);
 assert.equal(u9.examReady,false);
 assert.equal(draft.studentBankImportAllowed,false);
