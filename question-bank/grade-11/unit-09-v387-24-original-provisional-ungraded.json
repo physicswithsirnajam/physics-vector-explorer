@@ -1283,7 +1283,7 @@
         },
         {
           "optionId": "B",
-          "rationale": "10 W/m² ignores the new area of 4 m².",
+          "rationale": "10 W/m² incorrectly treats the full 10 W power as intensity and ignores the 4 m² illuminated area.",
           "provisionalCorrect": false
         },
         {
@@ -1365,7 +1365,7 @@
         },
         {
           "optionId": "D",
-          "rationale": "5 W/m² would mean no intensity change.",
+          "rationale": "5 W/m² is the intensity before the amplitude was doubled; it does not account for the fourfold increase.",
           "provisionalCorrect": false
         }
       ],
@@ -1418,11 +1418,11 @@
         }
       ],
       "correctOptionId": "D",
-      "explanation": "E=Pt=10 W×3 s=30 J.",
+      "explanation": "Energy equals power multiplied by time: 10 W × 3 s = 30 J, with joules as the correct energy unit.",
       "fourOptionScientificRationales": [
         {
           "optionId": "A",
-          "rationale": "3 J omits the 10 W power factor.",
+          "rationale": "3 J neglects the factor of 10 watts and cannot be the energy transferred in three seconds at this power.",
           "provisionalCorrect": false
         },
         {
@@ -1437,7 +1437,7 @@
         },
         {
           "optionId": "D",
-          "rationale": "E=Pt=10 W×3 s=30 J.",
+          "rationale": "Energy equals power multiplied by time: 10 W × 3 s = 30 J, with joules as the correct energy unit.",
           "provisionalCorrect": true
         }
       ],
@@ -1571,7 +1571,7 @@
         },
         {
           "optionId": "B",
-          "rationale": "680 Hz neglects the source's motion.",
+          "rationale": "680 Hz is the emitted frequency and neglects the Doppler increase caused by direct approach of the vehicle.",
           "provisionalCorrect": false
         },
         {
@@ -1638,7 +1638,7 @@
       "fourOptionScientificRationales": [
         {
           "optionId": "A",
-          "rationale": "722.5 Hz is the approaching result.",
+          "rationale": "722.5 Hz is the approaching-source result; when the horn recedes the wavefronts spread and heard frequency decreases.",
           "provisionalCorrect": false
         },
         {
