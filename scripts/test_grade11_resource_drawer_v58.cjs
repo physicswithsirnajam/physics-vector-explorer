@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('Not found')}
 });
 function audit(){
- assert.equal(units.length,8);assert.equal(data.resources.length,59);
+ assert.equal(units.length,9);assert.equal(data.resources.length,59);
  assert.equal(units.reduce((n,u)=>n+u.resourceIds.length,0),59);
  assert.ok(read('shared/navigation.js').includes("portal/learning-catalog.json"),'public catalog must be source');
  assert.ok(read('shared/navigation.js').includes('permitNavigation'),'unfinished quiz protection must remain');
