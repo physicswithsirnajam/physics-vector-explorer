@@ -96,7 +96,7 @@ assert.equal(ctx.PSNPracticeBankV55.expected[8],60);
  assert.ok(read('student-guide.html').includes('question-total">2364'));
  assert.ok(read('portal/exam-quick-access.html').includes('60 original provisional MCQs'));
  assert.ok(read('portal/unit-08-learning-desk-v320.html').includes('60 ungraded Unit 8 Test Builder MCQs'));
- assert.ok(engine.includes('cfg.units.some(u=>u===7||u===8)'),'No provisional grade-save events');
+ assert.ok(engine.includes('cfg.units.some(u=>u===7||u===8||u===9)'),'No provisional Unit7/8/9 grade-save events');
  assert.ok(read('portal/attempt-sync.js').includes('if(v326ContainsUnit8){updateButton();return;}'),'No Unit8 cloud results');
  console.log('V342 STATIC PASS: immutable 48 + original V337 12 = 60 public ungraded Unit8 MCQs, 4 intact scenarios, Grade XI 2364, no held original exercise release, grades or Firebase writes.');
 })().catch(e=>{console.error('V342 STATIC FAIL',e.stack||e);process.exitCode=1});

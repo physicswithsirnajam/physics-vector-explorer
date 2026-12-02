@@ -148,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional MCQs; Unit 8 has 60 and Unit 9 Waves has 24 independently authored ungraded MCQs. Grade XI total 2,388 live MCQs; school-scored banks remain held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (16 grouped scenario questions); Unit 9 Waves has 24 original ungraded MCQs. Grade XI live total 2,388 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -175,7 +175,7 @@ function renderGrade(){
   card.append(top,desc,meta,note);
   const unitHref=(u.landingHref|| (isPublicStudyOnly(u)?u.learningPreviewHref:null))?safeHref(u.landingHref||u.learningPreviewHref):null;
   if(unitHref){const link=document.createElement('a');link.href=unitHref;link.className='btn btn-secondary btn-small';link.textContent=`Open Unit ${u.unit} ${u.practicePreviewStatus==='public-provisional'?'Learning Desk Preview':'Learning Desk'} ↗`;card.append(link);}
-  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit>=8&&u.practicePreviewStatus==='public-provisional'&&bankCount>0))){
+  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount===60)||(u.unit>=9&&u.practicePreviewStatus==='public-provisional'&&bankCount>0))){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
     if(practiceHref){const practice=document.createElement('a');practice.href=practiceHref;practice.className='btn btn-primary btn-small';practice.textContent=`Practise Unit ${u.unit} MCQs ↗`;card.append(practice);}
   }

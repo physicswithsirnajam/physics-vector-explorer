@@ -87,8 +87,8 @@ assert.equal(candidates.questions[11].options.find(o=>o.id==='C').text,'6.21 × 
 // does NOT become student-visible or change manifest / 2,340 live practice.
 const builder=read('build-your-physics-test.html'),engine=read('practice-engine/index.html');
 const nav=read('shared/navigation.js'),hub=read('portal/learning-hub.js'),quick=read('portal/exam-quick-access.html');
-assert.ok(builder.includes('live=n<=8')&&builder.includes('Number(el.value)>8'));
-assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8)"));
+assert.ok(builder.includes('live=n<=9')&&builder.includes('Number(el.value)>9'));
+assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8||u===9)"));
 assert.ok(engine.includes('practice-bank-unit8-v326.js'));
 assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===60'));
 assert.ok(hub.includes('u.unit===8&&u.practicePreviewStatus'));

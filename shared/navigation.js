@@ -655,7 +655,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 54, Unit 8 has 60 and Unit 9 has 24 original provisional ungraded Test Builder MCQs. No school-scored bank is released.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 54 provisional ungraded Test Builder MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (including 16 grouped scenario questions); Unit 9 has 24 original provisional ungraded Test Builder MCQs (two complete four-question scenarios). No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
