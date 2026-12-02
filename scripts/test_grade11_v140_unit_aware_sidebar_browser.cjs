@@ -106,7 +106,7 @@ async function openMenu(page){
  const label=await page.locator('.psn-drawer-loading').innerText();
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),9,'Unit9 early-access practice menu now complements preserved eight earlier unit menus');
- assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),2);
+ assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),1);
 }
 async function assertStages(page,unitNumber){
  const unit=page.locator('.psn-drawer-unit[data-psn-unit="'+unitNumber+'"]');
@@ -143,9 +143,9 @@ async function main(){
    const u6=units.nth(5);
    assert.ok((await u6.textContent()).includes('individual teacher signoffs'));
    const future=page.locator('.psn-drawer-future');
-   assert.ok((await future.first().innerText()).includes('9–10'));
+   assert.ok((await future.first().innerText()).includes('10'));
    await future.first().locator('summary').click();
-   assert.ok((await future.first().innerText()).includes('Unit 9'));
+   assert.ok(!(await future.first().innerText()).includes('Unit 9'),'Unit9 now belongs in the playable provisional unit menu');
    assert.ok((await future.first().innerText()).includes('Unit 10'));
    assert.equal(await future.first().getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
     'Planned unit cannot show an unpublished MCQ bank');
