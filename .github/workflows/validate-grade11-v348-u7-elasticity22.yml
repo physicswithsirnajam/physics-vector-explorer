@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V375)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V376)
 on:
   pull_request:
     paths:
@@ -31,6 +31,7 @@ on:
       - "scripts/test_grade11_v373_u8_final12_p1_drafts_static.cjs"
       - "scripts/test_grade11_v374_first10_official_slo_candidate_static.cjs"
       - "scripts/test_grade11_v375_next12_slo_options_static.cjs"
+      - "scripts/test_grade11_v376_final12_slo_options_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -69,6 +70,7 @@ on:
       - "scripts/test_grade11_v373_u8_final12_p1_drafts_static.cjs"
       - "scripts/test_grade11_v374_first10_official_slo_candidate_static.cjs"
       - "scripts/test_grade11_v375_next12_slo_options_static.cjs"
+      - "scripts/test_grade11_v376_final12_slo_options_static.cjs"
       - ".github/workflows/validate-grade11-v348-u7-elasticity22.yml"
 permissions:
   contents: read
@@ -140,6 +142,8 @@ jobs:
           node scripts/test_grade11_v374_first10_official_slo_candidate_static.cjs
           node --check scripts/test_grade11_v375_next12_slo_options_static.cjs
           node scripts/test_grade11_v375_next12_slo_options_static.cjs
+          node --check scripts/test_grade11_v376_final12_slo_options_static.cjs
+          node scripts/test_grade11_v376_final12_slo_options_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
