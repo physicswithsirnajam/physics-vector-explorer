@@ -72,8 +72,8 @@ async function main(){
  assert.ok(builder.includes("n>=1&&n<=9"));
  assert.ok(builder.includes("Number(el.value)>9"));
  assert.ok(builder.includes("Unit 7 supplies 54 provisional MCQs"));
- assert.ok(engine.includes("/^[1-8]$/.test(params.get('unit'))"));
- assert.ok(engine.includes("if(!cfg.units.some(u=>u===7||u===8))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
+ assert.ok(engine.includes("/^[1-9]$/.test(params.get('unit'))"));
+ assert.ok(engine.includes("if(!cfg.units.some(u=>u===7||u===8||u===9))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));
  assert.ok(uploader.includes('if(v306ContainsUnit7){updateButton();return;}'));
  assert.ok(engine.includes('unit7SloAuditNote'));
@@ -82,7 +82,7 @@ async function main(){
  assert.ok(uploader.includes("if(![1,2].includes(payload.unit)||record.grade!==11)"));
  assert.ok(uploader.includes('const v306ContainsUnit7='));
  assert.ok(uploader.includes('if(v306ContainsUnit7||uploading||saved'));
- assert.ok(plannerJs.includes('const MAX_UNIT=8'));
+ assert.ok(plannerJs.includes('const MAX_UNIT=9'));
  // Parse inline JS to detect syntax errors without executing browser globals.
  const scripts=[...builder.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  const engineScripts=[...engine.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
