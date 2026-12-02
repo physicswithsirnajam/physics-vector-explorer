@@ -651,7 +651,7 @@
       const coming=grade.units.filter(u=>u.status==='planned' && u.practicePreviewStatus!=='public-provisional' && !activeUnits.has(u.unit) &&
         Number.isInteger(u.unit) && u.unit>=7 && u.unit<=14);
       const next=coming.filter(u=>u.unit<=10),later=coming.filter(u=>u.unit>=11);
-      if(next.length)fragment.append(comingSoon(next,'Units 9–10 · Planned learning'));
+      if(next.length)fragment.append(comingSoon(next,'Remaining Unit 10 · Planned learning'));
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
