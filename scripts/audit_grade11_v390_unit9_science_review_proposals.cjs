@@ -11,6 +11,30 @@ const live=j('question-bank/grade-11/unit-09-v387-24-original-provisional-ungrad
 const manifest=j('question-bank/manifest.json').grades.find(g=>g.grade===11);
 const framework=j('quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json');
 const catalogue=j('portal/learning-catalog.json').grades.find(g=>g.grade===11);
+const decisions=j('quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json');
+assert.equal(decisions.questionReviews.length,16);
+assert.equal(decisions.humanQualifiedReviewComplete,false);
+assert.equal(decisions.officialPerItemSloCertification,false);
+assert.equal(decisions.automaticStudentReleaseAllowed,false);
+assert.equal(new Set(decisions.questionReviews.map(q=>q.questionId)).size,16);
+const decisionCounts={compulsory:0,optional:0,retain:0};
+for(const q of decisions.questionReviews){
+ const source=original.questions.find(x=>x.id===q.questionId);
+ assert.ok(source);
+ assert.equal(q.sourceQuestionNumber,source.sourceQuestionNumber);
+ assert.equal(q.originalKey,source.correctOptionId);
+ assert.equal(q.provisionalTopicLead,source.topicSloCodes[0]);
+ assert.equal(q.teacherReviewDecision,'PENDING');
+ assert.equal(q.teacherSigner,null);
+ assert.equal(q.teacherSignedAt,null);
+ assert.equal(q.officialItemCertification,false);
+ assert.equal(q.studentPublishApproved,false);
+ assert.ok(q.officialListedCognitiveLevels.includes(q.suggestedDemandLabelForTeacherReviewOnly));
+ assert.ok(['retain','optional','compulsory'].includes(q.qcClassification));
+ decisionCounts[q.qcClassification]++;
+}
+assert.deepEqual(decisionCounts,{compulsory:2,optional:9,retain:5});
+
 const official=new Map(framework.officialUnit9SloRows.map(x=>[x.id,x]));
 const required=['P-11-D-04','P-11-D-15','P-11-D-16','P-11-D-17'];
 assert.equal(original.questions.length,16);
