@@ -1,4 +1,4 @@
-name: Grade XI Source Crosswalk Progressive Audit (V348–V383)
+name: Grade XI Source Crosswalk Progressive Audit (V348–V384)
 on:
   pull_request:
     paths:
@@ -39,6 +39,7 @@ on:
       - "scripts/test_grade11_v381_u9_three_pdf_source_intake_static.cjs"
       - "scripts/test_grade11_v382_u9_official_slo_exercises_static.cjs"
       - "scripts/test_grade11_v383_u9_first6_guidebook_visual_static.cjs"
+      - "scripts/test_grade11_v384_u9_83_source_slots_static.cjs"
       - "scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs"
       - "scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs"
       - "scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs"
@@ -166,6 +167,8 @@ jobs:
           node scripts/test_grade11_v382_u9_official_slo_exercises_static.cjs
           node --check scripts/test_grade11_v383_u9_first6_guidebook_visual_static.cjs
           node scripts/test_grade11_v383_u9_first6_guidebook_visual_static.cjs
+          node --check scripts/test_grade11_v384_u9_83_source_slots_static.cjs
+          node scripts/test_grade11_v384_u9_83_source_slots_static.cjs
           node scripts/test_grade11_v347_u7_amorphous_lattice14_static.cjs
           node scripts/test_grade11_v346_polycrystalline11_firstpass_static.cjs
           node scripts/test_grade11_v345_u7_first13_source_crosswalk_static.cjs
