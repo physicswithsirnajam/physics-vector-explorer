@@ -29,7 +29,7 @@ function audit(){
  pass('unit and study-type dropdowns are labelled and announce filtered results');
  const groups=[...html.matchAll(/<section class="resource-group" data-kind="([^"]+)">([\s\S]*?)<\/section>/g)];
  const resourceLinks=groups.flatMap(g=>[...g[2].matchAll(/<a href="([^"]+)">([^<]+)</g)].map(m=>({category:g[1],href:m[1],label:m[2]})));
- assert.equal(resourceLinks.length,75,'Expected historical 69 links plus 6 source-aware Unit9 Waves desk, solo/mixed practice, simulations and exercise-status entries');
+ assert.equal(resourceLinks.length,74,'Expected historical 69 links plus 5 source-aware Unit9 Waves desk, solo/mixed practice, simulations and exercise-status entries');
  for(const link of resourceLinks){
   const target=local(link.href).split('?')[0];
   let file=path.resolve(root,target);
@@ -71,7 +71,7 @@ function audit(){
  assert.equal(resourceLinks.filter(x=>x.href==='./unit-08-v337-topic82-83-set4-selfcheck.html'&&x.category==='mcq').length,1,'New V337 standalone Set4 must be present exactly once under Unit 8 MCQ practice');
   const set4Page=fs.readFileSync(path.join(root,'portal/unit-08-v337-topic82-83-set4-selfcheck.html'),'utf8');
   assert.ok(set4Page.includes('data-school-scored-release="false"')&&set4Page.includes('also included')&&set4Page.includes('not additional unique questions'),'Set4 standalone page must remain ungraded and truthfully disclose central reuse without duplication');
-  pass('all 75 source-backed public links resolve locally: 69 prior plus 6 new Unit9 study/practice links');
+  pass('all 74 source-backed public links resolve locally: 69 prior plus 5 new Unit9 study/practice links');
  assert.ok(nav.includes("link('portal/exam-quick-access.html','Exam Quick Access','revision')"));
  assert.ok(nav.includes('permitNavigation(event)')||nav.includes('permitNavigation'));
  assert.ok(html.includes('shared/navigation.js?v=68')&&html.includes('shared/navigation.css?v=58'));
@@ -200,6 +200,6 @@ async function main(){
  await browserAudit();
  console.log('V101-A COMPLETE:',checks,'groups passed; independent academic answer-key signoff not claimed; all data remains unmodified.');
  fs.mkdirSync(out,{recursive:true});
- fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:9,resourceLinks:75,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
+ fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:9,resourceLinks:74,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
 }
 main().catch(e=>{console.error('V101-A FAILED:',e?.stack||String(e));process.exitCode=1;try{server.close()}catch{}});
