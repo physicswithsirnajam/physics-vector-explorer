@@ -1,0 +1,35 @@
+name: Grade XI V389 Unit9 Held Original Gap-SLO Candidate QC
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json"
+      - "scripts/audit_grade11_v389_u9_four_gap_slo_teacher_hold.cjs"
+      - ".github/workflows/validate-grade11-v389-u9-gap-slo-teacher-hold.yml"
+      - "question-bank/manifest.json"
+      - "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json"
+      - "scripts/audit_grade11_v389_u9_four_gap_slo_teacher_hold.cjs"
+      - ".github/workflows/validate-grade11-v389-u9-gap-slo-teacher-hold.yml"
+      - "question-bank/manifest.json"
+      - "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json"
+  workflow_dispatch:
+jobs:
+  verify-original-questions-without-unlocking-student-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Audit held 16-item Waves batch, SLO scope and four-option science rationales
+        run: node scripts/audit_grade11_v389_u9_four_gap_slo_teacher_hold.cjs
+      - name: Retest current 24 original early-access items and mixed-unit planning
+        run: node scripts/test_grade11_v387_unit9_early_live_mixed_static.cjs
+      - name: Protect reported Unit2 Q119 source-context practice fix
+        run: node scripts/test_grade11_v388_unit02_q119_student_context.cjs
