@@ -12,16 +12,16 @@
 | `P-11-D-02` | **Summative** | Understanding | 156, 157, 158, 159 | Explain observed frequency shift for moving sound source with stationary observer; moving listener case explicitly NOT required **CAUTION:** Moving listener while source is stationary is not required for final theory exam. |
 | `P-11-D-03` | **Summative** | Application | 158, 159 | Compute observed frequency for moving source and stationary observer with fo=fs*v/(v±vs) **CAUTION:** Only stated moving-source/stationary-observer formula; require consistent signs. |
 | `P-11-D-04` | **Summative** | Understanding | 159, 160 | Applications of Doppler shift including radar, sonar, astronomy and cardiac diagnosis |
-| `P-11-D-05` | **Summative** | Understanding | 175, 176 | Polarization is associated with transverse waves |
+| `P-11-D-05` | **Summative** | Understanding | 175, 176 | Explain that polarization is a characteristic phenomenon of transverse waves, not ordinary longitudinal sound waves. |
 | `P-11-D-06` | **Summative** | Understanding | 176, 177 | Define and apply Malus law for plane-polarized radiation through analyzer(s); numerical polarized intensity allowed **CAUTION:** The framework explicitly excludes calculating a first polarizer's effect on an originally UNPOLARIZED wave; textbook Example 9.5 includes such a step for teaching. |
 | `P-11-D-07` | **Summative** | Application | 161, 162 | Apply superposition of wave displacements to solve problems |
 | `P-11-D-08` | **Summative** | Understanding | 162, 163, 164 | Distinguish constructive and destructive interference |
 | `P-11-D-09` | **Summative** | Understanding | 164 | Use superposition to explain noise-cancelling headphones |
 | `P-11-D-10` | **Formative** | Application | 167, 174, 175 | Experiments showing standing waves using microwaves, strings and air columns **CAUTION:** Experiments demonstrating stationary waves are FORMATIVE and not directly asked in final examination; end corrections are not required. |
 | `P-11-D-11` | **Summative** | Understanding | 166, 167 | Explain formation of stationary waves using graphical representation |
-| `P-11-D-12` | **Summative** | Understanding | 168, 169, 170, 171, 172, 173 | Explain formation of harmonics in standing waves **CAUTION:** The official cognitive level is Understanding; numeric string/pipes calculations require separate exact-level review rather than an automatic Application label. |
+| `P-11-D-12` | **Summative** | Understanding | 168, 169, 170, 171, 172, 173 | Explain how harmonics form as discrete allowed stationary-wave modes under boundary constraints. **CAUTION:** The official cognitive level is Understanding; numeric string/pipes calculations require separate exact-level review rather than an automatic Application label. |
 | `P-11-D-13` | **Summative** | Understanding | 178, 179 | Analyze diffraction demonstrations qualitatively including slit/gap width versus wavelength in a ripple tank **CAUTION:** Diffraction demonstrations D-13 are SUMMATIVE; do not confuse with formative standing-wave demonstrations D-10. |
-| `P-11-D-14` | **Summative** | Understanding | 162 | Explain wave coherence |
+| `P-11-D-14` | **Summative** | Understanding | 162 | Explain wave coherence as the required fixed phase relationship and common frequency for stable interference. |
 | `P-11-D-15` | **Summative** | Knowledge + Understanding | 165, 166 | Explain beats as pulsation of two slightly different wave frequencies **CAUTION:** Beat-count numericals may demand Application beyond the listed Knowledge/Understanding levels; verify individual question. |
 | `P-11-D-16` | **Summative** | Understanding + Application | 165, 166 | Illustrate beat generation and tuning in musical instruments **CAUTION:** Application is listed here, but not all arbitrary beat calculations are automatically D-16. |
 | `P-11-D-17` | **Summative** | Understanding | 177 | Use of polaroids for sky photography and stress analysis |
