@@ -105,7 +105,7 @@ async function openMenu(page){
  },null,{timeout:18000});
  const label=await page.locator('.psn-drawer-loading').innerText();
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
- assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),8,'Two existing Unit7/8 public study-only menus now complement six earlier practice menus');
+ assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),9,'Unit9 early-access practice menu now complements preserved eight earlier unit menus');
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),2);
 }
 async function assertStages(page,unitNumber){
