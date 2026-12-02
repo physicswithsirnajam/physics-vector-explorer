@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V381-U09-THREE-PDF-SOURCE-INTAKE",
+  "intakeDate": "2026-12-02",
+  "provenanceNote": "File names, byte lengths, PDF page counts and SHA-256 hashes were directly verified from user-provided conversation uploads. Scanned imagery was visually inspected as a first pass, not fully question-by-question audited.",
+  "scope": "NBF Physics HSSC-I Unit 9 Waves; original scanned guidebook Chapter 10 crossover explicitly excluded.",
+  "suppliedSourceFiles": [
+    {
+      "sourceRole": "primary-visual-color-textbook-spreads",
+      "uploadedName": "unit 9 - physics 11.pdf",
+      "pdfPages": 15,
+      "facePagesPerPdfPage": 2,
+      "firstPrintedTextbookPage": 154,
+      "lastPrintedTextbookPage": 183,
+      "fileSizeBytes": 5859185,
+      "sha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+      "containsExtractableMainText": false,
+      "reproduceOriginalPagesInPublicRepository": false
+    },
+    {
+      "sourceRole": "alternate-single-page-textbook-navigation",
+      "uploadedName": "Unit 9.pdf",
+      "pdfPages": 30,
+      "facePagesPerPdfPage": 1,
+      "firstPrintedTextbookPage": 154,
+      "lastPrintedTextbookPage": 183,
+      "fileSizeBytes": 3433596,
+      "sha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+      "containsExtractableMainText": false,
+      "reproduceOriginalPagesInPublicRepository": false
+    },
+    {
+      "sourceRole": "teacher-only-scanned-guidebook-facing-pages",
+      "uploadedName": "unit 9 (Guide Book) 11 physics.pdf",
+      "pdfPages": 31,
+      "facePagesPerPdfPage": 2,
+      "fileSizeBytes": 11368181,
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "containsExtractableMainText": false,
+      "reproduceOriginalPagesInPublicRepository": false
+    }
+  ],
+  "sourceCovers": {
+    "textbookChapter": "Waves",
+    "unit": 9,
+    "printedTextbookPagesStart": 154,
+    "printedTextbookPagesEnd": 183,
+    "textbookSinglePageCount": 30,
+    "textbookSpreadCount": 15,
+    "guidebookSpreadCount": 31
+  },
+  "printedPageCrosswalk": [
+    {
+      "printedPage": 154,
+      "singlePagePdfPage": 1,
+      "spreadPdfPage": 1,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "Unit 9 chapter cover; student learning outcomes",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 155,
+      "singlePagePdfPage": 2,
+      "spreadPdfPage": 1,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.1 intensity, I=P/A and intensity-amplitude relation; worked Example 9.1 begins",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 156,
+      "singlePagePdfPage": 3,
+      "spreadPdfPage": 2,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "Example 9.1 conclusion, Assignment 9.1, 9.2 Doppler effect",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 157,
+      "singlePagePdfPage": 4,
+      "spreadPdfPage": 2,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.2 listener moving toward/away from stationary source",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 158,
+      "singlePagePdfPage": 5,
+      "spreadPdfPage": 3,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.2 source approaching/receding from stationary listener",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 159,
+      "singlePagePdfPage": 6,
+      "spreadPdfPage": 3,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.2 Example 9.2 and Assignment 9.2; applications begin",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 160,
+      "singlePagePdfPage": 7,
+      "spreadPdfPage": 4,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.2.1 Doppler applications (astronomy, radar and medical)",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 161,
+      "singlePagePdfPage": 8,
+      "spreadPdfPage": 4,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.3 superposition principle",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 162,
+      "singlePagePdfPage": 9,
+      "spreadPdfPage": 5,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.3 coherent sources; 9.4 interference begins",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 163,
+      "singlePagePdfPage": 10,
+      "spreadPdfPage": 5,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.4 constructive/destructive interference and phase/path conditions",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 164,
+      "singlePagePdfPage": 11,
+      "spreadPdfPage": 6,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.4.2 sound interference; noise-cancelling headphones",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 165,
+      "singlePagePdfPage": 12,
+      "spreadPdfPage": 6,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.5 beats, beat-frequency definition and waveform illustration",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 166,
+      "singlePagePdfPage": 13,
+      "spreadPdfPage": 7,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.5 worked Example 9.3; 9.6 stationary waves",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 167,
+      "singlePagePdfPage": 14,
+      "spreadPdfPage": 7,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.6 node/antinode characteristics; 9.6.1 stretched string",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 168,
+      "singlePagePdfPage": 15,
+      "spreadPdfPage": 8,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.6.1 stretched-string fundamental mode and frequency",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 169,
+      "singlePagePdfPage": 16,
+      "spreadPdfPage": 8,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.6.1 higher stretched-string modes",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 170,
+      "singlePagePdfPage": 17,
+      "spreadPdfPage": 9,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.6.1 n-th stretched-string frequency; 9.7 standing waves in air columns",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 171,
+      "singlePagePdfPage": 18,
+      "spreadPdfPage": 9,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.7.1 open-pipe fundamental/second allowed modes",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 172,
+      "singlePagePdfPage": 19,
+      "spreadPdfPage": 10,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.7.1 open-pipe third mode; 9.7.2 closed-pipe first mode",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 173,
+      "singlePagePdfPage": 20,
+      "spreadPdfPage": 10,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.7.2 closed-pipe next two allowed modes; harmonic terminology caution",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 174,
+      "singlePagePdfPage": 21,
+      "spreadPdfPage": 11,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.7.2 odd-harmonic summary; 9.7.3 resonance tube; Example 9.4",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 175,
+      "singlePagePdfPage": 22,
+      "spreadPdfPage": 11,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "Example 9.4 continuation, Assignment 9.3, 9.8 polarization begins",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 176,
+      "singlePagePdfPage": 23,
+      "spreadPdfPage": 12,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "9.8.1 Polaroid filter, Malus law notation; 9.8.2 reflection",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 177,
+      "singlePagePdfPage": 24,
+      "spreadPdfPage": 12,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.8.3 Polaroid applications; Example 9.5",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 178,
+      "singlePagePdfPage": 25,
+      "spreadPdfPage": 13,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "Assignment 9.4; 9.9 diffraction",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 179,
+      "singlePagePdfPage": 26,
+      "spreadPdfPage": 13,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "9.9 diffraction continuation; 9.10 gravitational waves and interferometers",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 180,
+      "singlePagePdfPage": 27,
+      "spreadPdfPage": 14,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "Unit 9 summary; textbook exercise MCQs 9.1-9.3",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 181,
+      "singlePagePdfPage": 28,
+      "spreadPdfPage": 14,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "Textbook exercise MCQs 9.4-9.11; short responses 9.1-9.5",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 182,
+      "singlePagePdfPage": 29,
+      "spreadPdfPage": 15,
+      "spreadSide": "left",
+      "firstPassVisualHeadingFocus": "Short responses 9.6-9.10; comprehensive responses 9.1-9.11; numerical 9.1",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    },
+    {
+      "printedPage": 183,
+      "singlePagePdfPage": 30,
+      "spreadPdfPage": 15,
+      "spreadSide": "right",
+      "firstPassVisualHeadingFocus": "Numerical problems 9.2-9.7",
+      "exactOriginalAnswersOrQuestionOptionsExtracted": false,
+      "fullIndependentScienceAndSloReview": false
+    }
+  ],
+  "originalGuidebookPageSpreads": [
+    {
+      "pdfPage": 1,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Chapter 09 Waves opening and first intensity section/MCQ table",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 2,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Intensity calculation and assignment; worked MCQ solutions",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 3,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Intensity scenario corrections; Doppler effect begins",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 4,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Doppler effect: listener/source motion, formulae and assignment",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 5,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Doppler task MCQs and scenario assessment",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 6,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Doppler applications and radar/astronomy context",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 7,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Doppler applications scenario MCQs and answer tables",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 8,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "9.3 superposition, wave amplitudes and MCQs",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 9,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "9.4 interference principle and path-phase conditions",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 10,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Interference MCQs/scenarios; 9.5 beats begins",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 11,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Beats explanation, example, MCQs",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 12,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Beats MCQs; 9.6 stationary-wave modes introduction",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 13,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Stationary-wave characteristics and quiz items",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 14,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Standing waves on stretched string: equations and harmonics",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 15,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "String mode MCQs/scenario; 9.7 air-column modes begins",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 16,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "9.7 open- and closed-pipe diagrams and harmonics",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 17,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Air-column comparison tables and resonance-tube example",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 18,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Air-column resonance Assignment 9.3, scenarios and MCQs",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 19,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Pipe MCQs and worked examples; 9.8 polarization starts",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 20,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "9.8 polarization by polaroids, Malus law, reflection",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 21,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Polaroid examples, Assignment 9.4 and MCQs",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 22,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Polaroid scenario/solution; 9.9 diffraction begins",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 23,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Diffraction MCQs, light and water waves",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 24,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "9.10 gravitational waves and interferometer concepts",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 25,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Gravitational-wave MCQs; textbook exercise multiple-choice section",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 26,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Textbook exercise MCQ solutions; short-response answers begin",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 27,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Short-response questions and worked answer material",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 28,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Short-response / comprehensive-response answer material",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 29,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Comprehensive responses; numerical-problem solutions start",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 30,
+      "sideInScope": [
+        "left",
+        "right"
+      ],
+      "rightSideExcludedForChapter10": false,
+      "coarseVisualFocus": "Numerical-problem worked solutions",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    },
+    {
+      "pdfPage": 31,
+      "sideInScope": [
+        "left"
+      ],
+      "rightSideExcludedForChapter10": true,
+      "coarseVisualFocus": "Numerical 9.6/9.7 solutions on LEFT; Unit 10 Electrostatics starts on RIGHT and MUST BE EXCLUDED",
+      "exactOriginalMultipleChoiceRowsTranscribed": false,
+      "originalPrintedPageNumberIndividuallyVerified": false,
+      "lineByLineScienceCertified": false
+    }
+  ],
+  "topicMap": [
+    {
+      "topicId": "9.1",
+      "heading": "Intensity of Waves",
+      "printedPages": [
+        155,
+        156
+      ],
+      "studentModules": [
+        "definitions and SI units",
+        "energy/power/area and amplitude",
+        "worked example",
+        "assignment"
+      ]
+    },
+    {
+      "topicId": "9.2",
+      "heading": "Doppler's Effect",
+      "printedPages": [
+        156,
+        160
+      ],
+      "studentModules": [
+        "relative motion cases",
+        "source/listener diagrams",
+        "worked example",
+        "application to radar, astronomy, medical"
+      ]
+    },
+    {
+      "topicId": "9.3",
+      "heading": "Superposition of Waves",
+      "printedPages": [
+        161,
+        162
+      ],
+      "studentModules": [
+        "resultant displacement",
+        "coherence"
+      ]
+    },
+    {
+      "topicId": "9.4",
+      "heading": "Interference",
+      "printedPages": [
+        162,
+        164
+      ],
+      "studentModules": [
+        "constructive/destructive",
+        "path/phase difference",
+        "sound cancellation"
+      ]
+    },
+    {
+      "topicId": "9.5",
+      "heading": "Beats",
+      "printedPages": [
+        165,
+        166
+      ],
+      "studentModules": [
+        "beat frequency",
+        "example and sensory limitations"
+      ]
+    },
+    {
+      "topicId": "9.6",
+      "heading": "Stationary Waves (or Standing Waves)",
+      "printedPages": [
+        166,
+        170
+      ],
+      "studentModules": [
+        "nodes/antinodes",
+        "stretched string harmonics"
+      ]
+    },
+    {
+      "topicId": "9.7",
+      "heading": "Stationary Waves in Air Column",
+      "printedPages": [
+        170,
+        175
+      ],
+      "studentModules": [
+        "open pipes",
+        "closed pipes",
+        "resonance tube",
+        "harmonic terminology audit"
+      ]
+    },
+    {
+      "topicId": "9.8",
+      "heading": "Polarization",
+      "printedPages": [
+        175,
+        178
+      ],
+      "studentModules": [
+        "Polaroid filters",
+        "Malus law",
+        "reflection",
+        "applications"
+      ]
+    },
+    {
+      "topicId": "9.9",
+      "heading": "Diffraction",
+      "printedPages": [
+        178,
+        179
+      ],
+      "studentModules": [
+        "apertures and obstacle size",
+        "wavefronts"
+      ]
+    },
+    {
+      "topicId": "9.10",
+      "heading": "Gravitational Wave",
+      "printedPages": [
+        179,
+        180
+      ],
+      "studentModules": [
+        "qualitative gravitational wave generation",
+        "interferometer detection"
+      ]
+    }
+  ],
+  "knownTextbookInventory": {
+    "officialChapterSLOPage": 154,
+    "workedExamples": [
+      {
+        "id": "9.1",
+        "printedPages": [
+          155,
+          156
+        ]
+      },
+      {
+        "id": "9.2",
+        "printedPages": [
+          159
+        ]
+      },
+      {
+        "id": "9.3",
+        "printedPages": [
+          166
+        ]
+      },
+      {
+        "id": "9.4",
+        "printedPages": [
+          174,
+          175
+        ]
+      },
+      {
+        "id": "9.5",
+        "printedPages": [
+          177
+        ]
+      }
+    ],
+    "assignments": [
+      {
+        "id": "9.1",
+        "printedPage": 156
+      },
+      {
+        "id": "9.2",
+        "printedPage": 159
+      },
+      {
+        "id": "9.3",
+        "printedPage": 175
+      },
+      {
+        "id": "9.4",
+        "printedPage": 178
+      }
+    ],
+    "textbookExercisePrintedPages": [
+      180,
+      181,
+      182,
+      183
+    ],
+    "textbookExerciseMcqCount": 11,
+    "textbookExerciseShortResponseCount": 10,
+    "textbookExerciseComprehensiveResponseCount": 11,
+    "textbookExerciseNumericalProblemCount": 7,
+    "textbookExerciseNumStart": "9.1",
+    "textbookExerciseNumEnd": "9.7",
+    "exerciseCountsType": "manual-visible-numbering-from-textbook-pages-180-through-183",
+    "sourceItemsTransferredToStudentBank": 0
+  },
+  "firstPassSourceScienceFlags": [
+    {
+      "issueId": "XI-U09-INTAKE-QC-001",
+      "source": "NBF-textbook",
+      "printedPage": 173,
+      "section": "9.7.2",
+      "severity": "high-teacher-review",
+      "subject": "Closed-pipe labels confuse mode sequence with physical harmonic number",
+      "observedSourceClaim": "Successive allowed closed-pipe frequencies of 3f1 and 5f1 are described in headings as 'Second Harmonic' and 'Third Harmonic', respectively.",
+      "preliminaryPhysicsAnalysis": "An ideal one-end-closed air column supports odd harmonics: f1, 3f1, 5f1, ... . The second allowed mode is the third harmonic and the third allowed mode is the fifth harmonic. The source's frequency equations are consistent with odd modes, but the names risk misleading students.",
+      "proposedTeacherAction": "Retain the source equation exactly in provenance, then label f=3f1 as second allowed resonance (third harmonic), f=5f1 as third allowed resonance (fifth harmonic) in original teacher notes only after a qualified physics check. Do not silently rewrite source-exercise wording or publisher keys.",
+      "qualifiedTeacherVerified": false,
+      "originalPublisherKeyApproved": false,
+      "studentReleaseApproved": false
+    },
+    {
+      "issueId": "XI-U09-INTAKE-QC-002",
+      "source": "NBF-textbook",
+      "printedPage": 176,
+      "relatedWorkedExamplePrintedPage": 177,
+      "section": "9.8.1",
+      "severity": "high-notation-clarity",
+      "subject": "Malus law input intensity I0 convention ambiguous across prose and worked example",
+      "observedSourceClaim": "The page displays I=I0 cos² θ while describing I0 in the following prose as the intensity of unpolarized light before passing through the polarizing filter.",
+      "preliminaryPhysicsAnalysis": "Malus law applies to ALREADY linearly polarized light incident on an analyzer: I_after = I_before_analyzer cos² θ. For initially unpolarized incident light, an ideal first polarizer yields I1=I_unpolarized/2; the textbook worked Example 9.5 on page 177 correctly uses this factor before applying Malus law.",
+      "proposedTeacherAction": "Use explicit distinct symbols I_unpolarized, I_after_first and I_after_second in an independently authored teacher worked note. Recheck all guidebook multiple-choice and numeric cases so the first-polarizer half-intensity rule is never lost.",
+      "qualifiedTeacherVerified": false,
+      "originalPublisherKeyApproved": false,
+      "studentReleaseApproved": false
+    }
+  ],
+  "frameworkAndRelease": {
+    "officialUnit9SummativeSloItemMappingsVerified": false,
+    "formativeAndPbaGatesAppliedToNewUnit9Items": false,
+    "qualifiedTeacherOriginalGuidebookKeySignoffs": 0,
+    "guidebookQuestionOptionSetsScientificallyAudited": 0,
+    "proposedNewPublicUnit9Mcqs": 0,
+    "publicUnit9BankEnabled": false,
+    "unit9MixedBuilderSelectionEnabled": false,
+    "exactOfficialAssessmentModeReady": false,
+    "neverTreatGuidebookPublisherKeysAsAutomaticTruth": true,
+    "originalScansAndPublisherQuestionsNotCommitted": true,
+    "unit10GuidebookRightSideQuarantined": true,
+    "sourceIntakeNotAcademicApproval": true,
+    "existingGrade11ProvisionalBrowserPracticeMcqs": 2364,
+    "existingUnit8ProvisionalBrowserPracticeMcqs": 60,
+    "schoolScoredAccessNotEnabled": true,
+    "cloudResultSavingNotEnabled": true
+  },
+  "nextStages": [
+    "Confirm official Unit9 framework SLO exact text and summative/formative/PBA statuses against user-provided assessment framework.",
+    "Independently inspect Unit9 guidebook page-half source items, grouped 4-item stimuli, publisher key conflicts and figures; create held source/QC issues where evidence is insufficient.",
+    "Build original Unit9 topic overview, 5 worked examples, 4 assignments, end-of-unit answers and formula/derivation notes with academic source references.",
+    "Create independently authored straight and stimulus MCQs with complete A/B/C/D physics rationales, cognitive level and provisional SLO map.",
+    "Add Unit9 menu, Learning Hub, Exam Quick Access and Build Your Test individual/mixed selection only after independent content and CI checks; verify Unit6/7/8 combinations and every test length.",
+    "Run seven workflow checks, desktop/mobile smoke, post-merge portal verification and student-bank release controls; leave school scoring, authentication and cloud saving separately gated."
+  ]
+}
