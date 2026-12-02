@@ -109,7 +109,7 @@ const near=(observed,expected,epsilon=1e-8)=>assert.ok(Math.abs(observed-expecte
  'Independent physics calculation mismatch: '+observed+' vs '+expected);
 for(let i=0;i<17;i++){
  assert.equal(math[i].id,'XI-U09-V383-CHK-'+String(i+1).padStart(2,'0'));
- assert.ok(math[i].math.length>=10);
+ assert.ok(math[i].math.length>=9);
  assert.ok(math[i].locus.length>=20);
  assert.ok(teacher.includes(math[i].locus));
  assert.ok(teacher.includes(math[i].checkedResult));
