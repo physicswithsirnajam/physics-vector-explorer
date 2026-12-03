@@ -24,8 +24,22 @@ async function waitLive(page){
  await page.waitForFunction(n=>document.querySelector('#unit9-live-status')?.textContent.includes(n+' live independently authored provisional MCQs'),liveCount,{timeout:90000});
 }
 async function setCount(page,count){await page.locator('#quantity').selectOption(String(count));}
-async function smokeOne(browser,base,units,arrangement,count){
- const page=await browser.newPage({viewport:{width:390,height:850}});
+// Check actual page reflow at every practice step; print actionable evidence on failure.
+async function assertViewport(page,stage,refs=[]){
+ const geometry=await page.evaluate(()=>{
+  const width=document.documentElement.clientWidth,overflow=document.documentElement.scrollWidth-width;
+  const offenders=overflow>5?Array.from(document.querySelectorAll('body *')).filter(e=>{
+   const r=e.getBoundingClientRect();
+   if(r.width===0||r.height===0||r.right<=width+5)return false;
+   // Ignore descendants of intentional, locally scrollable math/text regions.
+   return !e.parentElement?.closest('.qstem,.option-txt,.hint,.feedback,.review-item>strong,.review-item>p,.psn-nav-links');
+  }).slice(0,12).map(e=>({tag:e.tagName,id:e.id,className:typeof e.className==='string'?e.className:'',right:Math.round(e.getBoundingClientRect().right),text:e.textContent.trim().slice(0,100)})):[];
+  return {width,overflow,offenders};
+ });
+ assert.ok(geometry.overflow<=5,'Mobile overflow in practice '+stage+': '+JSON.stringify(geometry)+'; question refs '+refs.join(', '));
+}
+async function smokeOne(browser,base,units,arrangement,count,width=390){
+ const page=await browser.newPage({viewport:{width,height:850}});
  const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));
  await page.addInitScript(()=>{window.__uploaded=0;window.addEventListener('psn:practice-finished',()=>window.__uploaded++);});
  try{
@@ -36,7 +50,8 @@ async function smokeOne(browser,base,units,arrangement,count){
   for(const u of units)assert.ok(summary.includes('Unit '+u),'Missing unit '+u+' in practice setup');
   await page.locator('#begin').click();
   await page.locator('#quiz:not(.hidden)').waitFor({timeout:30000});
-  const selected=new Set(),cases=new Map();
+  const selected=new Set(),cases=new Map(),refs=[];
+  await assertViewport(page,'initial question');
   for(let i=0;i<count;i++){
    const label=await page.locator('#tags').innerText(),m=label.match(/Unit (\d+)/);
    assert.ok(m,'Question unit tag missing');selected.add(Number(m[1]));
@@ -50,6 +65,8 @@ async function smokeOne(browser,base,units,arrangement,count){
     assert.equal(Number(match[3]),4);
     assert.equal(await page.locator('#stimulusPanel').isVisible(),true);
    }
+   refs.push((await page.locator('#question-reference').innerText()).trim());
+   await assertViewport(page,'question '+(i+1),refs.slice(-1));
    if(i<count-1)await page.locator('#next').click();
   }
   assert.deepEqual([...selected].sort((a,b)=>a-b),units,'Every selected unit must contribute to the completed test');
@@ -63,9 +80,21 @@ async function smokeOne(browser,base,units,arrangement,count){
   assert.equal(await page.locator('#save-result').isDisabled(),true,'Unit9 and mixed ungraded grades must never upload');
   assert.equal(await page.evaluate(()=>window.__uploaded),0,'Never emit cloud result saving event');
   assert.deepEqual(jsErrors,[],'JS errors in live Unit9 engine');
-  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
-  assert.ok(overflow<=5,'Mobile overflow in practice: '+overflow);
-  return {units,count,arrangement,scenarios:cases.size};
+  await assertViewport(page,'completed review',refs);
+  assert.equal(await page.locator('#review .review-item').count(),count,'All solutions must remain rendered');
+  // Verify that a deliberately long unbroken expression is not silently clipped.
+  // This is a separate CSS stress fixture, after actual-question checks, not a bank item.
+  if(width===320){
+   const stress=await page.evaluate(()=>{
+    const p=document.createElement('p'),token='E=I×A×t×0.80×0.25×'.repeat(20)+'60J';
+    p.textContent=token;document.querySelector('#review .review-item').append(p);
+    const complete=p.textContent===token,style=getComputedStyle(p);
+    return {complete,wrap:style.overflowWrap,overflowX:style.overflowX};
+   });
+   assert.equal(stress.complete,true);assert.equal(stress.wrap,'anywhere');assert.equal(stress.overflowX,'auto');
+   await assertViewport(page,'long-expression stress fixture',refs);
+  }
+  return {units,count,arrangement,width,scenarios:cases.size};
  }finally{await page.close()}
 }
 (async()=>{
@@ -116,7 +145,8 @@ async function smokeOne(browser,base,units,arrangement,count){
   const outcomes=[
    await smokeOne(browser,base,[9],'scenario',4),
    await smokeOne(browser,base,[9],'grouped',20),
-   await smokeOne(browser,base,[6,8,9],'grouped',20)
+   await smokeOne(browser,base,[6,8,9],'grouped',20),
+   await smokeOne(browser,base,[6,8,9],'grouped',20,320)
   ];
   const page=await browser.newPage({viewport:{width:400,height:900}});
   try{
