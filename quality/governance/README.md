@@ -28,3 +28,6 @@ Refresh the current handoff after a material reviewed merge or academic release,
 
 ## V394 proposed parallel source-QC path
 [Unit 9 textbook exercise audit](UNIT9_TEXTBOOK_EXERCISE_AUDIT_V394.md) extends V382/V386 without modifying held V393 originals or student runtime. Check current PR/CI before claiming implementation on main.
+
+## V395 proposed continuation
+[Short-response and numerical source audit](UNIT9_SRQ_NUMERICAL_AUDIT_V395.md) extends V394; no student release. Verify main and checks independently.

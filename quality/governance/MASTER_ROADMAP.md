@@ -37,3 +37,6 @@ V392 / #491 merged; V393 consolidates 16 held selected versions and exact-versio
 
 ## V394 proposed academic source milestone
 V393 merged; 16 exact selected original drafts remain teacher-held. V394 maps 11 textbook MCQ scientific reviews and 11 comprehensive coverage outlines; no publisher keys or full solutions released. Next detailed 10 SRQ/7 numerical audit and original comprehensive solutions; guidebook 202 positions still held for individual QC. [Audit](UNIT9_TEXTBOOK_EXERCISE_AUDIT_V394.md).
+
+## V395 proposed academic milestone
+V394 merged; V395 covers remaining 10 SRQs and 7 numericals, yielding all 39 textbook exercise identities audited or coverage-mapped. Original comprehensive solution development and detailed guidebook QC remain next; V393 independent teacher batch remains separate. [Audit](UNIT9_SRQ_NUMERICAL_AUDIT_V395.md).

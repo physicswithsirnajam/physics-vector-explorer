@@ -32,3 +32,6 @@ Keep actual copyrighted textbook PDFs in authorized, appropriately access-contro
 
 ## V394 proposed textbook source audit
 [11 MCQ and 11 CRQ audit](../master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json) records actual source file hashes, page references, paraphrased science/option diagnostics and comprehensive coverage outlines. No verbatim publisher stems/options/keys, full comprehensive solutions, human certification, source rights clearance or publication. V393 exact selected drafts remain held.
+
+## V395 proposed remaining textbook audit
+[10 SRQ / 7 numerical source review](../master-progress/v395-u9-textbook-srq-numerical-science-audit.json), exact source IDs/hashes, guidebook references and held scope findings; 7 numerical result sets agree conditionally. All 39 exercise positions now reviewed or coverage-mapped in V394/V395 proposal; no publisher rights/keys/solutions certified or teacher release approval.

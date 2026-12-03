@@ -21,3 +21,6 @@ Keep existing detailed versioned QC and [master-progress README](../master-progr
 
 - [V393 / #492](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/492) verified merged at `f4fb8b884a10d7cfa9aa1852738bfd6961c8d972` on 3 December 2026; no approval/release.
 - V394 proposed textbook source-QC/coverage milestone (11 MCQs, 11 CRQs); [audit](UNIT9_TEXTBOOK_EXERCISE_AUDIT_V394.md). Check PR/CI/merge independently.
+
+- [V394 / #493](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/493) verified merged at `6f8e1cde3db2622d8676a2d91d1c175bb254d25e`; source-only MCQ and comprehensive coverage audit.
+- V395 proposed: remaining 10 SRQ/7 numerical audits; [evidence](UNIT9_SRQ_NUMERICAL_AUDIT_V395.md). Verify actual CI and merge separately.

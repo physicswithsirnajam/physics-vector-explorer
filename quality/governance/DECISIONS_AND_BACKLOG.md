@@ -38,3 +38,6 @@ Owner-authorized workflow (3 Dec 2026): multiple scientific/source/option/duplic
 
 ## V394 proposed source-QC decisions
 Preserve source variants separately under existing IDs; source option inspection does not authorize publication. Require adjacent-node wording and incident polarization conditions; distinguish perception heuristic and official cognitive scope. Dedicated comprehensive answer coverage is not proven by topic explanations. Keep V393 unsigned independent review separate; no publisher source release.
+
+## V395 proposed source science decisions
+Correct extra half factor in guidebook destructive interference expression, distinguish spreading/damping, specify incident polarization and radial observer assumptions; preserve source originals. Numeric agreement does not establish exam scope. Keep D-10 formative, D-12 Understanding and D-06 plane-polarized calculation limits; document Celsius model and tolerance. No publisher key/solution publication.

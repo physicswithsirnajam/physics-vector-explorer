@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V395-U09-TEXTBOOK-10SRQ-7NUM-SOURCE-AUDIT",
+  "baseCommit": "6f8e1cde3db2622d8676a2d91d1c175bb254d25e",
+  "date": "2026-12-03",
+  "status": "AI-source-QC-held-no-publication",
+  "sourceFiles": [
+    {
+      "file": "Unit 9.pdf",
+      "sha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+      "exercisePrintedPages": [
+        181,
+        182,
+        183
+      ],
+      "exercisePdfPages": [
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "file": "unit 9 (Guide Book) 11 physics.pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "inspectedPdfPages": [
+        26,
+        27,
+        30,
+        31
+      ],
+      "inspectedPrintedPages": [
+        361,
+        362,
+        363,
+        368,
+        369,
+        370
+      ],
+      "excludedChapter10RightPage371": true
+    },
+    {
+      "file": "11_Physics_HSSC_I_assessment_framework_50_percent.pdf",
+      "sha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+      "frameworkPdfPages": [
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "historicalGitBlobLocks": {
+    "quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json": "955fbe7e0fa7cad0bdd384c363c8a56c7e745b2a",
+    "quality/master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json": "4fb1206534ccc3bc973842ef16eac0a76edf44e9",
+    "quality/master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json": "1867b2359212c359af69d022d079f1b517659c76",
+    "quality/master-progress/v386-u9-final-guidebook-source-closeout.json": "9b2b614b43f6593d97c6d20c342afda3806c5bcd",
+    "scripts/audit_grade11_v394_unit9_textbook_exercise.cjs": "169ca6757414ebc3f76158b5760c9b5b5c0cea54",
+    "scripts/grade11_unit09_v393_selected_batch.cjs": "c5525040460429375adebd2e59edd188e5c31bc5",
+    "question-bank/manifest.json": "5eb756e71bd2dbec8dd87c2678aeb2b2318387be",
+    "portal/learning-catalog.json": "d946093b6008c29049f3eb0e58eb4e7de1151a66",
+    "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json": "c2cda65efdd37b7b9825c39cc179ead89d080398"
+  },
+  "summary": {
+    "shortResponsesAudited": 10,
+    "numericalsAudited": 7,
+    "numericalSubpartsChecked": 17,
+    "numericalPrintedResultSetsConsistentUnderModel": 7,
+    "existingMcqAudits": 11,
+    "existingComprehensiveCoverageRows": 11,
+    "totalExistingExercisePositionsAuditedOrCoverageMapped": 39,
+    "fullComprehensiveSolutionsPrepared": 0,
+    "newSourceIdentities": 0,
+    "newStudentItems": 0
+  },
+  "issues": [
+    {
+      "id": "V395-U9-SRC-01",
+      "reference": "Guidebook p361 SRQ 9.3",
+      "severity": "compulsory-science-correction",
+      "finding": "Destructive path-difference expression has extra factor one-half. For initially in-phase coherent sources correct odd-half-wavelength condition follows from phase difference (2n+1)pi. Equal amplitudes required for zero resultant."
+    },
+    {
+      "id": "V395-U9-SRC-02",
+      "reference": "Guidebook p361 SRQ 9.2",
+      "severity": "scientific-qualification",
+      "finding": "Energy conservation in ideal spreading must be distinguished from real dissipation; circumference spreading is not spherical inverse-square law."
+    },
+    {
+      "id": "V395-U9-SRC-03",
+      "reference": "Guidebook p362 SRQ 9.8",
+      "severity": "compulsory-input-qualification",
+      "finding": "Initial polarization state unspecified; parallel second ideal filter transmits first output, not necessarily half original intensity."
+    },
+    {
+      "id": "V395-U9-SRC-04",
+      "reference": "NBF p182 SRQ 9.9",
+      "severity": "wording-and-scope",
+      "finding": "Sources/events are not types of gravitational wave; required D-18 is qualitative orbital binary and outward propagation."
+    },
+    {
+      "id": "V395-U9-SRC-05",
+      "reference": "NBF p182 SRQ 9.10",
+      "severity": "diagram-and-idealization",
+      "finding": "Both vertical transmission axes reduce horizontal glare; full elimination of all reflected light not guaranteed."
+    },
+    {
+      "id": "V395-U9-SRC-06",
+      "reference": "NBF p183 NUM 9.5 / guidebook p369",
+      "severity": "model-and-scope",
+      "finding": "Empirical speed relation uses Celsius, not Kelvin; second closed-pipe resonance is third harmonic. Neglect end correction; document model and rounding."
+    },
+    {
+      "id": "V395-U9-SRC-07",
+      "reference": "NBF p183 NUM 9.6",
+      "severity": "scope-and-geometry",
+      "finding": "Separate moving-source stationary-observer radial calculations from co-moving engineer; no shift under fixed separation and steady uniform motion."
+    }
+  ],
+  "scopeCaveat": "Paraphrased source-only findings; no complete publisher questions, ordered answer list, copied guidebook solutions, scans or new public learning items. Numerical results checked privately against actual printed source and guidebook; public tests use generic independent inputs. All academic classifications provisional. Comprehensive coverage mapping is not full solutions.",
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "officialItemCertification": false,
+  "publisherKeysImported": false,
+  "sourceRightsCleared": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "baselineCounts": {
+    "unit9": 24,
+    "grade11": 2388,
+    "heldOriginalCandidates": 16,
+    "guidebookSlotsHeld": 202,
+    "textbookMcqsHeld": 11
+  },
+  "shortResponseAudits": [
+    {
+      "id": "XI-U09-TB-EX-SRQ-01",
+      "sourceNumber": "9.1",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        155,
+        156,
+        161,
+        162,
+        163
+      ],
+      "guidebookPrintedPages": [
+        361
+      ],
+      "guidebookPdfPages": [
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-07",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-01",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        },
+        {
+          "id": "P-11-D-07",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "conditional-summative-candidate",
+      "scientificFinding": "Guidebook correctly doubles amplitude then squares it; local resultant intensity at pure constructive interference is four times either equal component, not twice. Assume same medium/frequency, equal overlapping amplitudes and the usual intensity-amplitude relation. Local enhancement redistributes energy; it does not create energy.",
+      "scopeNote": "Use D-01 for square-law application and D-07 for displacement addition, rather than treating D-07 alone as intensity SLO.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-02",
+      "sourceNumber": "9.2",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        155,
+        156
+      ],
+      "guidebookPrintedPages": [
+        361
+      ],
+      "guidebookPdfPages": [
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-01",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-01",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "scope-and-scientific-qualification",
+      "scientificFinding": "Guidebook identifies increasing circumference and friction, but says total energy remains constant and then says energy is lost. Separate ideal spreading without damping from real dissipation. For an ideal circular wave with steady propagation and conserved outward power, energy flux per unit crest length decreases with radius; amplitude decreases. Do not use spherical inverse-square spreading for a circular surface wave.",
+      "scopeNote": "D-01 explicitly targets application of power/area and amplitude squared; qualitative circular spreading is related but not an exact guaranteed exam mapping.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-03",
+      "sourceNumber": "9.3",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        162,
+        163
+      ],
+      "guidebookPrintedPages": [
+        361
+      ],
+      "guidebookPdfPages": [
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-08",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-08",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        },
+        {
+          "id": "P-11-D-14",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "compulsory-guidebook-formula-correction",
+      "scientificFinding": "Guidebook correctly contrasts reinforcement and cancellation but its destructive path-difference formula visibly contains an extra factor of one-half. For initially in-phase coherent sources, constructive path difference is integer wavelength; destructive is odd half-wavelength. Maximum destructive interference occurs at phase difference odd multiples of pi; exact zero requires equal amplitudes. General unequal phase is not automatically maximal cancellation.",
+      "scopeNote": "Retain source scan as evidence; correct formula in independently authored teaching. D-08 direct conceptual distinction; D-14 related coherence. Do not copy incorrect guidebook expression into learning materials.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-04",
+      "sourceNumber": "9.4",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        168,
+        169,
+        170
+      ],
+      "guidebookPrintedPages": [
+        361
+      ],
+      "guidebookPdfPages": [
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-12",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "scope-review",
+      "scientificFinding": "For ideal uniform fixed-end string and fixed mode n, frequency varies as sqrt(tension) and inverse sqrt(linear mass density). Guidebook identifies both, but the symbol m in its printed expression must be understood as mass per unit length, not total mass. Distinguish n if frequency comparison involves modes.",
+      "scopeNote": "D-12 is formation of harmonics (Understanding); tension/linear-density dependency is textbook-supported but exact examination demand needs review.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-05",
+      "sourceNumber": "9.5",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        156,
+        157,
+        158,
+        159,
+        160,
+        161
+      ],
+      "guidebookPrintedPages": [
+        362
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-02",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-02",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        },
+        {
+          "id": "P-11-D-04",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "conditional-summative-candidate",
+      "scientificFinding": "Guidebook names Doppler effect and gives astronomy/medical uses correctly. Under ordinary constant subsonic co-motion with a siren fixed to the vehicle, crew hear unchanged frequency; stationary listener hears changing pitch with radial motion. General statement that any relative motion implies shift needs radial/medium qualifications.",
+      "scopeNote": "Split stationary-observer explanation and named applications under D-02/D-04. Crew scenario is a qualitative boundary case, not an assessed moving-observer calculation.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-06",
+      "sourceNumber": "9.6",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        156,
+        157,
+        158
+      ],
+      "guidebookPrintedPages": [
+        362
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-02",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-02",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "scope-and-precision-hold",
+      "scientificFinding": "Guidebook gives co-motion and circular path about observer. Correct for classical sound under appropriate steady subsonic assumptions; instantaneous zero radial speed produces no shift for stationary observer. Circular path centred on observer maintains distance. A straight tangent only ensures zero radial component at the relevant instant, not throughout the trajectory. Relative speed alone is not the general acoustic formula.",
+      "scopeNote": "Question does not state observer fixed; keep general moving-observer cases outside required D-02 scope. Clarify stationary observer and constant source-observer distance in any new original.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-07",
+      "sourceNumber": "9.7",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        175,
+        176
+      ],
+      "guidebookPrintedPages": [
+        362
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-05",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-05",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "conditional-summative-candidate",
+      "scientificFinding": "Ordinary longitudinal sound in air cannot be polarized into transverse vibration directions; displacement is parallel to propagation. Guidebook transverse-only distinction is appropriate for air. Do not assert that all acoustic elastic waves in solids are longitudinal, or that optical polarizer transmission predicts arbitrary sound attenuation.",
+      "scopeNote": "D-05 supports conceptual distinction. Keep ordinary sound in air explicit.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-08",
+      "sourceNumber": "9.8",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        175,
+        176,
+        177
+      ],
+      "guidebookPrintedPages": [
+        362
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-06",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-06",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "compulsory-input-state-qualification",
+      "scientificFinding": "Parallel ideal axes produce no further loss at second filter relative to light leaving first. Guidebook assumes unpolarized incident light and halves it at first filter, but textbook prompt does not specify incident state. For initially aligned plane-polarized input the ideal total transmission can equal input; crossed initial polarization can give zero. Nonideal filters may absorb.",
+      "scopeNote": "D-06 expressly allows already plane-polarized analyzer calculations and excludes required calculation of first filter on unpolarized light. Keep qualitative first-filter context separate.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-09",
+      "sourceNumber": "9.9",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        179,
+        180
+      ],
+      "guidebookPrintedPages": [
+        363
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-18",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-18",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            16
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "wording-and-scope-hold",
+      "scientificFinding": "Guidebook interprets examples as sources: asymmetric supernova, orbiting stars and orbiting/merging black holes. Physically plausible source categories with changing mass quadrupole, but binary stars and binary black holes overlap; not three distinct types of gravitational waves. Do not equate all accelerating masses with appreciable radiation.",
+      "scopeNote": "D-18 specifies qualitative orbital binary source and propagation at light speed. Supernova enrichment is not required by this exact SLO. Reword to ask about a binary source rather than three wave examples.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-SRQ-10",
+      "sourceNumber": "9.10",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        175,
+        176,
+        177
+      ],
+      "guidebookPrintedPages": [
+        363
+      ],
+      "guidebookPdfPages": [
+        27
+      ],
+      "originalCrosswalkSlo": "P-11-D-05",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-05",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        },
+        {
+          "id": "P-11-D-17",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            16
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "diagram-and-scope-review",
+      "scientificFinding": "Textbook diagram A has vertical axes in both lenses; B horizontal both; C mixed. Guidebook selects vertical both, consistent with predominantly horizontally polarized glare from calm horizontal water. Fully eliminating the polarized component assumes ideal polarizers; total reflected light need not be fully polarized except ideal geometry such as Brewster incidence. General glare reduction rather than unconditional elimination is defensible.",
+      "scopeNote": "Diagram is source-dependent; no standalone item without diagram or equivalent explicit axes. D-17 explicitly names sky photography/stress analysis, not sunglasses; retain as textbook learning context pending exact summative scope.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    }
+  ],
+  "numericalAudits": [
+    {
+      "id": "XI-U09-TB-EX-NUM-01",
+      "sourceNumber": "9.1",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        155,
+        156
+      ],
+      "guidebookPrintedPages": [
+        368
+      ],
+      "guidebookPdfPages": [
+        30
+      ],
+      "originalCrosswalkSlo": "P-11-D-01",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-01",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "conditional-summative-candidate",
+      "scientificFinding": "Independent I=P/A inversion and cm-to-m area conversion checked. Rectangular area in m², assuming uniform intensity across emitting head. Textbook printed result and guidebook working agree; preserve three-significant-figure interpretation.",
+      "scopeNote": "D-01 explicitly requires power/area application.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 1,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-02",
+      "sourceNumber": "9.2",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        165,
+        166
+      ],
+      "guidebookPrintedPages": [
+        368
+      ],
+      "guidebookPdfPages": [
+        30
+      ],
+      "originalCrosswalkSlo": "P-11-D-15",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-15",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Knowledge",
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            16
+          ]
+        },
+        {
+          "id": "P-11-D-16",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding",
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            16
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "cognitive-scope-hold",
+      "scientificFinding": "Absolute frequency difference gives beat rate; multiply by elapsed seconds for beat cycles. Textbook and guidebook agree. Assumes simultaneous steady audible tones and a regular audible beat pattern; no phase-endpoint counting trap.",
+      "scopeNote": "D-15 lists Knowledge/Understanding; D-16 permits musical-instrument examples. Two tuning forks without an explicit tuning-instrument scenario are not automatically D-16; obtain evidence or use an original musical application.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 1,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-03",
+      "sourceNumber": "9.3",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        168,
+        169,
+        170
+      ],
+      "guidebookPrintedPages": [
+        368,
+        369
+      ],
+      "guidebookPdfPages": [
+        30
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-12",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "cognitive-scope-hold",
+      "scientificFinding": "Ideal string fixed at both ends: wavelength is twice length divided by harmonic number. Independent calculations for n=1,2,3 match the textbook and guidebook. Fixed-end assumption is implicit in source context; state it in new items.",
+      "scopeNote": "D-12 lists Understanding, not general numerical Application.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 3,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-04",
+      "sourceNumber": "9.4",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        168,
+        169,
+        170
+      ],
+      "guidebookPrintedPages": [
+        369
+      ],
+      "guidebookPdfPages": [
+        30
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-12",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "cognitive-scope-hold",
+      "scientificFinding": "Frequency is complete cycles divided by elapsed time; period reciprocal; fixed-end third-harmonic wavelength and speed from f times lambda. All four printed results agree at reasonable rounding. Speed refers to traveling component wave, not net travel of the standing-wave pattern.",
+      "scopeNote": "D-12 Understanding; this is multi-step numerical Application. Hold for explicit assessed scope.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 4,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-05",
+      "sourceNumber": "9.5",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        172,
+        173,
+        174
+      ],
+      "guidebookPrintedPages": [
+        369
+      ],
+      "guidebookPdfPages": [
+        30
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-12",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        },
+        {
+          "id": "P-11-D-10",
+          "officialAssessment": "Formative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "mixed-scope-and-model-qualification",
+      "scientificFinding": "Guidebook uses empirical Celsius relation v=332+0.61T_C, producing approximately the printed speed, wavelength and second resonant length. It also lists Kelvin conversion unnecessarily; using Kelvin in this linear Celsius relation would be wrong. Other valid reference constants may yield slightly different rounded results. Diagram is consistent with open displacement antinode, closed displacement node and one internal displacement node; second allowed mode is third harmonic, L=3lambda/4, ideal end correction negligible. Pressure pattern has reversed boundary types.",
+      "scopeNote": "D-10 formative experiments; D-12 Understanding. Keep drawing/formation separately from apparatus/numeric application. State empirical speed relation, Celsius convention and rounding tolerance in future original items.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 4,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-06",
+      "sourceNumber": "9.6",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        156,
+        157,
+        158,
+        159
+      ],
+      "guidebookPrintedPages": [
+        370
+      ],
+      "guidebookPdfPages": [
+        31
+      ],
+      "originalCrosswalkSlo": "P-11-D-03",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-03",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Application"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        },
+        {
+          "id": "P-11-D-02",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            14
+          ]
+        }
+      ],
+      "proposedItemDemand": "Application",
+      "disposition": "split-scope-candidate",
+      "scientificFinding": "For stationary observer use moving-source denominator v-v_s on approach and v+v_s on recession. Independent values agree with printed rounding and guidebook. Engineer co-moving at fixed separation with horn has emitted frequency under steady uniform subsonic motion in still air. For actual trackside observer the ideal values describe radial approach/recession; oblique geometry near passing requires radial component.",
+      "scopeNote": "Parts a/b are D-03 Application with radial assumption; part c is qualitative co-motion boundary outside explicitly stationary-observer numerical scope; do not classify whole item as unconditional direct summative.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 3,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-NUM-07",
+      "sourceNumber": "9.7",
+      "exercisePrintedPage": 183,
+      "exercisePdfPage": 30,
+      "topicPages": [
+        175,
+        176,
+        177
+      ],
+      "guidebookPrintedPages": [
+        370
+      ],
+      "guidebookPdfPages": [
+        31
+      ],
+      "originalCrosswalkSlo": "P-11-D-06",
+      "provisionalSloLeads": [
+        {
+          "id": "P-11-D-06",
+          "officialAssessment": "Summative",
+          "officialCognitiveLevels": [
+            "Understanding"
+          ],
+          "frameworkPdfPages": [
+            15
+          ]
+        }
+      ],
+      "proposedItemDemand": "Understanding",
+      "disposition": "conditional-summative-candidate",
+      "scientificFinding": "Already plane-polarized incident light through ideal analyzer: Malus law, squared cosine at supplied angle. Independent relative intensity agrees with textbook and guidebook. No first-filter halving is appropriate because initial intensity is after polarization; angle measured between transmitted polarization direction and analyzer axis.",
+      "scopeNote": "D-06 explicitly permits this calculation and officially labels it Understanding despite numerical operation.",
+      "sourceQuestionInspected": true,
+      "guidebookResponseInspected": true,
+      "independentPhysicsChecked": true,
+      "printedResultComparison": "consistent-under-stated-model-and-rounding",
+      "numericalPartsChecked": 1,
+      "sourceRightsCleared": false,
+      "publisherSolutionCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    }
+  ]
+}
