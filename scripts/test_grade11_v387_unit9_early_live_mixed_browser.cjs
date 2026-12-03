@@ -5,6 +5,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
+const liveCount=JSON.parse(fs.readFileSync(path.join(root,'question-bank/manifest.json'),'utf8')).grades.find(g=>g.grade===11).liveEarlyAccessOverlays.find(u=>u.unit===9).liveMcqCount;
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8',
  '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png',
  '.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
@@ -20,7 +21,7 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('not found')}
 });
 async function waitLive(page){
- await page.waitForFunction(()=>document.querySelector('#unit9-live-status')?.textContent.includes('24 live independently authored provisional MCQs'),null,{timeout:90000});
+ await page.waitForFunction(n=>document.querySelector('#unit9-live-status')?.textContent.includes(n+' live independently authored provisional MCQs'),liveCount,{timeout:90000});
 }
 async function setCount(page,count){await page.locator('#quantity').selectOption(String(count));}
 async function smokeOne(browser,base,units,arrangement,count){
@@ -81,11 +82,11 @@ async function smokeOne(browser,base,units,arrangement,count){
     await waitLive(page);
     assert.equal(await page.locator('input[name="unit"][value="9"]').isChecked(),true);
     assert.equal(await page.locator('input[name="unit"][value="9"]').isEnabled(),true);
-    assert.match(await page.locator('#availabilityCount').innerText(),/24 eligible MCQ/);
+    assert.match(await page.locator('#availabilityCount').innerText(),new RegExp(liveCount+' eligible MCQ'));
     assert.equal(await page.locator('#quickStartLink').isVisible(),true,'20 Unit9 MCQs must be selectable');
     for(const count of [4,10,20,30,40,60]){
      await setCount(page,count);
-     assert.equal(await page.locator('#quickStartLink').isVisible(),count<=24,
+     assert.equal(await page.locator('#quickStartLink').isVisible(),count<=liveCount,
       'Real available length required: Unit9 '+count);
     }
     await setCount(page,20);
@@ -99,7 +100,7 @@ async function smokeOne(browser,base,units,arrangement,count){
     await waitLive(page);
     assert.deepEqual(await page.locator('input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value))),[6,8,9]);
     // A mixed test is not ready until all three independently fetched unit banks resolve.
-    await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('644 eligible MCQ'),null,{timeout:90000});
+    await page.waitForFunction(n=>document.getElementById('availabilityCount')?.textContent.includes(n+' eligible MCQ'),620+liveCount,{timeout:90000});
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:15000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Mix Unit6 + 8 + 9 at 20 MCQs');
     await page.locator('#arrangement').selectOption('grouped');
@@ -122,11 +123,11 @@ async function smokeOne(browser,base,units,arrangement,count){
    await page.goto(base+'portal/exam-quick-access.html?unit=9',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#unit-filter').inputValue(),'9');
    assert.equal(await page.locator('details.unit[data-unit="9"]').count(),1);
-   assert.ok((await page.locator('details.unit[data-unit="9"]').innerText()).includes('24'));
+   assert.ok((await page.locator('details.unit[data-unit="9"]').innerText()).includes(String(liveCount)));
    await page.goto(base+'portal/unit-09-learning-desk-v387.html',{waitUntil:'domcontentloaded'});
    assert.match(await page.locator('h1').innerText(),/Waves/);
-   assert.ok((await page.locator('body').innerText()).includes('24 original provisional'));
+   assert.ok((await page.locator('body').innerText()).includes(liveCount+' original provisional'));
   }finally{await page.close()}
-  console.log('V387 BROWSER PASS: mobile+desktop Unit9 live 24, 4/10/20 availability and honest 30/40/60 holds, all nine-unit selection, Unit6/8/9 mixed 20, two scenario/solo tests, no grade uploads, Exam Quick Access and Waves learning desk. '+JSON.stringify(outcomes));
+  console.log('V387 BROWSER PASS: mobile+desktop Unit9 manifest-derived availability and honest capacity, all nine-unit selection, Unit6/8/9 mixed 20, two scenario/solo tests, no grade uploads, Exam Quick Access and Waves learning desk. '+JSON.stringify(outcomes));
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 })().catch(err=>{console.error(err);process.exitCode=1});

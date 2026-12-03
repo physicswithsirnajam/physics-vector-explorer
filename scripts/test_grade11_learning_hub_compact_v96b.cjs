@@ -38,7 +38,7 @@ function staticChecks(){
  assert.equal(grade.units.filter(u=>u.status==='available').length,5);
  const provisional=grade.units.filter(u=>u.practicePreviewStatus==='public-provisional');
  assert.deepEqual(provisional.map(u=>u.unit),[6,7,8,9],'Units 6–9 have independently described provisional self-practice');
- assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,60,24]);
+ assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,60,require('./lib/grade11-live-inventory.cjs').counts.get(9)]);
  assert.equal(unit7.questionBankCount,0,'Unit7 provisional practice must not be represented as certified scored bank');
  assert.equal(unit7.examReady,false);
  assert.equal(unit7.cloudResultSaving,false);

@@ -321,7 +321,7 @@ async function verifyBrowser(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreviewed source items cannot be promoted as certified summative');
   await page.locator('#scope').selectOption('all');
   await page.locator('#allUnits').click();
-  await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('2388 eligible MCQ'));
+  await page.waitForFunction(n=>document.getElementById('availabilityCount').textContent.includes(n+' eligible MCQ'),require('./lib/grade11-live-inventory.cjs').total);
   assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);

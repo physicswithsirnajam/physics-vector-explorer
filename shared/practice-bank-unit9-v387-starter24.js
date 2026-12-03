@@ -9,7 +9,7 @@ const prior=root.PSNPracticeBankV55;
 if(!prior||typeof prior.loadBank!=='function'||prior.expected?.[7]!==54||prior.expected?.[8]!==60)
  throw Error('V387 Unit9 requires unchanged preceding 54/60 live review banks');
 // V400: no release is authorized by this commit. A reviewed release PR may replace this null descriptor.
-const approvedAddition = null;
+const approvedAddition = {"grade":11,"unit":9,"file":"unit-09-v400-60-original-provisional-ungraded.json","ids":["XI-U09-V397-41","XI-U09-V397-42","XI-U09-V397-43","XI-U09-V397-44","XI-U09-V397-45","XI-U09-V397-46","XI-U09-V397-47","XI-U09-V397-48","XI-U09-V397-49","XI-U09-V397-50","XI-U09-V397-51","XI-U09-V397-52","XI-U09-V397-53","XI-U09-V397-54","XI-U09-V397-55","XI-U09-V397-56","XI-U09-V397-57","XI-U09-V397-58","XI-U09-V397-59","XI-U09-V397-60","XI-U09-V397-61","XI-U09-V397-62","XI-U09-V397-63","XI-U09-V397-64","XI-U09-V398-65","XI-U09-V398-66","XI-U09-V398-67","XI-U09-V398-68","XI-U09-V398-69","XI-U09-V398-70","XI-U09-V398-71","XI-U09-V398-72","XI-U09-V398-73","XI-U09-V398-74","XI-U09-V398-75","XI-U09-V398-76","XI-U09-V398-77","XI-U09-V398-78","XI-U09-V398-79","XI-U09-V398-80","XI-U09-V398-81","XI-U09-V398-82","XI-U09-V398-83","XI-U09-V398-84","XI-U09-V399-85","XI-U09-V399-86","XI-U09-V399-87","XI-U09-V399-88","XI-U09-V399-89","XI-U09-V399-90","XI-U09-V399-91","XI-U09-V399-92","XI-U09-V399-93","XI-U09-V399-94","XI-U09-V399-95","XI-U09-V399-96","XI-U09-V399-97","XI-U09-V399-98","XI-U09-V399-99","XI-U09-V399-100"],"sha256":"ca64093187e720837dacfc812504ebccedf14ae9087f825f54cfe8a0513c1792","testOnly":false,"scope":"public-provisional-ungraded-originals-only","authorizationEvidence":"Owner explicit authorization, 2026-12-03 following V400/PR #499 merge confirmation: standing AI-QC provisional original-content release policy, including the 60 exact V400 selected candidates, subject to all documented safeguards; preserve specific V393 teacher hold and publisher, privacy, official assessment and scoring restrictions."};
 const expected=Object.freeze({...prior.expected,9:24+(approvedAddition?approvedAddition.ids.length:0)});
 const names=Object.freeze({...prior.names,9:'Waves — '+expected[9]+' original provisional MCQs (ungraded)'});
 const file='unit-09-v387-24-original-provisional-ungraded.json';
@@ -33,7 +33,7 @@ async function approvedExtra(basePath,starter){
  need(d.testOnly===a.testOnly&&d.status==='public-provisional-original-ungraded-addition'&&d.originalGuidebookSourceSlotsHeld===202&&d.originalTextbookExerciseMcqsHeld===11&&d.officialPerItemSummativeSloCertified===false&&d.qualifiedIndependentHumanTeacherSignedOff===false&&d.schoolScoredEligible===false&&d.studentScoreCloudSave===false&&d.secureExam===false,'additive academic or security gate');
  const ids=new Set(starter.map(q=>q.id)),stems=new Set(starter.map(q=>q.stem.toLowerCase())),groups=new Map();
  for(let i=0;i<d.questions.length;i++){
-  const q=d.questions[i];need(q.id===a.ids[i]&&!ids.has(q.id)&&q.grade===11&&q.unit===9&&q.type==='single_choice'&&q.active===true&&q.publicSelfPractice===true,'unauthorized or duplicate additional identity');
+  const q=d.questions[i];need(q.id===a.ids[i]&&!ids.has(q.id)&&q.grade===11&&q.unit===9&&q.type==='single_choice'&&q.active===true&&q.publicSelfPractice===true&&q.studentPublishApproved===!a.testOnly&&q.teacherReviewDecision==='PENDING','unauthorized or duplicate additional identity');
   need(typeof q.stem==='string'&&q.stem.trim()&&!stems.has(q.stem.toLowerCase()),'duplicate or missing stem');ids.add(q.id);stems.add(q.stem.toLowerCase());
   need(q.options?.length===4&&q.options.map(o=>o.id).join('')==='ABCD'&&new Set(q.options.map(o=>o.text)).size===4&&q.options.every(o=>typeof o.text==='string'&&o.text.trim()),'invalid additional options');
   need(q.fourOptionScientificRationales?.length===4&&q.fourOptionScientificRationales.every((o,j)=>o.optionId==='ABCD'[j]&&typeof o.rationale==='string'&&o.rationale.trim()&&o.provisionalCorrect===('ABCD'[j]===q.correctOptionId))&&/^[ABCD]$/.test(q.correctOptionId)&&q.explanation===q.fourOptionScientificRationales['ABCD'.indexOf(q.correctOptionId)].rationale,'additional answer/rationale mismatch');
@@ -101,7 +101,7 @@ async function loadBank(unit,basePath){
    'scenario split or inconsistent shared situation '+id);
  }
  const extra=await approvedExtra(basePath,d.questions);
- return {bankId:d.bankId,bankVersion:d.bankVersion,unit:9,grade:11,title:names[9],
+ return {bankId:d.bankId,bankVersion:approvedAddition?d.bankVersion+'+v401-authorized-original-addition':d.bankVersion,unit:9,grade:11,title:names[9],
   questions:d.questions.concat(extra),publicSelfPractice:true,
   schoolScoredEligible:false,studentScoreCloudSave:false,secureExam:false,
   officialPerItemSloCertified:false,independentHumanTeacherCertified:false,
