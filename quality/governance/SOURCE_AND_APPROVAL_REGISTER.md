@@ -17,7 +17,7 @@
 A per-question teacher approval is legitimate only if the actual qualified teacher's decision, scope, date and provenance are recorded. Do not infer approval from PR merge, AI analysis or successful automated validation. Original publisher keys require their own rights/source and accuracy review; scientific correctness does not create copyright permission.
 
 ## Grade XI Unit9 restrictive assessment boundaries
-- Official Formative: **P-11-D-10, D-19, D-20, D-21** — not direct summative theory questions.
+- Official Formative: **P-11-D-10, P-11-D-19, P-11-D-20, P-11-D-21** — not direct summative theory questions.
 - Moving listener with stationary source excluded from the listed assessed Doppler scope; moving-source/stationary-observer signs require validation.
 - Malus numerical first polarizer for an initially unpolarized beam excluded under official D-06 examination scope; already polarized analyzer cases allowed.
 - Standing-wave numeric application items under D-12 Understanding require explicit cognitive review.
