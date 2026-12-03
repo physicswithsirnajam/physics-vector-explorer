@@ -1,0 +1,28 @@
+# Academic source and approval register
+
+**Purpose:** Point reviewers to actual sources and release gates, not store full restricted publisher content or invent human signoff. Baseline 3 December 2026.
+
+| Source / record | Verified repository pointer | Status and limitations |
+| --- | --- | --- |
+| Grade XI live bank/count manifest | [question-bank/manifest.json](../../question-bank/manifest.json) | Runtime-reported source counts; historical fields may not be current |
+| Grade XI learning catalogue | [portal/learning-catalog.json](../../portal/learning-catalog.json) | Public learning links and unit metadata, not proof of live deployment |
+| FBISE Grade XI Unit9 Waves Domain D | [V382 framework crosswalk](../master-progress/v382-u9-fbise-domain-d-exercise-gates.json) | 21 official SLO rows (17 Summative, 4 Formative) transcribed/paraphrased after inspection of user-supplied PDF; does **not** certify student questions |
+| NBF Grade XI Unit9 textbook and guidebook source intake | [V381 source index](../master-progress/v381-u9-three-pdf-source-intake.json), [V386 closeout](../master-progress/v386-u9-final-guidebook-source-closeout.json) | 11 original textbook exercise MCQs; 202 distinct guidebook positions; held and separately indexed, no blanket publisher answer authorization |
+| 24 live original provisional Unit9 questions | [V387 bank](../../question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json) | Independently authored original self-practice; ungraded; 2 intact four-question scenarios; not official per-item approved |
+| 16 additional original teacher-review candidates | [V389 held candidates](../master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json) | 16 held, inactive and **not** public student practice despite public repository file visibility |
+| Science/QC proposals for next 16 | [V390 proposed edits](../master-progress/v390-u9-v389-candidate-science-review-proposals.json), [decision matrix](../master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json) | 2 compulsory, 9 optional, 5 retained; human teacher decisions remain **PENDING** |
+| Other NBF/FBISE source files from past chats | Related Project conversations and any explicitly linked authenticated source files | **Not established here** that every source PDF is present in the current Project; verify exact file availability before using or publishing |
+
+## Human signoff rule
+A per-question teacher approval is legitimate only if the actual qualified teacher's decision, scope, date and provenance are recorded. Do not infer approval from PR merge, AI analysis or successful automated validation. Original publisher keys require their own rights/source and accuracy review; scientific correctness does not create copyright permission.
+
+## Grade XI Unit9 restrictive assessment boundaries
+- Official Formative: **P-11-D-10, D-19, D-20, D-21** — not direct summative theory questions.
+- Moving listener with stationary source excluded from the listed assessed Doppler scope; moving-source/stationary-observer signs require validation.
+- Malus numerical first polarizer for an initially unpolarized beam excluded under official D-06 examination scope; already polarized analyzer cases allowed.
+- Standing-wave numeric application items under D-12 Understanding require explicit cognitive review.
+- Beat numerics under D-15 Knowledge/Understanding need scope review; D-16 includes musical tuning with Application.
+- No source guidebook keys/transcribed held questions automatically become live by raising a visible count.
+
+## Secure source handling
+Keep actual copyrighted textbook PDFs in authorized, appropriately access-controlled user Project sources/Drive if required; **do not place scans or restricted answer keys in the public repo**. No private student names, grades, credentials or school data in public source references.
