@@ -1,0 +1,45 @@
+name: V405 Unit 9 Doppler Source Audit and First Original Release
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-09-v405-*"
+      - "quality/master-progress/v405-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v405_doppler_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v405-doppler-release.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-09-v405-*"
+      - "quality/master-progress/v405-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v405_doppler_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v405-doppler-release.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-audit-and-exact-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Academic source and original release regressions
+        run: |
+          node scripts/test_v396_academic_phase_tracker.cjs
+          node scripts/test_grade11_v399_u9_intensity_batch.cjs
+          node scripts/test_grade11_v403_same_pr_release.cjs
+          node scripts/test_grade11_v404_intensity_closeout.cjs
+          node scripts/test_grade11_v405_doppler_release.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+      - run: npx playwright install chromium
+      - name: Verify prospective production configuration locally
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --local
+      - name: Verify exact deployed public site after successful Pages deployment
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --deployed
