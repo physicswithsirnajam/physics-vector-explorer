@@ -1,0 +1,1273 @@
+{
+  "schemaVersion": 1,
+  "bankId": "XI-U09-V406-9.2-DRAFT-12",
+  "bankVersion": "V406-draft",
+  "baseCommit": "0d2495b504453380b3d18c307c532c258a294841",
+  "grade": 11,
+  "unit": 9,
+  "topic": "9.2",
+  "title": "Doppler Effect — second original candidate batch",
+  "status": "draft-source-reinspection-pending-not-runtime",
+  "questionCount": 12,
+  "standaloneQuestionCount": 8,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "qualifiedTargetCreditRecommended": 0,
+  "sourceEvidence": {
+    "officialFramework": "11_Physics_HSSC_I_assessment_framework_50_percent.pdf (project upload; PDF pp14–15)",
+    "previousSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+    "exactNbfReopened": false,
+    "exactGuidebookReopened": false,
+    "blocker": "Exact prior Unit 9 scans unavailable in this conversation; Library and Drive searches did not recover them. Reopen NBF pp156–161 and relevant guidebook pp316–325 before release or topic credit. Weather context is a draft contextual extension; check actual textbook scope and prior held radial-demand overlap."
+  },
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "keyDistribution": {
+    "A": 3,
+    "B": 3,
+    "C": 3,
+    "D": 3
+  },
+  "reviewSummary": {
+    "frameworkMapped": true,
+    "sourceReinspectionPending": true,
+    "allOptionRationalesDrafted": 48,
+    "independentTeacherApproval": false,
+    "priorSpecificTeacherHoldsPreserved": true,
+    "provisionalDemandReview": "Some applications share principles with V389 held and V405 questions. Do not assign distinct credits until cumulative reinspection. Weather scenario questions 133–136 especially require a check of topic scope, the small-shift approximation, and radial-motion overlap. Q125 common fractional shift is contextual and not a required redshift formula.",
+    "numericValidation": "330 m/s; 666.7 Hz and 631.6 Hz checked by direct substitution."
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V406-125",
+      "sourceQuestionNumber": 125,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "An astronomer identifies two spectral lines from the same star. Compared with laboratory references, both wavelengths have increased by the same small percentage. Which explanation is consistent with these measurements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One line alone was absorbed by a stationary filter"
+        },
+        {
+          "id": "B",
+          "text": "A common recession of the star along the line of sight"
+        },
+        {
+          "id": "C",
+          "text": "An increase in the vacuum speed of light at the detector"
+        },
+        {
+          "id": "D",
+          "text": "Both spectral lines now have the same wavelength"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "A shared fractional redshift is consistent with recession of the source.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Absorption can change strength, but does not explain a shared proportional shift.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "A shared fractional redshift is consistent with recession of the source.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "The speed of light in vacuum does not need to change.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Equal percentage changes do not make different original wavelengths equal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "astronomy: common fractional spectral displacement",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-126",
+      "sourceQuestionNumber": 126,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A sonar operator receives echoes from two underwater objects in still water. The echoes have the same round-trip delay but different Doppler shifts. Which conclusion follows under the same sound-speed conditions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both objects must have the same radial velocity"
+        },
+        {
+          "id": "B",
+          "text": "The object giving the greater shift must be farther away"
+        },
+        {
+          "id": "C",
+          "text": "The sound speed must be different for the two echoes"
+        },
+        {
+          "id": "D",
+          "text": "The objects have the same measured range but different radial motion"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Equal delay implies equal range in the common medium; different shifts indicate different radial motion.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Different shifts imply different radial motions under the stated common conditions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Delay, not the magnitude of the shift alone, gives the range.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The setup specifies common sound-speed conditions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Equal delay implies equal range in the common medium; different shifts indicate different radial motion.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "sonar: independent echo delay and Doppler information",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-127",
+      "sourceQuestionNumber": 127,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A stationary Doppler radar tracks an aircraft moving directly toward it. Over successive measurements the positive echo-frequency shift steadily becomes smaller while the aircraft remains inbound. With transmitter frequency fixed, what does this indicate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its closing speed is decreasing"
+        },
+        {
+          "id": "B",
+          "text": "Its closing speed is increasing"
+        },
+        {
+          "id": "C",
+          "text": "It has necessarily reversed direction"
+        },
+        {
+          "id": "D",
+          "text": "Its distance must be increasing"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "For direct approach, a smaller positive shift indicates a lower closing speed.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "For direct approach, a smaller positive shift indicates a lower closing speed.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "An increasing closing speed would increase the positive shift.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The positive shift still indicates approach.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The aircraft is specified to remain inbound.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "aviation radar: trend in closing speed",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-128",
+      "sourceQuestionNumber": 128,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A technician compares Doppler ultrasound echoes from blood in two vessel regions using the same transmitted frequency and the same beam orientation, parallel to the flow. Blood moves toward the probe in both measurements. Region X produces a larger positive shift than region Y. What does this support?",
+      "options": [
+        {
+          "id": "A",
+          "text": "X necessarily has the larger vessel diameter"
+        },
+        {
+          "id": "B",
+          "text": "X necessarily has greater total volume flow"
+        },
+        {
+          "id": "C",
+          "text": "The measured flow-speed component is larger in X"
+        },
+        {
+          "id": "D",
+          "text": "The speed of ultrasound in blood must be greater in X"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "With matched beam geometry and frequency, the larger shift indicates a larger velocity component.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Frequency shift alone does not establish diameter.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Volume flow additionally depends on cross-sectional area and the velocity distribution.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "With matched beam geometry and frequency, the larger shift indicates a larger velocity component.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The shift can differ due to blood motion without a change in ultrasound speed.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "medical Doppler: comparison with controlled geometry",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-129",
+      "sourceQuestionNumber": 129,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A constant-frequency sound source moves directly away from a stationary microphone in still air. How does the time between successive crest arrivals compare with the time between successive crest emissions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is shorter at the microphone"
+        },
+        {
+          "id": "B",
+          "text": "It is always equal to the emission interval"
+        },
+        {
+          "id": "C",
+          "text": "It is zero at the microphone"
+        },
+        {
+          "id": "D",
+          "text": "It is longer at the microphone"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Longer crest spacing at fixed propagation speed means a longer arrival period.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Recession spreads crests farther apart, so arrival intervals increase.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Equal intervals would correspond to no shift in this direct geometry.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Distinct crests arrive at finite intervals.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Longer crest spacing at fixed propagation speed means a longer arrival period.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "arrival period versus emission period",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-130",
+      "sourceQuestionNumber": 130,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A source travels directly toward a fixed listener with unchanged subsonic speed and emitted frequency in still air. Compare two received steady wave trains emitted at different distances during this approach. What happens to their received frequencies?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The nearer emission has a higher frequency solely because of smaller distance"
+        },
+        {
+          "id": "B",
+          "text": "They have the same received frequency"
+        },
+        {
+          "id": "C",
+          "text": "The farther emission has a higher frequency because it travels longer"
+        },
+        {
+          "id": "D",
+          "text": "The nearer emission has the emitted frequency with no shift"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The sound speed, emitted frequency and approach speed are unchanged.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "For uniform direct approach, distance alone does not change the Doppler frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The sound speed, emitted frequency and approach speed are unchanged.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Travel time alone does not change the steady arrival rate.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The approach speed remains nonzero.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "distance dependence under uniform steady source motion",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-131",
+      "sourceQuestionNumber": 131,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A buzzer emits 600 Hz and recedes directly at 30 m/s from a stationary detector. The detector receives 550 Hz. What is the speed of sound in the still medium?",
+      "options": [
+        {
+          "id": "A",
+          "text": "330 m/s"
+        },
+        {
+          "id": "B",
+          "text": "360 m/s"
+        },
+        {
+          "id": "C",
+          "text": "300 m/s"
+        },
+        {
+          "id": "D",
+          "text": "30 m/s"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "550(v+30)=600v gives v=330 m/s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "550(v+30)=600v gives v=330 m/s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Substitution gives 600×360/390, not 550 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Substitution gives 600×300/330, not 550 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Substitution gives 300 Hz and does not satisfy the stated data.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse sound speed from direct recession",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "mul",
+            550,
+            30
+          ],
+          [
+            "sub",
+            600,
+            550
+          ]
+        ],
+        "expectedValue": 330,
+        "correctText": "330 m/s"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-132",
+      "sourceQuestionNumber": 132,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A 600 Hz source approaches a stationary detector at 30 m/s in each of two hypothetical still media. Sound speeds are 300 m/s in medium X and 600 m/s in medium Y. Which pair of received frequencies is correct, rounded to one decimal place?",
+      "options": [
+        {
+          "id": "A",
+          "text": "X: 540.0 Hz; Y: 570.0 Hz"
+        },
+        {
+          "id": "B",
+          "text": "X: 600.0 Hz; Y: 600.0 Hz"
+        },
+        {
+          "id": "C",
+          "text": "X: 666.7 Hz; Y: 631.6 Hz"
+        },
+        {
+          "id": "D",
+          "text": "X: 631.6 Hz; Y: 666.7 Hz"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Use 600v/(v−30): 666.666… and 631.578… Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Both incorrectly predict a downward shift for approach.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "These omit the moving-source Doppler shift.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Use 600v/(v−30): 666.666… and 631.578… Hz.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The pair reverses the two media; the lower sound speed gives the larger relative shift.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "compare received frequency across different sound speeds",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": {
+        "expressionX": [
+          "div",
+          [
+            "mul",
+            600,
+            300
+          ],
+          [
+            "sub",
+            300,
+            30
+          ]
+        ],
+        "expressionY": [
+          "div",
+          [
+            "mul",
+            600,
+            600
+          ],
+          [
+            "sub",
+            600,
+            30
+          ]
+        ],
+        "expectedValues": [
+          666.6666666666666,
+          631.578947368421
+        ],
+        "correctText": "X: 666.7 Hz; Y: 631.6 Hz"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-133",
+      "sourceQuestionNumber": 133,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "Two groups of droplets give shifts of the same magnitude but opposite signs. What is indicated by these measurements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both groups are necessarily stationary"
+        },
+        {
+          "id": "B",
+          "text": "Both move toward the radar at the same radial speed"
+        },
+        {
+          "id": "C",
+          "text": "Their radial speed magnitudes are equal but radial directions are opposite"
+        },
+        {
+          "id": "D",
+          "text": "The two groups must be at different ranges"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Equal shift magnitudes with opposite signs indicate equal radial speed magnitudes and opposite directions in the usual nonrelativistic weather-radar approximation.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Nonzero shifts indicate radial motion under the stated calibration.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Opposite signs indicate opposite radial directions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Equal shift magnitudes with opposite signs indicate equal radial speed magnitudes and opposite directions in the usual nonrelativistic weather-radar approximation.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Frequency shift does not establish range by itself.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "weather radar: compare signed shifts from precipitation",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V406-S10-WEATHER",
+      "stimulusText": "A stationary weather radar sends radio pulses along a fixed beam through precipitation. The transmitted frequency is stable. The system compares the returned frequency with the transmitted frequency and also measures echo delay and strength. In this idealized example, the radar is calibrated so that a positive Doppler shift means motion toward the radar and a negative shift means motion away. Other causes of frequency change are negligible.",
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-134",
+      "sourceQuestionNumber": 134,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A group of droplets returns an echo with negligible frequency shift even though it is independently known to be moving. Which motion is compatible with the reading?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Motion perpendicular to the radar beam"
+        },
+        {
+          "id": "B",
+          "text": "Rapid direct motion toward the radar"
+        },
+        {
+          "id": "C",
+          "text": "Rapid direct motion away from the radar"
+        },
+        {
+          "id": "D",
+          "text": "Only motion that changes the speed of radio waves in air"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Perpendicular motion has zero instantaneous radial velocity.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Perpendicular motion has zero instantaneous radial velocity.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Direct approach produces a positive shift.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Direct recession produces a negative shift.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A change in radio-wave speed is not required to account for the observation.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "weather radar: zero shift does not prove no motion",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V406-S10-WEATHER",
+      "stimulusText": "A stationary weather radar sends radio pulses along a fixed beam through precipitation. The transmitted frequency is stable. The system compares the returned frequency with the transmitted frequency and also measures echo delay and strength. In this idealized example, the radar is calibrated so that a positive Doppler shift means motion toward the radar and a negative shift means motion away. Other causes of frequency change are negligible.",
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-135",
+      "sourceQuestionNumber": 135,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "Two precipitation regions have the same positive Doppler shift. One produces a much stronger echo. What can the radar infer from the shift alone?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The stronger echo must have the greater radial speed"
+        },
+        {
+          "id": "B",
+          "text": "The weaker echo necessarily moves away"
+        },
+        {
+          "id": "C",
+          "text": "The stronger echo must be closer"
+        },
+        {
+          "id": "D",
+          "text": "The regions have the same estimated radial velocity under the same radar conditions"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Equal shifts indicate equal estimated radial velocities; echo strength may differ for other reasons.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Echo strength and shift encode different information.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Both shifts are positive by the stated measurement.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Range cannot be inferred from the frequency shift alone.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Equal shifts indicate equal estimated radial velocities; echo strength may differ for other reasons.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "weather radar: distinguish echo strength from Doppler shift",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V406-S10-WEATHER",
+      "stimulusText": "A stationary weather radar sends radio pulses along a fixed beam through precipitation. The transmitted frequency is stable. The system compares the returned frequency with the transmitted frequency and also measures echo delay and strength. In this idealized example, the radar is calibrated so that a positive Doppler shift means motion toward the radar and a negative shift means motion away. Other causes of frequency change are negligible.",
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    },
+    {
+      "id": "XI-U09-V406-136",
+      "sourceQuestionNumber": 136,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "During a sequence of observations the shift from a tracked precipitation group changes from positive to negative. Which interpretation is supported?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The transmitted radio frequency has necessarily changed"
+        },
+        {
+          "id": "B",
+          "text": "The measured radial motion changes from toward to away from the radar"
+        },
+        {
+          "id": "C",
+          "text": "The precipitation necessarily stops moving altogether"
+        },
+        {
+          "id": "D",
+          "text": "The echo must have disappeared permanently"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The sign changes according to the specified calibration.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The stimulus specifies stable transmitter frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The sign changes according to the specified calibration.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "A reversal of radial motion does not establish zero total speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A negative shift is itself an observed returned signal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "weather radar: interpret reversal of radial direction",
+      "sourceEvidence": {
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "priorSourceAudit": "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+        "nbfReinspectionPending": true,
+        "guidebookReinspectionPending": true,
+        "sourceScopeStatus": "framework-aligned draft; exact NBF/guidebook scope and source comparison pending; no direct page verification claimed"
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V406-S10-WEATHER",
+      "stimulusText": "A stationary weather radar sends radio pulses along a fixed beam through precipitation. The transmitted frequency is stable. The system compares the returned frequency with the transmitted frequency and also measures echo delay and strength. In this idealized example, the radar is calibrated so that a positive Doppler shift means motion toward the radar and a negative shift means motion away. Other causes of frequency change are negligible.",
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V406-phase-A-draft",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-source-reinspection-pending",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Candidate demand only; no credit until cumulative source and overlap review."
+    }
+  ]
+}
