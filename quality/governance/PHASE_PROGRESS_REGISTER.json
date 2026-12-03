@@ -3,9 +3,9 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-03",
   "baseline": {
-    "lastVerifiedMergedVersion": "V395",
-    "lastVerifiedPR": 494,
-    "mainCommit": "51dceedf750c91e37519b10887252f77029fcf99",
+    "lastVerifiedMergedVersion": "V396",
+    "lastVerifiedPR": 495,
+    "mainCommit": "d1431c8524a621f5c3f38601540b0d2898dd534b",
     "liveBrowserPractice": 2388,
     "unitCount": 14,
     "liveUnitCount": 9,
@@ -473,12 +473,12 @@
       },
       "counts": {
         "liveProvisional": 24,
-        "originalDevelopedKnown": 40,
-        "originalHeldKnown": 16,
-        "straightKnown": 32,
-        "scenarioQuestionsKnown": 8,
-        "scenarioGroupsKnown": 2,
-        "textbookMcqPositionsKnown": null,
+        "originalDevelopedKnown": 64,
+        "originalHeldKnown": 40,
+        "straightKnown": 48,
+        "scenarioQuestionsKnown": 16,
+        "scenarioGroupsKnown": 4,
+        "textbookMcqPositionsKnown": 11,
         "guidebookMcqPositionsKnown": 202
       },
       "topics": [
@@ -490,16 +490,20 @@
             156
           ],
           "targetOriginal": 80,
-          "existingOriginalCandidates": 6,
+          "existingOriginalCandidates": 30,
           "liveProvisional": 6,
           "heldSelected": 0,
-          "standaloneCandidates": 2,
-          "scenarioQuestions": 4,
-          "qualifiedCreditCount": null,
-          "remainingAfterVerifiedCredit": null,
-          "minimumGapIfAllExistingCredited": 74,
-          "sourcePositionAudit": "reconcile_topic_level",
-          "developmentStatus": "incomplete"
+          "standaloneCandidates": 18,
+          "scenarioQuestions": 12,
+          "qualifiedCreditCount": 27,
+          "remainingAfterVerifiedCredit": 53,
+          "minimumGapIfAllExistingCredited": 50,
+          "sourcePositionAudit": "1 textbook and 13 direct guidebook MCQs reviewed; 8 foundation slots separate",
+          "developmentStatus": "in_progress",
+          "heldNewDrafts": 24,
+          "scenarioGroupsKnown": 3,
+          "creditStatus": "AI-preflight-development-credit-not-human-approval",
+          "evidence": "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json"
         },
         {
           "topicId": "9.2",
@@ -674,15 +678,16 @@
         }
       ],
       "sourceVerification": "historical_V381_fingerprints_and_V382_scope_verified_reopen_sources_for_new_items",
-      "academicQC": "V393_selected_AI_QC; V394_textbook_MCQs_audited; guidebook_positions_indexed",
+      "academicQC": "V397 proposed first intensity batch and source audit; V393 remains held",
       "humanApproval": "zero_recorded_for_16_selected_candidates",
       "publication": "repository_reported_provisional_practice",
-      "latestVerifiedPR": 494,
-      "latestVerifiedMerge": "51dceedf750c91e37519b10887252f77029fcf99",
+      "latestVerifiedPR": 495,
+      "latestVerifiedMerge": "d1431c8524a621f5c3f38601540b0d2898dd534b",
       "blockers": [
-        "V393 selected originals await genuine independent review; publisher rights and answer keys held; topic coverage and guidebook MCQ audit incomplete"
+        "V393 and V397 originals pending independent review; publisher rights held",
+        "Phase A topic coverage and guidebook audits incomplete"
       ],
-      "nextTask": "Inspect Unit9 source pages and reconcile candidate coverage per topic; begin 9.1 intensity original JSON expansion and audit relevant publisher MCQ positions."
+      "nextTask": "Continue topic 9.1: 53 remaining after AI-recommended credit; exact-version review package later; complete topic before 9.2."
     },
     {
       "unit": 10,
@@ -859,12 +864,17 @@
     "laterPhasePreservation": "quality/governance/UNIT9_SRQ_NUMERICAL_AUDIT_V395.md",
     "textbookMcqPositionsAudited": 11,
     "guidebookMcqPositionsIndexed": 202,
-    "guidebookMcqIndividualAuditCount": null,
-    "originalCandidateCount": 40,
+    "guidebookMcqIndividualAuditCount": 13,
+    "originalCandidateCount": 64,
     "originalTargetIndicative": 800,
     "minimumAdditionalIfAll40Credited": 760,
     "qualifiedHumanApprovalsForSelected16": 0,
-    "fullComprehensiveSolutionsCompleted": 0
+    "fullComprehensiveSolutionsCompleted": 0,
+    "minimumAdditionalIfAllCandidatesCredited": 736,
+    "latestTopicAudit": "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json",
+    "newHeldOriginalBank": "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json",
+    "topic91AiRecommendedCredit": 27,
+    "topic91Remaining": 53
   },
   "security": {
     "automaticHumanApproval": false,

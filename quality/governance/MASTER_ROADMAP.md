@@ -43,3 +43,6 @@ V394 merged; V395 covers remaining 10 SRQs and 7 numericals, yielding all 39 tex
 
 ## V396 syllabus-wide academic phase policy (proposed)
 The [academic phase workflow](ACADEMIC_PHASE_WORKFLOW.md) and [phase register](PHASE_PROGRESS_REGISTER.json) define the current academic development sequence A–F, separate from the historical product workstreams above. Phase A comprehensive MCQ banks across all 14 Grade XI units is the primary priority. Do not prioritize numerical/comprehensive solution development until the grade-wide MCQ gate is met, except recorded justified exceptions. Existing later-phase audits remain preserved. Resume Unit9, then 10–14, then close verified gaps in 1–8. Essential fixes and academic review may continue. No change to approval or security gates.
+
+## V396 merged; V397 proposed (3 December 2026)
+V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.

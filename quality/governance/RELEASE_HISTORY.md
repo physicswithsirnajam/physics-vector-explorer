@@ -27,3 +27,6 @@ Keep existing detailed versioned QC and [master-progress README](../master-progr
 
 ## V395 verified merge; V396 proposal
 [V395 / #494](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/494) merged at `51dceedf750c91e37519b10887252f77029fcf99` with nine recorded successful PR workflows. V396 proposes [phase register](PHASE_PROGRESS_REGISTER.json) and [workflow](ACADEMIC_PHASE_WORKFLOW.md), without student runtime changes. Verify current PR and CI before recording merge.
+
+## V396 merged; V397 proposed (3 December 2026)
+V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.

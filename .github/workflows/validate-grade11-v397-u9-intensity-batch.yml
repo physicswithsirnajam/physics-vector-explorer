@@ -1,0 +1,30 @@
+name: V397 Unit 9 Intensity Phase A Original Batch
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v397-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v397_u9_intensity_batch.cjs"
+      - ".github/workflows/validate-grade11-v397-u9-intensity-batch.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v397-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v397_u9_intensity_batch.cjs"
+      - ".github/workflows/validate-grade11-v397-u9-intensity-batch.yml"
+  workflow_dispatch:
+jobs:
+  intensity-source-and-original-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_v396_academic_phase_tracker.cjs
+      - run: node scripts/audit_grade11_v395_unit9_srq_numerical.cjs
+      - run: node scripts/test_grade11_v397_u9_intensity_batch.cjs

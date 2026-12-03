@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V397-U09-9.1-PHASE-A-RECONCILIATION",
+  "baseCommit": "d1431c8524a621f5c3f38601540b0d2898dd534b",
+  "sourceFingerprints": {
+    "nbf": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "colour": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+    "guidebook": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "framework": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950"
+  },
+  "topic": "9.1",
+  "textbookInventory": {
+    "printedPages": [
+      155,
+      156
+    ],
+    "pdfPages": [
+      2,
+      3
+    ],
+    "concepts": [
+      "wave energy transfer",
+      "intensity as power per area",
+      "energy per area per time",
+      "SI W/m²",
+      "progressive-wave amplitude squared under fixed conditions",
+      "concentration and spreading",
+      "time dependence of transferred energy"
+    ],
+    "equations": [
+      "I=P/A",
+      "I=E/(At)",
+      "I proportional to squared amplitude"
+    ],
+    "workedExample": "9.1 sunlight energy and amplitude doubling; energy ratio requires same area/time",
+    "assignment": "9.1 inverse square-root amplitude ratio",
+    "figures": "No separately numbered figure in section; original graph interpretation questions",
+    "scope": "D-01 Summative Application, official framework PDF14 printed8; general wave classification not direct D-01; spherical area not explicitly derived in section."
+  },
+  "textbookMcq": {
+    "id": "XI-U09-TB-EX-MCQ-01",
+    "auditRef": "quality/master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json",
+    "separateCount": 1,
+    "publisherHold": true
+  },
+  "guidebookScope": {
+    "directTopicSlots": 13,
+    "foundationSlotsSeparate": 8,
+    "foundationSourcePage": 311,
+    "guidebookPages": [
+      313,
+      314
+    ],
+    "priorIndex": "quality/master-progress/v383-u9-guidebook-first6-visual-mcq-index.json",
+    "optionsInspected": 52,
+    "sourceRows": [
+      {
+        "id": "XI-GB-U09-P313-INT-05-Q01",
+        "blockId": "INT-05",
+        "localNumber": 1,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Square law; linear, inverse and quarter alternatives fail with fixed propagation conditions.",
+        "scopeNote": "Conceptual recognition alone not necessarily Application.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-INT-05-Q02",
+        "blockId": "INT-05",
+        "localNumber": 2,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Divide emitted power by spherical surface area; other three intensities fail substitution.",
+        "scopeNote": "Isotropic lossless point source assumption; not general.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-INT-05-Q03",
+        "blockId": "INT-05",
+        "localNumber": 3,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Solve radius from spherical area and stated intensity; other distances fail substitution.",
+        "scopeNote": "Ideal isotropic lossless model, geometry not explicitly derived in NBF 9.1.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-INT-05-Q04",
+        "blockId": "INT-05",
+        "localNumber": 4,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Divide emitted light power by spherical area; other three numerical choices fail.",
+        "scopeNote": "Distinguish emitted wave power from electrical rating.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-INT-05-Q05",
+        "blockId": "INT-05",
+        "localNumber": 5,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Higher intensity ordinarily louder, not softer; frequency and wavelength not determined by intensity.",
+        "scopeNote": "Fix frequency/listener; conceptual not automatically Application.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-S01-04-Q01",
+        "blockId": "S01-04",
+        "localNumber": 1,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Power per area correct; energy/time is power, force/area pressure, amplitude/time unrelated.",
+        "scopeNote": "Definition recall, not direct Application.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-S01-04-Q02",
+        "blockId": "S01-04",
+        "localNumber": 2,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Incident power equals intensity times effective area; other three options fail.",
+        "scopeNote": "Effective projected area, incident not electrical output.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-S01-04-Q03",
+        "blockId": "S01-04",
+        "localNumber": 3,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Hours converted to seconds and power times time; other numerical energies fail.",
+        "scopeNote": "Incident energy, no conversion efficiency implied.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P313-S01-04-Q04",
+        "blockId": "S01-04",
+        "localNumber": 4,
+        "printedPage": 313,
+        "pdfPage": 2,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Required energy divided by reduced incident power; alternate times fail energy equality.",
+        "scopeNote": "Guidebook p314 appears to invert t=P/E in working; numerical final time consistent with E/P. Correct dimensional relation.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P314-S02-04-Q01",
+        "blockId": "S02-04",
+        "localNumber": 1,
+        "printedPage": 314,
+        "pdfPage": 3,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Square law; linear, cubic and square-root alternatives fail under fixed conditions.",
+        "scopeNote": "Formula recall alone not Application.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P314-S02-04-Q02",
+        "blockId": "S02-04",
+        "localNumber": 2,
+        "printedPage": 314,
+        "pdfPage": 3,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Spherical area gives rounded intended intensity; other three intensities fail.",
+        "scopeNote": "Use emitted acoustic power, not electrical rating; ideal isotropic lossless model.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P314-S02-04-Q03",
+        "blockId": "S02-04",
+        "localNumber": 3,
+        "printedPage": 314,
+        "pdfPage": 3,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Twice radius gives quarter intensity; doubling, halving and unchanged fail.",
+        "scopeNote": "Spherical model expressly given, not universal.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P314-S02-04-Q04",
+        "blockId": "S02-04",
+        "localNumber": 4,
+        "printedPage": 314,
+        "pdfPage": 3,
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Required amplitude ratio is square root of intensity factor; other factors overpredict.",
+        "scopeNote": "Fixed medium/frequency/location, Application candidate.",
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      }
+    ],
+    "issue": "p314 Scenario1 Q4 time formula appears inverted P/E despite consistent final time; correct t=E/P; no publisher key imported."
+  },
+  "existingCredit": [
+    {
+      "number": 1,
+      "id": "XI-U09-V387-01",
+      "credit": true,
+      "reason": "Direct intensity application"
+    },
+    {
+      "number": 2,
+      "id": "XI-U09-V387-02",
+      "credit": true,
+      "reason": "Amplitude ratio squared"
+    },
+    {
+      "number": 17,
+      "id": "XI-U09-V387-17",
+      "credit": false,
+      "reason": "Repeats direct intensity calculation; retain complete scenario"
+    },
+    {
+      "number": 18,
+      "id": "XI-U09-V387-18",
+      "credit": true,
+      "reason": "Inverse area at fixed power"
+    },
+    {
+      "number": 19,
+      "id": "XI-U09-V387-19",
+      "credit": true,
+      "reason": "Apply amplitude ratio to baseline intensity"
+    },
+    {
+      "number": 20,
+      "id": "XI-U09-V387-20",
+      "credit": false,
+      "reason": "Power times time only, supporting scaffold"
+    }
+  ],
+  "allUnitTopicReconciliation": [
+    {
+      "topicId": "9.1",
+      "liveIds": [
+        "XI-U09-V387-01",
+        "XI-U09-V387-02",
+        "XI-U09-V387-17",
+        "XI-U09-V387-18",
+        "XI-U09-V387-19",
+        "XI-U09-V387-20"
+      ],
+      "heldIds": [],
+      "candidateCount": 6,
+      "creditStatus": "AI-recommended 4 of 6"
+    },
+    {
+      "topicId": "9.2",
+      "liveIds": [
+        "XI-U09-V387-03",
+        "XI-U09-V387-04",
+        "XI-U09-V387-05",
+        "XI-U09-V387-21",
+        "XI-U09-V387-22",
+        "XI-U09-V387-23",
+        "XI-U09-V387-24"
+      ],
+      "heldIds": [
+        "XI-U09-V389-25",
+        "XI-U09-V389-26",
+        "XI-U09-V389-27",
+        "XI-U09-V389-28"
+      ],
+      "candidateCount": 11,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.3",
+      "liveIds": [
+        "XI-U09-V387-08",
+        "XI-U09-V387-09"
+      ],
+      "heldIds": [],
+      "candidateCount": 2,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.4",
+      "liveIds": [
+        "XI-U09-V387-10",
+        "XI-U09-V387-11"
+      ],
+      "heldIds": [],
+      "candidateCount": 2,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.5",
+      "liveIds": [],
+      "heldIds": [
+        "XI-U09-V389-29",
+        "XI-U09-V389-30",
+        "XI-U09-V389-31",
+        "XI-U09-V389-32",
+        "XI-U09-V389-33",
+        "XI-U09-V389-34",
+        "XI-U09-V389-35",
+        "XI-U09-V389-36"
+      ],
+      "candidateCount": 8,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.6",
+      "liveIds": [
+        "XI-U09-V387-12"
+      ],
+      "heldIds": [],
+      "candidateCount": 1,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.7",
+      "liveIds": [
+        "XI-U09-V387-13",
+        "XI-U09-V387-14"
+      ],
+      "heldIds": [],
+      "candidateCount": 2,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.8",
+      "liveIds": [
+        "XI-U09-V387-06",
+        "XI-U09-V387-07"
+      ],
+      "heldIds": [
+        "XI-U09-V389-37",
+        "XI-U09-V389-38",
+        "XI-U09-V389-39",
+        "XI-U09-V389-40"
+      ],
+      "candidateCount": 6,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.9",
+      "liveIds": [
+        "XI-U09-V387-15"
+      ],
+      "heldIds": [],
+      "candidateCount": 1,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    },
+    {
+      "topicId": "9.10",
+      "liveIds": [
+        "XI-U09-V387-16"
+      ],
+      "heldIds": [],
+      "candidateCount": 1,
+      "creditStatus": "identity reconciliation only; detailed QC pending"
+    }
+  ],
+  "newBank": "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json",
+  "summary": {
+    "existingCandidates": 6,
+    "existingDistinctCreditRecommended": 4,
+    "newCandidates": 24,
+    "newDistinctCreditRecommended": 23,
+    "topicCandidates": 30,
+    "topicDistinctCreditRecommended": 27,
+    "remainingAgainstTarget": 53,
+    "minimumGapIfAllCandidatesCredited": 50,
+    "unitCandidates": 64,
+    "unitLive": 24,
+    "unitHeld": 40
+  },
+  "holds": {
+    "humanApproval": false,
+    "studentPublication": false,
+    "publisherRights": false,
+    "schoolScoring": false,
+    "cloudSaving": false
+  },
+  "notes": "AI developmental credit is not human approval. Preserve complete scenarios; no unit or topic completion claimed."
+}
