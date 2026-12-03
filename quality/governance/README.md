@@ -31,3 +31,6 @@ Refresh the current handoff after a material reviewed merge or academic release,
 
 ## V395 proposed continuation
 [Short-response and numerical source audit](UNIT9_SRQ_NUMERICAL_AUDIT_V395.md) extends V394; no student release. Verify main and checks independently.
+
+## Current academic phase policy (V396 proposal)
+Read [Master Academic Phase Tracker](ACADEMIC_PHASE_WORKFLOW.md) and [machine-readable phase register](PHASE_PROGRESS_REGISTER.json) first for academic continuation; this governs syllabus-wide phase order and overrides older next-task proposals, not their historical evidence. Verify merge and latest main before relying on V396.
