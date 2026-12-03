@@ -3,10 +3,10 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-03",
   "baseline": {
-    "lastVerifiedMergedVersion": "V402",
-    "lastVerifiedPR": 501,
-    "mainCommit": "30869e4027d74264cb1008b88929c38283ed23ec",
-    "liveBrowserPractice": 2448,
+    "lastVerifiedMergedVersion": "V403",
+    "lastVerifiedPR": 502,
+    "mainCommit": "0c812a04183947a7c3756dd73f860ecd9397db09",
+    "liveBrowserPractice": 2460,
     "unitCount": 14,
     "liveUnitCount": 9,
     "evidence": "question-bank/manifest.json"
@@ -31,7 +31,7 @@
     "F": "Assessment and learning integration"
   },
   "targetOriginalPerSubstantiveTopic": 80,
-  "topicCreditRule": "Existing original candidates count toward target only after reconciliation and QC; null means unknown, never zero. Textbook and guidebook positions counted separately.",
+  "topicCreditRule": "Existing independently authored candidates count after reconciliation/QC. Track actual original count, distinct assessment demands and useful practice variations separately; legacy assessment-demand credits are not physics concepts or completion quotas. Textbook and guidebook positions separate. null = unknown or explicitly not applicable; revised target records explain which.",
   "continuation": {
     "nextAfterUnit9PhaseA": 10,
     "subsequent": "Continue unfinished Phase A units 10–14 then close earlier-unit gaps 1–8; consult register and evidence, do not switch phase before grade-wide gate.",
@@ -483,7 +483,7 @@
         "originalIntegratedKnown": 96,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
-        "originalDeployedWorkflowKnown": 84,
+        "originalDeployedWorkflowKnown": 96,
         "originalDeployedStudentVerified": 84,
         "originalProvisionalAuthorizedKnown": 96
       },
@@ -495,24 +495,42 @@
             155,
             156
           ],
-          "targetOriginal": 80,
+          "targetOriginal": 78,
           "existingOriginalCandidates": 78,
           "liveProvisional": 78,
           "heldSelected": 0,
           "standaloneCandidates": 50,
           "scenarioQuestions": 28,
           "qualifiedCreditCount": 69,
-          "remainingAfterVerifiedCredit": 11,
-          "minimumGapIfAllExistingCredited": 2,
-          "sourcePositionAudit": "1 textbook and 13 direct guidebook MCQs reviewed; 8 separate foundational positions reviewed, no direct D-01 credit",
-          "developmentStatus": "in_progress",
+          "remainingAfterVerifiedCredit": null,
+          "minimumGapIfAllExistingCredited": 0,
+          "sourcePositionAudit": "Reconciled 1 direct textbook and 13 direct guidebook MCQs; 8 separately audited introductory source positions; all publisher rights held.",
+          "developmentStatus": "original_bank_coverage_closeout_proposed_pending_merge",
           "heldNewDrafts": 0,
           "scenarioGroupsKnown": 7,
           "creditStatus": "AI-preflight-development-credit-not-human-approval",
           "evidence": "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json",
           "latestBatch": "question-bank/grade-11/unit-09-v403-12-original-provisional-ungraded.json",
           "latestBatchQc": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json",
-          "cumulativeCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json"
+          "cumulativeCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
+          "revisedTarget": {
+            "benchmark": 80,
+            "previousTargetOriginal": 80,
+            "planningTargetOriginal": 78,
+            "actualOriginalCount": 78,
+            "distinctAssessmentDemandCredits": 69,
+            "usefulRelatedPracticeVariations": 9,
+            "remainingOriginalPlanningGap": 0,
+            "previousBenchmarkCreditGap": 11,
+            "reason": "NBF section 9.1 spans pp155–156 and one summative Application SLO D-01. All three source relationships, units, direct/inverse tasks, area/time combinations, model conditions, concentration/spreading, calibration, constraints and supplied-data applications are represented; 7 complete intensity scenarios. Additional near-identical numerical changes or imported models are not justified by the remaining textbook scope. Keep useful existing variants, do not force 80. New meaningful gaps may reopen the topic.",
+            "evidence": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
+            "decisionStatus": "owner-policy-authorized-AI-recommended-closeout-proposed",
+            "recordedDate": "2026-12-03"
+          },
+          "distinctAssessmentDemandCount": 69,
+          "relatedPracticeVariationCount": 9,
+          "originalBankCompletionEvidence": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
+          "completionScope": "Original MCQ coverage only; human approval, print editions and graph rendering remain separate."
         },
         {
           "topicId": "9.2",
@@ -687,16 +705,16 @@
         }
       ],
       "sourceVerification": "historical_V381_fingerprints_and_V382_scope_verified_reopen_sources_for_new_items",
-      "academicQC": "V402 merged; V403 proposed 12 independently authored AI-reviewed additions",
+      "academicQC": "V403 merged with 173/173 checks; V404 proposes evidence-based Topic 9.1 original bank closeout, 78 originals / 69 distinct demand credits / 9 related variations",
       "humanApproval": "0 independent human approvals; 16 specific V393 hold; proposed 96 integrated provisional",
-      "publication": "V401 84 verified public; V403 96 proposed integrated, not yet deployed",
-      "latestVerifiedPR": 501,
-      "latestVerifiedMerge": "30869e4027d74264cb1008b88929c38283ed23ec",
+      "publication": "96 integrated and Pages workflow succeeded; prior public verification 84, new public smoke pending",
+      "latestVerifiedPR": 502,
+      "latestVerifiedMerge": "0c812a04183947a7c3756dd73f860ecd9397db09",
       "blockers": [
-        "16 V393 specific teacher hold; publisher source rights held",
-        "Topic 9.1 development incomplete"
+        "16 V393 specific teacher hold; publisher rights held",
+        "V404 closeout merge and new public browser evidence pending; printable editions and graph rendering outstanding"
       ],
-      "nextTask": "Verify V403 PR/merge/Pages/public browser; continue meaningful 9.1 coverage (11 credits remaining), justify any shortfall, then 9.2 within Phase A.",
+      "nextTask": "After V404 closeout verified merged, advance to Topic 9.2 source reconciliation and original MCQ development within Phase A. Preserve print/graph tasks and review holds.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
@@ -712,13 +730,15 @@
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
         "proposedRuntime": 96,
-        "latestVerifiedPagesWorkflow": 47092094749,
+        "latestVerifiedPagesWorkflow": 47143361733,
         "integratedCount": 96,
-        "verifiedMainReleaseRun": 47092100219,
-        "latestCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
+        "verifiedMainReleaseRun": 47143368729,
+        "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
         "priorPublicEvidence": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json",
         "latestSelectedFingerprint": "2be4420426f2537acf6dbe2285ae0c05779807bda913474466b6598af954d718",
-        "latestReleaseQc": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json"
+        "latestReleaseQc": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json",
+        "publicStudentVerifiedCount": 84,
+        "publicVerificationForCurrent96": false
       }
     },
     {
@@ -902,11 +922,11 @@
     "minimumAdditionalIfAll40Credited": 760,
     "qualifiedHumanApprovalsForSelected16": 0,
     "fullComprehensiveSolutionsCompleted": 0,
-    "minimumAdditionalIfAllCandidatesCredited": 688,
+    "minimumAdditionalIfAllCandidatesCredited": null,
     "latestTopicAudit": "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json",
     "newHeldOriginalBank": "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json",
     "topic91AiRecommendedCredit": 69,
-    "topic91Remaining": 11,
+    "topic91Remaining": 0,
     "topic91HeldBatches": [
       "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json",
       "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json",
@@ -918,14 +938,19 @@
     "specificTeacherHold": 16,
     "integratedOriginalCount": 96,
     "independentlyApprovedOriginalCount": 0,
-    "latestVerifiedPagesWorkflow": 47092094749,
+    "latestVerifiedPagesWorkflow": 47143361733,
     "independentlyVerifiedDeployedStudentCount": 84,
     "projectedReleaseCount": 96,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
     "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
-    "latestCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
-    "latestVerifiedMainReleaseRun": 47092100219,
-    "latestPublicEvidence": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json"
+    "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
+    "latestVerifiedMainReleaseRun": 47143368729,
+    "latestPublicEvidence": "quality/master-progress/v403-u9-intensity-fourth-batch-and-release-qc.json",
+    "topic91RemainingLegacyBenchmarkCreditGap": 11,
+    "topic91RevisedPlanningTarget": 78,
+    "topic91Closeout": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
+    "originalTargetIndicativeNote": "800 is historical sum of default benchmarks only; no mandatory grade or unit quota. Revised 9.1 count 78; remaining topics await source-based target decisions.",
+    "minimumAdditionalIfAllCandidatesCreditedNote": "Deprecated aggregate benchmark gap; not a development obligation under V404 policy."
   },
   "security": {
     "automaticHumanApproval": false,
@@ -933,5 +958,36 @@
     "schoolScoreAuthorization": false,
     "cloudScoreAuthorization": false,
     "restrictedPublisherContentPublication": false
+  },
+  "topicPlanningPolicy": {
+    "version": "V404",
+    "effectiveDate": "2026-12-03",
+    "authority": "Explicit project-owner instruction in Unit 9 continuation after V403/PR #502 merge: quality and comprehensive academic coverage precede numerical targets.",
+    "scope": "All units, grades and subjects; use actual approved subject/grade curriculum and assessment sources.",
+    "indicativeOriginalMcqBenchmark": 80,
+    "benchmarkIsMinimum": false,
+    "benchmarkIsMaximum": false,
+    "quantityAloneCompletesTopic": false,
+    "allowBelowBenchmarkWithEvidence": true,
+    "allowAboveBenchmarkWithLearningValue": true,
+    "prohibitQuotaFiller": true,
+    "trackActualOriginalCount": true,
+    "trackDistinctAssessmentDemandsSeparately": true,
+    "trackUsefulPracticeVariationsSeparately": true,
+    "distinctDemandCreditsAreNotDistinctPhysicsConcepts": true,
+    "revisedTargetRequiresEvidence": true,
+    "completionEvidenceRequires": [
+      "actual_page_and_topic_inventory",
+      "official_slo_coverage_and_assessment_boundaries",
+      "publisher_position_reconciliation_and_rights",
+      "scientific_and_all_option_qc",
+      "meaningful_variety_and_cumulative_duplicate_review",
+      "structured_data_validation",
+      "documented_holds_and_release_states",
+      "verified_merge"
+    ],
+    "preserveStandingReleaseSafeguards": true,
+    "phaseOrderUnchanged": true,
+    "legacyFieldSemantics": "targetOriginalPerSubstantiveTopic=80 is the indicative default. targetOriginal is a planning count of actual independent originals. qualifiedCreditCount is a legacy assessment-demand metric, not unique concepts or a completion threshold. For revised targets remainingAfterVerifiedCredit is null (not applicable); use revisedTarget.remainingOriginalPlanningGap and evidence instead. Historical benchmark-credit gaps remain in immutable QC records."
   }
 }
