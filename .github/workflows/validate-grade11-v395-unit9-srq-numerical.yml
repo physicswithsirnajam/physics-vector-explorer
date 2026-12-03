@@ -1,0 +1,33 @@
+name: V395 Unit 9 Short Response and Numerical Exercise Audit
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v395-u9-textbook-srq-numerical-science-audit.json"
+      - "quality/governance/UNIT9_SRQ_NUMERICAL_AUDIT_V395.md"
+      - "scripts/audit_grade11_v395_unit9_srq_numerical.cjs"
+      - ".github/workflows/validate-grade11-v395-unit9-srq-numerical.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v395-u9-textbook-srq-numerical-science-audit.json"
+      - "quality/governance/UNIT9_SRQ_NUMERICAL_AUDIT_V395.md"
+      - "scripts/audit_grade11_v395_unit9_srq_numerical.cjs"
+      - ".github/workflows/validate-grade11-v395-unit9-srq-numerical.yml"
+  workflow_dispatch:
+jobs:
+  srq-numerical-source-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Retest V393 held selected review package
+        run: node scripts/grade11_unit09_v393_selected_batch.cjs test
+      - name: Retest V394 source audit
+        run: node scripts/audit_grade11_v394_unit9_textbook_exercise.cjs
+      - name: Test V395 short response and numerical source audit
+        run: node scripts/audit_grade11_v395_unit9_srq_numerical.cjs
