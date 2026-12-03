@@ -35,3 +35,6 @@ Keep actual copyrighted textbook PDFs in authorized, appropriately access-contro
 
 ## V395 proposed remaining textbook audit
 [10 SRQ / 7 numerical source review](../master-progress/v395-u9-textbook-srq-numerical-science-audit.json), exact source IDs/hashes, guidebook references and held scope findings; 7 numerical result sets agree conditionally. All 39 exercise positions now reviewed or coverage-mapped in V394/V395 proposal; no publisher rights/keys/solutions certified or teacher release approval.
+
+## V396 merged; V397 proposed (3 December 2026)
+V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.

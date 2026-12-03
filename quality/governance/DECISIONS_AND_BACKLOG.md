@@ -44,3 +44,6 @@ Correct extra half factor in guidebook destructive interference expression, dist
 
 ## D-008 — Syllabus-wide academic phases (V396 proposal)
 User-adopted Project instructions v2.0 prioritize Phase A (comprehensive MCQ banks) across Grade XI before numerical, descriptive, derivation, practical/visual and full assessment phases. 80 independently authored meaningful MCQs per substantive topic is the target, separate from textbook/guidebook positions; credit reconciled originals, document justified shortfalls. Use direct schema-compatible JSON; maintain [phase register](PHASE_PROGRESS_REGISTER.json) and follow [workflow](ACADEMIC_PHASE_WORKFLOW.md). Preserve completed later-phase work and all approval/release safeguards.
+
+## V396 merged; V397 proposed (3 December 2026)
+V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.

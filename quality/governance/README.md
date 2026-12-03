@@ -34,3 +34,6 @@ Refresh the current handoff after a material reviewed merge or academic release,
 
 ## Current academic phase policy (V396 proposal)
 Read [Master Academic Phase Tracker](ACADEMIC_PHASE_WORKFLOW.md) and [machine-readable phase register](PHASE_PROGRESS_REGISTER.json) first for academic continuation; this governs syllabus-wide phase order and overrides older next-task proposals, not their historical evidence. Verify merge and latest main before relying on V396.
+
+## V396 merged; V397 proposed (3 December 2026)
+V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.
