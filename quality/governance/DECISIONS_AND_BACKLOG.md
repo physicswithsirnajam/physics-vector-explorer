@@ -1,0 +1,34 @@
+# Decisions register and future-improvements backlog
+
+**Baseline:** 3 December 2026. A decision here records the repository or the project user's established working rules; it does **not** imply all related implementation is complete.
+
+## Supported decisions
+| ID | Decision | Evidence / applicability |
+| --- | --- | --- |
+| D-001 | Maintain GitHub `main` and merged PR history as the authority for code; review PRs and checks before merges; distinguish merge from deployment | Repository workflow and project working instructions |
+| D-002 | Use NBF Physics textbooks and official FBISE frameworks as primary academic authorities; maintain Summative/Formative/PBA distinctions | [Unit9 framework crosswalk](../master-progress/v382-u9-fbise-domain-d-exercise-gates.json) and project instructions |
+| D-003 | Treat publisher/guidebook content and answer keys as held until verified/authorized; independently authored provisional self-practice may be released with transparent caveats | [V387 release contract](../master-progress/v387-new-unit-early-selection-and-growth-contract.md) |
+| D-004 | Preserve scenario groups, original IDs and reported missing context; validate all four options and unique provisional key | Grade XI practice regression policies, V387/V388 |
+| D-005 | Keep school scoring, cloud result saves and sensitive student records behind explicit academic/security authorization | V387/V390 release safeguards, project instructions |
+| D-006 | For academic QC, report **amendment candidates first**, label compulsory vs optional and state whether original may remain; do not silently overwrite held history | [V390 review](../master-progress/v390-u9-science-qc-handoff.md) |
+| D-007 | Maintain ChatGPT Project instructions, conversations and curated sources, but back them with GitHub version-controlled status, decisions and handoffs | Project setup; these governance documents |
+
+## Open decisions and approvals — **not yet granted**
+- V390's 16 additional original Unit9 questions: teacher disposition for **each** item, particularly mandatory Q32 and Q39 corrections; individual SLO/cognitive review.
+- Which specific Unit9 original draft questions, if any, to release next, and what student-visible notice and filter rules will accompany them.
+- Security/academic permissions for authenticated classes, score persistence, teacher/admin roles and eventual school-scored assessments.
+- Whether new platform features are actually present versus only discussed: inspect repository and deployed site before marking done.
+
+## Backlog of ideas — not commitments or approved releases
+- Topic/SLO-guided practice and diagnostic feedback, with claims limited to actually verified per-item metadata.
+- Teacher-managed class groups, authorized enrollments and student dashboards after security/privacy architecture.
+- Detailed learner progress, misconception hints and personalized recommendations without unauthorized cloud storage.
+- Gamification and novel interactive laboratories, accessible and tested on student phones and classroom projectors.
+- Versioned source library for each upcoming Grade XI unit; then Grade IX, X and additional courses according to their actual approved frameworks.
+- Robust two-way issue reporting and moderation: receive, triage, de-duplicate, remediate and close student-submitted question problems.
+- Automated release/governance reports driven from GitHub, with qualified academic approval tracked independently.
+
+## Brainstorming capture template
+Record new ideas with **idea ID, description, academic/source constraints, potential benefit, risk, dependency, proposed owner, priority, next verification and status**. Items begin as *proposals*. Do not mark them implemented without source-controlled and student-facing evidence.
+
+**Project breadth rule:** This backlog is a curated starting point, not a complete recreation of every historical chat. When older project chats reveal a genuine missed requirement, add an evidence-backed entry rather than guessing implementation.

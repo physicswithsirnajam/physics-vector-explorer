@@ -1,0 +1,29 @@
+name: V391 Master Project Governance Reference Integrity
+on:
+  pull_request:
+    paths:
+      - "quality/governance/**"
+      - "scripts/test_v391_governance_reference_integrity.cjs"
+      - ".github/workflows/validate-v391-governance-reference-integrity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/governance/**"
+      - "scripts/test_v391_governance_reference_integrity.cjs"
+      - ".github/workflows/validate-v391-governance-reference-integrity.yml"
+  workflow_dispatch:
+jobs:
+  governance-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify six master documents, links, status and academic holds
+        run: node scripts/test_v391_governance_reference_integrity.cjs
+      - name: Preserve Unit 9 academic review decisions and unchanged live bank
+        run: node scripts/audit_grade11_v390_unit9_science_review_proposals.cjs
