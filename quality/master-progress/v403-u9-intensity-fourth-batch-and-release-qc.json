@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V403-U09-9.1-FOURTH-BATCH-SAME-PR-RELEASE",
+  "baseCommit": "30869e4027d74264cb1008b88929c38283ed23ec",
+  "verifiedMergedPR": 501,
+  "prChecks": {
+    "success": 15,
+    "failure": 0
+  },
+  "priorPublicEvidence": {
+    "workflowRun": 47093127816,
+    "job": 144207018535,
+    "conclusion": "success",
+    "checkedAt": "2026-12-03T11:09:43.831Z",
+    "mode": "public-deployed",
+    "expectedV401Merge": "c8f871471d72d3cdd763fefe019c299d4e91ebd0",
+    "pagesRun": 47092094749,
+    "unit9": 84,
+    "grade11": 2448,
+    "mixed689": 704,
+    "scenarioGroups": 7,
+    "scenarioQuestions": 28,
+    "cloudEvents": 0,
+    "hashes": {
+      "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json": "78c032e9206cbf2c7d1986bcb723910ed2aff3b05d6b02fa89303102d66e45d1",
+      "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json": "ca64093187e720837dacfc812504ebccedf14ae9087f825f54cfe8a0513c1792",
+      "shared/practice-bank-unit9-v387-starter24.js": "d2e772cd43b9824c284fc6eeefa688c7945942165798cd3a88c071beac911b54",
+      "question-bank/manifest.json": "70e638b10f9a5bae468ff9e6ae62f5251a8923547fabe3dd32473c8d205106a6",
+      "portal/learning-catalog.json": "df0571fdd742f75783a9d3adff87a547b8554d6ff16c329ebbbb0b5ee4fa0c2c"
+    }
+  },
+  "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "nbfPrintedPages": [
+      155,
+      156
+    ],
+    "nbfPdfPages": [
+      2,
+      3
+    ],
+    "frameworkPrintedPage": 8,
+    "frameworkPdfPage": 14,
+    "officialSlo": "P-11-D-01",
+    "assessment": "Summative",
+    "cognitive": "Application",
+    "sourceRelations": [
+      "I=P/A (9.1a)",
+      "I=E/(A×t) (9.1b)",
+      "I proportional to amplitude squared for a progressive wave at fixed propagation conditions"
+    ],
+    "examples": "NBF p155 wave energy examples include ultrasound, concentration and sunlight; pp155–156 Example 9.1 and Assignment 9.1. Numerical models supplied by original author."
+  },
+  "priorCoverage": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
+  "protectedSourceBlobs": [
+    {
+      "path": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "blob": "c2cda65efdd37b7b9825c39cc179ead89d080398"
+    },
+    {
+      "path": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "blob": "085ba7ede9cb151267a13ba63294c025c1a21066"
+    },
+    {
+      "path": "quality/master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json",
+      "blob": "1867b2359212c359af69d022d079f1b517659c76"
+    },
+    {
+      "path": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "blob": "c90845d6ab8ececf06be7fc3d0a85b3371a4a380"
+    },
+    {
+      "path": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
+      "blob": "5122279d3283f15c64fa09d8fef102764017c45c"
+    }
+  ],
+  "newBank": "question-bank/grade-11/unit-09-v403-12-original-provisional-ungraded.json",
+  "selectedFingerprint": "2be4420426f2537acf6dbe2285ae0c05779807bda913474466b6598af954d718",
+  "bankSha256": "bb5c3f28ad9a2371bd37b8053e12607c09d98675f2cda912b325b1b90a42f240",
+  "reviewPasses": [
+    "Exact NBF and framework visual inspection and source fingerprints.",
+    "12 stems and 48 alternatives, units, model assumptions, numerical expressions and unique rounded keys.",
+    "Compared with existing 66 intensity candidates; Q103/Q109 retained without extra distinct credit.",
+    "Complete solar scenario and original identities; standing provisional scope only."
+  ],
+  "creditRows": [
+    {
+      "id": "XI-U09-V403-101",
+      "number": 101,
+      "target": "fractional ultrasound absorption energy",
+      "credit": true,
+      "note": "Energy deposition; given fraction, not medical treatment guidance."
+    },
+    {
+      "id": "XI-U09-V403-102",
+      "number": 102,
+      "target": "inverse two-stage transmission and absorption",
+      "credit": true,
+      "note": "Inverse energy balance with two supplied fractions."
+    },
+    {
+      "id": "XI-U09-V403-103",
+      "number": 103,
+      "target": "compare focused exposure per area",
+      "credit": false,
+      "note": "Related to Q100 and Q51; useful variant, not extra distinct credit."
+    },
+    {
+      "id": "XI-U09-V403-104",
+      "number": 104,
+      "target": "power inferred from reciprocal-area graph",
+      "credit": true,
+      "note": "Graph-axis transformation distinct from Q50 P versus A."
+    },
+    {
+      "id": "XI-U09-V403-105",
+      "number": 105,
+      "target": "constant-power model diagnose sensor offset",
+      "credit": true,
+      "note": "Model residual; differs from Q71 area error and Q89 known zero offset."
+    },
+    {
+      "id": "XI-U09-V403-106",
+      "number": 106,
+      "target": "pulse count from mean intensity and pulse energy",
+      "credit": true,
+      "note": "Given pulse energy, no advanced pulse model."
+    },
+    {
+      "id": "XI-U09-V403-107",
+      "number": 107,
+      "target": "recover peak pulse intensity from average power",
+      "credit": true,
+      "note": "Inverse duty-cycle application with power and area, distinct from Q75."
+    },
+    {
+      "id": "XI-U09-V403-108",
+      "number": 108,
+      "target": "infer absorbed power fraction from amplitude",
+      "credit": true,
+      "note": "Square law plus explicit energy balance."
+    },
+    {
+      "id": "XI-U09-V403-109",
+      "number": 109,
+      "target": "scenario compare collector incident energies",
+      "credit": false,
+      "note": "Related to Q88 and Q44; scenario foundation without extra distinct credit."
+    },
+    {
+      "id": "XI-U09-V403-110",
+      "number": 110,
+      "target": "scenario total absorbed energy from unequal schedules",
+      "credit": true,
+      "note": "Different collecting areas, exposure histories and absorption fractions."
+    },
+    {
+      "id": "XI-U09-V403-111",
+      "number": 111,
+      "target": "scenario inverse duration for equal absorbed energy",
+      "credit": true,
+      "note": "Inverse absorbed-energy equality, not Q62 equal incident energy."
+    },
+    {
+      "id": "XI-U09-V403-112",
+      "number": 112,
+      "target": "scenario area-time weighted exposure intensity",
+      "credit": true,
+      "note": "Explicit area-time weighted statistic distinct from Q52 and Q59."
+    }
+  ],
+  "summary": {
+    "previousTopicCandidates": 66,
+    "previousCredits": 59,
+    "newCandidates": 12,
+    "newCredits": 10,
+    "topicCandidates": 78,
+    "topicCredits": 69,
+    "remaining": 11,
+    "developed": 112,
+    "integratedProposed": 96,
+    "held": 16,
+    "standaloneIntegrated": 64,
+    "scenarioQuestionsIntegrated": 32,
+    "scenarioGroupsIntegrated": 8,
+    "grade11IntegratedProposed": 2460,
+    "lastVerifiedPublicUnit9": 84,
+    "lastVerifiedPublicGrade11": 2448,
+    "independentlyApproved": 0
+  },
+  "limits": "No topic completion or target reduction. Supplied ideal problem models, no clinical instruction. No rendered graphs or print editions. New public count pending deployment.",
+  "holds": {
+    "qualifiedHumanApproval": false,
+    "officialCertification": false,
+    "publisherRightsClearance": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  }
+}
