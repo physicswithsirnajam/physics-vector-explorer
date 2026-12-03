@@ -3,10 +3,10 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-03",
   "baseline": {
-    "lastVerifiedMergedVersion": "V400",
-    "lastVerifiedPR": 499,
-    "mainCommit": "52751157bae0c469ca286263c90423e5fc6b6b33",
-    "liveBrowserPractice": 2388,
+    "lastVerifiedMergedVersion": "V401",
+    "lastVerifiedPR": 500,
+    "mainCommit": "c8f871471d72d3cdd763fefe019c299d4e91ebd0",
+    "liveBrowserPractice": 2448,
     "unitCount": 14,
     "liveUnitCount": 9,
     "evidence": "question-bank/manifest.json"
@@ -483,7 +483,7 @@
         "originalIntegratedKnown": 84,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
-        "originalDeployedWorkflowKnown": 24,
+        "originalDeployedWorkflowKnown": 84,
         "originalDeployedStudentVerified": null,
         "originalProvisionalAuthorizedKnown": 84
       },
@@ -511,7 +511,8 @@
           "creditStatus": "AI-preflight-development-credit-not-human-approval",
           "evidence": "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json",
           "latestBatch": "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json",
-          "latestBatchQc": "quality/master-progress/v399-u9-topic-9-1-third-batch-and-foundation-qc.json"
+          "latestBatchQc": "quality/master-progress/v399-u9-topic-9-1-third-batch-and-foundation-qc.json",
+          "cumulativeCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json"
         },
         {
           "topicId": "9.2",
@@ -686,20 +687,20 @@
         }
       ],
       "sourceVerification": "historical_V381_fingerprints_and_V382_scope_verified_reopen_sources_for_new_items",
-      "academicQC": "V400 exact 60 selected versions, fingerprint verified; V401 authorized provisional integration proposed",
-      "humanApproval": "0 independent human approvals; 16 specific V393 hold; 60 separate Phase A held",
-      "publication": "V401 proposed runtime 84, deployment not yet verified; V393 remains held",
-      "latestVerifiedPR": 499,
-      "latestVerifiedMerge": "52751157bae0c469ca286263c90423e5fc6b6b33",
+      "academicQC": "V401 merged, 174 PR checks and main release job passed; V402 cumulative 66-candidate coverage inventory",
+      "humanApproval": "0 independent human approvals; 16 specific V393 hold; 84 integrated provisional",
+      "publication": "84 integrated on main; V401 Pages workflow successful, independent student visibility pending",
+      "latestVerifiedPR": 500,
+      "latestVerifiedMerge": "c8f871471d72d3cdd763fefe019c299d4e91ebd0",
       "blockers": [
         "16 V393 candidates remain under specific independent-teacher hold",
         "Publisher rights held; no official certification, school scoring or cloud saving",
         "Topic 9.1 development incomplete"
       ],
-      "nextTask": "Verify V401 merge, Pages workflow and student-visible counts; then resume 9.1 Phase A at 59/80 credits (21 remaining).",
+      "nextTask": "Confirm exact public student visibility via V402 read-only smoke; continue Phase A 9.1 from 59/80 with distinct applications under same-PR standing authorization.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
-        "conditionalReady": 60,
+        "conditionalReady": 0,
         "specificTeacherHold": 16,
         "currentAuthorizedNew": 60,
         "projectedUnit9": 84,
@@ -712,7 +713,10 @@
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
         "proposedRuntime": 84,
-        "latestVerifiedPagesWorkflow": 47087654557
+        "latestVerifiedPagesWorkflow": 47092094749,
+        "integratedCount": 84,
+        "verifiedMainReleaseRun": 47092100219,
+        "latestCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json"
       }
     },
     {
@@ -912,11 +916,13 @@
     "specificTeacherHold": 16,
     "integratedOriginalCount": 84,
     "independentlyApprovedOriginalCount": 0,
-    "latestVerifiedPagesWorkflow": 47087654557,
+    "latestVerifiedPagesWorkflow": 47092094749,
     "independentlyVerifiedDeployedStudentCount": null,
     "projectedReleaseCount": 84,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
-    "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json"
+    "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
+    "latestCoverageAudit": "quality/master-progress/v402-u9-intensity-coverage-and-v401-merge-verification.json",
+    "latestVerifiedMainReleaseRun": 47092100219
   },
   "security": {
     "automaticHumanApproval": false,

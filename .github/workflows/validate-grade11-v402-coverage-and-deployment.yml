@@ -1,0 +1,42 @@
+name: V402 Unit 9 Coverage and Read-Only Release Verification
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v402-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/verify_grade11_v402_deployed_release.cjs"
+      - "scripts/test_grade11_v402_coverage.cjs"
+      - ".github/workflows/validate-grade11-v402-coverage-and-deployment.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v402-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/verify_grade11_v402_deployed_release.cjs"
+      - "scripts/test_grade11_v402_coverage.cjs"
+      - ".github/workflows/validate-grade11-v402-coverage-and-deployment.yml"
+  workflow_dispatch:
+    inputs:
+      verify_deployed:
+        description: "Read-only public site check after successful Pages deployment"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  coverage-and-read-only-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_v396_academic_phase_tracker.cjs
+      - run: node scripts/test_grade11_v402_coverage.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+      - run: npx playwright install chromium
+      - run: node scripts/verify_grade11_v402_deployed_release.cjs --local
+      - name: Verify public deployment bytes and actual student practice
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.verify_deployed)
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --deployed
