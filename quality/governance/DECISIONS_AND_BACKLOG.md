@@ -47,3 +47,6 @@ User-adopted Project instructions v2.0 prioritize Phase A (comprehensive MCQ ban
 
 ## V396 merged; V397 proposed (3 December 2026)
 V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/495) verified merged at `d1431c8524a621f5c3f38601540b0d2898dd534b`. Phase A continues Unit 9 intensity: [V397 source audit and first 24 held originals](UNIT9_INTENSITY_PHASE_A_V397.md), 13 direct guidebook positions audited, 30 topic candidates / 27 AI-recommended distinct credits / 53 remaining. No approval or publication; 24/2,388 live counts unchanged. Verify PR/CI before claiming merge. Continue 9.1 original expansion, not later phases.
+
+## V397 merged; V398 proposed (3 December 2026)
+V397 / [#496](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/496) verified merged at `26706f684e721b8c9a260e324fc650d75f3f25df`. [V398 second intensity batch](UNIT9_INTENSITY_PHASE_A_V398.md) adds 20 held original MCQs, 18 recommended distinct credits, 50 topic candidates / 45 credits / 35 remaining. Source audits unchanged; preserve all holds, 24/2,388 public provisional counts. Verify actual PR/CI before calling V398 merged. Continue 9.1 within Phase A.

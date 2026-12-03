@@ -1,0 +1,2902 @@
+{
+  "schemaVersion": 1,
+  "bankId": "XI-U09-V398-9.1-HELD-20",
+  "bankVersion": "V398",
+  "grade": 11,
+  "unit": 9,
+  "topic": "9.1",
+  "title": "Intensity of Waves",
+  "status": "AI-preflight-held-not-runtime",
+  "questionCount": 20,
+  "standaloneQuestionCount": 12,
+  "scenarioGroupCount": 2,
+  "scenarioQuestionCount": 8,
+  "qualifiedTargetCreditRecommended": 18,
+  "sourcePages": [
+    155,
+    156
+  ],
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "keyDistribution": {
+    "A": 5,
+    "B": 5,
+    "C": 5,
+    "D": 5
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V398-65",
+      "sourceQuestionNumber": 65,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A cumulative-energy graph is a straight line from (1 s, 6 J) to (5 s, 38 J). The detector area is 0.080 m². What is the average intensity during this interval? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "8 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "100 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "400 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "475 W/m²"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Slope gives power (38−6)/(5−1)=8 W; I=8/0.080=100 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses power alone, not intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Slope gives power (38−6)/(5−1)=8 W; I=8/0.080=100 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses energy difference per area but omits time.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses final energy per area rather than interval energy and time.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "energy-time secant slope",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "div",
+            [
+              "sub",
+              38,
+              6
+            ],
+            [
+              "sub",
+              5,
+              1
+            ]
+          ],
+          0.08
+        ],
+        "expectedValue": 100,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 8
+          },
+          {
+            "id": "B",
+            "value": 100
+          },
+          {
+            "id": "C",
+            "value": 400
+          },
+          {
+            "id": "D",
+            "value": 475
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": {
+        "kind": "linear-segment",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Cumulative energy",
+        "yUnit": "J",
+        "points": [
+          [
+            1,
+            6
+          ],
+          [
+            5,
+            38
+          ]
+        ],
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct from V397 power-area slope Q50: here energy-time slope first yields power."
+    },
+    {
+      "id": "XI-U09-V398-66",
+      "sourceQuestionNumber": 66,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform beam illuminates 0.50 m² for 6 s. Its intensity increases linearly from zero to 80 W/m² in those 6 s. What total energy crosses the area? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "240 J"
+        },
+        {
+          "id": "B",
+          "text": "40 J"
+        },
+        {
+          "id": "C",
+          "text": "480 J"
+        },
+        {
+          "id": "D",
+          "text": "120 J"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Mean intensity is (0+80)/2=40 W/m²; E=40×0.50×6=120 J.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses final intensity throughout instead of the mean.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses mean intensity without area or duration.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Omits the area and triangle factors.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Mean intensity is (0+80)/2=40 W/m²; E=40×0.50×6=120 J.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "triangular intensity-time graph",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          [
+            "mul",
+            [
+              "div",
+              80,
+              2
+            ],
+            6
+          ],
+          0.5
+        ],
+        "expectedValue": 120,
+        "unit": "J",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 240
+          },
+          {
+            "id": "B",
+            "value": 40
+          },
+          {
+            "id": "C",
+            "value": 480
+          },
+          {
+            "id": "D",
+            "value": 120
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": {
+        "kind": "linear-ramp",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Intensity",
+        "yUnit": "W/m²",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            80
+          ]
+        ],
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Application of E=IAt to average intensity; linear ramp explicitly stated."
+    },
+    {
+      "id": "XI-U09-V398-67",
+      "sourceQuestionNumber": 67,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A progressive wave's amplitude becomes 1.5 times its original value, the receiving area becomes half as large and the exposure lasts twice as long. With frequency and medium fixed, what is the final-to-initial received energy ratio? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "2.25"
+        },
+        {
+          "id": "B",
+          "text": "1.5"
+        },
+        {
+          "id": "C",
+          "text": "4.5"
+        },
+        {
+          "id": "D",
+          "text": "1.13"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "E'/E=(a'/a)²(A'/A)(t'/t)=1.5²×0.5×2=2.25.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "E'/E=(a'/a)²(A'/A)(t'/t)=1.5²×0.5×2=2.25.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses linear amplitude scaling.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Ignores halving the area.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Ignores doubling the time.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "combined amplitude-area-time energy ratio",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          [
+            "mul",
+            [
+              "pow",
+              1.5,
+              2
+            ],
+            0.5
+          ],
+          2
+        ],
+        "expectedValue": 2.25,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 2.25
+          },
+          {
+            "id": "B",
+            "value": 1.5
+          },
+          {
+            "id": "C",
+            "value": 4.5
+          },
+          {
+            "id": "D",
+            "value": 1.125
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Combines square law with energy, unlike V397 single-change amplitude items."
+    },
+    {
+      "id": "XI-U09-V398-68",
+      "sourceQuestionNumber": 68,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A detector must receive unchanged total wave energy. Its area is reduced to one-quarter and its exposure time is doubled. By what factor must the wave amplitude change, at fixed frequency and medium? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "0.5"
+        },
+        {
+          "id": "C",
+          "text": "1.41"
+        },
+        {
+          "id": "D",
+          "text": "0.71"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "For fixed E, I'/I=1/(0.25×2)=2; amplitude factor is √2.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses intensity multiplier as amplitude multiplier.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Multiplies area and time fractions, ignoring inversion and square root.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "For fixed E, I'/I=1/(0.25×2)=2; amplitude factor is √2.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Takes square root of the area-time factor rather than its reciprocal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse amplitude for equal energy with two changes",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "sqrt",
+          [
+            "div",
+            1,
+            [
+              "mul",
+              0.25,
+              2
+            ]
+          ]
+        ],
+        "expectedValue": 1.4142135623730951,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 2
+          },
+          {
+            "id": "B",
+            "value": 0.5
+          },
+          {
+            "id": "C",
+            "value": 1.4142135623730951
+          },
+          {
+            "id": "D",
+            "value": 0.7071067811865476
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse combined constraints; distinct from V397 Q47 single intensity ratio."
+    },
+    {
+      "id": "XI-U09-V398-69",
+      "sourceQuestionNumber": 69,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An amplifier first increases a progressive wave's amplitude by 20%, then a second stage reduces the resulting amplitude by 50%. What percentage of the initial intensity remains, with all other conditions fixed? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "60%"
+        },
+        {
+          "id": "B",
+          "text": "70%"
+        },
+        {
+          "id": "C",
+          "text": "36%"
+        },
+        {
+          "id": "D",
+          "text": "25%"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Final amplitude ratio=1.2×0.5=0.60; intensity fraction=0.36.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses the final amplitude percentage as intensity percentage.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Adds percentage changes incorrectly.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Final amplitude ratio=1.2×0.5=0.60; intensity fraction=0.36.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Ignores the initial amplification.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "sequential amplitude adjustments",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          100,
+          [
+            "pow",
+            [
+              "mul",
+              1.2,
+              0.5
+            ],
+            2
+          ]
+        ],
+        "expectedValue": 36,
+        "unit": "%",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 60
+          },
+          {
+            "id": "B",
+            "value": 70
+          },
+          {
+            "id": "C",
+            "value": 36
+          },
+          {
+            "id": "D",
+            "value": 25
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Sequential changes on different baselines; not single percentage Q46/48."
+    },
+    {
+      "id": "XI-U09-V398-70",
+      "sourceQuestionNumber": 70,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An exposure experiment initially transfers 40 J through a fixed area in a fixed time at amplitude 2.0 mm. The permitted energy is at most 90 J. What is the greatest permissible amplitude under otherwise identical conditions? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "4.5 mm"
+        },
+        {
+          "id": "B",
+          "text": "3 mm"
+        },
+        {
+          "id": "C",
+          "text": "2.25 mm"
+        },
+        {
+          "id": "D",
+          "text": "1.33 mm"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "a_max=2√(90/40)=3.0 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Scales amplitude linearly with energy ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "a_max=2√(90/40)=3.0 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses energy ratio as an amplitude value.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Inverts the amplitude factor.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "energy cap amplitude maximum",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          2,
+          [
+            "sqrt",
+            [
+              "div",
+              90,
+              40
+            ]
+          ]
+        ],
+        "expectedValue": 3,
+        "unit": "mm",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 4.5
+          },
+          {
+            "id": "B",
+            "value": 3
+          },
+          {
+            "id": "C",
+            "value": 2.25
+          },
+          {
+            "id": "D",
+            "value": 1.3333333333
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Upper bound from energy square law, unlike V397 area limit."
+    },
+    {
+      "id": "XI-U09-V398-71",
+      "sourceQuestionNumber": 71,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A detector actually has area 0.30 m², but its intensity calculation mistakenly uses 0.24 m². The measured power is correct. By what percentage is the reported intensity too high? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "25%"
+        },
+        {
+          "id": "B",
+          "text": "20%"
+        },
+        {
+          "id": "C",
+          "text": "80%"
+        },
+        {
+          "id": "D",
+          "text": "125%"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "I_report/I_true=0.30/0.24=1.25, so overestimate is 25%.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "I_report/I_true=0.30/0.24=1.25, so overestimate is 25%.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Reports area error percentage relative to true area rather than intensity bias.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses incorrect area fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Reports final percentage of true intensity rather than excess.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "area measurement bias",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          100,
+          [
+            "sub",
+            [
+              "div",
+              0.3,
+              0.24
+            ],
+            1
+          ]
+        ],
+        "expectedValue": 25,
+        "unit": "%",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 25
+          },
+          {
+            "id": "B",
+            "value": 20
+          },
+          {
+            "id": "C",
+            "value": 80
+          },
+          {
+            "id": "D",
+            "value": 125
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Measurement-error reasoning, not mere conversion."
+    },
+    {
+      "id": "XI-U09-V398-72",
+      "sourceQuestionNumber": 72,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "At fixed frequency and medium, a test wave changes amplitude from 2 mm to 5 mm. The initial intensity is 12 W/m². A report gives final intensity as 30 W/m². What corrected final intensity follows from the square law? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "30 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "187.5 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "7.5 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "75 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "I'=12×(5/2)²=75 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses linear scaling, reproducing the faulty report.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Applies an extra amplitude factor.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses an incorrect ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "I'=12×(5/2)²=75 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "diagnose linear amplitude calibration error",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          12,
+          [
+            "pow",
+            [
+              "div",
+              5,
+              2
+            ],
+            2
+          ]
+        ],
+        "expectedValue": 75,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 30
+          },
+          {
+            "id": "B",
+            "value": 187.5
+          },
+          {
+            "id": "C",
+            "value": 7.5
+          },
+          {
+            "id": "D",
+            "value": 75
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Tests an explicitly faulty report and misconception; related to V387 Q2 but different demand."
+    },
+    {
+      "id": "XI-U09-V398-73",
+      "sourceQuestionNumber": 73,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A source radiates a constant power uniformly over a sphere of area 4πr² with no attenuation. At r=3 m its intensity is 40 W/m². What intensity is predicted at r=12 m? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "10 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "160 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "0.63 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "2.5 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "I₂/I₁=(3/12)²=1/16; I₂=2.5 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses inverse distance rather than inverse area.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Increases intensity with distance.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Squares the radius ratio twice or otherwise over-attenuates.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "I₂/I₁=(3/12)²=1/16; I₂=2.5 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "supplied spherical spreading model",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Spherical geometry supplied explicitly; no independent inverse-square syllabus requirement."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          40,
+          [
+            "pow",
+            [
+              "div",
+              3,
+              12
+            ],
+            2
+          ]
+        ],
+        "expectedValue": 2.5,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 10
+          },
+          {
+            "id": "B",
+            "value": 160
+          },
+          {
+            "id": "C",
+            "value": 0.625
+          },
+          {
+            "id": "D",
+            "value": 2.5
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "NBF spreading and D-01 P/A; spherical area is supplied as extra geometry, not assumed curriculum knowledge."
+    },
+    {
+      "id": "XI-U09-V398-74",
+      "sourceQuestionNumber": 74,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An isotropic point source emits constant wave power with no attenuation; use spherical area 4πr². At r=2 m intensity is 81 W/m². At what radius is it 9 W/m²? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "18 m"
+        },
+        {
+          "id": "B",
+          "text": "6 m"
+        },
+        {
+          "id": "C",
+          "text": "0.67 m"
+        },
+        {
+          "id": "D",
+          "text": "4.5 m"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "I₁/I₂=(r₂/r₁)²=9; r₂=2√9=6 m.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses linear inverse-distance scaling.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "I₁/I₂=(r₂/r₁)²=9; r₂=2√9=6 m.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Inverts the square-root ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses an incorrect radius factor.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse radius from supplied spherical model",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Spherical geometry supplied explicitly; no independent inverse-square syllabus requirement."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          2,
+          [
+            "sqrt",
+            [
+              "div",
+              81,
+              9
+            ]
+          ]
+        ],
+        "expectedValue": 6,
+        "unit": "m",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 18
+          },
+          {
+            "id": "B",
+            "value": 6
+          },
+          {
+            "id": "C",
+            "value": 0.6666666667
+          },
+          {
+            "id": "D",
+            "value": 4.5
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse solve using stated geometry; related to Q73 but not another direct substitution."
+    },
+    {
+      "id": "XI-U09-V398-75",
+      "sourceQuestionNumber": 75,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A beam is on at intensity 150 W/m² for 0.40 s of every 1.0 s cycle and off for the remaining time. What is its average intensity over many complete cycles? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "60 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "90 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "150 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "375 W/m²"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Only 40% of each cycle carries energy; mean intensity=0.40×150=60 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Only 40% of each cycle carries energy; mean intensity=0.40×150=60 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses off-time fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Ignores off time.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Divides by on-time fraction.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "on-off duty-cycle average",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          150,
+          0.4
+        ],
+        "expectedValue": 60,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 60
+          },
+          {
+            "id": "B",
+            "value": 90
+          },
+          {
+            "id": "C",
+            "value": 150
+          },
+          {
+            "id": "D",
+            "value": 375
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Explicit zero-intensity interval; related time average but new duty-cycle application."
+    },
+    {
+      "id": "XI-U09-V398-76",
+      "sourceQuestionNumber": 76,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A 42 W total wave power is split between two separate uniform beams covering 0.10 m² and 0.25 m². If their intensities must be equal, what power goes to the larger area? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "21 W"
+        },
+        {
+          "id": "B",
+          "text": "12 W"
+        },
+        {
+          "id": "C",
+          "text": "30 W"
+        },
+        {
+          "id": "D",
+          "text": "42 W"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Equal intensity requires P₂/P_total=A₂/(A₁+A₂); P₂=42×0.25/0.35=30 W.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Splits power equally despite unequal areas.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives power for smaller area.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Equal intensity requires P₂/P_total=A₂/(A₁+A₂); P₂=42×0.25/0.35=30 W.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Allocates all power to one area.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "allocate total power for equal intensities",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          42,
+          [
+            "div",
+            0.25,
+            [
+              "add",
+              0.1,
+              0.25
+            ]
+          ]
+        ],
+        "expectedValue": 30,
+        "unit": "W",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 21
+          },
+          {
+            "id": "B",
+            "value": 12
+          },
+          {
+            "id": "C",
+            "value": 30
+          },
+          {
+            "id": "D",
+            "value": 42
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "graphSpec": null,
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Equal-intensity allocation from conserved total power; distinct from V397 weighted average."
+    },
+    {
+      "id": "XI-U09-V398-77",
+      "sourceQuestionNumber": 77,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "During the horizontal segment from 2 s to 5 s, what is the received intensity? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "8 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "13.33 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "40 W/m²"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "No additional energy is received: ΔE=0, so I=0.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "No additional energy is received: ΔE=0, so I=0.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Confuses cumulative energy with intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Divides recorded energy by interval time and area, despite no new receipt.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Divides cumulative energy by area only.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario plateau cumulative graph",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            8,
+            8
+          ],
+          [
+            "mul",
+            3,
+            0.2
+          ]
+        ],
+        "expectedValue": 0,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 0
+          },
+          {
+            "id": "B",
+            "value": 8
+          },
+          {
+            "id": "C",
+            "value": 13.3333333333
+          },
+          {
+            "id": "D",
+            "value": 40
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S01",
+      "stimulusText": "An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.",
+      "stimulusHtml": "<p>An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.</p>",
+      "graphSpec": {
+        "kind": "piecewise-linear",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Cumulative energy through detector",
+        "yUnit": "J",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            9,
+            28
+          ]
+        ],
+        "interpolation": "linear between adjacent points",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Graph foundation: preserve scenario, no separate developmental credit."
+    },
+    {
+      "id": "XI-U09-V398-78",
+      "sourceQuestionNumber": 78,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "What is the ratio of intensity during the last straight segment (5–9 s) to that during the first (0–2 s)? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "2.5"
+        },
+        {
+          "id": "B",
+          "text": "0.8"
+        },
+        {
+          "id": "C",
+          "text": "1.25"
+        },
+        {
+          "id": "D",
+          "text": "3.5"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Same area cancels; ratio=(20/4)/(8/2)=1.25.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Compares energy increments without durations.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Reverses intensity ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Same area cancels; ratio=(20/4)/(8/2)=1.25.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Compares final cumulative energy to first endpoint.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario ratio of segment slopes",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "div",
+            20,
+            4
+          ],
+          [
+            "div",
+            8,
+            2
+          ]
+        ],
+        "expectedValue": 1.25,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 2.5
+          },
+          {
+            "id": "B",
+            "value": 0.8
+          },
+          {
+            "id": "C",
+            "value": 1.25
+          },
+          {
+            "id": "D",
+            "value": 3.5
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S01",
+      "stimulusText": "An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.",
+      "stimulusHtml": "<p>An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.</p>",
+      "graphSpec": {
+        "kind": "piecewise-linear",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Cumulative energy through detector",
+        "yUnit": "J",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            9,
+            28
+          ]
+        ],
+        "interpolation": "linear between adjacent points",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Graph relative slopes rather than two separately supplied energy exposures."
+    },
+    {
+      "id": "XI-U09-V398-79",
+      "sourceQuestionNumber": 79,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "What is the average received intensity over the entire 0–9 s record? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "20 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "25 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "23.33 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "15.56 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "I_avg=28/(0.20×9)=15.56 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses first segment intensity only.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses last segment intensity only.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses six seconds of active time instead of full record.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "I_avg=28/(0.20×9)=15.56 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "scenario full-record graph average",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          28,
+          [
+            "mul",
+            0.2,
+            9
+          ]
+        ],
+        "expectedValue": 15.5555555556,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 20
+          },
+          {
+            "id": "B",
+            "value": 25
+          },
+          {
+            "id": "C",
+            "value": 23.3333333333
+          },
+          {
+            "id": "D",
+            "value": 15.5555555556
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S01",
+      "stimulusText": "An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.",
+      "stimulusHtml": "<p>An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.</p>",
+      "graphSpec": {
+        "kind": "piecewise-linear",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Cumulative energy through detector",
+        "yUnit": "J",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            9,
+            28
+          ]
+        ],
+        "interpolation": "linear between adjacent points",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related to V397 Q59 time-weighted mean; retain as scenario scaffold without separate credit."
+    },
+    {
+      "id": "XI-U09-V398-80",
+      "sourceQuestionNumber": 80,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "During only the intervals with positive energy-transfer rate, what is the mean intensity? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "15.56 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "23.33 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "22.5 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "45 W/m²"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Active duration=2+4=6 s; I_active=28/(0.20×6)=23.33 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Includes three inactive seconds.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Active duration=2+4=6 s; I_active=28/(0.20×6)=23.33 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Unweighted mean of first and last intensities.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Adds intensities without duration weighting.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario exclude inactive interval from mean",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          28,
+          [
+            "mul",
+            0.2,
+            6
+          ]
+        ],
+        "expectedValue": 23.3333333333,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 15.5555555556
+          },
+          {
+            "id": "B",
+            "value": 23.3333333333
+          },
+          {
+            "id": "C",
+            "value": 22.5
+          },
+          {
+            "id": "D",
+            "value": 45
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S01",
+      "stimulusText": "An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.",
+      "stimulusHtml": "<p>An ideal detector of area 0.20 m² receives a uniform wave. Its cumulative received energy E is plotted against time t: (0 s, 0 J), (2 s, 8 J), (5 s, 8 J), (9 s, 28 J). Join adjacent points with straight lines. Energy is not lost from the cumulative record. Each question refers to this same graph unless stated otherwise.</p>",
+      "graphSpec": {
+        "kind": "piecewise-linear",
+        "xLabel": "Time",
+        "xUnit": "s",
+        "yLabel": "Cumulative energy through detector",
+        "yUnit": "J",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            9,
+            28
+          ]
+        ],
+        "interpolation": "linear between adjacent points",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Conditional average restricted to active intervals, different from full-record averaging."
+    },
+    {
+      "id": "XI-U09-V398-81",
+      "sourceQuestionNumber": 81,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Between amplitudes 2 mm and 3 mm, how much does intensity increase in absolute units? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "9 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "20 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "12 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "52 W/m²"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "I(3)−I(2)=36−16=20 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses an unrelated square.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "I(3)−I(2)=36−16=20 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses an incorrect change.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Adds the two intensities rather than subtracting.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario absolute intensity difference",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "sub",
+          36,
+          16
+        ],
+        "expectedValue": 20,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 9
+          },
+          {
+            "id": "B",
+            "value": 20
+          },
+          {
+            "id": "C",
+            "value": 12
+          },
+          {
+            "id": "D",
+            "value": 52
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S02",
+      "stimulusText": "A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.",
+      "stimulusHtml": "<p>A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.</p>",
+      "graphSpec": {
+        "kind": "quadratic-calibration",
+        "xLabel": "Amplitude",
+        "xUnit": "mm",
+        "yLabel": "Intensity",
+        "yUnit": "W/m²",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            36
+          ]
+        ],
+        "interpolation": "I=4 a² with a in mm",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Absolute change from nonlinear graph, not relative percent."
+    },
+    {
+      "id": "XI-U09-V398-82",
+      "sourceQuestionNumber": 82,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "The desired intensity must be at least 9 W/m² and no more than 25 W/m². What is the largest acceptable amplitude? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.5 mm"
+        },
+        {
+          "id": "B",
+          "text": "3 mm"
+        },
+        {
+          "id": "C",
+          "text": "6.25 mm"
+        },
+        {
+          "id": "D",
+          "text": "2.5 mm"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "With I=4a², upper bound a=√(25/4)=2.5 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives the lower amplitude bound.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Exceeds 25 W/m².",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses squared amplitude as amplitude.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "With I=4a², upper bound a=√(25/4)=2.5 mm.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "scenario inverse calibrated intensity bound",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "sqrt",
+          [
+            "div",
+            25,
+            4
+          ]
+        ],
+        "expectedValue": 2.5,
+        "unit": "mm",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1.5
+          },
+          {
+            "id": "B",
+            "value": 3
+          },
+          {
+            "id": "C",
+            "value": 6.25
+          },
+          {
+            "id": "D",
+            "value": 2.5
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S02",
+      "stimulusText": "A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.",
+      "stimulusHtml": "<p>A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.</p>",
+      "graphSpec": {
+        "kind": "quadratic-calibration",
+        "xLabel": "Amplitude",
+        "xUnit": "mm",
+        "yLabel": "Intensity",
+        "yUnit": "W/m²",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            36
+          ]
+        ],
+        "interpolation": "I=4 a² with a in mm",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Uses calibrated coefficient and interval bounds; distinct from uncalibrated ratio."
+    },
+    {
+      "id": "XI-U09-V398-83",
+      "sourceQuestionNumber": 83,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "For equal lengths of time, amplitude is held first at 1 mm and then at 3 mm. What is the average intensity over the two stages? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "16 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "40 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "20 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "8 W/m²"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Mean I=(4+36)/2=20 W/m², not I at mean amplitude.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Squares mean amplitude (2 mm) rather than averaging intensities.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Adds intensities without dividing.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Mean I=(4+36)/2=20 W/m², not I at mean amplitude.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses an incorrect linear amplitude rule.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario average of squares not square of mean",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "add",
+            4,
+            36
+          ],
+          2
+        ],
+        "expectedValue": 20,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 16
+          },
+          {
+            "id": "B",
+            "value": 40
+          },
+          {
+            "id": "C",
+            "value": 20
+          },
+          {
+            "id": "D",
+            "value": 8
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S02",
+      "stimulusText": "A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.",
+      "stimulusHtml": "<p>A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.</p>",
+      "graphSpec": {
+        "kind": "quadratic-calibration",
+        "xLabel": "Amplitude",
+        "xUnit": "mm",
+        "yLabel": "Intensity",
+        "yUnit": "W/m²",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            36
+          ]
+        ],
+        "interpolation": "I=4 a² with a in mm",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Nonlinear averaging, distinct from prior fixed-amplitude time-weighted intensity."
+    },
+    {
+      "id": "XI-U09-V398-84",
+      "sourceQuestionNumber": 84,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Amplitude is held at 1 mm for some fraction of a long exposure and at 3 mm for the remainder. To obtain mean intensity 12 W/m², what fraction of the exposure must be at 3 mm? Give the answer to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.25"
+        },
+        {
+          "id": "B",
+          "text": "0.75"
+        },
+        {
+          "id": "C",
+          "text": "0.33"
+        },
+        {
+          "id": "D",
+          "text": "0.5"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "12=4(1−x)+36x, so x=(12−4)/32=0.25.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "12=4(1−x)+36x, so x=(12−4)/32=0.25.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives fraction at low amplitude.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses target/high intensity, ignoring low state.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Assumes equal durations, which would give 20 W/m².",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario solve mixture fraction",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "extensionAssumption": "Use prescribed intensity relations; extra scenario data explicitly supplied."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            12,
+            4
+          ],
+          [
+            "sub",
+            36,
+            4
+          ]
+        ],
+        "expectedValue": 0.25,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 0.25
+          },
+          {
+            "id": "B",
+            "value": 0.75
+          },
+          {
+            "id": "C",
+            "value": 0.3333333333
+          },
+          {
+            "id": "D",
+            "value": 0.5
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V398-S02",
+      "stimulusText": "A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.",
+      "stimulusHtml": "<p>A calibration experiment uses progressive waves at the same frequency in the same medium. The graph of intensity I against amplitude a has points (0 mm, 0 W/m²), (1 mm, 4 W/m²), (2 mm, 16 W/m²), (3 mm, 36 W/m²). The square-law model holds throughout the calibration range and any time changes specified below. The wave is uniform across the detector.</p>",
+      "graphSpec": {
+        "kind": "quadratic-calibration",
+        "xLabel": "Amplitude",
+        "xUnit": "mm",
+        "yLabel": "Intensity",
+        "yUnit": "W/m²",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            36
+          ]
+        ],
+        "interpolation": "I=4 a² with a in mm",
+        "source": "original graph data"
+      },
+      "sourceType": "original-independent-V398-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Solve duty fraction for two nonzero amplitudes; distinct from simple off/on average."
+    }
+  ]
+}
