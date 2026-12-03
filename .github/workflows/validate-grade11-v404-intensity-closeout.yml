@@ -1,0 +1,44 @@
+name: V404 Unit 9 Intensity Closeout and Evidence-Led Academic Planning
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v404-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "quality/governance/ACADEMIC_PHASE_WORKFLOW.md"
+      - "scripts/test_grade11_v404_intensity_closeout.cjs"
+      - ".github/workflows/validate-grade11-v404-intensity-closeout.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v404-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "quality/governance/ACADEMIC_PHASE_WORKFLOW.md"
+      - "scripts/test_grade11_v404_intensity_closeout.cjs"
+      - ".github/workflows/validate-grade11-v404-intensity-closeout.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-led-closeout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Academic evidence and preserved regressions
+        run: |
+          node scripts/test_v396_academic_phase_tracker.cjs
+          node scripts/test_grade11_v397_u9_intensity_batch.cjs
+          node scripts/test_grade11_v398_u9_intensity_batch.cjs
+          node scripts/test_grade11_v399_u9_intensity_batch.cjs
+          node scripts/test_grade11_v402_coverage.cjs
+          node scripts/test_grade11_v403_same_pr_release.cjs
+          node scripts/test_grade11_v404_intensity_closeout.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+      - run: npx playwright install chromium
+      - name: Verify checked-out production configuration
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --local
+      - name: Read-only public verification of unchanged V403 deployed bank
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --deployed
