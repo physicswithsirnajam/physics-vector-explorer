@@ -1,0 +1,32 @@
+/* V403 mobile reflow: keep long expressions and source IDs readable without
+   page-wide horizontal scrolling. Exceptionally wide MathML may scroll within
+   its own text region; no document-level clipping or hidden answer content. */
+@media(max-width:590px){
+ body.psn-practice-reflow .wrap,body.psn-practice-reflow .top-inner,body.psn-practice-reflow .panel,body.psn-practice-reflow .review-item,body.psn-practice-reflow .option-txt,body.psn-practice-reflow .brand,body.psn-practice-reflow .brand>div,body.psn-practice-reflow .stat,body.psn-practice-reflow .slo-chip{min-width:0}
+body.psn-practice-reflow .wrap,body.psn-practice-reflow .top-inner{overflow-wrap:anywhere}
+body.psn-practice-reflow .brand .logo{flex-shrink:0}
+body.psn-practice-reflow .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.psn-practice-reflow .actions>*{min-width:0;max-width:100%}
+body.psn-practice-reflow .actions button{white-space:normal;overflow-wrap:anywhere}
+body.psn-practice-reflow .mcq-report select,body.psn-practice-reflow .mcq-report textarea{min-width:0;max-width:100%}
+body.psn-practice-reflow .review-item>strong{display:block}
+body.psn-practice-reflow .qstem,body.psn-practice-reflow .option-txt,body.psn-practice-reflow .hint,body.psn-practice-reflow .feedback,body.psn-practice-reflow .review-item>strong,body.psn-practice-reflow .review-item>p{max-width:100%;overflow-wrap:anywhere;overflow-x:auto}
+}
+
+/* Unit 9 learning desk: responsive track and flex sizing; wrap long scientific
+   words and source labels without suppressing horizontal page overflow. */
+@media(max-width:590px){
+ body.psn-waves-desk-reflow{padding-inline:12px}
+ body.psn-waves-desk-reflow main,
+ body.psn-waves-desk-reflow .site-header,
+ body.psn-waves-desk-reflow .hero,
+ body.psn-waves-desk-reflow .info,
+ body.psn-waves-desk-reflow .topic,
+ body.psn-waves-desk-reflow .buttons,
+ body.psn-waves-desk-reflow .action{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ body.psn-waves-desk-reflow .list{grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr))}
+ body.psn-waves-desk-reflow .action{white-space:normal}
+ body.psn-waves-desk-reflow .hero,
+ body.psn-waves-desk-reflow .info,
+ body.psn-waves-desk-reflow .topic{padding:16px}
+}

@@ -1,0 +1,1693 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V403-12-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v403-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 12,
+  "standaloneQuestionCount": 8,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "2be4420426f2537acf6dbe2285ae0c05779807bda913474466b6598af954d718",
+  "keyDistribution": {
+    "A": 3,
+    "B": 3,
+    "C": 3,
+    "D": 3
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V403-101",
+      "sourceQuestionNumber": 101,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "In a laboratory model of ultrasound energy transfer, a uniform beam of intensity 200 W/m² illuminates 0.030 m² for 15 s. The receiver absorbs 40% of incident energy. How much energy is absorbed? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "90 J"
+        },
+        {
+          "id": "B",
+          "text": "36 J"
+        },
+        {
+          "id": "C",
+          "text": "54 J"
+        },
+        {
+          "id": "D",
+          "text": "6 J"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Incident energy=200×0.030×15=90 J; absorbed energy=0.40×90=36 J.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives incident energy.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Incident energy=200×0.030×15=90 J; absorbed energy=0.40×90=36 J.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives the unabsorbed 60% of incident energy.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Gives incident power, not absorbed energy.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "fractional ultrasound absorption energy",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          0.4,
+          [
+            "mul",
+            200,
+            [
+              "mul",
+              0.03,
+              15
+            ]
+          ]
+        ],
+        "expectedValue": 36,
+        "unit": "J",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 90
+          },
+          {
+            "id": "B",
+            "value": 36
+          },
+          {
+            "id": "C",
+            "value": 54
+          },
+          {
+            "id": "D",
+            "value": 6
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Energy deposition; given fraction, not medical treatment guidance.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-102",
+      "sourceQuestionNumber": 102,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform beam passes through a filter transmitting 80% of incident power, then a receiver absorbs 25% of arriving power. Beam area stays 0.20 m² throughout. What initial intensity is needed to deposit 60 J in the receiver in 10 s? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "30 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "120 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "600 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "150 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "60=I×0.20×10×0.80×0.25; I=150 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Ignores both losses.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Accounts for absorption but ignores filter transmission.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Applies the 25% receiver factor twice.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "60=I×0.20×10×0.80×0.25; I=150 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "inverse two-stage transmission and absorption",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          60,
+          [
+            "mul",
+            0.8,
+            [
+              "mul",
+              0.25,
+              [
+                "mul",
+                0.2,
+                10
+              ]
+            ]
+          ]
+        ],
+        "expectedValue": 150,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 30
+          },
+          {
+            "id": "B",
+            "value": 120
+          },
+          {
+            "id": "C",
+            "value": 600
+          },
+          {
+            "id": "D",
+            "value": 150
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse energy balance with two supplied fractions.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-103",
+      "sourceQuestionNumber": 103,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A focusing device delivers 80% of an incident 20 W beam into 0.040 m² for 2 s. A second arrangement delivers 60% of the same incident power into 0.020 m² for 1 s. What is the ratio of energy per unit area delivered by the first arrangement to that by the second? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.33"
+        },
+        {
+          "id": "B",
+          "text": "0.67"
+        },
+        {
+          "id": "C",
+          "text": "0.75"
+        },
+        {
+          "id": "D",
+          "text": "2.67"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "E₁/A₁=800 J/m² and E₂/A₂=600 J/m²; ratio=4/3≈1.33.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "E₁/A₁=800 J/m² and E₂/A₂=600 J/m²; ratio=4/3≈1.33.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Compares intensities without exposure times.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Inverts the required ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Applies the duration ratio twice.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "compare focused exposure per area",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "div",
+            [
+              "mul",
+              [
+                "mul",
+                0.8,
+                20
+              ],
+              2
+            ],
+            0.04
+          ],
+          [
+            "div",
+            [
+              "mul",
+              [
+                "mul",
+                0.6,
+                20
+              ],
+              1
+            ],
+            0.02
+          ]
+        ],
+        "expectedValue": 1.3333333333333333,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1.3333333333333333
+          },
+          {
+            "id": "B",
+            "value": 0.6666666666666666
+          },
+          {
+            "id": "C",
+            "value": 0.75
+          },
+          {
+            "id": "D",
+            "value": 2.6666666666666665
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related to Q100 and Q51; useful variant, not extra distinct credit.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-104",
+      "sourceQuestionNumber": 104,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "In a constant-power beam experiment a graph of intensity I (W/m²) against reciprocal illuminated area 1/A (m⁻²) is a straight line through the origin. It contains points (2, 30) and (5, 75). What wave power does its gradient represent? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "45 W"
+        },
+        {
+          "id": "B",
+          "text": "0.07 W"
+        },
+        {
+          "id": "C",
+          "text": "15 W"
+        },
+        {
+          "id": "D",
+          "text": "75 W"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "I=P(1/A); gradient=(75−30)/(5−2)=15 W.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses intensity difference alone.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Inverts the gradient.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "I=P(1/A); gradient=(75−30)/(5−2)=15 W.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses a single intensity value as power.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "power inferred from reciprocal-area graph",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            75,
+            30
+          ],
+          [
+            "sub",
+            5,
+            2
+          ]
+        ],
+        "expectedValue": 15,
+        "unit": "W",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 45
+          },
+          {
+            "id": "B",
+            "value": 0.06666666666666667
+          },
+          {
+            "id": "C",
+            "value": 15
+          },
+          {
+            "id": "D",
+            "value": 75
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Graph-axis transformation distinct from Q50 P versus A.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-105",
+      "sourceQuestionNumber": 105,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An ideal intensity sensor gives a true reading of 24 W/m² at area 0.50 m². Under constant wave power, area is changed to 0.20 m². Its new reading is 66 W/m². If the sensor has developed an additive reading error only after the area change, what is that error (displayed minus true)? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "42 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "-6 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "60 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "6 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "P=24×0.50=12 W; true new I=12/0.20=60 W/m²; error=66−60=6 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Subtracts the original intensity, ignoring area change.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Reverses the definition of error.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives the true new intensity, not the offset.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "P=24×0.50=12 W; true new I=12/0.20=60 W/m²; error=66−60=6 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "constant-power model diagnose sensor offset",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "sub",
+          66,
+          [
+            "div",
+            [
+              "mul",
+              24,
+              0.5
+            ],
+            0.2
+          ]
+        ],
+        "expectedValue": 6,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 42
+          },
+          {
+            "id": "B",
+            "value": -6
+          },
+          {
+            "id": "C",
+            "value": 60
+          },
+          {
+            "id": "D",
+            "value": 6
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Model residual; differs from Q71 area error and Q89 known zero offset.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-106",
+      "sourceQuestionNumber": 106,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Identical nonoverlapping wave pulses each transfer 0.60 J through a detector of area 0.050 m². Over a 4 s recording, its required mean intensity is 30 W/m². How many complete pulses must cross the detector? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "6 pulses"
+        },
+        {
+          "id": "B",
+          "text": "2.5 pulses"
+        },
+        {
+          "id": "C",
+          "text": "10 pulses"
+        },
+        {
+          "id": "D",
+          "text": "200 pulses"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Required energy=30×0.050×4=6 J; N=6/0.60=10 pulses.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives total required energy numerically, not a pulse count.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Omits the recording duration.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Required energy=30×0.050×4=6 J; N=6/0.60=10 pulses.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Omits detector area.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "pulse count from mean intensity and pulse energy",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "mul",
+            30,
+            [
+              "mul",
+              0.05,
+              4
+            ]
+          ],
+          0.6
+        ],
+        "expectedValue": 10,
+        "unit": "pulses",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 6
+          },
+          {
+            "id": "B",
+            "value": 2.5
+          },
+          {
+            "id": "C",
+            "value": 10
+          },
+          {
+            "id": "D",
+            "value": 200
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Given pulse energy, no advanced pulse model.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-107",
+      "sourceQuestionNumber": 107,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "In each second a uniform beam is on for eight nonoverlapping pulses, each lasting 0.025 s, and is off otherwise. Its time-averaged power is 12 W across 0.040 m². During each pulse the intensity is constant. What is the intensity while the beam is on? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1500 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "300 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "60 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "12000 W/m²"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "On-time fraction=8×0.025=0.20; I_on=12/(0.040×0.20)=1500 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "On-time fraction=8×0.025=0.20; I_on=12/(0.040×0.20)=1500 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives full-time mean intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives on-time power in watts, not intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses one pulse per second instead of eight.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "recover peak pulse intensity from average power",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          12,
+          [
+            "mul",
+            0.04,
+            [
+              "mul",
+              8,
+              0.025
+            ]
+          ]
+        ],
+        "expectedValue": 1500,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1500
+          },
+          {
+            "id": "B",
+            "value": 300
+          },
+          {
+            "id": "C",
+            "value": 60
+          },
+          {
+            "id": "D",
+            "value": 12000
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse duty-cycle application with power and area, distinct from Q75.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-108",
+      "sourceQuestionNumber": 108,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A progressive wave passes through a layer. Its transmitted amplitude is 0.60 of its incident amplitude. Medium and frequency on both sides, and effective beam area, are identical; assume no reflection and no other outgoing energy. What percentage of incident wave power is absorbed? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "36%"
+        },
+        {
+          "id": "B",
+          "text": "64%"
+        },
+        {
+          "id": "C",
+          "text": "40%"
+        },
+        {
+          "id": "D",
+          "text": "60%"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "At fixed propagation conditions P_trans/P_inc=I_trans/I_inc=0.60²=0.36; absorption=64%.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives transmitted power percentage.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "At fixed propagation conditions P_trans/P_inc=I_trans/I_inc=0.60²=0.36; absorption=64%.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses linear amplitude reduction as absorbed power fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Gives transmitted amplitude percentage.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "infer absorbed power fraction from amplitude",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          100,
+          [
+            "sub",
+            1,
+            [
+              "mul",
+              0.6,
+              0.6
+            ]
+          ]
+        ],
+        "expectedValue": 64,
+        "unit": "%",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 36
+          },
+          {
+            "id": "B",
+            "value": 64
+          },
+          {
+            "id": "C",
+            "value": 40
+          },
+          {
+            "id": "D",
+            "value": 60
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Square law plus explicit energy balance.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-109",
+      "sourceQuestionNumber": 109,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "How much more incident wave energy does receiver A collect than receiver B in the stated baseline? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "90 kJ"
+        },
+        {
+          "id": "B",
+          "text": "30 kJ"
+        },
+        {
+          "id": "C",
+          "text": "240 kJ"
+        },
+        {
+          "id": "D",
+          "text": "330 kJ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "A receives 330 kJ, B receives 240 kJ; difference=90 kJ.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A receives 330 kJ, B receives 240 kJ; difference=90 kJ.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses an incorrect partial-interval difference.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives B incident energy only.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Gives A incident energy only.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario compare collector incident energies",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            [
+              "mul",
+              0.5,
+              [
+                "add",
+                [
+                  "mul",
+                  300,
+                  1200
+                ],
+                [
+                  "mul",
+                  500,
+                  600
+                ]
+              ]
+            ],
+            [
+              "mul",
+              0.8,
+              [
+                "mul",
+                500,
+                600
+              ]
+            ]
+          ],
+          1000
+        ],
+        "expectedValue": 90,
+        "unit": "kJ",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 90
+          },
+          {
+            "id": "B",
+            "value": 30
+          },
+          {
+            "id": "C",
+            "value": 240
+          },
+          {
+            "id": "D",
+            "value": 330
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V403-S01",
+      "stimulusText": "Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.",
+      "stimulusHtml": "<p>Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.</p>",
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related to Q88 and Q44; scenario foundation without extra distinct credit.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-110",
+      "sourceQuestionNumber": 110,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "What total energy is absorbed by the two receivers together during the stated baseline? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "570 kJ"
+        },
+        {
+          "id": "B",
+          "text": "264 kJ"
+        },
+        {
+          "id": "C",
+          "text": "384 kJ"
+        },
+        {
+          "id": "D",
+          "text": "120 kJ"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "A absorbs 0.80×330=264 kJ and B absorbs 0.50×240=120 kJ; total=384 kJ.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Adds incident energies without absorption factors.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives A absorbed energy only.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "A absorbs 0.80×330=264 kJ and B absorbs 0.50×240=120 kJ; total=384 kJ.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Gives B absorbed energy only.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario total absorbed energy from unequal schedules",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "add",
+          [
+            "mul",
+            0.8,
+            330
+          ],
+          [
+            "mul",
+            0.5,
+            240
+          ]
+        ],
+        "expectedValue": 384,
+        "unit": "kJ",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 570
+          },
+          {
+            "id": "B",
+            "value": 264
+          },
+          {
+            "id": "C",
+            "value": 384
+          },
+          {
+            "id": "D",
+            "value": 120
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V403-S01",
+      "stimulusText": "Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.",
+      "stimulusHtml": "<p>Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.</p>",
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Different collecting areas, exposure histories and absorption fractions.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-111",
+      "sourceQuestionNumber": 111,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "In a separate hypothetical exposure, B alone receives a constant 500 W/m². How long must B receive it to absorb the same energy as A absorbs in the baseline? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "660 s"
+        },
+        {
+          "id": "B",
+          "text": "1320 s"
+        },
+        {
+          "id": "C",
+          "text": "600 s"
+        },
+        {
+          "id": "D",
+          "text": "1650 s"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "A baseline absorbed energy=264000 J. B absorbs 0.50×500×0.80=200 W; t=1320 s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Ignores B's absorption fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "A baseline absorbed energy=264000 J. B absorbs 0.50×500×0.80=200 W; t=1320 s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses B's baseline duration.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses incorrect effective absorbed power of 160 W.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario inverse duration for equal absorbed energy",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          264000,
+          [
+            "mul",
+            0.5,
+            [
+              "mul",
+              500,
+              0.8
+            ]
+          ]
+        ],
+        "expectedValue": 1320,
+        "unit": "s",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 660
+          },
+          {
+            "id": "B",
+            "value": 1320
+          },
+          {
+            "id": "C",
+            "value": 600
+          },
+          {
+            "id": "D",
+            "value": 1650
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V403-S01",
+      "stimulusText": "Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.",
+      "stimulusHtml": "<p>Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.</p>",
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse absorbed-energy equality, not Q62 equal incident energy.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V403-112",
+      "sourceQuestionNumber": 112,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Define the combined incident exposure average as total incident energy divided by the sum of each receiver's area multiplied by its actual exposure duration. What is this average for the stated baseline? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "400 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "500 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "316.67 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "413.04 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Combined incident energy=570000 J; total area-time=900+480=1380 m²·s; average≈413.04 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses unweighted mean of the two intensity levels.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses only the second interval's intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Divides by 1800 s to obtain watts, not intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Combined incident energy=570000 J; total area-time=900+480=1380 m²·s; average≈413.04 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "scenario area-time weighted exposure intensity",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "NBF intensity relations and progressive-wave square law; absorption/transmission fractions, pulse model and statistic definition are explicitly supplied, not extra syllabus or clinical guidance."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          570000,
+          [
+            "add",
+            [
+              "mul",
+              0.5,
+              1800
+            ],
+            [
+              "mul",
+              0.8,
+              600
+            ]
+          ]
+        ],
+        "expectedValue": 413.04347826086956,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 400
+          },
+          {
+            "id": "B",
+            "value": 500
+          },
+          {
+            "id": "C",
+            "value": 316.6666666666667
+          },
+          {
+            "id": "D",
+            "value": 413.04347826086956
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V403-S01",
+      "stimulusText": "Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.",
+      "stimulusHtml": "<p>Two ideal solar-wave receivers A and B have effective collecting areas of 0.50 m² and 0.80 m² respectively. Uniform incident intensity is 300 W/m² for an initial 20 min and 500 W/m² for the following 10 min. A receives both intervals; B receives only the second interval. A absorbs 80% of its incident energy and B absorbs 50%. Unabsorbed energy is not counted as absorbed energy. Use this baseline unless a different exposure is explicitly specified.</p>",
+      "sourceType": "original-independent-V403-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Explicit area-time weighted statistic distinct from Q52 and Q59.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    }
+  ]
+}
