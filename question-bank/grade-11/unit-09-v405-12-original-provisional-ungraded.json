@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V405-12-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v405-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 12,
+  "standaloneQuestionCount": 8,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "2154a99a4587d8fa3c4927598d70bbabf93619733ab4fdec03effd2fa3139e90",
+  "keyDistribution": {
+    "A": 3,
+    "B": 3,
+    "C": 3,
+    "D": 3
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V405-113",
+      "sourceQuestionNumber": 113,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A horn emits regularly while moving directly toward a stationary microphone through still air. What changes in the approaching wave train compared with an identical stationary horn?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sound speed increases and wavelength stays fixed"
+        },
+        {
+          "id": "B",
+          "text": "Wavelength decreases while sound speed in air stays fixed"
+        },
+        {
+          "id": "C",
+          "text": "Emitted frequency increases and wavelength stays fixed"
+        },
+        {
+          "id": "D",
+          "text": "Both sound speed and emitted frequency decrease"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Successive crests are emitted closer to the observer, so the spacing decreases; sound speed remains fixed.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Motion of the horn changes emission positions, not the propagation speed in still air.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Successive crests are emitted closer to the observer, so the spacing decreases; sound speed remains fixed.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "The stipulated regular emission does not acquire a different emitted frequency just because the horn translates.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The medium sets propagation speed and the source sets its emitted frequency; neither must decrease.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "wavefront spacing versus propagation speed",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          156,
+          158
+        ],
+        "nbfPdfPages": [
+          3,
+          5
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-114",
+      "sourceQuestionNumber": 114,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A moving source emits one crest per period T. Relative to a stationary source emitting at the same rate in still air, what causes the reduction of forward crest spacing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first crest loses speed while the second catches up"
+        },
+        {
+          "id": "B",
+          "text": "The source emits fewer crests per second"
+        },
+        {
+          "id": "C",
+          "text": "The first crest travels a shorter distance in the medium during T"
+        },
+        {
+          "id": "D",
+          "text": "The source moves toward the previous crest's forward position by a distance vₛT during T"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "The source advances by vₛT between emissions, reducing forward spacing from vT to (v−vₛ)T.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Both crests travel at the same sound speed in the given medium.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The emission rate is fixed by the specified period T.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Every crest travels vT in the medium during T.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The source advances by vₛT between emissions, reducing forward spacing from vT to (v−vₛ)T.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "crest displacement in one emission period",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158
+        ],
+        "nbfPdfPages": [
+          5
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-115",
+      "sourceQuestionNumber": 115,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Two identical horns have the same emitted frequency and approach separate stationary observers through the same still air. Horn X moves faster than horn Y; both are subsonic. Which comparison is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "X has shorter forward wavelength and higher received frequency than Y"
+        },
+        {
+          "id": "B",
+          "text": "X has longer forward wavelength and higher received frequency than Y"
+        },
+        {
+          "id": "C",
+          "text": "X has shorter forward wavelength and lower received frequency than Y"
+        },
+        {
+          "id": "D",
+          "text": "Both have equal forward wavelength because they emit at the same frequency"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "At equal emitted frequency and sound speed, the faster approach reduces forward spacing more; f′=v/λ′ is consequently greater.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "At equal emitted frequency and sound speed, the faster approach reduces forward spacing more; f′=v/λ′ is consequently greater.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "A larger approach speed reduces the forward wavelength, rather than increasing it.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "At fixed sound speed a shorter received wavelength corresponds to a higher frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Same emitted frequency does not prevent the moving sources from producing different forward spacings.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "compare wavelength compression with source speed",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158
+        ],
+        "nbfPdfPages": [
+          5
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-116",
+      "sourceQuestionNumber": 116,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A stationary listener hears an approaching siren at a higher pitch than its emitted pitch. The horn's oscillation rate is held constant. Which observation explains the higher pitch?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Greater amplitude of each individual wave at the listener"
+        },
+        {
+          "id": "B",
+          "text": "A larger propagation speed for every approaching wave crest"
+        },
+        {
+          "id": "C",
+          "text": "More crests reaching the listener each second because their spacing is smaller"
+        },
+        {
+          "id": "D",
+          "text": "An increased oscillation frequency of the horn itself"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Compressed forward wavefront spacing increases the rate at which crests reach the stationary listener.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Amplitude influences loudness but does not itself determine pitch.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The sound speed in the same still medium does not increase with source motion.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Compressed forward wavefront spacing increases the rate at which crests reach the stationary listener.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The horn's emitted oscillation rate is stipulated constant; the received frequency changes.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "pitch versus amplitude distinction",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          156,
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          3,
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-117",
+      "sourceQuestionNumber": 117,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A sound source emits 480 Hz and moves directly toward a stationary observer who receives 540 Hz. Sound speed in still air is 324 m/s. What is the source speed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "36 m/s"
+        },
+        {
+          "id": "B",
+          "text": "40.5 m/s"
+        },
+        {
+          "id": "C",
+          "text": "60 m/s"
+        },
+        {
+          "id": "D",
+          "text": "288 m/s"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "vₛ=324(1−480/540)=36 m/s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "vₛ=324(1−480/540)=36 m/s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Using the emitted rather than the received frequency as the fractional-shift denominator gives 40.5 m/s; that is not the exact moving-source result.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "60 is the numerical frequency difference in hertz, not the source speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "288 m/s is the denominator v−vₛ, not vₛ itself.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse approaching source speed",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158
+        ],
+        "nbfPdfPages": [
+          5
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": {
+        "formula": "approach-inverse-speed",
+        "v": 324,
+        "fs": 480,
+        "fo": 540,
+        "value": 36,
+        "unit": "m/s"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-118",
+      "sourceQuestionNumber": 118,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A source recedes directly at 30 m/s from a stationary microphone in still air. The microphone receives 600 Hz and the sound speed is 330 m/s. What is the emitted frequency, to the nearest 0.01 Hz?",
+      "options": [
+        {
+          "id": "A",
+          "text": "545.45 Hz"
+        },
+        {
+          "id": "B",
+          "text": "600 Hz"
+        },
+        {
+          "id": "C",
+          "text": "654.55 Hz"
+        },
+        {
+          "id": "D",
+          "text": "660 Hz"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "fₛ=600(330+30)/330≈654.55 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "545.45 Hz uses the approaching-source denominator when recovering the emitted frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "600 Hz ignores the frequency shift from recession.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "fₛ=600(330+30)/330≈654.55 Hz.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "660 Hz replaces the supplied sound speed with 300 m/s in the fractional correction.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse emitted frequency while receding",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": {
+        "formula": "recede-inverse-frequency",
+        "v": 330,
+        "vs": 30,
+        "fo": 600,
+        "value": 654.5454545454545,
+        "unit": "Hz"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-119",
+      "sourceQuestionNumber": 119,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A 480 Hz source moves at 60 m/s in still air of sound speed 300 m/s. Compare the magnitude of the upward frequency shift for direct approach with the magnitude of the downward shift for direct recession, each measured by a stationary listener.",
+      "options": [
+        {
+          "id": "A",
+          "text": "They are equal at 96 Hz each"
+        },
+        {
+          "id": "B",
+          "text": "The upward shift is 80 Hz and downward shift is 120 Hz"
+        },
+        {
+          "id": "C",
+          "text": "The upward shift is 120 Hz and downward shift is 96 Hz"
+        },
+        {
+          "id": "D",
+          "text": "The upward shift is 120 Hz and downward shift is 80 Hz"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Approach gives 480×300/240=600 Hz; recession gives 480×300/360=400 Hz. The shifts are 120 Hz and 80 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "96 Hz is the first-order approximation, not the exact finite-speed result.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "These shift magnitudes have been interchanged.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The exact receding frequency is 400 Hz, so the decrease is 80 Hz, not 96 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Approach gives 480×300/240=600 Hz; recession gives 480×300/360=400 Hz. The shifts are 120 Hz and 80 Hz.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "approach and recession shift asymmetry",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": {
+        "formula": "asymmetry",
+        "v": 300,
+        "vs": 60,
+        "fs": 480,
+        "up": 120,
+        "down": 80
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-120",
+      "sourceQuestionNumber": 120,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A ground receiver compares a satellite's radio signal with its known transmitted frequency. After other frequency changes are accounted for, the received frequency is higher than the transmitted frequency. What does this indicate about the satellite's motion relative to the receiver?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The satellite must have a larger orbital radius"
+        },
+        {
+          "id": "B",
+          "text": "It has a velocity component toward the receiver"
+        },
+        {
+          "id": "C",
+          "text": "It is necessarily moving directly away from the receiver"
+        },
+        {
+          "id": "D",
+          "text": "It has stopped transmitting radio waves"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "A higher received frequency indicates an approaching line-of-sight component in this Doppler interpretation.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The sign of the Doppler shift alone does not determine orbital radius.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "A higher received frequency indicates an approaching line-of-sight component in this Doppler interpretation.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Recession produces a lower, not higher, observed frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A received frequency measurement presupposes a received signal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "satellite radio direction from frequency shift",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          159
+        ],
+        "nbfPdfPages": [
+          6
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Qualitative satellite-radio application only; no numerical electromagnetic or reflected-wave Doppler formula."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-121",
+      "sourceQuestionNumber": 121,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Which comparison of received wavelengths and propagation speeds is consistent with the two microphone readings?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The wavelengths are equal, and sound travels faster toward R"
+        },
+        {
+          "id": "B",
+          "text": "The wavelength at R is longer, with equal sound speed at both microphones"
+        },
+        {
+          "id": "C",
+          "text": "The wavelength at R is shorter, with equal sound speed at both microphones"
+        },
+        {
+          "id": "D",
+          "text": "The wavelength at R is shorter because sound travels more slowly toward R"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Since v is fixed and f_R>f_L, λ_R<λ_L; the wave propagation speed is equal.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Both propagation speeds are 330 m/s, so different received frequencies require different wavelengths.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "With equal sound speed, the higher frequency at R means a shorter wavelength.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Since v is fixed and f_R>f_L, λ_R<λ_L; the wave propagation speed is equal.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The source's motion changes crest spacing; it does not change sound speed in the stated still air.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "paired stationary microphones wavelength order",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158
+        ],
+        "nbfPdfPages": [
+          5
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V405-S01",
+      "stimulusText": "Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.",
+      "stimulusHtml": "<p>Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.</p>",
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-122",
+      "sourceQuestionNumber": 122,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Using both recorded frequencies, what is the source speed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "33 m/s"
+        },
+        {
+          "id": "B",
+          "text": "30 m/s"
+        },
+        {
+          "id": "C",
+          "text": "66 m/s"
+        },
+        {
+          "id": "D",
+          "text": "100 m/s"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "For direct approach and recession, (550−450)/(550+450)=vₛ/330; hence vₛ=33 m/s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "For direct approach and recession, (550−450)/(550+450)=vₛ/330; hence vₛ=33 m/s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "30 m/s results from dividing the frequency difference by 1100 instead of the sum 1000.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "66 m/s doubles the correct speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "100 is the frequency difference in hertz, not the speed.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "infer source speed from paired received frequencies",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": {
+        "formula": "paired-speed",
+        "v": 330,
+        "front": 550,
+        "back": 450,
+        "value": 33,
+        "unit": "m/s"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V405-S01",
+      "stimulusText": "Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.",
+      "stimulusHtml": "<p>Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.</p>",
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-123",
+      "sourceQuestionNumber": 123,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "What constant frequency is emitted by the source?",
+      "options": [
+        {
+          "id": "A",
+          "text": "500 Hz"
+        },
+        {
+          "id": "B",
+          "text": "495 Hz"
+        },
+        {
+          "id": "C",
+          "text": "550 Hz"
+        },
+        {
+          "id": "D",
+          "text": "450 Hz"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The measured values imply vₛ=33 m/s. Thus fₛ=550(330−33)/330=495 Hz (also from the rear reading).",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The arithmetic mean of the two observed frequencies is not the exact emitted frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The measured values imply vₛ=33 m/s. Thus fₛ=550(330−33)/330=495 Hz (also from the rear reading).",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "550 Hz is the received approaching frequency, not the emitted frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "450 Hz is the received receding frequency, not the emitted frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "infer emitted frequency from paired observations",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": {
+        "formula": "paired-frequency",
+        "v": 330,
+        "front": 550,
+        "back": 450,
+        "value": 495,
+        "unit": "Hz"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V405-S01",
+      "stimulusText": "Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.",
+      "stimulusHtml": "<p>Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.</p>",
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V405-124",
+      "sourceQuestionNumber": 124,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "In a separate steady-motion trial, the source moves with the same speed and emitted frequency, but in the opposite direction while between the microphones. Once the corresponding sound has reached them, how do the two readings compare with the original ones?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both readings become 550 Hz"
+        },
+        {
+          "id": "B",
+          "text": "Both readings become 450 Hz"
+        },
+        {
+          "id": "C",
+          "text": "Both readings remain exactly as before"
+        },
+        {
+          "id": "D",
+          "text": "The original readings of L and R are interchanged"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "L now receives the former approaching frequency and R the former receding frequency, because the speed magnitude is unchanged.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Only the microphone toward which the source is moving receives the higher frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Only the microphone from which the source is receding receives the lower frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Reversing the motion exchanges the approach and recession geometries.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "L now receives the former approaching frequency and R the former receding frequency, because the speed magnitude is unchanged.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "reverse source direction at fixed speed",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "frameworkPrintedPages": [
+          8
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Moving sound source and stationary observer; still medium, direct subsonic motion. Algebraic rearrangements use textbook Eqs 9.4–9.9."
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V405-S01",
+      "stimulusText": "Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.",
+      "stimulusHtml": "<p>Two stationary microphones L and R lie on opposite sides of a sound source on a straight track. The source is between them and moves uniformly along the track toward R, directly away from L, in still air where sound travels at 330 m/s. Its emitted frequency is constant but unknown. During steady motion, microphone R receives 550 Hz and L receives 450 Hz. Each later hypothetical change is assessed after the corresponding steady wave train reaches both microphones.</p>",
+      "sourceType": "original-independent-V405-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand; not a new physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    }
+  ]
+}

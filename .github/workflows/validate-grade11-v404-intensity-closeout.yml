@@ -40,5 +40,6 @@ jobs:
       - run: npx playwright install chromium
       - name: Verify checked-out production configuration
         run: node scripts/verify_grade11_v402_deployed_release.cjs --local
-      - name: Read-only public verification of unchanged V403 deployed bank
+      - name: Read-only public verification after deployment (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/verify_grade11_v402_deployed_release.cjs --deployed
