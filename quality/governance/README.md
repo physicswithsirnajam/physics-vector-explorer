@@ -1,0 +1,24 @@
+# Physics with Sir Najam — project governance entry point
+
+**Purpose:** A short, source-controlled coordination layer for the Grade XI portal and the longer-term learning-platform program. Created as V391 on 3 December 2026. It **does not replace** historical audits or the source-owned question banks.
+
+## Read in this order for a new conversation or work session
+1. [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md) — dated verified checkpoint, blockers, immediate next work and verification method.
+2. [MASTER_ROADMAP.md](MASTER_ROADMAP.md) — active workstreams, their real states and dependencies.
+3. [DECISIONS_AND_BACKLOG.md](DECISIONS_AND_BACKLOG.md) — decisions supported by project evidence; speculative improvements in a separate backlog.
+4. [SOURCE_AND_APPROVAL_REGISTER.md](SOURCE_AND_APPROVAL_REGISTER.md) — academic source pointers, copyright status and approval gates.
+5. [RELEASE_HISTORY.md](RELEASE_HISTORY.md) — selected recent PR/merge history, not a replacement for GitHub's full log.
+
+## Existing authoritative evidence — never overwrite for a prettier summary
+- [Historical master-progress dashboard](../master-progress/README.md), existing [dashboard.html](../master-progress/dashboard.html), and hundreds of versioned academic QC documents under `quality/`.
+- [Grade XI bank manifest](../../question-bank/manifest.json): contains historical fields **and** the canonical current live count; consult `currentLiveBrowserPracticeMcqCount` and overlays rather than stale frozen count fields.
+- [Learning catalogue](../../portal/learning-catalog.json): unit-level public navigation and test access.
+- [GitHub pull requests](https://github.com/physicswithsirnajam/physics-vector-explorer/pulls), [main branch](https://github.com/physicswithsirnajam/physics-vector-explorer/tree/main) and [GitHub Actions](https://github.com/physicswithsirnajam/physics-vector-explorer/actions).
+
+## Verification contract
+The **repository and deployed site** answer what is implemented and public; the **actual FBISE/NBF source documents** answer curriculum and academic content; an identifiable qualified human Physics reviewer answers the question of teacher signoff. AI reviews and passing CI **do not** supply that signoff. Merged ≠ deployed ≠ student-visible ≠ approved exam content. Never describe a proposal as implemented without checking the branch and target.
+
+## Maintenance
+Refresh the current handoff after a material reviewed merge or academic release, using exact GitHub evidence; update workstreams and decision entries only when their statuses really change. A dated handoff is a snapshot, not an automatically refreshed dashboard. Keep older release IDs and source provenance intact.
+
+**Security:** This repository is publicly readable. Do not commit credentials, held publisher answer keys, restricted textbooks, confidential teacher material, student identities, grades or private personal records. "Teacher-held" draft status means excluded from the student runtime, **not** private GitHub access. Do not enable school-scored assessments or cloud results without explicit academic and security authorization.
