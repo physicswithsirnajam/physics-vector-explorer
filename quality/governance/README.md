@@ -25,3 +25,6 @@ Refresh the current handoff after a material reviewed merge or academic release,
 
 ## Unit 9 current review path (V393 proposal)
 [V393 exact selected-version workflow](UNIT9_SELECTED_REVIEW_V393.md) supersedes the V392 packet for reviewing the selected batch, while preserving the V392 historical process. Confirm merge/CI before calling V393 implemented.
+
+## V394 proposed parallel source-QC path
+[Unit 9 textbook exercise audit](UNIT9_TEXTBOOK_EXERCISE_AUDIT_V394.md) extends V382/V386 without modifying held V393 originals or student runtime. Check current PR/CI before claiming implementation on main.

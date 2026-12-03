@@ -35,3 +35,6 @@ Record new ideas with **idea ID, description, academic/source constraints, poten
 
 ## D-008 — AI-led batch QC, exact-version independent approval
 Owner-authorized workflow (3 Dec 2026): multiple scientific/source/option/duplication review passes in coherent batches; escalate real uncertainty or authority gates only. V393 proposed selected packet uses APPROVE_SELECTED tied to exact batch/row fingerprints; V392 decisions cannot be carried over. Human approval remains independent and publication separate. Record answer-order predictability (ABCD repeated) and require validated option/key/rationale permutations before fixed-order release; no runtime changes in this milestone. Continue unrelated academic work while awaiting genuine review.
+
+## V394 proposed source-QC decisions
+Preserve source variants separately under existing IDs; source option inspection does not authorize publication. Require adjacent-node wording and incident polarization conditions; distinguish perception heuristic and official cognitive scope. Dedicated comprehensive answer coverage is not proven by topic explanations. Keep V393 unsigned independent review separate; no publisher source release.
