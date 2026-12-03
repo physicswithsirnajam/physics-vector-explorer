@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V407-U09-DOPPLER-SECOND12-SOURCE-REVIEW",
+  "baseCommit": "f2b1559eb988de7818c19a5beaa7016a4268d4ef",
+  "verifiedMergedPR": 505,
+  "prChecks": {
+    "success": 6,
+    "failure": 0
+  },
+  "previousReleasePR": 504,
+  "previousReleaseChecks": {
+    "success": 175,
+    "failure": 0
+  },
+  "previousPages": {
+    "run": 47151785283,
+    "conclusion": "success",
+    "unit9": 108,
+    "grade11": 2472,
+    "publicSmokeFor108Verified": false
+  },
+  "lastVerifiedPublic": {
+    "unit9": 96,
+    "grade11": 2460,
+    "run": 47146530885,
+    "job": 144395953181
+  },
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "nbfSpreadsSha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+    "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "nbfPrintedPages": [
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      180,
+      181,
+      182,
+      183
+    ],
+    "guidebookPrintedPages": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      362
+    ],
+    "frameworkPdfPages": [
+      14,
+      15
+    ],
+    "allFourSourceHashesMatchV381AndV405": true,
+    "scope": "D02/D03 direct moving source and stationary observer only; D04 qualitative application. Weather p159 and transverse no shift SRQ9.6 p182. No additional publisher audit credit."
+  },
+  "draftPath": "quality/master-progress/v406-u9-doppler-second12-source-pending-draft.json",
+  "draftBlob": "b78857130154c63edc189b37409b9c778430e0ab",
+  "draftSha256": "5d6829c841a4c6c885751fe8ef178e0f979bc6f3d0aec608b09c743aeea46ada",
+  "bankPath": "question-bank/grade-11/unit-09-v407-12-original-provisional-ungraded.json",
+  "bankSha256": "4b60cfa769cd4e3f43788110e0064958a561d7588374600b381eb54e5f4aecda",
+  "selectedFingerprint": "72ebe40ff9009421991c9d17a7ce1f1cc6099d78d8163e4213a12a54451e6e3a",
+  "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+  "records": [
+    {
+      "id": "XI-U09-V406-125",
+      "number": 125,
+      "disposition": "compulsory refinement",
+      "review": "Replace fractional spectral shift with NBF p160 expansion inference; qualify nearby exceptions.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-126",
+      "number": 126,
+      "disposition": "clarification",
+      "review": "Stationary sonar, stable frequency; range versus radial velocity clarified, no echo calculation.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-127",
+      "number": 127,
+      "disposition": "clarification",
+      "review": "Unchanged calibrated radar conditions; qualitative closing-speed trend.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-128",
+      "number": 128,
+      "disposition": "retain",
+      "review": "Controlled beam geometry; speed comparison distinct from flow volume, diameter and sound speed.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-129",
+      "number": 129,
+      "disposition": "retain",
+      "review": "Arrival period is useful supporting variation of wavelength/frequency.",
+      "credit": "supporting",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-130",
+      "number": 130,
+      "disposition": "retain",
+      "review": "Distance alone does not alter steady direct approach shift.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-131",
+      "number": 131,
+      "disposition": "retain",
+      "review": "550(v+30)=600v; v=330 m/s, distractors fail substitution.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-132",
+      "number": 132,
+      "disposition": "retain",
+      "review": "600×300/270=666.7; 600×600/570=631.6 Hz.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-133",
+      "number": 133,
+      "disposition": "compulsory refinement",
+      "review": "Explicit linear calibrated small-speed radial model supplied, supporting variation.",
+      "credit": "supporting",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-134",
+      "number": 134,
+      "disposition": "compulsory refinement",
+      "review": "Transverse motion gives zero radial component; NBF p182 SRQ9.6 supports the concept.",
+      "credit": "distinct",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-135",
+      "number": 135,
+      "disposition": "compulsory refinement",
+      "review": "Equal shift implies equal radial velocity, not equal echo strength; supporting variation.",
+      "credit": "supporting",
+      "optionsInspected": 4
+    },
+    {
+      "id": "XI-U09-V406-136",
+      "number": 136,
+      "disposition": "compulsory refinement",
+      "review": "Sign reversal identifies radial motion only, not total stop; supporting variation.",
+      "credit": "supporting",
+      "optionsInspected": 4
+    }
+  ],
+  "summary": {
+    "newOriginals": 12,
+    "newDistinctDemandCredits": 8,
+    "newSupportingVariants": 4,
+    "topicCandidates": 35,
+    "topicIntegratedProposed": 31,
+    "topicHeld": 4,
+    "topicDistinctDemandCredits": 28,
+    "topicRelatedPracticeVariants": 7,
+    "unitDeveloped": 136,
+    "unitIntegratedProposed": 120,
+    "unitSpecificHeld": 16,
+    "grade11IntegratedProposed": 2484,
+    "mixed689": 740,
+    "unitScenarioGroups": 10,
+    "unitScenarioQuestions": 40,
+    "unitIntegratedStandalone": 80,
+    "guidebookPositionsIndividuallyAudited": 52
+  },
+  "holds": {
+    "independentTeacherApproval": false,
+    "officialCertification": false,
+    "publisherRightsClearance": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "Continue Topic 9.2 cumulative diagram/graph and analytical demand coverage, no quota-driven expansion. Verify merge/Pages/public smoke separately."
+}
