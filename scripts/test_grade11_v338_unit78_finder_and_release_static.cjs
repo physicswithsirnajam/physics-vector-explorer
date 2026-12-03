@@ -49,7 +49,7 @@ const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
 assert.ok(dashboard.includes('Explore Units 1–9 (Units 7–9 provisional, ungraded)'),'Units7–9 are discoverable as ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
 assert.ok(dashboard.includes('./release-check-v338.html'));
-assert.ok(hub.includes('Unit 7 has 54 provisional ungraded MCQs')&&hub.includes('Unit 8 has 60 independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has 24 original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
+assert.ok(hub.includes('Unit 7 has 54 provisional ungraded MCQs')&&hub.includes('Unit 8 has 60 independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has '+require('./lib/grade11-live-inventory.cjs').counts.get(9)+' original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
 assert.ok(hub.includes('Number(u.partialTestBuilderMcqCount)>0'),'Public provisional resource access gate preserved');
 assert.equal(json('question-bank/manifest.json').grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
 const grade=json('portal/learning-catalog.json').grades.find(g=>g.grade===11);
