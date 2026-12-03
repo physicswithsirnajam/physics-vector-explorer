@@ -3,9 +3,9 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-03",
   "baseline": {
-    "lastVerifiedMergedVersion": "V398",
-    "lastVerifiedPR": 497,
-    "mainCommit": "38aae4c247bbf00211b44d04a4d4c690a8ea4cfb",
+    "lastVerifiedMergedVersion": "V399",
+    "lastVerifiedPR": 498,
+    "mainCommit": "c66a731e74b6a9b0020b01e1a5a809f9b62dfd30",
     "liveBrowserPractice": 2388,
     "unitCount": 14,
     "liveUnitCount": 9,
@@ -479,7 +479,12 @@
         "scenarioQuestionsKnown": 28,
         "scenarioGroupsKnown": 7,
         "textbookMcqPositionsKnown": 11,
-        "guidebookMcqPositionsKnown": 202
+        "guidebookMcqPositionsKnown": 202,
+        "originalIntegratedKnown": 24,
+        "originalHumanApprovedKnown": 0,
+        "originalConditionalReleaseReady": 60,
+        "originalDeployedWorkflowKnown": 24,
+        "originalDeployedStudentVerified": null
       },
       "topics": [
         {
@@ -680,16 +685,28 @@
         }
       ],
       "sourceVerification": "historical_V381_fingerprints_and_V382_scope_verified_reopen_sources_for_new_items",
-      "academicQC": "V398 merged; V399 proposed 16 held originals, eight separate foundational source audits",
-      "humanApproval": "zero_recorded_for_16_selected_candidates",
-      "publication": "repository_reported_provisional_practice",
-      "latestVerifiedPR": 497,
-      "latestVerifiedMerge": "38aae4c247bbf00211b44d04a4d4c690a8ea4cfb",
+      "academicQC": "V399 merged; V400 proposed 100-ID release reconciliation and 60 conditional selected versions",
+      "humanApproval": "0 independent human approvals; 16 specific V393 hold; 60 separate Phase A held",
+      "publication": "24 integrated; 76 held; no new release authorization",
+      "latestVerifiedPR": 498,
+      "latestVerifiedMerge": "c66a731e74b6a9b0020b01e1a5a809f9b62dfd30",
       "blockers": [
-        "V393/V397/V398/V399 originals pending genuine independent review; publisher rights held",
-        "Topic 9.1 target and remaining Unit 9 guidebook audits incomplete"
+        "Explicit owner authorization required to replace Phase A holds for provisional release; V393 independent teacher hold unchanged",
+        "No publisher rights clearance; no school scoring/cloud result saving",
+        "Topic 9.1 development remains incomplete"
       ],
-      "nextTask": "Complete remaining meaningful 9.1 coverage (21 against 80 AI-recommended credit target), cumulative semantic review and justified target closeout, exact-version reviewer packet and printable editions as appropriate; move to 9.2 only after topic development gate."
+      "nextTask": "Obtain one scoped owner policy decision for AI-reviewed provisional original release (60 selected versions, excluding V393); validate full release PR including historical count guards. Resume Phase A 9.1 with 21 remaining after release workflow established.",
+      "releaseWorkflow": {
+        "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
+        "conditionalReady": 60,
+        "specificTeacherHold": 16,
+        "currentAuthorizedNew": 0,
+        "projectedUnit9": 84,
+        "projectedGrade11": 2448,
+        "authorizationRecorded": false,
+        "deployedWorkflowRun": 47059060235,
+        "deployedStudentVerified": false
+      }
     },
     {
       "unit": 10,
@@ -882,7 +899,14 @@
       "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json",
       "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json"
     ],
-    "latestTopicBatchQc": "quality/master-progress/v399-u9-topic-9-1-third-batch-and-foundation-qc.json"
+    "latestTopicBatchQc": "quality/master-progress/v399-u9-topic-9-1-third-batch-and-foundation-qc.json",
+    "releaseReconciliation": "quality/master-progress/v400-u9-original-release-reconciliation.json",
+    "conditionalProvisionalReady": 60,
+    "specificTeacherHold": 16,
+    "integratedOriginalCount": 24,
+    "independentlyApprovedOriginalCount": 0,
+    "latestVerifiedPagesWorkflow": 47059060235,
+    "independentlyVerifiedDeployedStudentCount": null
   },
   "security": {
     "automaticHumanApproval": false,

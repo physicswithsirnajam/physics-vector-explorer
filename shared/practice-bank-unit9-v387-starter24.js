@@ -8,10 +8,43 @@
 const prior=root.PSNPracticeBankV55;
 if(!prior||typeof prior.loadBank!=='function'||prior.expected?.[7]!==54||prior.expected?.[8]!==60)
  throw Error('V387 Unit9 requires unchanged preceding 54/60 live review banks');
-const expected=Object.freeze({...prior.expected,9:24});
-const names=Object.freeze({...prior.names,9:'Waves — 24 original provisional MCQs (two complete scenarios; ungraded)'});
+// V400: no release is authorized by this commit. A reviewed release PR may replace this null descriptor.
+const approvedAddition = null;
+const expected=Object.freeze({...prior.expected,9:24+(approvedAddition?approvedAddition.ids.length:0)});
+const names=Object.freeze({...prior.names,9:'Waves — '+expected[9]+' original provisional MCQs (ungraded)'});
 const file='unit-09-v387-24-original-provisional-ungraded.json';
 function need(condition,message){if(!condition)throw Error('V387 Unit9 review gate: '+message);}
+// Keep the V387 starter validation untouched; only an explicit, exact-fingerprint
+// additive descriptor can enable another already-reviewed original runtime bank.
+async function approvedExtra(basePath,starter){
+ const a=approvedAddition;
+ if(!a)return [];
+ need(a.grade===11&&a.unit===9&&Array.isArray(a.ids)&&a.ids.length>0&&new Set(a.ids).size===a.ids.length,'invalid release descriptor');
+ need(/^[a-z0-9-]+\.json$/.test(a.file)&&/^[a-f0-9]{64}$/.test(a.sha256),'invalid release path or hash');
+ if(a.testOnly)need(root.location?.hostname==='127.0.0.1'||root.location?.hostname==='localhost','rehearsal bank restricted to loopback');
+ else need(a.authorizationEvidence&&a.scope==='public-provisional-ungraded-originals-only','explicit release authorization required');
+ const r=await fetch(basePath+a.file,{cache:'no-store'});need(r.ok,'authorized additive bank unavailable');
+ const raw=await r.text();need(root.crypto?.subtle&&typeof TextEncoder==='function','secure fingerprint verification unavailable');
+ const bytes=await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+ const hash=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+ need(hash===a.sha256,'additive bank fingerprint mismatch');
+ const d=JSON.parse(raw);
+ need(d.schemaVersion===1&&d.grade===11&&d.unit===9&&d.questionCount===a.ids.length&&d.questions?.length===a.ids.length,'additive envelope mismatch');
+ need(d.testOnly===a.testOnly&&d.status==='public-provisional-original-ungraded-addition'&&d.originalGuidebookSourceSlotsHeld===202&&d.originalTextbookExerciseMcqsHeld===11&&d.officialPerItemSummativeSloCertified===false&&d.qualifiedIndependentHumanTeacherSignedOff===false&&d.schoolScoredEligible===false&&d.studentScoreCloudSave===false&&d.secureExam===false,'additive academic or security gate');
+ const ids=new Set(starter.map(q=>q.id)),stems=new Set(starter.map(q=>q.stem.toLowerCase())),groups=new Map();
+ for(let i=0;i<d.questions.length;i++){
+  const q=d.questions[i];need(q.id===a.ids[i]&&!ids.has(q.id)&&q.grade===11&&q.unit===9&&q.type==='single_choice'&&q.active===true&&q.publicSelfPractice===true,'unauthorized or duplicate additional identity');
+  need(typeof q.stem==='string'&&q.stem.trim()&&!stems.has(q.stem.toLowerCase()),'duplicate or missing stem');ids.add(q.id);stems.add(q.stem.toLowerCase());
+  need(q.options?.length===4&&q.options.map(o=>o.id).join('')==='ABCD'&&new Set(q.options.map(o=>o.text)).size===4&&q.options.every(o=>typeof o.text==='string'&&o.text.trim()),'invalid additional options');
+  need(q.fourOptionScientificRationales?.length===4&&q.fourOptionScientificRationales.every((o,j)=>o.optionId==='ABCD'[j]&&typeof o.rationale==='string'&&o.rationale.trim()&&o.provisionalCorrect===('ABCD'[j]===q.correctOptionId))&&/^[ABCD]$/.test(q.correctOptionId)&&q.explanation===q.fourOptionScientificRationales['ABCD'.indexOf(q.correctOptionId)].rationale,'additional answer/rationale mismatch');
+  need(q.assessmentClassification==='summative-topic-provisional'&&q.cognitiveLevel==='Unspecified'&&q.difficulty==='Unspecified'&&q.sloCodes?.length===0&&q.topicSloCodes?.length===1&&/^P-11-D-\d{2}$/.test(q.topicSloCodes[0]),'additional uncertified SLO metadata');
+  need(typeof q.rightsStatus==='string'&&q.rightsStatus.includes('not-publisher-transcription')&&['originalNbfExercise','originalGuidebookExercise','officialItemLevelCertified','independentHumanTeacherCertified','schoolScoredEligible','studentScoreCloudSave','secureExam'].every(k=>q[k]===false),'additional rights or grading bypass');
+  if(q.stimulusSetId){need(q.stimulusText&&q.stimulusHtml&&q.stimulusHtml.includes(q.stimulusText),'missing additional shared context');if(!groups.has(q.stimulusSetId))groups.set(q.stimulusSetId,[]);groups.get(q.stimulusSetId).push(q);}else need(q.stimulusText===null&&q.stimulusHtml===null,'unexpected additional standalone context');
+ }
+ for(const [id,qs] of groups){need(!starter.some(q=>q.stimulusSetId===id)&&qs.length===4&&qs.every(q=>q.stimulusText===qs[0].stimulusText&&q.stimulusHtml===qs[0].stimulusHtml),'split or conflicting additional scenario '+id);}
+ need(groups.size===d.scenarioGroupCount&&d.scenarioQuestionCount===groups.size*4&&d.standaloneQuestionCount+d.scenarioQuestionCount===d.questionCount,'additional scenario counts');
+ return d.questions;
+}
 async function loadBank(unit,basePath){
  if(unit!==9)return prior.loadBank(unit,basePath);
  need(typeof basePath==='string'&&/^(?:\.\.\/)?question-bank\/grade-11\/$/.test(basePath),'source folder');
@@ -67,8 +100,9 @@ async function loadBank(unit,basePath){
   need(items.length===4&&items.every(q=>q.stimulusText===items[0].stimulusText),
    'scenario split or inconsistent shared situation '+id);
  }
+ const extra=await approvedExtra(basePath,d.questions);
  return {bankId:d.bankId,bankVersion:d.bankVersion,unit:9,grade:11,title:names[9],
-  questions:d.questions,publicSelfPractice:true,
+  questions:d.questions.concat(extra),publicSelfPractice:true,
   schoolScoredEligible:false,studentScoreCloudSave:false,secureExam:false,
   officialPerItemSloCertified:false,independentHumanTeacherCertified:false,
   academicStatus:'V387-24-ORIGINAL-PROVISIONAL-UNGRADED-QUESTION-AND-SLO-TEACHER-SIGNOFF-PENDING'};
