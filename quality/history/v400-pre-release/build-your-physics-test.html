@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1a36">
+  <meta name="description" content="Build a personalized Grade XI Physics practice plan aligned to the NBF textbook and FBISE assessment framework. A preview from Physics with Sir Najam.">
+  <title>Build Your Physics Test | Physics with Sir Najam</title>
+  <link rel="icon" type="image/png" href="assets/branding/physics-with-sir-najam-logo.png">
+  <style>
+    :root {
+      --navy: #0d1a36;
+      --navy2: #172b52;
+      --ink: #13213b;
+      --muted: #60718d;
+      --paper: #f5f8fc;
+      --white: #ffffff;
+      --border: #dce5f1;
+      --accent: #0e7490;
+      --accent-light: #e4f7fb;
+      --gold: #f2c16b;
+      --shadow: 0 16px 38px rgba(13, 26, 54, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: var(--paper); color: var(--ink); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #49b3d1; outline-offset: 3px; }
+    .topbar { background: var(--navy); color: #fff; }
+    .topbar-inner { max-width: 1210px; margin: auto; padding: 18px 25px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap: 13px; }
+    .brand-mark { flex:0 0 auto; display:flex; align-items:center; }
+    .brand-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; display:block; border: 2px solid rgba(242,193,107,.95); background:#081224; box-shadow: 0 8px 18px rgba(0,0,0,.28); }
+    .brand-title { font-weight: 750; letter-spacing: .01em; }
+    .brand-title-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .brand-sub { color:#b8cbe4; font-size:12px; }
+    .header-status { border:1px solid #46617e; color: #d5e3f4; background: #172f52; padding: 7px 12px; border-radius: 40px; font-size:12px; font-weight:650; white-space:nowrap; }
+    .header-status .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--gold); margin-right:7px; }
+    .wrap { max-width: 1210px; padding: 0 25px; margin:auto; }
+    .hero { padding: 39px 0 29px; }
+    .eyebrow { color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+    .hero h1 { margin: 7px 0 8px; font-size: clamp(30px,4.7vw,47px); line-height:1.12; letter-spacing:-.04em; }
+    .hero p { margin:0; color:var(--muted); max-width:800px; font-size:16px; }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:17px; }
+    .tag { background:#e8eef8; border:1px solid #d8e5f4; color:#34516d; border-radius:22px; padding:6px 11px; font-size:12px; font-weight:650; }
+    .notice { display:flex; gap:12px; padding:15px 17px; background:#fff7e8; border:1px solid #f2d8a2; border-radius:14px; margin-bottom:25px; font-size:14px; color:#725023; }
+    .notice-icon { flex:0 0 auto; font-size:20px; line-height:1; }
+    .notice strong { color:#6d471b; }
+    .layout { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(280px, .85fr); gap:23px; align-items:start; }
+    .stack { display:grid; gap:18px; }
+    .panel { border-radius:18px; background:var(--white); border:1px solid var(--border); box-shadow:var(--shadow); padding:24px; }
+    .panel-heading { display:flex; align-items:flex-start; gap:13px; margin-bottom:20px; }
+    .step { border-radius:11px; background:var(--navy); color:var(--gold); font-size:13px; font-weight:800; height:35px; min-width:35px; display:grid; place-items:center; }
+    h2 { font-size:20px; letter-spacing:-.02em; margin:0; }
+    .panel-heading p { font-size:13px; margin:3px 0 0; color:var(--muted); }
+    .field { margin-bottom:18px; }
+    .field:last-child { margin-bottom:0; }
+    .label { display:block; font-weight:700; font-size:14px; margin-bottom:8px; }
+    .help { display:block; margin:7px 0 0; color:var(--muted); font-size:12px; }
+    select, input[type=text] { width:100%; height:43px; border:1px solid #cbd7e6; color:var(--ink); background:#fff; border-radius:10px; padding: 0 12px; }
+    select:disabled, input:disabled { opacity:.63; cursor:not-allowed; background:#edf1f7; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .unit-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 0 10px; }
+    .unit-toolbar .label { margin:0; }
+    .inline-actions { display:flex; flex-wrap:wrap; gap:6px; max-width:100%; }
+    .text-button { border:0; background:transparent; color:var(--accent); padding:3px 5px; font-size:12px; font-weight:800; white-space:normal; }
+    .text-button:hover { text-decoration:underline; }
+    .text-button:disabled { opacity:.5; cursor:not-allowed; }
+    .units { max-height:246px; overflow:auto; border:1px solid var(--border); background:#fbfcff; border-radius:12px; padding:7px; display:grid; grid-template-columns: 1fr 1fr; gap:2px 7px; }
+    .unit-option { display:flex; gap:8px; align-items:flex-start; min-width:0; border-radius:8px; padding:9px 6px; font-size:12px; cursor:pointer; }
+    .unit-option:hover { background:#edf5fb; }
+    .unit-option.is-unavailable {opacity:.72;cursor:not-allowed;background:#f3f6fa;}
+    .study-links-v236 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+    .study-links-v236 article {padding:18px;border:1px solid var(--border);border-radius:13px;background:#fff}
+    .study-links-v236 h3 {font-size:17px;margin:0 0 7px}
+    .study-links-v236 p {color:var(--muted);font-size:13px;margin:0 0 12px}
+    .study-links-v236 a {display:inline-block;color:#075f79;font-weight:750;font-size:13px;margin-right:12px;margin-bottom:5px}
+    .study-links-v236 a:focus-visible {outline:3px solid #49b3d1;outline-offset:3px}
+    .unit-status {display:block;color:#596d86;font-size:11px;margin-top:4px;}
+    .unit-option input { flex:0 0 auto; margin-top:3px; accent-color:var(--accent); }
+    .unit-option span { min-width:0; }
+    .unit-n { font-weight:800; color:var(--navy); }
+    .options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; width:1px; height:1px; }
+    .choice label { cursor:pointer; display:block; padding:12px; border:1px solid var(--border); border-radius:12px; min-height:90px; transition:background .16s,border-color .16s; }
+    .choice input:checked + label { border-color:#1785a4; background:var(--accent-light); box-shadow:inset 0 0 0 1px #1785a4; }
+    .choice input:focus-visible + label { outline:3px solid #49b3d1; outline-offset:2px; }
+    .choice strong { display:block; font-size:14px; }
+    .choice small { display:block; margin-top:4px; color:var(--muted); line-height:1.35; font-size:12px; }
+    .ticks { display:flex; flex-wrap:wrap; gap:10px 16px; }
+    .ticks label { display:inline-flex; align-items:center; gap:7px; font-size:13px; }
+    .ticks input { accent-color:var(--accent); width:16px; height:16px; }
+    .buttons { display:flex; gap:9px; flex-wrap:wrap; }
+    .primary { background:var(--navy); color:white; border:1px solid var(--navy); padding:12px 17px; border-radius:11px; font-weight:750; }
+    .primary:hover { background:var(--navy2); }
+    .secondary { background:#fff; color:var(--navy); border:1px solid #b8c9de; padding:12px 15px; border-radius:11px; font-weight:700; }
+    .secondary:hover { background:#f0f6fc; }
+    .summary { position:sticky; top:18px; }
+    .summary-head { color:white; background:linear-gradient(135deg,var(--navy),#164566); padding:21px; border-radius:15px; margin-bottom:19px; }
+    .summary-head .pre { font-size:11px; color:#bcd1e6; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    .summary-head h2 { font-size:21px; margin:8px 0; }
+    .summary-head p { color:#d8e7f3; margin:0; font-size:13px; }
+    .summary-line { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; font-size:13px; border-bottom:1px solid #edf0f4; padding:11px 0; }
+    .summary-line span:first-child { color:var(--muted); }
+    .summary-line strong { text-align:right; max-width:65%; }
+    .summary-units { padding-top:14px; }
+    .summary-units strong { font-size:13px; }
+    .pills { display:flex; gap:5px; flex-wrap:wrap; margin-top:9px; }
+    .pill { border-radius:6px; padding:5px 7px; background:#e9f4f8; color:#17627a; font-size:11px; font-weight:750; }
+    .availability-preview { margin-top:16px; border-radius:13px; padding:14px; background:#e9f7fb; border:1px solid #b7e0e9; }
+    .availability-preview .availability-label { font-weight:750; font-size:13px; color:#164566; }
+    .availability-preview .availability-count { font-size:25px; line-height:1.2; font-weight:800; color:var(--navy); margin-top:5px; }
+    .availability-preview .availability-explainer { margin:5px 0 0; font-size:12px; line-height:1.5; color:#49617b; }
+    .availability-preview.is-warning { background:#fff7eb; border-color:#ecd19d; }
+    .availability-preview.is-warning .availability-count { color:#81521d; }
+    .availability-preview.is-error { background:#fff1f1; border-color:#edb3b3; }
+    .availability-preview.is-error .availability-count { color:#902e37; }
+    .micro-note { font-size:12px; color:var(--muted); line-height:1.5; padding-top:15px; }
+    .warning { color:#8c4821; background:#fff6ed; border:1px solid #f1cdb1; border-radius:9px; padding:10px; font-size:12px; margin-top:14px; }
+    .success { color:#166b4a; background:#e9f8f0; border:1px solid #aedfcc; border-radius:9px; padding:10px; font-size:12px; margin-top:14px; }
+    .plan-output { display:none; margin-top:15px; border:1px solid var(--border); background:#f9fcff; border-radius:12px; padding:14px; font-size:13px; }
+    .plan-output.visible { display:block; }
+    .plan-output h3 { margin:0 0 7px; font-size:15px; }
+    .plan-output p { margin:7px 0; color:#344965; }
+    .footer { text-align:center; color:var(--muted); padding:35px 10px; font-size:12px; }
+    .sr-only {position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+    @media(max-width:850px) { .layout {grid-template-columns:1fr;} .summary { position:static; } }
+    @media(max-width:600px) { .study-links-v236{grid-template-columns:1fr} .wrap{padding:0 13px;} .topbar-inner{padding:15px 13px;} .header-status{font-size:10px; white-space:normal;} .brand-title{font-size:13px;} .brand-sub{font-size:10px;} .brand-logo{height:42px;width:42px;} .hero{padding:27px 0 20px;} .panel{padding:17px;} .two-col,.options,.units{grid-template-columns:1fr;} .unit-toolbar{align-items:flex-start;} .choice label{min-height:auto;} }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} *{transition:none!important;} }
+  </style>
+  <link rel="stylesheet" href="shared/navigation.css?v=58">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-mark"><img class="brand-logo" src="assets/branding/physics-with-sir-najam-logo.png" alt="Physics with Sir Najam logo"></div><div><div class="brand-title-row"><div class="brand-title">Physics with Sir Najam</div></div><div class="brand-sub">Interactive Practice &amp; Assessment Centre</div></div></div>
+      <span class="header-status"><span class="dot" aria-hidden="true"></span>Units 1–9 MCQ Practice (Units 7–9 provisional)</span>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Learn • Practise • Assess • Improve</div>
+      <h1 id="page-title">Build Your Physics Test</h1>
+      <p>Build MCQ practice tests from <strong>Units 1–5, partial Unit 6 Topics 6.1–6.7, 54 provisional Unit 7 questions, 60 independently authored Unit 8 questions, and 24 original Unit 9 Waves questions (with two complete four-question scenarios)</strong>, or select one unit. Every selected unit contributes questions, with complete scenarios kept together when requested.</p>
+      <div class="tags"><span class="tag">NBF textbook aligned</span><span class="tag">SLO focused</span><span class="tag">FBISE assessment aware</span><span class="tag">Mobile friendly</span></div>
+      <p style="margin-top:16px"><a href="student-guide.html" style="display:inline-block;color:#0b5c77;font-weight:800;text-decoration:underline">New to the portal? Read our updated Student Start Guide →</a></p>
+      <p style="margin-top:16px"><a href="assessment-blueprint/" style="display:inline-block;color:#0b5c77;font-weight:800;text-decoration:underline">Explore the official Grade XI FBISE Blueprint &amp; Bank Readiness →</a></p>
+    </section>
+    <div class="notice" role="note"><span class="notice-icon" aria-hidden="true">ⓘ</span><span><strong>Single-unit and mixed-unit MCQ practice are available.</strong> Select Units 1–5, partial Unit 6 (560), 54 provisional Unit 7 MCQs, and/or 60 original provisional Unit 8 MCQs with 4 intact scenario groups, plus 24 original Unit 9 Waves MCQs with two complete scenarios. Units 7, 8 and 9 are for Learn &amp; Practise only, not Class Test or official grading. The test automatically checks each selected unit and will not start if an eligible combination cannot be assembled.</span></div>
+    <section class="panel" id="unit7-8-study-access" aria-labelledby="unit7-8-study-title" style="margin-bottom:22px">
+      <div class="panel-heading"><div class="step">↗</div><div>
+        <h2 id="unit7-8-study-title">Units 7 and 8 · Lessons and provisional MCQ Test Builder practice</h2>
+        <p>Public lessons and simulations remain available for Units 7 and 8. Unit 7 also offers 54 source-matched provisional MCQs (30 earlier + 12 V312 + 12 V318 owner-delegated reviewed candidates) in ungraded Learn &amp; Practise; Unit 8 now offers 60 independently authored provisional browser MCQs, including 16 original situation-based questions.</p>
+      </div></div>
+      <div class="study-links-v236">
+        <article><h3>Unit 7 · Physics of Solids</h3><p>Three topic lessons (7.1–7.3), two simulations, and 54 provisional MCQs in the Test Builder (4 total enrichment items). Individual official FBISE question-level SLO certification and school-scored approval remain pending.</p>
+          <a href="portal/exam-quick-access.html#unit7-unscored-study-preview">Browse Unit 7 lessons</a>
+          <a href="portal/simulations.html?unit=7">Explore simulations</a> <a href="portal/grade11-unit7-fbise-framework-guide-v312.html">Official SLO framework &amp; practice classification</a></article>
+        <article><h3>Unit 8 · Heat and Thermodynamics</h3><p>Ten unscored lessons (8.1–8.10), four simulations and 60 independently authored provisional ungraded MCQs including sixteen scenario questions. Original NBF end exercises and graded tests remain held.</p>
+          <a href="portal/exam-quick-access.html#unit8-unscored-study-preview">Browse Unit 8 lessons</a>
+          <a href="portal/simulations.html?unit=8">Explore simulations</a> <a href="build-your-physics-test.html?unit=8">Build an ungraded Unit 8 MCQ test</a></article>
+        <article><h3>Unit 9 · Waves · Bank growing</h3><p>24 original provisional ungraded MCQs, including two complete four-question scenario groups. The 202 original guidebook source positions remain held for academic review.</p><a href="portal/unit-09-learning-desk-v387.html">Waves Learning Desk</a> <a href="build-your-physics-test.html?unit=9">Unit 9 MCQ practice</a> <a href="build-your-physics-test.html?units=6,8,9">Mix Units 6 + 8 + 9</a></article>
+      </div>
+      <p class="help" id="unit7-8-bank-hold">Existing Units 1–8 offer 2,364 provisional MCQs. Unit 9 adds 24 original MCQs for a total of <strong>2,388 live questions</strong>. Earlier bank breakdown: 2,250 in Units 1–6, 54 in Unit 7 and 60 in Unit 8 (including 16 original grouped scenario questions). Unit 7 is ungraded browser self-practice only (All outcomes, no specific SLO, Unclassified). Unit 8 now adds 60 original provisional questions in Build Your Test (24 earlier checks + 12 authored scenarios + 12 Set 3 guide-topic checks + 12 original Set 4 gas-work/gas-law checks); its 50 original NBF end exercises and 14 separate alternatives remain held.</p>
+    </section>
+    <div class="layout">
+      <form id="builderForm" class="stack" novalidate>
+        <section class="panel" aria-labelledby="scope-title">
+          <div class="panel-heading"><div class="step">01</div><div><h2 id="scope-title">Choose your syllabus</h2><p>Choose released practice sources; individual SLO certification remains pending for provisional banks.</p></div></div>
+          <div class="two-col">
+            <div class="field"><label class="label" for="grade">Grade</label><select id="grade"><option value="XI">Grade XI / HSSC-I Physics</option><option disabled value="IX">Grade IX / SSC-I (coming later)</option></select></div>
+            <div class="field"><label class="label" for="scope">Assessment coverage</label><select id="scope"><option value="all">All learning outcomes (practice)</option><option value="summative">Summative theory SLOs only</option><option value="formative">Formative learning SLOs only</option></select></div>
+          </div>
+          <div class="field">
+            <div class="unit-toolbar"><span class="label">Choose Units 1–9 for MCQ practice (Units 7–9 provisional)</span><div class="inline-actions"><button type="button" class="text-button" id="mixU7U8">Mix Units 7 + 8</button><button type="button" class="text-button" id="allUnits">Select all nine</button><button type="button" class="text-button" id="clearUnits">Clear</button></div></div>
+            <div id="units" class="units" role="group" aria-label="Grade XI Physics units"></div><p class="help" id="unit9-live-status" role="status" aria-live="polite">Unit 9: checking current live practice count…</p>
+            <small class="help">Unit 7 supplies 54 provisional MCQs; Unit 8 supplies 60 independently authored provisional MCQs, both for ungraded Learn &amp; Practise only. <strong>Use “Mix Units 7 + 8” for a balanced 20-question practice test drawing from both units.</strong> Unit 8 is selectable for ungraded Learn &amp; Practise with 60 independently authored source-anchored MCQs. Select one or several of Units 1–9. Unit 9 currently supports up to 24 original MCQs and is growing; longer requests display their actual availability. Unit 6 provides Topics 6.1–6.7 only (560 selectable MCQs), not full-unit coverage. Default balanced selection shares MCQs between selected units. Each selected unit must contribute an eligible question.</small>
+          </div>
+          <div class="field"><label class="label" for="slo">Specific SLO code (optional)</label><input type="text" id="slo" maxlength="40" placeholder="Example: P-11-B-05" spellcheck="false"><small class="help">Leave blank for all eligible SLOs. <strong>Unit 4 caution:</strong> the additional 560 corrected MCQs currently carry topic-level SLO candidates, NOT individually verified FBISE mappings. A specific SLO filter can include related questions from the wider topic. Scores are not certified individual-SLO mastery. <strong>Unit 6 caution:</strong> its topic-level B-33/B-34 and B-41/B-42 references are verified, but per-question SLO and cognitive mappings are NOT verified. Use All learning outcomes, no specific SLO, and Unclassified in source for this partial bank. <strong>Unit 7 caution:</strong> all 54 provisional source-matched MCQs (30 earlier + 12 V312 + 12 V318, including 4 enrichment) lack verified individual SLO/cognitive labels, and only All learning outcomes plus Unclassified can include them. Unit 7 cannot launch in Class Test mode or as a secure/scored exam.</small></div>
+        </section>
+        <section class="panel" aria-labelledby="mode-title">
+          <div class="panel-heading"><div class="step">02</div><div><h2 id="mode-title">Choose your test style</h2><p>Learn at your own pace or prepare under examination-style conditions.</p></div></div>
+          <div class="field"><span class="label">Assessment mode</span><div class="options" role="radiogroup" aria-label="Assessment mode">
+            <div class="choice"><input type="radio" name="mode" id="mode-practice" value="practice" checked><label for="mode-practice"><strong>Learn &amp; Practise</strong><small>Concept building, hints and feedback</small></label></div>
+            <div class="choice"><input type="radio" name="mode" id="mode-class" value="class"><label for="mode-class"><strong>Class Test</strong><small>Short tests and revision checks</small></label></div>
+            <div class="choice"><input type="radio" name="mode" id="mode-unit" value="unit"><label for="mode-unit"><strong>FBISE-style Unit Test</strong><small>Selected syllabus, board-inspired format</small></label></div>
+            <div class="choice"><input type="radio" name="mode" id="mode-full" value="full"><label for="mode-full"><strong>Full FBISE Mock</strong><small>80-mark Grade XI theory blueprint</small></label></div>
+          </div></div>
+          <div class="two-col">
+            <div class="field"><label class="label" for="type">Question format</label><select id="type"><option value="mixed">Mixed question types (planned)</option><option value="mcq" selected>MCQs only — ready now</option><option value="numerical">Numericals only</option><option value="short">Short-response questions</option><option value="extended">Extended-response questions</option></select></div>
+            <div class="field"><label class="label" for="arrangement">MCQ arrangement</label><select id="arrangement"><option value="random">Ordinary random MCQs</option><option value="grouped">Mixed practice — keep scenario sets together</option><option value="scenario">Scenario sets only — complete sets</option></select><small class="help">In grouped modes, every selected experiment or situation stays with all its related MCQs. Existing source groups contain 3, 4, or 5 questions. Units 6 and 7 have no released linked scenario sets, so use Ordinary random MCQs or Mixed practice for those units; Scenario sets only cannot include them yet. This is practice, not an official FBISE mock-paper generator.</small></div>
+            <div class="field"><label class="label" for="quantity">Number of questions</label><select id="quantity"><option value="4">4-question quick check</option><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="full">Full FBISE blueprint (plan preview only — exam generator not yet released)</option></select></div>
+            <div class="field"><label class="label" for="selection">Question-selection method</label><select id="selection"><option value="balanced" selected>Balanced selection (recommended)</option><option value="random">Fully random selection</option></select><small class="help">Balanced selection aims to spread questions across available SLOs, cognitive levels, and Foundation/Standard difficulty. It cannot guarantee official FBISE percentages from the current bank.</small></div>
+            <div class="field"><label class="label" for="difficulty">Difficulty</label><select id="difficulty"><option value="balanced">Balanced difficulty</option><option value="foundation">Foundation</option><option value="standard">Standard</option><option value="challenge">Challenge</option></select></div>
+            <div class="field"><label class="label" for="timer">Time limit</label><select id="timer"><option value="none">Untimed</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="full">Official model-paper section times</option></select></div>
+          </div>
+          <div class="field"><span class="label">Cognitive levels</span><div class="ticks"><label><input type="checkbox" name="cognitive" value="Knowledge" checked>Knowledge</label><label><input type="checkbox" name="cognitive" value="Understanding" checked>Understanding</label><label><input type="checkbox" name="cognitive" value="Application" checked>Application</label><label><input type="checkbox" name="cognitive" value="Unspecified" checked>Unclassified in source</label></div><small class="help">Unclassified questions are included by default, not assigned an invented cognitive level. Full-board mode uses the framework's appropriate overall balance rather than these manual filters.</small></div>
+        </section>
+        <section class="panel" aria-labelledby="feedback-title">
+          <div class="panel-heading"><div class="step">03</div><div><h2 id="feedback-title">Choose your feedback</h2><p>Decide how explanations appear in supported MCQ practice sessions.</p></div></div>
+          <div class="field"><label class="label" for="feedback">When to see correct answers and solutions</label><select id="feedback"><option value="instant">After each question</option><option value="end">After completing the test</option><option value="hints">Hints first, then explanation</option></select></div>
+          <div class="field"><div class="ticks"><label><input type="checkbox" id="shuffle" checked>Shuffle question order (where appropriate)</label></div></div>
+          <div class="field"><div class="ticks"><label><input type="checkbox" id="preferUnseen" checked>Prefer questions not used in recent attempts on this browser</label></div><small class="help">Saves only recent question IDs in this browser when enabled. No account or cloud tracking. Does not guarantee zero repeats.</small></div>
+          <div class="buttons"><button class="primary" type="submit">Review My Test Plan →</button><button class="secondary" type="button" id="resetButton">Reset selections</button></div>
+          <p class="help">An eligible single- or multiple-unit MCQ test can start directly using Quick Start. Review My Test Plan is optional.</p>
+        </section>
+      </form>
+      <aside class="panel summary" id="summary" aria-labelledby="summary-title">
+        <div class="summary-head"><div class="pre">Live configuration preview</div><h2 id="summary-title">Your Test Plan</h2><p>Settings update as you make your choices.</p></div>
+        <div class="summary-line"><span>Grade</span><strong>XI / HSSC-I</strong></div>
+        <div class="summary-line"><span>Mode</span><strong id="sum-mode">Learn &amp; Practise</strong></div>
+        <div class="summary-line"><span>Format</span><strong id="sum-type">MCQs</strong></div>
+        <div class="summary-line"><span>MCQ arrangement</span><strong id="sum-arrangement">Ordinary random MCQs</strong></div>
+        <div class="summary-line"><span>Selection method</span><strong id="sum-selection">Balanced coverage</strong></div>
+        <div class="summary-line"><span>Question count</span><strong id="sum-quantity">20</strong></div>
+        <div class="summary-line"><span>Time</span><strong id="sum-time">Untimed</strong></div>
+        <div class="summary-line"><span>Scope</span><strong id="sum-scope">All learning outcomes</strong></div>
+        <div class="summary-line"><span>Specific SLO</span><strong id="sum-slo">Any eligible SLO</strong></div>
+        <div class="summary-units"><strong>Selected units</strong><div id="sum-units" class="pills"></div></div>
+        <div class="availability-preview" id="availabilityPreview" role="status" aria-live="polite" aria-atomic="true">
+          <div class="availability-label">Live MCQ availability</div>
+          <div class="availability-count" id="availabilityCount">Checking question bank…</div>
+          <p class="availability-explainer" id="availabilityNote">Available questions will update automatically with your selection of scope, SLO, difficulty, and cognitive level.</p>
+        </div>
+        <div class="buttons" style="margin-top:12px"><a id="quickStartLink" class="primary" style="display:none;text-decoration:none" href="practice-engine/index.html">Start MCQ Practice →</a></div>
+        <div id="board-note" class="micro-note"></div>
+        <div id="validation" role="status" aria-live="polite"></div>
+        <div class="plan-output" id="plan-output" aria-live="polite"><h3>✓ Test plan reviewed</h3><p id="plan-description"></p><p>Select any combination of Units 1–9 in Learn &amp; Practise. Mix Units 7 + 8 for an ungraded practice test with questions from both. Unit 7 adds 54 independent provisional MCQs and has no shared-stimulus groups; Unit 7 alone has no stimulus groups; Unit 8 offers four complete four-question scenario sets. Class Test is unavailable when Unit 7 is included.</p><div class="buttons" style="margin-top:13px"><button type="button" id="copy" class="secondary">Copy test plan</button><button type="button" id="download" class="secondary">Save plan (.json)</button></div><p id="copy-status" class="help" role="status" aria-live="polite"></p><div id="pilotLaunch" class="plan-output" style="display:block;margin-top:12px"><strong>Grade XI Single- and Mixed-Unit MCQ Practice</strong><p id="pilotAvailability">Pilot available for selected settings only.</p><a id="pilotStartLink" class="primary" style="display:none;text-decoration:none" href="practice-engine/index.html">Start My MCQ Practice →</a></div></div>
+      </aside>
+    </div>
+    <footer class="footer">Physics with Sir Najam • NBF Physics XI • Provisional MCQ Test Builder: Units 1–9 (2,388 live ungraded browser practice MCQs; Unit 9 Waves 24 original starters); school-scored and official exam release held</footer>
+  </div>
+  <script src="shared/practice-bank-adapter-v55.js?v=116"></script>
+  <script src="shared/practice-bank-unit7-v306.js?v=306"></script>
+  <script src="shared/practice-bank-unit7-v312.js?v=312"></script>
+  <script src="shared/practice-bank-unit7-v318.js?v=318"></script>
+  <script src="shared/practice-bank-unit8-v326.js?v=326"></script>
+   <script src="shared/practice-bank-unit8-v334-live.js?v=334"></script>
+  <script src="shared/practice-bank-unit8-v342-live60.js?v=342"></script>
+  <script src="shared/practice-bank-unit9-v387-starter24.js?v=387"></script>
+  <script src="shared/multi-unit-planner-v56.js?v=339"></script>
+  <script>
+    'use strict';
+    const unitNames = [
+      'Physical Quantities and Measurements', 'Vectors', 'Translatory Motion',
+      'Rotational and Circular Motion', 'Work and Energy', 'Fluid Mechanics',
+      'Physics of Solids', 'Heat and Thermodynamics', 'Waves', 'Electrostatics',
+      'Electricity', 'Magnetism', 'Relativity', 'Particle Physics'
+    ];
+    const $ = (id) => document.getElementById(id);
+    const names = {
+      mode: {practice:'Learn & Practise',class:'Class Test',unit:'FBISE-style Unit Test',full:'Full FBISE Mock'},
+      scope: {all:'All learning outcomes',summative:'Summative theory only',formative:'Formative learning only'},
+      type: {mixed:'Mixed',mcq:'MCQs',numerical:'Numericals',short:'Short-response',extended:'Extended-response'},
+      feedback: {instant:'After each question',end:'At the end',hints:'Hints first'},
+      difficulty: {balanced:'Balanced',foundation:'Foundation',standard:'Standard',challenge:'Challenge'},
+      arrangement: {random:'Ordinary random MCQs',grouped:'Mixed — intact stimulus sets',scenario:'Complete scenario sets only'},
+      selection: {balanced:'Balanced coverage',random:'Fully random'}
+    };
+    let currentPlan = null;
+    let lastMode = 'practice';
+    const liveBanks=Object.fromEntries([1,2,3,4,5,6,7,8,9].map(unit=>[unit,{status:'loading',questions:[],error:''}]));
+    function bankFor(p){
+      if(!p.units.length||p.units.some(u=>!liveBanks[u]))return {status:'unavailable',questions:[],error:'Select Units 1–9; Units 7, 8 and 9 are provisional ungraded Learn & Practise only.'};
+      const banks=p.units.map(u=>liveBanks[u]);
+      const failed=banks.find(b=>b.status==='error');
+      if(failed)return {status:'error',questions:[],error:failed.error};
+      if(banks.some(b=>b.status==='loading'))return {status:'loading',questions:[],error:''};
+      return {status:'ready',questions:banks.flatMap(b=>b.questions),error:''};
+    }
+    function isPilotConfiguration(p){
+      return (p.mode==='practice'||(p.mode==='class'&&!p.units.some(u=>u===7||u===8||u===9))) &&
+        p.units.length>=1 && p.units.length<=9 && p.units.every(u=>u>=1&&u<=9) &&
+        p.questionType==='mcq' && ['4','10','20','30','40','60'].includes(p.questionCount) && p.timeLimit!=='full';
+    }
+    function matchedQuestions(p){
+      const liveBank=bankFor(p);
+      if(liveBank.status!=='ready')return [];
+      const requestedSLOs=p.slo?p.slo.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean):[];
+      return liveBank.questions.filter(q=>q.active===true && q.type==='single_choice' &&
+        (p.scope==='all'||q.assessmentClassification===(p.scope==='formative'?'formative':'summative-theory')) &&
+        (!p.cognitiveLevels.length||p.cognitiveLevels.includes(q.cognitiveLevel)) &&
+        (p.difficulty==='balanced'||String(q.difficulty||'').toLowerCase()===p.difficulty) &&
+        (!requestedSLOs.length||requestedSLOs.some(s=>(q.sloCodes||[]).includes(s))));
+    }
+    function selectionPlan(p,bank,matched){
+      const requested=Number(p.questionCount);
+      if(p.units.length===1)return groupedSelection(bank.questions,matched,p.arrangement,requested);
+      return PSNMultiUnitV56.plan(bank.questions,matched,p.units,p.arrangement,requested);
+    }
+    function groupedSelection(all,eligible,arrangement,count,orderGroups){
+  const groupMap=new Map();
+  for(const q of all){if(q.stimulusSetId){if(!groupMap.has(q.stimulusSetId))groupMap.set(q.stimulusSetId,[]);groupMap.get(q.stimulusSetId).push(q)}}
+  const accepted=new Set(eligible.map(q=>q.id));
+  const completeGroups=[...groupMap.values()].filter(g=>g.length>1&&g.every(q=>accepted.has(q.id))).map(g=>g.slice().sort((a,b)=>a.sourceQuestionNumber-b.sourceQuestionNumber));
+  const singles=eligible.filter(q=>!q.stimulusSetId);
+  if(arrangement==='random')return {possible:eligible.length>=count,available:eligible.length,completeGroups,singles,chosen:[],groupQuestions:0};
+  const groups=orderGroups?orderGroups(completeGroups):completeGroups;
+  const available=(arrangement==='scenario'?0:singles.length)+completeGroups.reduce((n,g)=>n+g.length,0);
+  const ways=new Map([[0,[]]]);
+  for(const g of groups){
+    for(const [n,selection] of [...ways.entries()]){
+      const next=n+g.length;
+      if(next<=count&&!ways.has(next))ways.set(next,[...selection,g]);
+    }
+  }
+  // Grouped means all *selected* scenarios remain complete. When a unit
+   // has only independent MCQs (Unit 7), a group-free selection is valid.
+   // 'Scenario sets only' still requires a complete nonempty group.
+   const possibleSums=[...ways.keys()].filter(n=>arrangement==='scenario'?n>0&&n===count:n>=0&&n<=count&&count-n<=singles.length);
+  const target=arrangement==='scenario'?count:count*0.30;
+  possibleSums.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target)||a-b);
+  const chosen=possibleSums.length?ways.get(possibleSums[0]):[];
+  const groupQuestions=chosen.reduce((n,g)=>n+g.length,0);
+  return {possible:possibleSums.length>0,available,completeGroups,singles,chosen,groupQuestions};
+}
+    function renderAvailability(p){
+      const liveBank=bankFor(p);
+      const box=$('availabilityPreview'),count=$('availabilityCount'),note=$('availabilityNote');
+      box.classList.remove('is-warning','is-error');
+      if(!isPilotConfiguration(p)){
+        count.textContent='Choose an available MCQ practice configuration';
+        note.textContent='Select eligible Units 1–9 and a supported MCQ count. Units 7–9 require Learn & Practise, All outcomes, Unclassified in source and no specific item SLO filter. Official full-board and school-scored tests are not available.';
+        box.classList.add('is-warning');return;
+      }
+      if(liveBank.status==='loading'){
+        count.textContent='Checking selected question banks…';
+        note.textContent='Only owner-authorized provisional practice banks can participate in this browser test; academic certification remains pending.';return;
+      }
+      if(liveBank.status!=='ready'){
+        count.textContent='Availability temporarily unavailable';
+        note.textContent=liveBank.error||'One or more selected question banks could not be loaded.';
+        box.classList.add('is-warning');return;
+      }
+      const matched=matchedQuestions(p);
+      const plan=selectionPlan(p,liveBank,matched);
+      count.textContent=plan.available+' eligible MCQ'+(plan.available===1?'':'s')+' across '+p.units.length+' selected unit'+(p.units.length===1?'':'s');
+      if(!plan.possible){
+        box.classList.add('is-error');
+        note.textContent=plan.reason||'Not enough eligible MCQs or complete stimulus sets for this request. Try fewer questions or broader filters.';
+        return;
+      }
+      const coverage=p.units.length>1
+        ?'Every selected unit is represented. Planned allocation: '+p.units.map(u=>'Unit '+u+': '+plan.unitCounts[String(u)]).join(' · ')+'. '
+        :'';
+      note.textContent=coverage+(p.arrangement==='random'
+        ?'Ready for randomized practice. A scenario question will display its full original situation when selected.'
+        :'Ready with '+(plan.groupCount||plan.chosen?.length||0)+' complete scenario set(s), kept intact alongside any eligible independent MCQs.')+
+        ' This is provisional self-practice, not an official FBISE paper.';
+    }
+    function refreshUnit9Live(){
+      const b=liveBanks[9],n=b.questions.length;
+      const status=$('unit9-live-status');
+      if(status)status.textContent=b.status==='ready'?`Unit 9 Waves: ${n} live independently authored provisional MCQs, including two complete four-question scenarios. Grade XI total: ${2364+n} MCQs. No original publisher keys or school grades.`:b.status==='error'?'Unit 9 practice bank unavailable: '+b.error:'Checking Unit 9 Waves question bank…';
+      const label=document.querySelector('[data-unit-live-count="9"]');
+      if(label && b.status==='ready')label.textContent=n+' original provisional Waves MCQs · 2 scenarios · ungraded · updates ongoing';
+    }
+    async function loadLiveBanks(){
+      await Promise.all([1,2,3,4,5,6,7,8,9].map(async unit=>{
+        const liveBank=liveBanks[unit];
+        try{
+          const data=await PSNPracticeBankV55.loadBank(unit,'question-bank/grade-11/');
+          liveBank.questions=data.questions;liveBank.status='ready';liveBank.error='';
+          refreshUnit9Live();update();
+        }catch(error){
+          liveBank.status='error';liveBank.error=error instanceof Error?error.message:'Please retry shortly.';
+          refreshUnit9Live();
+        }
+      }));
+      update();
+    }
+    function renderPilotLaunch(p){
+      const liveBank=bankFor(p),pilotLink=$('pilotStartLink'),pilotInfo=$('pilotAvailability');
+      pilotLink.style.display='none';
+      if(!isPilotConfiguration(p)){
+        pilotInfo.textContent='Choose Units 1–9, MCQs and a supported count. Units 7–9 are Learn & Practise only; Class Test and full-board generation remain unavailable for these units.';
+        return;
+      }
+      const qs=new URLSearchParams({
+        count:p.questionCount,scope:p.scope,feedback:p.feedback,
+        arrangement:p.arrangement,selection:p.selection,unseen:p.preferUnseen?'true':'false',
+        timer:p.timeLimit==='none'?'0':p.timeLimit,shuffle:String(p.shuffle),
+        cognitive:p.cognitiveLevels.join(','),difficulty:p.difficulty,slo:p.slo
+      });
+      if(p.units.length===1)qs.set('unit',String(p.units[0]));
+      else qs.set('units',p.units.join(','));
+      pilotLink.href='practice-engine/index.html?'+qs.toString();
+      if(liveBank.status==='loading'){
+        pilotInfo.textContent='Checking every selected published unit bank before enabling the test…';
+        return;
+      }
+      if(liveBank.status!=='ready'){
+        pilotInfo.textContent='One or more selected banks could not be loaded: '+(liveBank.error||'Please retry.');
+        return;
+      }
+      const matched=matchedQuestions(p),plan=selectionPlan(p,liveBank,matched);
+      if(!plan.possible){
+        pilotInfo.textContent=plan.reason||'Insufficient questions from the selected units and filters.';
+        return;
+      }
+      pilotLink.style.display='inline-block';
+      pilotInfo.textContent='Ready: '+p.questionCount+' MCQs from '+p.units.map(n=>'Unit '+n).join(', ')+
+        (p.units.length>1?' · '+p.units.map(u=>'U'+u+': '+plan.unitCounts[String(u)]).join(' / '):'')+
+        '. Complete source scenario groups remain together in grouped modes.';
+    }
+
+    function setupUnits() {
+      const params=new URLSearchParams(location.search),raw=params.get('units');
+      const requestedUnit=params.get('unit')||'';
+      // V326: the user may deep-link directly to Unit8 provisional browser practice.
+      const selected=raw===null?[/^[1-9]$/.test(requestedUnit)?Number(requestedUnit):1]:
+        raw.split(',').map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=9);
+      const checked=new Set(selected);
+      $('units').innerHTML=unitNames.map((name,i)=>{
+        const n=i+1,live=n<=9,note=n===6?'Topics 6.1–6.7 ONLY · 560 public provisional MCQs · no linked scenario groups'
+          :n===7?'54 provisional MCQs (4 enrichment) · Learn & Practise only · ungraded'
+          :n===8?'60 provisional MCQs (24 original checks + 12 authored scenarios + 12 Set 3 guide checks + 12 Set 4 gas-law checks; 4 complete scenario sets) · Learn & Practise only · ungraded'
+          :n===9?'24 original Waves MCQs (16 standalone + 2 complete 4-question scenario sets) · Learn & Practise only · ungraded'
+          :live?'Available for MCQ tests'
+          :'Unit in preparation';
+        return '<label class="unit-option '+(live?'':'is-unavailable')+'"><input type="checkbox" name="unit" value="'+n+'" '+(live&&checked.has(n)?'checked':'')+' '+(live?'':'disabled')+'><span><span class="unit-n">Unit '+n+'</span> — '+name+'<small class="unit-status" data-unit-live-count="'+n+'">'+note+'</small></span></label>';
+      }).join('');
+    }
+    function getMode() { return document.querySelector('input[name="mode"]:checked').value; }
+    function selectedUnits() { return Array.from(document.querySelectorAll('input[name="unit"]:checked'), x => Number(x.value)).sort((a,b)=>a-b); }
+    function radioValues(selector) { return Array.from(document.querySelectorAll(selector), el => el.value); }
+    function setModeControls() {
+      const mode = getMode();
+      const full = mode === 'full';
+      const unit = mode === 'unit';
+      if ((full || unit) && mode !== lastMode) { $('scope').value='summative'; $('feedback').value='end'; }
+      if (full && mode !== lastMode) {
+        document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=true;});
+        $('type').value='mixed'; $('quantity').value='full'; $('timer').value='full';
+        $('difficulty').value='balanced'; $('slo').value='';
+        document.querySelectorAll('input[name="cognitive"]').forEach(el=>{el.checked=true;});
+      }
+      if ($('type').value!=='mcq')$('arrangement').value='random';
+      $('arrangement').disabled=full || $('type').value!=='mcq';
+      for (const id of ['scope','type','quantity','timer','difficulty','slo','selection']) $(id).disabled=full || (id==='scope' && unit);
+      $('preferUnseen').disabled=full || $('type').value!=='mcq';
+      $('feedback').disabled=full || unit;
+      document.querySelectorAll('input[name="cognitive"]').forEach(el=>el.disabled=full);
+      document.querySelectorAll('input[name="unit"]').forEach(el=>el.disabled=full||Number(el.value)>9);
+      $('allUnits').disabled=full; $('mixU7U8').disabled=full; $('clearUnits').disabled=full;
+      if (unit) $('scope').value='summative';
+      if (full) $('scope').value='summative';
+      if (!full && lastMode==='full') {
+        if ($('quantity').value==='full') $('quantity').value='20';
+        if ($('timer').value==='full') $('timer').value='none';
+        document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=el.value==='1';});
+      }
+      lastMode=mode;
+    }
+    function buildPlan() {
+      const mode=getMode(), full=mode==='full';
+      return {
+        schema:'physics-with-sir-najam-test-plan-v1',
+        grade:'XI', subject:'Physics', mode,
+        units: full?unitNames.map((_,i)=>i+1):selectedUnits(),
+        scope: (full || mode==='unit')?'summative':$('scope').value,
+        slo:full?'':$('slo').value.trim().toUpperCase(),
+        questionType:full?'mixed':$('type').value,
+        questionCount:full?'FBISE-full':$('quantity').value,
+        arrangement:(!full && $('type').value==='mcq')?$('arrangement').value:'random',
+        selection:full?'balanced':$('selection').value,
+        preferUnseen:!full && $('preferUnseen').checked,
+        difficulty:full?'balanced':$('difficulty').value,
+        timeLimit:full?'FBISE-sections':$('timer').value,
+        feedback:full?'end':$('feedback').value,
+        cognitiveLevels:full?['Knowledge','Understanding','Application']:radioValues('input[name="cognitive"]:checked'),
+        shuffle:$('shuffle').checked,
+        status:'interface-preview-no-question-bank'
+      };
+    }
+    function update() {
+      setModeControls();
+      const p=buildPlan(); currentPlan=p;
+      $('sum-mode').textContent=names.mode[p.mode];
+      $('sum-type').textContent=names.type[p.questionType];
+      $('sum-arrangement').textContent=names.arrangement[p.arrangement];
+      $('sum-selection').textContent=names.selection[p.selection];
+      $('sum-quantity').textContent=p.mode==='full'?'80 MCQs + 7 SRQs + 2 ERQs':p.questionCount;
+      $('sum-time').textContent=p.mode==='full'?'1h 40m objective + 1h 20m descriptive':p.timeLimit==='none'?'Untimed':p.timeLimit+' minutes';
+      $('sum-scope').textContent=names.scope[p.scope];
+      $('sum-slo').textContent=p.slo || 'Any eligible SLO';
+      $('sum-units').replaceChildren(...p.units.map(n=>{const tag=document.createElement('span');tag.className='pill';tag.textContent='Unit '+n;return tag;}));
+      $('board-note').textContent=p.mode==='full'?'Official supplied Grade XI model: 80 MCQs (56 straight + 24 stimulus/scenario), 7 × 4-mark SRQs, and 2 × 6-mark ERQs, totalling 80 theory marks. This blueprint is not a live scored exam.':p.mode==='unit'?'FBISE-style unit practice is not a certified, full board paper; Unit 7 is not released in this mode.':'Units 1–6 retain 2,250 public MCQs. Units 7–9 add 54 + 60 + 24 original provisional ungraded questions respectively (2,388 total); individual scientific and FBISE SLO/cognitive approval remains pending.';
+      const errors=[];
+      if (!p.units.length) errors.push('Select at least one textbook unit.');
+      if (!p.cognitiveLevels.length) errors.push('Select at least one cognitive level.');
+      if (p.slo && !/^P-11-[A-Z]-\d{2}(\s*,\s*P-11-[A-Z]-\d{2})*$/.test(p.slo)) errors.push('Enter an SLO code such as P-11-B-05 (or leave blank).');
+      const validation=$('validation');
+      validation.className=errors.length?'warning':'success';
+      validation.textContent=errors.length?errors.join(' '):'✓ Test settings are ready to review.';
+      renderAvailability(p);
+      renderPilotLaunch(p);
+      const quick=$('quickStartLink'),launch=$('pilotStartLink');
+      quick.href=launch.href;
+      quick.style.display=!errors.length&&launch.style.display!=='none'?'inline-block':'none';
+      return errors;
+    }
+    function initBuilder(){
+      setupUnits();
+      $('builderForm').addEventListener('change',()=>{update();$('plan-output').classList.remove('visible');});
+      $('slo').addEventListener('input',()=>{update();$('plan-output').classList.remove('visible');});
+      $('mixU7U8').addEventListener('click',()=>{
+         // Guaranteed ungraded two-unit study preset. Never enable Class Test,
+         // official per-item SLO certification, or school-scored result saving.
+         $('mode-practice').checked=true;lastMode='practice';
+         $('scope').value='all';$('type').value='mcq';$('quantity').value='20';
+         $('arrangement').value='grouped';$('selection').value='balanced';
+         $('difficulty').value='balanced';$('timer').value='none';$('slo').value='';
+         document.querySelectorAll('input[name="cognitive"]').forEach(el=>{el.checked=true;});
+         document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=el.value==='7'||el.value==='8';});
+         update();$('plan-output').classList.remove('visible');
+         $('availabilityPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+       });
+       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=9;});update();$('plan-output').classList.remove('visible');});
+      $('clearUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>el.checked=false);update();$('plan-output').classList.remove('visible');});
+      $('resetButton').addEventListener('click',()=>{
+        $('builderForm').reset();lastMode='practice';$('type').value='mcq';$('scope').value='all';$('quantity').value='20';$('timer').value='none';$('slo').value='';$('arrangement').value='random';$('selection').value='balanced';$('preferUnseen').checked=true;setupUnits();update();$('plan-output').classList.remove('visible');
+      });
+      $('builderForm').addEventListener('submit',(e)=>{
+        e.preventDefault();
+        const errors=update();
+        if(errors.length){$('validation').scrollIntoView({behavior:'smooth',block:'center'});return;}
+        const p=currentPlan;
+        const units=p.mode==='full'?'all Grade XI units':p.units.map(n=>'Unit '+n).join(', ');
+        $('plan-description').textContent=`${names.mode[p.mode]} • ${units} • ${p.mode==='full'?'Full 80-mark FBISE blueprint':p.questionCount+' '+names.type[p.questionType].toLowerCase()+' questions'} • ${names.arrangement[p.arrangement]} • ${names.scope[p.scope]} • feedback: ${names.feedback[p.feedback]}.`;
+        $('copy-status').textContent='';
+        renderPilotLaunch(p);
+        $('plan-output').classList.add('visible');$('summary').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      $('copy').addEventListener('click',async()=>{
+        const text=JSON.stringify(currentPlan,null,2);
+        try { if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);$('copy-status').textContent='Test plan copied.'; }
+        catch { $('copy-status').textContent='Clipboard not available in this embedded view. Use Save plan (.json) instead.'; }
+      });
+      $('download').addEventListener('click',()=>{
+        const data=JSON.stringify(currentPlan,null,2);
+        const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+        const a=document.createElement('a');a.href=url;a.download='physics-test-plan.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+      update();
+      loadLiveBanks();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initBuilder); else initBuilder();
+  </script>
+  <script src="shared/navigation.js?v=68" defer></script>
+</body>
+</html>

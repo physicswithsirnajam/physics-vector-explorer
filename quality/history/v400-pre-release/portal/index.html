@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e37">
+  <meta name="description" content="Physics with Sir Najam — your personalized Physics learning portal.">
+  <title>Learning Portal | Physics with Sir Najam</title>
+  <link rel="stylesheet" href="./styles.css?v=141">
+  <link rel="stylesheet" href="./workspace-tabs.css?v=68">
+  <link rel="stylesheet" href="../shared/navigation.css?v=69">
+</head>
+<body class="psn-portal-auth-gated">
+  <header class="topbar">
+    <a class="wordmark brand-with-logo" href="./" aria-label="Physics with Sir Najam portal home">
+      <img class="brand-logo" src="./assets/physics-with-sir-najam-official-logo.png" alt="Physics with Sir Najam official logo" width="62" height="62">
+      <span class="brand-name"><span class="wordmark-top">PHYSICS WITH</span><span class="wordmark-main">SIR NAJAM</span></span>
+    </a>
+    <div class="header-right">
+      <span class="stage-label">LEARNING PORTAL · V71 PILOT</span>
+      <a class="header-link" href="./simulations.html">Simulation Library <span aria-hidden="true">↗</span></a>
+      <!-- V141 account display is shown only after app.js verifies current Auth session. -->
+      <div id="psn-account-holder" class="psn-account-holder" hidden>
+        <details id="psn-account-popover" class="psn-account-popover">
+          <summary id="psn-account-trigger" class="psn-account-trigger" aria-label="Account options">
+            <span id="psn-account-avatar" class="psn-account-avatar" aria-hidden="true">?</span>
+            <span id="psn-account-name" class="psn-account-name">Account</span>
+            <span class="psn-account-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="psn-account-panel" aria-label="Signed-in account actions">
+            <span class="psn-account-eyebrow">Signed in as</span>
+            <span id="psn-account-email" class="psn-account-email"></span>
+            <a href="./#my-profile" class="psn-account-option">My Profile</a>
+            <a href="./#my-progress" class="psn-account-option">My Progress</a>
+            <button type="button" id="psn-account-signout" class="psn-account-option psn-account-signout">Sign Out</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="auth-screen" class="auth-layout">
+      <div class="welcome-panel">
+        <img class="official-banner" src="./assets/physics-with-sir-najam-official-banner.png" alt="Physics with Sir Najam official banner" width="2048" height="757">
+        <span class="eyebrow">LEARN · EXPLORE · PRACTISE</span>
+        <h1>Your Physics journey,<br><em>all in one place.</em></h1>
+        <p class="welcome-copy">A personal home for learning resources, interactive simulations, assessment practice and your saved progress across topics and learning outcomes.</p>
+        <div class="value-items">
+          <div><span class="value-number">01</span><span><strong>Learn at your pace</strong><small>Accessible to independent learners worldwide</small></span></div>
+          <div><span class="value-number">02</span><span><strong>Build understanding</strong><small>Concept explanations, simulations and practice</small></span></div>
+          <div><span class="value-number">03</span><span><strong>Improve with evidence</strong><small>Personal SLO-level tracking begins with your saved practice results</small></span></div>
+        </div>
+        <div class="public-demo"><span class="demo-dot"></span><p><strong>Just exploring?</strong> Start with our <a href="../student-guide.html">Grade XI student guide</a>, or visit the <a href="./legacy-hssc-resources.html">original notes and concept videos</a>. Current public learning resources and MCQ self-practice do not require login. Explore the <a href="./unit-06-learning-desk-v95a.html">Unit 6 Learning Desk preview</a> (full course still in development).</p></div>
+      </div>
+
+      <div class="auth-card">
+        <div id="setup-prompt" class="alert alert-warning" hidden role="status">Portal setup is incomplete. Configure <code>portal/firebase-config.js</code> using your Firebase Web App settings before trying to sign in.</div>
+        <div id="notice" class="alert" hidden role="status" aria-live="polite"></div>
+
+        <section id="panel-login" class="auth-panel">
+          <span class="card-eyebrow">WELCOME BACK</span>
+          <h2>Sign in to your portal</h2>
+          <p class="muted">Access your personal Physics learning space.</p>
+          <form id="login-form" class="form-stack">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            <div class="label-row"><label for="login-password">Password</label><button class="text-button" type="button" data-show="reset">Forgot password?</button></div>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+            <button class="btn btn-primary" type="submit">Sign In <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="or-divider"><span>or</span></div>
+          <button id="google-signin" class="btn btn-google" type="button"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+          <p class="bottom-prompt">New to Physics with Sir Najam? <button class="text-button" data-show="signup" type="button">Create an account</button></p>
+          <p class="privacy-inline-note">Signing in opens your personal learning workspace. Public simulations and practice files remain separately accessible while protected course delivery is being developed.</p>
+          <p class="privacy-inline-note">Before creating an account, read our <a href="./privacy.html" target="_blank" rel="noopener">pilot privacy information ↗</a>. This portal is still in controlled testing.</p>
+        </section>
+
+        <section id="panel-signup" class="auth-panel" hidden>
+          <span class="card-eyebrow">START LEARNING</span>
+          <h2>Create your free account</h2>
+          <p class="muted">Every new account starts as an independent student. Teachers are appointed separately by the administrator.</p>
+          <p class="privacy-inline-note">Review <a href="./privacy.html" target="_blank" rel="noopener">what information we store and how to request deletion ↗</a> before registering.</p>
+          <form id="signup-form" class="form-stack">
+            <label for="signup-name">Name</label>
+            <input id="signup-name" name="displayName" autocomplete="name" required maxlength="80" placeholder="Your preferred name">
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            <label for="signup-password">Password (at least 6 characters)</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Choose a password">
+            <label for="signup-confirm">Confirm password</label>
+            <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="Repeat your password">
+            <button class="btn btn-primary" type="submit">Create Student Account <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="bottom-prompt">Already registered? <button class="text-button" data-show="login" type="button">Sign in</button></p>
+          <p class="fine-print">Pilot environment. Public enrollment of minors and live academic records require appropriate privacy information and consent arrangements before launch.</p>
+        </section>
+
+        <section id="panel-reset" class="auth-panel" hidden>
+          <span class="card-eyebrow">ACCOUNT RECOVERY</span>
+          <h2>Reset your password</h2>
+          <p class="muted">Enter your email address to request a password-reset link.</p>
+          <form id="reset-form" class="form-stack">
+            <label for="reset-email">Email address</label>
+            <input id="reset-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            <button class="btn btn-primary" type="submit">Request Reset Link</button>
+          </form>
+          <p class="bottom-prompt"><button class="text-button" data-show="login" type="button">Back to sign in</button></p>
+        </section>
+
+        <section id="panel-verify" class="auth-panel" hidden>
+          <span class="card-eyebrow">ONE MORE STEP</span>
+          <h2>Verify your email</h2>
+          <p class="muted">We sent a verification link to <strong id="verify-email">your email address</strong>. Open that email, click its link, and then return here.</p>
+          <div class="form-stack">
+            <button class="btn btn-primary" id="check-verification" type="button">I've Verified My Email</button>
+            <button class="btn btn-secondary" id="resend-verification" type="button">Resend Verification Email</button>
+            <button class="text-button center" id="verify-signout" type="button">Use another account</button>
+          </div>
+        </section>
+
+        <section id="panel-error" class="auth-panel" hidden>
+          <span class="card-eyebrow">SETUP CHECK</span>
+          <h2>Can't open your dashboard yet</h2>
+          <p class="muted" id="data-error">The profile database needs attention.</p>
+          <div class="form-stack">
+            <button class="btn btn-primary" id="retry-profile" type="button">Try Again</button>
+            <button class="btn btn-secondary" id="error-signout" type="button">Sign Out</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="dashboard" hidden>
+      <div class="dashboard-topline"><span class="eyebrow">MY LEARNING SPACE</span><button id="signout" class="btn btn-secondary btn-small" type="button">Sign out</button></div>
+      <h1>Welcome, <span id="student-name">Student</span><span class="gold-period">.</span></h1>
+      <p class="dashboard-subtitle">Your enrolled grade determines your learning resources. Continue studying, practising and reviewing your progress below.</p>
+      <div class="account-strip"><span class="account-dot"></span><span>Signed in as <strong id="student-email"></strong></span><span class="account-pill">Independent learner</span></div>
+      <nav class="psn-workspace-tabs" id="psn-workspace-nav" aria-label="Student workspace sections">
+        <a class="psn-workspace-tab" data-workspace-tab="overview" href="#student-top" aria-current="page">⌂ <span>Overview</span></a>
+        <a class="psn-workspace-tab" data-workspace-tab="learn" href="#learning-hub">◉ <span>Learning Hub</span></a>
+        <a class="psn-workspace-tab" href="./simulations.html">◎ <span>Simulations</span></a>
+        <a class="psn-workspace-tab" data-workspace-tab="progress" href="#my-progress">▤ <span>My Progress</span></a>
+        <a class="psn-workspace-tab" data-workspace-tab="profile" href="#my-profile">♙ <span>My Profile</span></a>
+        <a class="psn-workspace-tab" data-workspace-tab="privacy" href="#privacy-centre">◇ <span>Privacy</span></a>
+      </nav>
+      <section class="enrollment-gate" id="enrollment-gate" aria-labelledby="enroll-heading" hidden>
+        <div class="enrollment-heading"><span class="eyebrow">ACADEMIC ENROLLMENT · FREE PILOT</span><h2 id="enroll-heading">Choose your Physics grade</h2><p>Enroll once to personalize your learning area. Your previous practice history stays with your account.</p></div>
+        <form id="enrollment-form" class="enrollment-form">
+          <label for="enrollment-grade">Grade / class</label>
+          <select id="enrollment-grade" required>
+            <option value="11">Grade XI — HSSC-I (available)</option>
+            <option value="9" disabled>Grade IX — coming later</option>
+            <option value="10" disabled>Grade X — coming later</option>
+            <option value="12" disabled>Grade XII — coming later</option>
+          </select>
+          <label for="enrollment-board">Board / curriculum</label>
+          <select id="enrollment-board" required>
+            <option value="fbise">FBISE — Federal Board (currently supported)</option>
+          </select>
+          <label for="enrollment-institution">School / college / institute (optional)</label>
+          <input id="enrollment-institution" type="text" maxlength="120" autocomplete="organization" placeholder="Optional — independent learners can leave this blank">
+          <div class="enrollment-note">Registration and current Grade XI practice access are <strong>free</strong>. No payment or code is needed. This does not enroll you in a teacher's class. Grade changes and promotions will use a separate administrator-controlled process.</div>
+          <button id="enrollment-submit" class="btn btn-primary" type="submit">Activate my Grade XI Learning Hub</button>
+          <p id="enrollment-status" class="enrollment-status" role="status" aria-live="polite">Checking academic enrollment…</p>
+        </form>
+      </section>
+      <div class="enrolled-learner-content" id="enrolled-learner-content" hidden>
+      <div class="enrollment-current"><span id="current-enrollment-label">Grade XI · FBISE</span> <small>Free independent learning · Grade changes require review</small></div>
+      <h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>
+      <div class="action-grid" data-workspace-panel="overview">
+        <a class="action-card" href="#learning-hub"><span class="action-symbol">◉</span><span class="action-kicker">LEARN & EXPLORE</span><strong>Open My Learning Hub</strong><span>Follow a simple path from concepts to simulations, practice and revision</span><span class="card-arrow">Explore Units 1–9 (Units 7–9 provisional, ungraded) ↓</span></a>
+        <a class="action-card" href="../build-your-physics-test.html"><span class="action-symbol">✦</span><span class="action-kicker">PRACTISE</span><strong>Build Your Physics Test</strong><span>Grade XI Units 1–9 · Unit 6 partial (560), Unit 7 (54), Unit 8 (60), and Unit 9 Waves (24 original provisional) · Select one or mix</span><span class="card-arrow">Create a test ↗</span></a>
+                <a class="action-card" href="./simulations.html"><span class="action-symbol">◎</span><span class="action-kicker">INTERACTIVE LABS</span><strong>Explore Physics Simulations</strong><span>Search 31 original interactive physics models by topic</span><span class="card-arrow">Open simulation library ↗</span></a>
+        <a class="action-card" href="#my-progress"><span class="action-symbol">▤</span><span class="action-kicker">MY PROGRESS</span><strong>Saved MCQ Practice</strong><span>See your results, revision priorities and PDF reports</span><span class="card-arrow">Review my progress ↓</span></a>
+      </div>
+      <p class="hub-explanation" data-workspace-panel="overview">First time using the portal? <a href="../student-guide.html"><strong>Open the Grade XI Student Start Guide</strong></a> to find all five Learning Desks and learn how to build a single-unit or combined-unit test. Public tests are ungraded self-practice; cloud saving currently supports individual Unit 1 or Unit 2 tests only.</p>
+      <section class="learning-hub" id="learning-hub" data-workspace-panel="learn" aria-labelledby="learning-hub-title" hidden>
+        <div class="hub-head">
+          <div><span class="eyebrow">YOUR PERSONAL LEARNING CENTRE</span><h2 id="learning-hub-title">My Physics Learning Hub</h2><p>Study concepts, explore original simulations, practise exam-style questions, and revisit your progress—all from one place.</p></div>
+          <a class="hub-back" href="#student-top">↑ Back to dashboard</a>
+        </div>
+        <div class="hub-grade-switch" id="hub-grade-switch" role="group" aria-label="Your enrolled grade">
+          <button class="hub-grade-button" type="button" data-hub-grade="11" aria-pressed="true">Grade XI · HSSC-I</button>
+          <span class="hub-planned-label">Other grades are coming later</span>
+        </div>
+        <div class="hub-availability" id="hub-availability" role="status">Loading the learning catalogue…</div>
+        <div id="hub-main">
+          <div class="hub-unit-chooser" aria-label="Choose your learning unit">
+            <label for="hub-unit-filter">Choose a Grade XI unit</label>
+            <select id="hub-unit-filter" aria-controls="hub-units hub-resources"><option value="all">Browse all units with study or practice resources</option></select>
+            <p id="hub-selection-status" role="status" aria-live="polite">Choose a unit to view its study and practice resources.</p>
+          </div>
+          <details class="hub-optional-guide">
+            <summary>Your four-step learning path — Study · Explore · Practise · Review</summary>
+          <div class="hub-steps" aria-label="Grade XI study and practice sequence">
+            <div class="hub-step"><span class="hub-step-number">01</span><div><strong>Study</strong><small>Understand the core ideas and formulas</small></div></div>
+            <div class="hub-step"><span class="hub-step-number">02</span><div><strong>Explore</strong><small>Investigate with interactive models</small></div></div>
+            <div class="hub-step"><span class="hub-step-number">03</span><div><strong>Practise</strong><small>Try MCQs and stimulus-based questions</small></div></div>
+            <div class="hub-step"><span class="hub-step-number">04</span><div><strong>Review</strong><small>Check worked feedback and unit scores; save eligible Unit 1/2 attempts or print a report</small></div></div>
+          </div>
+          </details>
+          <div class="hub-section-heading"><h3>My Grade XI course map</h3><span class="hub-live-label">Live course catalogue · Unit 9 Waves now available</span></div>
+          <p class="hub-explanation">Choose a unit above for focused resources, or browse available units below. The provisional Unit 6 practice preview remains available, while the full course and graded assessments are pending.</p>
+          <div class="hub-readiness" aria-label="Grade XI course availability">
+            <div class="hub-readiness-stat"><strong id="hub-total-units">14</strong><span>Course units mapped</span></div>
+            <div class="hub-readiness-stat"><strong id="hub-linked-units">6</strong><span>Units with study or practice resources</span></div>
+            <div class="hub-readiness-stat"><strong id="hub-awaiting-units">8</strong><span>Units without linked resources</span></div>
+          </div>
+          <div id="hub-units" class="hub-units" aria-live="polite"></div>
+          <details class="hub-unit6-topics" id="hub-unit6-topic-shortcuts">
+            <summary>Unit 6 topic previews <span>Seven topics · 80 MCQs each · public provisional self-practice</span></summary>
+            <div class="hub-unit6-topic-contents">
+          <section aria-label="Unit 6 early practice" class="hub-focus" style="margin-top:1rem">
+            <strong>UNIT 6 · V95-A INTEGRATED LEARNING DESK PREVIEW</strong>
+            <p><strong>NEW — One pathway for all seven topics.</strong> Explore brief concept orientations, five existing simulations, all seven 80-question topic previews and revealable revision checks in a single <em>Read → Simulate → Practice → Revise</em> desk. It is public, provisional and not yet a completed, teacher-approved course or official graded assessment.</p>
+            <a class="btn btn-primary btn-small" href="./unit-06-learning-desk-v95a.html">Open Unit 6 Learning Desk preview ↗</a>
+            <strong>UNIT 6 · EARLY TOPIC PREVIEW · PUBLIC SELF-PRACTICE</strong>
+            <p>Try the original <strong>Topic 6.1: Upthrust and Archimedes’ Principle</strong> MCQs: 80 original questions selectable in the standalone preview and central Test Builder, including the previously held figure question now accompanied by an original diagram. Real-life situations are independent questions, not common-stimulus groups. The full Unit 6 remains planned; these provisional answers are not official FBISE examination keys.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-61-preview.html">Open Unit 6 Topic 6.1 MCQ preview ↗</a> <a class="btn btn-secondary btn-small" href="../build-your-physics-test.html?unit=6">Build a Unit 6 mixed-topic MCQ test ↗</a>
+            <p><strong>NEW — Topic 6.2: Viscous Drag and Terminal Velocity.</strong> All 80 original source questions are archived; all 80 are available in a separate public self-practice preview, including three source-verified diagram questions. Topic 6.2 is also included in the central Unit 6 Test Builder, which now covers Topics 6.1–6.7 (560 combined). Unit 6 as a whole remains planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-62-preview.html">Open Unit 6 Topic 6.2 MCQ preview ↗</a> <a class="btn btn-secondary btn-small" href="../build-your-physics-test.html?unit=6">Build a Unit 6 seven-topic test ↗</a>
+            <p><strong>NEW — Topic 6.3: Fluid Flow.</strong> All 80 original MCQs and their answers are retained in the separate source archive; all 80 are selectable in this provisional self-practice page. Questions 24 and 80 include an original Figure 6.6 educational diagram. The original 20 real-life questions are standalone, not common-stimulus groups. Topic 6.3 is also now in the central Test Builder alongside Topics 6.1–6.7 (560 combined). The whole Unit 6 still remains planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-63-preview.html">Open Unit 6 Topic 6.3 Fluid Flow MCQ preview ↗</a> <a class="btn btn-secondary btn-small" href="../build-your-physics-test.html?unit=6">Build a Unit 6 seven-topic MCQ test ↗</a>
+            <p><strong>NEW — Topic 6.4: Equation of Continuity.</strong> All 80 source MCQs are now available in standalone and central Test Builder practice, including 20 standalone real-life questions. Per-question FBISE SLO mapping remains unverified; the central total is 2,250. Full Unit 6 remains planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-64-preview.html">Open Topic 6.4 Equation of Continuity preview ↗</a> <a class="btn btn-secondary btn-small" href="../continuity-fluid-flow.html">Explore continuity simulation ↗</a>
+            <p><strong>NEW — Topic 6.5: Bernoulli’s Equation.</strong> The 80 original MCQs are available in both standalone and central Test Builder provisional practice, with fundamentals, reasoning, 20 numericals and 20 independent scenario-style questions. P-11-B-40 is summative at topic level; P-11-B-39 is formative. Individual item tags are not board-certified. The central Test Builder now includes Topic 6.5 (2,250 public MCQs). Full Unit 6 remains planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-65-preview.html">Open Topic 6.5 Bernoulli’s Equation MCQ preview ↗</a>
+            <p><strong>NEW — Topic 6.6: Applications of Bernoulli’s Equation.</strong> Practise all 80 original source MCQs, including 20 numerical and 20 independent real-life questions, in both standalone and central Test Builder public self-practice. Source topic SLOs P-11-B-44 and P-11-B-40 are summative; P-11-B-39 is formative context. Per-question SLO and cognitive tags are unverified. The central Test Builder now includes Topic 6.6, bringing the total to 2,250; full Unit 6 is still planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-66-preview.html">Open Topic 6.6 Bernoulli Applications MCQ preview ↗</a>
+            <p><strong>NEW — Topic 6.7: Superfluidity.</strong> Practise 80 original MCQs in both a standalone preview and the central Test Builder: zero viscosity, helium phase temperatures, persistent quantum vortices, 20 figure/temperature interpretation questions and 20 independent real-life situations. Topic SLO P-11-B-43 is summative at Understanding level; individual MCQ certification is not yet verified. The central Test Builder now includes Topic 6.7, with 2,250 MCQs overall (560 from partial Unit 6 Topics 6.1–6.7); full Unit 6 is still planned.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-topic-67-preview.html">Open Topic 6.7 Superfluidity MCQ preview ↗</a>
+            <p><strong>NEW — Unit 6 Figure Study V90.</strong> Explore four original explanatory schematics for NBF Figures 6.2, 6.3, 6.5(c) and 6.6, each linked to the six now-verified figure-referencing source MCQs. The figures are independent teaching redraws rather than textbook reproductions. All six questions are now included in public provisional practice with original educational diagrams. Unit 6 remains at 560 selectable MCQs (560 archived), and Grade XI at 2,250.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-figure-study-v90.html">Open Unit 6 Figure Study &amp; Verification ↗</a>
+            <p><strong>V92 — Private Local Figure Comparison &amp; Verification Desk.</strong> Compare your own locally selected photos of printed NBF Figures 6.2, 6.3, 6.5(c) and 6.6 with the original V90 teaching schematics beside the six formerly held MCQs, their answer options and original explanations. Photos and evidence remain on your device unless you choose to copy the text review record; no image is uploaded, and the worksheet cannot unlock questions; the published Test Builder remains 560 Unit 6 / 2,250 Grade XI MCQs.</p>
+            <a class="btn btn-secondary btn-small" href="./unit-06-figure-verification-v91.html">Open Unit 6 Local Figure Comparison Desk ↗</a>
+          </section>
+            </div>
+          </details>
+          <details class="hub-upcoming-list"><summary>View upcoming Grade XI units <span id="hub-upcoming-count">(8)</span></summary><div id="hub-planned-units" class="hub-planned-units"></div></details>
+          <div class="hub-section-heading"><h3>Learning resources & activities</h3><button id="hub-browse-all" class="btn btn-secondary btn-small" type="button" aria-expanded="false" aria-controls="hub-resources">Show all learning resources</button></div>
+          <div class="hub-resource-controls">
+            <label class="hub-filter-label" for="hub-resource-filter">Filter resources</label>
+            <select id="hub-resource-filter" aria-controls="hub-resources">
+              <option value="all">All resources</option>
+              <option value="STUDY">Study</option>
+              <option value="EXPLORE">Explore</option>
+              <option value="SIMULATIONS">Simulations</option>
+              <option value="PRACTISE">Practise</option>
+              <option value="REVISION">Revision</option>
+              <option value="EXAM PREPARATION">Exam preparation</option>
+              <option value="REVIEW">My progress</option>
+              <option value="REGISTERED LEARNERS">Protected lessons</option>
+            </select>
+            <label class="hub-filter-label" for="hub-resource-search">Search</label>
+            <input id="hub-resource-search" type="search" placeholder="Search resources or topics" autocomplete="off" aria-controls="hub-resources">
+          </div>
+          <p id="hub-resource-feedback" class="hub-explanation" role="status" aria-live="polite">Choose a unit above, or search resources across the six available units.</p>
+          <div id="hub-resources" class="hub-resources"></div>
+          <p class="hub-access-legend"><strong>Access labels:</strong> <span>Public link</span> can be opened without login · <span>Enrolled learner</span> is checked by Firestore · <span>My private progress</span> is visible only to its account owner. Public links are not paywalled.</p>
+          <div class="hub-focus" aria-labelledby="hub-focus-heading">
+            <div class="hub-focus-copy"><span class="eyebrow">PERSONALIZED NEXT STEP</span><h3 id="hub-focus-heading">What should I practise next?</h3><p id="hub-focus-message">When you save your first MCQ practice attempt, we can suggest an SLO for further practice.</p><small id="hub-focus-evidence">Practice suggestions are provisional and are based only on the attempts currently loaded.</small></div>
+            <a id="hub-focus-link" class="btn btn-primary btn-small" href="../build-your-physics-test.html">Build a Grade XI practice test ↗</a>
+          </div>
+          <h3 class="hub-small-title">Practise a specific Unit 1 or Unit 2 learning outcome</h3>
+          <p class="hub-explanation">Choose a Unit 1 or Unit 2 topic to start a short 4-MCQ self-practice session. Both question banks are public provisional self-practice materials; their per-item tags remain reviewable.</p>
+          <div id="hub-slo-links" class="hub-slo-links"></div>
+          <p class="hub-public-note"><strong>Access note:</strong> This learning hub appears inside your signed-in dashboard, but some linked simulations and assessment pages are currently hosted publicly on Google Sites or GitHub Pages. They are <em>not yet restricted</em> by portal login. Protected content migration is planned before a wider launch.</p>
+        </div>
+        <div id="hub-upcoming" class="hub-upcoming" hidden><h3>Grade IX resources are planned</h3><p>We're preparing an organized Grade IX library. No Grade IX practice bank is connected to this portal yet, so there is no active Grade IX test link here.</p><a class="btn btn-secondary btn-small" href="#learning-hub" id="hub-back-to-xi">Explore available Grade XI resources</a></div>
+      </section>
+      </div><!-- end enrolled-learner-content -->
+      <section class="psn-profile-section" id="my-profile" data-workspace-panel="profile" aria-labelledby="my-profile-title" hidden>
+        <div class="psn-profile-heading"><span class="eyebrow">YOUR PRIVATE LEARNING ACCOUNT</span>
+          <h2 id="my-profile-title">My Profile</h2>
+          <p>Review your existing account information. No additional personal information is collected here.</p>
+        </div>
+        <dl class="psn-profile-grid">
+          <div><dt>Display name</dt><dd id="profile-display-name">—</dd></div>
+          <div><dt>Signed-in email</dt><dd id="profile-email">—</dd></div>
+          <div><dt>Email verification</dt><dd id="profile-verification">—</dd></div>
+          <div><dt>Current learning enrollment</dt><dd id="profile-enrollment">Checking enrollment…</dd></div>
+          <div><dt>Account access</dt><dd>Independent learner · pilot</dd></div>
+          <div><dt>Saved results</dt><dd>Only eligible Unit 1 and Unit 2 practice attempts you explicitly saved</dd></div>
+        </dl>
+        <div class="psn-profile-actions">
+          <a class="btn btn-secondary btn-small" href="#my-progress">My saved practice</a>
+          <a class="btn btn-secondary btn-small" href="#privacy-centre">Privacy &amp; data controls</a>
+          <a class="btn btn-secondary btn-small" href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy information ↗</a>
+        </div>
+        <p class="psn-profile-help">Your verified account controls access. The website's public simulations and source-based self-practice remain accessible without signing in. This is a read-only profile view; account edits and teacher/class accounts are not enabled.</p>
+      </section>
+      <section class="progress-section" id="my-progress" data-workspace-panel="progress" aria-labelledby="progress-heading" hidden>
+        <div class="progress-section-head"><div><span class="eyebrow">YOUR PRIVATE RECORDS</span><h2 id="progress-heading">My Physics Progress</h2><p>Only practice attempts you explicitly save are recorded. Each test is linked to your current account.</p></div><button id="reload-progress" class="btn btn-secondary btn-small" type="button">Refresh my progress</button></div>
+        <div id="progress-status" class="progress-status" role="status" aria-live="polite">Loading your saved practice history…</div>
+        <div id="progress-content" hidden>
+          <div class="progress-stats"><div class="progress-stat"><strong id="progress-attempts">0</strong><span>Saved attempts in view</span></div><div class="progress-stat"><strong id="progress-questions">0</strong><span>Questions presented</span></div><div class="progress-stat"><strong id="progress-answered">0</strong><span>Questions answered</span></div><div class="progress-stat"><strong id="progress-accuracy">—</strong><span>Accuracy on answered questions</span></div><div class="progress-stat"><strong id="progress-unique">0</strong><span>Different MCQs seen</span></div></div>
+          <p class="progress-caption" id="progress-window">Your analytics include the records loaded so far; older attempts can be retrieved in further pages.</p>
+          <div class="analytics-split">
+            <section class="analytics-panel" aria-labelledby="trend-heading"><h3 id="trend-heading">Your recent accuracy trend</h3><p class="progress-caption">Up to 10 latest saved attempts, ordered from earlier to later. Each bar shows correct answers divided by questions answered in that test. Tests may cover different SLOs and are not directly comparable.</p><div id="accuracy-trend" class="accuracy-trend"></div></section>
+            <section class="analytics-panel" aria-labelledby="revision-heading"><h3 id="revision-heading">Your next revision steps</h3><p class="progress-caption">Suggestions consider accuracy, number of distinct questions and number of saved attempts. They're provisional, not a formal mastery diagnosis.</p><div id="revision-priorities" class="revision-priorities"></div></section>
+          </div>
+          <h3>Learning-outcome performance</h3><p class="progress-caption">SLO accuracy uses answered questions from your saved practice records. A weak-area suggestion requires at least 5 answered questions, 3 distinct MCQs and 2 saved attempts for an SLO; these indicators are provisional because the source question bank remains under academic review.</p>
+          <div class="slo-progress-list" id="progress-slos"></div>
+          <h3>My saved attempts</h3><p class="progress-caption">The most recent 50 attempts are listed below; the SLO statistics use every record you have loaded, including older pages.</p>
+          <div id="progress-attempt-list" class="attempt-list"></div>
+          <section class="pdf-report-action" aria-labelledby="pdf-report-heading">
+            <div class="pdf-report-heading"><div><span class="eyebrow">SIMPLE STUDENT REPORT</span><h3 id="pdf-report-heading">My Physics Progress Report</h3><p>Officially branded, easy to read, and printable. Save a PDF copy using your browser.</p></div><span class="pdf-report-icon" aria-hidden="true">PDF</span></div>
+            <button id="download-practice-pdf" class="btn btn-primary pdf-report-button" type="button" disabled>Save My Progress Report as PDF</button>
+            <p class="progress-caption">A report opens in a new tab. Select <strong>Save as PDF</strong> in your browser's print dialog. Data stays in your browser.</p>
+            <p id="pdf-report-status" class="progress-caption" role="status" aria-live="polite" hidden></p>
+          </section>
+          <div class="archive-toolbar" aria-label="Practice history actions">
+            <button id="load-older-progress" class="btn btn-secondary btn-small" type="button" hidden>Load 25 older attempts</button>
+            <details class="advanced-export" id="advanced-export"><summary>Advanced export options (CSV / JSON)</summary>
+              <div class="advanced-export-actions">
+                <button id="download-practice-csv" class="btn btn-secondary btn-small" type="button" disabled>Download CSV for Excel</button>
+                <button id="download-practice-json" class="btn btn-secondary btn-small" type="button" disabled>Download detailed JSON archive</button>
+              </div>
+            </details>
+          </div>
+          <p class="progress-caption" id="archive-completeness">Loading archive information…</p>
+          <section class="privacy-explainer" aria-labelledby="privacy-heading">
+            <h3 id="privacy-heading">Your records &amp; privacy</h3>
+            <p>Only results you deliberately save are stored. Your personal attempts are accessible to your signed-in account, not automatically to teachers or other learners. Your downloads contain answers and may reveal your study habits—keep them private.</p>
+            <p><strong>Important:</strong> PDF and advanced exports include <em>only the records loaded on this screen</em>, not a guaranteed full-account archive until all older pages have been loaded. Deleting a Firebase login would not automatically remove its Firestore practice records; a verified deletion workflow is still planned, and is not offered by this pilot.</p>
+            <p>Accuracy and SLO recommendations are provisional, based on browser-graded self-practice and unverified curriculum metadata—not official examination grades.</p>
+          </section>
+        </div>
+      </section>
+      <section class="privacy-centre" id="privacy-centre" data-workspace-panel="privacy" aria-labelledby="privacy-centre-title" hidden>
+        <div class="privacy-centre-head">
+          <div><span class="eyebrow">ACCOUNT &amp; DATA CONTROL</span><h2 id="privacy-centre-title">My Privacy &amp; Account Data</h2></div>
+          <a href="./privacy.html" target="_blank" rel="noopener" class="btn btn-secondary btn-small">Read privacy information ↗</a>
+        </div>
+        <p>Your profile, current Grade XI academic enrollment, and saved self-practice attempts are stored under your Firebase account. The PDF and archive exports above include <strong>only currently loaded attempts</strong>; use “Load 25 older attempts” until the archive says complete before making a full copy.</p>
+        <div class="privacy-options">
+          <div class="privacy-option"><h3>Keep a copy</h3><p>Return to <a href="#my-progress">My Physics Progress</a> to download the PDF report, or open Advanced export options for your detailed JSON records.</p></div>
+          <div class="privacy-option"><h3>Request account &amp; record deletion</h3><p>Submit a private request for administrator review. <strong>This does not delete your account immediately.</strong> We'll only mark the request as submitted; a verified administrator must process the associated Authentication and Firestore records.</p>
+            <button id="request-account-deletion" class="btn btn-secondary btn-small" type="button">Request deletion review</button>
+            <p id="deletion-request-status" class="privacy-request-status" role="status" aria-live="polite">Checking for a previous request…</p>
+          </div>
+        </div>
+        <p class="privacy-disclaimer"><strong>Controlled pilot:</strong> Don't send passwords or private keys in a deletion request. A request can be recorded here, but complete deletion and retention procedures are not yet automated or independently audited. We will not claim deletion until all applicable records have actually been removed.</p>
+      </section>
+      <div class="student-footer-actions"><button id="refresh-access" class="btn btn-secondary btn-small" type="button">Refresh account permissions</button></div>
+      <div class="pilot-note" data-workspace-panel="privacy" hidden><strong>About this pilot:</strong> Signing in is functional, and your own basic profile is stored privately. Practice results are saved <strong>only when you explicitly choose to save</strong> an eligible individual Unit 1 or Unit 2 test. All other current tests have a printable local report, but do not save to your private progress. Public learning resources remain publicly hosted until their access design is reviewed. Teacher accounts and class assignments are not enabled.</div>
+    </section>
+
+    <section id="admin-screen" class="dashboard admin-dashboard" hidden>
+      <div class="dashboard-topline"><span class="eyebrow">SECURE ADMINISTRATOR AREA · PORTAL V70</span><button id="admin-signout" class="btn btn-secondary btn-small" type="button">Sign out</button></div>
+      <div class="admin-hero">
+        <div>
+          <div class="admin-kicker"><span aria-hidden="true">◆</span> Verified account permissions</div>
+          <h1>Administrator Console<span class="gold-period">.</span></h1>
+          <p class="dashboard-subtitle">A private, read-only overview for the sole authorized administrator. Student registration stays independent and unrestricted by classes.</p>
+        </div>
+        <img class="admin-hero-logo" src="./assets/physics-with-sir-najam-official-logo.png" width="1254" height="1254" alt="Official Physics with Sir Najam logo">
+      </div>
+      <div class="account-strip"><span class="account-dot"></span><span>Signed in as <strong id="admin-email"></strong></span><span class="account-pill admin-pill">Firebase admin claim verified</span></div>
+      <div id="admin-notice" class="alert" hidden role="status" aria-live="polite"></div>
+      <nav class="admin-section-tabs" aria-label="Administrator workspace">
+        <a href="#admin-learner-section">Learner directory <small>Read-only</small></a>
+        <a href="#admin-privacy-section">Privacy requests <small>Read-only</small></a>
+        <a href="#admin-future-work">Access &amp; roles <small>Planned</small></a>
+      </nav>
+      <div class="admin-cards">
+        <div class="admin-stat"><span class="admin-stat-label">ACCESS ROLE</span><strong>Administrator</strong><span>Based on your freshly verified Firebase ID token</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">CURRENT ACCESS</span><strong>Read-only</strong><span>Profiles can be viewed; users and privileges cannot be modified here</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">REGISTERED PROFILES</span><strong id="admin-loaded">Not loaded</strong><span>Latest profiles only; not the total number of users</span></div>
+      </div>
+      <div class="admin-toolbar" id="admin-learner-section"><div><h2>Recent learner profiles</h2><p>Up to 25 latest saved profiles. This list does not include students who registered but have not created a verified profile.</p></div><button id="admin-load-profiles" class="btn btn-primary btn-small" type="button">Load recent profiles</button></div>
+      <div class="directory-panel"><div id="admin-directory-empty" class="admin-empty">Click “Load recent profiles” to request an administrator-authorized view.</div><div id="admin-directory" hidden></div></div>
+      <section class="admin-privacy" id="admin-privacy-section" aria-labelledby="admin-privacy-heading">
+        <div class="admin-toolbar"><div><h2 id="admin-privacy-heading">Account deletion requests</h2><p>Read-only queue of up to 25 recent requests. Reviewing a request does not delete anything; processing requires a separate trusted administrator procedure and identity verification.</p></div><button id="admin-load-deletion-requests" class="btn btn-secondary btn-small" type="button">Load requests</button></div>
+        <div id="admin-deletion-status" class="privacy-request-status" role="status" aria-live="polite">No requests loaded.</div>
+        <div id="admin-deletion-list" class="deletion-request-list" hidden></div>
+      </section>
+      <h2 class="section-title" id="admin-future-work">Access, scholarships &amp; institutions roadmap</h2>
+      <p class="admin-roadmap-explainer">The controls below are <strong>planning previews, not active permissions</strong>. Real approvals, role assignments, payments, and account changes must be enforced by a trusted backend and fully tested security rules.</p>
+      <div class="admin-feature-grid">
+        <div class="admin-feature"><strong>Enrollment applications</strong><span>Review course requests, approve or decline them, and safely migrate existing free-pilot students.</span><em>Backend required</em></div>
+        <div class="admin-feature"><strong>Scholarships &amp; complimentary seats</strong><span>Grant named learners course-specific access with a documented reason, start/end date and revocation audit.</span><em>Backend required</em></div>
+        <div class="admin-feature"><strong>Teacher roles &amp; assignments</strong><span>Approve instructors for specific classes or courses, without exposing unrelated student profiles, personal practice or billing.</span><em>Backend required</em></div>
+        <div class="admin-feature"><strong>Institutional accounts</strong><span>Manage institution plans, sponsored seats, teacher assignments and class rosters using restricted scopes.</span><em>Backend required</em></div>
+        <div class="admin-feature"><strong>Plans &amp; subscriptions</strong><span>Define transparent plan prices, seats, validity, renewal and payment status; verified server-side settlement is required before activation.</span><em>Backend required</em></div>
+        <div class="admin-feature"><strong>Security &amp; audit history</strong><span>Record which administrator granted, changed, revoked or expired access; add tightly permissioned exports and issue review.</span><em>Backend required</em></div>
+      </div>
+      <div class="admin-bottom-actions"><button id="admin-open-learning" class="btn btn-secondary" type="button">Open my learner dashboard</button><button id="admin-refresh-role" class="btn btn-secondary" type="button">Refresh role permissions</button></div>
+      <div class="pilot-note"><strong>V2 security scope:</strong> Only an authenticated, verified account carrying the trusted <code>admin: true</code> claim can list basic profiles. A student cannot gain this right by modifying the browser or a Firestore document. No teacher, class, payment, or membership management writes have been enabled. Self-practice attempts are private to their learner account; administrators do not receive blanket access to independent learners’ attempt history. Existing learning resources are still public until separately migrated.</div>
+    </section>
+  </main>
+  <footer><span>© Physics with Sir Najam</span><span>Learn to understand. Practise to improve.</span><span>Portal V71 pilot · Student privacy centre · <a href="./release-check-v338.html">Check portal resource version</a></span></footer>
+  <script src="./workspace-tabs.js?v=68" defer></script>
+  <script type="module" src="./app.js?v=74"></script>
+  <script src="../shared/navigation.js?v=69" defer></script>
+</body>
+</html>
