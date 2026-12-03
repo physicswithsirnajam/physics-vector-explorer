@@ -1,0 +1,39 @@
+name: V392 Unit 9 Teacher Batch Review Preparation
+on:
+  pull_request:
+    paths:
+      - "scripts/grade11_unit09_v392_teacher_batch.cjs"
+      - "quality/governance/UNIT9_TEACHER_REVIEW_WORKFLOW.md"
+      - ".github/workflows/validate-grade11-v392-unit9-teacher-delegation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/grade11_unit09_v392_teacher_batch.cjs"
+      - "quality/governance/UNIT9_TEACHER_REVIEW_WORKFLOW.md"
+      - ".github/workflows/validate-grade11-v392-unit9-teacher-delegation.yml"
+  workflow_dispatch:
+jobs:
+  generate-unsigned-batch:
+    name: Verify Unit9 review holds and build unsigned 16-item packet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check V390 scientific proposals and no unauthorized student activation
+        run: node scripts/audit_grade11_v390_unit9_science_review_proposals.cjs
+      - name: Test V392 packet, source fingerprints, tamper and release constraints
+        run: node scripts/grade11_unit09_v392_teacher_batch.cjs test
+      - name: Build reviewer packet outside public repository workspace
+        run: node scripts/grade11_unit09_v392_teacher_batch.cjs generate --out "$RUNNER_TEMP/v392-unit9-batch"
+      - name: Publish blank external-review packet only (no personal teacher evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: V392-Unit9-Waves-16-Teacher-Review-Batch
+          path: ${{ runner.temp }}/v392-unit9-batch/
+          if-no-files-found: error
+          retention-days: 30
