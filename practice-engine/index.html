@@ -23,25 +23,12 @@
 .source-axis-reference{display:block;margin:14px auto 5px;max-width:680px}.source-axis-reference img{display:block;width:100%;height:auto;border:1px solid #d5dfeb;border-radius:12px;background:#f6f8fc}.source-axis-caption{font-size:12px;line-height:1.5;color:#44546d;margin-top:7px;text-align:center}@media(max-width:460px){.source-axis-reference{margin:12px -5px 4px}.source-axis-caption{font-size:11px}}
 .unit6-source-figure{margin:12px 0 18px;border:1px solid #dbe5ee;border-radius:9px;padding:10px;background:#f6faff}.unit6-source-figure img{display:block;width:100%;max-height:330px;object-fit:contain}.unit6-source-figure figcaption{font-size:12px;color:#4b6178;margin-top:6px}
 
-/* V403 mobile reflow: keep long expressions and source IDs readable without
-   page-wide horizontal scrolling. Exceptionally wide MathML may scroll within
-   its own text region; no document-level clipping or hidden answer content. */
-@media(max-width:590px){
- .wrap,.top-inner,.panel,.review-item,.option-txt,.brand,.brand>div,.stat,.slo-chip{min-width:0}
- .wrap,.top-inner{overflow-wrap:anywhere}
- .brand .logo{flex-shrink:0}
- .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .actions>*{min-width:0;max-width:100%}
- .actions button{white-space:normal;overflow-wrap:anywhere}
- .mcq-report select,.mcq-report textarea{min-width:0;max-width:100%}
- .review-item>strong{display:block}
- .qstem,.option-txt,.hint,.feedback,.review-item>strong,.review-item>p{max-width:100%;overflow-wrap:anywhere;overflow-x:auto}
-}
 </style>
   <link rel="stylesheet" href="../shared/navigation.css?v=58">
 <link rel="stylesheet" href="../shared/print-watermark-v70.css?v=71">
+<link rel="stylesheet" href="../shared/practice-waves-reflow-v403.css?v=403b">
 </head>
-<body>
+<body class="psn-practice-reflow">
 <div class="psn-print-watermark" aria-hidden="true"><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span></div>
 <header class="top"><div class="top-inner"><div class="brand"><img class="logo" src="../portal/assets/physics-with-sir-najam-official-logo.png" alt="Physics with Sir Najam official logo"><div><strong>Physics with Sir Najam</strong><small>Interactive Physics Practice &amp; Assessment</small></div></div><a href="../build-your-physics-test.html">← Back to Test Builder</a> <a href="../portal/" style="margin-left:12px">My Dashboard ↗</a></div></header>
 <main class="wrap">
