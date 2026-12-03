@@ -33,7 +33,7 @@ async function approvedExtra(basePath,starter){
  need(d.testOnly===a.testOnly&&d.status==='public-provisional-original-ungraded-addition'&&d.originalGuidebookSourceSlotsHeld===202&&d.originalTextbookExerciseMcqsHeld===11&&d.officialPerItemSummativeSloCertified===false&&d.qualifiedIndependentHumanTeacherSignedOff===false&&d.schoolScoredEligible===false&&d.studentScoreCloudSave===false&&d.secureExam===false,'additive academic or security gate');
  const ids=new Set(starter.map(q=>q.id)),stems=new Set(starter.map(q=>q.stem.toLowerCase())),groups=new Map();
  for(let i=0;i<d.questions.length;i++){
-  const q=d.questions[i];need(q.id===a.ids[i]&&!ids.has(q.id)&&q.grade===11&&q.unit===9&&q.type==='single_choice'&&q.active===true&&q.publicSelfPractice===true,'unauthorized or duplicate additional identity');
+  const q=d.questions[i];need(q.id===a.ids[i]&&!ids.has(q.id)&&q.grade===11&&q.unit===9&&q.type==='single_choice'&&q.active===true&&q.publicSelfPractice===true&&q.studentPublishApproved===!a.testOnly&&q.teacherReviewDecision==='PENDING','unauthorized or duplicate additional identity');
   need(typeof q.stem==='string'&&q.stem.trim()&&!stems.has(q.stem.toLowerCase()),'duplicate or missing stem');ids.add(q.id);stems.add(q.stem.toLowerCase());
   need(q.options?.length===4&&q.options.map(o=>o.id).join('')==='ABCD'&&new Set(q.options.map(o=>o.text)).size===4&&q.options.every(o=>typeof o.text==='string'&&o.text.trim()),'invalid additional options');
   need(q.fourOptionScientificRationales?.length===4&&q.fourOptionScientificRationales.every((o,j)=>o.optionId==='ABCD'[j]&&typeof o.rationale==='string'&&o.rationale.trim()&&o.provisionalCorrect===('ABCD'[j]===q.correctOptionId))&&/^[ABCD]$/.test(q.correctOptionId)&&q.explanation===q.fourOptionScientificRationales['ABCD'.indexOf(q.correctOptionId)].rationale,'additional answer/rationale mismatch');
@@ -101,7 +101,7 @@ async function loadBank(unit,basePath){
    'scenario split or inconsistent shared situation '+id);
  }
  const extra=await approvedExtra(basePath,d.questions);
- return {bankId:d.bankId,bankVersion:d.bankVersion,unit:9,grade:11,title:names[9],
+ return {bankId:d.bankId,bankVersion:approvedAddition?d.bankVersion+'+v401-authorized-original-addition':d.bankVersion,unit:9,grade:11,title:names[9],
   questions:d.questions.concat(extra),publicSelfPractice:true,
   schoolScoredEligible:false,studentScoreCloudSave:false,secureExam:false,
   officialPerItemSloCertified:false,independentHumanTeacherCertified:false,

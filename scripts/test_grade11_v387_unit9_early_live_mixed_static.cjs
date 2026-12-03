@@ -100,11 +100,11 @@ assert.equal(sourceAudit.summary.approvedPublisherKeys,0);
 assert.equal(sourceAudit.summary.unit9NewPublicStudentMcqs,0); // immutable V386 history
 assert.equal(manifest.totalPublicBrowserPracticeMcqCount,2364); // archived V386 1–8 baseline
 assert.equal(manifest.archivedV386Units1To8PracticeCount,2364);
-assert.equal(manifest.currentLiveBrowserPracticeMcqCount,2388);
+assert.equal(manifest.currentLiveBrowserPracticeMcqCount,2364+manifest.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);
 assert.equal(manifest.currentLiveUnitCount,9);
 assert.equal(manifest.liveEarlyAccessOverlays.length,1);
 assert.equal(manifest.liveEarlyAccessOverlays[0].unit,9);
-assert.equal(manifest.liveEarlyAccessOverlays[0].liveMcqCount,24);
+assert.ok(manifest.liveEarlyAccessOverlays[0].liveMcqCount>=24);
 assert.equal(manifest.liveEarlyAccessOverlays[0].schoolScoredEligible,false);
 assert.equal(manifest.liveEarlyAccessOverlays[0].cloudResultSaving,false);
 assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount,60);
@@ -112,7 +112,7 @@ assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).li
 assert.equal(u8.partialTestBuilderMcqCount,60);
 assert.equal(u9.unit,9);assert.equal(u9.status,'planned');
 assert.equal(u9.practicePreviewStatus,'public-provisional');
-assert.equal(u9.partialTestBuilderMcqCount,24);
+assert.equal(u9.partialTestBuilderMcqCount,manifest.liveEarlyAccessOverlays[0].liveMcqCount);
 assert.equal(u9.questionBankCount,0); // no certified school bank
 assert.equal(u9.cloudResultSaving,false);
 assert.equal(u9.examReady,false);
@@ -121,7 +121,7 @@ assert.equal(u9.originalGuidebookSourceKeysApproved,0);
 assert.ok(u9.previewResources?.length>=3);
 assert.ok(u9.previewResources.some(x=>x.href==='../build-your-physics-test.html?unit=9'));
 assert.ok(u9.previewResources.some(x=>x.href==='./unit-09-learning-desk-v387.html'));
-assert.ok(desk.includes('24 original provisional'));
+assert.ok(desk.includes(u9.partialTestBuilderMcqCount+' original provisional'));
 for(const src of [builder,engine])assert.match(src,/practice-bank-unit9-v387-starter24\.js/);
 assert.match(builder,/\[1,2,3,4,5,6,7,8,9\]/);
 assert.match(builder,/n<=9/);assert.match(builder,/unit9-live-status/);
@@ -171,4 +171,4 @@ for(const subset of [[9],[8,9],[6,9],[1,6,9],[1,7,8,9],[1,2,3,4,5,6,7,8,9]]){
 assert.equal(planner.plan(all,all,[6,9],'scenario',4).possible,false);
 assert.equal(planner.plan(all,all,[9],'scenario',4).possible,true);
 assert.equal(planner.plan(all,all,[9],'scenario',10).possible,false);
-console.log('V387 STATIC PASS: 24 original independent Waves MCQs, all 96 A–D scientific rationales, 2 complete scenarios, provisional/rights locks, active U9 24 bank and 2388 total, nine-unit arbitrary mixed selection, honest 4–60 question-length availability and no school grades/cloud saving.');
+console.log('V387 STATIC PASS: 24 original independent Waves MCQs, all 96 A–D scientific rationales, 2 complete scenarios, provisional/rights locks, frozen 24-item starter and reconciled active totals, nine-unit arbitrary mixed selection, honest 4–60 question-length availability and no school grades/cloud saving.');
