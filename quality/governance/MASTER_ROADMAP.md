@@ -1,0 +1,33 @@
+# Master roadmap — Physics with Sir Najam learning platform
+
+**Baseline date:** 3 December 2026. **This is a planning/state register, not proof of current deployment.** Status values below are taken from inspected repository records or explicitly labelled unverified ideas; update after checking the real branch and site.
+
+| Workstream | Verified baseline / remaining need | State at baseline | Next gate |
+| --- | --- | --- | --- |
+| Grade XI practice foundation | Current manifest 2,388 Units1–9 questions; unit-aware Test Builder and arbitrary mixed-unit planning supported | **Repository implemented; browser release based on V387 evidence** | Live deployment/regression spot check |
+| Unit9 early-access Waves | 24 independent, original, ungraded questions; 2 intact four-item scenarios | **Student-practice source released** | Expand eligible original content |
+| Unit9 additional 16 originals | V389 content records and V390 preliminary option/science review | **Teacher-held; not student-loaded** | Real qualified teacher per-item review, Q32/Q39 compulsory corrections |
+| Publisher/source exercise holdings | 202 guidebook source slots + 11 NBF original textbook exercise MCQs source-indexed | **Held**, not additional public approved MCQs | Source rights/key/scientific and academic approval |
+| Content issue reporting | Student-reported missing context and Unit2 Q119 runtime display correction with V388 regression | **Q119 regression code exists; broader report operations not certified here** | Verify end-to-end issue intake, triage and closure before claiming completeness |
+| Simulations and learning media | Numerous unit links, simulations and resource/navigation surfaces in repo | **Substantial repository content; individual resource QC unverified in this snapshot** | Review scientific correctness, mobile/projector accessibility, broken links |
+| Academic review governance | FBISE Unit9 21 outcomes crosswalked (17 Summative, 4 Formative); V390 held review | **Framework crosswalk verified, individual teacher approvals pending** | Record actual human review and appropriate scope |
+| Student, teacher and administrator tools | Existing portal and security proposals; authentication/privacy functionality must be inspected live | **Implementation/authorization status not comprehensively reverified for this roadmap** | Security/privacy inventory and least-privilege gap review |
+| Personalized progress, class enrollment, authorized school exams | Future vision recorded in project requirements | **Future work, not assumed released** | Academic approval, consent, security architecture and explicit authorization |
+| Additional grades, subjects, curriculum units | Long-range platform direction | **Backlog** | Scope and source intake per grade/unit |
+
+## Phased delivery order
+**Phase A — protect existing:** Runtime tests, academic source integrity, report intake/QC and provenance.  
+**Phase B — strengthen Grade XI content:** Unit-by-unit original practice expansion, review of real issues, topic/SLO boundaries, explanations, printable paper formats and honest availability.  
+**Phase C — deepen learning:** Interactive simulations, teacher/student feedback, accessibility and unit resources.  
+**Phase D — secure school features:** Define roles, approval, secure enrollment, assessment controls, records and verified privacy before handling sensitive student data.  
+**Phase E — scale:** Additional physics grades, subjects and services, each with independent frameworks and source registers.
+
+## Ongoing operating rules
+- Prefer substantial **coherent and reviewable** PRs; no large unsafe merges or unnecessary tiny PRs.
+- Always verify current `main`, relevant files, previous merged PR and CI before new implementation.
+- Distinguish **source indexed** from **publicly playable**, **provisional ungraded** from **school-scored**, and **AI preflight** from **qualified teacher signoff**.
+- Include source IDs, scenario-set integrity, A–D option validation and evidence links for question-bank changes.
+- Record implementation state separately from proposed features. Do not silently change grading/cloud saving/authentication behavior.
+- Keep a rolling handoff and register meaningful new brainstorming in the decision/backlog document below.
+
+This roadmap complements, and never replaces, the extensive [versioned academic master-progress dashboard](../master-progress/README.md).
