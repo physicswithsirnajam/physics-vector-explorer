@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V399-U09-9.1-THIRD-BATCH-FOUNDATION-QC",
+  "baseCommit": "38aae4c247bbf00211b44d04a4d4c690a8ea4cfb",
+  "sourceFingerprints": {
+    "nbf": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "guidebook": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "framework": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950"
+  },
+  "sourcePages": {
+    "nbfPrinted": [
+      155,
+      156
+    ],
+    "nbfPdf": [
+      2,
+      3
+    ],
+    "frameworkPrinted": 8,
+    "frameworkPdf": 14,
+    "foundationGuidebookPrinted": 311,
+    "foundationGuidebookPdf": 1
+  },
+  "historicalGitBlobLocks": {
+    "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json": "54b4419e9841b4c6b04f649ac18b07d3752c398b",
+    "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json": "a8950b5b1e2f3e2b6225262b5adbbc4f2e6a215a",
+    "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json": "c2cda65efdd37b7b9825c39cc179ead89d080398",
+    "quality/master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json": "1867b2359212c359af69d022d079f1b517659c76",
+    "quality/master-progress/v383-u9-guidebook-first6-visual-mcq-index.json": "e06e8193a3c0283e1f33333ab02b5ac9830df286",
+    "quality/master-progress/v397-u9-topic-9-1-reconciliation-and-guidebook-audit.json": "188bc748ab0066adc059f7b97ae4b37babde34ee",
+    "quality/master-progress/v398-u9-topic-9-1-second-batch-qc.json": "42f746b5c6db553df1a193d880a5fe693cde1050",
+    "question-bank/manifest.json": "5eb756e71bd2dbec8dd87c2678aeb2b2318387be",
+    "portal/learning-catalog.json": "d946093b6008c29049f3eb0e58eb4e7de1151a66"
+  },
+  "priorBanks": [
+    "quality/master-progress/v397-u9-topic-9-1-first24-original-mcqs-held.json",
+    "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json"
+  ],
+  "newBank": "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json",
+  "reviewPasses": [
+    "Reopen actual NBF and FBISE D-01; distinguish supplied measurement assumptions from required new content.",
+    "Compare targets with 50 earlier topic candidates; do not credit Q93 and Q99 as distinct.",
+    "Independent arithmetic and all four options, rounded numeric uniqueness, calibration table and scenario context.",
+    "Reinspect actual guidebook p311 eight introductory source positions separately; record scientific and scope qualifications without ordered keys or reproduction.",
+    "Verify immutable prior content, updated tracker, approvals and runtime holds."
+  ],
+  "sourcePositions": {
+    "textbookMcqsAudited": 1,
+    "guidebookDirectAudited": 13,
+    "foundationSeparateAudited": 8,
+    "foundationOptionsInspected": 32,
+    "totalGuidebookIndividualAuditCount": 21,
+    "newPublisherAuditRows": 8,
+    "foundationRows": [
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q01",
+        "blockId": "INTRO-08",
+        "localNumber": 1,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Energy transport",
+        "disposition": "conditional-foundation",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Wavelength is a spatial period, amplitude is a displacement/field magnitude, and neither is transported as a conserved substance; ordinary progressive waves transfer energy rather than bulk mass in the elementary model. Some real waves cause drift or mass transport, so avoid universal statements about mass.",
+        "scopeNote": "D-01 is calculation of intensity; this is foundational Knowledge/Understanding, not direct Application.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q02",
+        "blockId": "INTRO-08",
+        "localNumber": 2,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Propagation mechanism",
+        "disposition": "wording-hold",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Rotation is not a universal wave mechanism; bulk translatory motion is not required; vibration/oscillation is the intended elementary concept, including fields rather than material particles for EM waves; the inclusive alternative is not generally valid.",
+        "scopeNote": "Specify oscillation of the relevant physical quantity, not all waves requiring material vibration. No direct D-01 credit.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q03",
+        "blockId": "INTRO-08",
+        "localNumber": 3,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Number of progressive-wave kinds",
+        "disposition": "classification-ambiguity-hold",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Two is the conventional longitudinal/transverse split by direction of oscillation. Three, indefinitely many and none are not unique general classifications without a specified criterion: mixed/polarized/surface modes and different classification schemes exist.",
+        "scopeNote": "Compulsory qualification of classification criterion; introductory learning only.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q04",
+        "blockId": "INTRO-08",
+        "localNumber": 4,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Mechanical-wave example",
+        "disposition": "conditional-foundation",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Radio, X-ray and ultraviolet are electromagnetic radiation; ordinary sound is a mechanical disturbance that requires a material medium.",
+        "scopeNote": "Foundational identification; not direct D-01 Application.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q05",
+        "blockId": "INTRO-08",
+        "localNumber": 5,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Waves associated with particle motion",
+        "disposition": "unique-answer-ambiguity-hold",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Mechanical waves involve motion of medium particles; EM waves are field oscillations, though associated with photons and interactions; matter waves are the intended de Broglie association with material particles; an inclusive alternative is not established by the vague wording. Mechanical and matter interpretations overlap.",
+        "scopeNote": "Require explicitly quantum/de Broglie wording if assessing matter waves; do not import this as D-01 or assume required quantum scope in Unit 9.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q06",
+        "blockId": "INTRO-08",
+        "localNumber": 6,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Sound-wave classification",
+        "disposition": "medium-qualification",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Ordinary sound in air is mechanical compressional/longitudinal, not EM or matter waves; transverse elastic waves can exist in solids, so an unqualified statement about all sound is too broad.",
+        "scopeNote": "Relevant supporting knowledge for D-05 transverse-only polarization distinction, but not a direct certified item or D-01 Application.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q07",
+        "blockId": "INTRO-08",
+        "localNumber": 7,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Light-wave classification",
+        "disposition": "propagation-qualification",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Freely propagating light in vacuum is transverse, not longitudinal or mechanical. Light can also form stationary electromagnetic patterns; specifying a freely propagating wave avoids overlap with the standing-wave alternative.",
+        "scopeNote": "Potential supporting concept for D-05; no direct D-01 credit.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      },
+      {
+        "id": "XI-GB-U09-P311-INTRO-08-Q08",
+        "blockId": "INTRO-08",
+        "localNumber": 8,
+        "printedPage": 311,
+        "pdfPage": 1,
+        "sourceSubject": "Propagation without a material medium",
+        "disposition": "category-ambiguity-hold",
+        "optionsInspected": 4,
+        "scientificOptionAudit": "Mechanical waves require a material medium; a longitudinal classification alone does not determine medium requirements; electromagnetic waves propagate through vacuum; quantum matter waves can also describe free particles in vacuum, so the unqualified matter-wave alternative makes the intended elementary distinction less precise.",
+        "scopeNote": "Restrict comparison to classical mechanical versus electromagnetic waves; no direct D-01 certification and no imported quantum content.",
+        "directD01Application": false,
+        "proposedOfficialSlo": null,
+        "publisherKeyCertified": false,
+        "rightsCleared": false,
+        "humanApproved": false,
+        "studentPublishApproved": false
+      }
+    ],
+    "scope": "All eight are separate introductory positions already counted within 202 guidebook IDs. None is automatically a D-01 Application item. No publisher stems/options/ordered answer keys imported."
+  },
+  "coverageAssessment": {
+    "target": 80,
+    "priorRecommendedCredits": 45,
+    "newRecommendedCredits": 14,
+    "remaining": 21,
+    "decision": "Retain 80 target for now. Topic is narrow and already covers direct/inverse power-area relations, energy-time, amplitude square law, percent and ratio, constraints, tables/graphs, spreading with supplied geometry, measurements, nonuniform patches and scenarios. Remaining meaningful variations may be developed, but no forced quota: closeout requires cumulative semantic review and documented shortfall if needed.",
+    "notCounted": [
+      93,
+      99
+    ],
+    "note": "AI developmental recommendation only; no teacher certification. The 59 credits are not 59 different laws; they represent distinct application demands after preliminary review."
+  },
+  "summary": {
+    "previousTopicCandidates": 50,
+    "previousCredit": 45,
+    "newCandidates": 16,
+    "newCredit": 14,
+    "topicCandidates": 66,
+    "topicCredit": 59,
+    "remaining": 21,
+    "unitCandidates": 100,
+    "unitHeld": 76,
+    "unitLive": 24
+  },
+  "holds": {
+    "humanApproval": false,
+    "studentPublication": false,
+    "publisherRights": false,
+    "schoolScoring": false,
+    "cloudSaving": false
+  }
+}

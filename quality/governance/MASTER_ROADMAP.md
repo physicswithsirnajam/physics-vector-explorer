@@ -49,3 +49,6 @@ V396 / [#495](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 
 ## V397 merged; V398 proposed (3 December 2026)
 V397 / [#496](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/496) verified merged at `26706f684e721b8c9a260e324fc650d75f3f25df`. [V398 second intensity batch](UNIT9_INTENSITY_PHASE_A_V398.md) adds 20 held original MCQs, 18 recommended distinct credits, 50 topic candidates / 45 credits / 35 remaining. Source audits unchanged; preserve all holds, 24/2,388 public provisional counts. Verify actual PR/CI before calling V398 merged. Continue 9.1 within Phase A.
+
+## V398 merged; V399 proposed (3 December 2026)
+V398 / [#497](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/497) verified merged at `38aae4c247bbf00211b44d04a4d4c690a8ea4cfb`. [V399 third intensity batch and foundational audit](UNIT9_INTENSITY_PHASE_A_V399.md) adds 16 held originals, 14 distinct AI-recommended credits, 66 topic candidates / 59 credits / 21 remaining. Eight introductory guidebook positions reviewed separately; 21/202 guidebook individual source reviews. Keep 80 target pending cumulative depth review, no approval/release, 24/2,388 live counts unchanged. Verify V399 PR/CI/merge before treating as main. Continue 9.1 within Phase A.

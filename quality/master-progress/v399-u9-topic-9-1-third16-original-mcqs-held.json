@@ -1,0 +1,2239 @@
+{
+  "schemaVersion": 1,
+  "bankId": "XI-U09-V399-9.1-HELD-16",
+  "bankVersion": "V399",
+  "grade": 11,
+  "unit": 9,
+  "topic": "9.1",
+  "title": "Intensity of Waves",
+  "status": "AI-preflight-held-not-runtime",
+  "questionCount": 16,
+  "standaloneQuestionCount": 12,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "qualifiedTargetCreditRecommended": 14,
+  "sourcePages": [
+    155,
+    156
+  ],
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "keyDistribution": {
+    "A": 4,
+    "B": 4,
+    "C": 4,
+    "D": 4
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V399-85",
+      "sourceQuestionNumber": 85,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform wave crosses an absorbing sheet of effective area 0.25 m². Immediately before the sheet intensity is 90 W/m² and immediately after it is 54 W/m². Assume no reflection or spreading and unchanged illuminated area. What power is absorbed by the sheet? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "13.5 W"
+        },
+        {
+          "id": "B",
+          "text": "22.5 W"
+        },
+        {
+          "id": "C",
+          "text": "36 W"
+        },
+        {
+          "id": "D",
+          "text": "9 W"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "P_abs=(90−54)×0.25=9 W.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "This is transmitted power, not absorbed power.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "This is incident power, not the difference.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "This is the intensity difference in W/m², not power.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "P_abs=(90−54)×0.25=9 W.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "absorbed power from intensity difference",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          [
+            "sub",
+            90,
+            54
+          ],
+          0.25
+        ],
+        "expectedValue": 9,
+        "unit": "W",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 13.5
+          },
+          {
+            "id": "B",
+            "value": 22.5
+          },
+          {
+            "id": "C",
+            "value": 36
+          },
+          {
+            "id": "D",
+            "value": 9
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Uses conservation with measured intensity loss; not direct P=IA alone."
+    },
+    {
+      "id": "XI-U09-V399-86",
+      "sourceQuestionNumber": 86,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A beam has incident intensity 48 W/m² across 0.50 m². A concentrating device produces a uniform outgoing beam of intensity 90 W/m² across 0.20 m². What percentage of incident wave power does not reach the outgoing beam? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "25%"
+        },
+        {
+          "id": "B",
+          "text": "75%"
+        },
+        {
+          "id": "C",
+          "text": "87.5%"
+        },
+        {
+          "id": "D",
+          "text": "60%"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "P_in=24 W, P_out=18 W; lost fraction=(24−18)/24=0.25.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "P_in=24 W, P_out=18 W; lost fraction=(24−18)/24=0.25.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives transmitted percentage, not lost percentage.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives percentage increase in intensity, not power loss.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Gives fractional area reduction as a percentage.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "infer power loss despite increased intensity",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          100,
+          [
+            "sub",
+            1,
+            [
+              "div",
+              [
+                "mul",
+                90,
+                0.2
+              ],
+              [
+                "mul",
+                48,
+                0.5
+              ]
+            ]
+          ]
+        ],
+        "expectedValue": 25,
+        "unit": "%",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 25
+          },
+          {
+            "id": "B",
+            "value": 75
+          },
+          {
+            "id": "C",
+            "value": 87.5
+          },
+          {
+            "id": "D",
+            "value": 60
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse attenuation inference differs from V397 Q51 forward focus ratio."
+    },
+    {
+      "id": "XI-U09-V399-87",
+      "sourceQuestionNumber": 87,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform beam carries constant power 12 W. For the first 2 s its illuminated area is 0.20 m²; for the next 3 s it is 0.60 m². A sensor within both illuminated regions reads the local intensity. What is its time-averaged intensity over the 5 s? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "40 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "27.27 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "36 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "60 W/m²"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "I1=60, I2=20 W/m²; time mean=(60×2+20×3)/5=36 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Unweighted average of the two intensities.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Divides power by the time-averaged area, which is not the same as averaging intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "I1=60, I2=20 W/m²; time mean=(60×2+20×3)/5=36 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses the first intensity alone.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "time mean with varying illuminated area",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "add",
+            [
+              "mul",
+              [
+                "div",
+                12,
+                0.2
+              ],
+              2
+            ],
+            [
+              "mul",
+              [
+                "div",
+                12,
+                0.6
+              ],
+              3
+            ]
+          ],
+          5
+        ],
+        "expectedValue": 36,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 40
+          },
+          {
+            "id": "B",
+            "value": 27.27
+          },
+          {
+            "id": "C",
+            "value": 36
+          },
+          {
+            "id": "D",
+            "value": 60
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Unlike V397 Q59, the area changes while source power stays constant."
+    },
+    {
+      "id": "XI-U09-V399-88",
+      "sourceQuestionNumber": 88,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform wave illuminates an area of 0.30 m² at 40 W/m² for 4 s. In a second interval it illuminates 0.10 m² at 100 W/m² for 6 s. What total energy crosses the illuminated areas during both intervals? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "48 J"
+        },
+        {
+          "id": "B",
+          "text": "108 J"
+        },
+        {
+          "id": "C",
+          "text": "60 J"
+        },
+        {
+          "id": "D",
+          "text": "140 J"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "E_total=40×0.30×4+100×0.10×6=48+60=108 J.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Counts only the first interval.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "E_total=40×0.30×4+100×0.10×6=48+60=108 J.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Counts only the second interval.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Adds intensities without taking areas and durations into account.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "sum energies over varying area and intensity",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "add",
+          [
+            "mul",
+            [
+              "mul",
+              40,
+              0.3
+            ],
+            4
+          ],
+          [
+            "mul",
+            [
+              "mul",
+              100,
+              0.1
+            ],
+            6
+          ]
+        ],
+        "expectedValue": 108,
+        "unit": "J",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 48
+          },
+          {
+            "id": "B",
+            "value": 108
+          },
+          {
+            "id": "C",
+            "value": 60
+          },
+          {
+            "id": "D",
+            "value": 140
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Requires integrating two different powers rather than averaging at fixed detector area."
+    },
+    {
+      "id": "XI-U09-V399-89",
+      "sourceQuestionNumber": 89,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An intensity meter has a constant additive reading error: with no wave it displays 7 W/m². At amplitude 3.0 mm it displays 43 W/m². At fixed frequency and medium true intensity is proportional to squared amplitude. What will the meter display at amplitude 2.0 mm? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "16 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "23 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "31 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "43 W/m²"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "True intensity at 3 mm is 36 W/m²; at 2 mm it is 16 W/m². Display=16+7=23 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives true intensity but omits the meter offset.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "True intensity at 3 mm is 36 W/m²; at 2 mm it is 16 W/m². Display=16+7=23 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses linear scaling after subtracting the offset.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses the old reading without amplitude correction.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "square-law calibration with additive offset",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "add",
+          7,
+          [
+            "mul",
+            [
+              "sub",
+              43,
+              7
+            ],
+            [
+              "pow",
+              [
+                "div",
+                2,
+                3
+              ],
+              2
+            ]
+          ]
+        ],
+        "expectedValue": 23,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 16
+          },
+          {
+            "id": "B",
+            "value": 23
+          },
+          {
+            "id": "C",
+            "value": 31
+          },
+          {
+            "id": "D",
+            "value": 43
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Meter zero correction supplied explicitly; not a new required wave formula."
+    },
+    {
+      "id": "XI-U09-V399-90",
+      "sourceQuestionNumber": 90,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Four readings for waves at fixed frequency and in the same medium are recorded as (amplitude in mm, intensity in W/m²): (1,5), (2,20), (3,45), (4,60). The first reading is independently verified and the exact square law should hold. At which amplitude is the recorded intensity inconsistent with the model? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 mm"
+        },
+        {
+          "id": "B",
+          "text": "2 mm"
+        },
+        {
+          "id": "C",
+          "text": "4 mm"
+        },
+        {
+          "id": "D",
+          "text": "3 mm"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "The first three give I/a²=5; the fourth gives 60/4²=3.75, inconsistent.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Verified baseline gives I/a²=5.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "20/2²=5, consistent.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The first three give I/a²=5; the fourth gives 60/4²=3.75, inconsistent.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "45/3²=5, consistent.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "identify inconsistent square-law table row",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "badrow",
+          [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              20
+            ],
+            [
+              3,
+              45
+            ],
+            [
+              4,
+              60
+            ]
+          ]
+        ],
+        "expectedValue": 4,
+        "unit": "mm",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1
+          },
+          {
+            "id": "B",
+            "value": 2
+          },
+          {
+            "id": "C",
+            "value": 4
+          },
+          {
+            "id": "D",
+            "value": 3
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": {
+        "columns": [
+          "Amplitude (mm)",
+          "Intensity (W/m²)"
+        ],
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            45
+          ],
+          [
+            4,
+            60
+          ]
+        ],
+        "source": "original calibration data"
+      },
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Original tabular data; tests detection rather than prediction from one calibration point."
+    },
+    {
+      "id": "XI-U09-V399-91",
+      "sourceQuestionNumber": 91,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Power crossing a detector is known to lie between 18 W and 22 W, and the illuminated area between 0.18 m² and 0.22 m². Assume any combination within those independent bounds is possible. What is the greatest possible intensity? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "122.22 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "100 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "81.82 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "110 W/m²"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "I=P/A is maximized by largest P and smallest A: 22/0.18≈122.22 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "I=P/A is maximized by largest P and smallest A: 22/0.18≈122.22 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses equal nominal values or equal fractional endpoints.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Combines minimum power and maximum area, the lowest possible intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses maximum power but nominal area 0.20 m².",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "worst-case intensity bounds",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          22,
+          0.18
+        ],
+        "expectedValue": 122.2222222222,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 122.2222222222
+          },
+          {
+            "id": "B",
+            "value": 100
+          },
+          {
+            "id": "C",
+            "value": 81.8181818182
+          },
+          {
+            "id": "D",
+            "value": 110
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Range-based reasoning, not uncertainty propagation beyond source."
+    },
+    {
+      "id": "XI-U09-V399-92",
+      "sourceQuestionNumber": 92,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A reference progressive wave has amplitude 2.0 mm and intensity 36 W/m². A second wave in the same medium at the same frequency has a peak-to-peak displacement of 6.0 mm (twice its amplitude). What is the second intensity? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "324 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "54 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "9 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "81 W/m²"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Amplitude=6/2=3 mm; I₂=36×(3/2)²=81 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Treats peak-to-peak displacement as amplitude.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses linear scaling of amplitude.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses an incorrect amplitude ratio of one-half.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Amplitude=6/2=3 mm; I₂=36×(3/2)²=81 W/m².",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "read amplitude from peak-to-peak displacement",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          36,
+          [
+            "pow",
+            [
+              "div",
+              [
+                "div",
+                6,
+                2
+              ],
+              2
+            ],
+            2
+          ]
+        ],
+        "expectedValue": 81,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 324
+          },
+          {
+            "id": "B",
+            "value": 54
+          },
+          {
+            "id": "C",
+            "value": 9
+          },
+          {
+            "id": "D",
+            "value": 81
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Peak-to-peak conversion explicitly defined in stem; no additional syllabus assumption."
+    },
+    {
+      "id": "XI-U09-V399-93",
+      "sourceQuestionNumber": 93,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Two progressive waves have the same frequency and medium. The second has twice the amplitude of the first. If their separately illuminated detector areas receive equal total power, what is the ratio of the second area to the first? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.25"
+        },
+        {
+          "id": "B",
+          "text": "0.5"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Equal P=IA and I₂/I₁=4 imply A₂/A₁=1/4.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Equal P=IA and I₂/I₁=4 imply A₂/A₁=1/4.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses linear rather than square scaling.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Increases area rather than compensating for greater intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses intensity factor directly rather than its reciprocal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "equal power area-amplitude relation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          1,
+          [
+            "pow",
+            2,
+            2
+          ]
+        ],
+        "expectedValue": 0.25,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 0.25
+          },
+          {
+            "id": "B",
+            "value": 0.5
+          },
+          {
+            "id": "C",
+            "value": 2
+          },
+          {
+            "id": "D",
+            "value": 4
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related to previous inverse-square-law and restoration tasks; retain practice variant without distinct target credit."
+    },
+    {
+      "id": "XI-U09-V399-94",
+      "sourceQuestionNumber": 94,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A uniform beam fills a circular spot of diameter 12 cm. A smaller centered circular aperture of diameter 4 cm intercepts part of that beam without changing local intensity. The area of a circle is πd²/4. What percentage of the original spot power crosses the smaller aperture? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "33.33%"
+        },
+        {
+          "id": "B",
+          "text": "88.89%"
+        },
+        {
+          "id": "C",
+          "text": "11.11%"
+        },
+        {
+          "id": "D",
+          "text": "9%"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "At uniform I, power fraction equals area fraction=(4/12)²=1/9.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses diameter ratio instead of area ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives the blocked percentage, not transmitted percentage.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "At uniform I, power fraction equals area fraction=(4/12)²=1/9.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses an inverted or incorrectly scaled area factor.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "circular receiving aperture power fraction",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          100,
+          [
+            "pow",
+            [
+              "div",
+              4,
+              12
+            ],
+            2
+          ]
+        ],
+        "expectedValue": 11.1111111111,
+        "unit": "%",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 33.3333333333
+          },
+          {
+            "id": "B",
+            "value": 88.8888888889
+          },
+          {
+            "id": "C",
+            "value": 11.1111111111
+          },
+          {
+            "id": "D",
+            "value": 9
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Supplied circular geometry; differs from spherical spreading and rectangular area conversion."
+    },
+    {
+      "id": "XI-U09-V399-95",
+      "sourceQuestionNumber": 95,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A source can deliver at most 50 W of wave power to two separate nonoverlapping targets. Target X needs 120 W/m² uniformly over 0.15 m²; target Y needs 110 W/m² uniformly over 0.20 m². With no losses, how much power capacity remains after exactly meeting both intensity requirements? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "40 W"
+        },
+        {
+          "id": "B",
+          "text": "32 W"
+        },
+        {
+          "id": "C",
+          "text": "28 W"
+        },
+        {
+          "id": "D",
+          "text": "10 W"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Required power=18+22=40 W; reserve=50−40=10 W.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives total required power, not reserve.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Subtracts only the first target's power.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Subtracts only the second target's power.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Required power=18+22=40 W; reserve=50−40=10 W.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "reserve power after simultaneous target requirements",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "sub",
+          50,
+          [
+            "add",
+            [
+              "mul",
+              120,
+              0.15
+            ],
+            [
+              "mul",
+              110,
+              0.2
+            ]
+          ]
+        ],
+        "expectedValue": 10,
+        "unit": "W",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 40
+          },
+          {
+            "id": "B",
+            "value": 32
+          },
+          {
+            "id": "C",
+            "value": 28
+          },
+          {
+            "id": "D",
+            "value": 10
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Two unequal requirements and a common budget; distinct from single-target feasibility Q53."
+    },
+    {
+      "id": "XI-U09-V399-96",
+      "sourceQuestionNumber": 96,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "A detector of area 0.40 m² must receive a total of 32 J. It first receives a uniform wave at 20 W/m² for 2 s. The intensity is then increased to 80 W/m². For how long must the second stage last to reach the target energy? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 s"
+        },
+        {
+          "id": "B",
+          "text": "0.5 s"
+        },
+        {
+          "id": "C",
+          "text": "2 s"
+        },
+        {
+          "id": "D",
+          "text": "0.2 s"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "First stage supplies 16 J; remaining 16 J at 32 W needs 0.50 s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Ignores energy already received.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "First stage supplies 16 J; remaining 16 J at 32 W needs 0.50 s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses the original exposure time.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Divides remaining energy by intensity but omits detector area.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "remaining exposure time after partial energy delivery",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            32,
+            [
+              "mul",
+              [
+                "mul",
+                20,
+                0.4
+              ],
+              2
+            ]
+          ],
+          [
+            "mul",
+            80,
+            0.4
+          ]
+        ],
+        "expectedValue": 0.5,
+        "unit": "s",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1
+          },
+          {
+            "id": "B",
+            "value": 0.5
+          },
+          {
+            "id": "C",
+            "value": 2
+          },
+          {
+            "id": "D",
+            "value": 0.2
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Residual energy constraint, not a single constant exposure Q45."
+    },
+    {
+      "id": "XI-U09-V399-97",
+      "sourceQuestionNumber": 97,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "What is the intensity in patch Y? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "140 W/m²"
+        },
+        {
+          "id": "B",
+          "text": "100 W/m²"
+        },
+        {
+          "id": "C",
+          "text": "84 W/m²"
+        },
+        {
+          "id": "D",
+          "text": "60 W/m²"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "P_X=60×0.20=12 W; P_Y=42−12=30 W; I_Y=30/0.30=100 W/m².",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Divides all 42 W by Y area, ignoring X.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "P_X=60×0.20=12 W; P_Y=42−12=30 W; I_Y=30/0.30=100 W/m².",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Gives combined average intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Assumes equal intensities without evidence.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario infer unknown local intensity from total power",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "sub",
+            42,
+            [
+              "mul",
+              60,
+              0.2
+            ]
+          ],
+          0.3
+        ],
+        "expectedValue": 100,
+        "unit": "W/m²",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 140
+          },
+          {
+            "id": "B",
+            "value": 100
+          },
+          {
+            "id": "C",
+            "value": 84
+          },
+          {
+            "id": "D",
+            "value": 60
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V399-S01",
+      "stimulusText": "A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.",
+      "stimulusHtml": "<p>A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.</p>",
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Inverse nonuniform spatial power balance, rather than forward weighted average."
+    },
+    {
+      "id": "XI-U09-V399-98",
+      "sourceQuestionNumber": 98,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "An opaque mask absorbs all power in patch Y and does not affect patch X. What fraction of the original combined power continues through the unmasked patch? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.4"
+        },
+        {
+          "id": "B",
+          "text": "0.71"
+        },
+        {
+          "id": "C",
+          "text": "0.6"
+        },
+        {
+          "id": "D",
+          "text": "0.29"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "X passes 12 W out of the original 42 W, so fraction=2/7≈0.29.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Uses X area fraction despite unequal local intensities.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Gives absorbed Y power fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Uses Y area fraction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "X passes 12 W out of the original 42 W, so fraction=2/7≈0.29.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "scenario power fraction from nonuniform aperture mask",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "mul",
+            60,
+            0.2
+          ],
+          42
+        ],
+        "expectedValue": 0.2857142857,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 0.4
+          },
+          {
+            "id": "B",
+            "value": 0.7142857143
+          },
+          {
+            "id": "C",
+            "value": 0.6
+          },
+          {
+            "id": "D",
+            "value": 0.2857142857
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V399-S01",
+      "stimulusText": "A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.",
+      "stimulusHtml": "<p>A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.</p>",
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Tests why area fraction alone fails for nonuniform illumination."
+    },
+    {
+      "id": "XI-U09-V399-99",
+      "sourceQuestionNumber": 99,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "What is the ratio of the progressive-wave amplitude in patch Y to that in patch X under the stated conditions? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.67"
+        },
+        {
+          "id": "B",
+          "text": "0.77"
+        },
+        {
+          "id": "C",
+          "text": "1.29"
+        },
+        {
+          "id": "D",
+          "text": "0.6"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "I_Y=100 W/m²; a_Y/a_X=√(100/60)≈1.29.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Gives intensity ratio without square root.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Inverts amplitude ratio.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "I_Y=100 W/m²; a_Y/a_X=√(100/60)≈1.29.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uses inverse intensity ratio without square root.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario local amplitude ratio from unequal intensities",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "sqrt",
+          [
+            "div",
+            [
+              "div",
+              [
+                "sub",
+                42,
+                [
+                  "mul",
+                  60,
+                  0.2
+                ]
+              ],
+              0.3
+            ],
+            60
+          ]
+        ],
+        "expectedValue": 1.2909944487358056,
+        "unit": "",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 1.6666666666666667
+          },
+          {
+            "id": "B",
+            "value": 0.7745966692414834
+          },
+          {
+            "id": "C",
+            "value": 1.2909944487358056
+          },
+          {
+            "id": "D",
+            "value": 0.6
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V399-S01",
+      "stimulusText": "A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.",
+      "stimulusHtml": "<p>A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.</p>",
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Useful shared-context variant of V397 Q63; no additional distinct target credit."
+    },
+    {
+      "id": "XI-U09-V399-100",
+      "sourceQuestionNumber": 100,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.1",
+      "stem": "Patch X is illuminated for 5 s. How long must patch Y be illuminated to receive the same energy per unit area as patch X, not the same total energy? Round to the nearest 0.01 where necessary.",
+      "options": [
+        {
+          "id": "A",
+          "text": "3 s"
+        },
+        {
+          "id": "B",
+          "text": "2 s"
+        },
+        {
+          "id": "C",
+          "text": "5 s"
+        },
+        {
+          "id": "D",
+          "text": "8.33 s"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Equal E/A requires I_X t_X=I_Y t_Y; t_Y=60×5/100=3 s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Equal E/A requires I_X t_X=I_Y t_Y; t_Y=60×5/100=3 s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Uses ratio of total powers, not intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Ignores differing intensities.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Inverts intensity ratio.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "scenario equal energy per unit area",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          155,
+          156
+        ],
+        "nbfPdfPages": [
+          2,
+          3
+        ],
+        "frameworkPdfPage": 14,
+        "frameworkPrintedPage": 8,
+        "officialSlo": "P-11-D-01",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Use I=P/A, I=E/(At), and I proportional to amplitude squared with fixed propagation conditions. Additional geometry, measurement model or bounds supplied explicitly."
+      },
+      "numericCheck": {
+        "expression": [
+          "div",
+          [
+            "mul",
+            60,
+            5
+          ],
+          [
+            "div",
+            [
+              "sub",
+              42,
+              [
+                "mul",
+                60,
+                0.2
+              ]
+            ],
+            0.3
+          ]
+        ],
+        "expectedValue": 3,
+        "unit": "s",
+        "optionValues": [
+          {
+            "id": "A",
+            "value": 3
+          },
+          {
+            "id": "B",
+            "value": 2
+          },
+          {
+            "id": "C",
+            "value": 5
+          },
+          {
+            "id": "D",
+            "value": 8.3333333333
+          }
+        ],
+        "displayDecimalPlaces": 2
+      },
+      "topicSloCodes": [
+        "P-11-D-01"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "stimulusSetId": "XI-U09-V399-S01",
+      "stimulusText": "A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.",
+      "stimulusHtml": "<p>A uniform beam is divided into two nonoverlapping illuminated patches on a detector plane. Patch X has area 0.20 m² and intensity 60 W/m². Patch Y has area 0.30 m²; its intensity is unknown. The combined wave power crossing the two patches is 42 W. Within each patch intensity is uniform. The progressive waves have the same frequency and medium; there is no overlap or power outside these two patches. Each proposed change is independent of the others.</p>",
+      "tableSpec": null,
+      "sourceType": "original-independent-V399-phase-A-held",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-preflight-held",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Explicit distinction between energy density per area and total energy; complements V397 Q62."
+    }
+  ]
+}
