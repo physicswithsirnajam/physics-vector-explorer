@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V408-U09-DOPPLER-GRAPH-DATA-8",
+  "baseCommit": "1a5847e8a0307570bfe38acf5247f06dcdabeb60",
+  "verifiedMergedPR": 506,
+  "prChecks": {
+    "success": 176,
+    "failure": 0,
+    "requiredCheckJob": 144427787058,
+    "releaseWorkflowJob": 144427779090
+  },
+  "mergedMainWorkflow": {
+    "run": 47159598521,
+    "conclusion": "success"
+  },
+  "pages": {
+    "run": 47159593497,
+    "statusAtCapture": "queued"
+  },
+  "lastVerifiedPublic": {
+    "unit9": 96,
+    "grade11": 2460,
+    "run": 47146530885,
+    "job": 144395953181
+  },
+  "previousVerifiedPages": {
+    "run": 47151785283,
+    "unit9": 108,
+    "grade11": 2472
+  },
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "nbfSpreadsSha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+    "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "nbfPrintedPages": [
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      182
+    ],
+    "guidebookPrintedPages": [
+      316,
+      317,
+      322,
+      323,
+      362
+    ],
+    "frameworkPdfPages": [
+      14,
+      15
+    ],
+    "scope": "NBF Fig 9.1(c), Eqs 9.4–9.9, SRQ 9.6, medical flow application. Candidate plot coordinates independently derived, not a reproduced textbook graph. No new publisher audit credit or actual plotted-image claim."
+  },
+  "priorTopicInventory": {
+    "originals": 35,
+    "integrated": 31,
+    "specificHeld": 4,
+    "distinctDemands": 28,
+    "relatedVariants": 7,
+    "priorEvidence": [
+      "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+      "quality/master-progress/v407-u9-doppler-second12-source-review-and-release.json"
+    ]
+  },
+  "newBank": "question-bank/grade-11/unit-09-v408-8-original-provisional-ungraded.json",
+  "bankSha256": "46c69503b8619561274bd6217a1180bcd367c1e8fa2a81c5aad5410455a5f114",
+  "selectedFingerprint": "92d8c32ee490b460b80c20057cc965ff8ab0a41b21b882f426f385ea4c455a6d",
+  "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+  "reviewRows": [
+    {
+      "id": "XI-U09-V408-137",
+      "number": 137,
+      "slo": "P-11-D-02",
+      "target": "wavefront-centre interpretation",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "Wavefront centres, not front spacing Q113–115."
+    },
+    {
+      "id": "XI-U09-V408-138",
+      "number": 138,
+      "slo": "P-11-D-02",
+      "target": "constant-distance source motion",
+      "distinctDemand": false,
+      "optionsInspected": 4,
+      "overlap": "Supports earlier zero-radial-shift Q134; distinct example but no extra credit."
+    },
+    {
+      "id": "XI-U09-V408-139",
+      "number": 139,
+      "slo": "P-11-D-03",
+      "target": "inverse receding source speed",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "Reciprocal inverse recession speed, not earlier approaching inverse Q117."
+    },
+    {
+      "id": "XI-U09-V408-140",
+      "number": 140,
+      "slo": "P-11-D-04",
+      "target": "medical Doppler: evidence for assessing vessel obstruction",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "Clinical flow pattern interpretation, not measuring aligned speed Q27/Q128."
+    },
+    {
+      "id": "XI-U09-V408-141",
+      "number": 141,
+      "slo": "P-11-D-02",
+      "target": "signed graph branches relative to source frequency",
+      "distinctDemand": false,
+      "optionsInspected": 4,
+      "overlap": "Supports approach/recession ordering Q3/Q21/Q121; no extra credit."
+    },
+    {
+      "id": "XI-U09-V408-142",
+      "number": 142,
+      "slo": "P-11-D-03",
+      "target": "identify erroneous plotted value by formula",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "New data/plot interpretation demand; supplied data and direct sound formula, no EM/echo numericals."
+    },
+    {
+      "id": "XI-U09-V408-143",
+      "number": 143,
+      "slo": "P-11-D-03",
+      "target": "compare secant increments on approach branch",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "New data/plot interpretation demand; supplied data and direct sound formula, no EM/echo numericals."
+    },
+    {
+      "id": "XI-U09-V408-144",
+      "number": 144,
+      "slo": "P-11-D-03",
+      "target": "received-period graph transformation",
+      "distinctDemand": true,
+      "optionsInspected": 4,
+      "overlap": "New data/plot interpretation demand; supplied data and direct sound formula, no EM/echo numericals."
+    }
+  ],
+  "summary": {
+    "newOriginals": 8,
+    "newDistinctDemandCredits": 6,
+    "newRelatedVariants": 2,
+    "topicCandidates": 43,
+    "topicIntegratedProposed": 39,
+    "topicHeld": 4,
+    "topicDistinctDemands": 34,
+    "topicRelatedVariants": 9,
+    "unitDeveloped": 144,
+    "unitIntegratedProposed": 128,
+    "unitSpecificHeld": 16,
+    "grade11IntegratedProposed": 2492,
+    "mixed689": 748,
+    "unitScenarioGroups": 11,
+    "unitScenarioQuestions": 44,
+    "unitIntegratedStandalone": 84,
+    "guidebookIndividualAuditCount": 52
+  },
+  "holds": {
+    "independentTeacherApproval": false,
+    "officialCertification": false,
+    "publisherRightsClearance": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "Perform cumulative Doppler coverage closeout review; actual graphical rendering remains a separate QC task. Do not force benchmark or declare topic complete yet. Verify merge, Pages and public smoke."
+}
