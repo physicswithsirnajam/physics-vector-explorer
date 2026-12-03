@@ -1,0 +1,30 @@
+name: V396 Academic Phase Tracker Integrity
+on:
+  pull_request:
+    paths:
+      - 'quality/governance/**'
+      - 'question-bank/manifest.json'
+      - 'portal/learning-catalog.json'
+      - 'scripts/test_v396_academic_phase_tracker.cjs'
+      - '.github/workflows/validate-v396-academic-phase-tracker.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'quality/governance/**'
+      - 'question-bank/manifest.json'
+      - 'portal/learning-catalog.json'
+      - 'scripts/test_v396_academic_phase_tracker.cjs'
+      - '.github/workflows/validate-v396-academic-phase-tracker.yml'
+  workflow_dispatch:
+jobs:
+  tracker-integrity:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/test_v396_academic_phase_tracker.cjs
+      - run: node scripts/test_v391_governance_reference_integrity.cjs

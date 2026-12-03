@@ -41,3 +41,6 @@ Preserve source variants separately under existing IDs; source option inspection
 
 ## V395 proposed source science decisions
 Correct extra half factor in guidebook destructive interference expression, distinguish spreading/damping, specify incident polarization and radial observer assumptions; preserve source originals. Numeric agreement does not establish exam scope. Keep D-10 formative, D-12 Understanding and D-06 plane-polarized calculation limits; document Celsius model and tolerance. No publisher key/solution publication.
+
+## D-008 — Syllabus-wide academic phases (V396 proposal)
+User-adopted Project instructions v2.0 prioritize Phase A (comprehensive MCQ banks) across Grade XI before numerical, descriptive, derivation, practical/visual and full assessment phases. 80 independently authored meaningful MCQs per substantive topic is the target, separate from textbook/guidebook positions; credit reconciled originals, document justified shortfalls. Use direct schema-compatible JSON; maintain [phase register](PHASE_PROGRESS_REGISTER.json) and follow [workflow](ACADEMIC_PHASE_WORKFLOW.md). Preserve completed later-phase work and all approval/release safeguards.

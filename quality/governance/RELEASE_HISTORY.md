@@ -24,3 +24,6 @@ Keep existing detailed versioned QC and [master-progress README](../master-progr
 
 - [V394 / #493](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/493) verified merged at `6f8e1cde3db2622d8676a2d91d1c175bb254d25e`; source-only MCQ and comprehensive coverage audit.
 - V395 proposed: remaining 10 SRQ/7 numerical audits; [evidence](UNIT9_SRQ_NUMERICAL_AUDIT_V395.md). Verify actual CI and merge separately.
+
+## V395 verified merge; V396 proposal
+[V395 / #494](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/494) merged at `51dceedf750c91e37519b10887252f77029fcf99` with nine recorded successful PR workflows. V396 proposes [phase register](PHASE_PROGRESS_REGISTER.json) and [workflow](ACADEMIC_PHASE_WORKFLOW.md), without student runtime changes. Verify current PR and CI before recording merge.
