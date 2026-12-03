@@ -52,3 +52,5 @@ V400 / [#499](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 
 ## V401 merged; V402 proposed (3 December 2026)
 V401 / [#500](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/500) verified merged at `c8f871471d72d3cdd763fefe019c299d4e91ebd0`, all 174 PR checks and merged-main release job 47092100219 passed. 84 Unit9 / 2,448 Grade XI integrated; Pages 47092094749 queued at capture, public student visibility unverified. [V402 coverage and deployment checkpoint](UNIT9_COVERAGE_AND_DEPLOYMENT_V402.md): all 66 intensity candidates reconciled, 59/80 recommended credits, 21 remaining; no new runtime change, teacher hold 16 preserved. Verify Pages and public smoke; continue Phase A original development with same-PR release under standing authority. No independent approval or publisher/scoring change.
+
+V401 deployment evidence update: [Pages run 47092094749](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47092094749) succeeded for exact V401 main. Public student smoke pending; no claim of independently verified student-visible count.
