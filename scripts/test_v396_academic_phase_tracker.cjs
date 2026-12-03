@@ -9,9 +9,24 @@ A.equal(r.targetOriginalPerSubstantiveTopic,80);
 A.ok(r.phaseOrder.includes(r.activePhase));A.equal(r.activeGrade,11);
 A.equal(r.units.length,14);A.deepEqual(r.units.map(x=>x.unit),c.units.map(x=>x.unit));
 const counts=new Map([...g.units,...g.provisionalBrowserPracticeAdditions,...g.liveEarlyAccessOverlays].map(x=>[x.unit,x.liveMcqCount]));
-for(const u of r.units){A.equal(u.title,c.units.find(x=>x.unit===u.unit).title);A.equal(u.counts.liveProvisional,counts.get(u.unit)??0,'Refresh register live counts for unit '+u.unit);A.equal(Object.keys(u.phaseStatus).length,6);for(const v of Object.values(u.counts))A.ok(v===null||Number.isSafeInteger(v)&&v>=0);if(u.phaseStatus[r.activePhase]==='complete'){A.ok(u.completionEvidence&&r.continuation.unitCompletionRequires.every(k=>u.completionEvidence[k]),'Missing completion evidence');}}
+for(const u of r.units){A.equal(u.title,c.units.find(x=>x.unit===u.unit).title);A.equal(u.counts.liveProvisional,counts.get(u.unit)??0,'Refresh register live counts for unit '+u.unit);A.equal(Object.keys(u.phaseStatus).length,6);for(const v of Object.values(u.counts))A.ok(v===null||Number.isSafeInteger(v)&&v>=0);for(const p of r.phaseOrder)if(u.phaseStatus[p]==='complete'){A.ok(u.completionEvidence?.[p]&&r.continuation.unitCompletionRequires.every(k=>u.completionEvidence[p][k]),'Missing completion evidence for '+u.unit+'/'+p);}}
 A.equal(r.units.reduce((s,u)=>s+u.counts.liveProvisional,0),g.currentLiveBrowserPracticeMcqCount);
 A.ok(r.units.some(u=>u.unit===r.activeUnit));A.equal(r.continuation.phaseAdvanceRequiresAllUnitsComplete,true);
+function phaseGate(register){
+ const prior=register.phaseOrder.slice(0,register.phaseOrder.indexOf(register.activePhase));
+ for(const p of prior){
+  const incomplete=register.units.filter(u=>u.phaseStatus[p]!=='complete');
+  if(!incomplete.length)continue;
+  const exception=(register.authorizedPhaseExceptions||[]).find(e=>e.phase===p&&typeof e.reason==='string'&&e.reason.trim()&&typeof e.authorizationEvidence==='string'&&e.authorizationEvidence.trim()&&Array.isArray(e.incompleteUnits)&&incomplete.every(u=>e.incompleteUnits.includes(u.unit)));
+  A.ok(exception,'Cannot advance phase with unfinished '+p+' units without documented explicit exception');
+ }
+}
+phaseGate(r);
+if(r.activePhase==='A'&&r.units.some(u=>u.phaseStatus.A!=='complete')){
+ const bad=structuredClone(r);bad.activePhase='B';bad.authorizedPhaseExceptions=[];
+ A.throws(()=>phaseGate(bad),/Cannot advance phase/);
+}
+
 for(const [k,v] of Object.entries(r.security))A.equal(v,false,k);
 const e=r.unit9Evidence,live=read(e.liveBank),held=read(e.selectedHeldBank),intake=read(e.sourceIntake);
 A.equal(live.questions.length,24);A.equal(held.questions.length,16);A.equal(new Set([...live.questions,...held.questions].map(q=>q.id)).size,40);
