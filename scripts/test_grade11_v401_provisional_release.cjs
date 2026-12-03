@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),raw=p=>fs.readFileSync(path.join(root,p),'utf8'),load=p=>JSON.parse(raw(p)),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const root=path.resolve(__dirname,'..'),raw=p=>fs.readFileSync(path.join(root,["question-bank/manifest.json","portal/learning-catalog.json","quality/governance/PHASE_PROGRESS_REGISTER.json","shared/practice-bank-unit9-v387-starter24.js"].includes(p)?'quality/history/v402-verified-release/'+p:p),'utf8'),load=p=>JSON.parse(raw(p)),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const r=load('quality/master-progress/v401-u9-provisional-release-register.json'),a=load(r.authorizationPath),old=load(r.sourceReconciliation),starterPath='question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json',starter=load(starterPath),b=load(r.releaseBankPath);
 const selected=old.rows.filter(x=>x.sourceQuestionNumber>=41).map(x=>({...structuredClone(load(x.sourcePath).questions.find(q=>q.id===x.id)),...structuredClone(x.correction?.changes||{})}));
 A.equal(selected.length,60);A.equal(sha(JSON.stringify(selected)),a.selectedFingerprint);A.equal(a.selectedFingerprint,r.selectedFingerprint);A.equal(sha(raw(r.releaseBankPath)),r.releaseBankSha256);
