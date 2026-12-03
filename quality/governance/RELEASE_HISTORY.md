@@ -13,3 +13,8 @@
 **Latest verified merge SHA for V390 / #489:** `e5a8767d9d14d27c5cec6dab09b160d11e9dc6ce`.
 
 Keep existing detailed versioned QC and [master-progress README](../master-progress/README.md) for the older timeline. Do not reinterpret closed-unmerged drafts as successful merges, and do not mark "deployed", "student-visible" or "teacher-approved" without their own evidence.
+
+## 3 December 2026 continuation
+- [V391 / #490](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/490) merged, SHA `9252fe757ec14cd88cd893ab47d2ccb1e5341ba3` — governance only.
+- [V392 / #491](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/491) merged, SHA `77248cfd716de2877b39127db6003c45fde76575` — offline unsigned teacher review preparation, no release.
+- V393 — proposed selected-candidate QC and exact fingerprint package; verify actual PR/CI/merge separately. No live count or approval change. [Evidence](UNIT9_SELECTED_REVIEW_V393.md).

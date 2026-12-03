@@ -22,3 +22,6 @@ The **repository and deployed site** answer what is implemented and public; the 
 Refresh the current handoff after a material reviewed merge or academic release, using exact GitHub evidence; update workstreams and decision entries only when their statuses really change. A dated handoff is a snapshot, not an automatically refreshed dashboard. Keep older release IDs and source provenance intact.
 
 **Security:** This repository is publicly readable. Do not commit credentials, held publisher answer keys, restricted textbooks, confidential teacher material, student identities, grades or private personal records. "Teacher-held" draft status means excluded from the student runtime, **not** private GitHub access. Do not enable school-scored assessments or cloud results without explicit academic and security authorization.
+
+## Unit 9 current review path (V393 proposal)
+[V393 exact selected-version workflow](UNIT9_SELECTED_REVIEW_V393.md) supersedes the V392 packet for reviewing the selected batch, while preserving the V392 historical process. Confirm merge/CI before calling V393 implemented.
