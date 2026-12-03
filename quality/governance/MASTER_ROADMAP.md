@@ -34,3 +34,6 @@ This roadmap complements, and never replaces, the extensive [versioned academic 
 
 ## Unit 9 continuation (V393 proposed)
 V392 / #491 merged; V393 consolidates 16 held selected versions and exact-version blank reviewer packet. Q32/Q39 corrections prepared; human independent review and release authorization remain pending. Proceed with source QC of 202 guidebook slots, 11 NBF exercise MCQs and 11 comprehensive-response solution coverage audit independently of the held batch. D-17 photography balance and validated non-predictable option ordering remain downstream improvements. [Workflow](UNIT9_SELECTED_REVIEW_V393.md).
+
+## V394 proposed academic source milestone
+V393 merged; 16 exact selected original drafts remain teacher-held. V394 maps 11 textbook MCQ scientific reviews and 11 comprehensive coverage outlines; no publisher keys or full solutions released. Next detailed 10 SRQ/7 numerical audit and original comprehensive solutions; guidebook 202 positions still held for individual QC. [Audit](UNIT9_TEXTBOOK_EXERCISE_AUDIT_V394.md).

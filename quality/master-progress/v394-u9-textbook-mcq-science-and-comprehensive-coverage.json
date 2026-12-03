@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V394-U09-TEXTBOOK-11MCQ-11CRQ-SOURCE-AUDIT",
+  "baseCommit": "f4fb8b884a10d7cfa9aa1852738bfd6961c8d972",
+  "date": "2026-12-03",
+  "status": "AI-source-QC-and-solution-coverage-hold",
+  "sourceFiles": [
+    {
+      "file": "Unit 9.pdf",
+      "sha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+      "exercisePdfPages": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "exercisePrintedPages": [
+        180,
+        181,
+        182,
+        183
+      ]
+    },
+    {
+      "file": "unit 9 - physics 11.pdf",
+      "sha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+      "role": "registered alternate colour source"
+    },
+    {
+      "file": "unit 9 (Guide Book) 11 physics.pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "inspectedPdfPages": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "printedPages": [
+        358,
+        370
+      ],
+      "excludedRightPage371": true
+    },
+    {
+      "file": "11_Physics_HSSC_I_assessment_framework_50_percent.pdf",
+      "sha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+      "frameworkPdfPages": [
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "historicalGitBlobLocks": {
+    "quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json": "955fbe7e0fa7cad0bdd384c363c8a56c7e745b2a",
+    "quality/master-progress/v386-u9-final-guidebook-source-closeout.json": "9b2b614b43f6593d97c6d20c342afda3806c5bcd",
+    "quality/master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json": "1867b2359212c359af69d022d079f1b517659c76",
+    "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json": "a51935cf4499875ef0aa0ceb0232816da13402a5",
+    "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json": "c7a499699bf2a5c8e4c687cbcd9a6e66ef25312f",
+    "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json": "35e1e9ecf16dc307c438ddc261c8c7e50ce93227",
+    "scripts/grade11_unit09_v392_teacher_batch.cjs": "a14318b5213bbabdffe630c32737995ef151f2e5",
+    "scripts/grade11_unit09_v393_selected_batch.cjs": "c5525040460429375adebd2e59edd188e5c31bc5",
+    "question-bank/manifest.json": "5eb756e71bd2dbec8dd87c2678aeb2b2318387be",
+    "portal/learning-catalog.json": "d946093b6008c29049f3eb0e58eb4e7de1151a66",
+    "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json": "c2cda65efdd37b7b9825c39cc179ead89d080398"
+  },
+  "summary": {
+    "textbookExerciseMcqsAudited": 11,
+    "originalOptionsInspected": 44,
+    "guidebookReproducedMcqsCompared": 11,
+    "comprehensiveCoverageRows": 11,
+    "dedicatedGuidebookComprehensiveSolutionsVerified": 0,
+    "fullOriginalComprehensiveSolutionsPrepared": 0,
+    "shortResponsesStillForDetailedAudit": 10,
+    "numericalsStillForDetailedAudit": 7,
+    "newSourceIdentities": 0,
+    "newStudentItems": 0
+  },
+  "sourceIssues": [
+    {
+      "id": "V394-U9-SRC-01",
+      "reference": "NBF MCQ 1 p180 / guidebook p359",
+      "finding": "Source variant: intensity versus energy and one distractor changed. Final multiplicative factor wording is preferable to ambiguous increase wording."
+    },
+    {
+      "id": "V394-U9-SRC-02",
+      "reference": "NBF MCQ 9 p181",
+      "finding": "Adjacent-node qualification missing; multiple nonadjacent distances can fit the options. Numeric scope also held."
+    },
+    {
+      "id": "V394-U9-SRC-03",
+      "reference": "NBF p173",
+      "finding": "Closed pipe headings confuse allowed resonance order with harmonic number; odd harmonics retained."
+    },
+    {
+      "id": "V394-U9-SRC-04",
+      "reference": "NBF p163",
+      "finding": "Textbook same-direction interference condition is not general; opposite-direction waves superpose as standing waves. Path conditions assume in-phase source emission."
+    },
+    {
+      "id": "V394-U9-SRC-05",
+      "reference": "NBF p166 Example 9.3",
+      "finding": "Carry V382 arithmetic discrepancy; 750 minus 390 is 360 Hz, not 380 Hz."
+    },
+    {
+      "id": "V394-U9-SRC-06",
+      "reference": "NBF p179",
+      "finding": "Avoid claiming all accelerating masses generate detectable gravitational radiation; qualitative binary source and propagation scope only."
+    }
+  ],
+  "scopeCaveat": "Coverage map checks exact textbook questions and guidebook final section; does not claim whole-book exhaustive solution matching or certified publisher keys. Public repo stores paraphrased diagnostics and coverage outlines, no full stems/options, ordered answer key or publisher solution transcription.",
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "officialItemCertification": false,
+  "publisherKeysImported": false,
+  "sourceRightsCleared": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "baselineCounts": {
+    "unit9": 24,
+    "grade11": 2388,
+    "heldOriginalCandidates": 16,
+    "guidebookSlotsHeld": 202,
+    "textbookMcqsHeld": 11
+  },
+  "mcqAudits": [
+    {
+      "id": "XI-U09-TB-EX-MCQ-01",
+      "sourceNumber": "9.1",
+      "exercisePrintedPage": 180,
+      "exercisePdfPage": 27,
+      "topicPages": [
+        155,
+        156
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-01",
+      "proposedSlo": "P-11-D-01",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Application"
+      ],
+      "disposition": "wording-and-source-variant-review",
+      "scientificFinding": "Condition of fixed medium/frequency: intensity scales with amplitude squared. Distinguish final multiplicative factor from fractional increase; wording can invite both readings.",
+      "optionReview": "Checked four alternatives for inverse, linear, square and increment interpretations; guidebook changes intensity to energy and replaces one distractor. Do not treat the versions as verbatim or silently interchange energy and intensity without fixed area/time.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Require clear final-to-initial ratio wording for original future items; retain source variant crosswalk.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-02",
+      "sourceNumber": "9.2",
+      "exercisePrintedPage": 180,
+      "exercisePdfPage": 27,
+      "topicPages": [
+        161,
+        162
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-07",
+      "proposedSlo": "P-11-D-07",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Application"
+      ],
+      "disposition": "scientifically-supported",
+      "scientificFinding": "Equal in-phase displacement amplitudes add linearly. This is amplitude, not intensity.",
+      "optionReview": "Checked four choices against linear addition; product-like, unchanged and cancellation alternatives do not follow in-phase equal-amplitude superposition. The guidebook diagram uses constructive addition.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Keep assumptions; no publisher item release.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-03",
+      "sourceNumber": "9.3",
+      "exercisePrintedPage": 180,
+      "exercisePdfPage": 27,
+      "topicPages": [
+        165,
+        166
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-15",
+      "proposedSlo": "P-11-D-15",
+      "proposedCognitiveLevel": "Understanding",
+      "officialListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding"
+      ],
+      "disposition": "perception-threshold-hold",
+      "scientificFinding": "Difference-frequency modulation persists mathematically; ability to resolve beats depends on frequencies, levels and auditory conditions, not a universal 10 Hz cutoff.",
+      "optionReview": "Checked all four concepts: absence of beats, destruction of waves, absence of interference and claimed inability to hear beats. First three do not follow; last is a textbook-intended approximation, not a universally true claim. Guidebook explanation repeats hard perceptual threshold.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Teach distinction between modulation and resolving individual beats; require qualified wording review.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-04",
+      "sourceNumber": "9.4",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        165
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-15",
+      "proposedSlo": "P-11-D-15",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding"
+      ],
+      "disposition": "cognitive-scope-hold",
+      "scientificFinding": "Use absolute difference of steady horn frequencies, not either source frequency or arithmetic mean.",
+      "optionReview": "Checked four numerical choices with difference-versus-carrier/mean distinction; source calculation and guidebook rationale agree under the standard assumption.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "D-15 lists K/U; do not reclassify an arithmetic task solely to fit it. Car horns are not explicit D-16 musical tuning.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-05",
+      "sourceNumber": "9.5",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        168,
+        169,
+        170
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "proposedSlo": "P-11-D-12",
+      "proposedCognitiveLevel": "Understanding",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "scope-review",
+      "scientificFinding": "Ideal fixed-end string allows integer multiples of fundamental; both entries in a frequency pair must meet that condition.",
+      "optionReview": "Checked all four pairs against the integer-multiple criterion; only one pair meets it. Assumed ordinary fixed-end string model; guidebook uses harmonic multiples.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Teacher to determine whether simple recognition of multiples is Understanding or numerical Application; no exact exam certification.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-06",
+      "sourceNumber": "9.6",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        168,
+        169,
+        170
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "proposedSlo": "P-11-D-12",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "cognitive-scope-hold",
+      "scientificFinding": "For a fixed-end string, n half wavelengths fit its length; third harmonic uses n=3.",
+      "optionReview": "Checked all four lengths with lambda_n=2L/n; distractors fail the boundary condition. Guidebook calculation uses same relation.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "D-12 lists Understanding only; retain as learning numerical pending explicit scope evidence.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-07",
+      "sourceNumber": "9.7",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        166,
+        167
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-11",
+      "proposedSlo": "P-11-D-11",
+      "proposedCognitiveLevel": "Understanding",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "scientifically-supported",
+      "scientificFinding": "A standing-wave displacement node is permanently zero displacement by destructive superposition of equal opposing component waves.",
+      "optionReview": "Checked four alternatives: doubled crests/rarefactions and constructive interference do not define nodes; destructive cancellation is intended. State standing-wave context and displacement rather than pressure node.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Retain teaching concept; graphical formation is required by D-11, so this isolated item is only a provisional topic lead.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-08",
+      "sourceNumber": "9.8",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        161,
+        162,
+        163,
+        180
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-07",
+      "proposedSlo": "P-11-D-08",
+      "proposedCognitiveLevel": "Understanding",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "terminology-scope-hold",
+      "scientificFinding": "General overlapping linear waves obey superposition; interference is broadly the resulting reinforcement/cancellation. A stable interference pattern needs coherence. Textbook itself defines interference using coherent sources.",
+      "optionReview": "Checked refraction, diffraction, interference and reflection concepts. Interference is best among offered alternatives, but the general overlap wording fails the chapter's more precise definition; coherence is not required for all instantaneous interference.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Keep V382 hold; candidate D-08/D-14 scope only after rewriting to actually assess their distinctions, not a direct certified mapping.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-09",
+      "sourceNumber": "9.9",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        166,
+        167
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "proposedSlo": "P-11-D-12",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "wording-and-cognitive-hold",
+      "scientificFinding": "Adjacent displacement nodes are separated by half a wavelength; nonadjacent nodes are integer multiples of that distance.",
+      "optionReview": "Checked all four numeric separations against v/f and node spacing. Under intended adjacent interpretation a unique result exists; as written, other listed distances are possible between nonadjacent nodes in a sufficiently long standing wave. Guidebook assumes adjacent nodes.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Compulsory specify successive/adjacent; numerical cognitive gate remains.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-10",
+      "sourceNumber": "9.10",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        172,
+        174
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-12",
+      "proposedSlo": "P-11-D-12",
+      "proposedCognitiveLevel": "Application",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "cognitive-and-experiment-hold",
+      "scientificFinding": "Shortest ideal one-end-closed resonant air column is a quarter wavelength; end correction neglected; calculate wave speed with correct centimetre conversion and significant figures.",
+      "optionReview": "Checked four numerical speeds against quarter-wave resonance, conversion and rounding. Guidebook uses the same ideal model.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "D-12 Understanding only; D-10 standing-wave experiment is Formative. Do not imply all numerical harmonics are direct exam items.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-MCQ-11",
+      "sourceNumber": "9.11",
+      "exercisePrintedPage": 181,
+      "exercisePdfPage": 28,
+      "topicPages": [
+        175,
+        176
+      ],
+      "guidebookPrintedPages": [
+        359,
+        360
+      ],
+      "guidebookPdfPages": [
+        25,
+        26
+      ],
+      "originalCrosswalkSlo": "P-11-D-05",
+      "proposedSlo": "P-11-D-06",
+      "proposedCognitiveLevel": "Understanding",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "unique-answer-hold",
+      "scientificFinding": "An ideal passive polarizer cannot increase incident intensity; an aligned already-polarized beam may transmit unchanged, a crossed beam may be extinguished, and other states may show reduction.",
+      "optionReview": "Checked increase, decrease, always-zero and unchanged assertions. Decrease and unchanged are possible for different incident states; no universal unique key. Guidebook assumes intensity reduction without stating input state.",
+      "optionsVisuallyInspected": 4,
+      "guidebookKeyAndExplanationVisuallyCompared": true,
+      "action": "Compulsory specify input state and relative axes; D-06 excludes calculation of initial unpolarized-filter loss; preserve publisher hold.",
+      "sourceRightsCleared": false,
+      "publisherKeyCertified": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    }
+  ],
+  "comprehensiveCoverage": [
+    {
+      "id": "XI-U09-TB-EX-CRQ-01",
+      "sourceNumber": "9.1",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        161,
+        162
+      ],
+      "proposedSlo": "P-11-D-07",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Application"
+      ],
+      "disposition": "scope-review",
+      "guidebookCoverage": "not-identified-in-final-exercise",
+      "guidebookRelatedPrintedPages": [],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain vector displacement superposition at the same place/time; use independently drawn resultant graph and worked example for D-07 Application. Definition/discussion alone is not the listed solve-problems demand.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-02",
+      "sourceNumber": "9.2",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        162,
+        163,
+        164
+      ],
+      "proposedSlo": "P-11-D-08",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "summative-topic-candidate",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        361,
+        365
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain reinforcement/cancellation, relative phase, coherent sources for stable patterns, and path differences for in-phase sources. Complete cancellation requires equal amplitudes; same-direction propagation is not generally necessary.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-03",
+      "sourceNumber": "9.3",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        166,
+        167
+      ],
+      "proposedSlo": "P-11-D-11",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "summative-topic-candidate",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        366
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Use graphical superposition of identical opposite-traveling waves at several phases; label displacement nodes/antinodes and no net energy transport. Guidebook additional response discusses nodes/energy but is not a complete formation answer.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-04",
+      "sourceNumber": "9.4",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174
+      ],
+      "proposedSlo": "P-11-D-12",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "split-scope-review",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        366,
+        367
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain fixed-end string and open-open air-column displacement boundaries and all integer harmonics; closed-open supports odd harmonics only. Second/third allowed closed modes are third/fifth harmonics, not second/third harmonics. Separate D-10 formative experiment and numerical application.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-05",
+      "sourceNumber": "9.5",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        165,
+        166
+      ],
+      "proposedSlo": "P-11-D-15",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Knowledge",
+        "Understanding"
+      ],
+      "disposition": "summative-topic-candidate",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        365
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain gradual relative-phase drift and alternation of envelope maxima/minima, beat frequency absolute difference, equal-frequency limit and tuning context. Correct textbook worked-example arithmetic separately; no hard perceptual cutoff.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-06",
+      "sourceNumber": "9.6",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        175,
+        176,
+        177
+      ],
+      "proposedSlo": "P-11-D-17",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "summative-topic-candidate",
+      "guidebookCoverage": "related-subparts-present-not-dedicated",
+      "guidebookRelatedPrintedPages": [
+        364
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Cover selective attenuation of polarized skylight to enhance cloud contrast; stress-induced optical patterns and analyzer rotation in transparent models. Dense fringes warrant investigation, not exact stress or certain failure. Related guidebook subparts occur separately.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-07",
+      "sourceNumber": "9.7",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        156,
+        157,
+        158,
+        159,
+        160,
+        161
+      ],
+      "proposedSlo": "P-11-D-02",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "mixed-scope-hold",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        362,
+        364
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Define Doppler shift, explain moving source with stationary observer and approaching/receding signs under D-02/D-03; applications D-04. Moving observer/stationary source cases taught in NBF but expressly not required for final examination; split them out.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-08",
+      "sourceNumber": "9.8",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        162,
+        163,
+        164
+      ],
+      "proposedSlo": "P-11-D-08",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "experiment-scope-review",
+      "guidebookCoverage": "not-identified-in-final-exercise",
+      "guidebookRelatedPrintedPages": [],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "NBF sound interference tube: split paths and vary path difference; loud/quiet output, equal-amplitude assumption for silence. D-08 types and D-14 coherence are conceptual; full experimental apparatus demand is not explicitly specified by those SLOs.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-09",
+      "sourceNumber": "9.9",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        175,
+        176,
+        177
+      ],
+      "proposedSlo": "P-11-D-05",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "split-scope-review",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        362,
+        363,
+        364
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain transverse-only polarization, polarizer/analyzer production and detection by rotation; Malus law for already plane-polarized light D-06. Do not require first-filter unpolarized intensity calculations. Production/detection apparatus extent needs review.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-10",
+      "sourceNumber": "9.10",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        179,
+        180
+      ],
+      "proposedSlo": "P-11-D-18",
+      "officialAssessment": "Summative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "split-scope-review",
+      "guidebookCoverage": "partial-related-response",
+      "guidebookRelatedPrintedPages": [
+        363
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Explain qualitative outward gravitational radiation from accelerating orbital binary masses at light speed. Avoid blanket claim every accelerating mass radiates detectably; distinguish sources from waves. Stretch/compress, tiny amplitude and interferometer D-19/20/21 are formative.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    },
+    {
+      "id": "XI-U09-TB-EX-CRQ-11",
+      "sourceNumber": "9.11",
+      "exercisePrintedPage": 182,
+      "exercisePdfPage": 29,
+      "topicPages": [
+        179,
+        180
+      ],
+      "proposedSlo": "P-11-D-21",
+      "officialAssessment": "Formative",
+      "officialListedCognitiveLevels": [
+        "Understanding"
+      ],
+      "disposition": "formative-only",
+      "guidebookCoverage": "topic-explanation-not-dedicated",
+      "guidebookRelatedPrintedPages": [
+        358
+      ],
+      "guidebookDedicatedSolutionVerified": false,
+      "coverageOutline": "Qualitative laser-interference detection concept; no working/setup details required by D-21. Guidebook p.358 topic passage describes arm-length changes, not a dedicated final exercise answer. Not direct final theory examination.",
+      "fullOriginalSolutionPrepared": false,
+      "sourceRightsCleared": false,
+      "humanApproved": false,
+      "officialItemCertified": false,
+      "studentPublishApproved": false
+    }
+  ]
+}

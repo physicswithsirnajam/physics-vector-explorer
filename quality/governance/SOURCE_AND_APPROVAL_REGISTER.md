@@ -29,3 +29,6 @@ Keep actual copyrighted textbook PDFs in authorized, appropriately access-contro
 
 ## V393 selected-candidate proposal
 [16 exact selected versions and source evidence](../master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json) and [review workflow](UNIT9_SELECTED_REVIEW_V393.md). Actual NBF copies and supplementary guidebook match V381 SHA-256 fingerprints; supplied official framework PDF fingerprint recorded. 14 proposed U, 2 A, four summative SLOs; Q39 Rayleigh/90-degree proposal rejected for required scope. No official item-level or human approvals; blank CSV only. Source rights and student release remain held; no publisher content or confidential evidence imported.
+
+## V394 proposed textbook source audit
+[11 MCQ and 11 CRQ audit](../master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json) records actual source file hashes, page references, paraphrased science/option diagnostics and comprehensive coverage outlines. No verbatim publisher stems/options/keys, full comprehensive solutions, human certification, source rights clearance or publication. V393 exact selected drafts remain held.
