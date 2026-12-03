@@ -26,3 +26,6 @@ A per-question teacher approval is legitimate only if the actual qualified teach
 
 ## Secure source handling
 Keep actual copyrighted textbook PDFs in authorized, appropriately access-controlled user Project sources/Drive if required; **do not place scans or restricted answer keys in the public repo**. No private student names, grades, credentials or school data in public source references.
+
+## V393 selected-candidate proposal
+[16 exact selected versions and source evidence](../master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json) and [review workflow](UNIT9_SELECTED_REVIEW_V393.md). Actual NBF copies and supplementary guidebook match V381 SHA-256 fingerprints; supplied official framework PDF fingerprint recorded. 14 proposed U, 2 A, four summative SLOs; Q39 Rayleigh/90-degree proposal rejected for required scope. No official item-level or human approvals; blank CSV only. Source rights and student release remain held; no publisher content or confidential evidence imported.

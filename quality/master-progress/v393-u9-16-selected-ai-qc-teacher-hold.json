@@ -1,0 +1,1808 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V393-U09-16-SELECTED-AI-QC-HOLD",
+  "baseCommit": "77248cfd716de2877b39127db6003c45fde76575",
+  "date": "2026-12-03",
+  "status": "held-AI-preflight-not-student-bank",
+  "questionCount": 16,
+  "selectionCounts": {
+    "V390_PROPOSED": 7,
+    "V393_REFINED": 8,
+    "V389_ORIGINAL": 1
+  },
+  "historicalGitBlobLocks": {
+    "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json": "a51935cf4499875ef0aa0ceb0232816da13402a5",
+    "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json": "c7a499699bf2a5c8e4c687cbcd9a6e66ef25312f",
+    "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json": "35e1e9ecf16dc307c438ddc261c8c7e50ce93227",
+    "quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json": "955fbe7e0fa7cad0bdd384c363c8a56c7e745b2a",
+    "scripts/grade11_unit09_v392_teacher_batch.cjs": "a14318b5213bbabdffe630c32737995ef151f2e5",
+    "quality/governance/UNIT9_TEACHER_REVIEW_WORKFLOW.md": "72e7761ed5a4bd010838d06bfcf8af4f949118d7",
+    ".github/workflows/validate-grade11-v392-unit9-teacher-delegation.yml": "8b4aacefbc43e034db941d94bc73d366974a5230"
+  },
+  "academicSources": [
+    {
+      "name": "Unit 9.pdf",
+      "sha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+      "printedPages": [
+        154,
+        183
+      ]
+    },
+    {
+      "name": "unit 9 - physics 11.pdf",
+      "sha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+      "printedPages": [
+        154,
+        183
+      ]
+    },
+    {
+      "name": "unit 9 (Guide Book) 11 physics.pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "scope": "supplementary held source; no publisher questions copied"
+    },
+    {
+      "name": "11_Physics_HSSC_I_assessment_framework_50_percent.pdf",
+      "sha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+      "frameworkPdfPages": [
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "reviewSummary": {
+    "originalOptionInstances": 64,
+    "v390OptionInstances": 44,
+    "refinedOptionInstances": 32,
+    "selectedOptions": 64,
+    "compulsoryCorrections": [
+      32,
+      39
+    ],
+    "refinements": [
+      26,
+      27,
+      30,
+      33,
+      35,
+      38,
+      39,
+      40
+    ],
+    "cognitive": {
+      "Understanding": 14,
+      "Application": 2
+    },
+    "q39RejectedV390Reason": "Rayleigh scattering and approximately 90-degree geometry are not established as required in supplied NBF/FBISE; retained historically, not selected.",
+    "remainingScopeNotes": "Ordinary ideal beat conditions; photoelastic band density can indicate gradients, not guaranteed maximum stress/failure; D-17 coverage 1 sky/3 stress; develop distinct sky coverage later.",
+    "reviewType": "AI multi-pass review; independent teacher certification not inferred"
+  },
+  "answerOrder": {
+    "historicalKeys": "ABCDABCDABCDABCD",
+    "finding": "Exact ABCD repetition four times; balanced counts do not eliminate predictability.",
+    "action": "Keep stable source option IDs and review order. Before fixed-order assessment/publication require a validated bijective presentation permutation with key and rationale mapping. No runtime permutation applied in V393.",
+    "exampleDisplayKeys": "CADBBDCADBACACBD"
+  },
+  "studentBankImportAllowed": false,
+  "qualifiedHumanSignoff": false,
+  "officialItemCertification": false,
+  "studentPublishAuthorized": false,
+  "schoolScoredEligible": false,
+  "cloudResultSaving": false,
+  "publisherKeysImported": false,
+  "baselineCounts": {
+    "unit9": 24,
+    "grade11": 2388,
+    "guidebookSlotsHeld": 202,
+    "textbookExerciseMcqsHeld": 11
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V389-25",
+      "sourceQuestionNumber": 25,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-25",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-25",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "A roadside Doppler radar compares the outgoing microwave signal with the echo from a car moving along the radar beam. Which measured difference is used to infer the car's radial speed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A frequency shift between the outgoing and returned microwaves"
+        },
+        {
+          "id": "B",
+          "text": "The round-trip delay from a single transmitted pulse, without comparing successive distances"
+        },
+        {
+          "id": "C",
+          "text": "A change in the echo's strength caused solely by the reflecting surface"
+        },
+        {
+          "id": "D",
+          "text": "The total number of pulses that the radar is configured to transmit"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "The Doppler frequency difference is related to the component of target velocity along the radar beam; reflection can produce a shifted return.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The Doppler frequency difference is related to the component of target velocity along the radar beam; reflection can produce a shifted return.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "One round-trip travel delay can estimate range but does not by itself identify the target's radial speed without changes over time.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Echo strength depends on several factors, including reflectivity and distance, and is not the Doppler frequency difference used here.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The preset number of radar pulses is a transmitter setting, not the observed frequency shift that reveals radial target motion.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          160
+        ],
+        "singlePagePdfPages": [
+          7
+        ],
+        "officialSlo": "P-11-D-04",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF 9.2.1 radar speed traps compare reflected frequency; single range measurement is not radial speed."
+      },
+      "distinctAssessmentTarget": "radar frequency shift vs range/strength",
+      "selectionReason": "Original non-key choices (device casing, pavement temperature, car length) are implausibly unrelated to Doppler instrumentation; replace with authentic signal-based misconceptions.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-26",
+      "sourceQuestionNumber": 26,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-26",
+        "proposalPath": null,
+        "proposalId": null,
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "retain"
+      },
+      "stem": "An astronomer compares a star's known spectral lines with those observed on Earth. If the star is moving away along the line of sight, how are the lines shifted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Toward shorter wavelengths, indicating blueshift"
+        },
+        {
+          "id": "B",
+          "text": "Toward longer wavelengths, indicating redshift"
+        },
+        {
+          "id": "C",
+          "text": "They remain unchanged because the speed of light is constant"
+        },
+        {
+          "id": "D",
+          "text": "All spectral lines shift to the same wavelength"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Recession produces redshift, increasing the observed wavelengths of spectral features relative to their rest wavelengths.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Shorter wavelengths indicate approach, not recession.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Recession shifts observed spectral lines to longer wavelengths.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Constant light speed does not imply constant observed wavelength; frequency and wavelength shift together.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Distinct spectral features do not merge into a single wavelength.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          160
+        ],
+        "singlePagePdfPages": [
+          7
+        ],
+        "officialSlo": "P-11-D-04",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF Fig. 9.2 distinguishes recession redshift from approach blueshift."
+      },
+      "distinctAssessmentTarget": "astronomical recession redshift",
+      "selectionReason": "Replace weak zero-wavelength and brightness-only alternatives with related misconceptions.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-27",
+      "sourceQuestionNumber": 27,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-27",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-27",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "A clinician directs a Doppler ultrasound beam along the direction of blood flow in a vessel. Which quantity can be estimated from the frequency change of the reflected ultrasound?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The diameter of the vessel from the frequency shift alone"
+        },
+        {
+          "id": "B",
+          "text": "The blood pressure from the frequency shift alone"
+        },
+        {
+          "id": "C",
+          "text": "The speed of blood flowing through the vessel"
+        },
+        {
+          "id": "D",
+          "text": "The total volume of blood flowing through the vessel per second, without knowing its cross-sectional area"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Doppler ultrasound uses the frequency shift caused by moving blood to estimate blood-flow speed when the beam is aligned with the flow.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Vessel diameter requires geometric or imaging information.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Pressure is not measured directly by the Doppler shift alone.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "For a calibrated Doppler system aligned with flow, the shift measures the speed component along the beam, here the flow speed.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Volume flow rate additionally requires cross-sectional area and suitable velocity information.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          160,
+          161
+        ],
+        "singlePagePdfPages": [
+          7,
+          8
+        ],
+        "officialSlo": "P-11-D-04",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF pp. 160–161 describes Doppler ultrasound blood-flow assessment; aligned-beam assumption supplied in stem."
+      },
+      "distinctAssessmentTarget": "aligned medical Doppler speed",
+      "selectionReason": "State beam alignment rather than require unintroduced angle-dependent ultrasound theory.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-28",
+      "sourceQuestionNumber": 28,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-28",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-28",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "A stationary sonar transmitter receives an echo reflected from a submarine moving directly toward it through still water. Compared with the echo from the same submarine held stationary, what happens to the received echo frequency?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It stays at the transmitted frequency because reflection can never shift wave frequency"
+        },
+        {
+          "id": "B",
+          "text": "It becomes lower because a reflected echo always has a lower frequency"
+        },
+        {
+          "id": "C",
+          "text": "It changes only in intensity while its frequency necessarily remains unchanged"
+        },
+        {
+          "id": "D",
+          "text": "It becomes higher because the approaching reflector produces a Doppler shift"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "An approaching moving reflector causes a higher returned echo frequency than an otherwise identical stationary reflector.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A moving reflecting surface can impose a Doppler shift on a returned wave, even when the transmitter is stationary.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "A reflected wave does not invariably have a lower frequency; the direction of the reflecting target's motion matters.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "An echo's frequency can change when it is reflected from a moving target, not just its amplitude or intensity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "An approaching moving reflector causes a higher returned echo frequency than an otherwise identical stationary reflector.",
+          "provisionalCorrect": true
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          159
+        ],
+        "singlePagePdfPages": [
+          6
+        ],
+        "officialSlo": "P-11-D-04",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF p. 159 describes sonar reflected frequency shift; approaching reflector increases frequency under ordinary subsonic conditions."
+      },
+      "distinctAssessmentTarget": "sonar approaching reflector frequency",
+      "selectionReason": "Replace dimensionally impossible amplitude-frequency distractor and obviously impossible zero-frequency distractor with common reflection misconceptions.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-29",
+      "sourceQuestionNumber": 29,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-29",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-29",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "Two nearby but unequal audio frequencies are sounded together at a fixed point. What produces the regularly changing loudness commonly called beats?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The relative phase changes gradually, alternately reinforcing and cancelling sound"
+        },
+        {
+          "id": "B",
+          "text": "Each individual source must periodically change its own emitted frequency"
+        },
+        {
+          "id": "C",
+          "text": "The speed of sound must alternate whenever the loudness reaches a minimum"
+        },
+        {
+          "id": "D",
+          "text": "The two source frequencies must be exactly identical to create repeated beats"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Nearby unequal frequencies make the phase relation drift, leading to alternating constructive and destructive superposition at a listener.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Nearby unequal frequencies make the phase relation drift, leading to alternating constructive and destructive superposition at a listener.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Ordinary beats can occur with both emitters holding constant but slightly different frequencies; neither must change its pitch periodically.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "A changing speed of sound is not necessary to create a beat envelope when two stable nearby frequencies interfere.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Identical frequencies with fixed phase difference do not cause a slow drifting beat envelope; a small difference in frequency is required.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-15"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165
+        ],
+        "singlePagePdfPages": [
+          12
+        ],
+        "officialSlo": "P-11-D-15",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Knowledge",
+          "Understanding"
+        ],
+        "note": "NBF Fig. 9.6 and Eq. 9.10: phase drifts for unequal frequencies; destructive interference may be partial or complete."
+      },
+      "distinctAssessmentTarget": "beats origin relative phase drift",
+      "selectionReason": "Improve unrealistically absurd temperature-doubling distractor while preserving the unique relative-phase interpretation of beats.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-30",
+      "sourceQuestionNumber": 30,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-30",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-30",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "At a quiet interval of a regular beat pattern produced by two similar-frequency tones, what is happening to the sound disturbances at the listener?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The two arriving waves are reinforcing in phase, so their resultant amplitude is smallest"
+        },
+        {
+          "id": "B",
+          "text": "The waves interfere destructively, reducing their resultant amplitude, possibly to zero"
+        },
+        {
+          "id": "C",
+          "text": "The amplitude of each source must briefly become zero"
+        },
+        {
+          "id": "D",
+          "text": "Both source frequencies must momentarily fall at every minimum"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Destructive interference reduces the resultant amplitude and can produce complete cancellation when the arriving waves have equal amplitudes and opposite phases.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "In-phase superposition gives the largest envelope amplitude.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Opposite-phase contributions give the minimum envelope; zero is possible for equal amplitudes.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "The separate sources need not cease vibrating.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Steady source frequencies need not change as relative phase evolves.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-15"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165
+        ],
+        "singlePagePdfPages": [
+          12
+        ],
+        "officialSlo": "P-11-D-15",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Knowledge",
+          "Understanding"
+        ],
+        "note": "NBF Fig. 9.6: minimum envelope |A1−A2|, zero for equal amplitudes."
+      },
+      "distinctAssessmentTarget": "beat minimum destructive interference",
+      "selectionReason": "Include exact cancellation for equal-amplitude waves, omitted by the earlier partial/nearly-complete wording.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-31",
+      "sourceQuestionNumber": 31,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-31",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-31",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "Two steady sound sources emit exactly the same frequency and maintain a fixed phase difference at a listener. Which statement about a slow beat pattern due to a frequency difference is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Their beat envelope must oscillate at twice the common source frequency"
+        },
+        {
+          "id": "B",
+          "text": "A changing beat envelope is guaranteed whenever the source amplitudes differ"
+        },
+        {
+          "id": "C",
+          "text": "No slow periodic beat envelope arises from a frequency difference"
+        },
+        {
+          "id": "D",
+          "text": "The beat rate equals the common frequency of either source"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Because the frequencies are equal, the difference frequency is zero and no slow periodic beat envelope is generated.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Two equal frequencies do not create a slow difference-frequency envelope; doubling the common frequency is not the beat rate.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Unequal amplitudes can change the net amplitude, but with a fixed phase relation they do not produce a drifting beat envelope.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Because the frequencies are equal, the difference frequency is zero and no slow periodic beat envelope is generated.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The beat rate depends on the difference between source frequencies; it is not automatically equal to either source frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-15"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165,
+          166
+        ],
+        "singlePagePdfPages": [
+          12,
+          13
+        ],
+        "officialSlo": "P-11-D-15",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Knowledge",
+          "Understanding"
+        ],
+        "note": "NBF pp. 165–166: identical steady frequencies and fixed phase produce no difference-frequency envelope."
+      },
+      "distinctAssessmentTarget": "equal-frequency boundary",
+      "selectionReason": "Replace the blinking-based distractor and clarify that a constant phase relation does not generate a slow difference-frequency beat.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-32",
+      "sourceQuestionNumber": 32,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-32",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-32",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "compulsory"
+      },
+      "stem": "Two steady, audible tones have different but close frequencies. If their positive frequency difference becomes smaller but remains nonzero, what happens to the interval between successive beat loudness maxima?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It becomes shorter because the source frequencies are close"
+        },
+        {
+          "id": "B",
+          "text": "It approaches zero as the tones approach the same frequency"
+        },
+        {
+          "id": "C",
+          "text": "It stays fixed as long as the two tones are individually audible"
+        },
+        {
+          "id": "D",
+          "text": "It becomes longer because the beat frequency is reduced"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "The beat rate equals the magnitude of the difference frequency, so a smaller nonzero rate means maxima are farther apart.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A smaller difference frequency leads to a longer rather than shorter interval between successive loudness maxima.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The interval is inversely proportional to the nonzero frequency difference, so it does not approach zero as the tones converge.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Simply keeping both tones audible does not make their changing difference frequency or beat interval constant.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The beat rate equals the magnitude of the difference frequency, so a smaller nonzero rate means maxima are farther apart.",
+          "provisionalCorrect": true
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-15"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165,
+          166
+        ],
+        "singlePagePdfPages": [
+          12,
+          13
+        ],
+        "officialSlo": "P-11-D-15",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Knowledge",
+          "Understanding"
+        ],
+        "note": "NBF Eq. 9.10 and frequency definition imply beat interval 1/|f1−f2| only for nonzero difference. Exact equality has no periodic beat maxima."
+      },
+      "distinctAssessmentTarget": "nonzero beat period inverse relation",
+      "selectionReason": "The original says the frequency difference becomes smaller but permits reaching zero; at zero beat rate, the interval between successive beat maxima is not defined. Explicitly require a positive nonzero difference.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-33",
+      "sourceQuestionNumber": 33,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-33",
+        "proposalPath": null,
+        "proposalId": null,
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "retain"
+      },
+      "stem": "A student adjusts a musical instrument while comparing its note with a stable reference tuning fork. The audible beats become progressively slower. What does this indicate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The instrument frequency is getting closer to the reference frequency"
+        },
+        {
+          "id": "B",
+          "text": "The instrument frequency must be higher than the reference frequency"
+        },
+        {
+          "id": "C",
+          "text": "The instrument frequency must be lower than the reference frequency"
+        },
+        {
+          "id": "D",
+          "text": "The instrument frequency is getting farther from the reference frequency"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Slower beats indicate a decreasing magnitude of the frequency difference, without establishing which source has the higher frequency.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A reduced beat frequency is a smaller absolute frequency difference.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "The instrument could be above or below the reference.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The instrument could be above or below the reference.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Increasing the separation would increase the beat rate.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-16"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165,
+          166
+        ],
+        "singlePagePdfPages": [
+          12,
+          13
+        ],
+        "officialSlo": "P-11-D-16",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding",
+          "Application"
+        ],
+        "note": "NBF p. 166 piano tuning: beat rate approaches zero as frequencies match."
+      },
+      "distinctAssessmentTarget": "observed tuning convergence",
+      "selectionReason": "Replace weak energy and loudness distractors with tuning-sign misconceptions.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-34",
+      "sourceQuestionNumber": 34,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V389_ORIGINAL",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-34",
+        "proposalPath": null,
+        "proposalId": null,
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "retain"
+      },
+      "stem": "A string instrument's note is known to be slightly below a reference tuning fork. Tightening the string increases its frequency. What should initially happen to the beat rate as the note approaches the reference?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It increases because tension always increases beat frequency"
+        },
+        {
+          "id": "B",
+          "text": "It decreases because the difference between the two pitches becomes smaller"
+        },
+        {
+          "id": "C",
+          "text": "It immediately becomes the sum of the two sound frequencies"
+        },
+        {
+          "id": "D",
+          "text": "It becomes independent of the instrument's note frequency"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "As the lower note rises toward the fixed reference frequency, their frequency difference shrinks and beats slow.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Raising a note that starts below the reference narrows the difference at first, so the beat rate does not initially increase.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "As the lower note rises toward the fixed reference frequency, their frequency difference shrinks and beats slow.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "The ordinary beat rate is tied to the frequency difference rather than the sum of the two frequencies.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Changing the instrument's frequency relative to a fixed reference directly changes the frequency difference and beat rate.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-16"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          166
+        ],
+        "singlePagePdfPages": [
+          13
+        ],
+        "officialSlo": "P-11-D-16",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding",
+          "Application"
+        ],
+        "note": "NBF p. 166 tuning by tension and p. 168 string frequency relation; initial note below reference is specified."
+      },
+      "distinctAssessmentTarget": "prediction for tightening from below",
+      "selectionReason": "Retain scientifically valid original after second-pass review.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-35",
+      "sourceQuestionNumber": 35,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-35",
+        "proposalPath": null,
+        "proposalId": null,
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "retain"
+      },
+      "stem": "A player hears five beats per second while comparing an instrument with a tuning fork. Why is that observation alone insufficient to decide whether the instrument note is higher or lower than the fork?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The instrument frequency must be 5 Hz higher than the reference"
+        },
+        {
+          "id": "B",
+          "text": "The instrument frequency must be 5 Hz lower than the reference"
+        },
+        {
+          "id": "C",
+          "text": "Beat frequency gives the magnitude of the frequency difference, not its sign"
+        },
+        {
+          "id": "D",
+          "text": "The two frequencies must be equal, with different amplitudes"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "A beat frequency of 5 Hz is possible when the instrument frequency is either 5 Hz above or 5 Hz below the reference.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Five hertz above is possible but not necessary.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Five hertz below is possible but not necessary.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The absolute difference is 5 Hz; its sign is unknown.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Equal steady frequencies with a fixed phase relation produce no ordinary difference-frequency beats.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-16"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          165,
+          166
+        ],
+        "singlePagePdfPages": [
+          12,
+          13
+        ],
+        "officialSlo": "P-11-D-16",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding",
+          "Application"
+        ],
+        "note": "NBF Eq. 9.10 absolute difference: 5 Hz may mean above or below reference; interpretation, not numerical computation."
+      },
+      "distinctAssessmentTarget": "unsigned frequency difference",
+      "selectionReason": "Replace unrelated alternatives with plausible sign and amplitude misconceptions.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-36",
+      "sourceQuestionNumber": 36,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.5",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-36",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-36",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "While tuning a string against a steady reference tone, beats slow to nearly zero and then speed up as the musician continues tightening. What is the best interpretation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The reference tone must stop vibrating at the moment the beats nearly disappear"
+        },
+        {
+          "id": "B",
+          "text": "The string is guaranteed to remain below the reference pitch after the beat minimum"
+        },
+        {
+          "id": "C",
+          "text": "Faster beats after the minimum prove the reference changed its pitch"
+        },
+        {
+          "id": "D",
+          "text": "The string likely passed through the matching pitch, so the musician should reverse slightly"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "As the tightened string's frequency crosses the reference, their difference first reaches a minimum then increases.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The reference can continue vibrating steadily even when the instrument and reference briefly match in pitch.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "A minimum followed by increasing beat rate under continued tightening suggests the string may have passed above the reference pitch.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "A stable reference can remain at fixed frequency while the instrument crosses its value and the beat rate rises again.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "As the tightened string's frequency crosses the reference, their difference first reaches a minimum then increases.",
+          "provisionalCorrect": true
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-16"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          166
+        ],
+        "singlePagePdfPages": [
+          13
+        ],
+        "officialSlo": "P-11-D-16",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding",
+          "Application"
+        ],
+        "note": "NBF p. 166 tension tuning: if tightening passes matching pitch, beat rate increases again; likely overshoot under steady conditions."
+      },
+      "distinctAssessmentTarget": "passing through matching pitch",
+      "selectionReason": "Original distractor about string length suddenly becoming infinite is not a realistic tuning misconception.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-37",
+      "sourceQuestionNumber": 37,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.8.3",
+      "selectedVersion": "V390_PROPOSED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-37",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-37",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "A photographer rotates a polarizing filter while viewing a clear portion of the daylight sky. Why can the sky's apparent contrast change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some scattered skylight is polarized, and the filter selects a transmission direction"
+        },
+        {
+          "id": "B",
+          "text": "The filter alters how strongly sunlight is scattered by atmospheric molecules before reaching the camera"
+        },
+        {
+          "id": "C",
+          "text": "The filter changes the frequency of scattered skylight so that blue becomes red"
+        },
+        {
+          "id": "D",
+          "text": "All skylight is entirely unpolarized and is transmitted equally for every filter orientation"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Scattered sky light can be partially polarized, so rotating a polarizer changes transmission and the perceived contrast.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Scattered sky light can be partially polarized, so rotating a polarizer changes transmission and the perceived contrast.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "A camera-mounted polarizer changes the light admitted into the lens; it does not rearrange how the atmosphere scattered the light.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Ordinary linear polarizers select electric-field orientations rather than changing the frequency of transmitted skylight.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Daylight scattered by the atmosphere is often partially polarized, and its transmission can depend strongly on filter angle.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-17"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          177
+        ],
+        "singlePagePdfPages": [
+          24
+        ],
+        "officialSlo": "P-11-D-17",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF p. 177 sky photography and p. 176 selective transmission: partially polarized skylight can be attenuated; no geometry model required."
+      },
+      "distinctAssessmentTarget": "sky contrast mechanism",
+      "selectionReason": "Three original distractors involve impossible effects on the Sun or atmosphere and do not test the actual polarization mechanism.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-38",
+      "sourceQuestionNumber": 38,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.8.3",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-38",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-38",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "optional"
+      },
+      "stem": "A transparent plastic specimen is placed between polarizing filters while mechanical load is applied. Coloured patterns appear in a suitable optical arrangement. What explains the usefulness of these patterns?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mechanical loading produces the same optical pattern independently of the polarization arrangement"
+        },
+        {
+          "id": "B",
+          "text": "Applied stress affects the polarization behaviour of light passing through the plastic"
+        },
+        {
+          "id": "C",
+          "text": "The patterns depend only on the thickness of the plastic and never on stress"
+        },
+        {
+          "id": "D",
+          "text": "The filters reveal stress by measuring the plastic's electrical resistance"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Mechanical stress can alter the polarization behaviour of transmitted light, producing patterns that help investigate stress in transparent materials.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The optical arrangement and analyzer orientation affect the visible pattern.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Stress-induced optical anisotropy can change transmitted polarization; textbook-level wording suffices.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Both thickness and stress can affect patterns; stress is not irrelevant.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Polarizers select light components, not electrical resistance.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-17"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          177
+        ],
+        "singlePagePdfPages": [
+          24
+        ],
+        "officialSlo": "P-11-D-17",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF p. 177 stress patterns in transparent plastic; p. 176 selective transmission. Supplementary birefringence terminology not required."
+      },
+      "distinctAssessmentTarget": "stress-dependent optical behaviour",
+      "selectionReason": "Avoid requiring birefringence terminology absent from the supplied NBF section.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-39",
+      "sourceQuestionNumber": 39,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.8.3",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-39",
+        "proposalPath": "quality/master-progress/v390-u9-v389-candidate-science-review-proposals.json",
+        "proposalId": "XI-U09-V389-39",
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "compulsory"
+      },
+      "stem": "A transparent plastic model is placed between two polarizing plates for stress analysis. While keeping the mechanical load unchanged, a student rotates the upper polarizing plate. Why may the observed colour pattern change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rotation of the plate necessarily increases the mechanical load on the model"
+        },
+        {
+          "id": "B",
+          "text": "The polarizing plate converts the incident light into new wavelengths"
+        },
+        {
+          "id": "C",
+          "text": "Changing the plate's orientation changes which polarization components of the light are transmitted"
+        },
+        {
+          "id": "D",
+          "text": "Any change in colour proves that a new region of mechanical stress has developed"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Rotating the polarizing plate changes the transmission of differently polarized light components, so the visible pattern can change even when the mechanical load remains constant.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Optical plate rotation does not necessarily change the model's mechanical load.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "An ordinary passive polarizer selects components rather than generating new optical frequencies.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Rotating the analyzer changes transmission of polarization components, as described on NBF p. 177.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "An optical change at fixed loading is not proof of new mechanical stress.",
+          "provisionalCorrect": false
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-17"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          177
+        ],
+        "singlePagePdfPages": [
+          24
+        ],
+        "officialSlo": "P-11-D-17",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF p. 177 explicitly describes colour pattern changes upon top plate rotation. Mechanical load fixed in stem; no Rayleigh or scattering-angle requirement."
+      },
+      "distinctAssessmentTarget": "fixed-load analyzer rotation",
+      "selectionReason": "Compulsory replacement: original duplicates Q37; V390 Rayleigh/90-degree geometry is scientifically defensible enrichment but not established as required in NBF p. 177 or D-17. Select fixed-load analyzer rotation instead.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    },
+    {
+      "id": "XI-U09-V389-40",
+      "sourceQuestionNumber": 40,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.8.3",
+      "selectedVersion": "V393_REFINED",
+      "sourceProvenance": {
+        "originalPath": "quality/master-progress/v389-u9-16-independent-gap-slo-mcq-teacher-hold.json",
+        "originalId": "XI-U09-V389-40",
+        "proposalPath": null,
+        "proposalId": null,
+        "decisionMatrixPath": "quality/master-progress/v390-u9-v389-16-question-science-review-decision-matrix.json",
+        "originalAuthoring": "Independent original portal question; not a publisher transcription",
+        "priorQcClass": "retain"
+      },
+      "stem": "During stress analysis of a transparent plastic model between polarizing plates, a student observes a region with a large concentration of coloured bands. What is the most appropriate interpretation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The region must be completely free of mechanical stress"
+        },
+        {
+          "id": "B",
+          "text": "The coloured bands are caused solely by the chemical composition of the plastic"
+        },
+        {
+          "id": "C",
+          "text": "The exact stress at every point can be determined from the colours alone, without calibration"
+        },
+        {
+          "id": "D",
+          "text": "The region should be investigated for possible concentration of structural stress"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Concentrated stress-related optical patterns help identify regions that may require closer investigation for structural stress concentrations.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Fringe concentration is not proof of a stress-free region.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Stress-dependent optics contribute to the pattern, not chemical composition alone.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Quantitative stress inference requires calibration, geometry and optical interpretation.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Dense stress-related patterns may indicate steep stress gradients and warrant investigation; they do not prove absolute maximum stress or failure.",
+          "provisionalCorrect": true
+        }
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "topicSloCodes": [
+        "P-11-D-17"
+      ],
+      "sloCodes": [],
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "sourceEvidence": {
+        "textbook": "Unit 9.pdf",
+        "printedPages": [
+          177
+        ],
+        "singlePagePdfPages": [
+          24
+        ],
+        "officialSlo": "P-11-D-17",
+        "frameworkPrintedPages": [
+          10
+        ],
+        "frameworkPdfPages": [
+          16
+        ],
+        "officialAssessment": "Summative",
+        "officialCognitiveLevels": [
+          "Understanding"
+        ],
+        "note": "NBF p. 177 concentrated coloured bands prompt investigation; dense fringes may indicate gradients, not exact stress or guaranteed failure."
+      },
+      "distinctAssessmentTarget": "interpretation of concentrated stress fringes",
+      "selectionReason": "Separate pattern interpretation from Q38 mechanism; avoid claiming exact stress or guaranteed failure from colour alone.",
+      "aiQcStatus": "AI-preflight-suitable-pending-human-review",
+      "teacherReviewDecision": "PENDING",
+      "active": false,
+      "publicSelfPractice": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "studentPublishApproved": false,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "stimulusSetId": null
+    }
+  ]
+}

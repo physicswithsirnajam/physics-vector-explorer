@@ -31,3 +31,6 @@
 - Keep a rolling handoff and register meaningful new brainstorming in the decision/backlog document below.
 
 This roadmap complements, and never replaces, the extensive [versioned academic master-progress dashboard](../master-progress/README.md).
+
+## Unit 9 continuation (V393 proposed)
+V392 / #491 merged; V393 consolidates 16 held selected versions and exact-version blank reviewer packet. Q32/Q39 corrections prepared; human independent review and release authorization remain pending. Proceed with source QC of 202 guidebook slots, 11 NBF exercise MCQs and 11 comprehensive-response solution coverage audit independently of the held batch. D-17 photography balance and validated non-predictable option ordering remain downstream improvements. [Workflow](UNIT9_SELECTED_REVIEW_V393.md).

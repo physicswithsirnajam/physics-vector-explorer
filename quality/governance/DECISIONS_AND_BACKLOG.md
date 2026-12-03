@@ -32,3 +32,6 @@
 Record new ideas with **idea ID, description, academic/source constraints, potential benefit, risk, dependency, proposed owner, priority, next verification and status**. Items begin as *proposals*. Do not mark them implemented without source-controlled and student-facing evidence.
 
 **Project breadth rule:** This backlog is a curated starting point, not a complete recreation of every historical chat. When older project chats reveal a genuine missed requirement, add an evidence-backed entry rather than guessing implementation.
+
+## D-008 — AI-led batch QC, exact-version independent approval
+Owner-authorized workflow (3 Dec 2026): multiple scientific/source/option/duplication review passes in coherent batches; escalate real uncertainty or authority gates only. V393 proposed selected packet uses APPROVE_SELECTED tied to exact batch/row fingerprints; V392 decisions cannot be carried over. Human approval remains independent and publication separate. Record answer-order predictability (ABCD repeated) and require validated option/key/rationale permutations before fixed-order release; no runtime changes in this milestone. Continue unrelated academic work while awaiting genuine review.
