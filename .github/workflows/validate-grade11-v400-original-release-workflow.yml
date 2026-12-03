@@ -1,0 +1,44 @@
+name: V400 Academic Original Content Release Readiness
+on:
+  pull_request:
+    paths:
+      - "quality/master-progress/v400-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "quality/governance/ACADEMIC_CONTENT_RELEASE_WORKFLOW_V400.md"
+      - "scripts/prepare_grade11_v400_original_release.cjs"
+      - "scripts/test_grade11_v400_release_browser.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v400-original-release-workflow.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quality/master-progress/v400-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "quality/governance/ACADEMIC_CONTENT_RELEASE_WORKFLOW_V400.md"
+      - "scripts/prepare_grade11_v400_original_release.cjs"
+      - "scripts/test_grade11_v400_release_browser.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v400-original-release-workflow.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Exact reconciliation, release authorization gate, remapping and loader regressions
+        run: |
+          node scripts/test_v396_academic_phase_tracker.cjs
+          node scripts/test_grade11_v399_u9_intensity_batch.cjs
+          node scripts/prepare_grade11_v400_original_release.cjs test
+      - name: Install pinned Playwright
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+          npx playwright install chromium
+      - name: Real browser staging rehearsal only
+        run: node scripts/test_grade11_v400_release_browser.cjs
