@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "c8f871471d72d3cdd763fefe019c299d4e91ebd0",
+  "verifiedMergedPR": 500,
+  "verifiedPRHead": "a9fe9eb5f8a655b751e91da24fcca58ed8727665",
+  "prChecks": {
+    "success": 174,
+    "failure": 0,
+    "pending": 0
+  },
+  "mainReleaseWorkflow": {
+    "run": 47092100219,
+    "job": 144203438523,
+    "conclusion": "success"
+  },
+  "pagesWorkflow": {
+    "run": 47092094749,
+    "headSha": "c8f871471d72d3cdd763fefe019c299d4e91ebd0",
+    "statusAtAudit": "queued",
+    "conclusion": null
+  },
+  "deployedStudentVerified": null,
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "nbfPrintedPages": [
+      155,
+      156
+    ],
+    "nbfPdfPages": [
+      2,
+      3
+    ],
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "frameworkPdfPage": 14,
+    "frameworkPrintedPage": 8,
+    "officialSlo": "P-11-D-01",
+    "assessment": "Summative",
+    "cognitive": "Application",
+    "sourceEquations": [
+      "9.1a I=P/A",
+      "9.1b I=E/(A×t)",
+      "I proportional to amplitude squared for progressive waves"
+    ],
+    "workedExample": "9.1: sunlight exposure and amplitude doubling, latter requires fixed receiving area and duration",
+    "assignment": "9.1: inverse square-law amplitude factor"
+  },
+  "runtimeSourceBlobs": [
+    {
+      "path": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "blob": "c2cda65efdd37b7b9825c39cc179ead89d080398"
+    },
+    {
+      "path": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "blob": "085ba7ede9cb151267a13ba63294c025c1a21066"
+    }
+  ],
+  "coverageFamilies": [
+    {
+      "family": "Power, area, units and constraints",
+      "numbers": [
+        1,
+        17,
+        18,
+        41,
+        42,
+        50,
+        53,
+        55,
+        56,
+        57,
+        61,
+        64,
+        76,
+        91,
+        94,
+        95
+      ],
+      "source": "Eq 9.1a, W m^-2; direct and inverse calculations, limits, allocation and geometry supplied.",
+      "candidates": 16,
+      "credits": 14
+    },
+    {
+      "family": "Energy, duration and exposure",
+      "numbers": [
+        20,
+        43,
+        44,
+        45,
+        54,
+        58,
+        59,
+        60,
+        62,
+        65,
+        66,
+        75,
+        77,
+        78,
+        79,
+        80,
+        87,
+        88,
+        96,
+        100
+      ],
+      "source": "Eq 9.1b and E=Pt; temporal means, graph slopes, piecewise duration, equal energy/area.",
+      "candidates": 20,
+      "credits": 17
+    },
+    {
+      "family": "Progressive-wave amplitude and intensity",
+      "numbers": [
+        2,
+        19,
+        46,
+        47,
+        48,
+        49,
+        63,
+        67,
+        68,
+        69,
+        70,
+        72,
+        81,
+        82,
+        83,
+        84,
+        89,
+        90,
+        92,
+        93,
+        99
+      ],
+      "source": "Square law; ratios, inverse square root, combined conditions, calibration, sequential changes.",
+      "candidates": 21,
+      "credits": 19
+    },
+    {
+      "family": "Concentration, spreading, spatial variation and loss",
+      "numbers": [
+        51,
+        52,
+        73,
+        74,
+        85,
+        86,
+        97,
+        98
+      ],
+      "source": "NBF qualitative concentration/spreading, supplied ideal geometry and power balance.",
+      "candidates": 8,
+      "credits": 8
+    },
+    {
+      "family": "Measurement bias",
+      "numbers": [
+        71
+      ],
+      "source": "Reciprocal area error; instrument model explicitly given.",
+      "candidates": 1,
+      "credits": 1
+    }
+  ],
+  "rows": [
+    {
+      "id": "XI-U09-V387-01",
+      "number": 1,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "A wave delivers 30 J of energy each second uniformly across an area of 6 m². What is its intensity?",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V387-02",
+      "number": 2,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "For two otherwise identical waves in the same medium, the second has three times the amplitude. What is its intensity relative to the first?",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V387-17",
+      "number": 17,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "What is the initial wave intensity?",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V387-18",
+      "number": 18,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "If the same 10 W passes uniformly through 4 m² instead, what is the new intensity?",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V387-19",
+      "number": 19,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "If the original wave's amplitude doubles while all other propagation conditions are fixed, what is its new intensity relative to the initial 5 W/m²?",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V387-20",
+      "number": 20,
+      "sourceBank": "question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json",
+      "target": "At the original constant power of 10 W, how much energy is transferred in 3 seconds?",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-41",
+      "number": 41,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "power with area conversion",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-42",
+      "number": 42,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "area lower bound",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-43",
+      "number": 43,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "energy time unit conversion",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-44",
+      "number": 44,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "compare unequal exposures",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-45",
+      "number": 45,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "exposure time",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-46",
+      "number": 46,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "percentage decrease",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-47",
+      "number": 47,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "inverse amplitude decrease",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-48",
+      "number": 48,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "percentage increase vs factor",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-49",
+      "number": 49,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "linearized amplitude graph",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-50",
+      "number": 50,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "power-area slope",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-51",
+      "number": 51,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "focus despite loss",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-52",
+      "number": 52,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "area-weighted average",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-53",
+      "number": 53,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "choose constrained setting",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-54",
+      "number": 54,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "measurement consistency",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-55",
+      "number": 55,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "constant intensity proportional change",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-56",
+      "number": 56,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "intensity area unit conversion",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-57",
+      "number": 57,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario foundation intensity",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-58",
+      "number": 58,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario compare stage powers",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-59",
+      "number": 59,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario time-weighted mean",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-60",
+      "number": 60,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario area-energy scaling",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-61",
+      "number": 61,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario additional power requirement",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-62",
+      "number": 62,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario equal total energy",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-63",
+      "number": 63,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario infer amplitude from power and area",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V397-64",
+      "number": 64,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario restore intensity",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-65",
+      "number": 65,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "energy-time secant slope",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-66",
+      "number": 66,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "triangular intensity-time graph",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-67",
+      "number": 67,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "combined amplitude-area-time energy ratio",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-68",
+      "number": 68,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "inverse amplitude for equal energy with two changes",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-69",
+      "number": 69,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "sequential amplitude adjustments",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-70",
+      "number": 70,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "energy cap amplitude maximum",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-71",
+      "number": 71,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "area measurement bias",
+      "coverageFamily": "Measurement bias",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-72",
+      "number": 72,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "diagnose linear amplitude calibration error",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-73",
+      "number": 73,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "supplied spherical spreading model",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-74",
+      "number": 74,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "inverse radius from supplied spherical model",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-75",
+      "number": 75,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "on-off duty-cycle average",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-76",
+      "number": 76,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "allocate total power for equal intensities",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-77",
+      "number": 77,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario plateau cumulative graph",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-78",
+      "number": 78,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario ratio of segment slopes",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-79",
+      "number": 79,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario full-record graph average",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-80",
+      "number": 80,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario exclude inactive interval from mean",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-81",
+      "number": 81,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario absolute intensity difference",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-82",
+      "number": 82,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario inverse calibrated intensity bound",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-83",
+      "number": 83,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario average of squares not square of mean",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V398-84",
+      "number": 84,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario solve mixture fraction",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-85",
+      "number": 85,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "absorbed power from intensity difference",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-86",
+      "number": 86,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "infer power loss despite increased intensity",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-87",
+      "number": 87,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "time mean with varying illuminated area",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-88",
+      "number": 88,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "sum energies over varying area and intensity",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-89",
+      "number": 89,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "square-law calibration with additive offset",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-90",
+      "number": 90,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "identify inconsistent square-law table row",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-91",
+      "number": 91,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "worst-case intensity bounds",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-92",
+      "number": 92,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "read amplitude from peak-to-peak displacement",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-93",
+      "number": 93,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "equal power area-amplitude relation",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-94",
+      "number": 94,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "circular receiving aperture power fraction",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-95",
+      "number": 95,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "reserve power after simultaneous target requirements",
+      "coverageFamily": "Power, area, units and constraints",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-96",
+      "number": 96,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "remaining exposure time after partial energy delivery",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-97",
+      "number": 97,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario infer unknown local intensity from total power",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-98",
+      "number": 98,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario power fraction from nonuniform aperture mask",
+      "coverageFamily": "Concentration, spreading, spatial variation and loss",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-99",
+      "number": 99,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario local amplitude ratio from unequal intensities",
+      "coverageFamily": "Progressive-wave amplitude and intensity",
+      "credit": false,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    },
+    {
+      "id": "XI-U09-V399-100",
+      "number": 100,
+      "sourceBank": "question-bank/grade-11/unit-09-v400-60-original-provisional-ungraded.json",
+      "target": "scenario equal energy per unit area",
+      "coverageFamily": "Energy, duration and exposure",
+      "credit": true,
+      "integrated": true,
+      "qualifiedHumanApproved": false,
+      "officialCertified": false
+    }
+  ],
+  "summary": {
+    "developed": 100,
+    "integrated": 84,
+    "held": 16,
+    "topicCandidates": 66,
+    "topicCredit": 59,
+    "topicTarget": 80,
+    "remaining": 21,
+    "qualifiedHumanApproved": 0,
+    "guidebookDirectReviewed": 13,
+    "guidebookFoundationReviewed": 8,
+    "textbookMcqReviewed": 1
+  },
+  "reviewScope": "Cumulative target inventory and source coverage review, not a fresh full four-option scientific certification. Preserve existing developmental credits provisionally; identify genuinely new applications before changing counts. No target reduction or topic completion claimed.",
+  "nextBatchLeads": [
+    "Compare energy per unit area for explicitly supplied solar exposure histories (not duplicate simple exposure).",
+    "Use a specified fractional absorption model to calculate energy deposited by an ultrasound beam rather than incident energy alone.",
+    "Compare alternative laser focusing arrangements under both spot area and energy limits using given geometry and no biomedical claims.",
+    "Interpret measured slopes and intercepts on an I versus 1/A graph under fixed power; assess which graph is physically consistent.",
+    "Evaluate a stated experimental dataset for a fixed-power vs fixed-amplitude model using paired area and amplitude readings.",
+    "Compare energy transfer per pulse when duty cycle and total average power are explicitly supplied, without importing decibel laws.",
+    "Use a supplied scaling model to distinguish same energy, same power and same intensity across multiple independent detector setups."
+  ],
+  "limitations": [
+    "Actual public site could not be reached from this session; Pages deployment not yet confirmed. Do not infer public availability from local Chromium.",
+    "New release-ready original questions will be integrated in their development PR after prior release verification. This checkpoint PR changes no bank/runtime count.",
+    "Narrow source scope: reject superficial repetitions; a justified shortfall may be proposed after remaining application coverage, not silently imposed."
+  ]
+}
