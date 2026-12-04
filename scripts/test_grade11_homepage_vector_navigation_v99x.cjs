@@ -137,6 +137,10 @@ async function auditBrowser(){
    assert.equal(new URL(await portalNav.getAttribute('href'),sim.url()).pathname,
     portalPath,'official shared navigation brand returns to the dashboard');
    await sim.setViewportSize({width:390,height:844});
+   // Resize events are delivered asynchronously by Chromium. Wait for the
+   // actual responsive SVG state before inspecting layout; do not dispatch
+   // a synthetic resize or bypass the application handler.
+   await sim.waitForFunction(()=>window.innerWidth===390&&document.querySelector('#graph')?.getAttribute('viewBox')==='95 8 530 492',{},{timeout:5000});
    const dims=await sim.evaluate(()=>[
     document.documentElement.clientWidth,document.documentElement.scrollWidth
    ]);
