@@ -52,12 +52,12 @@ function renderResourceList(grade,active){
        description:'Original-source-linked, provisional browser self-practice with four enrichment questions; no school score, cloud saving or certified per-question SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=7',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
-     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 360 provisional MCQs · 144 scenario questions (36 complete sets) · Ungraded',
+     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 425 provisional MCQs · 176 scenario questions (44 complete sets) · Ungraded',
        description:'Independent authored browser practice from NBF and supplied guidebook; original NBF 50 end exercises remain held; no school scores or individually certified FBISE SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
      .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
-       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central 360 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
+       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central 425 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
        category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'})),
     ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
       .map(u=>({id:'v337-unit8-original-set4-gas-work-and-laws',title:'Unit 8 · Set 4 · 12 original gas work and gas-law checks · Ungraded',
@@ -148,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 360 independently authored provisional ungraded MCQs (144 grouped scenario questions); Unit 9 Waves has 144 original ungraded MCQs. Grade XI live total 2,808 MCQs; school-scored banks remain held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 425 independently authored provisional ungraded MCQs (176 grouped scenario questions); Unit 9 Waves has 144 original ungraded MCQs. Grade XI live total 2,873 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -252,7 +252,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
  const needs=analytics?.needsEvidence?.[0];
  const target=focus||needs;
  if(!analytics?.attempts){
-  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 54 ungraded Unit 7 and 360 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
+  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 54 ungraded Unit 7 and 425 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
   note.textContent='No saved practice results have been loaded yet.';
   link.href=fallbackBuilder;link.textContent='Build my first test ↗';return;
  }
