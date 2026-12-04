@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V372: final twelve independent P0 teacher-only alternatives.
  * Absolutely no publisher source-key certification, formal student release or scored result writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -251,10 +252,10 @@ for(const file of publicFiles)for(const question of json(file).questions){
 }
 assert.equal(ids.size,60);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7),
  p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(p7.liveMcqCount,54);assert.equal(p8.liveMcqCount,60);
+assert.equal(p7.liveMcqCount,54);assert.equal(p8.liveMcqCount,u8Live.count);
 assert.equal(p8.verifiedSharedStimulusCount,0);
 assert.equal(p8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(p8.independentTeacherAlternativesHeldCount,14);

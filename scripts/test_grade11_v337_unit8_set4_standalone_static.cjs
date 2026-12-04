@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V337: exact V335 questions + V336 provisional science keys, standalone UNGRADED only. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
@@ -64,9 +65,9 @@ const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,'Incorrect scientific calculatio
 close(1.2*8.314*300/0.028/1000,106.8942857142857);
 close(150000*(5-2)/1000,450);close(200000*(4.8-6)/1000,-240);
 close(120*5/3,200);close(5*450/300,7.5);close(5*600/300,10);close(100*300/250,120);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(m8.liveMcqCount,60);assert.equal(m8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
-assert.equal(c8.partialTestBuilderMcqCount,60);assert.equal(c8.questionBankCount,0);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);assert.equal(g.coreReleasedBankMcqCount,2250);
+assert.equal(m8.liveMcqCount,u8Live.count);assert.equal(m8.publicRuntimeLoader,u8Live.loader);
+assert.equal(c8.partialTestBuilderMcqCount,u8Live.count);assert.equal(c8.questionBankCount,0);
 assert.equal(c8.assessmentStatus,'not-published');assert.equal(c8.examReady,false);assert.equal(c8.cloudResultSaving,false);
 assert.equal(prior.questionCount,36);assert.equal(guide.questionCount,12);
 const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);
@@ -84,5 +85,5 @@ for(const s of [page,app])for(const bad of [/localStorage/i,/sessionStorage/i,/i
 for(const p of ['build-your-physics-test.html','practice-engine/index.html'])assert.ok(!read(p).includes(pub.bankId)&&!read(p).includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Source must load only via guarded V342 adapter, not direct HTML '+p);
 assert.ok(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).sourceFiles.includes('grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'New V342 source registration missing');
 assert.ok(read('shared/practice-bank-unit8-v342-live60.js').includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Standalone Set4 must be reused by V342 guarded live adapter');
-assert.match(read('student-guide.html'),/Build a Unit 8 MCQ Test · 60 provisional questions/);
+assert.match(read('student-guide.html'),new RegExp('Build a Unit 8 MCQ Test · '+u8Live.count+' provisional questions'));
 console.log('V337 PASS: 12 new exact source-anchored standalone items; V336 keys+steps, 4-item scenario, zero scores or storage, all student links, original 50+14 still held, central 48/2352 unchanged.');

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V376 — final twelve independently authored Unit8 MCQs, FBISE SLO candidate and
  * all-four-option QC.  AUTOMATED PRELIMINARY CHECK, NOT teacher certification. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -167,9 +168,9 @@ for(const line of lines){const r=csv(line),id=r[ix.source_id];assert.equal(r.len
 assert.equal(seen.size,318);
 assert.deepEqual(counts,{u7:117,u8:201,concept:236,exact:0,linked:0,key:0,signed:0});
 const manifest=grade.provisionalBrowserPracticeAdditions;
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(manifest.find(x=>x.unit===7).liveMcqCount,54);
-assert.equal(manifest.find(x=>x.unit===8).liveMcqCount,60);
+assert.equal(manifest.find(x=>x.unit===8).liveMcqCount,u8Live.count);
 for(const p of manifest.filter(x=>x.unit===7||x.unit===8)){
  assert.equal(p.schoolScoredEligible,false);
  assert.equal(p.cloudResultSaving,false);

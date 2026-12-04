@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),raw=p=>fs.readFileSync(path.join(root,p),'utf8'),load=p=>JSON.parse(raw(p));
 const b=load('quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json'),r=load('quality/master-progress/v398-u9-topic-9-1-second-batch-qc.json'),reg=load('quality/governance/PHASE_PROGRESS_REGISTER.json');
@@ -31,6 +32,6 @@ A.deepEqual(qs.filter(q=>!q.targetCreditRecommendation).map(q=>q.sourceQuestionN
 A.equal(r.summary.previousCredit+18,45);A.equal(r.summary.remaining,35);A.equal(r.sourcePositions.newPublisherAuditRows,0);
 const u=reg.units.find(x=>x.unit===9),t=u.topics.find(x=>x.topicId==='9.1');// V398 historical totals remain in its immutable QC record; the current tracker advances.
 A.equal(r.summary.topicCredit,45);A.equal(r.summary.topicCandidates,50);A.equal(r.summary.unitCandidates,84);A.equal(r.summary.unitHeld,60);A.ok(t.qualifiedCreditCount>=45);if(t.revisedTarget){A.equal(t.remainingAfterVerifiedCredit,null);A.equal(t.revisedTarget.planningTargetOriginal,t.targetOriginal);A.ok(t.revisedTarget.evidence&&t.revisedTarget.reason);}else A.equal(t.remainingAfterVerifiedCredit,t.targetOriginal-t.qualifiedCreditCount);A.ok(t.existingOriginalCandidates>=50);A.ok(u.counts.originalDevelopedKnown>=84);A.equal(u.counts.originalHeldKnown,u.counts.originalDevelopedKnown-u.counts.liveProvisional);A.ok(u.counts.scenarioGroupsKnown>=6);A.equal(reg.activePhase,'A');A.equal(reg.activeUnit,9);
-const m=load('question-bank/manifest.json').grades.find(x=>x.grade===11);A.equal(m.currentLiveBrowserPracticeMcqCount,2364+m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);A.ok(m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount>=24);
+const m=load('question-bank/manifest.json').grades.find(x=>x.grade===11);A.equal(m.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);A.ok(m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount>=24);
 for(const k of ['studentBankImportAllowed','qualifiedHumanSignoff','studentPublishAuthorized','schoolScoredEligible','cloudResultSaving'])A.equal(b[k],false);
 console.log('V398 PASS: 20 held originals, 80 numeric alternatives, graph/stimulus checks, 18 new recommended credits, 45/80 topic credit, no release.');

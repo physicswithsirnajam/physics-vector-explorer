@@ -1,6 +1,7 @@
 /* V64 — Grade XI Unit4 corrected Topic 4.6 source, adapter and live-browser checks.
  * Source hashes/answer keys prove transfer fidelity, NOT independent physics approval. */
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -148,7 +149,7 @@ async function browserTests(){
   assert.equal(await page.locator('#save-result').isDisabled(),true);
   await page.screenshot({path:path.join(qa,'unit3-unit4-v64-775-pool.png')});
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('question-total')?.textContent==='2364');
+  await page.waitForFunction(n=>document.getElementById('question-total')?.textContent===String(n),u8Live.subtotal);
   assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
   await page.setViewportSize({width:390,height:844});
   const width=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);

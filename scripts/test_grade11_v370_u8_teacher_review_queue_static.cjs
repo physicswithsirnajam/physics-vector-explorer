@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V370 teacher science review queue is evidence and a BLOCK list only:
  * NO approval, auto-fix, publisher source import or student result storage. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -98,12 +99,12 @@ for(const f of publicFiles)for(const q of json(f).questions){
 }
 assert.equal(published.size,60);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const pub7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const pub8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(pub7.liveMcqCount,54);
-assert.equal(pub8.liveMcqCount,60);
-assert.equal(pub8.scenarioGroupCount,4);
+assert.equal(pub8.liveMcqCount,u8Live.count);
+assert.equal(pub8.scenarioGroupCount,u8Live.groups);
 assert.equal(pub8.verifiedSharedStimulusCount,0);
 assert.equal(pub7.originalNbfEndExerciseStillHeld,34);
 assert.equal(pub7.sourceTopicMcqRemainingHeldCount,186);

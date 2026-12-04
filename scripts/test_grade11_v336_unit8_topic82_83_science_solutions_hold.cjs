@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V336 checks original provisional science keys and worked solutions, still HELD. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -81,9 +82,9 @@ assert.match(scenarios[0].stimulus,/independent, not consecutive/);
 assert.equal(review.liveUnit8PracticeUnchanged,48);
 assert.equal(review.liveAllGrade11PracticeUnchanged,2352);
 assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(u.liveMcqCount,60);
-assert.equal(c.partialTestBuilderMcqCount,60);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(u.liveMcqCount,u8Live.count);
+assert.equal(c.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(c.questionBankCount,0);
 assert.equal(c.assessmentStatus,'not-published');
 assert.equal(c.examReady,false);

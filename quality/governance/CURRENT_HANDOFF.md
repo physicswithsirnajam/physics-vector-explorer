@@ -85,3 +85,8 @@ V409 / [#508](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 
 ## V410 verified merged; V411 focused CI maintenance proposed (4 December 2026)
 V410 / [#509](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/509) verified merged at `4b34d434d7cf0554f4fdc24ad59f8960bf96a51c`, 179/179 checks successful, two reruns passed. V410 main local browser smoke passed; Pages queued at capture. [V411](CI_BROWSER_INSTALL_RELIABILITY_V411.md) addresses five observed legacy Chromium installation cancellations with a shared bounded installer, real-launch probe and conditional native dependencies, preserving every regression command. No academic data/runtime change: 144/2508 integrated, 160 developed, 16 holds. Topic9.3 remains active (14 originals); resume source-based development after verified maintenance merge. Full CI pending.
+
+
+## V413 proposed — Unit 8 supporting expansion
+
+V412 / PR #511 verified merged at `b4418dc7e21e63a544dd78bb2bb0f762c9cb4b90` with 7 successful main workflows. [V413](UNIT8_EXPANSION_V413.md) proposes first 8 reconciled Unit 8 originals (four standalone + one complete scenario), 68/2,516 proposed integrated, unchanged Unit 9 144; no teacher or FBISE certification, no scoring, no publisher release. Main prior to this PR 60/2,508; do not infer release until checks, merge and deployment separately verified. Unit9 remains primary Phase A.

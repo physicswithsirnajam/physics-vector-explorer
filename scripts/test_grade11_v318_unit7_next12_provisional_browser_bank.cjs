@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V318 full source, owner-delegated ungraded practice and precision overlay QA */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ROOT=path.resolve(__dirname,'..'),SOURCE=path.join(ROOT,'question-bank','grade-11');
@@ -90,8 +91,8 @@ function checks(){
  assert.ok(Math.abs(0.5*200*0.10**2-1)<1e-12);
  const g=manifest.grades.find(x=>x.grade===11),u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
  assert.equal(g.coreReleasedBankMcqCount,2250);
- assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
- assert.equal(manifest.bankVersion,'v342-core2250-plus-unit7-54-plus-unit8-60-browser-ungraded-total2364');
+ assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+ assert.match(manifest.bankVersion,/^v[0-9]+-core2250-plus-unit7-54-plus-unit8-/);
  assert.equal(u7.liveMcqCount,54);
  assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
  assert.equal(u7.originalNbfEndExerciseStillHeld,34);
@@ -107,11 +108,11 @@ function checks(){
  assert.equal(c7.examReady,false);
  assert.equal(c7.cloudResultSaving,false);
  assert.equal(c8.questionBankCount,0);
- assert.match(catalog.accessNote,/2,364/);
- assert.match(builder,/2,364/);
+ assert.match(catalog.accessNote,new RegExp(u8Live.pretty));
+ assert.match(builder,new RegExp(u8Live.pretty));
  assert.match(builder,/all 54 provisional source-matched MCQs/);
- assert.match(guide,/question-total">2364/);
- assert.match(guide,/String\(total\+114\)/); // U7 54 + U8 60 ungraded in public guide
+ assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
+ assert.match(guide,new RegExp('String\\(total\\+'+(54+u8Live.count)+'\\)')); // U7 54 + U8 60 ungraded in public guide
  assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
  assert.match(framework,/54 original-source/);
  assert.match(framework,/same fixed applied load/i);

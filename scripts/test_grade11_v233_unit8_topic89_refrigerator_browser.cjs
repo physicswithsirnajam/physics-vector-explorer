@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V233 independent original NBF XI Unit8 pp145–147, refrigerator COP,
  * Example 8.5 and SYMBOLIC Assignment 8.5, three real Chromium viewports.
  */
@@ -44,7 +45,7 @@ function sourceScience(){
   access:'public-unscored-study-teacher-review'
  });
  assert.match(u8.summary,/Ten source-based, unscored study lessons/);
- assert.match(u8.studentNotice,/60 original provisional browser MCQs/);
+ assert.match(u8.studentNotice,new RegExp(u8Live.count+' original provisional browser MCQs'));
  assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');
  assert.equal(u7.questionBankCount,0);assert.equal(u7.assessmentStatus,'not-published');
  assert.equal(cat.resources.length,59);

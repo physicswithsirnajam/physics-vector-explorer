@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V378: independently authored first ten Unit 8 four-option analytical preflight.
 // Automated physics/rationale shape checks are NEVER qualified-human signoff.
 const assert=require('node:assert/strict');
@@ -135,9 +136,9 @@ approx(m[7].totalEntropy_J_per_K,
  m[7].gasEntropy_J_per_K+m[7].reservoirEntropy_J_per_K,'composite entropy');
 approx(m[9].efficiency,1-m[9].cold_K/m[9].hot_K,'equal bath efficiency');
 assert.equal(m[9].positiveWorkHeatEnginePossible,false);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 assert.equal(queue.issues.length,34);

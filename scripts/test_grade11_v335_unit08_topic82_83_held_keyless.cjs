@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V335 source-first HELD drafts. This is explicitly NOT a student release. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -69,9 +70,9 @@ const [scenarioId,group]=[...scenario.entries()][0];
 assert.equal(scenarioId,'XI-U08-V335-GASLAWS-SET01');
 assert.equal(group.length,4);assert.ok(group.every(q=>q.stimulus===group[0].stimulus));
 assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(u.liveMcqCount,60);
-assert.equal(c.partialTestBuilderMcqCount,60);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(u.liveMcqCount,u8Live.count);
+assert.equal(c.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(c.questionBankCount,0);
 assert.equal(c.assessmentStatus,'not-published');
 assert.equal(c.cloudResultSaving,false);

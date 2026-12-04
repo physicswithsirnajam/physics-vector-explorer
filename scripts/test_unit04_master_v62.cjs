@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V62 — Grade XI Unit4 corrected Topics4.3/4.4, source and live-browser QA.
  * Provisional PUBLIC learning material. Original classroom80 preserved.
  */
@@ -168,7 +169,7 @@ async function testBrowser(){
   assert.equal(await page.locator('#save-result').isDisabled(),true);
   await page.screenshot({path:path.join(shots,'03-mixed-unit3-4-results.png')});
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('question-total').textContent==='2364');
+  await page.waitForFunction(n=>document.getElementById('question-total').textContent===String(n),u8Live.subtotal);
   assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
   await page.setViewportSize({width:390,height:844});
   const size=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);

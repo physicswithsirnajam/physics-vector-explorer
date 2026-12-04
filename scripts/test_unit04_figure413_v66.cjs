@@ -1,6 +1,7 @@
 /* V66: source Figure 4.13 recovery, original five MCQs and real browser QA.
  * Source and figure cross-checks are NOT independent academic certification. */
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),vm=require('node:vm');
 const {chromium}=require('playwright');
@@ -166,7 +167,7 @@ async function browserCheck(){
   assert.match(await page.locator('#unitStats').textContent(),/Unit 4/);
   assert.equal(await page.locator('#save-result').isDisabled(),true);
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('question-total')?.textContent==='2364');
+  await page.waitForFunction(n=>document.getElementById('question-total')?.textContent===String(n),u8Live.subtotal);
   assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
   assert.deepEqual(errors,[]);
   console.log('PASS V66 Chromium: exact source Q38, full Q69–72 figure scenario, loaded SVG, mobile, 640 U4, 860 mixed and 1690 guide; no saved scores');

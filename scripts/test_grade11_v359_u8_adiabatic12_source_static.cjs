@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V359 source-only visual audit of twelve ordinary Adiabatic Process questions.
  * Does not import original textbook questions or certify publisher answer keys. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -87,13 +88,13 @@ for(const file of publicFiles)for(const q of json(file).questions){
 }
 assert.equal(published.size,60);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7),
  p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(p7.liveMcqCount,54);
 assert.equal(p7.scenarioGroupCount,0);
-assert.equal(p8.liveMcqCount,60);
-assert.equal(p8.scenarioGroupCount,4);
+assert.equal(p8.liveMcqCount,u8Live.count);
+assert.equal(p8.scenarioGroupCount,u8Live.groups);
 assert.equal(p8.verifiedSharedStimulusCount,0);
 assert.equal(p7.originalNbfEndExerciseStillHeld,34);
 assert.equal(p7.sourceTopicMcqRemainingHeldCount,186);

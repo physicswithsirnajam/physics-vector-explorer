@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V320 static QA: source-backed links, correct navigation and no unapproved Unit 8 bank.
  * No original textbook question material is copied or reclassified. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -15,7 +16,7 @@ const hub=read('portal/learning-hub.js'),nav=read('shared/navigation.js');
 const directory=read('portal/textbook-exercise-status-v216.html');
 const css=read('portal/unit78-learning-desk-v320.css');
 const core=manifest.grades.find(g=>g.grade===11);
-assert.equal(core.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(core.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(core.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(u7.ungradedEnrichmentMcqCount,4);
@@ -77,7 +78,7 @@ assert.match(page7,/same applied load/);
 assert.ok(page7.includes('href="../build-your-physics-test.html?unit=7"'));
 assert.ok(page8.includes('build-your-physics-test.html?unit=8'),'Independent ungraded Unit8 practice must be accessible; original NBF exercises remain held');
 assert.match(page8,/original end-of-unit exercise answers/);
-assert.match(page8,/60 ungraded Unit 8 Test Builder MCQs/i);
+assert.match(page8,new RegExp(u8Live.count+' ungraded Unit 8 Test Builder MCQs','i'));
 const pairs=[
  ['81','unit-08-topic81-thermal-equilibrium-v225.html'],
  ['82','unit-08-topic82-kinetic-gases-work-v226.html'],
@@ -95,7 +96,7 @@ for(const [number,file] of pairs){
 }
 assert.equal((page8.match(/class="topic-card"/g)||[]).length,10);
 assert.ok(hub.includes("id:'v320-unit7-provisional-practice'"),'Unit7 MCQs not indexed in learning-hub practice list');
-assert.match(hub,/Unit 8 has 60 independently authored provisional ungraded MCQs/);
+assert.match(hub,new RegExp('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs'));
 assert.match(hub,/u\.unit===7&&u\.practicePreviewStatus==='public-provisional'&&bankCount===54/);
 assert.match(nav,/unit\.landingHref\|\|unit\.learningPreviewHref/);
 assert.match(quick,/54 original-source|54 source-linked/);

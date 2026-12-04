@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V384 checks the original guidebook PDF7–14 source index, NOT publisher-key or teacher signoff.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -164,11 +165,11 @@ assert.ok(guide.includes('28 of 61'));
 assert.ok(guide.includes('33 remain'));
 const manifest=j('question-bank/manifest.json');
 const grade=manifest.grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.units.some(x=>x.unit===9),false);
 assert.equal(grade.provisionalBrowserPracticeAdditions.some(x=>x.unit===9),false);
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 console.log('V384 PASS: source-only original guidebook PDF7–14 printed pp322–337, 83 new unique MCQ slots (59 standalone +6 four-item scenarios), 121 cumulative slots /28 audited sides, 16 verified numeric checks, ten academic holds; no publisher keys certified, no SLO/teacher releases, unchanged 2364/60 provisional bank.');

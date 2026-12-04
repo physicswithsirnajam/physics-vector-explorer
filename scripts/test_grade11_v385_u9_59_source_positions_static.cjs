@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V385: originally photographed Unit9 guidebook pp338–353. Source position index
 // and independent scientific calculations are not original publisher-key certification.
 const assert=require('node:assert/strict');
@@ -182,11 +183,11 @@ assert.equal(s.schoolScoredAccessEnabled,false);
 assert.equal(s.cloudResultSavingEnabled,false);
 const bank=load('question-bank/manifest.json');
 const grade=bank.grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.units.some(x=>x.unit===9),false);
 assert.equal(grade.provisionalBrowserPracticeAdditions.some(x=>x.unit===9),false);
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 console.log('V385 PASS: user guidebook PDF15–22, 59 new unique original source slots in 11 blocks, 8 complete 4-question scenarios, total 180 source slots over 44/61 page sides; 28 independent arithmetic checks and 14 science/summative holds, zero qualified approvals or new student releases; GradeXI 2364 / Unit8 60 bank unchanged.');

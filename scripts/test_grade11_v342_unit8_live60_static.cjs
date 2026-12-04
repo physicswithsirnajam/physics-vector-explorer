@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V342 exact LIVE 60 ungraded Unit8 adapter regression and source safety. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),j=p=>JSON.parse(read(p));
@@ -10,12 +11,12 @@ const manifest=j('question-bank/manifest.json').grades.find(g=>g.grade===11);
 const u8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 const catalog=j('portal/learning-catalog.json').grades.find(g=>g.grade===11).units.find(x=>x.unit===8);
 assert.equal(old.questionCount,36);assert.equal(set3.questionCount,12);assert.equal(set4.questionCount,12);
-assert.equal(manifest.coreReleasedBankMcqCount,2250);assert.equal(manifest.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(u8.liveMcqCount,60);assert.equal(u8.independentlyAuthoredCount,60);
-assert.equal(u8.additionalV337Set4OriginalCount,12);assert.equal(u8.scenarioGroupCount,4);
-assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
+assert.equal(manifest.coreReleasedBankMcqCount,2250);assert.equal(manifest.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(u8.liveMcqCount,u8Live.count);assert.equal(u8.independentlyAuthoredCount,u8Live.count);
+assert.equal(u8.additionalV337Set4OriginalCount,12);assert.equal(u8.scenarioGroupCount,u8Live.groups);
+assert.equal(u8.publicRuntimeLoader,u8Live.loader);
 assert.ok(u8.sourceFiles.includes('grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json'));
-assert.equal(catalog.partialTestBuilderMcqCount,60);assert.equal(catalog.independentOriginalScenarioGroupCount,4);
+assert.equal(catalog.partialTestBuilderMcqCount,u8Live.count);assert.equal(catalog.independentOriginalScenarioGroupCount,u8Live.groups);
 assert.equal(catalog.questionBankCount,0);assert.equal(catalog.assessmentStatus,'not-published');
 assert.equal(catalog.examReady,false);assert.equal(catalog.cloudResultSaving,false);
 assert.equal(set4.testBuilderEligible,false,'V337 is archived standalone source; V342 applies a separate guarded ungraded adapter');
@@ -91,11 +92,11 @@ assert.equal(ctx.PSNPracticeBankV55.expected[8],60);
   assert.ok(a>=0&&b>a&&c>b,'V342 adapter sequence missing in '+name);
   assert.ok(!html.includes('practice-bank-unit8-v341-staged60.js'),'Archived V341 preview wired '+name);
  }
- assert.ok(builder.includes('2,364')&&builder.includes("n===8?'60 provisional MCQs"));
- assert.ok(hub.includes('bankCount===60')&&nav.includes('unit.partialTestBuilderMcqCount===60'));
- assert.ok(read('student-guide.html').includes('question-total">2364'));
- assert.ok(read('portal/exam-quick-access.html').includes('60 original provisional MCQs'));
- assert.ok(read('portal/unit-08-learning-desk-v320.html').includes('60 ungraded Unit 8 Test Builder MCQs'));
+ assert.ok(builder.includes(u8Live.pretty)&&builder.includes("n===8?'"+u8Live.count+" provisional MCQs"));
+ assert.ok(hub.includes('bankCount>=60')&&nav.includes('unit.partialTestBuilderMcqCount>=60'));
+ assert.ok(read('student-guide.html').includes('question-total">'+u8Live.subtotal));
+ assert.ok(read('portal/exam-quick-access.html').includes(u8Live.count+' original provisional MCQs'));
+ assert.ok(read('portal/unit-08-learning-desk-v320.html').includes(u8Live.count+' ungraded Unit 8 Test Builder MCQs'));
  assert.ok(engine.includes('cfg.units.some(u=>u===7||u===8||u===9)'),'No provisional Unit7/8/9 grade-save events');
  assert.ok(read('portal/attempt-sync.js').includes('if(v326ContainsUnit8){updateButton();return;}'),'No Unit8 cloud results');
  console.log('V342 STATIC PASS: immutable 48 + original V337 12 = 60 public ungraded Unit8 MCQs, 4 intact scenarios, Grade XI 2364, no held original exercise release, grades or Firebase writes.');

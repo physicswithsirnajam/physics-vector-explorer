@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V381: auditable Unit9 source receipt, page alignment, Chapter10 crossover lock.
 // Source scans and publisher question options MUST NOT be copied into the public repo.
 const assert=require('node:assert/strict');
@@ -123,11 +124,11 @@ assert.ok(teacher.includes('page 31 right side opens Chapter 10 Electrostatics')
 assert.ok(teacher.includes('not yet independently verified'));
 const bank=j('question-bank/manifest.json');
 const grade=bank.grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.ok(!grade.units.some(x=>x.unit===9));
 assert.ok(!grade.provisionalBrowserPracticeAdditions.some(x=>x.unit===9));
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 const prev=j('quality/master-progress/v380-u8-20-held-draft-remediation.json');

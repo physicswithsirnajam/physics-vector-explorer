@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
@@ -26,7 +27,7 @@ async function run(){
     const unit8=page.locator('input[name="unit"][value="8"]');
     await unit8.waitFor();
     const bank=await page.evaluate(async()=>{const x=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');return {length:x.questions.length,id:x.bankId,guide:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')).length,scenario:x.questions.filter(q=>q.stimulusSetId).length,set4:x.questions.filter(q=>q.id.startsWith('XI-U08-V337-SET4-SC')).length,steps:x.questions.filter(q=>q.id.startsWith('XI-U08-V332-GUIDE-SC')&&q.explanationHtml?.includes('Step 2.')).length,score:x.schoolScoredEligible,cloud:x.studentScoreCloudSave};});
-    assert.deepEqual(bank,{length:60,id:'PSN-XI-U08-V342-LIVE-60-ORIGINAL-PROVISIONAL-UNSCORED',guide:12,scenario:16,set4:12,steps:12,score:false,cloud:false},'Browser must actually compose 36 immutable +12 original guide-topic checks');
+    assert.deepEqual(bank,{length:u8Live.count,id:'PSN-XI-U08-ADD-ORIGINAL-PROVISIONAL-UNSCORED',guide:12,scenario:u8Live.scenario,set4:12,steps:12,score:false,cloud:false},'Browser must actually compose 36 immutable +12 original guide-topic checks');
     assert.equal(await unit8.isDisabled(),false,'Unit8 checkbox must be enabled for browser self-practice');
     assert.equal(await unit8.isChecked(),true,'Unit8 deep-link must preselect the unit');
     await page.waitForFunction(()=>{

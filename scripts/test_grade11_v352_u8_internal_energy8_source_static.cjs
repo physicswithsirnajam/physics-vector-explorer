@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V352: source index and physics preflight only; not publisher MCQ import, teacher key, or grading. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -52,11 +53,11 @@ for(const p of portalFiles){
 assert.equal(portalIds.size,60);
 const publicU7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const publicU8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(publicU7.liveMcqCount,54);
 assert.equal(publicU7.scenarioGroupCount,0);
-assert.equal(publicU8.liveMcqCount,60);
-assert.equal(publicU8.scenarioGroupCount,4);
+assert.equal(publicU8.liveMcqCount,u8Live.count);
+assert.equal(publicU8.scenarioGroupCount,u8Live.groups);
 assert.equal(publicU7.originalNbfEndExerciseStillHeld,34);
 assert.equal(publicU7.sourceTopicMcqRemainingHeldCount,186);
 assert.equal(publicU8.sourceOriginalNbfHeldExerciseCount,50);

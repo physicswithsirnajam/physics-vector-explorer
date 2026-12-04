@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),load=p=>JSON.parse(read(p));
 const b=load('quality/master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json'),prev=load('quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json'),v393=load('quality/master-progress/v393-u9-16-selected-ai-qc-teacher-hold.json');
@@ -26,7 +27,7 @@ A.equal(b.summary.newSourceIdentities,0);A.equal(b.summary.newStudentItems,0);A.
 for(const k of ['studentBankImportAllowed','qualifiedHumanSignoff','officialItemCertification','publisherKeysImported','sourceRightsCleared','studentPublishAuthorized','schoolScoredEligible','cloudResultSaving'])A.equal(b[k],false);
 A.equal(v393.questions.length,16);A.ok(v393.questions.every(q=>q.active===false&&q.teacherReviewDecision==='PENDING'&&q.studentPublishApproved===false));
 const g=load('question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.liveEarlyAccessOverlays.find(x=>x.unit===9);
-A.equal(g.currentLiveBrowserPracticeMcqCount,2364+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
+A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
 // Independent generic physics sanity checks, not a published source answer key.
 A.equal((2*3)**2/3**2,4);A.equal(Math.abs(512-508),4);
 A.equal(2*1.5/3,1);A.equal((320/160)/2,1);

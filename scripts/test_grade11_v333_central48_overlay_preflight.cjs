@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /*
  * V333 integration preflight — NOT a live student release.
  * Tests exact 36+12 in an isolated JS runtime, question integrity,
@@ -81,9 +82,9 @@ assert.equal(stagedRuntime.expected[8],48);
   keys[q.correctOptionId]++;
  }
  assert.deepEqual(keys,{A:3,B:3,C:3,D:3});
- assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
+ assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
  assert.equal(unit7.partialTestBuilderMcqCount,54);
- assert.equal(unit8.partialTestBuilderMcqCount,60);
+ assert.equal(unit8.partialTestBuilderMcqCount,u8Live.count);
  assert.equal(unit8.assessmentStatus,'not-published');
  assert.equal(unit8.questionBankCount,0);
  assert.equal(unit8.cloudResultSaving,false);

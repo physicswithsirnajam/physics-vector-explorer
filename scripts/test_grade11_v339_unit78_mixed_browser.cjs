@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V339 browser proof of exact Unit7+Unit8 combined Test Builder → Practice Engine
  * → 20/4-question quiz → per-unit result, no school-scored cloud saving.
  */
@@ -17,10 +18,10 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('Not found');}
 });
 const waitBuilder=async p=>{
- await p.waitForFunction(()=>{
+ await p.waitForFunction(n=>{
   const s=document.getElementById('availabilityCount')?.textContent||'';
-  return s.includes('114 eligible MCQ')&&document.getElementById('pilotAvailability')?.textContent?.includes('Ready:');
- },null,{timeout:60000});
+  return s.includes(n+' eligible MCQ')&&document.getElementById('pilotAvailability')?.textContent?.includes('Ready:');
+ },54+u8Live.count,{timeout:60000});
  assert.equal(await p.locator('input[name="unit"]:checked').count(),2);
  for(const u of [7,8])assert.equal(await p.locator('input[name="unit"][value="'+u+'"]').isChecked(),true);
  assert.equal(await p.locator('#quickStartLink').isVisible(),true);
