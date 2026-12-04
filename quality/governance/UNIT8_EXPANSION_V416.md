@@ -15,3 +15,7 @@ This proposal integrates 81 selected owner-notes originals across Topics 8.4–8
 |8.10 Entropy|16|8|8|15|36|
 
 [Identity dispositions and selected bank fingerprints](../master-progress/v416-u8-topics84-810-release-qc.json). All selected items carry option-specific scientific rationales and retained keys; clarifications are recorded. This is not a declaration of whole-bank academic completion. Required CI, merged-main and Pages/public smoke are separate gates. No direct merge.
+
+## Required CI correction (4 December 2026)
+
+[Merge Safety Gate run 47312968353](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47312968353), job 144972724615, passed V319 repository invariants but failed the V413 regression at `scenario.possible`. It requested all 88 scenario questions in one session; the existing shared planner, builder and engine cap individual sessions at 60. The bank is not capped at 60. The revised regression independently checks all 22 groups, proves every group can be selected in a four-question session, verifies supported scenario-only sessions and available inventory, and rejects incomplete groups and over-limit requests. No question bank, runtime planner, security gate or supported session limit changes. New required CI must pass before merge.
