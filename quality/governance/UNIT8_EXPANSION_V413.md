@@ -9,3 +9,5 @@ Historical fixed counts are migrated only when checking current manifests/surfac
 Local static test comparison 190/198 passing before and after; eight identical environment-related nonpasses. Local Chromium navigation blocked by administrator. CI and browser results must pass before merge; verify actual merge, Pages and student visibility separately. No direct merge.
 
 Next: finish Topic 8.1 remaining eligible notes originals through the reusable layer; proceed through 8.2–8.10, preserving primary Unit 9 work and maintaining documented exclusions.
+
+PR #512 first CI pass: 186/189 successful, three legacy browser failures. V326/V334 expected a historical stimulus heading; replace with exact runtime source context, distinct IDs, ordered four-item groups and visible scenario cues. V334 exercises all current scenario groups (up to the existing 60-item practice cap). V337 checks Student Guide against independently counted Unit8 inventory instead of 60. No runtime, question data, fingerprints, or academic/security flags changed in this follow-up; new CI required before merge.
