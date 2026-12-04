@@ -127,3 +127,31 @@ console.log('V338 STATIC PASS: Units7/8 accessible from three source finders and
   for(const v of byGroup.values()){assert.equal(v.length,4);assert.ok(v.every(q=>q.stimulusText===v[0].stimulusText));}assert.equal(byGroup.size,r.counts.scenarioGroups);n+=b.questions.length;groups+=byGroup.size;
  }assert.equal(n,now.additionalCount);assert.equal(groups,now.scenarioGroups-36);
 }
+
+// V421: full ten-manifest source disposition, evidence references and selected bank integrity.
+{
+ const now=json('quality/master-progress/v421-u8-notes-disposition-qc.json');
+ assert.deepEqual(now.reviews.map(r=>r.topic),Array.from({length:10},(_,i)=>'8.'+(i+1)));
+ const manifest=json('question-bank/manifest.json').grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
+ const bankFiles=['grade-11/unit-08-v326-36-provisional-practice.json','grade-11/unit-08-v332-original-guide-set3-12-ungraded.json','grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json',...manifest.additionalSourceBanks];
+ const runtime=new Map();for(const file of bankFiles){for(const q of json('question-bank/'+file).questions){assert.ok(!runtime.has(q.id),'duplicate Unit8 runtime ID '+q.id);runtime.set(q.id,q);}}
+ const normalizePrior={proposed_provisional_v420:'integrated_v420',proposed_provisional_v418:'integrated_v418',proposed_provisional_v415:'integrated_v415'};
+ let records=0,processed=0,added=0,overlaps=0,holds=0,sourceHolds=0,otherHolds=0,selectedCumulative=0,groups=0;const allSourceIds=new Set();
+ const holdStatuses=new Set(['source_provenance_hold','retain_private_scope_review','retain_private_quality_review','retain_private_source_discrepancy']);
+ const selectedStatuses=new Set(['merged_provisional_v413','integrated_v414','integrated_v415','integrated_v416','integrated_v417','integrated_v418','integrated_v420','proposed_provisional_v421']);
+ for(const r of now.reviews){const raw=json(r.priorRecord),prior=raw.reviews?raw.reviews.find(x=>x.topic===r.topic):raw;const before=new Map(prior.dispositions.map(d=>[d.id,d])),after=new Map(r.dispositions.map(d=>[d.id,d]));
+  assert.equal(before.size,r.sourceCount);assert.equal(after.size,before.size);assert.equal(r.dispositions.length,r.sourceCount);assert.equal(r.sourceSha256,prior.sourceSha256);records+=r.sourceCount;
+  let p=0,a=0,o=0,h=0,sh=0;
+  for(const [id,d] of before){const e=after.get(id);assert.ok(e,'missing source identity '+id);assert.ok(!allSourceIds.has(id));allSourceIds.add(id);assert.equal(e.sourceCategory,d.sourceCategory);
+   if(d.disposition===r.priorEligibleDisposition){p++;assert.equal(e.previousDisposition,d.disposition);assert.ok(e.reason);if(e.disposition==='proposed_provisional_v421')a++;else if(e.disposition==='retained_private_overlap_reviewed'){o++;assert.ok(runtime.has(e.overlapEvidenceId),'missing overlap evidence '+e.overlapEvidenceId);assert.notEqual(e.overlapEvidenceId,id);}else{assert.ok(holdStatuses.has(e.disposition),'unclassified retained '+id);h++;if(e.disposition==='source_provenance_hold')sh++;}}
+   else assert.equal(e.disposition,normalizePrior[d.disposition]||d.disposition,'prior disposition modified '+id);
+   if(selectedStatuses.has(e.disposition)){selectedCumulative++;assert.ok(runtime.has(id),'selected source not integrated '+id);}else{assert.ok(e.disposition==='retained_private_overlap_reviewed'||holdStatuses.has(e.disposition),'unrecognized final disposition '+id);assert.ok(!runtime.has(id),'private source identity released '+id);if(e.disposition==='source_provenance_hold')sourceHolds++;else if(holdStatuses.has(e.disposition))otherHolds++;}
+  }
+  assert.equal(p,r.counts.previouslyRetained);assert.equal(a,r.counts.proposed);assert.equal(o,r.counts.overlap);assert.equal(h,r.counts.newHolds);assert.equal(sh,r.counts.newSourceProvenanceHolds);assert.equal(p,a+o+h);assert.equal(r.counts.unclassified,0);processed+=p;added+=a;overlaps+=o;holds+=h;
+  if(!r.releaseBank){assert.equal(a,0);assert.deepEqual(r.selectedIds,[]);continue;}
+  const f='question-bank/grade-11/'+r.releaseBank,b=json(f);assert.equal(require('node:crypto').createHash('sha256').update(read(f)).digest('hex'),r.releaseBankSha256);assert.deepEqual(b.questions.map(q=>q.id),r.selectedIds);assert.equal(b.questions.length,a);const byGroup=new Map();
+  for(const q of b.questions){assert.equal(q.topic,r.topic);assert.equal(after.get(q.id).disposition,'proposed_provisional_v421');assert.deepEqual(q.options.map(o=>o.id),['A','B','C','D']);assert.equal(q.fourOptionScientificRationales.filter(o=>o.provisionalCorrect).length,1);assert.equal(q.fourOptionScientificRationales.find(o=>o.provisionalCorrect).optionId,q.correctOptionId);assert.ok(!q.schoolScoredEligible&&!q.studentScoreCloudSave&&!q.secureExam&&!q.officialItemLevelCertified&&!q.independentHumanTeacherCertified&&!q.originalNbfExercise&&!q.originalGuidebookExercise);assert.equal(q.teacherReviewDecision,'PENDING');if(q.stimulusSetId){if(!byGroup.has(q.stimulusSetId))byGroup.set(q.stimulusSetId,[]);byGroup.get(q.stimulusSetId).push(q);}}
+  for(const v of byGroup.values()){assert.equal(v.length,4);assert.ok(v.every(q=>q.stimulusText===v[0].stimulusText));}assert.equal(byGroup.size,r.counts.scenarioGroups);groups+=byGroup.size;
+ }
+ assert.equal(records,755);assert.equal(processed,203);assert.equal(added,40);assert.equal(overlaps,149);assert.equal(holds,14);assert.equal(sourceHolds,193);assert.equal(otherHolds,8);assert.equal(selectedCumulative,405);assert.equal(selectedCumulative+overlaps+sourceHolds+otherHolds,records);assert.equal(groups,2);assert.equal(now.unclassifiedPreviouslyRetained,0);assert.equal(now.proposedUnit8Count,465);assert.equal(now.academicCompletion,false);assert.equal(now.humanApproval,false);assert.equal(now.officialPerItemCertification,false);
+}
