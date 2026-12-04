@@ -113,3 +113,17 @@ console.log('V338 STATIC PASS: Units7/8 accessible from three source finders and
   for(const v of byGroup.values()){assert.equal(v.length,4);assert.ok(v.every(q=>q.stimulusText===v[0].stimulusText));}assert.equal(byGroup.size,r.counts.scenarioGroups);n+=b.questions.length;groups+=byGroup.size;
  }assert.equal(n,now.additionalCount);assert.equal(groups,now.scenarioGroups-old.scenarioGroups);
 }
+
+// V420: preserve historical source holds and verify selected records against their exact predecessor.
+{
+ const now=json('quality/master-progress/v420-u8-cumulative-original-release-qc.json');
+ assert.deepEqual(now.reviews.map(r=>r.topic),['8.1','8.3','8.4','8.5','8.6']);
+ let n=0,groups=0;const ids=new Set(),stems=new Set();
+ for(const r of now.reviews){const priorRaw=json(r.priorRecord),prior=priorRaw.reviews?priorRaw.reviews.find(x=>x.topic===r.topic):priorRaw,p='question-bank/grade-11/'+r.releaseBank,b=json(p),before=new Map(prior.dispositions.map(d=>[d.id,d.disposition])),after=new Map(r.dispositions.map(d=>[d.id,d.disposition]));
+  assert.equal(before.size,r.sourceCount);assert.equal(after.size,before.size);assert.equal(r.sourceSha256,prior.sourceSha256);
+  for(const [id,d] of before){assert.ok(after.has(id));if(d==='source_provenance_hold')assert.equal(after.get(id),d);if(after.get(id)==='proposed_provisional_v420')assert.equal(d,r.priorEligibleDisposition);else assert.equal(after.get(id),({proposed_provisional_v418:'integrated_v418',proposed_provisional_v414:'integrated_v414',proposed_provisional_v415:'integrated_v415'})[d]||d);}
+  assert.equal(require('node:crypto').createHash('sha256').update(read(p)).digest('hex'),r.releaseBankSha256);assert.deepEqual(b.questions.map(q=>q.id),r.selectedIds);assert.equal(b.questions.length,r.counts.proposed);assert.equal(r.dispositions.filter(d=>d.disposition==='proposed_provisional_v420').length,b.questions.length);
+  const byGroup=new Map();for(const q of b.questions){assert.equal(q.topic,r.topic);assert.equal(after.get(q.id),'proposed_provisional_v420');assert.ok(!ids.has(q.id));ids.add(q.id);const s=q.stem.trim().normalize('NFC');assert.ok(!stems.has(s));stems.add(s);assert.deepEqual(q.options.map(o=>o.id),['A','B','C','D']);assert.equal(q.fourOptionScientificRationales.filter(o=>o.provisionalCorrect).length,1);assert.equal(q.fourOptionScientificRationales.find(o=>o.provisionalCorrect).optionId,q.correctOptionId);assert.ok(!q.schoolScoredEligible&&!q.studentScoreCloudSave&&!q.secureExam&&!q.officialItemLevelCertified&&!q.independentHumanTeacherCertified&&!q.originalNbfExercise&&!q.originalGuidebookExercise);assert.equal(q.teacherReviewDecision,'PENDING');if(q.stimulusSetId){if(!byGroup.has(q.stimulusSetId))byGroup.set(q.stimulusSetId,[]);byGroup.get(q.stimulusSetId).push(q);}}
+  for(const v of byGroup.values()){assert.equal(v.length,4);assert.ok(v.every(q=>q.stimulusText===v[0].stimulusText));}assert.equal(byGroup.size,r.counts.scenarioGroups);n+=b.questions.length;groups+=byGroup.size;
+ }assert.equal(n,now.additionalCount);assert.equal(groups,now.scenarioGroups-36);
+}
