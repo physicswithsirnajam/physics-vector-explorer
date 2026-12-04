@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V408-8-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v408-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 8,
+  "standaloneQuestionCount": 4,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "92d8c32ee490b460b80c20057cc965ff8ab0a41b21b882f426f385ea4c455a6d",
+  "keyDistribution": {
+    "A": 2,
+    "B": 2,
+    "C": 2,
+    "D": 2
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V408-137",
+      "sourceQuestionNumber": 137,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "An ideal sound source moves to the right at a constant subsonic speed in still air. An instantaneous schematic shows successive circular wavefronts, with larger circles emitted earlier. Where are the centres of the older circles relative to the centres of the newer circles?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All circle centres coincide with the present source position"
+        },
+        {
+          "id": "B",
+          "text": "The older centres lie farther to the left"
+        },
+        {
+          "id": "C",
+          "text": "The older centres lie farther to the right"
+        },
+        {
+          "id": "D",
+          "text": "Centres alternate left and right although the source moves uniformly right"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Earlier emissions occurred at earlier source positions, farther left on the track.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Once emitted, a wavefront expands about its emission position, not the moving source's current position.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Earlier emissions occurred at earlier source positions, farther left on the track.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "The source is moving right, so later, not earlier, emission positions are farther right.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Uniform motion does not alternate the emission positions.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "wavefront-centre interpretation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          156,
+          158
+        ],
+        "nbfPdfPages": [
+          3,
+          5
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Stationary observer; moving source and still medium.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-138",
+      "sourceQuestionNumber": 138,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "An ideal point sound source travels at constant speed around a circle in still air, emitting at a fixed frequency. A stationary receiver is exactly at the centre of the circle. Ignoring changes in radiation strength, what is the received frequency in steady motion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Always higher than the emitted frequency"
+        },
+        {
+          "id": "B",
+          "text": "Always lower than the emitted frequency"
+        },
+        {
+          "id": "C",
+          "text": "Alternately higher and lower each half-revolution"
+        },
+        {
+          "id": "D",
+          "text": "Equal to the emitted frequency"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Each signal travels the same distance in the same medium, so the emission and arrival intervals are equal.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The distance from every emission position to the receiver is constant, so arrival intervals are not compressed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "There is no increase in travel distance between successive emissions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The central receiver remains at the same distance throughout the motion.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Each signal travels the same distance in the same medium, so the emission and arrival intervals are equal.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "constant-distance source motion",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          156,
+          182
+        ],
+        "nbfPdfPages": [
+          3,
+          29
+        ],
+        "guidebookPrintedPages": [
+          362
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Conceptual extension from NBF exercise 9.6, constant path length; no moving-listener formula.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Useful related practice; no additional distinct demand.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-139",
+      "sourceQuestionNumber": 139,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A source emits 400 Hz and moves directly away from a stationary microphone in still air. The microphone receives 320 Hz, and the sound speed is 320 m/s. What is the source speed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "80 m/s"
+        },
+        {
+          "id": "B",
+          "text": "64 m/s"
+        },
+        {
+          "id": "C",
+          "text": "400 m/s"
+        },
+        {
+          "id": "D",
+          "text": "320 m/s"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "320(320+vₛ)=400×320, hence vₛ=80 m/s.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "320(320+vₛ)=400×320, hence vₛ=80 m/s.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "This uses the fractional frequency reduction relative to emitted frequency directly; substitution gives a received frequency of 333.33 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "This is larger than the specified sound speed and gives the wrong received frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "This would give 200 Hz, not 320 Hz.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse receding source speed",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Stationary observer; moving source and still medium.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "expression": [
+          "mul",
+          320,
+          [
+            "sub",
+            [
+              "div",
+              400,
+              320
+            ],
+            1
+          ]
+        ],
+        "expectedValue": 80,
+        "correctText": "80 m/s"
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-140",
+      "sourceQuestionNumber": 140,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A clinician uses Doppler ultrasound to investigate a suspected narrowing in a blood vessel. What makes the method useful for this purpose?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The frequency shift alone directly measures blood pressure"
+        },
+        {
+          "id": "B",
+          "text": "No returning signal is needed to assess the flow"
+        },
+        {
+          "id": "C",
+          "text": "It provides information about blood motion and flow patterns that can assist assessment of narrowing"
+        },
+        {
+          "id": "D",
+          "text": "It proves every large frequency shift is caused by a blocked vessel"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Changes in reflected frequency provide velocity information; clinical assessment uses the resulting flow information together with other observations.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Frequency shift indicates motion of reflecting blood cells, not pressure by itself.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Doppler information is obtained by comparing emitted and returned ultrasound.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Changes in reflected frequency provide velocity information; clinical assessment uses the resulting flow information together with other observations.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Flow direction, beam geometry and other conditions affect shift; a large shift alone does not prove blockage.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "medical Doppler: evidence for assessing vessel obstruction",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          160,
+          161
+        ],
+        "nbfPdfPages": [
+          7,
+          8
+        ],
+        "guidebookPrintedPages": [
+          322,
+          323
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Qualitative medical application only; no diagnosis or numerical ultrasound formula.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-141",
+      "sourceQuestionNumber": 141,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Which description of the valid portions of the planned frequency-versus-signed-speed plot is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All negative-speed points lie above 360 Hz"
+        },
+        {
+          "id": "B",
+          "text": "All positive-speed points lie below 360 Hz"
+        },
+        {
+          "id": "C",
+          "text": "The recession branch is below 360 Hz and the approach branch is above it"
+        },
+        {
+          "id": "D",
+          "text": "Both branches remain on the horizontal line f=360 Hz"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "At rest f=360 Hz; recession increases the denominator while approach decreases it.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Negative u denotes recession, which lowers received frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Positive u denotes approach, which raises received frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "At rest f=360 Hz; recession increases the denominator while approach decreases it.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Nonzero radial source motion changes the received frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "signed graph branches relative to source frequency",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          156,
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          3,
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-02",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Original graph-coordinate data derived from NBF Eqs 9.6 and 9.9; no calculus or moving-observer case.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-02"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V408-S11-DOPPLER-PLOT",
+      "stimulusText": "In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.",
+      "stimulusHtml": "<p>In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.</p>",
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Useful related practice; no additional distinct demand.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-142",
+      "sourceQuestionNumber": 142,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Which candidate coordinate pair must be corrected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "(−120, 280)"
+        },
+        {
+          "id": "B",
+          "text": "(−60, 300)"
+        },
+        {
+          "id": "C",
+          "text": "(60, 450)"
+        },
+        {
+          "id": "D",
+          "text": "(120, 600)"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "For u=−120 m/s, f=360×300/(300+120)=257.14 Hz, not 280 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "For u=−120 m/s, f=360×300/(300+120)=257.14 Hz, not 280 Hz.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "360×300/360=300 Hz, so this point is correct.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "360×300/240=450 Hz, so this point is correct.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "360×300/180=600 Hz, so this point is correct.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "identify erroneous plotted value by formula",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Original graph-coordinate data derived from NBF Eqs 9.6 and 9.9; no calculus or moving-observer case.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "formula": "signed-speed",
+        "fs": 360,
+        "v": 300,
+        "u": -120,
+        "value": 257.14285714285717
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V408-S11-DOPPLER-PLOT",
+      "stimulusText": "In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.",
+      "stimulusHtml": "<p>In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.</p>",
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-143",
+      "sourceQuestionNumber": 143,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "Using the valid points at u=0, 60 and 120 m/s, what does the change in received frequency over each successive 60 m/s increase in approach speed show?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Frequency increases by 90 Hz in each interval"
+        },
+        {
+          "id": "B",
+          "text": "Frequency increases by 150 Hz in each interval"
+        },
+        {
+          "id": "C",
+          "text": "Frequency decreases by 90 Hz and then 150 Hz"
+        },
+        {
+          "id": "D",
+          "text": "The first increase is 90 Hz and the second is 150 Hz; the plot becomes steeper over these intervals"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "The equal horizontal intervals have unequal positive vertical increments, 90 Hz then 150 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The second increment is 600−450=150 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The first increment is 450−360=90 Hz.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Both increments are positive for increasing approach speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The equal horizontal intervals have unequal positive vertical increments, 90 Hz then 150 Hz.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "compare secant increments on approach branch",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Original graph-coordinate data derived from NBF Eqs 9.6 and 9.9; no calculus or moving-observer case.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "increments": [
+          90,
+          150
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V408-S11-DOPPLER-PLOT",
+      "stimulusText": "In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.",
+      "stimulusHtml": "<p>In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.</p>",
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V408-144",
+      "sourceQuestionNumber": 144,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "The same student now plots the received period T=1/f instead of frequency, against u for the valid approach trials at 0, 60 and 120 m/s. Which description follows from the numerical values?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The period rises by equal amounts"
+        },
+        {
+          "id": "B",
+          "text": "The period falls by equal amounts of approximately 0.556 ms per 60 m/s"
+        },
+        {
+          "id": "C",
+          "text": "The period falls first by 90 ms and then by 150 ms"
+        },
+        {
+          "id": "D",
+          "text": "The period is constant at 2.778 ms"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The periods are 2.777… ms, 2.222… ms and 1.666… ms; the differences are equal.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "As f increases, its reciprocal decreases.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The periods are 2.777… ms, 2.222… ms and 1.666… ms; the differences are equal.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "These are frequency increments in Hz, not period changes.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The arrival frequency changes, so the received period cannot remain constant.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "received-period graph transformation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          157,
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          4,
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only, not transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Original graph-coordinate data derived from NBF Eqs 9.6 and 9.9; no calculus or moving-observer case.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "periodsMs": [
+          2.7777777777777777,
+          2.2222222222222223,
+          1.6666666666666667
+        ],
+        "incrementMs": 0.5555555555555556
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V408-S11-DOPPLER-PLOT",
+      "stimulusText": "In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.",
+      "stimulusHtml": "<p>In separate steady-motion trials, a sound source emits 360 Hz in still air where sound speed is 300 m/s. A fixed microphone lies along the direction of source motion. Define signed source speed u: positive for direct approach, negative for direct recession, zero for rest. A student prepares a candidate plot of received frequency f versus u using these coordinate pairs (u in m/s, f in Hz): (−120, 280), (−60, 300), (0, 360), (60, 450), (120, 600). Exactly one entry has been calculated incorrectly. Use the moving-source Doppler relationship and the stated sign convention. The trials are independent; no sound-speed or emission-frequency changes occur.</p>",
+      "sourceType": "original-independent-V408-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand; not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    }
+  ]
+}
