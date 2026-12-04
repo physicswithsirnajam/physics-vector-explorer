@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V409-4-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v409-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 4,
+  "standaloneQuestionCount": 4,
+  "scenarioGroupCount": 0,
+  "scenarioQuestionCount": 0,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "22ad2aca42aed6f27418dce832214d5e8dc45ee0b71a2b62f6240b15767f79ee",
+  "keyDistribution": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V409-145",
+      "sourceQuestionNumber": 145,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A 400 Hz source moves directly away from a stationary microphone at 60 m/s in still air where sound travels at 300 m/s. Which pair gives the wavelength behind the source and received frequency, respectively (frequency rounded to 2 decimal places)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.60 m; 500.00 Hz"
+        },
+        {
+          "id": "B",
+          "text": "0.75 m; 400.00 Hz"
+        },
+        {
+          "id": "C",
+          "text": "0.90 m; 333.33 Hz"
+        },
+        {
+          "id": "D",
+          "text": "0.90 m; 400.00 Hz"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Behind the receding source, λ=(300+60)/400=0.90 m and f=400×300/(300+60)=333.33 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "These use the approaching-source denominator and forward compressed wavelength.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "These are the stationary-source values; they omit recession.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Behind the receding source, λ=(300+60)/400=0.90 m and f=400×300/(300+60)=333.33 Hz.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Although the wavelength is correct, f=300/0.90, not 400 Hz.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "rear wavelength and received frequency consistency",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only; no transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Direct stationary observer and subsonic moving source; NBF equations 9.4–9.9 and v=fλ.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "fs": 400,
+        "v": 300,
+        "vs": 60,
+        "lambda": 0.9,
+        "fo": 333.3333333333333
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V409-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand, not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V409-146",
+      "sourceQuestionNumber": 146,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2",
+      "stem": "A sound source approaches a stationary microphone at 40 m/s through still air. The sound speed is 320 m/s and the microphone receives 560 Hz. What is the frequency emitted by the source?",
+      "options": [
+        {
+          "id": "A",
+          "text": "490 Hz"
+        },
+        {
+          "id": "B",
+          "text": "560 Hz"
+        },
+        {
+          "id": "C",
+          "text": "630 Hz"
+        },
+        {
+          "id": "D",
+          "text": "640 Hz"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "From 560=fₛ×320/(320−40), fₛ=560×280/320=490 Hz.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "From 560=fₛ×320/(320−40), fₛ=560×280/320=490 Hz.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "This is the observed frequency, not the smaller emitted frequency during approach.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "This multiplies by (320+40)/320, using the recession relation instead.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "This is obtained by applying the forward approach factor to the already observed frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "inverse emitted frequency during approach",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          158,
+          159
+        ],
+        "nbfPdfPages": [
+          5,
+          6
+        ],
+        "guidebookPrintedPages": [
+          316,
+          317
+        ],
+        "guidebookRole": "comparison only; no transcription",
+        "frameworkPrintedPages": [
+          8
+        ],
+        "frameworkPdfPages": [
+          14
+        ],
+        "officialSlo": "P-11-D-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "Direct stationary observer and subsonic moving source; NBF equations 9.4–9.9 and v=fλ.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": {
+        "fo": 560,
+        "v": 320,
+        "vs": 40,
+        "fs": 490
+      },
+      "topicSloCodes": [
+        "P-11-D-03"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V409-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand, not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V409-147",
+      "sourceQuestionNumber": 147,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "In a Doppler echocardiography examination, the instrument indicates backward blood flow across a heart valve during a phase when the valve should prevent that flow. Which inference is scientifically appropriate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The valve is definitely normal because blood is moving"
+        },
+        {
+          "id": "B",
+          "text": "The observation may indicate leakage through the valve and merits clinical assessment"
+        },
+        {
+          "id": "C",
+          "text": "Doppler directly measures the valve material's density from the shift"
+        },
+        {
+          "id": "D",
+          "text": "The sign of the Doppler shift proves the patient's blood pressure"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Doppler flow-direction information can help assess valve leakage; a diagnosis requires clinical interpretation and other findings.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Movement alone does not establish normal valve function.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Doppler flow-direction information can help assess valve leakage; a diagnosis requires clinical interpretation and other findings.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Frequency change gives motion information, not tissue density directly.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The sign depends on motion direction relative to the beam, not directly on blood pressure.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "cardiac Doppler: reverse flow across valve during closure",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          160,
+          161
+        ],
+        "nbfPdfPages": [
+          7,
+          8
+        ],
+        "guidebookPrintedPages": [
+          322,
+          323
+        ],
+        "guidebookRole": "comparison only; no transcription",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Qualitative application, calibrated relation supplied where needed; no EM/echo numerical formula or clinical diagnosis.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V409-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand, not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    },
+    {
+      "id": "XI-U09-V409-148",
+      "sourceQuestionNumber": 148,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.2.1",
+      "stem": "A stationary road-speed radar is calibrated so that, for vehicles moving directly toward it under the same conditions, an echo frequency-shift magnitude of 800 Hz corresponds to the speed limit. It receives shifts of 600 Hz from vehicle X and 1000 Hz from vehicle Y. The shift magnitude increases with approach speed. Which interpretation follows?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both vehicles are above the limit"
+        },
+        {
+          "id": "B",
+          "text": "X is above the limit and Y is below it"
+        },
+        {
+          "id": "C",
+          "text": "Neither vehicle can be compared with the limit because the emitted frequency is not specified"
+        },
+        {
+          "id": "D",
+          "text": "X is below the calibrated limit and Y is above it"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "600 Hz is below the threshold while 1000 Hz is above it, with identical radar conditions and direct approach.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "X's shift is smaller than the calibrated threshold.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "This reverses the monotonic relation between shift magnitude and speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The supplied calibration already establishes the threshold for the stated geometry.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "600 Hz is below the threshold while 1000 Hz is above it, with identical radar conditions and direct approach.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "traffic radar: calibrated speed-limit decision",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          160
+        ],
+        "nbfPdfPages": [
+          7
+        ],
+        "guidebookPrintedPages": [
+          321,
+          322
+        ],
+        "guidebookRole": "comparison only; no transcription",
+        "frameworkPrintedPages": [
+          8,
+          9
+        ],
+        "frameworkPdfPages": [
+          14,
+          15
+        ],
+        "officialSlo": "P-11-D-04",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Qualitative application, calibrated relation supplied where needed; no EM/echo numerical formula or clinical diagnosis.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false
+      },
+      "numericCheck": null,
+      "topicSloCodes": [
+        "P-11-D-04"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "original-independent-V409-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Additional distinct assessment demand, not a separate physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json"
+    }
+  ]
+}
