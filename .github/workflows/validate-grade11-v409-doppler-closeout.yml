@@ -1,0 +1,48 @@
+name: V409 Unit 9 Doppler Closeout and Accessible Figures
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-09-v409-*"
+      - "quality/master-progress/v409-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v409_doppler_closeout.cjs"
+      - "scripts/verify_grade11_v402_deployed_release.cjs"
+      - "practice-engine/index.html"
+      - "assets/illustrations/unit9-v408-*"
+      - ".github/workflows/validate-grade11-v409-doppler-closeout.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-09-v409-*"
+      - "quality/master-progress/v409-u9-*"
+      - "quality/governance/PHASE_PROGRESS_REGISTER.json"
+      - "scripts/test_grade11_v409_doppler_closeout.cjs"
+      - "practice-engine/index.html"
+      - "assets/illustrations/unit9-v408-*"
+      - ".github/workflows/validate-grade11-v409-doppler-closeout.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  academic-closeout-and-figures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Historical and new academic regressions
+        run: |
+          node scripts/test_v396_academic_phase_tracker.cjs
+          node scripts/test_grade11_v405_doppler_release.cjs
+          node scripts/test_grade11_v407_doppler_release.cjs
+          node scripts/test_grade11_v408_doppler_release.cjs
+          node scripts/test_grade11_v409_doppler_closeout.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
+      - run: npx playwright install chromium
+      - name: Verify prospective production configuration and candidate plot locally
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --local
+      - name: Read-only public verification after Pages deployment
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/verify_grade11_v402_deployed_release.cjs --deployed

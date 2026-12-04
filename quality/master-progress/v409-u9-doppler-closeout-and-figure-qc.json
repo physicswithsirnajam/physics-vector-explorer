@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V409-U09-DOPPLER-CLOSEOUT-AND-FIGURES",
+  "baseCommit": "d85d45d71cba4653845262fb0df81d4370134c5d",
+  "verifiedMergedPR": 507,
+  "prChecks": {
+    "success": 177,
+    "failure": 0,
+    "requiredJob": 144446938815,
+    "releaseJob": 144446939460
+  },
+  "pages": {
+    "run": 47239735748,
+    "conclusion": "success",
+    "headSha": "d85d45d71cba4653845262fb0df81d4370134c5d",
+    "unit9": 128,
+    "grade11": 2492
+  },
+  "previousPages": {
+    "run": 47159593497,
+    "conclusion": "success"
+  },
+  "lastIndependentlyVerifiedPublic": {
+    "unit9": 96,
+    "grade11": 2460,
+    "run": 47146530885,
+    "job": 144395953181
+  },
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "nbfSpreadsSha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+    "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "nbfPrintedPages": [
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      180,
+      181,
+      182,
+      183
+    ],
+    "frameworkPdfPages": [
+      14,
+      15
+    ],
+    "guidebookPrintedPages": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      362
+    ],
+    "publisherPositionReconciliation": "31 direct guidebook positions previously audited; no direct NBF exercise MCQ; all publisher materials remain held. NBF SRQ9.5–9.6, ERQ9.7, numerical9.6 retained in later-phase evidence; moving-listener cases not required."
+  },
+  "priorEvidence": [
+    "quality/master-progress/v405-u9-doppler-source-audit-and-first-original-batch.json",
+    "quality/master-progress/v407-u9-doppler-second12-source-review-and-release.json",
+    "quality/master-progress/v408-u9-doppler-graph-data-batch-qc.json"
+  ],
+  "coverage": [
+    {
+      "slo": "P-11-D-02",
+      "cognition": "Understanding",
+      "source": "pp156–159, Fig9.1(c), SRQ9.6",
+      "demands": "approach/recession and rest, wavelength and wave speed, emission/arrival intervals, pitch vs amplitude, constant-distance and zero radial shift, wavefront centres and sign interpretation",
+      "numbers": [
+        3,
+        21,
+        24,
+        113,
+        114,
+        115,
+        116,
+        121,
+        124,
+        129,
+        130,
+        137,
+        138,
+        141
+      ],
+      "count": 14
+    },
+    {
+      "slo": "P-11-D-03",
+      "cognition": "Application",
+      "source": "pp158–159 Eqs9.4–9.9, Example9.2, Assignment9.2; numerical9.6 later-phase",
+      "demands": "direct and inverse calculations in both directions, source and sound speeds, emitted frequency, paired observations, medium comparison, shift asymmetry, incorrect plot point, graph increments, period transformation, wavelength/frequency consistency",
+      "numbers": [
+        4,
+        5,
+        22,
+        23,
+        117,
+        118,
+        119,
+        122,
+        123,
+        131,
+        132,
+        139,
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "count": 17
+    },
+    {
+      "slo": "P-11-D-04",
+      "cognition": "Understanding",
+      "source": "pp159–161",
+      "demands": "radar/sonar range vs shift, aviation closing speed, satellite radio, astronomical redshift/expansion, speed trap calibration, weather context, cardiac flow/obstruction/leakage",
+      "numbers": [
+        25,
+        26,
+        27,
+        28,
+        120,
+        125,
+        126,
+        127,
+        128,
+        133,
+        134,
+        135,
+        136,
+        140,
+        147,
+        148
+      ],
+      "count": 16
+    }
+  ],
+  "newBank": "question-bank/grade-11/unit-09-v409-4-original-provisional-ungraded.json",
+  "bankSha256": "431b5ad7c160aad18877df7eb921a3bb49dc72fc577b347f2945fc5f40cced6e",
+  "selectedFingerprint": "22ad2aca42aed6f27418dce832214d5e8dc45ee0b71a2b62f6240b15767f79ee",
+  "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+  "newRows": [
+    {
+      "id": "XI-U09-V409-145",
+      "number": 145,
+      "optionsInspected": 4,
+      "distinctDemand": true,
+      "target": "rear wavelength and received frequency consistency"
+    },
+    {
+      "id": "XI-U09-V409-146",
+      "number": 146,
+      "optionsInspected": 4,
+      "distinctDemand": true,
+      "target": "inverse emitted frequency during approach"
+    },
+    {
+      "id": "XI-U09-V409-147",
+      "number": 147,
+      "optionsInspected": 4,
+      "distinctDemand": true,
+      "target": "cardiac Doppler: reverse flow across valve during closure"
+    },
+    {
+      "id": "XI-U09-V409-148",
+      "number": 148,
+      "optionsInspected": 4,
+      "distinctDemand": true,
+      "target": "traffic radar: calibrated speed-limit decision"
+    }
+  ],
+  "figures": {
+    "plot": {
+      "path": "assets/illustrations/unit9-v408-doppler-candidate-plot.svg",
+      "sha256": "912e567c2bc4feb9b5f11fed44d0ffc5a5e763e0761eb448f50e197c4cdc8b54",
+      "group": "XI-U09-V408-S11-DOPPLER-PLOT",
+      "numbers": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "candidatePoints": [
+        [
+          -120,
+          280
+        ],
+        [
+          -60,
+          300
+        ],
+        [
+          0,
+          360
+        ],
+        [
+          60,
+          450
+        ],
+        [
+          120,
+          600
+        ]
+      ],
+      "wrongPointIntentionallyRetained": true,
+      "answerNotMarked": true
+    },
+    "wave": {
+      "path": "assets/illustrations/unit9-v408-wavefront-centres.svg",
+      "sha256": "444185504b761d5950c6c7618ae5f9d354ac97cf9897c2a91e02e79e4a363146",
+      "id": "XI-U09-V408-137",
+      "radii": [
+        135,
+        90,
+        45
+      ],
+      "centres": [
+        210,
+        230,
+        250
+      ],
+      "sourceX": 270
+    },
+    "runtime": "fixed known original assets, no raw bank SVG/HTML allowlist expansion; alt text and candidate data preserved; CI browser check pending"
+  },
+  "summary": {
+    "previousTopicCandidates": 43,
+    "newOriginals": 4,
+    "newDistinctDemands": 4,
+    "topicCandidates": 47,
+    "topicIntegratedProposed": 43,
+    "topicHeld": 4,
+    "topicDistinctDemands": 38,
+    "topicRelatedVariants": 9,
+    "unitDeveloped": 148,
+    "unitIntegratedProposed": 132,
+    "unitSpecificHeld": 16,
+    "grade11IntegratedProposed": 2496,
+    "mixed689": 752,
+    "unitScenarioGroups": 11,
+    "unitScenarioQuestions": 44,
+    "unitIntegratedStandalone": 88,
+    "guidebookIndividualAuditCount": 52
+  },
+  "planning": {
+    "benchmark": 80,
+    "revisedTargetOriginal": 47,
+    "decision": "Proposed original-bank coverage closeout, contingent on validation and verified merge; D02/D03/D04 source-mapped demands covered, four held items remain protected; no quota filler. Scope includes all named applications and direct moving-source conceptual/numerical variants; further meaningful source gaps may reopen. Print editions, independent teacher approvals, publisher rights and later phases separate.",
+    "sourceAuditPriorQcNotNewPublisherCertification": true
+  },
+  "holds": {
+    "independentTeacherApproval": false,
+    "officialCertification": false,
+    "publisherRightsClearance": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  }
+}
