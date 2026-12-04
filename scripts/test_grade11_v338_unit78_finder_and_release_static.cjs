@@ -135,6 +135,12 @@ console.log('V338 STATIC PASS: Units7/8 accessible from three source finders and
  const manifest=json('question-bank/manifest.json').grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
  const bankFiles=['grade-11/unit-08-v326-36-provisional-practice.json','grade-11/unit-08-v332-original-guide-set3-12-ungraded.json','grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json',...manifest.additionalSourceBanks];
  const runtime=new Map();for(const file of bankFiles){for(const q of json('question-bank/'+file).questions){assert.ok(!runtime.has(q.id),'duplicate Unit8 runtime ID '+q.id);runtime.set(q.id,q);}}
+ // Exercise the actual production validator with the same selected descriptors; fail before browser tests on schema drift.
+ const {validate}=require('../shared/practice-bank-unit8-additions.js');
+ const newIds=new Set(now.descriptors.flatMap(d=>d.ids));const cumulative=[...runtime.values()].filter(q=>!newIds.has(q.id));
+ assert.equal(cumulative.length,425);
+ for(const descriptor of now.descriptors){const file='question-bank/grade-11/'+descriptor.file;assert.equal(require('node:crypto').createHash('sha256').update(read(file)).digest('hex'),descriptor.sha256);cumulative.push(...validate(json(file),descriptor,cumulative));}
+ assert.equal(cumulative.length,465);
  const normalizePrior={proposed_provisional_v420:'integrated_v420',proposed_provisional_v418:'integrated_v418',proposed_provisional_v415:'integrated_v415'};
  let records=0,processed=0,added=0,overlaps=0,holds=0,sourceHolds=0,otherHolds=0,selectedCumulative=0,groups=0;const allSourceIds=new Set();
  const holdStatuses=new Set(['source_provenance_hold','retain_private_scope_review','retain_private_quality_review','retain_private_source_discrepancy']);
