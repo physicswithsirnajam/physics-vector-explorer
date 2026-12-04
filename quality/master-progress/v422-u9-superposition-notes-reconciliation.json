@@ -1,0 +1,511 @@
+{
+  "version": "V422",
+  "baseCommit": "fd7a476f1b19ace27677e2a6e7af126c4d9f257f",
+  "verifiedPriorPR": 520,
+  "sourceManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+  "sourceManifestBytes": 56093,
+  "sourceManifestRead": "All 45 items and four shared scenarios inspected from complete Library JSON text; raw bytes not fingerprinted.",
+  "priorAudit": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
+  "sourceLimitation": "Exact previously uploaded NBF and guidebook scans not retrievable in this conversation; historical V410 page evidence retained but not treated as new source verification.",
+  "currentIntegrated": {
+    "grade11": 2913,
+    "unit8": 465,
+    "unit9": 144,
+    "topic93": 14
+  },
+  "sourceCounts": {
+    "total": 45,
+    "originalLabelled": 36,
+    "guidebookAdapted": 9,
+    "standaloneOriginal": 24,
+    "scenarioOriginal": 12,
+    "scenarioGroupsOriginal": 3
+  },
+  "dispositionCounts": {
+    "candidate_pending_source_qc": 14,
+    "related_notes_overlap": 2,
+    "related_portal_overlap": 7,
+    "source_provenance_hold": 5,
+    "scope_and_provenance_hold": 4,
+    "scenario_quality_hold": 4,
+    "guidebook_adapted_hold": 9
+  },
+  "rows": [
+    {
+      "sourceId": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Definition prerequisite: explicitly require same point/time and linear regime; D07 official Application, so label this understanding support.",
+      "released": false
+    },
+    {
+      "sourceId": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_notes_overlap",
+      "reason": "Same signed-addition rule as Q01; retain separately unless a distinct demand is established.",
+      "relatedEvidenceId": "Q01",
+      "released": false
+    },
+    {
+      "sourceId": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Same-sign addition; useful numerical variation but not independent demand.",
+      "relatedEvidenceId": "XI-U09-V410-157",
+      "released": false
+    },
+    {
+      "sourceId": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Exact +6 and −4 mm arithmetic already tested at 2 s.",
+      "relatedEvidenceId": "XI-U09-V410-152",
+      "released": false
+    },
+    {
+      "sourceId": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Local cancellation also tested by existing three-contribution scenario; retain as related two-wave practice.",
+      "relatedEvidenceId": "XI-U09-V410-158",
+      "released": false
+    },
+    {
+      "sourceId": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "Explicit NBF Figure 9.3 numerical reproduction; not eligible for independent-original release without separate source/proximity disposition.",
+      "released": false
+    },
+    {
+      "sourceId": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Signed readings relative to equilibrium; no actual figure provided, so do not claim graph interpretation assessment.",
+      "released": false
+    },
+    {
+      "sourceId": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Three signed contributions already represented; numerical variant.",
+      "relatedEvidenceId": "XI-U09-V410-158",
+      "released": false
+    },
+    {
+      "sourceId": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Local zero contribution outside a pulse overlap; useful complementary boundary condition.",
+      "released": false
+    },
+    {
+      "sourceId": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Temporary overlap and onward propagation in a linear medium; compare with source examples and publisher proximity.",
+      "released": false
+    },
+    {
+      "sourceId": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "related_portal_overlap",
+      "reason": "Same-point/same-time requirement already applied.",
+      "relatedEvidenceId": "XI-U09-V410-152",
+      "released": false
+    },
+    {
+      "sourceId": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Symbolic doubling of equal displacement (not intensity); qualify same instant and position.",
+      "released": false
+    },
+    {
+      "sourceId": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Two opposite signed contributions with positive residual.",
+      "relatedEvidenceId": "XI-U09-V387-08",
+      "released": false
+    },
+    {
+      "sourceId": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Distinguishes local zero displacement from disappearance or loss of all energy.",
+      "released": false
+    },
+    {
+      "sourceId": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Tests consistency of supplied triple; verify simultaneous local values.",
+      "released": false
+    },
+    {
+      "sourceId": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Commutativity as a supporting property, not a separate physics concept.",
+      "released": false
+    },
+    {
+      "sourceId": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory outcomes list overlaps guidebook-adapted G01; confirm textbook scope and provenance, not D07 application.",
+      "released": false
+    },
+    {
+      "sourceId": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory interference outcome overlaps G03; preserve Topic 9.4 boundary and check proximity.",
+      "released": false
+    },
+    {
+      "sourceId": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory standing-wave outcome overlaps G02; verify conditions and preserve Topic 9.6 boundary.",
+      "released": false
+    },
+    {
+      "sourceId": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory beats outcome overlaps G04; preserve Topic 9.5 boundary and check proximity.",
+      "released": false
+    },
+    {
+      "sourceId": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Interpretation of n in sum notation; supplementary prerequisite rather than certified application.",
+      "released": false
+    },
+    {
+      "sourceId": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_notes_overlap",
+      "reason": "Zero individual contribution already represented by Q09; numerical variant.",
+      "relatedEvidenceId": "Q09",
+      "released": false
+    },
+    {
+      "sourceId": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "Distinguishes signed displacement from velocity or horizontal travel.",
+      "released": false
+    },
+    {
+      "sourceId": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Inverse signed sum already tested.",
+      "relatedEvidenceId": "XI-U09-V410-150",
+      "released": false
+    },
+    {
+      "sourceId": "Q25",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "scenario_quality_hold",
+      "reason": "Keep S1 whole pending correction to Q28 and source proximity review.",
+      "released": false
+    },
+    {
+      "sourceId": "Q26",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "scenario_quality_hold",
+      "reason": "Keep S1 whole pending correction to Q28 and source proximity review.",
+      "released": false
+    },
+    {
+      "sourceId": "Q27",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scenario_quality_hold",
+      "reason": "Keep S1 whole pending correction to Q28 and source proximity review.",
+      "released": false
+    },
+    {
+      "sourceId": "Q28",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "scenario_quality_hold",
+      "reason": "Compulsory: marked distractor rationale is wrong. Ignoring the negative sign gives +0.70 cm, not +0.10 cm; revise to reversal of subtraction/sign of the resultant.",
+      "released": false
+    },
+    {
+      "sourceId": "Q29",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 repeats NBF Figure 9.3 numerical pair; preserve whole scenario pending provenance disposition.",
+      "released": false
+    },
+    {
+      "sourceId": "Q30",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false
+    },
+    {
+      "sourceId": "Q31",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false
+    },
+    {
+      "sourceId": "Q32",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false
+    },
+    {
+      "sourceId": "Q33",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "S3 intact pulse sequence; calculation overlaps existing signed-addition demand but can support contextual practice.",
+      "released": false
+    },
+    {
+      "sourceId": "Q34",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "S3 intact; explanation of partial cancellation.",
+      "released": false
+    },
+    {
+      "sourceId": "Q35",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "S3 intact; propagation after overlap, compare Q10 and guidebook example.",
+      "released": false
+    },
+    {
+      "sourceId": "Q36",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "candidate_pending_source_qc",
+      "reason": "S3 intact; counterfactual local cancellation, related variation.",
+      "released": false
+    },
+    {
+      "sourceId": "G01",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q01",
+      "released": false
+    },
+    {
+      "sourceId": "G02",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q02",
+      "released": false
+    },
+    {
+      "sourceId": "G03",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q03",
+      "released": false
+    },
+    {
+      "sourceId": "G04",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q04",
+      "released": false
+    },
+    {
+      "sourceId": "G05",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q07",
+      "released": false
+    },
+    {
+      "sourceId": "G06",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q01",
+      "released": false
+    },
+    {
+      "sourceId": "G07",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q02",
+      "released": false
+    },
+    {
+      "sourceId": "G08",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q03",
+      "released": false
+    },
+    {
+      "sourceId": "G09",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q04",
+      "released": false
+    }
+  ],
+  "officialScope": "D07 Application; D14 Understanding retained from prior V410 actual page audit despite notes manifest deferring detailed coherence. Do not alter approved existing mappings or claim item certification.",
+  "newIntegrated": 0,
+  "newOriginalDevelopedCredited": 0,
+  "academicCompletion": false,
+  "humanApproval": false,
+  "schoolScoring": false,
+  "cloudSaving": false,
+  "next": "Reopen exact NBF pp161–162 and guidebook pp324–325; review candidate source proximity, all options, and shared scenarios; correct S1 Q28 or retain whole group; compare across full Unit9 bank before selecting any release."
+}
