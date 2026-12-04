@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #c08829;outline-offset:3p
 <main class="wrap">
 <h1>Student portal release check <small>V342</small></h1>
 <p>Use this read-only checker to see whether the current website is serving the latest Unit 7–8 navigation and the V339 combined Unit 7 + Unit 8 practice fix and V342 60-item Unit 8 expansion. It makes only same-site GET requests and does not read accounts, private progress, grades or Firebase records.</p>
-<div class="panel note"><strong>What is currently available in the repository:</strong> Units 7 and 8 provisional, ungraded practice (54 and 80 central MCQs), source-linked study lessons, Unit 8 standalone Set 4 with 12 original MCQs also counted once in the central 80, and topic-level formula/numerical/answer-finder navigation. Original end-exercise solutions, full school-scored assessments and official individual SLO certifications are still held.</div>
+<div class="panel note"><strong>What is currently available in the repository:</strong> Units 7 and 8 provisional, ungraded practice (54 and 122 central MCQs), source-linked study lessons, Unit 8 standalone Set 4 with 12 original MCQs also counted once in the central 122, and topic-level formula/numerical/answer-finder navigation. Original end-exercise solutions, full school-scored assessments and official individual SLO certifications are still held.</div>
 <section class="panel" aria-labelledby="heading-check">
 <h2 id="heading-check">Pages served by this website</h2>
 <p>Thirteen read-only source checks fetch fresh page versions, including the V339 mixed-unit preset, complete-scenario planner and no-grade-saving safeguard. A green source fingerprint does not replace a real student practice test.</p>
@@ -61,7 +61,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #c08829;outline-offset:3p
 'use strict';
 const checks=[
  {name:'V342 · New 60-MCQ adapter released',url:'../shared/practice-bank-unit8-v342-live60.js',need:['PSN-XI-U08-V342-LIVE-60-ORIGINAL-PROVISIONAL-UNSCORED','result.length===60']},
- {name:'V413 · Manifest 2,384 and Set4 source',url:'../question-bank/manifest.json',need:['"totalPublicBrowserPracticeMcqCount": 2384','"liveMcqCount": 80','unit-08-v337-original-topic82-83-set4-12-ungraded.json']},
+ {name:'Current · Manifest 2,426 and Set4 source',url:'../question-bank/manifest.json',need:['"totalPublicBrowserPracticeMcqCount": 2426','"liveMcqCount": 122','unit-08-v337-original-topic82-83-set4-12-ungraded.json']},
  {name:'V339 · Mix Units 7 + 8 button',url:'../build-your-physics-test.html',need:['id="mixU7U8"',"$('mixU7U8').addEventListener('click'"]},
  {name:'V339 · Grouped scenarios preserve mixed-unit allocation',url:'../shared/multi-unit-planner-v56.js',need:['Grouped means keep any selected scenarios intact',"arrangement==='scenario'?null:dp.get(count+':0')"]},
  {name:'V339 · Unit 7/8 results cannot upload grades',url:'../practice-engine/index.html',need:['cfg.units.some(u=>u===7||u===8||u===9)']},
