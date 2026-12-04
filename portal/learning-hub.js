@@ -57,7 +57,7 @@ function renderResourceList(grade,active){
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===60)
      .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
-       description:'Additional original source-anchored ungraded practice using NBF pp.132–131 and guidebook pp.254–259. Two explanation steps each; also among the central 60 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
+       description:'Additional original source-anchored ungraded practice using NBF pp.144–131 and guidebook pp.254–259. Two explanation steps each; also among the central 60 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
        category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'})),
     ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===60)
       .map(u=>({id:'v337-unit8-original-set4-gas-work-and-laws',title:'Unit 8 · Set 4 · 12 original gas work and gas-law checks · Ungraded',
@@ -148,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (16 grouped scenario questions); Unit 9 Waves has 132 original ungraded MCQs. Grade XI live total 2,496 MCQs; school-scored banks remain held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 60 independently authored provisional ungraded MCQs (16 grouped scenario questions); Unit 9 Waves has 144 original ungraded MCQs. Grade XI live total 2,508 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);

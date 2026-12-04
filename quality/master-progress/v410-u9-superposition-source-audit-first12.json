@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "batchId": "V410-U09-SUPERPOSITION-SOURCE-AUDIT-FIRST12",
+  "baseCommit": "988882d683f33bfa6d3a9db5d67f9e53ebb3bb49",
+  "verifiedMergedPR": 508,
+  "prChecks": {
+    "success": 178,
+    "failure": 0,
+    "reruns": [
+      {
+        "run": 47241777366,
+        "job": 144775360742,
+        "conclusion": "success"
+      },
+      {
+        "run": 47241774178,
+        "job": 144775376908,
+        "conclusion": "success"
+      },
+      {
+        "run": 47241770376,
+        "job": 144775394780,
+        "conclusion": "success"
+      }
+    ],
+    "closeoutJob": 144734394850
+  },
+  "pages": {
+    "run": 47253979911,
+    "statusAtCapture": "queued"
+  },
+  "previousVerifiedPages": {
+    "run": 47239735748,
+    "unit9": 128,
+    "grade11": 2492
+  },
+  "lastIndependentPublic": {
+    "unit9": 96,
+    "grade11": 2460,
+    "run": 47146530885,
+    "job": 144395953181
+  },
+  "sourceEvidence": {
+    "nbfSha256": "107ad38f7d6d9610888fc947ef180ccea09c92399fe053b1f642be71985ce4bd",
+    "nbfSpreadsSha256": "f1237d3b74748d79d2e86384fafe1a235256caa432d3d78b7264f33177f743e4",
+    "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "frameworkSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+    "nbfPrintedPages": [
+      161,
+      162,
+      180,
+      181
+    ],
+    "guidebookPrintedPages": [
+      324,
+      325
+    ],
+    "frameworkPdfPage": 15,
+    "frameworkPrintedPage": 9,
+    "scope": [
+      {
+        "slo": "P-11-D-07",
+        "officialCognition": "Application",
+        "inventory": "simultaneous local vector displacement sum, n-wave contributions, signed Fig9.3 readings, ripple overlap"
+      },
+      {
+        "slo": "P-11-D-14",
+        "officialCognition": "Understanding",
+        "inventory": "common frequency, constant relative phase, common-source coherence, laser example, Young double slit; equal amplitude not necessary"
+      }
+    ],
+    "warnings": [
+      "Guidebook p324 adds equal-amplitude/same-waveform conditions; equal amplitude not necessary for mutual coherence. Fixed nonzero phase is allowed.",
+      "NBF p162 overview statements about interference/stationary waves/beats require appropriate conditions; detailed D08/D11/D15/D16 work deferred to their topics.",
+      "NBF exercise Q2 p180 crosslink to constructive interference (Topic9.4 primary); Q8 p181 broad interference identification lacks explicit coherence and is conceptual, not D07 Application. No directly scoped D07 Application or D14 Understanding NBF exercise MCQ; crosslinks not new source counts."
+    ]
+  },
+  "existingOriginals": [
+    {
+      "id": "XI-U09-V387-08",
+      "number": 8,
+      "slo": "P-11-D-07",
+      "review": "Valid signed local displacement calculation; distinct credit."
+    },
+    {
+      "id": "XI-U09-V387-09",
+      "number": 9,
+      "slo": "P-11-D-14",
+      "review": "Valid constant relative phase concept; distinct credit."
+    }
+  ],
+  "publisherAudit": {
+    "index": "quality/master-progress/v384-u9-guidebook-pdf7-14-83-source-slots.json",
+    "rows": [
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q01",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "effects of superposition",
+        "review": "All listed effects arise from superposition under appropriate conditions; none excluded. Recall/overview, not D07 problem solving.",
+        "disposition": "overview-crosslink",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q02",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "opposite directions",
+        "review": "Standing waves require suitable counterpropagating equal-frequency coherent waves; equal amplitude is required for fixed zero nodes. Interference is a broader effect, and beats are not implied. Underqualified stem.",
+        "disposition": "scope-caution",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q03",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "same direction",
+        "review": "Stable interference needs a fixed relative phase; stationary-wave and beat alternatives not generally implied by equal-frequency codirectional waves. Underqualified stem.",
+        "disposition": "scope-caution",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q04",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "unequal frequencies",
+        "review": "Beat phenomenon requires sufficiently close frequencies for slow detectable modulation; arbitrary frequency difference is underqualified. Other alternatives not guaranteed.",
+        "disposition": "scope-caution",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q05",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "coherence definition",
+        "review": "Fixed phase relation defines mutual coherence, with common frequency; amplitude or propagation speed alone does not, frequency alone insufficient.",
+        "disposition": "D14-understanding",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q06",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "coherence wording",
+        "review": "Crest/trough alignment is a loose proxy and can wrongly imply zero phase difference. Frequency, propagation speed and amplitude alone insufficient. Reword for constant phase.",
+        "disposition": "scope-caution",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-SUP-07-Q07",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "wave types",
+        "review": "Superposition applies to linear wave systems, not only sound, light or electromagnetic waves; avoid blanket application to nonlinear waves.",
+        "disposition": "scope-caution",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-S06-04-Q01",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "displacement combination",
+        "review": "Vector sum is appropriate; difference only in special signed cases, product has wrong dimensions, average not resultant. Definition recall not D07 Application.",
+        "disposition": "overview-crosslink",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-S06-04-Q02",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "same-sign sum",
+        "review": "Independent sum 0.3+0.4=0.7 cm; difference, negative difference and product distractors invalid. No publisher key certified.",
+        "disposition": "D07-application",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-S06-04-Q03",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "equal opposite local displacements",
+        "review": "Independent signed sum +0.5−0.5=0; positive/negative nonzero and partial residual alternatives invalid.",
+        "disposition": "D07-application",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P325-S06-04-Q04",
+        "printedPage": 325,
+        "pdfPage": 8,
+        "subject": "waves passing through",
+        "review": "Linear wave overlap is temporary; waves need not permanently change, lose energy or cancel always; light-beam crossing is a suitable idealized example. Conceptual not D07 numerical application.",
+        "disposition": "overview-crosslink",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      }
+    ],
+    "priorIndividuallyAudited": 52,
+    "newIndividuallyAudited": 11,
+    "cumulativeIndividuallyAudited": 63,
+    "textbookDirectMcqs": 0,
+    "textbookCrosslinks": [
+      2,
+      8
+    ]
+  },
+  "newBank": "question-bank/grade-11/unit-09-v410-12-original-provisional-ungraded.json",
+  "bankSha256": "cae0641b73e92307968fa1e5ab328b181ffca7f3d67cda54dee68f48f7f4eb53",
+  "selectedFingerprint": "69bea70c43c094443f33ebd4328b768dcdbef8dd2e27b4b227dc9eada5ced9cc",
+  "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+  "newRows": [
+    {
+      "id": "XI-U09-V410-149",
+      "number": 149,
+      "slo": "P-11-D-07",
+      "target": "signed sum with negative resultant",
+      "optionsInspected": 4,
+      "distinctDemand": false
+    },
+    {
+      "id": "XI-U09-V410-150",
+      "number": 150,
+      "slo": "P-11-D-07",
+      "target": "infer unmeasured contribution",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-151",
+      "number": 151,
+      "slo": "P-11-D-07",
+      "target": "convert units before vector sum",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-152",
+      "number": 152,
+      "slo": "P-11-D-07",
+      "target": "choose simultaneous local displacements",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-153",
+      "number": 153,
+      "slo": "P-11-D-14",
+      "target": "unequal amplitude does not prevent coherence",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-154",
+      "number": 154,
+      "slo": "P-11-D-14",
+      "target": "phase drift distinguishes equal-frequency nominal sources",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-155",
+      "number": 155,
+      "slo": "P-11-D-14",
+      "target": "common-source double slit coherence",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-156",
+      "number": 156,
+      "slo": "P-11-D-14",
+      "target": "constant nonzero phase is compatible with coherence",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-157",
+      "number": 157,
+      "slo": "P-11-D-07",
+      "target": "three positive contributions",
+      "optionsInspected": 4,
+      "distinctDemand": false
+    },
+    {
+      "id": "XI-U09-V410-158",
+      "number": 158,
+      "slo": "P-11-D-07",
+      "target": "three contributions with local cancellation",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-159",
+      "number": 159,
+      "slo": "P-11-D-07",
+      "target": "recover third displacement from total",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    },
+    {
+      "id": "XI-U09-V410-160",
+      "number": 160,
+      "slo": "P-11-D-07",
+      "target": "compare signed resultant with magnitude",
+      "optionsInspected": 4,
+      "distinctDemand": true
+    }
+  ],
+  "summary": {
+    "newOriginals": 12,
+    "distinctNew": 10,
+    "relatedNew": 2,
+    "topicOriginals": 14,
+    "topicDistinctDemands": 12,
+    "topicRelatedVariants": 2,
+    "unitDeveloped": 160,
+    "unitIntegratedProposed": 144,
+    "unitSpecificHeld": 16,
+    "grade11IntegratedProposed": 2508,
+    "mixed689": 764,
+    "unitScenarioGroups": 12,
+    "unitScenarioQuestions": 48,
+    "unitIntegratedStandalone": 96
+  },
+  "holds": {
+    "independentTeacherApproval": false,
+    "officialCertification": false,
+    "publisherRightsClearance": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "Continue Topic 9.3 source-based numerical, graph and coherence demands; 80 indicative, not a mandatory target. Keep detailed interference/beats/standing-wave work in their own topics. Verify CI, merge and Pages/public smoke separately."
+}
