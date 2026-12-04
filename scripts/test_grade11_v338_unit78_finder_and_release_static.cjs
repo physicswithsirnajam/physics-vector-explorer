@@ -76,3 +76,12 @@ assert.ok(version.includes('Latest source detected')&&version.includes('Older so
 assert.ok(read('build-your-physics-test.html').includes('const n=i+1,live=n<=9'));
 assert.ok(read('portal/exam-quick-access.html').includes('<option value="8">Unit 8 — Heat and Thermodynamics (ungraded practice)'));
 console.log('V338 STATIC PASS: Units7/8 accessible from three source finders and dashboard with real source anchors; immutable original 28/64/48 indexes, 48 Unit8 and 2352 total; no new school scoring, SLO certification, storage or original exercise release.');
+
+// V416 selected-note release: each immutable topic bank has exact keys, rights and scenario integrity.
+{
+ const qc416=json('quality/master-progress/v416-u8-topics84-810-release-qc.json');
+ assert.deepEqual(qc416.reviews.map(r=>r.topic),['8.4','8.5','8.6','8.7','8.8','8.9','8.10']);
+ let selected416=0;
+ for(const r of qc416.reviews){const p='question-bank/grade-11/'+r.releaseBank,b=json(p);assert.equal(require('node:crypto').createHash('sha256').update(read(p)).digest('hex'),r.releaseBankSha256);assert.deepEqual(b.questions.map(q=>q.id),r.selectedIds);selected416+=b.questions.length;const groups=new Map();for(const q of b.questions){assert.equal(q.topic,r.topic);assert.deepEqual(q.options.map(o=>o.id),['A','B','C','D']);assert.equal(q.fourOptionScientificRationales.filter(o=>o.provisionalCorrect).length,1);assert.equal(q.fourOptionScientificRationales.find(o=>o.provisionalCorrect).optionId,q.correctOptionId);assert.equal(q.teacherReviewDecision,'PENDING');assert.ok(!q.schoolScoredEligible&&!q.studentScoreCloudSave&&!q.officialItemLevelCertified&&!q.independentHumanTeacherCertified&&!q.originalNbfExercise&&!q.originalGuidebookExercise);if(q.stimulusSetId){if(!groups.has(q.stimulusSetId))groups.set(q.stimulusSetId,[]);groups.get(q.stimulusSetId).push(q);}}for(const v of groups.values()){assert.equal(v.length,4);assert.ok(v.every(q=>q.stimulusText===v[0].stimulusText));}assert.equal(groups.size,r.counts.scenarioGroups);assert.equal(b.questions.length,r.counts.proposed);assert.equal(r.dispositions.length,r.sourceCount);assert.equal(r.dispositions.filter(x=>x.disposition==='proposed_provisional_v416').length,b.questions.length);}
+ assert.equal(selected416,qc416.additionalCount);
+}

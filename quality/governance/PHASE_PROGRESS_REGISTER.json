@@ -3,13 +3,13 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-04",
   "baseline": {
-    "lastVerifiedMergedVersion": "V410",
-    "lastVerifiedPR": 509,
-    "mainCommit": "4b34d434d7cf0554f4fdc24ad59f8960bf96a51c",
-    "liveBrowserPractice": 2508,
+    "lastVerifiedMergedVersion": "V415",
+    "lastVerifiedPR": 514,
+    "mainCommit": "a09d07148cf1756b5a7e3bed143cc0bc532fea9f",
+    "liveBrowserPractice": 2570,
     "unitCount": 14,
     "liveUnitCount": 9,
-    "evidence": "question-bank/manifest.json"
+    "evidence": "question-bank/manifest.json; V415 merged; deployment verification separate"
   },
   "activeGrade": 11,
   "activePhase": "A",
@@ -439,26 +439,26 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 122,
+        "liveProvisional": 203,
         "originalDevelopedKnown": null,
         "originalHeldKnown": null,
-        "straightKnown": 74,
-        "scenarioQuestionsKnown": 48,
-        "scenarioGroupsKnown": 12,
+        "straightKnown": 115,
+        "scenarioQuestionsKnown": 88,
+        "scenarioGroupsKnown": 22,
         "textbookMcqPositionsKnown": 18,
         "guidebookMcqPositionsKnown": 201
       },
       "topics": null,
       "sourceVerification": "10 notes manifests and primary sources received; initial 8.1 reconciliation, guidebook positions previously indexed",
-      "academicQC": "topics81-83-selected-ai-qc-provisional; cumulative review pending",
+      "academicQC": "Selected notes originals from all ten topic manifests; cumulative and remaining-original QC pending; no human certification.",
       "humanApproval": "not_reconciled",
-      "publication": "proposed-v415-122-ungraded-originals-not-yet-merged",
-      "latestVerifiedPR": 513,
-      "latestVerifiedMerge": "d10da4067202d55c58b78235294dafb831e02ab5",
+      "publication": "proposed-v416-203-ungraded-originals-not-yet-merged",
+      "latestVerifiedPR": 514,
+      "latestVerifiedMerge": "a09d07148cf1756b5a7e3bed143cc0bc532fea9f",
       "blockers": [
-        "Complete remaining topic reconciliation and individual SLO/teacher review; all specific holds retained."
+        "Remaining original-labelled notes need cumulative/source-proximity review; publisher-adapted and specific teacher holds retained; CI/merge/deployment pending."
       ],
-      "nextTask": "Reconcile Topic 8.4 onwards; retain all held/source-guided items; Unit9 remains primary Phase A.",
+      "nextTask": "Verify V416 and public smoke; review remaining eligible original notes without quota filler. Unit9 remains primary Phase A.",
       "notesIntake": {
         "records": 755,
         "originalLabelled": 588,
@@ -471,9 +471,75 @@
         "topic81IntegratedNotes": 20,
         "topic81ProposedNotes": 20,
         "topic82ProposedNotes": 21,
-        "topic83ProposedNotes": 21
+        "topic83ProposedNotes": 21,
+        "remainingSevenTopicReleaseProposed": [
+          {
+            "topic": "8.4",
+            "proposed": 10,
+            "standalone": 6,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 32,
+            "retainedForFurtherQc": 70
+          },
+          {
+            "topic": "8.5",
+            "proposed": 15,
+            "standalone": 7,
+            "scenarioQuestions": 8,
+            "scenarioGroups": 2,
+            "sourceProvenanceHold": 14,
+            "retainedForFurtherQc": 65
+          },
+          {
+            "topic": "8.6",
+            "proposed": 10,
+            "standalone": 6,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 8,
+            "retainedForFurtherQc": 70
+          },
+          {
+            "topic": "8.7",
+            "proposed": 8,
+            "standalone": 4,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 7,
+            "retainedForFurtherQc": 20
+          },
+          {
+            "topic": "8.8",
+            "proposed": 12,
+            "standalone": 4,
+            "scenarioQuestions": 8,
+            "scenarioGroups": 2,
+            "sourceProvenanceHold": 10,
+            "retainedForFurtherQc": 40
+          },
+          {
+            "topic": "8.9",
+            "proposed": 10,
+            "standalone": 6,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 7,
+            "retainedForFurtherQc": 32
+          },
+          {
+            "topic": "8.10",
+            "proposed": 16,
+            "standalone": 8,
+            "scenarioQuestions": 8,
+            "scenarioGroups": 2,
+            "sourceProvenanceHold": 15,
+            "retainedForFurtherQc": 36
+          }
+        ],
+        "allTenTopicsRepresentedProposed": true
       },
-      "latestProposedQc": "quality/master-progress/v415-u8-topics82-83-release-qc.json"
+      "latestProposedQc": "quality/master-progress/v416-u8-topics84-810-release-qc.json"
     },
     {
       "unit": 9,
