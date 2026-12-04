@@ -3,13 +3,13 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-04",
   "baseline": {
-    "lastVerifiedMergedVersion": "V420",
-    "lastVerifiedPR": 519,
-    "mainCommit": "fcead99ab3730fb3604622db944c641b603f5506",
-    "liveBrowserPractice": 2873,
+    "lastVerifiedMergedVersion": "V421",
+    "lastVerifiedPR": 520,
+    "mainCommit": "fd7a476f1b19ace27677e2a6e7af126c4d9f257f",
+    "liveBrowserPractice": 2913,
     "unitCount": 14,
     "liveUnitCount": 9,
-    "evidence": "V420 verified merged; 100 returned PR workflows successful including safety/navigation, post-merge workflows queued/running at capture. Deployment separate."
+    "evidence": "V421 verified merged with 100 returned corrected-head PR workflow runs successful; main workflows at later capture 14 success, 8 in progress, 78 queued among 100 returned. Pages and public smoke not verified."
   },
   "activeGrade": 11,
   "activePhase": "A",
@@ -450,16 +450,16 @@
       },
       "topics": null,
       "sourceVerification": "All ten supplied notes manifests reopened across cumulative reconciliation; 755 identity-level dispositions recorded. Source-page and publisher-proximity completeness remain separate.",
-      "academicQC": "V421 proposes final supplied-notes disposition pass: all 203 previously retained records classified, 40 selected additional provisional originals, 149 private related-demand overlaps with evidence IDs, 14 new explicit holds (six source-provenance and eight other scope/quality/discrepancy). Full academic/source rights and independent teacher certification not established.",
+      "academicQC": "V421 merged: final supplied-notes disposition pass: all 203 previously retained records classified, 40 selected additional provisional originals, 149 private related-demand overlaps with evidence IDs, 14 new explicit holds (six source-provenance and eight other scope/quality/discrepancy). Full academic/source rights and independent teacher certification not established.",
       "humanApproval": "not_reconciled",
-      "publication": "proposed-v421-465-ungraded-originals-not-yet-merged",
-      "latestVerifiedPR": 519,
-      "latestVerifiedMerge": "fcead99ab3730fb3604622db944c641b603f5506",
+      "publication": "v421-465-repository-integrated-provisional-ungraded-deployment-pending",
+      "latestVerifiedPR": 520,
+      "latestVerifiedMerge": "fd7a476f1b19ace27677e2a6e7af126c4d9f257f",
       "blockers": [
-        "V421 CI, owner merge and deployment/public smoke pending.",
+        "V421 merged-main CI, Pages and public smoke not fully verified.",
         "193 source-provenance holds and eight scope/quality/source-discrepancy holds remain private; 149 overlapping records retained with evidence. Independent human teacher signoff, individual official SLO certification, full NBF/guidebook audit and source-rights closeout remain distinct gates."
       ],
-      "nextTask": "Verify V421 required CI, merge, deployment/public smoke and reconcile tracker; no further routine notes-selection batches from these ten manifests unless justified by evidence. Resume primary Phase A Unit9 Topic9.3 while Unit8 documented holds and full academic closeout remain open.",
+      "nextTask": "Verify V421 merged-main CI and deployment/public smoke; no further routine notes-selection batches from these ten manifests without evidence. Primary Phase A Unit9 Topic9.3 continues.",
       "notesIntake": {
         "records": 755,
         "originalLabelled": 588,
@@ -870,7 +870,7 @@
             }
           ]
         },
-        "notesDispositionPass": "proposed_complete_all_755_classified_not_academic_completion"
+        "notesDispositionPass": "merged_complete_all_755_classified_not_academic_completion"
       },
       "latestProposedQc": "quality/master-progress/v421-u8-notes-disposition-qc.json"
     },
@@ -1019,7 +1019,23 @@
           "evidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
           "latestBatch": "question-bank/grade-11/unit-09-v410-12-original-provisional-ungraded.json",
           "latestBatchQc": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
-          "creditStatus": "AI-preflight-development-credit-not-human-approval"
+          "creditStatus": "AI-preflight-development-credit-not-human-approval",
+          "notesReconciliation": {
+            "record": "quality/master-progress/v422-u9-superposition-notes-reconciliation.json",
+            "sourceCount": 45,
+            "originalLabelled": 36,
+            "guidebookAdaptedHeld": 9,
+            "dispositionCounts": {
+              "candidate_pending_source_qc": 14,
+              "related_notes_overlap": 2,
+              "related_portal_overlap": 7,
+              "source_provenance_hold": 5,
+              "scope_and_provenance_hold": 4,
+              "scenario_quality_hold": 4,
+              "guidebook_adapted_hold": 9
+            },
+            "status": "proposed-preliminary-reconciliation-no-new-release"
+          }
         },
         {
           "topicId": "9.4",
@@ -1165,7 +1181,7 @@
         "16 specific V393 teacher holds and publisher rights",
         "V410 Pages/public smoke and V411 required CI/merge pending; Topic9.3 incomplete"
       ],
-      "nextTask": "Resume Topic 9.3 original development, actual NBF Figure 9.3 graph-derived signed displacement, pointwise superposition and coherence, with meaningful diversity only.",
+      "nextTask": "Finish source-page reinspection and V422 Topic9.3 notes reconciliation before selecting eligible originals; preserve all holds.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
