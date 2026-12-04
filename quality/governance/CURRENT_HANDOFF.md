@@ -114,3 +114,7 @@ V417 / [#516](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## V418 merged; V419 responsive regression correction proposed
 
 V418 / #517 verified merged at `24973c2baedf8f6884cf8733d34c95f894efd168`; 360/2808 repository-integrated. [V419](CI_VECTOR_RESPONSIVE_V419.md) addresses observed post-merge V99-X resize timing failure without removing assertions or modifying runtime; fresh browser CI and deployment verification pending. Continue outstanding Unit 8 source reconciliation after maintenance; Unit9 remains primary Phase A.
+
+## V419 merged; V420 Unit 8 earlier-topic and cumulative practice proposed
+
+V419 / [#518](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/518) verified merged at `ae29348fc1d26f180513b67e450df1e843360b91`; 15 PR workflows passed including V99-X; main safety gate passed, remaining main browser checks running at capture. [V420](UNIT8_EXPANSION_V420.md) proposes 65 additional selected originals across 8.1, 8.3–8.6, eight complete scenarios; 425/2873 proposed, 44 scenario groups, Unit9 144 unchanged and primary Phase A. Exact ID/stem/group collision checks against all 360 prior items passed. 139 retained later-topic and 64 retained earlier-topic records remain for disposition, not automatically eligible. All source and teacher holds, 60-question session guard, scoring and cloud safeguards preserved. Verify CI/merge/deployment before claiming live availability.
