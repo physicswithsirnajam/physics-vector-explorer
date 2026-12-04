@@ -102,3 +102,7 @@ V414 / [#513](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## V415 merged; V416 all remaining Unit8 topic headings proposed
 
 V415 / [#514](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/514) verified merged at `a09d07148cf1756b5a7e3bed143cc0bc532fea9f`. [V416](UNIT8_EXPANSION_V416.md) proposes 81 original selected notes MCQs from Topics 8.4–8.10 with ten complete scenarios; 203/2651 proposed repository counts, Unit9 144 unchanged. All ten headings represented by selected notes practice, not whole-bank academic completion. Continue remaining eligible-original review; retain all holds, no scoring or cloud saving. Verify required checks and owner merge before release.
+
+## V416 merged; V417 cumulative Unit 8 release proposed
+
+V416 / [#515](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/515) independently verified merged at `67da21cd195bc567aed2e818ce7a20cb68190702`; 203/2651 repository-integrated; main workflows queued at capture. [V417](UNIT8_EXPANSION_V417.md) proposes 60 additional selected owner notes originals across 8.4–8.10, five complete scenarios; 263/2711 proposed, 27 scenario groups, Unit9 144 unchanged and primary Phase A. Exact ID/stem/group collisions checked against all 203 previous records; previous banks and 60-question session safety gate preserved. Remaining original-labelled and publisher positions require further QC; no complete academic-bank declaration or teacher approval. Verify PR checks, merge, Pages and public smoke before claiming release.
