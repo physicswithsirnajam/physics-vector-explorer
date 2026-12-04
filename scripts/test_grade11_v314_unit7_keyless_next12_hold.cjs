@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V314: KEYLESS teacher-review-only gate; no student release, no keyed answers. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
@@ -27,7 +28,7 @@ function main(){
  assert.equal(index.officialFrameworkSourceSha256,'b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950');
  const baseline=index.existingPublishedPracticeBaseline;
  assert.deepEqual(baseline,{units1to6:2250,unit7:42,total:2292,unit8:0});
- assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,2364);
+ assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
  assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
  assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
  assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
@@ -84,7 +85,7 @@ function main(){
  const builder=file('build-your-physics-test.html'),engine=file('practice-engine/index.html');
  assert.doesNotMatch(builder,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
  assert.doesNotMatch(engine,/unit07-v314-next12|unit7-v314-next12|unit-07-v314/);
- assert.match(builder,/2,364/);
+ assert.match(builder,new RegExp(u8Live.pretty));
  console.log('V314 historical audit PASS: 12 original keyless source review IDs; prior 42/2292 baseline preserved; subsequent V318 live bank 54/2304 and Unit8 held.');
 }
 main();

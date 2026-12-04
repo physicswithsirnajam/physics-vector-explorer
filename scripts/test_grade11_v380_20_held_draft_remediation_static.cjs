@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V380: validate all twenty proposed corrective pathways without approving a single question.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -110,9 +111,9 @@ assert.equal(history.records.filter(x=>x.studentPublicationApproved).length,0);
 assert.ok(guide.includes('No question is approved'));
 assert.ok(guide.includes('All remain held'));
 const grade=json('question-bank/manifest.json').grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const unit8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(unit8.liveMcqCount,60);
+assert.equal(unit8.liveMcqCount,u8Live.count);
 assert.equal(unit8.schoolScoredEligible,false);
 assert.equal(unit8.cloudResultSaving,false);
 const source=json(dir+'guidebook-source-blocks-v344.json');

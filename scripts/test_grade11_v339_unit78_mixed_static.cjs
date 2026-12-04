@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V339: exact Unit 7 + 8 allocation, preserve linked U8 scenarios, zero saved grades. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
@@ -64,16 +65,16 @@ assert.match(builder,/el\.checked=el\.value==='7'\|\|el\.value==='8'/);
 assert.match(builder,/\$\('mode-practice'\)\.checked=true/);
 assert.match(builder,/const n=i\+1,live=n<=9/);
 assert.match(builder,/n===7\?'54 provisional MCQs/);
-assert.match(builder,/n===8\?'60 provisional MCQs/);
+assert.match(builder,new RegExp("n===8\\?'"+u8Live.count+" provisional MCQs"));
 assert.match(engine,/cfg\.units\.some\(u=>u===7\|\|u===8\|\|u===9\)/);
 assert.match(engine,/PSNMultiUnitV56\.plan\(bank\.questions,eligible,cfg\.units,cfg\.arrangement,cfg\.count/);
 assert.match(engine,/!cfg\.units\.every\(u=>test\.some\(q=>q\.unit===u\)\)/);
 for(const src of [builder,engine])assert.match(src,/arrangement==='scenario'\?n>0&&n===count/,'Scenario-only exclusion of zero group must persist');
 const meta=json('question-bank/manifest.json').grades.find(g=>g.grade===11);
 assert.equal(meta.coreReleasedBankMcqCount,2250);
-assert.equal(meta.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(meta.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const m7=meta.provisionalBrowserPracticeAdditions.find(u=>u.unit===7),m8=meta.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
-assert.equal(m7.liveMcqCount,54);assert.equal(m8.liveMcqCount,60);
+assert.equal(m7.liveMcqCount,54);assert.equal(m8.liveMcqCount,u8Live.count);
 const catalog=json('portal/learning-catalog.json').grades.find(g=>g.grade===11).units;
 for(const u of [7,8]){
  const row=catalog.find(x=>x.unit===u);

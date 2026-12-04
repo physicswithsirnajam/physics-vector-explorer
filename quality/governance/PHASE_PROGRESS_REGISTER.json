@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "baseline": {
     "lastVerifiedMergedVersion": "V410",
     "lastVerifiedPR": 509,
@@ -439,26 +439,35 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 60,
-        "originalDevelopedKnown": 60,
+        "liveProvisional": 68,
+        "originalDevelopedKnown": null,
         "originalHeldKnown": null,
-        "straightKnown": 44,
-        "scenarioQuestionsKnown": 16,
-        "scenarioGroupsKnown": 4,
-        "textbookMcqPositionsKnown": 50,
-        "guidebookMcqPositionsKnown": null
+        "straightKnown": 48,
+        "scenarioQuestionsKnown": 20,
+        "scenarioGroupsKnown": 5,
+        "textbookMcqPositionsKnown": 18,
+        "guidebookMcqPositionsKnown": 201
       },
       "topics": null,
-      "sourceVerification": "inventory_required",
-      "academicQC": "reconciliation_required",
+      "sourceVerification": "10 notes manifests and primary sources received; initial 8.1 reconciliation, guidebook positions previously indexed",
+      "academicQC": "topic81-first8-selected-ai-qc-provisional; cumulative review pending",
       "humanApproval": "not_reconciled",
-      "publication": "repository_reported_provisional_practice",
-      "latestVerifiedPR": null,
-      "latestVerifiedMerge": null,
+      "publication": "proposed-v413-68-ungraded-originals-not-yet-merged",
+      "latestVerifiedPR": 511,
+      "latestVerifiedMerge": "b4418dc7e21e63a544dd78bb2bb0f762c9cb4b90",
       "blockers": [
-        "Reconcile earlier source records or obtain unit-specific sources; no completion inferred"
+        "Complete remaining topic reconciliation and individual SLO/teacher review; all specific holds retained."
       ],
-      "nextTask": "Reconcile existing banks, topic targets, scenarios, source audits and eligibility; fill only confirmed gaps."
+      "nextTask": "Finish Topic 8.1 cumulative quality/provenance review; then Topic 8.2; keep Unit 9 primary Phase A.",
+      "notesIntake": {
+        "records": 755,
+        "originalLabelled": 588,
+        "sourceGuided": 167,
+        "topic81Records": 80,
+        "firstEightProposed": true,
+        "originalNbfEndExercisePositions": 50
+      },
+      "latestProposedQc": "quality/master-progress/v413-u8-topic81-first-release-qc.json"
     },
     {
       "unit": 9,

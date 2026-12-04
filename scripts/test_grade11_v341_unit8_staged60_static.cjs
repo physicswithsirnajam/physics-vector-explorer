@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V341 staged 60-item Unit8 audit — no live student release, source preserved. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),j=p=>JSON.parse(read(p));
@@ -11,9 +12,9 @@ const manifest=j('question-bank/manifest.json').grades.find(g=>g.grade===11);
 const catalog=j('portal/learning-catalog.json').grades.find(g=>g.grade===11);
 const u8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 const c8=catalog.units.find(x=>x.unit===8);
-assert.equal(manifest.coreReleasedBankMcqCount,2250);assert.equal(manifest.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(u8.liveMcqCount,60);assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
-assert.equal(c8.partialTestBuilderMcqCount,60);assert.equal(c8.questionBankCount,0);
+assert.equal(manifest.coreReleasedBankMcqCount,2250);assert.equal(manifest.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(u8.liveMcqCount,u8Live.count);assert.equal(u8.publicRuntimeLoader,u8Live.loader);
+assert.equal(c8.partialTestBuilderMcqCount,u8Live.count);assert.equal(c8.questionBankCount,0);
 assert.equal(c8.assessmentStatus,'not-published');assert.equal(c8.examReady,false);assert.equal(c8.cloudResultSaving,false);
 assert.equal(set4.testBuilderEligible,false);assert.equal(set4.schoolScoredEligible,false);
 assert.equal(set4.originalNbfHeldExerciseCount,50);assert.equal(set4.priorTeacherAlternativesHeldCount,14);

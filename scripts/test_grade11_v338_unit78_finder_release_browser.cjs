@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V338 — real 1280/390/320-pixel source-index and latest public Pages release checks. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
@@ -58,7 +59,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await option8.isDisabled(),false,'Unit8 must be selectable in ordinary ungraded Learn & Practise');
     assert.equal(await option7.isDisabled(),false,'Unit7 must be selectable in ordinary ungraded Learn & Practise');
     assert.equal(await option8.isChecked(),true,'?unit=8 should preselect actual Unit8');
-    assert.match(await page.locator('.unit-option').nth(7).innerText(),/60 provisional MCQs/);
+    assert.match(await page.locator('.unit-option').nth(7).innerText(),new RegExp(u8Live.count+' provisional MCQs'));
     await page.goto(base+'portal/exam-quick-access.html?unit=8',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('#unit-filter').inputValue(),'8');
     assert.equal(await page.locator('#unit-filter option[value="7"]').count(),1);

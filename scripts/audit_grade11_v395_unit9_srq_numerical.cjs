@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),load=p=>JSON.parse(read(p));
 const b=load('quality/master-progress/v395-u9-textbook-srq-numerical-science-audit.json'),prev=load('quality/master-progress/v382-u9-fbise-domain-d-exercise-gates.json'),v394=load('quality/master-progress/v394-u9-textbook-mcq-science-and-comprehensive-coverage.json');
@@ -37,5 +38,5 @@ near(332+0.61*20,344.2);near(3*0.4/4,0.3);A.deepEqual([1,2,3].map(k=>2*k-1),[1,3
 A.ok(340*200/(340-20)>200);A.ok(340*200/(340+20)<200);near(200*(340-20)/(340-20),200);
 near(Math.cos(Math.PI/3)**2,0.25);near(Math.cos(0)**2,1);
 const g=load('question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.liveEarlyAccessOverlays.find(x=>x.unit===9);
-A.equal(g.currentLiveBrowserPracticeMcqCount,2364+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
+A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
 console.log('V395 PASS: 10 short-response and 7 numerical audit records, 39 total audited/coverage-mapped positions, source and scope safeguards, generic physics regressions, no new student items.');

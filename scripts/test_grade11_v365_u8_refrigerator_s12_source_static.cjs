@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V365: source-only refrigerator, shared S12 and Assignment 8.5 math review.
  * This is NOT a publisher MCQ release, keyed source bank or scored school test. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -103,9 +104,9 @@ assert.equal(published.size,60);
 const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(p7.liveMcqCount,54);assert.equal(p8.liveMcqCount,60);
-assert.equal(p7.scenarioGroupCount,0);assert.equal(p8.scenarioGroupCount,4);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(p7.liveMcqCount,54);assert.equal(p8.liveMcqCount,u8Live.count);
+assert.equal(p7.scenarioGroupCount,0);assert.equal(p8.scenarioGroupCount,u8Live.groups);
 assert.equal(p8.verifiedSharedStimulusCount,0);
 assert.equal(p7.originalNbfEndExerciseStillHeld,34);
 assert.equal(p7.sourceTopicMcqRemainingHeldCount,186);

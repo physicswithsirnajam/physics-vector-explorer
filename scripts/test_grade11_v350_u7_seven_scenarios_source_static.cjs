@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V350: seven separate guidebook source scenario groups, exactly four linked MCQs
  * each; neither an authorized publisher import nor student-scored practice release. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -39,7 +40,7 @@ assert.equal(publishedUnit7.liveMcqCount,54);
 assert.equal(publishedUnit7.scenarioGroupCount,0,
  'A guidebook SOURCE scenario must not automatically become a published student scenario');
 assert.equal(publishedUnit7.verifiedSharedStimulusCount,0);
-assert.equal(publishedUnit8.scenarioGroupCount,4);
+assert.equal(publishedUnit8.scenarioGroupCount,u8Live.groups);
 for(const u of [publishedUnit7,publishedUnit8]){
  assert.equal(u.schoolScoredEligible,false);
  assert.equal(u.cloudResultSaving,false);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V342 public Test Builder -> Engine real Chromium journey, ungraded Set4 integration. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
@@ -18,8 +19,8 @@ const server=http.createServer((req,res)=>{
  }catch{res.writeHead(404);res.end('Not found')}
 });
 const ensureReady=async page=>{
- await page.waitForFunction(()=>document.querySelector('#availabilityCount')?.textContent?.includes('60 eligible MCQ')&&
-  document.querySelector('#pilotAvailability')?.textContent?.includes('Ready:'),null,{timeout:60000});
+ await page.waitForFunction(n=>document.querySelector('#availabilityCount')?.textContent?.includes(n+' eligible MCQ')&&
+  document.querySelector('#pilotAvailability')?.textContent?.includes('Ready:'),u8Live.count,{timeout:60000});
 };
 (async()=>{
  await new Promise((res,rej)=>server.listen(0,'127.0.0.1',err=>err?rej(err):res()));
@@ -35,7 +36,7 @@ const ensureReady=async page=>{
     await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
     await ensureReady(page);
     assert.equal(await page.locator('input[name="unit"][value="8"]').isChecked(),true);
-    assert.match(await page.locator('.unit-option').nth(7).innerText(),/60 provisional MCQs/);
+    assert.match(await page.locator('.unit-option').nth(7).innerText(),new RegExp(u8Live.count+' provisional MCQs'));
     const result=await page.evaluate(async()=>{
      const b=await window.PSNPracticeBankV55.loadBank(8,'question-bank/grade-11/');
      const ids=b.questions.map(q=>q.id);
@@ -49,8 +50,8 @@ const ensureReady=async page=>{
       score:b.schoolScoredEligible,cloud:b.studentScoreCloudSave,secure:b.secureExam
      };
     });
-    assert.deepEqual(result,{id:'PSN-XI-U08-V342-LIVE-60-ORIGINAL-PROVISIONAL-UNSCORED',
-     count:60,unique:60,set3:12,set4:12,scenario:16,groups:4,keys:12,score:false,cloud:false,secure:false});
+    assert.deepEqual(result,{id:'PSN-XI-U08-ADD-ORIGINAL-PROVISIONAL-UNSCORED',
+     count:u8Live.count,unique:u8Live.count,set3:12,set4:12,scenario:u8Live.scenario,groups:u8Live.groups,keys:12,score:false,cloud:false,secure:false});
     assert.ok(await page.locator('#quickStartLink').isVisible(),'Student-facing primary test link must be visible');
     const builderOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     assert.ok(builderOverflow<=4,'Builder overflow '+width);
@@ -110,8 +111,8 @@ const ensureReady=async page=>{
     }
     if(k<59)await page.locator('#next').click();
    }
-   assert.equal(questions.size,60,'Every available Unit8 original should appear exactly once in a full 60-item test');
-   assert.equal(scenarios.size,4);
+   assert.equal(questions.size,60,'Every selected Unit8 question must appear exactly once in a 60-item test');
+   assert.ok(scenarios.size>=1&&scenarios.size<=u8Live.groups);
    for(const vals of scenarios.values())assert.deepEqual(vals,[1,2,3,4]);
    assert.deepEqual(errors,[]);
    console.log('V342 CHROMIUM 60-item full grouped practice PASS: all unique originals and four complete scenario sets');

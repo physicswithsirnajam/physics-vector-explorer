@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V306 — release-only source and runtime checks; historical V303 staging stays immutable.
 // This is NOT independent academic/cognitive/SLO certification.
 const assert=require('node:assert/strict');
@@ -45,7 +46,7 @@ async function main(){
  const units=manifest.grades.find(g=>g.grade===11).units;
  assert.deepEqual(units.map(u=>u.liveMcqCount),[275,206,220,640,349,560]);
  assert.equal(manifest.grades.find(g=>g.grade===11).coreReleasedBankMcqCount,2250);
- assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
+ assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,2);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,54);
@@ -62,7 +63,7 @@ async function main(){
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
  assert.equal(cUnits.find(u=>u.unit===7).cloudResultSaving,false);
  assert.equal(catalog.resources.length,59);
- assert.ok(catalog.accessNote.includes('2,364 provisional browser practice questions total'));
+ assert.ok(catalog.accessNote.includes(u8Live.pretty+' provisional browser practice questions total'));
  assert.ok(builder.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(engine.includes('practice-bank-unit7-v306.js?v=306'));
  assert.ok(builder.includes('Object.fromEntries([1,2,3,4,5,6,7,8,9]'));

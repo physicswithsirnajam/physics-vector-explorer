@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V355: guidebook source-only review of four ordinary MCQs and one entire
    four-question linked P-V scenario. No source question release or teacher signoff. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -94,13 +95,13 @@ for(const file of provisionalPublicFiles)
  }
 assert.equal(publishedIds.size,60);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const pub7=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===7),
  pub8=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
 assert.equal(pub7.liveMcqCount,54);
 assert.equal(pub7.scenarioGroupCount,0);
-assert.equal(pub8.liveMcqCount,60);
-assert.equal(pub8.scenarioGroupCount,4);
+assert.equal(pub8.liveMcqCount,u8Live.count);
+assert.equal(pub8.scenarioGroupCount,u8Live.groups);
 assert.equal(pub8.verifiedSharedStimulusCount,0);
 assert.equal(pub7.originalNbfEndExerciseStillHeld,34);
 assert.equal(pub7.sourceTopicMcqRemainingHeldCount,186);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V351: copyright-safe, image-verified guidebook source inventory only.
    Not an imported question bank, approved guidebook key or student assessment. */
 const assert=require('node:assert/strict');
@@ -45,9 +46,9 @@ const u7published=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const u8published=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(u7published.liveMcqCount,54);
 assert.equal(u7published.scenarioGroupCount,0);
-assert.equal(u8published.liveMcqCount,60);
-assert.equal(u8published.scenarioGroupCount,4);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(u8published.liveMcqCount,u8Live.count);
+assert.equal(u8published.scenarioGroupCount,u8Live.groups);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 for(const u of [u7published,u8published]){
  assert.equal(u.schoolScoredEligible,false);
  assert.equal(u.cloudResultSaving,false);

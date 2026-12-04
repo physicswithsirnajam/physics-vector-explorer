@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V375: source-backed FBISE Grade XI SLO metadata, preliminary 12-item
  * option checks, no blanket approval, no student bank publication. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -209,11 +210,11 @@ const publicFiles=[
 for(const f of publicFiles)for(const item of json(f).questions){assert.ok(!ids.has(item.id));ids.add(item.id);}
 assert.equal(ids.size,60);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7),
  p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(p7.liveMcqCount,54);
-assert.equal(p8.liveMcqCount,60);
+assert.equal(p8.liveMcqCount,u8Live.count);
 assert.equal(p8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(p8.independentTeacherAlternativesHeldCount,14);
 for(const p of [p7,p8]){

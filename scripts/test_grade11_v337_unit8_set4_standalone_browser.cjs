@@ -3,6 +3,7 @@
 /* V337 real-browser standalone Set4, desktop and mobile, explicit no-score/stimulus checks. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg'};
 const server=http.createServer((req,res)=>{
@@ -86,7 +87,7 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('.unit[data-unit="8"] a[href="./unit-08-v337-topic82-83-set4-selfcheck.html"]').count()>=1,'Quick Access Set4 link missing');
     await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('.unit[data-unit="8"] a[href="portal/unit-08-v337-topic82-83-set4-selfcheck.html"]').count(),1,'Student Guide Set4 missing');
-    assert.match(await page.locator('.unit[data-unit="8"]').innerText(),/60 provisional/);
+    assert.match(await page.locator('.unit[data-unit="8"]').innerText(),new RegExp('\\b'+u8Live.count+' provisional\\b'));
    }finally{await page.close();}
   }
   console.log('V337 BROWSER PASS: original 12 Set4 choices, correct/incorrect two-step feedback, negative compression work, identical four-question scenario, last-question completion, mobile 390/320, no POST/grade saving and direct student navigation.');

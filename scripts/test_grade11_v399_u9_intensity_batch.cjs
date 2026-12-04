@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),raw=p=>fs.readFileSync(path.join(root,p),'utf8'),load=p=>JSON.parse(raw(p));
 const b=load('quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json'),r=load('quality/master-progress/v399-u9-topic-9-1-third-batch-and-foundation-qc.json'),reg=load('quality/governance/PHASE_PROGRESS_REGISTER.json');
@@ -28,6 +29,6 @@ const fr=r.sourcePositions.foundationRows;A.equal(fr.length,8);A.equal(fr.reduce
 for(const x of fr){A.equal(x.printedPage,311);A.equal(x.pdfPage,1);A.equal(x.directD01Application,false);A.equal(x.proposedOfficialSlo,null);A.ok(x.scientificOptionAudit&&x.scopeNote);for(const k of ['publisherKeyCertified','rightsCleared','humanApproved','studentPublishApproved'])A.equal(x[k],false);for(const k of ['stem','options','answerKey','correctOptionId'])A.ok(!Object.hasOwn(x,k));}
 A.equal(r.sourcePositions.totalGuidebookIndividualAuditCount,21);A.equal(r.summary.previousCredit+14,59);A.equal(r.summary.remaining,21);A.equal(r.summary.topicCandidates,66);
 const u=reg.units.find(x=>x.unit===9),t=u.topics.find(x=>x.topicId==='9.1');A.ok(t.qualifiedCreditCount>=59);if(t.revisedTarget){A.equal(t.remainingAfterVerifiedCredit,null);A.equal(t.revisedTarget.planningTargetOriginal,t.targetOriginal);A.ok(t.revisedTarget.evidence&&t.revisedTarget.reason);}else A.equal(t.remainingAfterVerifiedCredit,t.targetOriginal-t.qualifiedCreditCount);A.ok(t.existingOriginalCandidates>=66);A.ok(u.counts.originalDevelopedKnown>=100);A.equal(u.counts.originalHeldKnown,u.counts.originalDevelopedKnown-u.counts.liveProvisional);A.ok(u.counts.scenarioGroupsKnown>=7);A.equal(reg.activePhase,'A');A.equal(reg.activeUnit,9);A.equal(r.sourcePositions.totalGuidebookIndividualAuditCount,21);A.ok(reg.unit9Evidence.guidebookMcqIndividualAuditCount>=21);
-const m=load('question-bank/manifest.json').grades.find(x=>x.grade===11);A.equal(m.currentLiveBrowserPracticeMcqCount,2364+m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);A.ok(m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount>=24);
+const m=load('question-bank/manifest.json').grades.find(x=>x.grade===11);A.equal(m.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);A.ok(m.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount>=24);
 for(const k of ['studentBankImportAllowed','qualifiedHumanSignoff','studentPublishAuthorized','schoolScoredEligible','cloudResultSaving'])A.equal(b[k],false);
 console.log('V399 PASS: 16 held originals, 64 numeric alternatives, table/complete scenario, 8 foundational positions separately audited, 59/80 recommended credits, no release.');

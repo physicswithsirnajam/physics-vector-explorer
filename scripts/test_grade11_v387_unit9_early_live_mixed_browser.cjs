@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V387: real browser smoke for Unit9 source-independent early access.
 // Test remains local/ungraded: no Firebase credentials or student data.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -129,7 +130,7 @@ async function smokeOne(browser,base,units,arrangement,count,width=390){
     await waitLive(page);
     assert.deepEqual(await page.locator('input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value))),[6,8,9]);
     // A mixed test is not ready until all three independently fetched unit banks resolve.
-    await page.waitForFunction(n=>document.getElementById('availabilityCount')?.textContent.includes(n+' eligible MCQ'),620+liveCount,{timeout:90000});
+    await page.waitForFunction(n=>document.getElementById('availabilityCount')?.textContent.includes(n+' eligible MCQ'),560+u8Live.count+liveCount,{timeout:90000});
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:15000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Mix Unit6 + 8 + 9 at 20 MCQs');
     await page.locator('#arrangement').selectOption('grouped');

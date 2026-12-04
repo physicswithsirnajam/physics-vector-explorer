@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V362: publisher-source visual index only; no approved keys or public source imports. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -99,11 +100,11 @@ assert.equal(publishedIds.size,60);
 const pub7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7),
  pub8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(pub7.liveMcqCount,54);
 assert.equal(pub7.scenarioGroupCount,0);
-assert.equal(pub8.liveMcqCount,60);
-assert.equal(pub8.scenarioGroupCount,4);
+assert.equal(pub8.liveMcqCount,u8Live.count);
+assert.equal(pub8.scenarioGroupCount,u8Live.groups);
 assert.equal(pub8.verifiedSharedStimulusCount,0);
 assert.equal(pub7.originalNbfEndExerciseStillHeld,34);
 assert.equal(pub7.sourceTopicMcqRemainingHeldCount,186);

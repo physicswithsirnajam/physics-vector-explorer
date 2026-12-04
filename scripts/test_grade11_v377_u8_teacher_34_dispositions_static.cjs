@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V377: guard a teacher-only status register. Automated assertions do not certify physics.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -102,9 +103,9 @@ assert.ok(guide.includes('34-draft'));
 assert.ok(guide.includes('0/34 human approvals'));
 assert.ok(guide.includes('No public release'));
 const grade=json('question-bank/manifest.json').grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const unit8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(unit8.liveMcqCount,60);
+assert.equal(unit8.liveMcqCount,u8Live.count);
 assert.equal(unit8.schoolScoredEligible,false);
 assert.equal(unit8.cloudResultSaving,false);
 const index=json(base+'guidebook-source-blocks-v344.json');

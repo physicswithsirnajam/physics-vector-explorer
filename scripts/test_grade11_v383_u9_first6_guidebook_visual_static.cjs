@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V383: first six photographed Unit9 guidebook spreads, source-only indexed rows.
 // Never infer teacher signoff, publisher key accuracy or student release from these tests.
 const assert=require('node:assert/strict');
@@ -168,11 +169,11 @@ assert.equal(guard.grade11ProvisionalBrowserBankUnchanged,2364);
 assert.equal(guard.unit8ProvisionalBrowserBankUnchanged,60);
 const manifest=j('question-bank/manifest.json');
 const grade=manifest.grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.units.some(x=>x.unit===9),false);
 assert.equal(grade.provisionalBrowserPracticeAdditions.some(x=>x.unit===9),false);
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 console.log('V383 PASS: 6/31 photographed guidebook spreads (printed310–321), 38 original source MCQ slots in seven blocks, 4 intact scenario groups, 17 independent physics arithmetic checks, 9 teacher-hold issues incl swapped Doppler assignment and inconsistent two-way reflected radar, Formative/SLO guards, 0 key certification, no new student releases; bank 2364/60 unchanged.');

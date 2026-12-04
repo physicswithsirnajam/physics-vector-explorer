@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V236: deliberately expose existing unscored Units7-8 study, NOT their unavailable MCQ banks. */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
@@ -31,7 +32,7 @@ function staticReview(){
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI Units 1–8/);
  assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,/question-total">2364/);
+ assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);
@@ -88,10 +89,10 @@ async function runPage(browser,base,width,kind){
    for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
    assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
    assert.match(await page.locator('[data-unit="7"]').innerText(),/3 unscored lessons.*54 provisional MCQs/);
-   assert.match(await page.locator('[data-unit="8"]').innerText(),/10 topic lessons.*60 provisional MCQs/);
+   assert.match(await page.locator('[data-unit="8"]').innerText(),new RegExp('10 topic lessons.*'+u8Live.count+' provisional MCQs'));
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),1);
-   assert.equal(await page.locator('#question-total').innerText(),'2364');
+   assert.equal(await page.locator('#question-total').innerText(),String(u8Live.subtotal));
   }else{
    const unit=kind==='builder7'?7:8;
    assert.equal((await page.goto(base+'build-your-physics-test.html?unit='+unit,{waitUntil:'domcontentloaded'})).status(),200);
@@ -109,7 +110,7 @@ async function runPage(browser,base,width,kind){
    }else{
     assert.equal(await c7.isChecked(),false);
     assert.equal(await page.locator('#units input[name="unit"]:checked').count(),1);
-    assert.match(await page.locator('#unit7-8-bank-hold').innerText(),/2,364 provisional MCQs/);
+    assert.match(await page.locator('#unit7-8-bank-hold').innerText(),new RegExp(u8Live.pretty+' provisional MCQs'));
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true);
     assert.match(await page.locator('#pilotStartLink').getAttribute('href'),/unit=8/,'Unit8 independent browser-only practice must be a real engine URL');

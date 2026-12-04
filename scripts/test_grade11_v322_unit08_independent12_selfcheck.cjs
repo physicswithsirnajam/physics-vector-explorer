@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* Grade XI V322: validate only separately authored, ungraded Unit8 self-study checks.
  * This script is NOT a reviewer signature, original NBF answer key or SLO certification.
  */
@@ -78,7 +79,7 @@ for(const x of exactCalculationChecks){
     'Recomputed science result not present in keyed choice: '+q.id);
 }
 assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
 assert.equal(u7.partialTestBuilderMcqCount,54);
 assert.equal(u8.questionBankCount,0);

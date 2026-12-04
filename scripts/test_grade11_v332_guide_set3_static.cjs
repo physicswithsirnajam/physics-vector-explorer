@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V332: published standalone ungraded Set3 is entirely distinct from central Test Builder,
  * teacher-held original NBF 50, teacher-held 14 alternatives, and V331 frozen source draft.
  */
@@ -55,8 +56,8 @@ assert.equal(pub.questions[8].options.find(x=>x.id==='B').text,'99.8 kPa');
 assert.equal(pub.questions[9].options.find(x=>x.id==='D').text,'1.38 × 10⁻²³ J K⁻¹');
 assert.equal(pub.questions[10].options.find(x=>x.id==='A').text,'5.80 × 10²³ molecules');
 assert.equal(pub.questions[11].options.find(x=>x.id==='C').text,'6.21 × 10⁻²¹ J');
-assert.equal(g.totalPublicBrowserPracticeMcqCount,2364);
-assert.equal(u7.partialTestBuilderMcqCount,54);assert.equal(u8.partialTestBuilderMcqCount,60);
+assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
+assert.equal(u7.partialTestBuilderMcqCount,54);assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');assert.equal(u8.cloudResultSaving,false);
 assert.equal(central.questionCount,36);assert.equal(central.questions.length,36);
 const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V382 FBISE Domain D official status verification and 39 original exercise slots.
 // This machine check NEVER signifies academic signoff for any individual question.
 const assert=require('node:assert/strict');
@@ -158,11 +159,11 @@ assert.deepEqual(x.summary,{
 assert.ok(guide.includes('NONE')||guide.includes('none of the 39')||guide.includes('none of the'));
 const bank=j('question-bank/manifest.json');
 const grade=bank.grades.find(g=>g.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.units.some(u=>u.unit===9),false);
 assert.equal(grade.provisionalBrowserPracticeAdditions.some(u=>u.unit===9),false);
 const u8=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 console.log('V382 PASS: actual uploaded FBISE Domain D 21 SLO statuses (17 Summative / 4 Formative), 39 exact NBF textbook exercise identities, 7 scientific/scope hold flags, arithmetic preflight and zero Unit9 student-bank releases.');

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /**
  * V319 stable merge-gate invariants.
  * This check runs on EVERY pull request (no path filtering) and on main pushes.
@@ -49,17 +50,17 @@ assert.equal(c7.assessmentStatus,'not-published');
 assert.equal(c8.questionBankCount,0,'No fabricated Unit 8 student bank');
 const u8=supp.find(x=>x.unit===8);
 assert.ok(u8,'Unit8 must have a separate provisional self-practice inventory');
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.underlyingV326OriginalCount,36);
 assert.equal(u8.additionalV332GuideTopicCount,12);
-assert.equal(u8.runtimeIntegration,'v342-live-overlay-preserves-v334-48-and-reuses-v337-set4-12-original-standalone-for-public-ungraded-practice');
+assert.equal(u8.priorRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
 assert.equal(c8.partialTestBuilderMcqCount,u8.liveMcqCount,'Unit8 catalogue and manifest practice count disagree');
 assert.equal(c8.assessmentStatus,'not-published','school-scored Unit8 originals remain held');
 assert.equal(c8.examReady,false);
 assert.equal(c8.cloudResultSaving,false);
 assert.equal(u8.originalNbfHeldExerciseCount||u8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8.independentTeacherAlternativesHeldCount,14);
-assert.equal(u8.scenarioGroupCount,4);
+assert.equal(u8.scenarioGroupCount,u8Live.groups);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 assert.equal(u8.officialSummativeCountCertified,0);
@@ -109,11 +110,11 @@ assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
 assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
-assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded Unit 7 MCQs (4 enrichment), plus 60 independent provisional Unit 8 MCQs'),
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded Unit 7 MCQs (4 enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
  'Student guide source inventory summary must match the current Unit7 count');
 assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
  'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
-assert.ok(guide.includes('String(total+114)'),'Student guide JS aggregate must match 54 Unit7 + 60 Unit8 provisional counts');
+assert.ok(guide.includes('String(total+'+(54+u8Live.count)+')'),'Student guide JS aggregate must match 54 Unit7 + 60 Unit8 provisional counts');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
 assert.ok(nav.includes('partialTestBuilderMcqCount==='+expectedUnit),
@@ -134,7 +135,8 @@ assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8||u==
  'Units 7–9 Class Test must remain blocked');
 assert.ok(builder.includes("Number(el.value)>9"),'Units 7, 8 and 9 ungraded browser practice must be selectable');
 assert.ok(builder.includes('practice-bank-unit8-v326.js')&&engine.includes('practice-bank-unit8-v326.js'),'Original Unit8 36 runtime must remain');
-assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
+assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-additions.js');
+assert.ok(builder.indexOf('practice-bank-unit8-additions.js')>builder.indexOf('practice-bank-unit9-v387-starter24.js')&&engine.indexOf('practice-bank-unit8-additions.js')>engine.indexOf('practice-bank-unit9-v387-starter24.js'),'New Unit 8 additive overlay must follow the preserved loader chain');
 assert.ok(builder.includes('practice-bank-unit8-v334-live.js')&&engine.includes('practice-bank-unit8-v334-live.js'),'Original V334 48-question overlay must remain loaded in both entry points');
 assert.ok(builder.includes('practice-bank-unit8-v342-live60.js')&&engine.includes('practice-bank-unit8-v342-live60.js'),'V342 60-question ungraded overlay must be loaded in both entry points');
 assert.ok(builder.indexOf('practice-bank-unit8-v326.js')<builder.indexOf('practice-bank-unit8-v334-live.js')&&
@@ -142,8 +144,8 @@ assert.ok(builder.indexOf('practice-bank-unit8-v326.js')<builder.indexOf('practi
 assert.ok(sync.includes("if(v326ContainsUnit8){updateButton();return;}")&&
    sync.includes("if(v326ContainsUnit8)return;"),'No Unit8 cloud grade writes or auth init');
 assert.ok(builder.indexOf('practice-bank-unit8-v334-live.js')<builder.indexOf('practice-bank-unit8-v342-live60.js')&&engine.indexOf('practice-bank-unit8-v334-live.js')<engine.indexOf('practice-bank-unit8-v342-live60.js'),'V342 source load order must follow V334');
-assert.ok(guide.includes('Unit 8 offers 60 original provisional MCQs'),'Guide has stale Unit8 release message');
-assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount===60'),'Unit8 Build Your Test missing from unit drawer');
+assert.ok(guide.includes('Unit 8 offers '+u8Live.count+' original provisional MCQs'),'Guide has stale Unit8 release message');
+assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount>=60'),'Unit8 Build Your Test missing from unit drawer');
 const receipt=json('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json');
 const sources=json('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json');
 assert.equal(sources.status,'STAGED-NOT-PUBLISHED','Original V318 source remains unchanged');

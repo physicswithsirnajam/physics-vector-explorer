@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /*
  * V307: real Chromium end-to-end QA for the OWNER-AUTHORIZED first30 Unit7 pilot.
  * No student accounts, Firestore credentials, source-content mutation, new MCQ
@@ -43,7 +44,7 @@ function sourceGates(){
  assert.equal(original.size,54,'Original V306 30 + V312 12 + V318 12');
  assert.equal(v318.questions.length,12);assert.equal(v318Receipt.newUnit7Count,54);
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
- assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,2364);
+ assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 }
 async function pageContext(browser,width){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:false});
@@ -142,7 +143,7 @@ async function rejectionCase(browser,base,width){
   await page.locator('#arrangement').selectOption('scenario');
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unreleased Unit7 shared-scenario sets cannot be invented');
   await page.goto(base+'build-your-physics-test.html?unit=8',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('60 eligible MCQ'),null,{timeout:30000});
+  await page.waitForFunction(n=>document.getElementById('availabilityCount')?.textContent.includes(n+' eligible MCQ'),u8Live.count,{timeout:30000});
   assert.equal(await page.locator('input[name="unit"][value="8"]').isDisabled(),false);
   assert.equal(await page.locator('input[name="unit"][value="8"]').isChecked(),true);
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Unit8 independent ungraded practice is available');

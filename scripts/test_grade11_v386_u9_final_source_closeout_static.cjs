@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 // V386: source-index closeout. Neither copyrighted publisher keys nor individual
 // scientific/SLO teacher approvals are conferred by automation.
 const assert=require('node:assert/strict');
@@ -206,11 +207,11 @@ assert.equal(guard.currentUnit8ProvisionalBank,60);
 assert.equal(guard.schoolScoredAccessEnabled,false);
 assert.equal(guard.cloudResultSavingEnabled,false);
 const grade=j('question-bank/manifest.json').grades.find(x=>x.grade===11);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.units.some(x=>x.unit===9),false);
 assert.equal(grade.provisionalBrowserPracticeAdditions.some(x=>x.unit===9),false);
 const u8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u8.cloudResultSaving,false);
 console.log('V386 PASS: all 61/61 original Unit9 guidebook page sides, 202 distinct guidebook MCQ sources, two final four-item scenarios, 14 extra SRQs, 11/10/7 reproduced textbook exercise dedup, 25 physics checks, 14 held issues; original source page31 RIGHT Chapter10 excluded and no student releases, school scores, or cloud saving.');

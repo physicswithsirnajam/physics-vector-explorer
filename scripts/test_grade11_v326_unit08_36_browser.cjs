@@ -43,7 +43,8 @@ async function run(){
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   try{
-   await p.goto(base+'practice-engine/index.html?unit=8&count=4&scope=all&arrangement=scenario&feedback=end&timer=0',{waitUntil:'domcontentloaded'});
+   const scenarioItems=4;
+   await p.goto(base+'practice-engine/index.html?unit=8&count='+scenarioItems+'&scope=all&arrangement=scenario&feedback=end&timer=0',{waitUntil:'domcontentloaded'});
    await p.locator('#start:not(.hidden)').waitFor({timeout:60000});
    const summary=await p.locator('#setupSummary').innerText();
    assert.match(summary,/4 MCQs/);
@@ -54,7 +55,36 @@ async function run(){
    await p.locator('#begin').click();
    await p.locator('#quiz:not(.hidden)').waitFor({timeout:20000});
    assert.equal(await p.locator('#stimulusPanel').isVisible(),true,'scenario stimulus must display for the question');
-   assert.ok((await p.locator('#stimulusPanel').innerText()).includes('Original practice scenario'));
+   // Verify the actual selected source context and every member of each complete group,
+   // not a historical title that newly authored scenarios need not repeat.
+   const bank=await p.evaluate(async()=>{
+    const b=await window.PSNPracticeBankV55.loadBank(8,'../question-bank/grade-11/');
+    return b.questions.filter(q=>q.stimulusSetId).map(q=>({id:q.id,group:q.stimulusSetId,html:q.stimulusHtml}));
+   });
+   const seen=new Set(),groupCounts=new Map();let group=null;
+   for(let i=0;i<scenarioItems;i++){
+    assert.equal(await p.locator('#stimulusPanel').isVisible(),true,'scenario context must remain visible');
+    const id=(await p.locator('#question-reference').innerText()).replace(/^Question reference: /,'').trim();
+    const source=bank.find(q=>q.id===id);
+    assert.ok(source&&source.html&&!seen.has(id),'unique released scenario question required: '+id);
+    seen.add(id);
+    if(i%4===0){assert.ok(!groupCounts.has(source.group),'group must not repeat');group=source.group;}
+    assert.equal(source.group,group,'all four scenario items must be consecutive');
+    groupCounts.set(group,(groupCounts.get(group)||0)+1);
+    const context=await p.locator('#stimulusPanel').evaluate((el,html)=>{
+     const actual=el.cloneNode(true);actual.querySelector('.scenario-cue')?.remove();
+     const expected=document.createElement('div');expected.innerHTML=html;
+     const norm=s=>s.replace(/\s+/g,' ').trim();
+     return {actual:norm(actual.textContent),expected:norm(expected.textContent)};
+    },source.html);
+    assert.ok(context.expected.length>0,'source context cannot be empty');
+    assert.equal(context.actual,context.expected,'displayed context must match source for '+id);
+    assert.match(await p.locator('#stimulusPanel .scenario-cue').innerText(),new RegExp('question '+(i%4+1)+' of 4 in this set'));
+    if(i<scenarioItems-1)await p.locator('#next').click();
+   }
+   assert.equal(groupCounts.size,scenarioItems/4);
+   assert.ok([...groupCounts.values()].every(n=>n===4),'all selected groups must be complete');
+   assert.equal(await p.locator('#next').isDisabled(),true);
    assert.deepEqual(errors,[],'Practice engine must load 36 bank without JS exceptions');
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
    assert.ok(overflow<=4,'practice engine mobile horizontal overflow');

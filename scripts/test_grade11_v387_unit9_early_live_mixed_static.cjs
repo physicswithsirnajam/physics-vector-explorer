@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V387: verify new Grade XI Unit9 early-access bank, WITHOUT certifying publisher
  * original keys or formal per-item FBISE/human-teacher approval.
  * This does not process accounts, school scores or student cloud results. */
@@ -98,18 +99,18 @@ assert.equal(keyed(24).correctOptionId,'D');
 assert.equal(sourceAudit.summary.cumulativeUniqueGuidebookMCQSlots,202);
 assert.equal(sourceAudit.summary.approvedPublisherKeys,0);
 assert.equal(sourceAudit.summary.unit9NewPublicStudentMcqs,0); // immutable V386 history
-assert.equal(manifest.totalPublicBrowserPracticeMcqCount,2364); // archived V386 1–8 baseline
+assert.equal(manifest.totalPublicBrowserPracticeMcqCount,u8Live.subtotal); // archived V386 1–8 baseline
 assert.equal(manifest.archivedV386Units1To8PracticeCount,2364);
-assert.equal(manifest.currentLiveBrowserPracticeMcqCount,2364+manifest.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);
+assert.equal(manifest.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+manifest.liveEarlyAccessOverlays.find(x=>x.unit===9).liveMcqCount);
 assert.equal(manifest.currentLiveUnitCount,9);
 assert.equal(manifest.liveEarlyAccessOverlays.length,1);
 assert.equal(manifest.liveEarlyAccessOverlays[0].unit,9);
 assert.ok(manifest.liveEarlyAccessOverlays[0].liveMcqCount>=24);
 assert.equal(manifest.liveEarlyAccessOverlays[0].schoolScoredEligible,false);
 assert.equal(manifest.liveEarlyAccessOverlays[0].cloudResultSaving,false);
-assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount,60);
+assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount,u8Live.count);
 assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
-assert.equal(u8.partialTestBuilderMcqCount,60);
+assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u9.unit,9);assert.equal(u9.status,'planned');
 assert.equal(u9.practicePreviewStatus,'public-provisional');
 assert.equal(u9.partialTestBuilderMcqCount,manifest.liveEarlyAccessOverlays[0].liveMcqCount);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V334 public UNGRADED 48-item release regression.
  * Source V326=36 and V332=12 never edited; their source-level holds remain.
  */
@@ -17,13 +18,13 @@ const u8=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
 const c8=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===8);
 const source36=JSON.stringify(old),source12=JSON.stringify(guide);
 const need=(yes,msg)=>assert.ok(yes,msg);
-assert.equal(grade.totalPublicBrowserPracticeMcqCount,2364);
+assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
-assert.equal(u8.liveMcqCount,60);
+assert.equal(u8.liveMcqCount,u8Live.count);
 assert.equal(u8.underlyingV326OriginalCount,36);
 assert.equal(u8.additionalV332GuideTopicCount,12);
-assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-v342-live60.js');
-assert.equal(c8.partialTestBuilderMcqCount,60);
+assert.equal(u8.publicRuntimeLoader,u8Live.loader);
+assert.equal(c8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(c8.questionBankCount,0);
 assert.equal(c8.assessmentStatus,'not-published');
 assert.equal(c8.cloudResultSaving,false);
@@ -101,12 +102,12 @@ assert.equal(ctx.PSNPracticeBankV55.expected[8],48);
   need(p.includes('practice-bank-unit8-v342-live60.js'),'V342 live adapter not linked');
   need(!p.includes('practice-bank-unit8-v333-staged.js'),'Archived V333 preview is not the live loader');
  }
- need(builder.includes('2,364'),'Builder count stale');
- need(read('student-guide.html').includes('question-total">2364'),'Guide count stale');
- need(read('portal/learning-hub.js').includes('bankCount===60'),'Learning Hub still prevents Unit8 practice');
- need(read('shared/navigation.js').includes('unit.partialTestBuilderMcqCount===60'),'Sidebar still hides Unit8 practice');
- need(read('portal/exam-quick-access.html').includes('60 original provisional MCQs'),'Exam Quick Access count stale');
- need(read('portal/unit-08-learning-desk-v320.html').includes('60 ungraded Unit 8 Test Builder MCQs'),'Learning desk count stale');
+ need(builder.includes(u8Live.pretty),'Builder count stale');
+ need(read('student-guide.html').includes('question-total">'+u8Live.subtotal),'Guide count stale');
+ need(read('portal/learning-hub.js').includes('bankCount>=60'),'Learning Hub still prevents Unit8 practice');
+ need(read('shared/navigation.js').includes('unit.partialTestBuilderMcqCount>=60'),'Sidebar still hides Unit8 practice');
+ need(read('portal/exam-quick-access.html').includes(u8Live.count+' original provisional MCQs'),'Exam Quick Access count stale');
+ need(read('portal/unit-08-learning-desk-v320.html').includes(u8Live.count+' ungraded Unit 8 Test Builder MCQs'),'Learning desk count stale');
  need(read('portal/attempt-sync.js').includes('if(v326ContainsUnit8){updateButton();return;}'),'Never enable cloud grades for Unit8');
  const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trim().split(/\r?\n/);
  const held14=read('quality/unit08/unit08-v290-fourteen-independent-candidate-signoff-gap-tracker.csv').trim().split(/\r?\n/);

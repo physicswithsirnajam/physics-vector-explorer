@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const u8Live=require('./lib/unit8-live-inventory.cjs');
 /* V60 source-to-online Grade XI Unit 3 quality gate.
  * Source: original 115-page Oct10 student master Topics 3.3/3.4;
  * Oct11 teacher key + explicit Oct11 numeric-QC corrections.
@@ -138,7 +139,7 @@ async function browserAudit(){
   await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('844 eligible MCQ'));
   assert.equal(await page.locator('input[name="unit"]:checked').count(),3);
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('question-total').textContent==='2364');
+  await page.waitForFunction(n=>document.getElementById('question-total').textContent===String(n),u8Live.subtotal);
   assert.match(await page.locator('[data-unit="3"] .count').textContent(),/220 MCQs/);
   await page.setViewportSize({width:390,height:844});
   const width=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
