@@ -11,6 +11,8 @@ on:
       - "scripts/test_unit04_*.cjs"
       - "quality/grade11-unit04-projector-v45.md"
       - ".github/workflows/validate-grade11-unit4-projector-v45.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   push:
     branches: [main]
     paths:
@@ -23,6 +25,8 @@ on:
       - "scripts/test_unit04_*.cjs"
       - "quality/grade11-unit04-projector-v45.md"
       - ".github/workflows/validate-grade11-unit4-projector-v45.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   workflow_dispatch:
 jobs:
   projector-source-and-browser:
@@ -43,8 +47,7 @@ jobs:
           node --check scripts/test_unit04_projector_v45.cjs
       - name: Install pinned Playwright + Chromium on CI runner only
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
+          bash scripts/ci/install-chromium.sh
       - name: Run source reconciliation and true Chromium timed presentation checks
         run: node scripts/test_unit04_projector_v45.cjs
       - name: Preserve projector desktop, scenario and mobile screenshots

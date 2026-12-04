@@ -14,6 +14,8 @@ on:
       - "scripts/test_unit05_master_import_v59.cjs"
       - "scripts/test_five_unit_student_guide_v57.cjs"
       - ".github/workflows/validate-grade11-unit03-master-v60.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
       - "quality/grade11-unit03-master-import-v60.md"
   push:
     branches: [main]
@@ -30,6 +32,8 @@ on:
       - "scripts/test_unit05_master_import_v59.cjs"
       - "scripts/test_five_unit_student_guide_v57.cjs"
       - ".github/workflows/validate-grade11-unit03-master-v60.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
       - "quality/grade11-unit03-master-import-v60.md"
   workflow_dispatch:
 jobs:
@@ -54,8 +58,7 @@ jobs:
           node -e "const m=require('./question-bank/manifest.json'),g=m.grades.find(x=>x.grade===11);if(g.units.find(x=>x.unit===3).liveMcqCount!==220||g.units.slice(0,5).reduce((s,x)=>s+x.liveMcqCount,0)!==1690)process.exit(1)"
       - name: Install real Chromium
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
+          bash scripts/ci/install-chromium.sh
       - name: Verify source-matched 140 and launch 220 Unit 3 browser questions
         run: node scripts/test_unit03_master_v60.cjs
       - name: Regression - verify five original and expanded banks
