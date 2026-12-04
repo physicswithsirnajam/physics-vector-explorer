@@ -3,10 +3,10 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-03",
   "baseline": {
-    "lastVerifiedMergedVersion": "V409",
-    "lastVerifiedPR": 508,
-    "mainCommit": "988882d683f33bfa6d3a9db5d67f9e53ebb3bb49",
-    "liveBrowserPractice": 2496,
+    "lastVerifiedMergedVersion": "V410",
+    "lastVerifiedPR": 509,
+    "mainCommit": "4b34d434d7cf0554f4fdc24ad59f8960bf96a51c",
+    "liveBrowserPractice": 2508,
     "unitCount": 14,
     "liveUnitCount": 9,
     "evidence": "question-bank/manifest.json"
@@ -483,7 +483,7 @@
         "originalIntegratedKnown": 144,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
-        "originalDeployedWorkflowKnown": 128,
+        "originalDeployedWorkflowKnown": 132,
         "originalDeployedStudentVerified": 96,
         "originalProvisionalAuthorizedKnown": 144
       },
@@ -742,16 +742,16 @@
         }
       ],
       "sourceVerification": "V407 exact-source reinspection and hashes match V381/V405",
-      "academicQC": "V409 Doppler closeout verified merged; V410 Superposition source audit and first 12 original additions proposed",
+      "academicQC": "V410 first Superposition batch verified merged; 14 originals, 12 demands, 2 variants. V411 essential CI maintenance; no content changes.",
       "humanApproval": "0 independent approvals; 16 V393 holds preserved",
-      "publication": "V409 132/2496 integrated; Pages queued at capture; last workflow-deployed 128/2492, independent public 96/2460; V410 proposed 144/2508.",
-      "latestVerifiedPR": 508,
-      "latestVerifiedMerge": "988882d683f33bfa6d3a9db5d67f9e53ebb3bb49",
+      "publication": "V410 144/2508 integrated, main local browser verification passed; Pages queued at capture. V409 Pages verified 132/2496. Independent public smoke remains 96/2460.",
+      "latestVerifiedPR": 509,
+      "latestVerifiedMerge": "4b34d434d7cf0554f4fdc24ad59f8960bf96a51c",
       "blockers": [
         "16 specific V393 teacher holds and publisher rights",
-        "V409 main CI/Pages/public smoke and V410 required checks/merge/deployment pending; Topic9.3 incomplete"
+        "V410 Pages/public smoke and V411 required CI/merge pending; Topic9.3 incomplete"
       ],
-      "nextTask": "Continue Topic 9.3 source-based numerical, graph and coherence demands; 80 indicative, not a mandatory target. Keep detailed interference/beats/standing-wave work in their own topics. Verify CI, merge and Pages/public smoke separately.",
+      "nextTask": "Resume Topic 9.3 original development, actual NBF Figure 9.3 graph-derived signed displacement, pointwise superposition and coherence, with meaningful diversity only.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
@@ -767,7 +767,7 @@
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
         "proposedRuntime": 144,
-        "latestVerifiedPagesWorkflow": 47239735748,
+        "latestVerifiedPagesWorkflow": 47253979911,
         "integratedCount": 144,
         "verifiedMainReleaseRun": 47143368729,
         "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
@@ -776,7 +776,7 @@
         "latestReleaseQc": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
         "publicStudentVerifiedCount": 96,
         "publicVerificationForCurrent96": true,
-        "latestVerifiedMainReleaseRun": 47146530885
+        "latestVerifiedMainReleaseRun": 47260349710
       }
     },
     {
@@ -976,13 +976,13 @@
     "specificTeacherHold": 16,
     "integratedOriginalCount": 144,
     "independentlyApprovedOriginalCount": 0,
-    "latestVerifiedPagesWorkflow": 47239735748,
+    "latestVerifiedPagesWorkflow": 47253979911,
     "independentlyVerifiedDeployedStudentCount": 96,
     "projectedReleaseCount": 144,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
     "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
     "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
-    "latestVerifiedMainReleaseRun": 47143368729,
+    "latestVerifiedMainReleaseRun": 47260349710,
     "latestPublicEvidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
     "topic91RemainingLegacyBenchmarkCreditGap": 11,
     "topic91RevisedPlanningTarget": 78,
@@ -996,7 +996,8 @@
     "topic92Closeout": "quality/master-progress/v409-u9-doppler-closeout-and-figure-qc.json",
     "topic92RevisedPlanningTarget": 47,
     "topic92VerifiedCloseoutPR": 508,
-    "topic93SourceAudit": "quality/master-progress/v410-u9-superposition-source-audit-first12.json"
+    "topic93SourceAudit": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
+    "ciReliabilityEvidence": "quality/master-progress/v411-ci-browser-install-reliability.json"
   },
   "security": {
     "automaticHumanApproval": false,

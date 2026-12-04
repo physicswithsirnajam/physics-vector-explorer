@@ -18,6 +18,8 @@ on:
       - "scripts/test_unit04_master_v62.cjs"
       - "scripts/test_unit04_master_v61.cjs"
       - ".github/workflows/validate-grade11-unit04-figure413-v66.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   push:
     branches: [main]
     paths:
@@ -35,6 +37,8 @@ on:
       - "scripts/test_unit04_master_v62.cjs"
       - "scripts/test_unit04_master_v61.cjs"
       - ".github/workflows/validate-grade11-unit04-figure413-v66.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   workflow_dispatch:
 jobs:
   unit04-figure413-source-qa-and-live-browser:
@@ -61,8 +65,7 @@ jobs:
           node -e "const g=require('./question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.units.find(x=>x.unit===4);if(u.liveMcqCount!==640||u.scenarioGroupCount!==48||u.newMasterImportedCount!==560||g.units.slice(0,5).reduce((s,x)=>s+x.liveMcqCount,0)!==1690)process.exit(1)"
       - name: Install pinned Chromium
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
+          bash scripts/ci/install-chromium.sh
       - name: Figure4.13 exact source records and forced-item real Chromium test
         run: node scripts/test_unit04_figure413_v66.cjs
       - name: Regression — V65 original corrected Topic 4.7 80 MCQs

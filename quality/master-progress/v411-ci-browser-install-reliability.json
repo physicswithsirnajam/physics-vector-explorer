@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "version": "V411",
+  "date": "2026-12-04",
+  "scope": "Targeted essential CI maintenance within Phase A; no academic phase change, no question data change.",
+  "verifiedMergedPR": 509,
+  "verifiedMain": "4b34d434d7cf0554f4fdc24ad59f8960bf96a51c",
+  "prChecks": {
+    "success": 179,
+    "failure": 0,
+    "cancelled": 0,
+    "reruns": [
+      {
+        "run": 47254878914,
+        "job": 144796939677,
+        "conclusion": "success"
+      },
+      {
+        "run": 47254880172,
+        "job": 144796911834,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "previousPages": {
+    "run": 47253979911,
+    "conclusion": "success",
+    "unit9": 132,
+    "grade11": 2496
+  },
+  "currentPages": {
+    "run": 47260346686,
+    "statusAtCapture": "queued"
+  },
+  "currentMainLocal": {
+    "run": 47260349710,
+    "conclusion": "success"
+  },
+  "lastIndependentPublic": {
+    "unit9": 96,
+    "grade11": 2460,
+    "run": 47146530885,
+    "job": 144395953181
+  },
+  "incidentEvidence": [
+    {
+      "pr": 508,
+      "job": 144734400912,
+      "workflow": ".github/workflows/validate-grade11-unit03-master-v60.yml"
+    },
+    {
+      "pr": 508,
+      "job": 144734392740,
+      "workflow": ".github/workflows/validate-grade11-watermark-admin-v70.yml"
+    },
+    {
+      "pr": 508,
+      "job": 144734382305,
+      "workflow": ".github/workflows/validate-grade11-unit04-figure413-v66.yml"
+    },
+    {
+      "pr": 509,
+      "job": 144779514815,
+      "workflow": ".github/workflows/validate-grade11-unit4-projector-v45.yml"
+    },
+    {
+      "pr": 509,
+      "job": 144779519116,
+      "workflow": ".github/workflows/validate-grade11-unit06-topic61-v76.yml"
+    }
+  ],
+  "rootCause": "Each cancelled at unconditional Playwright --with-deps step; apt logs show repeated ignored Azure Ubuntu mirror requests and stalled package retrieval. Actual browser regressions were skipped in cancelled runs; successful reruns restored full validation.",
+  "approach": "Pinned Playwright 1.56.0 retained. Download browser with bounded retry, launch actual Chromium and render a page, only install native dependencies if launch fails; bounded fallback, re-probe mandatory. PDF tools checked and installed only when missing. No disabled tests, weakened assertions, changed access rules, or cache claim. Existing workflow triggers extended to helper/test changes.",
+  "validation": "All five existing workflow test command sequences checked unchanged during authoring; added mock control-flow tests and actual pinned browser+PDF CI workflow. Full CI pending.",
+  "counts": {
+    "grade11Integrated": 2508,
+    "unit9Integrated": 144,
+    "unit9Developed": 160,
+    "topic93Originals": 14,
+    "topic93Distinct": 12,
+    "topic93Variants": 2,
+    "specificHolds": 16
+  },
+  "nextAcademicTask": "Resume Topic 9.3 original development, actual NBF Figure 9.3 graph-derived signed displacement, pointwise superposition and coherence, with meaningful diversity only.",
+  "followup": "If other legacy workflows exhibit same cancellation, extend shared installer in a separate reviewed batch; browser caching and repository-wide CI deduplication remain future measured optimization, not implemented here."
+}

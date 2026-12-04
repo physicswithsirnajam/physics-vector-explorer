@@ -8,6 +8,8 @@ on:
       - "scripts/test_unit06_topic61_v76.cjs"
       - "quality/grade11-unit06-topic61-v76-audit.md"
       - ".github/workflows/validate-grade11-unit06-topic61-v76.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   push:
     branches: [main]
     paths:
@@ -17,6 +19,8 @@ on:
       - "scripts/test_unit06_topic61_v76.cjs"
       - "quality/grade11-unit06-topic61-v76-audit.md"
       - ".github/workflows/validate-grade11-unit06-topic61-v76.yml"
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
   workflow_dispatch:
 jobs:
   verify-topic61-source-and-browser:
@@ -35,8 +39,7 @@ jobs:
           node --check scripts/test_unit06_topic61_v76.cjs
       - name: Install test Chromium
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
+          bash scripts/ci/install-chromium.sh
       - name: Verify 80 originals, 24 numeric keys and student browser
         run: node scripts/test_unit06_topic61_v76.cjs
       - name: Regression — V75 Unit 6 unreleased boundaries

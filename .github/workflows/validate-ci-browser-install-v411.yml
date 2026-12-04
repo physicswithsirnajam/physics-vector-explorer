@@ -1,0 +1,32 @@
+name: V411 Browser Installation Reliability
+on:
+  pull_request:
+    paths:
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
+      - ".github/workflows/validate-ci-browser-install-v411.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ci/install-chromium.sh"
+      - "scripts/ci/test-install-chromium.sh"
+      - ".github/workflows/validate-ci-browser-install-v411.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer-control-flow-and-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check shell syntax and simulated failure paths
+        run: |
+          bash -n scripts/ci/install-chromium.sh
+          bash -n scripts/ci/test-install-chromium.sh
+          bash scripts/ci/test-install-chromium.sh
+      - name: Verify real pinned browser and PDF tooling
+        run: bash scripts/ci/install-chromium.sh --pdf-tools
