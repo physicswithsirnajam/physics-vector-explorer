@@ -94,3 +94,7 @@ V412 / PR #511 verified merged at `b4418dc7e21e63a544dd78bb2bb0f762c9cb4b90` wit
 ## V413 merged; V414 Topic 8.1 follow-through proposed
 
 V413 / [#512](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/512) independently verified merged at `3b47952bd5e9b38ddd03b9501ae38dedf016a398` with 189 successful PR workflows and 189 successful main workflows. 68/2,516 repository integrated, deployment separately unverified. [V414](UNIT8_EXPANSION_V414.md) proposes 12 further selected Topic8.1 notes originals, 80/2,528, seven scenarios; Unit9 144 unchanged and primary Phase A. Owner delegates routine QC/integration for all ten topics, PR merge remains owner-controlled; no publisher or specific teacher hold overridden.
+
+## V414 merged; V415 Topics 8.2–8.3 proposed
+
+V414 / [#513](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/513) verified merged at `d10da4067202d55c58b78235294dafb831e02ab5`; 177 PR workflows passed. Proposed V415 adds 42 independent original notes questions (21 per topic, five intact scenarios), 122/2,570 repository practice; Unit9 144 unchanged, primary Phase A. No certification or specific hold overridden. Deployment verification separate.
