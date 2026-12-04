@@ -3,13 +3,13 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-04",
   "baseline": {
-    "lastVerifiedMergedVersion": "V416",
-    "lastVerifiedPR": 515,
-    "mainCommit": "67da21cd195bc567aed2e818ce7a20cb68190702",
-    "liveBrowserPractice": 2651,
+    "lastVerifiedMergedVersion": "V417",
+    "lastVerifiedPR": 516,
+    "mainCommit": "28d315c077a6f94d90517c45990b6f2a6de4902c",
+    "liveBrowserPractice": 2711,
     "unitCount": 14,
     "liveUnitCount": 9,
-    "evidence": "question-bank/manifest.json; V416 merged; post-merge checks/deployment separate"
+    "evidence": "question-bank/manifest.json; V417 merged; post-merge checks/deployment separate"
   },
   "activeGrade": 11,
   "activePhase": "A",
@@ -439,26 +439,26 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 263,
+        "liveProvisional": 360,
         "originalDevelopedKnown": null,
         "originalHeldKnown": null,
-        "straightKnown": 155,
-        "scenarioQuestionsKnown": 108,
-        "scenarioGroupsKnown": 27,
+        "straightKnown": 216,
+        "scenarioQuestionsKnown": 144,
+        "scenarioGroupsKnown": 36,
         "textbookMcqPositionsKnown": 18,
         "guidebookMcqPositionsKnown": 201
       },
       "topics": null,
       "sourceVerification": "10 notes manifests and primary sources received; initial 8.1 reconciliation, guidebook positions previously indexed",
-      "academicQC": "All ten topic headings represented; second-pass selected originals across 8.4–8.10. Exact collision checks against all 203 existing items passed. Independent teacher and cumulative source-bank review remain pending.",
+      "academicQC": "All ten topic headings represented; further selected original practice across 8.4–8.10, including related numerical variants rather than distinct-demand credits. Exact collision checks against all 263 existing items passed. Independent teacher and cumulative source-bank review remain pending.",
       "humanApproval": "not_reconciled",
-      "publication": "proposed-v417-263-ungraded-originals-not-yet-merged",
-      "latestVerifiedPR": 515,
-      "latestVerifiedMerge": "67da21cd195bc567aed2e818ce7a20cb68190702",
+      "publication": "proposed-v418-360-ungraded-originals-not-yet-merged",
+      "latestVerifiedPR": 516,
+      "latestVerifiedMerge": "28d315c077a6f94d90517c45990b6f2a6de4902c",
       "blockers": [
         "Remaining original-labelled notes require cumulative academic/provenance review; source-adapted and specific teacher holds retained; CI/merge/deployment pending."
       ],
-      "nextTask": "Verify V417 CI, merge and public smoke; continue remaining eligible notes across all ten topics, including earlier-topic retained records; Unit9 remains primary Phase A.",
+      "nextTask": "Verify V418 CI, merge and public smoke; reconcile earlier 8.1–8.3 retained source records and remaining 8.4–8.10 records; distinguish repetitive practice from new demands. Unit9 remains primary Phase A.",
       "notesIntake": {
         "records": 755,
         "originalLabelled": 588,
@@ -611,9 +611,83 @@
           }
         ],
         "v417RemainingSevenTopicOriginalLabelled": 273,
-        "v417SevenTopicSourceProvenanceHold": 93
+        "v417SevenTopicSourceProvenanceHold": 93,
+        "v418CumulativeReleaseProposed": [
+          {
+            "topic": "8.4",
+            "previousIntegrated": 19,
+            "proposed": 17,
+            "standalone": 13,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 32,
+            "retainedForFurtherQc": 44
+          },
+          {
+            "topic": "8.5",
+            "previousIntegrated": 19,
+            "proposed": 19,
+            "standalone": 7,
+            "scenarioQuestions": 12,
+            "scenarioGroups": 3,
+            "sourceProvenanceHold": 14,
+            "retainedForFurtherQc": 42
+          },
+          {
+            "topic": "8.6",
+            "previousIntegrated": 18,
+            "proposed": 20,
+            "standalone": 12,
+            "scenarioQuestions": 8,
+            "scenarioGroups": 2,
+            "sourceProvenanceHold": 8,
+            "retainedForFurtherQc": 42
+          },
+          {
+            "topic": "8.7",
+            "previousIntegrated": 11,
+            "proposed": 4,
+            "standalone": 4,
+            "scenarioQuestions": 0,
+            "scenarioGroups": 0,
+            "sourceProvenanceHold": 7,
+            "retainedForFurtherQc": 13
+          },
+          {
+            "topic": "8.8",
+            "previousIntegrated": 24,
+            "proposed": 15,
+            "standalone": 11,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 10,
+            "retainedForFurtherQc": 13
+          },
+          {
+            "topic": "8.9",
+            "previousIntegrated": 20,
+            "proposed": 11,
+            "standalone": 7,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 7,
+            "retainedForFurtherQc": 11
+          },
+          {
+            "topic": "8.10",
+            "previousIntegrated": 30,
+            "proposed": 11,
+            "standalone": 7,
+            "scenarioQuestions": 4,
+            "scenarioGroups": 1,
+            "sourceProvenanceHold": 15,
+            "retainedForFurtherQc": 11
+          }
+        ],
+        "v418RemainingSevenTopicOriginalLabelled": 176,
+        "v418SevenTopicSourceProvenanceHold": 93
       },
-      "latestProposedQc": "quality/master-progress/v417-u8-cumulative-original-release-qc.json"
+      "latestProposedQc": "quality/master-progress/v418-u8-cumulative-original-release-qc.json"
     },
     {
       "unit": 9,
