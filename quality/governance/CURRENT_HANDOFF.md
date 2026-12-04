@@ -90,3 +90,7 @@ V410 / [#509](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## V413 proposed — Unit 8 supporting expansion
 
 V412 / PR #511 verified merged at `b4418dc7e21e63a544dd78bb2bb0f762c9cb4b90` with 7 successful main workflows. [V413](UNIT8_EXPANSION_V413.md) proposes first 8 reconciled Unit 8 originals (four standalone + one complete scenario), 68/2,516 proposed integrated, unchanged Unit 9 144; no teacher or FBISE certification, no scoring, no publisher release. Main prior to this PR 60/2,508; do not infer release until checks, merge and deployment separately verified. Unit9 remains primary Phase A.
+
+## V413 merged; V414 Topic 8.1 follow-through proposed
+
+V413 / [#512](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/512) independently verified merged at `3b47952bd5e9b38ddd03b9501ae38dedf016a398` with 189 successful PR workflows and 189 successful main workflows. 68/2,516 repository integrated, deployment separately unverified. [V414](UNIT8_EXPANSION_V414.md) proposes 12 further selected Topic8.1 notes originals, 80/2,528, seven scenarios; Unit9 144 unchanged and primary Phase A. Owner delegates routine QC/integration for all ten topics, PR merge remains owner-controlled; no publisher or specific teacher hold overridden.

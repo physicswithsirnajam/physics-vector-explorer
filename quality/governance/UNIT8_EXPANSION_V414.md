@@ -1,0 +1,5 @@
+# V414 — Topic 8.1 follow-through
+
+V413 PR #512 merged at `3b47952bd5e9b38ddd03b9501ae38dedf016a398`, 189/189 PR and main workflows successful. Student-visible deployment separately unverified. This PR proposes 12 further independently authored original notes items, four standalone and two intact four-item scenarios. 80 Unit8, 2,528 Grade XI, 144 Unit9; existing original banks, exact IDs and answer keys unchanged. All holds remain.
+
+[Selected release QC](../master-progress/v414-u8-topic81-next12-release-qc.json) and [80-record disposition register](../master-progress/v414-u8-topic81-reconciliation.json). 20 Topic8.1 notes items integrated or proposed; 33 retained privately for duplicate/scope/quality review and 27 provenance holds. No blanket phase completion, no official certification, qualified human approval, secure exams, school scores or cloud saving. Owner authorized all ten topics with quality-first provisional safeguards; no direct merge. Next Topic8.2 reconciliation, preserve Unit9 primary workstream.
