@@ -3,13 +3,13 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-04",
   "baseline": {
-    "lastVerifiedMergedVersion": "V431",
-    "lastVerifiedPR": 530,
-    "mainCommit": "ad147da94e5a336deda0fecbde78d659d2d58eb8",
-    "liveBrowserPractice": 3006,
+    "lastVerifiedMergedVersion": "V432",
+    "lastVerifiedPR": 531,
+    "mainCommit": "2370985922d0756c29a3b02a4e765fabeb76683e",
+    "liveBrowserPractice": 3024,
     "unitCount": 14,
     "liveUnitCount": 9,
-    "evidence": "V431 independently verified merged; all 100 returned PR workflows passed, including V431, V430 and V401; V430 100 returned main workflows passed; V431 main initially 99 queued, one running. Deployment separate."
+    "evidence": "V432 independently verified merged; all 100 returned PR workflows passed including Merge Safety Gate, V432 and V431; V431 100 returned main workflows passed; V432 main initially 88 queued, 10 running and two successful. Deployment separate."
   },
   "activeGrade": 11,
   "activePhase": "A",
@@ -886,20 +886,20 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 255,
-        "originalDevelopedKnown": 271,
+        "liveProvisional": 280,
+        "originalDevelopedKnown": 296,
         "originalHeldKnown": 16,
-        "straightKnown": 183,
-        "scenarioQuestionsKnown": 88,
-        "scenarioGroupsKnown": 22,
+        "straightKnown": 200,
+        "scenarioQuestionsKnown": 96,
+        "scenarioGroupsKnown": 24,
         "textbookMcqPositionsKnown": 11,
         "guidebookMcqPositionsKnown": 202,
-        "originalIntegratedKnown": 255,
+        "originalIntegratedKnown": 280,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
         "originalDeployedWorkflowKnown": 132,
         "originalDeployedStudentVerified": 96,
-        "originalProvisionalAuthorizedKnown": 255
+        "originalProvisionalAuthorizedKnown": 280
       },
       "topics": [
         {
@@ -1216,7 +1216,7 @@
           "remainingAfterVerifiedCredit": 68,
           "minimumGapIfAllExistingCredited": 60,
           "sourcePositionAudit": "Actual NBF pp170–175, Figs9.9 and 9.10; guidebook pp339–346 scan spreads and existing transcription U09-GB-136–157 compared. No additional complete individual publisher-option audit claimed. Specific source-proximity and scope holds remain.",
-          "developmentStatus": "notes_import_proposed_coverage_followup_pending",
+          "developmentStatus": "notes_import_verified_merged_coverage_followup_pending",
           "scenarioGroupsKnown": 1,
           "distinctAssessmentDemandCount": 12,
           "relatedPracticeVariationCount": 6,
@@ -1226,18 +1226,18 @@
           "latestBatchQc": "quality/master-progress/v432-u9-air-column-direct-import.json",
           "evidence": "quality/master-progress/v432-u9-air-column-direct-import.json",
           "notesReconciliation": {
-            "record": "quality/master-progress/v432-u9-air-column-direct-import.json",
+            "record": "quality/master-progress/v433-u9-polarization-direct-import.json",
             "sourceCount": 44,
             "originalLabelled": 36,
             "guidebookAdaptedHeld": 8,
             "dispositionCounts": {
-              "proposed_direct_import_v432": 18,
+              "verified_merged_direct_import_v432": 18,
               "source_proximity_hold": 13,
               "scope_clarification_hold": 3,
               "retained_existing_portal_overlap": 2,
               "publisher_adaptation_hold": 8
             },
-            "status": "18 direct-import proposed; two portal overlaps; 13 source-proximity holds including intact S2/S3; three scope clarification holds; eight adaptations held; all 44 dispositioned"
+            "status": "18 direct imports verified merged; all 44 dispositioned; scope/provenance follow-up remains"
           },
           "remainingCoverage": "Reconcile held source-proximate concepts and complete scenarios, verify pressure-pattern scope, graphical mode interpretation, closed-pipe wavelength/frequency and compare-open/closed demands before Unit9 closeout. Resonance tube experiment D10 Formative retained for later activity phase; no end-correction knowledge required."
         },
@@ -1249,16 +1249,41 @@
             178
           ],
           "targetOriginal": 80,
-          "existingOriginalCandidates": 6,
-          "liveProvisional": 2,
+          "existingOriginalCandidates": 31,
+          "liveProvisional": 27,
           "heldSelected": 4,
-          "standaloneCandidates": 6,
-          "scenarioQuestions": 0,
-          "qualifiedCreditCount": null,
-          "remainingAfterVerifiedCredit": null,
-          "minimumGapIfAllExistingCredited": 74,
-          "sourcePositionAudit": "reconcile_topic_level",
-          "developmentStatus": "incomplete"
+          "standaloneCandidates": 23,
+          "scenarioQuestions": 8,
+          "qualifiedCreditCount": 15,
+          "remainingAfterVerifiedCredit": 65,
+          "minimumGapIfAllExistingCredited": 49,
+          "sourcePositionAudit": "NBF pp175–178 Fig9.11; guidebook pp347–351 visually inspected and p352 transcription-only, U09-GB-158–180 compared. No new fully audited publisher count. Malus I0 definition clarified; D06 excludes required unpolarized-input intensity calculation.",
+          "developmentStatus": "notes_import_proposed_coverage_followup_pending",
+          "scenarioGroupsKnown": 2,
+          "distinctAssessmentDemandCount": 15,
+          "relatedPracticeVariationCount": 10,
+          "creditStatus": "AI-preflight credit for new batch only; existing starters and four specific holds not newly credited",
+          "planningBenchmarkOnly": true,
+          "latestBatch": "question-bank/grade-11/unit-09-v433-25-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v433-u9-polarization-direct-import.json",
+          "evidence": "quality/master-progress/v433-u9-polarization-direct-import.json",
+          "notesReconciliation": {
+            "record": "quality/master-progress/v433-u9-polarization-direct-import.json",
+            "sourceCount": 44,
+            "originalLabelled": 36,
+            "guidebookAdaptedHeld": 8,
+            "dispositionCounts": {
+              "retained_existing_portal_overlap": 3,
+              "proposed_direct_import_v433": 25,
+              "source_proximity_hold": 1,
+              "retained_related_no_additional_release": 1,
+              "related_specific_held_no_substitution": 2,
+              "retained_complete_scenario_overlap": 4,
+              "publisher_adaptation_hold": 8
+            },
+            "status": "25 direct imports proposed; three existing overlaps; one source-proximity hold; one related retained; two related-specific-held retained; complete S3 retained; eight adaptations held; all 44 dispositioned"
+          },
+          "remainingCoverage": "D17 sky photography and stress-analysis four specific teacher holds under subsection 9.8.3 remain; Q22/Q23 not released as substitutes. Review remaining S3 demands, graphical/source coverage and publisher options before Unit9 closeout. Example9.5/Assignment9.4 retained for later phase; D06 explicit exclusion for unpolarized calculation."
         },
         {
           "topicId": "9.9",
@@ -1299,25 +1324,25 @@
           "developmentStatus": "incomplete"
         }
       ],
-      "sourceVerification": "V432 actual NBF pp170–175 and guidebook pp339–346 spreads, existing publisher transcription U09-GB-136–157 and official framework printed p9 reviewed. No new complete publisher-position audit count.",
-      "academicQC": "V431 verified merged: 29 integrated Topic9.6 with targeted follow-up pending. V432 proposes 18 existing notes originals, 14 standalone plus one intact four-question scenario; one stem clarification, no new authoring. Topic9.7 proposed 20 integrated. Closed-pipe source terminology correction and scope/provenance holds documented.",
+      "sourceVerification": "V433 actual NBF pp175–178, guidebook pp347–351 and p352 transcript, U09-GB-158–180 and official framework pp9–10 reviewed. No new complete publisher audit count.",
+      "academicQC": "V432 verified merged, Topic9.7 20 integrated. V433 proposes 25 existing Polarization originals with two intact scenarios, no changes to stems/options/keys/explanations. D05/D06/D17 scope and Malus I0 definition documented; four specific subsection 9.8.3 holds unchanged.",
       "humanApproval": "0 independent approvals; 16 V393 holds preserved",
-      "publication": "V432 proposed 255 Unit9 / 3024 Grade XI; prior 237/3006 repository integrated, deployment separate.",
-      "latestVerifiedPR": 530,
-      "latestVerifiedMerge": "ad147da94e5a336deda0fecbde78d659d2d58eb8",
+      "publication": "V433 proposed 280 Unit9 / 3049 Grade XI; prior 255/3024 repository integrated, deployment separate.",
+      "latestVerifiedPR": 531,
+      "latestVerifiedMerge": "2370985922d0756c29a3b02a4e765fabeb76683e",
       "blockers": [
         "16 specific V393 teacher holds and publisher rights remain.",
-        "Beats eight guidebook scenario positions partly reviewed; Stationary Waves and Air Column source-proximity, scope and publisher-option reviews remain.",
-        "V432 CI, owner merge, deployment and targeted cumulative 9.5–9.7 coverage review pending."
+        "Targeted Beats, Stationary Waves, Air Column and Polarization source/scope/coverage follow-up remains; no new complete publisher audit count.",
+        "V433 CI, owner merge, deployment and independent academic approval pending."
       ],
-      "nextTask": "After verified V432 merge, direct-import 9.8 Polarization existing 44-item manifest. Resolve/document targeted 9.5–9.7 gaps and publisher audits before Unit9 original-bank closeout; no false completion or quota filler.",
+      "nextTask": "After verified V433 merge, direct-import Topic9.9 Diffraction existing 36-item manifest; then 9.10. Resolve/document targeted 9.5–9.8 gaps and publisher audits before Unit9 original-bank closeout; no false completion or quota filler.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
         "specificTeacherHold": 16,
-        "currentAuthorizedNew": 18,
-        "projectedUnit9": 255,
-        "projectedGrade11": 3024,
+        "currentAuthorizedNew": 25,
+        "projectedUnit9": 280,
+        "projectedGrade11": 3049,
         "authorizationRecorded": true,
         "deployedWorkflowRun": 47059060235,
         "deployedStudentVerified": true,
@@ -1325,14 +1350,14 @@
         "preparedCount": 60,
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
-        "proposedRuntime": 255,
+        "proposedRuntime": 280,
         "latestVerifiedPagesWorkflow": 47253979911,
-        "integratedCount": 237,
+        "integratedCount": 255,
         "verifiedMainReleaseRun": 47143368729,
         "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
         "priorPublicEvidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
-        "latestSelectedFingerprint": "bfa9c59ba11383373fce078ad2e51e002b161e1ae86dd3c96738f2c11be27c14",
-        "latestReleaseQc": "quality/master-progress/v432-u9-air-column-direct-import.json",
+        "latestSelectedFingerprint": "5bd008c57a03c6cfa86208ddd3793e494fca6d56d9c7e343f700c0b735ea608c",
+        "latestReleaseQc": "quality/master-progress/v433-u9-polarization-direct-import.json",
         "publicStudentVerifiedCount": 96,
         "publicVerificationForCurrent96": true,
         "latestVerifiedMainReleaseRun": 47260349710
@@ -1514,7 +1539,7 @@
     "textbookMcqPositionsAudited": 11,
     "guidebookMcqPositionsIndexed": 202,
     "guidebookMcqIndividualAuditCount": 92,
-    "originalCandidateCount": 271,
+    "originalCandidateCount": 296,
     "originalTargetIndicative": 800,
     "minimumAdditionalIfAll40Credited": 760,
     "qualifiedHumanApprovalsForSelected16": 0,
@@ -1529,15 +1554,15 @@
       "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json",
       "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json"
     ],
-    "latestTopicBatchQc": "quality/master-progress/v432-u9-air-column-direct-import.json",
+    "latestTopicBatchQc": "quality/master-progress/v433-u9-polarization-direct-import.json",
     "releaseReconciliation": "quality/master-progress/v400-u9-original-release-reconciliation.json",
     "conditionalProvisionalReady": 0,
     "specificTeacherHold": 16,
-    "integratedOriginalCount": 255,
+    "integratedOriginalCount": 280,
     "independentlyApprovedOriginalCount": 0,
     "latestVerifiedPagesWorkflow": 47253979911,
     "independentlyVerifiedDeployedStudentCount": 96,
-    "projectedReleaseCount": 255,
+    "projectedReleaseCount": 280,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
     "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
     "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
@@ -1583,6 +1608,14 @@
       "record": "quality/master-progress/v432-u9-air-column-direct-import.json",
       "printedTerminology": "second/third harmonics",
       "correctTerminology": "second/third allowed modes, harmonic orders 3/5",
+      "carryToLaterPhases": true
+    },
+    "topic97VerifiedImportPR": 531,
+    "topic98DirectImport": "quality/master-progress/v433-u9-polarization-direct-import.json",
+    "topic98MalusScopeCorrection": {
+      "record": "quality/master-progress/v433-u9-polarization-direct-import.json",
+      "correctReference": "Already linearly polarized intensity immediately incident on analyzer",
+      "unpolarizedInputCalculationRequired": false,
       "carryToLaterPhases": true
     }
   },
