@@ -1,0 +1,228 @@
+{
+  "version": "V435",
+  "status": "draft-preflight-only-pending-original-guidebook-visual-check",
+  "baseCommit": "e2e501b2469021b64bd15d8004fd10e561d8e656",
+  "verifiedPriorPR": 533,
+  "priorPrWorkflowsReturned": 100,
+  "priorMainWorkflowCapture": {
+    "success": 56,
+    "queued": 38,
+    "in_progress": 6
+  },
+  "notesManifest": "Grade11_Unit9_Topic9.10_PartA_21MCQs_Solved_Portal_Manifest.json",
+  "sourceEvidence": {
+    "nbf": {
+      "filename": "Unit 9.pdf",
+      "printedPages": [
+        179,
+        180
+      ],
+      "pdfPages": [
+        26,
+        27
+      ],
+      "visuallyReopened": true
+    },
+    "framework": {
+      "pdfPage": 16,
+      "printedPage": 10,
+      "summativeUnderstanding": [
+        "P-11-D-18"
+      ],
+      "formative": [
+        "P-11-D-19",
+        "P-11-D-20",
+        "P-11-D-21"
+      ]
+    },
+    "guidebook": {
+      "filename": "unit 9 (Guide Book) 11 physics.pdf",
+      "printedPages": [
+        356,
+        357,
+        358
+      ],
+      "registeredSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "originalScanReopened": false,
+      "secondaryComparison": "Grade11_Unit9_Guidebook_Complete_MCQs_Solved_Portal_Manifest.json; four topic records inspected from search snippets, not fresh visual verification; original scan required before release.",
+      "newFullyAuditedPublisherPositions": 0
+    }
+  },
+  "notesDispositions": [
+    {
+      "id": "Q01",
+      "status": "source_proximity_hold",
+      "reason": "Definition demand closely overlaps guidebook topic MCQ 1 and adaptation G01."
+    },
+    {
+      "id": "Q02",
+      "status": "retained_enrichment",
+      "reason": "Historical prediction is textbook content but pure recall is not the D18 qualitative assessment demand."
+    },
+    {
+      "id": "Q03",
+      "status": "retained_existing_overlap",
+      "reason": "Compact binary source already tested in XI-U09-V387-16."
+    },
+    {
+      "id": "Q04",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q05",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q06",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q07",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q08",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q09",
+      "status": "retained_related",
+      "reason": "Black hole merger demand overlaps existing compact binary starter and complete S2 context."
+    },
+    {
+      "id": "Q10",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q11",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q12",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q13",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q14",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q15",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q16",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q17",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q18",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q19",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "Q20",
+      "status": "preliminary_candidate_source_gate_pending"
+    },
+    {
+      "id": "G01",
+      "status": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation, no rights clearance."
+    }
+  ],
+  "preliminaryCandidateIds": [
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20"
+  ],
+  "scenarioIntegrity": {
+    "S1": [
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16"
+    ],
+    "S2": [
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20"
+    ],
+    "intact": true
+  },
+  "preliminaryAmendments": [
+    {
+      "id": "Q10",
+      "priority": "compulsory",
+      "reason": "Strong continuous radiation wording conflates transient merger and explosion events with continuous emission; specify changing mass arrangement rather than continuity."
+    },
+    {
+      "id": "Q12",
+      "priority": "compulsory",
+      "reason": "Not every changing mass distribution radiates gravitational waves; clarify time-varying nonspherical mass arrangement, without requiring a quadrupole formula."
+    },
+    {
+      "id": "Q07",
+      "priority": "optional",
+      "reason": "Specify sound in air when describing it as a pressure disturbance."
+    },
+    {
+      "id": "Q17",
+      "priority": "optional",
+      "reason": "Pluralize the stem to match the two-event correct option."
+    }
+  ],
+  "checks": {
+    "notesItems": 21,
+    "originals": 20,
+    "adaptations": 1,
+    "eachHasFourDistinctOptionsAndValidKey": true,
+    "completeOriginalScenarios": 2,
+    "normalizedStemComparisonsIntegrated": 295,
+    "normalizedStemComparisonsHeld": 16,
+    "exactNormalizedStemMatches": 0,
+    "semanticOverlapSeparatelyRetained": true,
+    "sourceRightsVerificationComplete": false,
+    "finalSelectedVersionFingerprint": null,
+    "fullRuntimeRegressionRun": false
+  },
+  "counts": {
+    "verifiedIntegratedUnit9": 295,
+    "verifiedIntegratedGradeXI": 3064,
+    "verifiedIntegratedTopic910": 1,
+    "specificTeacherHolds": 16,
+    "preliminaryCandidates": 16,
+    "newIntegrated": 0
+  },
+  "safeguards": {
+    "studentRuntimeChanged": false,
+    "sourceAdaptationPublished": false,
+    "independentHumanApproval": false,
+    "officialCertification": false,
+    "schoolScoring": false,
+    "cloudSaving": false
+  },
+  "next": "Reopen exact guidebook scan pp356–358, verify four source positions and selected originality, finalize necessary amendments and option rationales, calculate selected-version fingerprint, integrate eligible originals through this same draft branch, update manifest/tracker and run regressions. Do not merge this draft preflight as a release."
+}
