@@ -1,0 +1,31 @@
+name: V436 Unit 9 Gravitational Waves Direct Notes Import
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-09-v436-*"
+      - "quality/master-progress/v436-u9-*"
+      - "scripts/test_grade11_v436_gravitational_waves_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v436-gravitational-waves-release.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-09-v436-*"
+      - "quality/master-progress/v436-u9-*"
+      - "scripts/test_grade11_v436_gravitational_waves_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v436-gravitational-waves-release.yml"
+permissions:
+  contents: read
+jobs:
+  source-and-selected-bank:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_unit9_scenario_browser_sessions.cjs
+      - run: node scripts/test_grade11_v436_gravitational_waves_release.cjs
+      - run: node scripts/test_grade11_v434_diffraction_direct_import.cjs
+      - run: node scripts/test_grade11_v433_polarization_direct_import.cjs
