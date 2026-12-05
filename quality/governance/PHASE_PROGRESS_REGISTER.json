@@ -46,7 +46,8 @@
       "structured_data_validation",
       "documented_holds_and_release_states",
       "verified_merge"
-    ]
+    ],
+    "parallelUnit10": "Owner explicitly requested early Unit10 activation alongside preserved Unit9 closeout; Phase A unchanged."
   },
   "units": [
     {
@@ -886,20 +887,20 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 295,
-        "originalDevelopedKnown": 311,
+        "liveProvisional": 311,
+        "originalDevelopedKnown": 327,
         "originalHeldKnown": 16,
-        "straightKnown": 211,
-        "scenarioQuestionsKnown": 100,
-        "scenarioGroupsKnown": 25,
+        "straightKnown": 219,
+        "scenarioQuestionsKnown": 108,
+        "scenarioGroupsKnown": 27,
         "textbookMcqPositionsKnown": 11,
         "guidebookMcqPositionsKnown": 202,
-        "originalIntegratedKnown": 295,
+        "originalIntegratedKnown": 311,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
         "originalDeployedWorkflowKnown": 132,
         "originalDeployedStudentVerified": 96,
-        "originalProvisionalAuthorizedKnown": 295
+        "originalProvisionalAuthorizedKnown": 311
       },
       "topics": [
         {
@@ -1302,7 +1303,7 @@
           "remainingAfterVerifiedCredit": 68,
           "minimumGapIfAllExistingCredited": 64,
           "sourcePositionAudit": "NBF p178 Figs9.12/9.13, p179 starts next topic; guidebook pp352–355 visually inspected and transcription U09-GB-181–198 compared; no new fully audited publisher count. D13 qualitative only, single-slit minima formula outside required scope.",
-          "developmentStatus": "notes_import_proposed_coverage_followup_pending",
+          "developmentStatus": "notes_import_verified_merged_coverage_followup_pending",
           "scenarioGroupsKnown": 1,
           "distinctAssessmentDemandCount": 12,
           "relatedPracticeVariationCount": 3,
@@ -1333,38 +1334,43 @@
             179,
             180
           ],
-          "targetOriginal": 80,
-          "existingOriginalCandidates": 1,
-          "liveProvisional": 1,
+          "targetOriginal": 17,
+          "existingOriginalCandidates": 17,
+          "liveProvisional": 17,
           "heldSelected": 0,
-          "standaloneCandidates": 1,
-          "scenarioQuestions": 0,
-          "qualifiedCreditCount": null,
+          "standaloneCandidates": 9,
+          "scenarioQuestions": 8,
+          "qualifiedCreditCount": 8,
           "remainingAfterVerifiedCredit": null,
-          "minimumGapIfAllExistingCredited": 79,
-          "sourcePositionAudit": "reconcile_topic_level",
-          "developmentStatus": "incomplete"
+          "minimumGapIfAllExistingCredited": 0,
+          "sourcePositionAudit": "Four guidebook positions U09-GB-199–202 visually reviewed; one D18 summative, three formative; publisher rights held.",
+          "developmentStatus": "notes_import_proposed_pending_ci_merge",
+          "scenarioGroupsKnown": 2,
+          "latestBatch": "question-bank/grade-11/unit-09-v436-16-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v436-u9-gravitational-waves-release.json",
+          "remainingCoverage": "Cumulative closeout review pending; D19–21 formative, no publisher release.",
+          "planningBenchmarkOnly": true
         }
       ],
-      "sourceVerification": "V434 NBF pp178–179, guidebook pp352–355 and transcription U09-GB-181–198, official framework p9 reviewed. No new complete publisher audit count.",
-      "academicQC": "V433 verified merged. V434 proposes 15 direct Diffraction originals, one intact scenario, two stem clarity corrections; no new authoring. D13 qualitative scope and optical-fringe gaps documented.",
+      "sourceVerification": "V436 reopens exact guidebook pp356–358, NBF pp179–180 previously inspected; four additional guidebook positions individually reviewed.",
+      "academicQC": "V434 verified merged; V435 merged preflight only; V436 proposes 16 originals after source reinspection, including two intact scenarios.",
       "humanApproval": "0 independent approvals; 16 V393 holds preserved",
-      "publication": "V434 proposed 295 Unit9 / 3064 Grade XI; prior 280/3049 repository integrated, deployment separate.",
-      "latestVerifiedPR": 532,
-      "latestVerifiedMerge": "e785125ca9664d21b2e3bc4080cb9d24fb710122",
+      "publication": "V436 proposed 311 Unit9 / 3080 Grade XI; verified prior 295/3064; actual deployment separate.",
+      "latestVerifiedPR": 534,
+      "latestVerifiedMerge": "452378d2e036a43803ae72a9f7b29371f5caa337",
       "blockers": [
         "16 specific V393 teacher holds and publisher rights remain.",
-        "Targeted 9.5–9.9 source/scope/coverage follow-up remains; no new fully audited publisher count.",
-        "V434 CI, owner merge, deployment and independent academic approval pending."
+        "Targeted 9.5–9.9 coverage and source audits remain pending; Unit9 phase A not complete.",
+        "V436 CI and reviewed merge/deployment pending."
       ],
-      "nextTask": "After verified V434 merge, direct-import Topic9.10 Gravitational Waves existing 21-item manifest. Resolve/document targeted 9.5–9.9 gaps and publisher audits before Unit9 original-bank closeout; no false completion or quota filler.",
+      "nextTask": "After V436 checks and merge, start Unit10 first eligible originals alongside targeted Unit9 closeout; no phase advance.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
         "specificTeacherHold": 16,
-        "currentAuthorizedNew": 15,
-        "projectedUnit9": 295,
-        "projectedGrade11": 3064,
+        "currentAuthorizedNew": 16,
+        "projectedUnit9": 311,
+        "projectedGrade11": 3080,
         "authorizationRecorded": true,
         "deployedWorkflowRun": 47059060235,
         "deployedStudentVerified": true,
@@ -1372,14 +1378,14 @@
         "preparedCount": 60,
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
-        "proposedRuntime": 295,
+        "proposedRuntime": 311,
         "latestVerifiedPagesWorkflow": 47253979911,
-        "integratedCount": 280,
+        "integratedCount": 295,
         "verifiedMainReleaseRun": 47143368729,
         "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
         "priorPublicEvidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
-        "latestSelectedFingerprint": "a29633c7ecf04e60cde7090892328901f16c80eefd1824367b3c3aeb745cd281",
-        "latestReleaseQc": "quality/master-progress/v434-u9-diffraction-direct-import.json",
+        "latestSelectedFingerprint": "ba6c426fa49afeb23c54c0c890ff0d5d57205c9b3ea5d6d21f98a525015e1a5f",
+        "latestReleaseQc": "quality/master-progress/v436-u9-gravitational-waves-release.json",
         "publicStudentVerifiedCount": 96,
         "publicVerificationForCurrent96": true,
         "latestVerifiedMainReleaseRun": 47260349710
@@ -1407,16 +1413,16 @@
         "guidebookMcqPositionsKnown": null
       },
       "topics": null,
-      "sourceVerification": "inventory_required",
-      "academicQC": "reconciliation_required",
+      "sourceVerification": "Five solved topic JSONs (216 items), guidebook-only JSON (120 positions), actual guidebook scan (17 pages, SHA256 049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888) recovered; NBF textbook available; individual verification pending.",
+      "academicQC": "source intake only; no release",
       "humanApproval": "not_reconciled",
       "publication": "no_live_bank_in_manifest",
       "latestVerifiedPR": null,
       "latestVerifiedMerge": null,
       "blockers": [
-        "Reconcile earlier source records or obtain unit-specific sources; no completion inferred"
+        "First-batch item QC, provenance review, runtime activation and regression tests pending; no new source upload needed."
       ],
-      "nextTask": "When selected, obtain the NBF textbook and guidebook unit; inventory and develop Phase A."
+      "nextTask": "Reconcile 10.1 original candidates against actual NBF and guidebook then activate first eligible bank in Build Your Test, subject to CI and reviewed merge."
     },
     {
       "unit": 11,
@@ -1560,8 +1566,8 @@
     "laterPhasePreservation": "quality/governance/UNIT9_SRQ_NUMERICAL_AUDIT_V395.md",
     "textbookMcqPositionsAudited": 11,
     "guidebookMcqPositionsIndexed": 202,
-    "guidebookMcqIndividualAuditCount": 92,
-    "originalCandidateCount": 311,
+    "guidebookMcqIndividualAuditCount": 96,
+    "originalCandidateCount": 327,
     "originalTargetIndicative": 800,
     "minimumAdditionalIfAll40Credited": 760,
     "qualifiedHumanApprovalsForSelected16": 0,
@@ -1576,15 +1582,15 @@
       "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json",
       "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json"
     ],
-    "latestTopicBatchQc": "quality/master-progress/v434-u9-diffraction-direct-import.json",
+    "latestTopicBatchQc": "quality/master-progress/v436-u9-gravitational-waves-release.json",
     "releaseReconciliation": "quality/master-progress/v400-u9-original-release-reconciliation.json",
     "conditionalProvisionalReady": 0,
     "specificTeacherHold": 16,
-    "integratedOriginalCount": 295,
+    "integratedOriginalCount": 311,
     "independentlyApprovedOriginalCount": 0,
     "latestVerifiedPagesWorkflow": 47253979911,
     "independentlyVerifiedDeployedStudentCount": 96,
-    "projectedReleaseCount": 295,
+    "projectedReleaseCount": 311,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
     "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
     "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
@@ -1641,7 +1647,9 @@
       "carryToLaterPhases": true
     },
     "topic98VerifiedImportPR": 532,
-    "topic99DirectImport": "quality/master-progress/v434-u9-diffraction-direct-import.json"
+    "topic99DirectImport": "quality/master-progress/v434-u9-diffraction-direct-import.json",
+    "topic910DirectImport": "quality/master-progress/v436-u9-gravitational-waves-release.json",
+    "topic99VerifiedImportPR": 533
   },
   "security": {
     "automaticHumanApproval": false,
