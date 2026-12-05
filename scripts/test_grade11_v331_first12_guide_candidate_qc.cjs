@@ -35,7 +35,7 @@ assert.equal(alternatives.length,15);
 assert.ok(originals.slice(1).every(row=>row.endsWith(',HOLD')),'Original NBF exercises all remain HOLD');
 assert.ok(alternatives.slice(1).every(row=>row.includes(',NO,NO,HOLD,')),'Prior 14 alternative candidates remain HOLD');
 assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(u7.partialTestBuilderMcqCount,54);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
 assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
