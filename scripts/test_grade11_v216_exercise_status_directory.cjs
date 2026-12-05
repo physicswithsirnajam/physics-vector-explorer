@@ -60,7 +60,7 @@ function sourceIntegrity(){
  assert.ok(unit7Markup.includes('data-kind="mcq-practice" data-state="preview"'),
   'Unit7 provisional practice must be visibly separate from the unreleased original exercise and formal bank');
  for(const text of ['Three public topic studies','11-question set held','eight-question set held',
-  'five-problem set held','54 ungraded provisional MCQs (30 pilot + 12 V312 + 12 V318)',
+  'five-problem set held','84 ungraded provisional MCQs (54 preserved + 30 V444)',
   'not a complete independently certified','Teacher material','Source check pending',
   'Unit 6 remains a preview','560 provisional self-practice MCQs']){
   assert.ok(pageSource.includes(text),'Missing essential academic-status text '+text);
@@ -149,7 +149,7 @@ async function testView(browser,base,width,unitValue){
    assert.equal(await unit7Mcq.getAttribute('data-state'),'preview',
     'Unit7 first30 owner-authorized ungraded pilot must be distinguished from original exercise holds');
    assert.equal(await unit7Mcq.locator('a[href*="build-your-physics-test.html?unit=7"]').count(),1,'Fifty-four provisional MCQs are now accessible for ungraded practice');
-   assert.ok((await unit7Mcq.innerText()).includes('54 ungraded provisional MCQs'));
+   assert.ok((await unit7Mcq.innerText()).includes('84 ungraded provisional MCQs'));
    assert.equal(await section.locator('[data-kind="lesson-preview"] a').count(),3);
    assert.ok((await section.textContent()).includes('not yet approved for release'));
   }

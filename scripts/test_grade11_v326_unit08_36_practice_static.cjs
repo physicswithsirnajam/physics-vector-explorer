@@ -67,7 +67,7 @@ assert.ok(correct(10).includes('0.18')); // (320/300)-(240/270)=0.1778 J/K
 assert.ok(correct(11)==='9'); // Carnot refrigeration 270/(300-270)
 assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(g.coreReleasedBankMcqCount,2250);
-assert.equal(u7.partialTestBuilderMcqCount,54);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
 assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');

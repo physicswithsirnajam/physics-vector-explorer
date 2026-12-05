@@ -39,7 +39,7 @@ async function inspect(browser,base,unit,width){
   if(unit===7){
    assert.ok(await p.locator('a[href="../build-your-physics-test.html?unit=7"]').count()>=1);
    assert.ok(await p.locator('a[href*="build-your-physics-test.html?unit=8"]').count()>=1,'Unit8 original ungraded practice route exists');
-   assert.match(await p.locator('#source-status').innerText(),/186 original topic MCQs/);
+   assert.match(await p.locator('#source-status').innerText(),/156 original topic MCQs/);
    await p.locator('a[href="./unit-07-topic73-elastic-energy-v163.html#check"]').click();
    await p.waitForURL(u=>u.pathname.endsWith('/unit-07-topic73-elastic-energy-v163.html')&&u.hash==='#check');
    assert.equal(await p.locator('#check').count(),1);

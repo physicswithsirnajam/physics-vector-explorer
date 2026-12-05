@@ -131,7 +131,7 @@ for(const u of official){
 }
 const u7=official.find(u=>u.unit===7),u8=official.find(u=>u.unit===8);
 assert.equal(u7.originalNbfEndExerciseStillHeld,34);
-assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(u7.sourceTopicMcqRemainingHeldCount,240-u7.liveMcqCount);
 assert.equal(u8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8.independentTeacherAlternativesHeldCount,14);
 assert.equal(manifest.totalPublicBrowserPracticeMcqCount,

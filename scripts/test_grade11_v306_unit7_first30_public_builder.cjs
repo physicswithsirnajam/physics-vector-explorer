@@ -49,15 +49,15 @@ async function main(){
  assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions.length,2);
  assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].unit,7);
- assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,54);
+ assert.equal(manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0].liveMcqCount,84);
  assert.equal(units.reduce((n,u)=>n+u.liveMcqCount,0),2250);
  const u7=manifest.grades.find(g=>g.grade===11).provisionalBrowserPracticeAdditions[0];
  assert.equal(u7.exactFbiseModeReady,false);assert.equal(u7.schoolScoredEligible,false);
  assert.equal(u7.cloudResultSaving,false);assert.equal(u7.officialSummativeCountCertified,0);
- assert.equal(u7.individualSloVerifiedCount,0);assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+ assert.equal(u7.individualSloVerifiedCount,0);assert.equal(u7.sourceTopicMcqRemainingHeldCount,156);
  const cUnits=catalog.grades.find(g=>g.grade===11).units;
  assert.equal(cUnits.find(u=>u.unit===7).questionBankCount,0);
- assert.equal(cUnits.find(u=>u.unit===7).partialTestBuilderMcqCount,54);
+ assert.equal(cUnits.find(u=>u.unit===7).partialTestBuilderMcqCount,84);
  assert.equal(cUnits.find(u=>u.unit===7).status,'planned');
  assert.equal(cUnits.find(u=>u.unit===7).assessmentStatus,'not-published');
  assert.equal(cUnits.find(u=>u.unit===8).questionBankCount,0);
@@ -72,7 +72,7 @@ async function main(){
  assert.ok(builder.includes("const selected=raw===null?[/^(?:[1-9]|10)$/.test(requestedUnit)"));
  assert.ok(builder.includes("n>=1&&n<=10"));
  assert.ok(builder.includes("Number(el.value)>10"));
- assert.ok(builder.includes("Unit 7 supplies 54 provisional MCQs"));
+ assert.ok(builder.includes("Unit 7 supplies 84 provisional MCQs"));
  assert.ok(engine.includes("/^(?:[1-9]|10)$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.some(u=>u>=7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));

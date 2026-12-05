@@ -34,7 +34,7 @@ for(const u of [u7,u8]) {
  assert.equal(u.individualSloVerifiedCount,0);
  assert.equal(u.officialSummativeCountCertified,0);
 }
-assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(u7.sourceTopicMcqRemainingHeldCount,240-u7.liveMcqCount);
 assert.equal(u7.originalNbfEndExerciseStillHeld,34);
 assert.equal(u8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8.independentTeacherAlternativesHeldCount,14);

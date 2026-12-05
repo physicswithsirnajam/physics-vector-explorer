@@ -67,7 +67,7 @@ assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.notEqual(u8.examReady,true,'Unit8 remains not exam-ready even when catalogue flag is omitted');
 assert.equal(u8.resourceIds.length,0);
-assert.equal(u7.partialTestBuilderMcqCount,54);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
 assert.equal(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(first.questionCount,12);
 assert.equal(first.testBuilderEligible,false);

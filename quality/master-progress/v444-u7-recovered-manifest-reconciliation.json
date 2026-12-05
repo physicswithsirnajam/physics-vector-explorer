@@ -1,0 +1,1615 @@
+{
+  "version": "V444",
+  "baseCommit": "5dc825074ef41be026cbc85f6a9d6882b350b132",
+  "priorPr": 542,
+  "priorPostMergeRetrievedSuccess": 100,
+  "sourceVerification": {
+    "uploadedRowsAndRecoveredManifest": {
+      "stems": 250,
+      "optionSets": 250,
+      "answerLabels": 250,
+      "explanations": 250,
+      "matched": true,
+      "method": "Local python-docx table extraction compared to four recovered JSON files, with source answer labels including C* preserved."
+    },
+    "sources": {
+      "7.1": {
+        "name": "Grade11_Unit7_Topic7.1_FBISE_Boxed_Study_With_Answers.docx",
+        "sha": "930f6f18bed3f61ad4fb6b7c4da294d9880b0ca1723aef092c1979390cbe1d58",
+        "uploaded": "c75b5ea9e0a77920530b8dcf6c547bf1a4ce72e90ba821c912879b8dbbec65a3",
+        "manifestSha": "451ca5dd72d390c6eeb03a01b5d65687d73779dc8cabb0385f555a28c287539c",
+        "pages": [
+          113,
+          114,
+          115,
+          116
+        ],
+        "ledger": "quality/unit07/topic71-v146-teacher-80-item-source-fingerprint-ledger.json"
+      },
+      "7.2": {
+        "name": "Grade11_Unit7_Topic7.2_PartA_80MCQs_Study_With_Answers.docx",
+        "sha": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "uploaded": "a721a7bbe5eecadcee17cb36e256a842795e586b74087fb6ced94c2b07683ada",
+        "manifestSha": "7dc36b6d0b0f063288d184840d0b129b21d3a4729b0ea2fda7ffbdb9caa15215",
+        "pages": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "ledger": "quality/unit07/topic72-v168-all80-consolidated-academic-qc-no-keys.json"
+      },
+      "7.3": {
+        "name": "Grade11_Unit7_Topic7.3_PartA_80MCQs_Study_With_Answers.docx",
+        "sha": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "uploaded": "f92ca26d3fd794b07ee4b5bc94b8418575c3c36076b9b0805f8e209e0aa4b279",
+        "manifestSha": "19a6ef253f7e98db0a9b5c39e9743479900f0132ff9c809da91109d427c43d68",
+        "pages": [
+          122,
+          123,
+          124
+        ],
+        "ledger": "quality/unit07/topic73-v173-all80-consolidated-academic-qc-no-keys.json"
+      }
+    },
+    "topic71HistoricalAll80RowHashListSha256": "290a159d8727263a278566a3f9d164aa3fca9707880b6459296dcbb1a6d6e1fb",
+    "topic71All80HistoricalRowFingerprintsMatch": true,
+    "endExercise": {
+      "docxSha256": "a0d5d37d7fb8021aa4b7e21df077f614ff8e80bc4ba06cd9c50b2da8d7613f48",
+      "manifestSha256": "cda33beeae41f072debbb7e6ee4be7914d1a9ce8a2949f47ffe913b1dc3df454",
+      "count": 10,
+      "held": true,
+      "conditionalNumbers": [
+        8,
+        10
+      ]
+    },
+    "historicalScope": "Existing NBF and FBISE QC records relied on; no fresh complete textbook/guidebook audit claimed."
+  },
+  "counts": {
+    "original": 240,
+    "previousIntegrated": 54,
+    "newProposed": 30,
+    "afterProposed": 84,
+    "remainingOriginal": 156,
+    "originalPublisherMcqsHeld": 10,
+    "otherExerciseItemsHeld": 24,
+    "sharedStimulusGroups": 0,
+    "grade11After": 3188
+  },
+  "dispositions": [
+    {
+      "id": "XI-U07-T071-Q001",
+      "topic": "7.1",
+      "number": 1,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q002",
+      "topic": "7.1",
+      "number": 2,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q003",
+      "topic": "7.1",
+      "number": 3,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q004",
+      "topic": "7.1",
+      "number": 4,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q005",
+      "topic": "7.1",
+      "number": 5,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q006",
+      "topic": "7.1",
+      "number": 6,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q007",
+      "topic": "7.1",
+      "number": 7,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q008",
+      "topic": "7.1",
+      "number": 8,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q009",
+      "topic": "7.1",
+      "number": 9,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q010",
+      "topic": "7.1",
+      "number": 10,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q011",
+      "topic": "7.1",
+      "number": 11,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q012",
+      "topic": "7.1",
+      "number": 12,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q013",
+      "topic": "7.1",
+      "number": 13,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q014",
+      "topic": "7.1",
+      "number": 14,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q015",
+      "topic": "7.1",
+      "number": 15,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q016",
+      "topic": "7.1",
+      "number": 16,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q017",
+      "topic": "7.1",
+      "number": 17,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q018",
+      "topic": "7.1",
+      "number": 18,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q019",
+      "topic": "7.1",
+      "number": 19,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q020",
+      "topic": "7.1",
+      "number": 20,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q021",
+      "topic": "7.1",
+      "number": 21,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q022",
+      "topic": "7.1",
+      "number": 22,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q023",
+      "topic": "7.1",
+      "number": 23,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q024",
+      "topic": "7.1",
+      "number": 24,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q025",
+      "topic": "7.1",
+      "number": 25,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q026",
+      "topic": "7.1",
+      "number": 26,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q027",
+      "topic": "7.1",
+      "number": 27,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q028",
+      "topic": "7.1",
+      "number": 28,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q029",
+      "topic": "7.1",
+      "number": 29,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q030",
+      "topic": "7.1",
+      "number": 30,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q031",
+      "topic": "7.1",
+      "number": 31,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q032",
+      "topic": "7.1",
+      "number": 32,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T071-Q033",
+      "topic": "7.1",
+      "number": 33,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q034",
+      "topic": "7.1",
+      "number": 34,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q035",
+      "topic": "7.1",
+      "number": 35,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q036",
+      "topic": "7.1",
+      "number": 36,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T071-Q037",
+      "topic": "7.1",
+      "number": 37,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q038",
+      "topic": "7.1",
+      "number": 38,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q039",
+      "topic": "7.1",
+      "number": 39,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q040",
+      "topic": "7.1",
+      "number": 40,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q041",
+      "topic": "7.1",
+      "number": 41,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q042",
+      "topic": "7.1",
+      "number": 42,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q043",
+      "topic": "7.1",
+      "number": 43,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q044",
+      "topic": "7.1",
+      "number": 44,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q045",
+      "topic": "7.1",
+      "number": 45,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q046",
+      "topic": "7.1",
+      "number": 46,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q047",
+      "topic": "7.1",
+      "number": 47,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q048",
+      "topic": "7.1",
+      "number": 48,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q049",
+      "topic": "7.1",
+      "number": 49,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q050",
+      "topic": "7.1",
+      "number": 50,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q051",
+      "topic": "7.1",
+      "number": 51,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q052",
+      "topic": "7.1",
+      "number": 52,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q053",
+      "topic": "7.1",
+      "number": 53,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q054",
+      "topic": "7.1",
+      "number": 54,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q055",
+      "topic": "7.1",
+      "number": 55,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q056",
+      "topic": "7.1",
+      "number": 56,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q057",
+      "topic": "7.1",
+      "number": 57,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q058",
+      "topic": "7.1",
+      "number": 58,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q059",
+      "topic": "7.1",
+      "number": 59,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q060",
+      "topic": "7.1",
+      "number": 60,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q061",
+      "topic": "7.1",
+      "number": 61,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q062",
+      "topic": "7.1",
+      "number": 62,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q063",
+      "topic": "7.1",
+      "number": 63,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q064",
+      "topic": "7.1",
+      "number": 64,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q065",
+      "topic": "7.1",
+      "number": 65,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q066",
+      "topic": "7.1",
+      "number": 66,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q067",
+      "topic": "7.1",
+      "number": 67,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T071-Q068",
+      "topic": "7.1",
+      "number": 68,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q069",
+      "topic": "7.1",
+      "number": 69,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q070",
+      "topic": "7.1",
+      "number": 70,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q071",
+      "topic": "7.1",
+      "number": 71,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q072",
+      "topic": "7.1",
+      "number": 72,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T071-Q073",
+      "topic": "7.1",
+      "number": 73,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q074",
+      "topic": "7.1",
+      "number": 74,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q075",
+      "topic": "7.1",
+      "number": 75,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T071-Q076",
+      "topic": "7.1",
+      "number": 76,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q077",
+      "topic": "7.1",
+      "number": 77,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q078",
+      "topic": "7.1",
+      "number": 78,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T071-Q079",
+      "topic": "7.1",
+      "number": 79,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T071-Q080",
+      "topic": "7.1",
+      "number": 80,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q001",
+      "topic": "7.2",
+      "number": 1,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q002",
+      "topic": "7.2",
+      "number": 2,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q003",
+      "topic": "7.2",
+      "number": 3,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q004",
+      "topic": "7.2",
+      "number": 4,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q005",
+      "topic": "7.2",
+      "number": 5,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q006",
+      "topic": "7.2",
+      "number": 6,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q007",
+      "topic": "7.2",
+      "number": 7,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q008",
+      "topic": "7.2",
+      "number": 8,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q009",
+      "topic": "7.2",
+      "number": 9,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q010",
+      "topic": "7.2",
+      "number": 10,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q011",
+      "topic": "7.2",
+      "number": 11,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q012",
+      "topic": "7.2",
+      "number": 12,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q013",
+      "topic": "7.2",
+      "number": 13,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q014",
+      "topic": "7.2",
+      "number": 14,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q015",
+      "topic": "7.2",
+      "number": 15,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q016",
+      "topic": "7.2",
+      "number": 16,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q017",
+      "topic": "7.2",
+      "number": 17,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q018",
+      "topic": "7.2",
+      "number": 18,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q019",
+      "topic": "7.2",
+      "number": 19,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q020",
+      "topic": "7.2",
+      "number": 20,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q021",
+      "topic": "7.2",
+      "number": 21,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q022",
+      "topic": "7.2",
+      "number": 22,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q023",
+      "topic": "7.2",
+      "number": 23,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q024",
+      "topic": "7.2",
+      "number": 24,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q025",
+      "topic": "7.2",
+      "number": 25,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q026",
+      "topic": "7.2",
+      "number": 26,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q027",
+      "topic": "7.2",
+      "number": 27,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q028",
+      "topic": "7.2",
+      "number": 28,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q029",
+      "topic": "7.2",
+      "number": 29,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q030",
+      "topic": "7.2",
+      "number": 30,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q031",
+      "topic": "7.2",
+      "number": 31,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q032",
+      "topic": "7.2",
+      "number": 32,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q033",
+      "topic": "7.2",
+      "number": 33,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q034",
+      "topic": "7.2",
+      "number": 34,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q035",
+      "topic": "7.2",
+      "number": 35,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q036",
+      "topic": "7.2",
+      "number": 36,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q037",
+      "topic": "7.2",
+      "number": 37,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q038",
+      "topic": "7.2",
+      "number": 38,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q039",
+      "topic": "7.2",
+      "number": 39,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q040",
+      "topic": "7.2",
+      "number": 40,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q041",
+      "topic": "7.2",
+      "number": 41,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q042",
+      "topic": "7.2",
+      "number": 42,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T072-Q043",
+      "topic": "7.2",
+      "number": 43,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q044",
+      "topic": "7.2",
+      "number": 44,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q045",
+      "topic": "7.2",
+      "number": 45,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q046",
+      "topic": "7.2",
+      "number": 46,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q047",
+      "topic": "7.2",
+      "number": 47,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q048",
+      "topic": "7.2",
+      "number": 48,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q049",
+      "topic": "7.2",
+      "number": 49,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q050",
+      "topic": "7.2",
+      "number": 50,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q051",
+      "topic": "7.2",
+      "number": 51,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q052",
+      "topic": "7.2",
+      "number": 52,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q053",
+      "topic": "7.2",
+      "number": 53,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q054",
+      "topic": "7.2",
+      "number": 54,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q055",
+      "topic": "7.2",
+      "number": 55,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q056",
+      "topic": "7.2",
+      "number": 56,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q057",
+      "topic": "7.2",
+      "number": 57,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q058",
+      "topic": "7.2",
+      "number": 58,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q059",
+      "topic": "7.2",
+      "number": 59,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q060",
+      "topic": "7.2",
+      "number": 60,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q061",
+      "topic": "7.2",
+      "number": 61,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q062",
+      "topic": "7.2",
+      "number": 62,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q063",
+      "topic": "7.2",
+      "number": 63,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q064",
+      "topic": "7.2",
+      "number": 64,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q065",
+      "topic": "7.2",
+      "number": 65,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q066",
+      "topic": "7.2",
+      "number": 66,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q067",
+      "topic": "7.2",
+      "number": 67,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q068",
+      "topic": "7.2",
+      "number": 68,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q069",
+      "topic": "7.2",
+      "number": 69,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q070",
+      "topic": "7.2",
+      "number": 70,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q071",
+      "topic": "7.2",
+      "number": 71,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q072",
+      "topic": "7.2",
+      "number": 72,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q073",
+      "topic": "7.2",
+      "number": 73,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T072-Q074",
+      "topic": "7.2",
+      "number": 74,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q075",
+      "topic": "7.2",
+      "number": 75,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q076",
+      "topic": "7.2",
+      "number": 76,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q077",
+      "topic": "7.2",
+      "number": 77,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q078",
+      "topic": "7.2",
+      "number": 78,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T072-Q079",
+      "topic": "7.2",
+      "number": 79,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T072-Q080",
+      "topic": "7.2",
+      "number": 80,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q001",
+      "topic": "7.3",
+      "number": 1,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q002",
+      "topic": "7.3",
+      "number": 2,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q003",
+      "topic": "7.3",
+      "number": 3,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q004",
+      "topic": "7.3",
+      "number": 4,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q005",
+      "topic": "7.3",
+      "number": 5,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q006",
+      "topic": "7.3",
+      "number": 6,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q007",
+      "topic": "7.3",
+      "number": 7,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q008",
+      "topic": "7.3",
+      "number": 8,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q009",
+      "topic": "7.3",
+      "number": 9,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q010",
+      "topic": "7.3",
+      "number": 10,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q011",
+      "topic": "7.3",
+      "number": 11,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q012",
+      "topic": "7.3",
+      "number": 12,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q013",
+      "topic": "7.3",
+      "number": 13,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q014",
+      "topic": "7.3",
+      "number": 14,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q015",
+      "topic": "7.3",
+      "number": 15,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q016",
+      "topic": "7.3",
+      "number": 16,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q017",
+      "topic": "7.3",
+      "number": 17,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q018",
+      "topic": "7.3",
+      "number": 18,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q019",
+      "topic": "7.3",
+      "number": 19,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q020",
+      "topic": "7.3",
+      "number": 20,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q021",
+      "topic": "7.3",
+      "number": 21,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q022",
+      "topic": "7.3",
+      "number": 22,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q023",
+      "topic": "7.3",
+      "number": 23,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q024",
+      "topic": "7.3",
+      "number": 24,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q025",
+      "topic": "7.3",
+      "number": 25,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q026",
+      "topic": "7.3",
+      "number": 26,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q027",
+      "topic": "7.3",
+      "number": 27,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q028",
+      "topic": "7.3",
+      "number": 28,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q029",
+      "topic": "7.3",
+      "number": 29,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q030",
+      "topic": "7.3",
+      "number": 30,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q031",
+      "topic": "7.3",
+      "number": 31,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q032",
+      "topic": "7.3",
+      "number": 32,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q033",
+      "topic": "7.3",
+      "number": 33,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q034",
+      "topic": "7.3",
+      "number": 34,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q035",
+      "topic": "7.3",
+      "number": 35,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q036",
+      "topic": "7.3",
+      "number": 36,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q037",
+      "topic": "7.3",
+      "number": 37,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q038",
+      "topic": "7.3",
+      "number": 38,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q039",
+      "topic": "7.3",
+      "number": 39,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q040",
+      "topic": "7.3",
+      "number": 40,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q041",
+      "topic": "7.3",
+      "number": 41,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q042",
+      "topic": "7.3",
+      "number": 42,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q043",
+      "topic": "7.3",
+      "number": 43,
+      "disposition": "preserve_existing_54"
+    },
+    {
+      "id": "XI-U07-T073-Q044",
+      "topic": "7.3",
+      "number": 44,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q045",
+      "topic": "7.3",
+      "number": 45,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q046",
+      "topic": "7.3",
+      "number": 46,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q047",
+      "topic": "7.3",
+      "number": 47,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q048",
+      "topic": "7.3",
+      "number": 48,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q049",
+      "topic": "7.3",
+      "number": 49,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q050",
+      "topic": "7.3",
+      "number": 50,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q051",
+      "topic": "7.3",
+      "number": 51,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q052",
+      "topic": "7.3",
+      "number": 52,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q053",
+      "topic": "7.3",
+      "number": 53,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q054",
+      "topic": "7.3",
+      "number": 54,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q055",
+      "topic": "7.3",
+      "number": 55,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q056",
+      "topic": "7.3",
+      "number": 56,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q057",
+      "topic": "7.3",
+      "number": 57,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q058",
+      "topic": "7.3",
+      "number": 58,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q059",
+      "topic": "7.3",
+      "number": 59,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q060",
+      "topic": "7.3",
+      "number": 60,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q061",
+      "topic": "7.3",
+      "number": 61,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q062",
+      "topic": "7.3",
+      "number": 62,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q063",
+      "topic": "7.3",
+      "number": 63,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q064",
+      "topic": "7.3",
+      "number": 64,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q065",
+      "topic": "7.3",
+      "number": 65,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q066",
+      "topic": "7.3",
+      "number": 66,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q067",
+      "topic": "7.3",
+      "number": 67,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q068",
+      "topic": "7.3",
+      "number": 68,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q069",
+      "topic": "7.3",
+      "number": 69,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q070",
+      "topic": "7.3",
+      "number": 70,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q071",
+      "topic": "7.3",
+      "number": 71,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q072",
+      "topic": "7.3",
+      "number": 72,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q073",
+      "topic": "7.3",
+      "number": 73,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q074",
+      "topic": "7.3",
+      "number": 74,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q075",
+      "topic": "7.3",
+      "number": 75,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q076",
+      "topic": "7.3",
+      "number": 76,
+      "disposition": "retained_for_next_qc_batch"
+    },
+    {
+      "id": "XI-U07-T073-Q077",
+      "topic": "7.3",
+      "number": 77,
+      "disposition": "proposed_v444_original_release"
+    },
+    {
+      "id": "XI-U07-T073-Q078",
+      "topic": "7.3",
+      "number": 78,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q079",
+      "topic": "7.3",
+      "number": 79,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    },
+    {
+      "id": "XI-U07-T073-Q080",
+      "topic": "7.3",
+      "number": 80,
+      "disposition": "retain_prior_qc_flag_no_key_release"
+    }
+  ],
+  "publisherExercisePositions": [
+    {
+      "sourcePosition": 1,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 2,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 3,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 4,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 5,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 6,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 7,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 8,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 9,
+      "disposition": "publisher_source_held_no_key_release"
+    },
+    {
+      "sourcePosition": 10,
+      "disposition": "publisher_source_held_no_key_release"
+    }
+  ],
+  "bankPath": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
+  "bankSha256": "b78fa19375fcd89168ac39720cb6b10be9bb1a6cbcef8e66338aad5a84c4cf35",
+  "selectedFingerprint": "bdce05a39b9bfed63a3cdf951d3f7428ce7187d44847e07d499e51b35e3f5e89",
+  "selectedIds": [
+    "XI-U07-T071-Q013",
+    "XI-U07-T071-Q014",
+    "XI-U07-T071-Q018",
+    "XI-U07-T071-Q021",
+    "XI-U07-T071-Q038",
+    "XI-U07-T071-Q039",
+    "XI-U07-T071-Q055",
+    "XI-U07-T071-Q078",
+    "XI-U07-T072-Q037",
+    "XI-U07-T072-Q043",
+    "XI-U07-T072-Q044",
+    "XI-U07-T072-Q045",
+    "XI-U07-T072-Q048",
+    "XI-U07-T072-Q049",
+    "XI-U07-T072-Q050",
+    "XI-U07-T072-Q058",
+    "XI-U07-T072-Q059",
+    "XI-U07-T072-Q060",
+    "XI-U07-T072-Q068",
+    "XI-U07-T072-Q073",
+    "XI-U07-T073-Q015",
+    "XI-U07-T073-Q021",
+    "XI-U07-T073-Q037",
+    "XI-U07-T073-Q038",
+    "XI-U07-T073-Q044",
+    "XI-U07-T073-Q051",
+    "XI-U07-T073-Q053",
+    "XI-U07-T073-Q057",
+    "XI-U07-T073-Q074",
+    "XI-U07-T073-Q077"
+  ],
+  "topicAdditions": {
+    "7.1": 8,
+    "7.2": 12,
+    "7.3": 10
+  },
+  "safeguards": {
+    "independentApproval": false,
+    "certifiedSlo": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "publisherKeyRelease": false,
+    "previousQ29CorrectionPreserved": true
+  },
+  "next": "Complete active loader, public counts and historical regression migration before any merge; then review remaining 156 originals with prior flags and develop genuine shared-stimulus groups."
+}

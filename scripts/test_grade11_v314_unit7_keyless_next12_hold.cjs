@@ -29,8 +29,8 @@ function main(){
  const baseline=index.existingPublishedPracticeBaseline;
  assert.deepEqual(baseline,{units1to6:2250,unit7:42,total:2292,unit8:0});
  assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
- assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
- assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
+ assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+ assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
  assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
  const existing=new Set([...old.questions.map(q=>q.id),...recent.questions.map(q=>q.id)]);
  assert.equal(existing.size,42);assert.equal(index.items.length,12);

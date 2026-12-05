@@ -22,7 +22,7 @@ assert.equal(inventory.units.find(x=>x.unit===7).blocks.find(x=>x.id==='B03').vi
 assert.equal(manifest.totalPublicBrowserPracticeMcqCount,manifest.coreReleasedBankMcqCount+manifest.provisionalBrowserPracticeAdditions.reduce((s,u)=>s+u.liveMcqCount,0));
 assert.equal(u7.schoolScoredEligible,false);assert.equal(u8.schoolScoredEligible,false);
 assert.equal(u7.cloudResultSaving,false);assert.equal(u8.cloudResultSaving,false);
-assert.equal(u7.originalNbfEndExerciseStillHeld,34);assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(u7.originalNbfEndExerciseStillHeld,34);assert.equal(u7.sourceTopicMcqRemainingHeldCount,240-u7.liveMcqCount);
 assert.equal(u8.sourceOriginalNbfHeldExerciseCount,50);assert.equal(u8.independentTeacherAlternativesHeldCount,14);
 const existing=new Set();
 for(const p of ['question-bank/grade-11/unit-07-v303-first30-staged-review.json',

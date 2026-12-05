@@ -62,13 +62,13 @@ for(const p of publicPaths)
 assert.equal(publishedIds.size,60);
 const publicU7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const publicU8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(publicU7.liveMcqCount,54);
+assert.equal(publicU7.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(publicU7.scenarioGroupCount,0);
 assert.equal(publicU8.liveMcqCount,u8Live.count);
 assert.equal(publicU8.scenarioGroupCount,u8Live.groups);
 assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 assert.equal(publicU7.originalNbfEndExerciseStillHeld,34);
-assert.equal(publicU7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(publicU7.sourceTopicMcqRemainingHeldCount,require('./lib/unit7-live-inventory.cjs').held);
 assert.equal(publicU8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(publicU8.independentTeacherAlternativesHeldCount,14);
 for(const u of [publicU7,publicU8]){

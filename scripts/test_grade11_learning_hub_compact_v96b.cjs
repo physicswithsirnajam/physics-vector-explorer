@@ -39,7 +39,7 @@ function staticChecks(){
  assert.equal(grade.units.filter(u=>u.status==='available').length,5);
  const provisional=grade.units.filter(u=>u.practicePreviewStatus==='public-provisional');
  assert.deepEqual(provisional.map(u=>u.unit),[6,7,8,9,10],'Units 6–10 have independently described provisional self-practice');
- assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,54,u8Live.count,require('./lib/grade11-live-inventory.cjs').counts.get(9),require('./lib/grade11-live-inventory.cjs').counts.get(10)]);
+ assert.deepEqual(provisional.map(u=>u.partialTestBuilderMcqCount),[560,require('./lib/grade11-live-inventory.cjs').counts.get(7),u8Live.count,require('./lib/grade11-live-inventory.cjs').counts.get(9),require('./lib/grade11-live-inventory.cjs').counts.get(10)]);
  assert.equal(unit7.questionBankCount,0,'Unit7 provisional practice must not be represented as certified scored bank');
  assert.equal(unit7.examReady,false);
  assert.equal(unit7.cloudResultSaving,false);
@@ -105,7 +105,7 @@ async function browserChecks(){
    const unit7Hrefs=await page.locator('#hub-resources .hub-resource').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
    assert.equal(unit7Hrefs.filter(x=>x.includes('build-your-physics-test.html?unit=7')).length,1,
      'Unit7 ungraded Test Builder route must be visible exactly once');
-   assert.ok((await page.locator('#hub-units').innerText()).includes('54 provisional MCQs'));
+   assert.ok((await page.locator('#hub-units').innerText()).includes(require('./lib/grade11-live-inventory.cjs').counts.get(7)+' provisional MCQs'));
    await page.locator('#hub-unit-filter').selectOption('6');
   assert.equal(await page.locator('#hub-units article').count(),1);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),3);

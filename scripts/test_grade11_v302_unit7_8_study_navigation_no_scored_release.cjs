@@ -27,7 +27,7 @@ for(const k of [7,8]){
  }
 }
 for(const s of ['function isPublicStudyOnly(u)','function studyOnlyTopicLinks(u)','...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks)','...new Map([...published,...previews,...studyOnly]','Learn & Practise only · original end exercises held'])assert.ok(h.includes(s),'Missing hub behavior '+s);
-for(const s of ['function isPublicStudyOnly(u)','if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount===54))add(','if(studyOnly)for(const t of unit.additionalLearningPreviews)','isPublicStudyOnly(u)','Unit 7 and 8 lessons remain available'])assert.ok(n.includes(s),'Missing drawer '+s);
+for(const s of ['function isPublicStudyOnly(u)','if(unit.unit<=6||(unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54))add(','if(studyOnly)for(const t of unit.additionalLearningPreviews)','isPublicStudyOnly(u)','Unit 7 and 8 lessons remain available'])assert.ok(n.includes(s),'Missing drawer '+s);
 assert.ok(builder.includes('const liveBanks=Object.fromEntries([1,2,3,4,5,6,7,8,9,10]'));
 const pub=g.units.filter(u=>u.status==='available'),preview=g.units.filter(u=>u.status!=='available'&&u.practicePreviewStatus==='public-provisional'&&Number(u.partialTestBuilderMcqCount)>0&&Array.isArray(u.previewResources)&&u.previewResources.length>0);
 assert.deepEqual([pub.length,preview.length],[5,3],'Five originally released desks plus the Unit6, Unit9 and Unit10 source-backed previewResources; Units7/8 are already shown via separate live/study routes');

@@ -103,7 +103,7 @@ const u7=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const u8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 for(const u of [u7,u8]){assert.equal(u.schoolScoredEligible,false);assert.equal(u.cloudResultSaving,false);assert.equal(u.officialSummativeCountCertified,0);}
 assert.equal(u7.originalNbfEndExerciseStillHeld,34);
-assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(u7.sourceTopicMcqRemainingHeldCount,240-u7.liveMcqCount);
 assert.equal(u8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8.independentTeacherAlternativesHeldCount,14);
 console.log('V347 HISTORICAL QC PASS: original 38 indexed sources and 22 conceptual candidates preserved; later corrected source count cannot imply official imports or change academic holds.');
