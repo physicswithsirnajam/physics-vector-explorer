@@ -148,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (184 grouped scenario questions); Unit 9 Waves has 311 original ungraded MCQs; Unit 10 Electrostatics has 42 original ungraded Topics 10.1–10.2 MCQs. Grade XI live total 3,122 MCQs; school-scored banks remain held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 54 provisional ungraded MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (184 grouped scenario questions); Unit 9 Waves has 311 original ungraded MCQs; Unit 10 Electrostatics has 54 original ungraded Topics 10.1–10.3 MCQs. Grade XI live total 3,134 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
