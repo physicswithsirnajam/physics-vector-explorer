@@ -38,5 +38,5 @@ near(332+0.61*20,344.2);near(3*0.4/4,0.3);A.deepEqual([1,2,3].map(k=>2*k-1),[1,3
 A.ok(340*200/(340-20)>200);A.ok(340*200/(340+20)<200);near(200*(340-20)/(340-20),200);
 near(Math.cos(Math.PI/3)**2,0.25);near(Math.cos(0)**2,1);
 const g=load('question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.liveEarlyAccessOverlays.find(x=>x.unit===9);
-A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
+A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+g.liveEarlyAccessOverlays.reduce((sum,x)=>sum+x.liveMcqCount,0));A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
 console.log('V395 PASS: 10 short-response and 7 numerical audit records, 39 total audited/coverage-mapped positions, source and scope safeguards, generic physics regressions, no new student items.');
