@@ -1,0 +1,33 @@
+name: V443 Unit 10 Original Field-Line Diagram Gap Release
+on:
+  pull_request:
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "practice-engine/index.html"
+      - "assets/illustrations/unit10-v443-field-lines.svg"
+      - "scripts/test_grade11_v443_unit10_field_lines_gap.cjs"
+      - "quality/master-progress/v443-u10-*"
+      - ".github/workflows/validate-grade11-v443-unit10-field-lines-gap.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "practice-engine/index.html"
+      - "assets/illustrations/unit10-v443-field-lines.svg"
+      - "scripts/test_grade11_v443_unit10_field_lines_gap.cjs"
+      - "quality/master-progress/v443-u10-*"
+      - ".github/workflows/validate-grade11-v443-unit10-field-lines-gap.yml"
+permissions:
+  contents: read
+jobs:
+  exact-additive-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v441_unit10_ferrofluid.cjs
+      - run: node scripts/test_grade11_v443_unit10_field_lines_gap.cjs
