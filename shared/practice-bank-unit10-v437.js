@@ -46,7 +46,7 @@ function makeExpandedOverlay(previous){
   const spec=fieldIntensityDescriptor,r=await root.fetch(basePath+spec.file,{cache:'no-store'});need(r.ok,'field intensity bank unavailable');const raw=await r.text();
   need(root.crypto?.subtle&&typeof TextEncoder==='function','fingerprint unavailable');const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('');need(hash===spec.sha256,'field intensity fingerprint mismatch');
   const addition=JSON.parse(raw),selected=validate(addition,spec),questions=[...original.questions,...selected];
-  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();need(new Set(questions.map(q=>q.id)).size===expected[10]&&new Set(questions.map(q=>normalize(q.stem))).size===expected[10],'combined identity/stem');
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();need(new Set(questions.map(q=>q.id)).size===expected[10]&&new Set(questions.map(q=>normalize(q.stem))).size===expected[10],'combined identity/stem');
   return {...original,title:names[10],questionCount:questions.length,standaloneQuestionCount:original.standaloneQuestionCount+addition.standaloneQuestionCount,scenarioGroupCount:original.scenarioGroupCount+addition.scenarioGroupCount,scenarioQuestionCount:original.scenarioQuestionCount+addition.scenarioQuestionCount,questions,selectedFingerprint:undefined,componentFingerprints:[original.selectedFingerprint,addition.selectedFingerprint]};
  }
  return Object.freeze({...previous,expected,names,loadBank});

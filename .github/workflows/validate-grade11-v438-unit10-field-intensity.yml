@@ -1,0 +1,30 @@
+name: V438 Unit 10 Electric Field Intensity
+on:
+  pull_request:
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "scripts/test_grade11_v438_unit10_field_intensity.cjs"
+      - "quality/master-progress/v438-u10-*"
+      - ".github/workflows/validate-grade11-v438-unit10-field-intensity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "scripts/test_grade11_v438_unit10_field_intensity.cjs"
+      - "quality/master-progress/v438-u10-*"
+      - ".github/workflows/validate-grade11-v438-unit10-field-intensity.yml"
+permissions:
+  contents: read
+jobs:
+  exact-additive-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v437_unit10_activation.cjs
+      - run: node scripts/test_grade11_v438_unit10_field_intensity.cjs
+      - run: node scripts/test_grade11_v413_unit8_additions.cjs
