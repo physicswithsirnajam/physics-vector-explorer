@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U10-V443-5-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v443-field-lines-original-gap",
+  "grade": 11,
+  "unit": 10,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 5,
+  "standaloneQuestionCount": 1,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "sourceGuidebookPositionsHeld": 120,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "700d014cbaf38e86deada1ae73f64c97475e9227c866cd5b07e34da9d0438e84",
+  "questions": [
+    {
+      "id": "XI-U10-V443-F01",
+      "sourceQuestionNumber": null,
+      "sourceOriginalId": "F01",
+      "grade": 11,
+      "unit": 10,
+      "topic": "10.3",
+      "type": "single_choice",
+      "active": true,
+      "stem": "In Sketch I, which comparison of the electric field vectors at A and B is justified by the central-region drawing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Approximately equal in magnitude and direction"
+        },
+        {
+          "id": "B",
+          "text": "Equal in magnitude but opposite in direction"
+        },
+        {
+          "id": "C",
+          "text": "Different magnitudes because A is higher than B"
+        },
+        {
+          "id": "D",
+          "text": "Both zero because the plate charges are equal and opposite"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "The equally spaced lines and parallel arrows indicate approximately the same nonzero field vector in the central region.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The equally spaced lines and parallel arrows indicate approximately the same nonzero field vector in the central region.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Both arrows point downward, not in opposite directions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "In the central-region approximation, different heights alone do not imply different field magnitudes.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The opposite plate charges reinforce the electric field between them rather than cancel it.",
+          "provisionalCorrect": false
+        }
+      ],
+      "sourceNotesManifest": null,
+      "sourceNotesId": null,
+      "sourceNotesScenarioId": null,
+      "distinctAssessmentTarget": "central_vector_equality",
+      "sourceEvidence": {
+        "nbfPrintedPages": "190–191",
+        "nbfExtractSha256": "a33470f6e05c8a6bb30790beadebb3dcf4a168d069ecf54d9d2212139b363eb7",
+        "officialSlo": "P-11-E-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "guidebookPrintedPages": [
+          383,
+          384,
+          385,
+          386
+        ],
+        "guidebookSha256": "049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888",
+        "guidebookRole": "Comparison only; no publisher wording, options, keys or figures imported.",
+        "overlapScreen": "GB065/075 and notes Q19/Q34 cover uniformity; two-point vector comparison is related practice."
+      },
+      "sloCodes": [],
+      "topicSloCodes": [
+        "P-11-E-03"
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U10-V443-S1",
+      "stimulusText": "Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.",
+      "stimulusHtml": "<p>Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.</p>",
+      "sourceType": "owner-original-gap-supplement-V443",
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "publicSelfPractice": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "targetCreditRecommendation": false
+    },
+    {
+      "id": "XI-U10-V443-F02",
+      "sourceQuestionNumber": null,
+      "sourceOriginalId": "F02",
+      "grade": 11,
+      "unit": 10,
+      "topic": "10.3",
+      "type": "single_choice",
+      "active": true,
+      "stem": "A student claims the field at C and D must have the same direction because the two points are on the same field line. Which observation from Sketch I challenges the claim?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both points are on the right of the plates"
+        },
+        {
+          "id": "B",
+          "text": "The line connects the positive and negative plates"
+        },
+        {
+          "id": "C",
+          "text": "The local tangents at C and D have different directions"
+        },
+        {
+          "id": "D",
+          "text": "The lines in the centre have arrows pointing downward"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "The field direction follows the local tangent: down-right at C and down-left at D.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Location on the same side does not establish the local field direction.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The endpoints establish orientation but not identical local directions.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The field direction follows the local tangent: down-right at C and down-left at D.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Central arrows do not establish directions on the curved fringe.",
+          "provisionalCorrect": false
+        }
+      ],
+      "sourceNotesManifest": null,
+      "sourceNotesId": null,
+      "sourceNotesScenarioId": null,
+      "distinctAssessmentTarget": "fringe_direction_variation",
+      "sourceEvidence": {
+        "nbfPrintedPages": "190–191",
+        "nbfExtractSha256": "a33470f6e05c8a6bb30790beadebb3dcf4a168d069ecf54d9d2212139b363eb7",
+        "officialSlo": "P-11-E-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "guidebookPrintedPages": [
+          383,
+          384,
+          385,
+          386
+        ],
+        "guidebookSha256": "049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888",
+        "guidebookRole": "Comparison only; no publisher wording, options, keys or figures imported.",
+        "overlapScreen": "GB066/068/078 and notes Q08/Q21/Q35 assess tangent or fringing separately; compare two local directions along one curved line."
+      },
+      "sloCodes": [],
+      "topicSloCodes": [
+        "P-11-E-03"
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U10-V443-S1",
+      "stimulusText": "Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.",
+      "stimulusHtml": "<p>Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.</p>",
+      "sourceType": "owner-original-gap-supplement-V443",
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "publicSelfPractice": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "targetCreditRecommendation": true
+    },
+    {
+      "id": "XI-U10-V443-F03",
+      "sourceQuestionNumber": null,
+      "sourceOriginalId": "F03",
+      "grade": 11,
+      "unit": 10,
+      "topic": "10.3",
+      "type": "single_choice",
+      "active": true,
+      "stem": "The student explains that Sketch II overlays two separately drawn component-field lines, one per source, rather than resultant field lines. What must be done at X before drawing the resultant field direction?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Choose either component direction and disregard the other"
+        },
+        {
+          "id": "B",
+          "text": "Find the vector sum of the two component fields using their magnitudes and directions"
+        },
+        {
+          "id": "C",
+          "text": "Add the two field magnitudes and follow either arrow"
+        },
+        {
+          "id": "D",
+          "text": "Average the two arrow directions regardless of their magnitudes"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Superposition gives one resultant vector at X; if it is nonzero its direction determines the local resultant field line.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Both component fields contribute to the resultant.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Superposition gives one resultant vector at X; if it is nonzero its direction determines the local resultant field line.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Adding magnitudes alone is not vector addition for nonparallel fields.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A simple average of directions ignores unequal component magnitudes.",
+          "provisionalCorrect": false
+        }
+      ],
+      "sourceNotesManifest": null,
+      "sourceNotesId": null,
+      "sourceNotesScenarioId": null,
+      "distinctAssessmentTarget": "component_vs_resultant_field_lines",
+      "sourceEvidence": {
+        "nbfPrintedPages": "190–191",
+        "nbfExtractSha256": "a33470f6e05c8a6bb30790beadebb3dcf4a168d069ecf54d9d2212139b363eb7",
+        "officialSlo": "P-11-E-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "guidebookPrintedPages": [
+          383,
+          384,
+          385,
+          386
+        ],
+        "guidebookSha256": "049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888",
+        "guidebookRole": "Comparison only; no publisher wording, options, keys or figures imported.",
+        "overlapScreen": "GB077 and notes Q07/Q24 directly test nonintersection; revised F03 distinguishes component-field overlays from a resultant."
+      },
+      "sloCodes": [],
+      "topicSloCodes": [
+        "P-11-E-03"
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U10-V443-S1",
+      "stimulusText": "Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.",
+      "stimulusHtml": "<p>Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.</p>",
+      "sourceType": "owner-original-gap-supplement-V443",
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "publicSelfPractice": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "targetCreditRecommendation": true
+    },
+    {
+      "id": "XI-U10-V443-F04",
+      "sourceQuestionNumber": null,
+      "sourceOriginalId": "F04",
+      "grade": 11,
+      "unit": 10,
+      "topic": "10.3",
+      "type": "single_choice",
+      "active": true,
+      "stem": "Suppose every plate charge in Sketch I is reversed in sign without changing its magnitude or location, and the system remains otherwise isolated. How should the qualitative field-line drawing change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The lines should become circular loops"
+        },
+        {
+          "id": "B",
+          "text": "Only the central arrows should reverse"
+        },
+        {
+          "id": "C",
+          "text": "The field must vanish throughout the gap"
+        },
+        {
+          "id": "D",
+          "text": "The same geometric line paths should remain, with every arrow reversed"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Reversing every charge changes the field vector to its negative everywhere; the field-line geometry is unchanged and the arrows reverse.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Electrostatic field lines do not become closed loops.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The entire field, including fringing, reverses.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Changing signs does not cancel the original field.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Reversing every charge changes the field vector to its negative everywhere; the field-line geometry is unchanged and the arrows reverse.",
+          "provisionalCorrect": true
+        }
+      ],
+      "sourceNotesManifest": null,
+      "sourceNotesId": null,
+      "sourceNotesScenarioId": null,
+      "distinctAssessmentTarget": "polarity_reversal_pattern",
+      "sourceEvidence": {
+        "nbfPrintedPages": "190–191",
+        "nbfExtractSha256": "a33470f6e05c8a6bb30790beadebb3dcf4a168d069ecf54d9d2212139b363eb7",
+        "officialSlo": "P-11-E-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "guidebookPrintedPages": [
+          383,
+          384,
+          385,
+          386
+        ],
+        "guidebookSha256": "049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888",
+        "guidebookRole": "Comparison only; no publisher wording, options, keys or figures imported.",
+        "overlapScreen": "NBF p191 and guidebook p384 reverse like-charge patterns; notes S1 tests single-source reversal; related practice in a different geometry."
+      },
+      "sloCodes": [],
+      "topicSloCodes": [
+        "P-11-E-03"
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U10-V443-S1",
+      "stimulusText": "Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.",
+      "stimulusHtml": "<p>Sketch I shows finite parallel plates, upper positive and lower negative. A and B are on different straight, parallel, equally spaced lines in the approximately uniform central region. C and D are on the upper and lower portions of the same outward-curving right fringe line respectively; arrows run from the upper plate toward the lower plate. Sketch II shows two nonparallel arrows crossing at X in a charge-free region, in a student drawing to be checked. Use the qualitative diagram, one consistent line-density convention and no other fields.</p>",
+      "sourceType": "owner-original-gap-supplement-V443",
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "publicSelfPractice": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "targetCreditRecommendation": false
+    },
+    {
+      "id": "XI-U10-V443-F05",
+      "sourceQuestionNumber": null,
+      "sourceOriginalId": "F05",
+      "grade": 11,
+      "unit": 10,
+      "topic": "10.3",
+      "type": "single_choice",
+      "active": true,
+      "stem": "A cropped sketch of an isolated electric dipole with equal-magnitude opposite charges shows 12 field lines leaving the positive charge, but only nine entering the negative charge inside the crop. Three other lines leave the drawing boundary. What is the most defensible conclusion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The negative charge must have exactly three-quarters of the positive charge magnitude"
+        },
+        {
+          "id": "B",
+          "text": "Three field lines physically disappear at the boundary"
+        },
+        {
+          "id": "C",
+          "text": "The drawing is incomplete; inspect the missing portions before judging the equal-source/sink line-count convention"
+        },
+        {
+          "id": "D",
+          "text": "The field between the charges must be zero"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "In a consistent complete representation of equal and opposite charges, source and sink line counts balance; a cropped view need not show all endpoints.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A cropped drawing cannot establish unequal charge magnitudes; the charges are stated to be equal.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Field lines are a representation, not physical objects disappearing at a page boundary.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "In a consistent complete representation of equal and opposite charges, source and sink line counts balance; a cropped view need not show all endpoints.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Between opposite charges field contributions reinforce along the joining axis.",
+          "provisionalCorrect": false
+        }
+      ],
+      "sourceNotesManifest": null,
+      "sourceNotesId": null,
+      "sourceNotesScenarioId": null,
+      "distinctAssessmentTarget": "cropped_dipole_line_count",
+      "sourceEvidence": {
+        "nbfPrintedPages": "190–191",
+        "nbfExtractSha256": "a33470f6e05c8a6bb30790beadebb3dcf4a168d069ecf54d9d2212139b363eb7",
+        "officialSlo": "P-11-E-03",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "guidebookPrintedPages": [
+          383,
+          384,
+          385,
+          386
+        ],
+        "guidebookSha256": "049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888",
+        "guidebookRole": "Comparison only; no publisher wording, options, keys or figures imported.",
+        "overlapScreen": "GB079 compares line counts for plates; NBF Fig10.7 describes equal opposite charges; new cropped-view interpretation."
+      },
+      "sloCodes": [],
+      "topicSloCodes": [
+        "P-11-E-03"
+      ],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-original-gap-supplement-V443",
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "publicSelfPractice": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "targetCreditRecommendation": true
+    }
+  ]
+}
