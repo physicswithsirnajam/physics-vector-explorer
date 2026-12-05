@@ -4,18 +4,19 @@
 const prior=root.PSNPracticeBankV55;
 const descriptor=Object.freeze({"file":"unit-10-v437-23-original-provisional-ungraded.json","sha256":"19f6dd5ef2dfcb79af99f903b3734251854f85b4d3dae675618920f57511a270","ids":["XI-U10-V437-Q03","XI-U10-V437-Q04","XI-U10-V437-Q06","XI-U10-V437-Q07","XI-U10-V437-Q10","XI-U10-V437-Q12","XI-U10-V437-Q13","XI-U10-V437-Q14","XI-U10-V437-Q16","XI-U10-V437-Q17","XI-U10-V437-Q18","XI-U10-V437-Q19","XI-U10-V437-Q21","XI-U10-V437-Q22","XI-U10-V437-Q24","XI-U10-V437-Q29","XI-U10-V437-Q30","XI-U10-V437-Q31","XI-U10-V437-Q32","XI-U10-V437-Q33","XI-U10-V437-Q34","XI-U10-V437-Q35","XI-U10-V437-Q36"]});
 function need(ok,msg){if(!ok)throw Error('Unit 10 provisional practice gate: '+msg);}
-function validate(d){
- need(d.schemaVersion===1&&d.grade===11&&d.unit===10&&d.status==='public-provisional-original-ungraded-addition'&&d.testOnly===false&&d.questionCount===descriptor.ids.length&&d.questions?.length===descriptor.ids.length,'bank envelope/count');
+const fieldIntensityDescriptor=Object.freeze({"file":"unit-10-v438-19-original-provisional-ungraded.json","sha256":"4b91f0f911fe127a1a7d61131f784f6416956348dc47cc5c168b98e90014dea9","ids":["XI-U10-V438-Q03","XI-U10-V438-Q04","XI-U10-V438-Q06","XI-U10-V438-Q09","XI-U10-V438-Q12","XI-U10-V438-Q14","XI-U10-V438-Q15","XI-U10-V438-Q18","XI-U10-V438-Q21","XI-U10-V438-Q22","XI-U10-V438-Q24","XI-U10-V438-Q29","XI-U10-V438-Q30","XI-U10-V438-Q31","XI-U10-V438-Q32","XI-U10-V438-Q33","XI-U10-V438-Q34","XI-U10-V438-Q35","XI-U10-V438-Q36"],"topic":"10.2","sourceType":"owner-notes-original-direct-import-V438","sloCodes":["P-11-E-01","P-11-E-02","P-11-E-05","P-11-E-08"]});
+function validate(d,spec=descriptor){
+ need(d.schemaVersion===1&&d.grade===11&&d.unit===10&&d.status==='public-provisional-original-ungraded-addition'&&d.testOnly===false&&d.questionCount===spec.ids.length&&d.questions?.length===spec.ids.length,'bank envelope/count');
  need(['officialPerItemSummativeSloCertified','qualifiedIndependentHumanTeacherSignedOff','schoolScoredEligible','studentScoreCloudSave','secureExam'].every(k=>d[k]===false),'bank approval and security');
  const ids=new Set(),stems=new Set(),groups=new Map(),normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  for(const [i,q] of d.questions.entries()){
-  need(q.id===descriptor.ids[i]&&!ids.has(q.id)&&q.unit===10&&q.grade===11&&q.type==='single_choice'&&q.active===true&&q.topic==='10.1','identity/topic');ids.add(q.id);
+  need(q.id===spec.ids[i]&&!ids.has(q.id)&&q.unit===10&&q.grade===11&&q.type==='single_choice'&&q.active===true&&q.topic===(spec.topic||'10.1'),'identity/topic');ids.add(q.id);
   need(typeof q.stem==='string'&&normalize(q.stem)&&!stems.has(normalize(q.stem)),'stem');stems.add(normalize(q.stem));
   need(q.options?.length===4&&q.options.map(o=>o.id).join('')==='ABCD'&&q.options.every(o=>typeof o.text==='string'&&o.text.trim())&&new Set(q.options.map(o=>o.text.trim())).size===4&&/^[ABCD]$/.test(q.correctOptionId),'options/key');
   need(q.fourOptionScientificRationales?.length===4&&q.fourOptionScientificRationales.every((o,j)=>o.optionId==='ABCD'[j]&&typeof o.rationale==='string'&&o.rationale.trim()&&o.provisionalCorrect===('ABCD'[j]===q.correctOptionId))&&q.explanation===q.fourOptionScientificRationales['ABCD'.indexOf(q.correctOptionId)].rationale,'option rationales');
-  need(q.sourceType==='owner-notes-original-direct-import-V437'&&/^Q\d{2}$/.test(q.sourceNotesId)&&q.rightsStatus==='independently-authored-not-publisher-transcription','source identity and rights');
+  need(q.sourceType===(spec.sourceType||'owner-notes-original-direct-import-V437')&&/^Q\d{2}$/.test(q.sourceNotesId)&&q.rightsStatus==='independently-authored-not-publisher-transcription','source identity and rights');
   need(q.teacherReviewDecision==='PENDING'&&q.publicSelfPractice===true&&q.studentPublishApproved===true&&['originalNbfExercise','originalGuidebookExercise','officialItemLevelCertified','independentHumanTeacherCertified','schoolScoredEligible','studentScoreCloudSave','secureExam'].every(k=>q[k]===false),'item academic and security flags');
-  need(q.sloCodes?.length===0&&q.topicSloCodes?.length===1&&['P-11-E-05','P-11-E-07'].includes(q.topicSloCodes[0])&&q.assessmentClassification==='summative-topic-provisional'&&q.cognitiveLevel==='Unspecified'&&q.difficulty==='Unspecified','provisional topic mapping only');
+  need(q.sloCodes?.length===0&&q.topicSloCodes?.length===1&&(spec.sloCodes||['P-11-E-05','P-11-E-07']).includes(q.topicSloCodes[0])&&q.assessmentClassification==='summative-topic-provisional'&&q.cognitiveLevel==='Unspecified'&&q.difficulty==='Unspecified','provisional topic mapping only');
   if(q.stimulusSetId){need(q.stimulusText&&q.stimulusHtml==='<p>'+q.stimulusText+'</p>','scenario context');if(!groups.has(q.stimulusSetId))groups.set(q.stimulusSetId,[]);groups.get(q.stimulusSetId).push(q);}else need(q.stimulusText===null&&q.stimulusHtml===null,'standalone context');
  }
  for(const g of groups.values())need(g.length===4&&g.every(q=>q.stimulusText===g[0].stimulusText&&q.stimulusHtml===g[0].stimulusHtml),'incomplete scenario');
@@ -37,5 +38,18 @@ function makeOverlay(previous){
  }
  return Object.freeze({...previous,expected,names,loadBank});
 }
-if(typeof module==='object'&&module.exports){module.exports={makeOverlay,validate,descriptor};}else{root.PSNPracticeBankV55=makeOverlay(prior);}
+function makeExpandedOverlay(previous){
+ need(previous?.expected?.[10]===descriptor.ids.length,'preserved first bank');
+ const expected=Object.freeze({...previous.expected,10:descriptor.ids.length+fieldIntensityDescriptor.ids.length}),names=Object.freeze({...previous.names,10:'Electrostatics — '+expected[10]+' original provisional MCQs (Topics 10.1–10.2; ungraded)'});
+ async function loadBank(unit,basePath){
+  const original=await previous.loadBank(unit,basePath);if(unit!==10)return original;
+  const spec=fieldIntensityDescriptor,r=await root.fetch(basePath+spec.file,{cache:'no-store'});need(r.ok,'field intensity bank unavailable');const raw=await r.text();
+  need(root.crypto?.subtle&&typeof TextEncoder==='function','fingerprint unavailable');const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('');need(hash===spec.sha256,'field intensity fingerprint mismatch');
+  const addition=JSON.parse(raw),selected=validate(addition,spec),questions=[...original.questions,...selected];
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();need(new Set(questions.map(q=>q.id)).size===expected[10]&&new Set(questions.map(q=>normalize(q.stem))).size===expected[10],'combined identity/stem');
+  return {...original,title:names[10],questionCount:questions.length,standaloneQuestionCount:original.standaloneQuestionCount+addition.standaloneQuestionCount,scenarioGroupCount:original.scenarioGroupCount+addition.scenarioGroupCount,scenarioQuestionCount:original.scenarioQuestionCount+addition.scenarioQuestionCount,questions,selectedFingerprint:undefined,componentFingerprints:[original.selectedFingerprint,addition.selectedFingerprint]};
+ }
+ return Object.freeze({...previous,expected,names,loadBank});
+}
+if(typeof module==='object'&&module.exports){module.exports={makeOverlay,makeExpandedOverlay,validate,descriptor,fieldIntensityDescriptor};}else{root.PSNPracticeBankV55=makeExpandedOverlay(makeOverlay(prior));}
 })(typeof window==='object'?window:globalThis);
