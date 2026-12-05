@@ -158,7 +158,9 @@ async function rejectionCase(browser,base,width){
    'practice-engine/index.html?unit=8&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&arrangement=scenario',
-   'practice-engine/index.html?unit=7&count=100'
+   'practice-engine/index.html?unit=7&count=100',
+   'practice-engine/index.html?unit=7&count=0',
+   'practice-engine/index.html?unit=7&count=4.5'
   ]){
    await page.goto(base+url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('loading')?.textContent.includes('Return to')||
@@ -166,7 +168,7 @@ async function rejectionCase(browser,base,width){
    assert.equal(await page.locator('#start').isVisible(),false,'Invalid direct URL must fail closed: '+url);
   }
   assert.deepEqual(errors,[],'No runtime errors in blocked configurations');
-  return {width,unit8ScoredBankHeld:true,independentUnit8PracticeEnabled:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:4};
+  return {width,unit8ScoredBankHeld:true,independentUnit8PracticeEnabled:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:6};
  }finally{await context.close()}
 }
 (async()=>{

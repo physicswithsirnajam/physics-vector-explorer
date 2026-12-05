@@ -76,8 +76,8 @@ assert.equal(dec.compulsoryCorrection.reviewedDerivedVersionPublished,false);
 assert.equal(dec.remainingOriginalTopicQuestionsHeld,198);
 assert.equal(dec.originalNbfEndExerciseHeld,34);
 assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,84);
-assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,84);
+assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+assert.equal(cat.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(cat.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
 for(const file of ['build-your-physics-test.html','practice-engine/index.html']){
  const text=read(file);assert.doesNotMatch(text,/practice-bank-unit7-v317/);
