@@ -140,7 +140,7 @@
      link('portal/unit-08-v337-topic82-83-set4-selfcheck.html','Unit 8 · Set 4 · 12 gas work and gas-law MCQs (ungraded, standalone)','unit8-original-set4-v337'),
     link('build-your-physics-test.html?unit=8','Unit 8 · 465 MCQs / 46 scenarios · Build Your Test (ungraded)','unit8-builder-v342'),
     link('portal/unit-09-learning-desk-v387.html','Unit 9 · Waves Learning Desk · 10 topics','unit9-learning-desk-v387'),
-    link('build-your-physics-test.html?unit=9','Unit 9 · 255 original MCQs / 22 scenarios · Build Your Test (ungraded)','unit9-builder-v387'),
+    link('build-your-physics-test.html?unit=9','Unit 9 · 280 original MCQs / 24 scenarios · Build Your Test (ungraded)','unit9-builder-v387'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('student-guide.html','Start Here','guide'),
     link('build-your-physics-test.html','Build a Physics Test','builder'),
@@ -150,7 +150,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 54 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 255 original ungraded MCQs in twenty-two scenario groups, with 202 original guidebook sources still held. Original exercise answers and school-scored assessments remain unreleased.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 54 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 280 original ungraded MCQs in twenty-four scenario groups, with 202 original guidebook sources still held. Original exercise answers and school-scored assessments remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -299,7 +299,7 @@
       category:'PRACTISE',href:'../build-your-physics-test.html?unit='+unit.unit,access:'public-link'});
     if(unit.unit===8&&preview&&unit.partialTestBuilderMcqCount>=60)add({id:'v342-practise-u8',title:'Unit 8 · Build an MCQ Practice Test · 465 ungraded MCQs',
       category:'PRACTISE',href:'../build-your-physics-test.html?unit=8',access:'public-link'});
-    if(unit.unit===9&&preview&&unit.partialTestBuilderMcqCount===255)add({id:'v387-practise-u9',title:'Unit 9 · Build an MCQ Practice Test · 255 original ungraded MCQs',category:'PRACTISE',href:'../build-your-physics-test.html?unit=9',access:'public-link'});
+    if(unit.unit===9&&preview&&unit.partialTestBuilderMcqCount===280)add({id:'v387-practise-u9',title:'Unit 9 · Build an MCQ Practice Test · 280 original ungraded MCQs',category:'PRACTISE',href:'../build-your-physics-test.html?unit=9',access:'public-link'});
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
     records.forEach(add);
@@ -655,7 +655,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 54 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 255 original provisional ungraded Test Builder MCQs (twenty-two complete four-question scenarios). No school-scored bank is released.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 54 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 280 original provisional ungraded Test Builder MCQs (twenty-four complete four-question scenarios). No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
