@@ -1402,16 +1402,17 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 71,
-        "originalDevelopedKnown": 148,
-        "originalHeldKnown": 77,
-        "straightKnown": 100,
-        "scenarioQuestionsKnown": 48,
-        "scenarioGroupsKnown": 12,
+        "liveProvisional": 73,
+        "originalDevelopedKnown": 180,
+        "originalHeldKnown": 97,
+        "straightKnown": 124,
+        "scenarioQuestionsKnown": 56,
+        "scenarioGroupsKnown": 14,
         "textbookMcqPositionsKnown": 8,
         "guidebookMcqPositionsKnown": 120,
-        "originalIntegratedKnown": 71,
-        "originalHumanApprovedKnown": 0
+        "originalIntegratedKnown": 73,
+        "originalHumanApprovedKnown": 0,
+        "originalFormativeStudyProposed": 10
       },
       "topics": [
         {
@@ -1481,8 +1482,8 @@
           "topicId": "10.4",
           "title": "Potential Gradient, Charged Particle Motion and Faraday Cage",
           "existingOriginalCandidates": 36,
-          "liveProvisional": 17,
-          "developmentStatus": "original_notes_import_and_faraday_gap_supplement_proposed_pending_ci_merge",
+          "liveProvisional": 19,
+          "developmentStatus": "original_notes_import_and_faraday_gap_supplement_verified_merged_coverage_followup_pending",
           "printedPageRange": [
             191,
             194
@@ -1497,28 +1498,43 @@
           "sourcePositionAudit": "Guidebook pp386–393 / U10-GB-080–108 compared; full source option audit pending; all publisher items held.",
           "latestBatch": "question-bank/grade-11/unit-10-v440-13-original-provisional-ungraded.json",
           "additionalBatch": "question-bank/grade-11/unit-10-v440-4-faraday-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v440-u10-potential-gradient-direct-import.json",
-          "remainingCoverage": "Topic10.4 retained S1/S2 and source-proximate demands require targeted follow-up; Faraday initial coverage only. Topic10.5 formative; preserve separately."
+          "latestBatchQc": "quality/master-progress/v441-u10-ferrofluid-reconciliation.json",
+          "remainingCoverage": "Earlier S1/S2 and source-proximate demands retained; Topic10.5 mixed Faraday notes reconciled, four V440 originals preserved; targeted coverage still pending.",
+          "additionalNotesOriginalsFromTopic105": 14,
+          "additionalNotesOriginalsSelected": 2,
+          "additionalNotesOriginalsRetained": 12
         },
         {
           "topicId": "10.5",
           "title": "Ferrofluid",
-          "existingOriginalCandidates": null,
+          "existingOriginalCandidates": 18,
           "liveProvisional": 0,
-          "developmentStatus": "formative_source_review_pending"
+          "developmentStatus": "formative_notes_reconciled_separate_study_proposed_pending_ci_merge",
+          "printedPageRange": [
+            193,
+            194
+          ],
+          "retainedOriginals": 8,
+          "formativeStudyProposed": 10,
+          "formativeStudyScenarioGroups": 1,
+          "assessmentClassification": "Formative",
+          "sloAsPrinted": "P-09-E-09",
+          "latestBatch": "portal/data/unit10-v441-ferrofluid-formative.json",
+          "latestBatchQc": "quality/master-progress/v441-u10-ferrofluid-reconciliation.json",
+          "sourcePositionAudit": "GB109–112 compared; four adaptations held; full publisher option audit pending."
         }
       ],
-      "sourceVerification": "V439 verified merged; V440 NBF pp191–194 and guidebook pp386–393 comparison; Topic10.4 notes reconciled; four Faraday gap originals separately identified. No whole-unit audit claim.",
-      "academicQC": "V440 proposes 13 notes originals plus four new E06 originals; 68 option rationales and one complete scenario. 23 notes originals retained and 8 adaptations held. V439 verified 180/180 PR workflows.",
+      "sourceVerification": "V440 verified merged; V441 NBF pp193–194 and guidebook pp393–394 reopened, Faraday pp390–393 compared; all five notes manifests reconciled, not whole-unit source audit.",
+      "academicQC": "V441 40 identities reconciled: 2 Faraday original revisions plus 10 separate formative originals, 20 retained originals and 8 adaptations held. V440 verified 181/181 PR workflows.",
       "humanApproval": "0 independent approvals; provisional only",
-      "publication": "Verified prior repository 54 Unit10/3134 Grade XI; V440 proposes 71/3151; deployment separate.",
-      "latestVerifiedPR": 538,
-      "latestVerifiedMerge": "2036ff5744d2832d76e6dc695edc9d616bf94c30",
+      "publication": "Verified prior repository 71 Unit10/3151 Grade XI; V441 proposes 73/3153 central and 10 separate formative study questions; deployment separate.",
+      "latestVerifiedPR": 539,
+      "latestVerifiedMerge": "2e52c2ebdaae49b35008411d7cedda6cb3be29d1",
       "blockers": [
-        "V440 required CI, reviewed merge and deployment.",
-        "Topic10.5 formative source reconciliation; targeted coverage reviews; publisher rights and independent teacher approval; Unit9 closeout retained."
+        "V441 required CI, reviewed merge and deployment.",
+        "Targeted coverage and complete source-position audits; publisher rights and independent teacher approval; Unit9 closeout retained."
       ],
-      "nextTask": "After verified V440 merge, Topic10.5 formative source review and explicit release eligibility; preserve Phase A and Unit9 outstanding review."
+      "nextTask": "After verified V441 merge, targeted Unit10 coverage/source audit and Unit9 closeout; preserve Phase A. Do not mark comprehensive completion from first-pass imports."
     },
     {
       "unit": 11,
