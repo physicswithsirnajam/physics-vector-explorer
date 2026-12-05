@@ -117,6 +117,17 @@ async function proof(browser,url,name,options={}){
   await page.waitForFunction(()=>Boolean(document.querySelector('link[data-psn-science-print="notation"]')?.sheet&&document.querySelector('link[href*="print-watermark-v70.css"]')?.sheet));
   assert.equal(await page.locator('.psn-print-watermark').count(),1);
   assert.equal(await page.locator('.psn-print-watermark span').count(),8);
+  if(name==='unit10-ferrofluid-formative-390'){
+   const logo=page.locator('img[src$="physics-with-sir-najam-official-logo.png"]');
+   assert.equal(await logo.count(),1);
+   await page.waitForFunction(()=>document.querySelector('img[src$="physics-with-sir-najam-official-logo.png"]')?.naturalWidth>0);
+   assert.equal(await page.locator('article details').count(),10);
+   assert.equal(await page.locator('article details[open]').count(),0);
+   await page.locator('article details summary').first().click();
+   assert.equal(await page.locator('article details[open]').count(),1);
+   assert.match(await page.locator('article details[open] p').textContent(),/Magnetite|magnetite/);
+   assert.equal(await page.locator('form').count(),0);
+  }
   await page.evaluate(v=>{
    const d=document.createElement('p');d.id='v112-scientific-synthetic';
    d.textContent=v;d.style.cssText='font-size:18px;line-height:1.9;margin:18px;color:black!important;display:block!important';
@@ -156,6 +167,7 @@ async function browser(){
   audits.push(await proof(browser,base+'continuity-fluid-flow.html','continuity-standalone-simulation-390',{width:390}));
   audits.push(await proof(browser,base+'portal/unit-02-numericals.html','unit02-navigation-numericals-1280',{width:1280,minPages:2,requiredText:['Worked Numericals']}));
   audits.push(await proof(browser,base+'index.html','standalone-homepage-390',{width:390}));
+  audits.push(await proof(browser,base+'portal/unit-10-ferrofluid-v441.html','unit10-ferrofluid-formative-390',{width:390,requiredText:['Formative study only','Ferrofluid']}));
   // The original V90 source-image gallery must stay SCRIPT-FREE, yet still print with a brand stamp.
   const figure=await browser.newPage({viewport:{width:1100,height:840}});
   try{
