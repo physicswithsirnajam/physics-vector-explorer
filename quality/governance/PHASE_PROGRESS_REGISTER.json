@@ -1476,7 +1476,8 @@
           "sourcePositionAudit": "Guidebook pp383–385 / U10-GB-060–079 and related source comparison; full source option audit pending; all publisher items held.",
           "latestBatch": "question-bank/grade-11/unit-10-v439-12-original-provisional-ungraded.json",
           "latestBatchQc": "quality/master-progress/v439-u10-field-lines-direct-import.json",
-          "remainingCoverage": "Retained S1 and S3 intact; targeted independent variants for uniform field, fringing, nonintersection and other source-proximate gaps; no whole-topic completion claim."
+          "remainingCoverage": "V442 proposed audit maps all 12 current Topic10.3 originals to NBF pp190–191; explicit finite-plate fringing, uniform spacing, nonintersection reasoning, and actual diagram interpretation remain. Retain S1/S3 and source holds. No quota-driven additions.",
+          "cumulativeCoverageReview": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json"
         },
         {
           "topicId": "10.4",
@@ -1509,7 +1510,7 @@
           "title": "Ferrofluid",
           "existingOriginalCandidates": 18,
           "liveProvisional": 0,
-          "developmentStatus": "formative_notes_reconciled_separate_study_proposed_pending_ci_merge",
+          "developmentStatus": "formative_notes_reconciled_separate_study_verified_merged_deployment_unverified",
           "printedPageRange": [
             193,
             194
@@ -1524,17 +1525,22 @@
           "sourcePositionAudit": "GB109–112 compared; four adaptations held; full publisher option audit pending."
         }
       ],
-      "sourceVerification": "V440 verified merged; V441 NBF pp193–194 and guidebook pp393–394 reopened, Faraday pp390–393 compared; all five notes manifests reconciled, not whole-unit source audit.",
-      "academicQC": "V441 40 identities reconciled: 2 Faraday original revisions plus 10 separate formative originals, 20 retained originals and 8 adaptations held. V440 verified 181/181 PR workflows.",
+      "sourceVerification": "V441 verified merged; V442 visually reinspects NBF printed pp190–191 and 195–196, all eight textbook MCQ positions reviewed for topic crosslinks and source issues; actual guidebook scan not recovered this session, no new complete guidebook audit.",
+      "academicQC": "V441 merged, 100/100 retrieved PR workflows passed; V442 proposes coverage/source review only, no new original items or source keys.",
       "humanApproval": "0 independent approvals; provisional only",
-      "publication": "Verified prior repository 71 Unit10/3151 Grade XI; V441 proposes 73/3153 central and 10 separate formative study questions; deployment separate.",
-      "latestVerifiedPR": 539,
-      "latestVerifiedMerge": "2e52c2ebdaae49b35008411d7cedda6cb3be29d1",
+      "publication": "Verified main: 73 Unit10 / 3153 Grade XI central plus 10 separate formative study questions; public deployment not independently verified.",
+      "latestVerifiedPR": 540,
+      "latestVerifiedMerge": "51ecca29a13d4bc14edf816581b629763d2e28cf",
       "blockers": [
-        "V441 required CI, reviewed merge and deployment.",
-        "Targeted coverage and complete source-position audits; publisher rights and independent teacher approval; Unit9 closeout retained."
+        "V441 public deployment verification outstanding.",
+        "Complete guidebook position/option audit; targeted coverage gaps; publisher rights and independent teacher approval; Unit9 closeout retained."
       ],
-      "nextTask": "After verified V441 merge, targeted Unit10 coverage/source audit and Unit9 closeout; preserve Phase A. Do not mark comprehensive completion from first-pass imports."
+      "nextTask": "Reopen actual guidebook scan and independently develop eligible Topic10.3 diagram/equal-spacing/fringing/nonintersection gap items; continue Phase A Unit10 and outstanding Unit9 closeout.",
+      "textbookExerciseAudit": {
+        "record": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json",
+        "positionsReinspected": 8,
+        "status": "V442-proposed-review-no-key-release"
+      }
     },
     {
       "unit": 11,
