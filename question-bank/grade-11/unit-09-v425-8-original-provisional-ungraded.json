@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V425-8-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v425-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 8,
+  "standaloneQuestionCount": 8,
+  "scenarioGroupCount": 0,
+  "scenarioQuestionCount": 0,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "876daaad5e4429595f79b0ae523df3da02691f8294b792374cfa834b41b94b8a",
+  "keyDistribution": {
+    "A": 2,
+    "B": 2,
+    "C": 2,
+    "D": 2
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V425-173",
+      "sourceQuestionNumber": 173,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "At a fixed observation point, two collinear sinusoidal disturbances of the same frequency have amplitudes 9 mm and 4 mm and a constant phase difference of 180°. Which description of their resultant is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A 13 mm maximum from reinforcement"
+        },
+        {
+          "id": "B",
+          "text": "A 5 mm residual from incomplete cancellation"
+        },
+        {
+          "id": "C",
+          "text": "A zero amplitude because the phase difference is 180°"
+        },
+        {
+          "id": "D",
+          "text": "A 36 mm amplitude from multiplying the contributions"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Opposite-phase amplitudes subtract: |9−4|=5 mm, so cancellation is incomplete.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Adding magnitudes gives the in-phase maximum, not the opposite-phase result.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Opposite-phase amplitudes subtract: |9−4|=5 mm, so cancellation is incomplete.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Zero requires equal amplitudes as well as opposite phase.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Multiplying amplitudes has the wrong dimensions and does not implement superposition.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "unequal-amplitude destructive interference",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          163
+        ],
+        "nbfPdfPages": [
+          163
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Application-level supporting practice in topic D08; framework D08 lists Understanding, not certified individual alignment.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q08"
+    },
+    {
+      "id": "XI-U09-V425-174",
+      "sourceQuestionNumber": 174,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "Two coherent sources emit in phase, and their waves travel through the same uniform medium to a receiver. One route is longer by exactly two wavelengths. Why is the arriving phase relationship unchanged?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The wave on the longer route has stopped oscillating."
+        },
+        {
+          "id": "B",
+          "text": "The source frequencies are different."
+        },
+        {
+          "id": "C",
+          "text": "The extra travel corresponds to two complete phase cycles."
+        },
+        {
+          "id": "D",
+          "text": "The longer path always introduces a half-cycle shift."
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "A whole number of complete cycles restores the same relative phase.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "A longer path does not stop oscillation.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The sources remain coherent and have a common frequency.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "A whole number of complete cycles restores the same relative phase.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Two wavelengths correspond to two full cycles, not a half cycle.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "whole-wavelength path difference explanation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          163
+        ],
+        "nbfPdfPages": [
+          163
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q12"
+    },
+    {
+      "id": "XI-U09-V425-175",
+      "sourceQuestionNumber": 175,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "Two in-phase coherent sources send waves through a uniform medium. At a point, one path is 2½ wavelengths longer than the other. Which phase relation occurs at that point?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Opposite phase, because the extra half-cycle remains after two full cycles"
+        },
+        {
+          "id": "B",
+          "text": "In phase, because the path is longer than two wavelengths"
+        },
+        {
+          "id": "C",
+          "text": "Random relative phase, because the routes differ in length"
+        },
+        {
+          "id": "D",
+          "text": "Different arrival frequencies, because the phase shift is nonzero"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Two full cycles and a half cycle give an effective relative phase of 180°.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Two full cycles and a half cycle give an effective relative phase of 180°.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "The extra half wavelength prevents in-phase arrival.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "A fixed path difference does not make the phase relationship random.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A fixed path difference changes relative phase, not frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "odd half-wavelength path difference explanation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          163
+        ],
+        "nbfPdfPages": [
+          163
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q14"
+    },
+    {
+      "id": "XI-U09-V425-176",
+      "sourceQuestionNumber": 176,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "In the split-path sound apparatus, a sliding branch is adjusted between measurements while the source frequency and air conditions remain unchanged. Why can the receiver alternate between strong and weak sound?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The two branches generate new source frequencies."
+        },
+        {
+          "id": "B",
+          "text": "The sound speed in the longer branch must increase."
+        },
+        {
+          "id": "C",
+          "text": "The receiver repeatedly changes the source power."
+        },
+        {
+          "id": "D",
+          "text": "Changing one path length changes the relative arrival phase."
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "A changed path difference changes the arrival phase relation and the amount of reinforcement or cancellation.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The branches guide waves from one source rather than creating new frequencies.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Under unchanged air conditions, the sound speed does not depend on branch length.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The change is caused by the paths, not a required variation in source power.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "A changed path difference changes the arrival phase relation and the amount of reinforcement or cancellation.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "two-path apparatus control variable",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          164
+        ],
+        "nbfPdfPages": [
+          164
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q20"
+    },
+    {
+      "id": "XI-U09-V425-177",
+      "sourceQuestionNumber": 177,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "A split-path sound apparatus is adjusted to a nearly silent receiver position. One branch is then blocked without turning off the source, and sound is detected again. What does this observation support?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The sound source had stopped during the silent interval."
+        },
+        {
+          "id": "B",
+          "text": "Two arriving contributions had been opposing each other."
+        },
+        {
+          "id": "C",
+          "text": "The original waves had zero wavelength."
+        },
+        {
+          "id": "D",
+          "text": "The receiver was unable to detect any sound until the source frequency changed."
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Removing one contribution removes the cancellation, so the earlier weak signal is consistent with destructive interference.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Sound returns while the original source remains on.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Removing one contribution removes the cancellation, so the earlier weak signal is consistent with destructive interference.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "A propagating finite-frequency sound wave does not have zero wavelength in this apparatus.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "No source frequency change is needed to explain the return of sound.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "blocking-path diagnostic for destructive interference",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          164
+        ],
+        "nbfPdfPages": [
+          164
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q21"
+    },
+    {
+      "id": "XI-U09-V425-178",
+      "sourceQuestionNumber": 178,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "At the same point, two coherent sound waves simultaneously produce pressure increases above the ambient pressure. Which description is consistent with their instantaneous superposition?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The two compressions reinforce to give a larger positive pressure variation."
+        },
+        {
+          "id": "B",
+          "text": "The two compressions always cancel because sound is longitudinal."
+        },
+        {
+          "id": "C",
+          "text": "The pressure increase becomes a rarefaction without a change in either contribution."
+        },
+        {
+          "id": "D",
+          "text": "The frequency doubles whenever compressions coincide."
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Positive pressure deviations add, just as same-sign transverse displacements add.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Positive pressure deviations add, just as same-sign transverse displacements add.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "Same-sign pressure deviations reinforce rather than cancel.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The sum of two positive deviations cannot become negative.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Superposition at a point does not double the common source frequency.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "longitudinal constructive interference pressure interpretation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          162
+        ],
+        "nbfPdfPages": [
+          162
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-08",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-08"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q22"
+    },
+    {
+      "id": "XI-U09-V425-179",
+      "sourceQuestionNumber": 179,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "An active noise-cancelling earcup has a microphone, signal processor and small loudspeaker. Which task is performed by the microphone?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Generate the opposite-pressure waveform directly at the eardrum."
+        },
+        {
+          "id": "B",
+          "text": "Change the speed of sound inside the earcup."
+        },
+        {
+          "id": "C",
+          "text": "Detect the unwanted sound so its waveform can be processed."
+        },
+        {
+          "id": "D",
+          "text": "Prevent the environmental source from producing sound."
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Detection provides the signal needed to generate suitably timed anti-noise.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "The loudspeaker, driven by processed signals, produces the cancellation sound.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The microphone senses pressure variations; it does not control sound speed.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Detection provides the signal needed to generate suitably timed anti-noise.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Active cancellation acts locally and does not stop the external source.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "microphone sensing role in active cancellation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          164
+        ],
+        "nbfPdfPages": [
+          164
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-09",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-09"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q26"
+    },
+    {
+      "id": "XI-U09-V425-180",
+      "sourceQuestionNumber": 180,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.4",
+      "stem": "A headphone system produces anti-noise at the same frequency as a steady hum, but its amplitude and arrival phase are not matched accurately at the ear. What should the learner expect?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Perfect cancellation because the frequencies match."
+        },
+        {
+          "id": "B",
+          "text": "No interference can occur between two sounds."
+        },
+        {
+          "id": "C",
+          "text": "The hum source must stop vibrating."
+        },
+        {
+          "id": "D",
+          "text": "A residual sound can remain because the pressure variations do not exactly oppose."
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "An amplitude or phase mismatch leaves a nonzero resultant pressure variation.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Frequency matching alone does not ensure equal and opposite pressure variations.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Sound waves can superpose even when the matching is imperfect.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The external source continues producing sound.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "An amplitude or phase mismatch leaves a nonzero resultant pressure variation.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "residual sound from imperfect cancellation",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          164
+        ],
+        "nbfPdfPages": [
+          164
+        ],
+        "guidebookPrintedPages": [
+          326,
+          327,
+          328,
+          329
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-09",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Understanding"
+        ],
+        "scopeNote": "Topic-level provisional Understanding; textbook ideal interference assumptions stated or implicit in specified experiment; no publisher wording copied.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          9,
+          10
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-09"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Understanding",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V425",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not a new physics concept or certification.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q27"
+    }
+  ]
+}
