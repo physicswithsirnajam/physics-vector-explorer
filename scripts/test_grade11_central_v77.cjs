@@ -137,7 +137,7 @@ async function browserCheck(){
   await page.locator('#slo').fill('');
   await page.locator('#allUnits').click();
   await page.waitForFunction(n=>document.getElementById('availabilityCount').textContent.includes(n+' eligible MCQ'),require('./lib/grade11-live-inventory.cjs').total);
-  assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
+  assert.equal(await page.locator('input[name="unit"]:checked').count(),10);
   await page.locator('#quantity').selectOption('30');
   assert.equal(await page.locator('#quickStartLink').isVisible(),true,'six-unit 30-MCQ plan not feasible');
   await page.locator('#arrangement').selectOption('scenario');
@@ -149,7 +149,7 @@ async function browserCheck(){
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('#submit').click();
   await page.waitForFunction(()=>!document.getElementById('result').classList.contains('hidden'));
-  assert.equal(await page.locator('#unitStats .slo-chip').count(),9,'Mixed nine-unit provisional practice must include each selected Unit1–9');
+  assert.equal(await page.locator('#unitStats .slo-chip').count(),10,'Mixed ten-unit provisional practice must include each selected Unit1–10');
   await page.goto(base+'build-your-physics-test.html?unit=6',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});
   const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));

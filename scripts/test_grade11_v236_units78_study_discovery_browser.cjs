@@ -28,7 +28,7 @@ function staticReview(){
  assert.match(nav,/Unit 7 · Study lessons \(unscored\)/);
  assert.match(nav,/Unit 8 · 10 study lessons \(unscored\)/);
  assert.ok(nav.includes("group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');"),'Original unit-group data attribute must be preserved');
- assert.match(nav,/Remaining Unit 10 · Planned learning/); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
+ assert.match(nav,/Future units · 11–14/); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI Units 1–8/);
  assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
@@ -36,9 +36,9 @@ function staticReview(){
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);
- assert.match(builder,/liveBanks=Object\.fromEntries\(\[1,2,3,4,5,6,7,8,9\]/);
- assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=9\)/);
- assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>9/);
+ assert.match(builder,/liveBanks=Object\.fromEntries\(\[1,2,3,4,5,6,7,8,9,10\]/);
+ assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=10\)/);
+ assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>10/);
  assert.ok(!/loadBank\((7|8),/.test(builder));
  for(const anchor of ['unit7-unscored-study-preview','unit8-unscored-study-preview']){
   assert.ok(builder.includes('#'+anchor));
