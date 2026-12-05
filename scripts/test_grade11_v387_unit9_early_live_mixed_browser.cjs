@@ -121,11 +121,11 @@ async function smokeOne(browser,base,units,arrangement,count,width=390){
     }
     await setCount(page,20);
     await page.locator('#allUnits').click();
-    assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
+    assert.equal(await page.locator('input[name="unit"]:checked').count(),10);
     await setCount(page,4);
-    assert.equal(await page.locator('#quickStartLink').isVisible(),false,'4 questions cannot cover 9 selected units');
+    assert.equal(await page.locator('#quickStartLink').isVisible(),false,'4 questions cannot cover 10 selected units');
     await setCount(page,10);
-    assert.equal(await page.locator('#quickStartLink').isVisible(),true,'10 questions can cover 9 units');
+    assert.equal(await page.locator('#quickStartLink').isVisible(),true,'10 questions can cover 10 units');
     await page.goto(base+'build-your-physics-test.html?units=6,8,9',{waitUntil:'domcontentloaded'});
     await waitLive(page);
     assert.deepEqual(await page.locator('input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value))),[6,8,9]);
@@ -159,6 +159,6 @@ async function smokeOne(browser,base,units,arrangement,count,width=390){
    assert.match(await page.locator('h1').innerText(),/Waves/);
    assert.ok((await page.locator('body').innerText()).includes(liveCount+' original provisional'));
   }finally{await page.close()}
-  console.log('V387 BROWSER PASS: mobile+desktop Unit9 manifest-derived availability and honest capacity, all nine-unit selection, Unit6/8/9 mixed 20, two scenario/solo tests, no grade uploads, Exam Quick Access and Waves learning desk. '+JSON.stringify(outcomes));
+  console.log('V387 BROWSER PASS: mobile+desktop Unit9 manifest-derived availability and honest capacity, all ten-unit selection, Unit6/8/9 mixed 20, two scenario/solo tests, no grade uploads, Exam Quick Access and Waves learning desk. '+JSON.stringify(outcomes));
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -22,7 +22,7 @@ try{
   try{
    await page.goto(origin+'portal/exam-quick-access.html?unit=8',{waitUntil:'domcontentloaded'});
    await page.locator('#unit-filter').waitFor();
-   assert.deepEqual(await page.locator('#unit-filter option').evaluateAll(a=>a.map(o=>o.value)),['all','1','2','3','4','5','6','7','8','9']);
+   assert.deepEqual(await page.locator('#unit-filter option').evaluateAll(a=>a.map(o=>o.value)),['all','1','2','3','4','5','6','7','8','9','10']);
    assert.equal(await page.locator('#unit-filter').inputValue(),'8');
    assert.equal(await page.locator('.unit:not([hidden])').count(),1);
    assert.equal(await page.locator('.unit[data-unit="8"] a[href*="build-your-physics-test.html?unit=8"]').count(),1);
@@ -39,7 +39,7 @@ try{
    assert.equal(await unit8.isEnabled(),true);
    assert.equal(await unit8.isChecked(),true);
    await page.locator('#allUnits').click();
-   assert.equal(await page.locator('input[name="unit"]:checked').count(),9);
+   assert.equal(await page.locator('input[name="unit"]:checked').count(),10);
    await page.locator('#clearUnits').click();
    assert.equal(await page.locator('input[name="unit"]:checked').count(),0);
    await page.goto(origin+'student-guide.html',{waitUntil:'domcontentloaded'});
@@ -55,6 +55,6 @@ try{
    assert.ok(gap<=4,'Horizontal overflow '+width);
   }finally{await page.close();}
  }
- console.log('V327 PASS: Unit7/8 Exam Quick Access selector and per-unit resources, actual Unit8 Build Your Test, all 9 selection, and sidebar links in desktop/mobile.');
+ console.log('V327 PASS: Unit7/8 Exam Quick Access selector and per-unit resources, actual Unit8 Build Your Test, all 10 selection, and sidebar links in desktop/mobile.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1});
