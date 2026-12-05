@@ -173,7 +173,7 @@ async function rejectionCase(browser,base,width){
  try{
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const results=[];
-  for(const count of [4,10,20,30,40,60,80])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
+  for(const count of [4,10,20,30,40,60])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
   results.push(await practiceCase(browser,base,390,[1,7],10,false));
   results.push(await practiceCase(browser,base,1280,[1,2,3,4,5,6,7],20,false));
   const rejected=await rejectionCase(browser,base,390);

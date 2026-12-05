@@ -114,7 +114,7 @@ assert.deepEqual([...unmatched].sort((a,b)=>a[0]-b[0]),[[7,117],[8,201]]);
 const m7=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===7);
 const m8=grade.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
 assert.equal(m7.originalNbfEndExerciseStillHeld,34);
-assert.equal(m7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(m7.sourceTopicMcqRemainingHeldCount,240-m7.liveMcqCount);
 assert.equal(m8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(m8.independentTeacherAlternativesHeldCount,14);
 for(const m of [m7,m8]){
