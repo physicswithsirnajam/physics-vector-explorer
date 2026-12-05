@@ -1402,15 +1402,15 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 54,
-        "originalDevelopedKnown": 108,
-        "originalHeldKnown": 54,
-        "straightKnown": 72,
-        "scenarioQuestionsKnown": 36,
-        "scenarioGroupsKnown": 9,
+        "liveProvisional": 71,
+        "originalDevelopedKnown": 148,
+        "originalHeldKnown": 77,
+        "straightKnown": 100,
+        "scenarioQuestionsKnown": 48,
+        "scenarioGroupsKnown": 12,
         "textbookMcqPositionsKnown": 8,
         "guidebookMcqPositionsKnown": 120,
-        "originalIntegratedKnown": 54,
+        "originalIntegratedKnown": 71,
         "originalHumanApprovedKnown": 0
       },
       "topics": [
@@ -1461,7 +1461,7 @@
           "title": "Electric Field Lines",
           "existingOriginalCandidates": 36,
           "liveProvisional": 12,
-          "developmentStatus": "original_notes_import_proposed_pending_ci_merge",
+          "developmentStatus": "original_notes_import_verified_merged_coverage_followup_pending",
           "printedPageRange": [
             190,
             191
@@ -1480,9 +1480,25 @@
         {
           "topicId": "10.4",
           "title": "Potential Gradient, Charged Particle Motion and Faraday Cage",
-          "existingOriginalCandidates": null,
-          "liveProvisional": 0,
-          "developmentStatus": "notes_manifest_recovered_pending_reconciliation"
+          "existingOriginalCandidates": 36,
+          "liveProvisional": 17,
+          "developmentStatus": "original_notes_import_and_faraday_gap_supplement_proposed_pending_ci_merge",
+          "printedPageRange": [
+            191,
+            194
+          ],
+          "planningBenchmarkOnly": true,
+          "targetOriginal": null,
+          "newGapOriginals": 4,
+          "retainedOriginals": 23,
+          "standaloneCandidates": 28,
+          "scenarioQuestions": 12,
+          "scenarioGroupsKnown": 3,
+          "sourcePositionAudit": "Guidebook pp386–392 / U10-GB-080–108 compared; full source option audit pending; all publisher items held.",
+          "latestBatch": "question-bank/grade-11/unit-10-v440-13-original-provisional-ungraded.json",
+          "additionalBatch": "question-bank/grade-11/unit-10-v440-4-faraday-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v440-u10-potential-gradient-direct-import.json",
+          "remainingCoverage": "Topic10.4 retained S1/S2 and source-proximate demands require targeted follow-up; Faraday initial coverage only. Topic10.5 formative; preserve separately."
         },
         {
           "topicId": "10.5",
@@ -1492,17 +1508,17 @@
           "developmentStatus": "formative_source_review_pending"
         }
       ],
-      "sourceVerification": "V438 verified merged; V439 reopens NBF pp190–191 and guidebook pp383–385; Topic10.3 notes manifest reconciled. No whole-unit audit claim.",
-      "academicQC": "V439 proposes 12 additional originals, 48 option rationales and one complete scenario; 24 originals retained and 8 adaptations held. V438 verified 179/179 PR workflows.",
+      "sourceVerification": "V439 verified merged; V440 NBF pp191–194 and guidebook pp386–392 comparison; Topic10.4 notes reconciled; four Faraday gap originals separately identified. No whole-unit audit claim.",
+      "academicQC": "V440 proposes 13 notes originals plus four new E06 originals; 68 option rationales and one complete scenario. 23 notes originals retained and 8 adaptations held. V439 verified 180/180 PR workflows.",
       "humanApproval": "0 independent approvals; provisional only",
-      "publication": "Verified prior repository 42 Unit10/3122 Grade XI; V439 proposes 54/3134; deployment separate.",
-      "latestVerifiedPR": 537,
-      "latestVerifiedMerge": "32268cc07589b664ada80f00273aa3a88b97b4be",
+      "publication": "Verified prior repository 54 Unit10/3134 Grade XI; V440 proposes 71/3151; deployment separate.",
+      "latestVerifiedPR": 538,
+      "latestVerifiedMerge": "2036ff5744d2832d76e6dc695edc9d616bf94c30",
       "blockers": [
-        "V439 required CI, reviewed merge and deployment.",
-        "Remaining 10.4–10.5 source reconciliation, formative boundaries, publisher rights and independent teacher approval; Unit9 closeout retained."
+        "V440 required CI, reviewed merge and deployment.",
+        "Topic10.5 formative source reconciliation; targeted coverage reviews; publisher rights and independent teacher approval; Unit9 closeout retained."
       ],
-      "nextTask": "After verified V439 merge, direct-import Topic10.4; preserve Phase A and Unit9 outstanding review."
+      "nextTask": "After verified V440 merge, Topic10.5 formative source review and explicit release eligibility; preserve Phase A and Unit9 outstanding review."
     },
     {
       "unit": 11,
