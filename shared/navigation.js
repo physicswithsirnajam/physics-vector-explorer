@@ -151,7 +151,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 54 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 84 owner-authorized, ungraded MCQs (including 4 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -656,7 +656,7 @@
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 54 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
+      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 84 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
