@@ -3,13 +3,13 @@
   "registerId": "GRADE11-ACADEMIC-PHASE-PROGRESS",
   "asOf": "2026-12-04",
   "baseline": {
-    "lastVerifiedMergedVersion": "V423",
-    "lastVerifiedPR": 522,
-    "mainCommit": "806eefecb65cb300e32bdd6917563212c1e7e4a8",
-    "liveBrowserPractice": 2921,
+    "lastVerifiedMergedVersion": "V424",
+    "lastVerifiedPR": 523,
+    "mainCommit": "240617883bd2f89e6b47516905e0a57edbd8c159",
+    "liveBrowserPractice": 2925,
     "unitCount": 14,
     "liveUnitCount": 9,
-    "evidence": "V423 verified merged, 100 returned PR workflows passed including Merge Safety Gate/V423/V410/V396; initial post-merge workflows queued; public deployment separate."
+    "evidence": "V424 verified merged; 100 returned PR workflows passed including safety and V424 closeout; V423 100 returned main workflows passed; V424 post-merge queued/running at initial capture; deployment separate."
   },
   "activeGrade": 11,
   "activePhase": "A",
@@ -886,20 +886,20 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 156,
-        "originalDevelopedKnown": 172,
+        "liveProvisional": 164,
+        "originalDevelopedKnown": 180,
         "originalHeldKnown": 16,
-        "straightKnown": 120,
+        "straightKnown": 128,
         "scenarioQuestionsKnown": 52,
         "scenarioGroupsKnown": 13,
         "textbookMcqPositionsKnown": 11,
         "guidebookMcqPositionsKnown": 202,
-        "originalIntegratedKnown": 156,
+        "originalIntegratedKnown": 164,
         "originalHumanApprovedKnown": 0,
         "originalConditionalReleaseReady": 0,
         "originalDeployedWorkflowKnown": 132,
         "originalDeployedStudentVerified": 96,
-        "originalProvisionalAuthorizedKnown": 156
+        "originalProvisionalAuthorizedKnown": 164
       },
       "topics": [
         {
@@ -1011,7 +1011,7 @@
           "remainingAfterVerifiedCredit": null,
           "minimumGapIfAllExistingCredited": 0,
           "sourcePositionAudit": "11 guidebook positions individually reviewed, two NBF exercise crosslinks separately recorded, no direct D07/D14 end exercise MCQs; publisher holds preserved.",
-          "developmentStatus": "original_bank_coverage_complete_proposed_pending_validation_merge",
+          "developmentStatus": "original_bank_coverage_complete_verified_merge",
           "scenarioGroupsKnown": 2,
           "distinctAssessmentDemandCount": 20,
           "relatedPracticeVariationCount": 6,
@@ -1038,7 +1038,7 @@
             "status": "v423-verified-merged-four-notes-originals; other dispositions preserved"
           },
           "originalBankCompletionEvidence": "quality/master-progress/v424-u9-superposition-original-bank-closeout.json",
-          "completionScope": "Original MCQ development and QC only; verified merge required. Publisher rights, human approval, print files and deployment separate.",
+          "completionScope": "Original MCQ development and QC only; merged V424. Publisher rights, human approval, print files and deployment separate.",
           "revisedTarget": {
             "benchmark": 80,
             "previousTargetOriginal": 80,
@@ -1049,9 +1049,11 @@
             "remainingOriginalPlanningGap": 0,
             "reason": "All substantive local-sum, inverse, vector, graph, coherent-source and misconception families covered. Detailed effects are scoped to subsequent topics. More near-identical arithmetic is not warranted; reopen if meaningful evidence arises.",
             "evidence": "quality/master-progress/v424-u9-superposition-original-bank-closeout.json",
-            "decisionStatus": "owner-policy-authorized-AI-recommended-closeout-proposed",
+            "decisionStatus": "owner-policy-authorized-AI-recommended-closeout-verified-merge",
             "recordedDate": "2026-12-05"
-          }
+          },
+          "verifiedCloseoutPR": 523,
+          "verifiedCloseoutMerge": "240617883bd2f89e6b47516905e0a57edbd8c159"
         },
         {
           "topicId": "9.4",
@@ -1061,16 +1063,37 @@
             164
           ],
           "targetOriginal": 80,
-          "existingOriginalCandidates": 2,
-          "liveProvisional": 2,
+          "existingOriginalCandidates": 10,
+          "liveProvisional": 10,
           "heldSelected": 0,
-          "standaloneCandidates": 2,
+          "standaloneCandidates": 10,
           "scenarioQuestions": 0,
-          "qualifiedCreditCount": null,
-          "remainingAfterVerifiedCredit": null,
-          "minimumGapIfAllExistingCredited": 78,
-          "sourcePositionAudit": "reconcile_topic_level",
-          "developmentStatus": "incomplete"
+          "qualifiedCreditCount": 10,
+          "remainingAfterVerifiedCredit": 70,
+          "minimumGapIfAllExistingCredited": 70,
+          "sourcePositionAudit": "20 individual guidebook positions reviewed, including 12 standalone and two four-item scenarios; one resonance crosslink outside direct Topic9.4 scope. Prior NBF end-exercise audit preserved; direct crosslinks not reinspected in V425.",
+          "developmentStatus": "in_progress",
+          "scenarioGroupsKnown": 0,
+          "distinctAssessmentDemandCount": 10,
+          "relatedPracticeVariationCount": 0,
+          "planningBenchmarkOnly": true,
+          "latestBatch": "question-bank/grade-11/unit-09-v425-8-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v425-u9-interference-source-audit-first8.json",
+          "evidence": "quality/master-progress/v425-u9-interference-source-audit-first8.json",
+          "notesReconciliation": {
+            "record": "quality/master-progress/v425-u9-interference-source-audit-first8.json",
+            "sourceCount": 48,
+            "originalLabelled": 40,
+            "guidebookAdaptedHeld": 8,
+            "dispositionCounts": {
+              "retained_for_next_qc_or_source_overlap": 15,
+              "related_existing_portal_overlap": 5,
+              "proposed_provisional_v425": 8,
+              "retained_complete_scenario_pending_qc": 12,
+              "publisher_adaptation_hold": 8
+            },
+            "status": "v425-proposed-first-eight-notes-originals"
+          }
         },
         {
           "topicId": "9.5",
@@ -1188,23 +1211,23 @@
         }
       ],
       "sourceVerification": "V423 exact guidebook original SHA matched, printed pp324–325; alternate NBF printed pp161–162 visually inspected; prior official framework verified.",
-      "academicQC": "V423 verified merged; V424 proposes four further originals and source-based Topic 9.3 original-bank closeout, 26 originals, 20 distinct demands and 6 related variants. Phase A remains in progress.",
+      "academicQC": "V424 original-bank closeout verified; V425 Topic9.4 actual source audit and 8 independently worded notes originals proposed; 10 cumulative original candidates. Phase A remains active.",
       "humanApproval": "0 independent approvals; 16 V393 holds preserved",
-      "publication": "V424 proposed 156 Unit9 / 2925 Grade XI; prior 152/2921 repository integrated, deployment separate.",
-      "latestVerifiedPR": 522,
-      "latestVerifiedMerge": "806eefecb65cb300e32bdd6917563212c1e7e4a8",
+      "publication": "V425 proposed 164 Unit9 / 2933 Grade XI; prior 156/2925 repository integrated, deployment separate.",
+      "latestVerifiedPR": 523,
+      "latestVerifiedMerge": "240617883bd2f89e6b47516905e0a57edbd8c159",
       "blockers": [
         "16 specific V393 teacher holds and publisher rights remain.",
-        "V424 CI, owner merge and public deployment verification pending; topic closeout not verified until merge."
+        "V425 CI, owner merge and public deployment pending; 9.4 remains incomplete."
       ],
-      "nextTask": "After V424 verified merge, begin Topic 9.4 Interference source-page audit and existing-original reconciliation; continue Phase A.",
+      "nextTask": "Reconcile remaining 20 standalone and 12 grouped notes originals, verify prior textbook exercise crosslinks, retain complete scenarios, fill meaningful interference coverage gaps; no fixed quota.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
         "specificTeacherHold": 16,
-        "currentAuthorizedNew": 4,
-        "projectedUnit9": 156,
-        "projectedGrade11": 2925,
+        "currentAuthorizedNew": 8,
+        "projectedUnit9": 164,
+        "projectedGrade11": 2933,
         "authorizationRecorded": true,
         "deployedWorkflowRun": 47059060235,
         "deployedStudentVerified": true,
@@ -1212,14 +1235,14 @@
         "preparedCount": 60,
         "authorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
-        "proposedRuntime": 156,
+        "proposedRuntime": 164,
         "latestVerifiedPagesWorkflow": 47253979911,
-        "integratedCount": 152,
+        "integratedCount": 156,
         "verifiedMainReleaseRun": 47143368729,
         "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
         "priorPublicEvidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
-        "latestSelectedFingerprint": "e974d160e6fe9a8f70a3fa3b586d04c728f0c5658ce9f8ad05329e27d5adf62f",
-        "latestReleaseQc": "quality/master-progress/v424-u9-superposition-original-bank-closeout.json",
+        "latestSelectedFingerprint": "876daaad5e4429595f79b0ae523df3da02691f8294b792374cfa834b41b94b8a",
+        "latestReleaseQc": "quality/master-progress/v425-u9-interference-source-audit-first8.json",
         "publicStudentVerifiedCount": 96,
         "publicVerificationForCurrent96": true,
         "latestVerifiedMainReleaseRun": 47260349710
@@ -1400,8 +1423,8 @@
     "laterPhasePreservation": "quality/governance/UNIT9_SRQ_NUMERICAL_AUDIT_V395.md",
     "textbookMcqPositionsAudited": 11,
     "guidebookMcqPositionsIndexed": 202,
-    "guidebookMcqIndividualAuditCount": 63,
-    "originalCandidateCount": 172,
+    "guidebookMcqIndividualAuditCount": 83,
+    "originalCandidateCount": 180,
     "originalTargetIndicative": 800,
     "minimumAdditionalIfAll40Credited": 760,
     "qualifiedHumanApprovalsForSelected16": 0,
@@ -1416,15 +1439,15 @@
       "quality/master-progress/v398-u9-topic-9-1-second20-original-mcqs-held.json",
       "quality/master-progress/v399-u9-topic-9-1-third16-original-mcqs-held.json"
     ],
-    "latestTopicBatchQc": "quality/master-progress/v424-u9-superposition-original-bank-closeout.json",
+    "latestTopicBatchQc": "quality/master-progress/v425-u9-interference-source-audit-first8.json",
     "releaseReconciliation": "quality/master-progress/v400-u9-original-release-reconciliation.json",
     "conditionalProvisionalReady": 0,
     "specificTeacherHold": 16,
-    "integratedOriginalCount": 156,
+    "integratedOriginalCount": 164,
     "independentlyApprovedOriginalCount": 0,
     "latestVerifiedPagesWorkflow": 47253979911,
     "independentlyVerifiedDeployedStudentCount": 96,
-    "projectedReleaseCount": 156,
+    "projectedReleaseCount": 164,
     "releaseAuthorization": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
     "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
     "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
@@ -1445,7 +1468,9 @@
     "topic93SourceAudit": "quality/master-progress/v423-u9-superposition-source-reconciliation-release.json",
     "ciReliabilityEvidence": "quality/master-progress/v411-ci-browser-install-reliability.json",
     "topic93Closeout": "quality/master-progress/v424-u9-superposition-original-bank-closeout.json",
-    "topic93RevisedPlanningTarget": 26
+    "topic93RevisedPlanningTarget": 26,
+    "topic93VerifiedCloseoutPR": 523,
+    "topic94SourceAudit": "quality/master-progress/v425-u9-interference-source-audit-first8.json"
   },
   "security": {
     "automaticHumanApproval": false,

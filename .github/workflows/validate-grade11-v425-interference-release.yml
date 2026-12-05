@@ -1,0 +1,30 @@
+name: V425 Unit 9 Interference Source Audit and First Original Release
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-09-v425-*"
+      - "quality/master-progress/v425-u9-*"
+      - "scripts/test_grade11_v425_interference_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v425-interference-release.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-09-v425-*"
+      - "quality/master-progress/v425-u9-*"
+      - "scripts/test_grade11_v425_interference_release.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v425-interference-release.yml"
+permissions:
+  contents: read
+jobs:
+  source-and-selected-bank:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v425_interference_release.cjs
+      - run: node scripts/test_grade11_v424_superposition_closeout.cjs
+      - run: node scripts/test_grade11_v423_superposition_release.cjs
