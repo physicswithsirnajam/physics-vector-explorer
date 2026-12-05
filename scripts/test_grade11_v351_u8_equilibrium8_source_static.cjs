@@ -44,7 +44,7 @@ for(const p of portalFiles){
 assert.equal(publicIds.size,60,'Current Unit8 independent provisional practice bank is 60');
 const u7published=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const u8published=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(u7published.liveMcqCount,54);
+assert.equal(u7published.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(u7published.scenarioGroupCount,0);
 assert.equal(u8published.liveMcqCount,u8Live.count);
 assert.equal(u8published.scenarioGroupCount,u8Live.groups);
@@ -58,7 +58,7 @@ for(const u of [u7published,u8published]){
 assert.equal(u8published.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(u8published.independentTeacherAlternativesHeldCount,14);
 assert.equal(u7published.originalNbfEndExerciseStillHeld,34);
-assert.equal(u7published.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(u7published.sourceTopicMcqRemainingHeldCount,require('./lib/unit7-live-inventory.cjs').held);
 function parse(line){
  const v=[];let field='',quoted=false;
  for(let i=0;i<line.length;i++){
