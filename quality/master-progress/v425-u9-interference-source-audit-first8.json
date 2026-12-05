@@ -1,0 +1,776 @@
+{
+  "version": "V425",
+  "baseCommit": "240617883bd2f89e6b47516905e0a57edbd8c159",
+  "verifiedPriorPR": 523,
+  "priorPrWorkflowsReturned": 100,
+  "priorV423MainWorkflowsReturned": 100,
+  "priorMainWorkflowsAtInitialCapture": {
+    "queued": 99,
+    "in_progress": 1
+  },
+  "sourceReinspection": {
+    "nbfAlternate": {
+      "file": "11 Physics Book(9).pdf",
+      "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "printedPages": [
+        162,
+        163,
+        164
+      ],
+      "pdfPages": [
+        162,
+        163,
+        164
+      ],
+      "originalScan": false
+    },
+    "guidebook": {
+      "file": "unit 9 (Guide Book) 11 physics(2).pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "printedPages": [
+        326,
+        327,
+        328,
+        329
+      ],
+      "pdfPages": [
+        9,
+        10
+      ]
+    },
+    "framework": {
+      "printedPage": 9,
+      "pdfPage": 15,
+      "official": {
+        "D08": "Summative Understanding",
+        "D09": "Summative Understanding"
+      }
+    },
+    "scopeCautions": [
+      "Stable interference requires coherent contributions; instantaneous overlap is broader.",
+      "Textbook same-direction wording is not a universal requirement; crossing waves can interfere.",
+      "Path-difference formulas assume initially in-phase coherent sources and same propagation medium; equal received amplitudes required for perfect cancellation.",
+      "Sound experiment and active headphones reduce local pressure variations, not annihilate sources."
+    ]
+  },
+  "publisherAudit": {
+    "index": "quality/master-progress/v384-u9-guidebook-pdf7-14-83-source-slots.json",
+    "rows": [
+      {
+        "id": "XI-GB-U09-P327-INTF-12-Q01",
+        "printedPage": 327,
+        "pdfPage": 9,
+        "scope": "D08",
+        "review": "Whole wavelength condition assumes initial in-phase coherence; other listed expressions do not universally ensure reinforcement.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P327-INTF-12-Q02",
+        "printedPage": 327,
+        "pdfPage": 9,
+        "scope": "D08",
+        "review": "Odd half-wavelength condition; (n+1)λ/2 includes both integer and half-integer cases, not a universal destructive condition.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P327-INTF-12-Q03",
+        "printedPage": 327,
+        "pdfPage": 9,
+        "scope": "D14 crosslink",
+        "review": "Phase coherence gives stable interference, not a necessary condition for instantaneous superposition; same speed alone insufficient.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q04",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "out-of-topic",
+        "review": "Resonant driving of glass is resonance, not a direct interference assessment; preserve without credit.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q05",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Half-wavelength path difference implies opposite arrival phase only for initially in-phase sources; do not imply total cancellation with unequal amplitudes.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q06",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Resultant amplitude changes; same-frequency superposition does not change frequency, period or wavelength in the same medium.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q07",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08 support",
+        "review": "Greater amplitude generally means greater intensity for comparable sound conditions; loudness also depends on frequency and hearing.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q08",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Identical co-propagating coherent waves can interfere; other listed effects not generally implied.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q09",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Equal amplitude and opposite phase give ideal complete destructive interference.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q10",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D09",
+        "review": "Active system emits anti-noise with appropriate opposite phase at the listener; passive isolation is distinct.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q11",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Same-phase crest/crest overlap reinforces; crest/trough corresponds to opposing contributions.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-INTF-12-Q12",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D09",
+        "review": "Superposition is the working principle; Doppler, polarization and Malus law are unrelated.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-S07-04-Q01",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Initially in-phase sources: constructive at zero or integer wavelengths; other fractional choices not general.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-S07-04-Q02",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08 support",
+        "review": "Smallest nonzero constructive difference equals one wavelength; distinguish zero and half-wavelength.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-S07-04-Q03",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08",
+        "review": "Odd half-integer wavelength condition; alternatives not general.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P328-S07-04-Q04",
+        "printedPage": 328,
+        "pdfPage": 10,
+        "scope": "D08 support",
+        "review": "First ideal minimum at half wavelength; equal received amplitudes needed for silence.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P329-S08-04-Q01",
+        "printedPage": 329,
+        "pdfPage": 10,
+        "scope": "D09",
+        "review": "Destructive interference underlies active cancellation; other phenomena unrelated.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P329-S08-04-Q02",
+        "printedPage": 329,
+        "pdfPage": 10,
+        "scope": "D09",
+        "review": "Equal amplitude and opposite phase at ear for ideal cancellation; equal phase reinforces.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P329-S08-04-Q03",
+        "printedPage": 329,
+        "pdfPage": 10,
+        "scope": "D09 support",
+        "review": "Same-phase counterfactual sums to twice one amplitude; not cancellation. Pressure/displacement units depend on stated quantity.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P329-S08-04-Q04",
+        "printedPage": 329,
+        "pdfPage": 10,
+        "scope": "D09 enrichment",
+        "review": "Longer wavelength can ease phase matching over spatial/timing errors; not absolute claim all low frequencies cancel or high frequencies cannot cancel.",
+        "optionsInspected": 4,
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      }
+    ],
+    "priorIndividuallyAudited": 63,
+    "newIndividuallyAudited": 20,
+    "cumulativeIndividuallyAudited": 83,
+    "textbookExerciseAudit": "Prior V394 audit preserved; direct textbook item crosslinks not re-inspected in V425."
+  },
+  "sourceNotesManifest": "Grade11_Unit9_Topic9.4_PartA_48MCQs_Solved_Portal_Manifest.json",
+  "sourceNotesRead": "Complete 48-item Library manifest inspected; raw source bytes not fingerprinted.",
+  "notesDispositionCounts": {
+    "retained_for_next_qc_or_source_overlap": 15,
+    "related_existing_portal_overlap": 5,
+    "proposed_provisional_v425": 8,
+    "retained_complete_scenario_pending_qc": 12,
+    "publisher_adaptation_hold": 8
+  },
+  "notesDispositions": [
+    {
+      "id": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Clarify stable coherent interference versus general overlap.",
+      "released": false
+    },
+    {
+      "id": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-173",
+      "released": false
+    },
+    {
+      "id": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-174",
+      "released": false
+    },
+    {
+      "id": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-175",
+      "released": false
+    },
+    {
+      "id": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Standalone refers to previous question; make self-contained before selection.",
+      "released": false
+    },
+    {
+      "id": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-176",
+      "released": false
+    },
+    {
+      "id": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-177",
+      "released": false
+    },
+    {
+      "id": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-178",
+      "released": false
+    },
+    {
+      "id": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q25",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q26",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-179",
+      "released": false
+    },
+    {
+      "id": "Q27",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed.",
+      "selectedRuntimeId": "XI-U09-V425-180",
+      "released": false
+    },
+    {
+      "id": "Q28",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_for_next_qc_or_source_overlap",
+      "reason": "Retain original identity; assess meaningful demand, source proximity and official versus proposed cognition in next QC.",
+      "released": false
+    },
+    {
+      "id": "Q29",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q30",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q31",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q32",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q33",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q34",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q35",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q36",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q37",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q38",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q39",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "Q40",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "retained_complete_scenario_pending_qc",
+      "reason": "Keep complete scenario intact for later selection, source proximity and cognitive review.",
+      "released": false
+    },
+    {
+      "id": "G01",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G02",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G03",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G04",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G05",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G06",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G07",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G08",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    }
+  ],
+  "existingTopicIds": [
+    "XI-U09-V387-10",
+    "XI-U09-V387-11"
+  ],
+  "newBank": "question-bank/grade-11/unit-09-v425-8-original-provisional-ungraded.json",
+  "bankSha256": "4b9760e847922ce2b6a796fdbb085fdd185fa5bc4922a4f43effcbe4742257b7",
+  "selectedFingerprint": "876daaad5e4429595f79b0ae523df3da02691f8294b792374cfa834b41b94b8a",
+  "newIds": [
+    "XI-U09-V425-173",
+    "XI-U09-V425-174",
+    "XI-U09-V425-175",
+    "XI-U09-V425-176",
+    "XI-U09-V425-177",
+    "XI-U09-V425-178",
+    "XI-U09-V425-179",
+    "XI-U09-V425-180"
+  ],
+  "counts": {
+    "previousTopic": 2,
+    "proposedTopic": 10,
+    "distinctDemands": 10,
+    "relatedVariants": 0,
+    "standalone": 10,
+    "scenarioQuestions": 0,
+    "scenarioGroups": 0,
+    "unit9": 164,
+    "grade11": 2933,
+    "mixed689": 1189,
+    "unitScenarioGroups": 13,
+    "unitSpecificHolds": 16
+  },
+  "qc": {
+    "priorIntegratedCompared": 156,
+    "specificHeldCompared": 16,
+    "exactIdStemCollisions": 0,
+    "newOptionsReviewed": 32,
+    "existingTopicItemsRechecked": 2,
+    "independentApproval": false,
+    "officialItemCertification": false
+  },
+  "holds": {
+    "publisherRelease": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "Review remaining 28 standalone/12 scenario originals and provenance (20 remaining standalone plus 12 scenario), preserve complete groups; source exercise crosslinks and cumulative coverage; Topic9.4 incomplete."
+}
