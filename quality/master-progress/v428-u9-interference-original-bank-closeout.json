@@ -1,0 +1,694 @@
+{
+  "version": "V428",
+  "baseCommit": "519818e195c2b0fb51678d25b38a863b6ed0e279",
+  "verifiedPriorPR": 526,
+  "priorCorrectedHead": "e54137cfe25ab3633de6ccbc62e23bf63e9ed99f",
+  "priorPrWorkflowsReturned": 100,
+  "priorV426MainWorkflowsReturned": 100,
+  "priorMainWorkflowsAtInitialCapture": {
+    "queued": 99,
+    "in_progress": 1
+  },
+  "sourceReinspection": {
+    "nbfAlternate": {
+      "file": "11 Physics Book(9).pdf",
+      "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "printedPages": [
+        162,
+        163,
+        164
+      ],
+      "pdfPages": [
+        162,
+        163,
+        164
+      ],
+      "originalScan": false
+    },
+    "guidebook": {
+      "file": "unit 9 (Guide Book) 11 physics(2).pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "printedPages": [
+        326,
+        327,
+        328,
+        329
+      ],
+      "pdfPages": [
+        9,
+        10
+      ]
+    },
+    "framework": {
+      "printedPage": 9,
+      "pdfPage": 15,
+      "official": {
+        "D08": "Summative Understanding",
+        "D09": "Summative Understanding"
+      }
+    },
+    "scopeCautions": [
+      "Stable interference requires coherent contributions; instantaneous overlap is broader.",
+      "Textbook same-direction wording is not a universal requirement; crossing waves can interfere.",
+      "Path-difference formulas assume initially in-phase coherent sources and same propagation medium; equal received amplitudes required for perfect cancellation.",
+      "Sound experiment and active headphones reduce local pressure variations, not annihilate sources."
+    ],
+    "nbfExercisePrintedPages": [
+      180,
+      181
+    ],
+    "nbfExercisePdfPages": [
+      180,
+      181
+    ],
+    "actualReopenedPages": {
+      "nbf": [
+        162,
+        163,
+        164
+      ],
+      "guidebook": [
+        328,
+        329
+      ],
+      "frameworkPrinted": [
+        9
+      ]
+    },
+    "sourceNotesRead": "Complete 48-item manifest reopened, source IDs and scenario text inspected; bytes not newly fingerprinted.",
+    "figureCoverage": "9.4a/b signed crest and trough traces, resultant; 9.5a split-path and blocking; 9.5b matched anti-noise. Guidebook p328–329 rechecked, earlier pp326–327 audit retained.",
+    "scopeBoundary": "No detailed arbitrary-phase amplitude derivation, standing-wave or beats formulas; source cautions retained. Low-frequency ANC guidebook explanation retained as qualified enrichment, not extra certified target."
+  },
+  "priorRecord": "quality/master-progress/v427-u9-interference-sound-paths-qc.json",
+  "textbookCrosslinks": [
+    {
+      "position": 2,
+      "printedPage": 180,
+      "scope": "Direct D08 constructive amplitude; two equal in-phase amplitudes add. Source values/wording not imported; already indexed V394."
+    },
+    {
+      "position": 8,
+      "printedPage": 181,
+      "scope": "Direct D08 introductory interference identification, crosslinked to 9.3; other options refraction/diffraction/reflection are not generic overlap phenomena. Already indexed V394."
+    },
+    {
+      "position": 7,
+      "printedPage": 181,
+      "scope": "Primary 9.6 stationary-wave node; destructive interference crosslink only; no new direct Topic9.4 or Unit9 position credit."
+    },
+    {
+      "position": "SRQ 9.1",
+      "printedPage": 181,
+      "scope": "Intensity versus amplitude crosslink; preserve for later subjective phase, no MCQ count."
+    },
+    {
+      "position": "SRQ 9.3",
+      "printedPage": 181,
+      "scope": "Constructive/destructive comparison, preserve for later subjective phase, no MCQ count."
+    }
+  ],
+  "notesDispositionCounts": {
+    "retained_related_no_additional_release": 9,
+    "related_existing_portal_overlap": 5,
+    "verified_merged_provisional_v425": 8,
+    "verified_merged_provisional_v426": 12,
+    "verified_merged_provisional_v427": 6,
+    "publisher_adaptation_hold": 8
+  },
+  "notesDispositions": [
+    {
+      "id": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "General overlap definition covered by Topic9.3 and introductory MCQ; stable interference already treated.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Destructive cancellation and unequal-amplitude residual already tested.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Equal opposite local displacements already tested in 9.3 and V426.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Equal in-phase resultant amplitude tested by S1 Q29.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Equal opposite-phase amplitude tested by S1 Q30.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-173",
+      "released": false
+    },
+    {
+      "id": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Equal-path baseline addressed in selected S2 Q33.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-174",
+      "released": false
+    },
+    {
+      "id": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Half-wavelength opposite phase already represented by V426 Q18 and new S2 inverse problem.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-175",
+      "released": false
+    },
+    {
+      "id": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Clarified assumptions and standalone context; all option rationales reviewed. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V426-181"
+    },
+    {
+      "id": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "π radians = 180° already represented in opposite-phase and phase-shift questions.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Independent notes-derived rewrite with clarified assumptions and option-specific QC. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V427-193"
+    },
+    {
+      "id": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Clarified assumptions and standalone context; all option rationales reviewed. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V426-182"
+    },
+    {
+      "id": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Equal-path experiment duplicates S2 Q33.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap"
+    },
+    {
+      "id": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-176",
+      "released": false
+    },
+    {
+      "id": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-177",
+      "released": false
+    },
+    {
+      "id": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-178",
+      "released": false
+    },
+    {
+      "id": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Clarified assumptions and standalone context; all option rationales reviewed. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V426-183"
+    },
+    {
+      "id": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_existing_portal_overlap",
+      "reason": "Related to existing Topic9.3 coherence/reinforcement or Topic9.4 starters; no automatic credit.",
+      "released": false
+    },
+    {
+      "id": "Q25",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Clarified assumptions and standalone context; all option rationales reviewed. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V426-184"
+    },
+    {
+      "id": "Q26",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-179",
+      "released": false
+    },
+    {
+      "id": "Q27",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v425",
+      "reason": "Independent notes-derived rewrite; full option rationales, scope and assumptions reviewed. PR #524 verified merged; public deployment separate.",
+      "selectedRuntimeId": "XI-U09-V425-180",
+      "released": false
+    },
+    {
+      "id": "Q28",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Independent notes-derived rewrite with clarified assumptions and option-specific QC. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_for_next_qc_or_source_overlap",
+      "selectedRuntimeId": "XI-U09-V427-194"
+    },
+    {
+      "id": "Q29",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-185"
+    },
+    {
+      "id": "Q30",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-186"
+    },
+    {
+      "id": "Q31",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-187"
+    },
+    {
+      "id": "Q32",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-188"
+    },
+    {
+      "id": "Q33",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Complete S2 group rewritten using explicit total path lengths and new numerical values; guidebook speaker geometry not reproduced. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V427-197"
+    },
+    {
+      "id": "Q34",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Complete S2 group rewritten using explicit total path lengths and new numerical values; guidebook speaker geometry not reproduced. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V427-198"
+    },
+    {
+      "id": "Q35",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Complete S2 group rewritten using explicit total path lengths and new numerical values; guidebook speaker geometry not reproduced. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V427-199"
+    },
+    {
+      "id": "Q36",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_provisional_v427",
+      "reason": "Complete S2 group rewritten using explicit total path lengths and new numerical values; guidebook speaker geometry not reproduced. PR #526 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V427-200"
+    },
+    {
+      "id": "Q37",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-189"
+    },
+    {
+      "id": "Q38",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-190"
+    },
+    {
+      "id": "Q39",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-191"
+    },
+    {
+      "id": "Q40",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_provisional_v426",
+      "reason": "Complete independently worded scenario retained together, with new magnitudes/context, reviewed keys and four option rationales. PR #525 verified merged; public deployment separate.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V426-192"
+    },
+    {
+      "id": "G01",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G02",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G03",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G04",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source identity, no independent-original or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "G05",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G06",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G07",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    },
+    {
+      "id": "G08",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep complete adapted scenario and review exact source-question crosswalk: G06 tests destructive minimum while original Scenario7 Q2 tests smallest nonzero constructive difference; adapted items are not literal source replacements.",
+      "released": false
+    }
+  ],
+  "priorCandidates": [
+    "XI-U09-V387-10",
+    "XI-U09-V425-174",
+    "XI-U09-V425-175",
+    "XI-U09-V426-181",
+    "XI-U09-V426-182",
+    "XI-U09-V426-188",
+    "XI-U09-V427-193",
+    "XI-U09-V427-196",
+    "XI-U09-V425-173",
+    "XI-U09-V425-178",
+    "XI-U09-V426-183",
+    "XI-U09-V426-185",
+    "XI-U09-V426-186",
+    "XI-U09-V426-187",
+    "XI-U09-V427-195",
+    "XI-U09-V425-176",
+    "XI-U09-V425-177",
+    "XI-U09-V427-197",
+    "XI-U09-V427-198",
+    "XI-U09-V427-199",
+    "XI-U09-V427-200",
+    "XI-U09-V387-11",
+    "XI-U09-V425-179",
+    "XI-U09-V425-180",
+    "XI-U09-V426-184",
+    "XI-U09-V426-189",
+    "XI-U09-V426-190",
+    "XI-U09-V426-191",
+    "XI-U09-V426-192",
+    "XI-U09-V427-194"
+  ],
+  "coverageFamilies": [
+    {
+      "family": "Phase, coherence and qualitative/trace conditions",
+      "ids": [
+        "XI-U09-V387-10",
+        "XI-U09-V425-174",
+        "XI-U09-V425-175",
+        "XI-U09-V426-181",
+        "XI-U09-V426-182",
+        "XI-U09-V426-188",
+        "XI-U09-V427-193",
+        "XI-U09-V427-196",
+        "XI-U09-V428-201",
+        "XI-U09-V428-203"
+      ]
+    },
+    {
+      "family": "Transverse amplitude and longitudinal pressure addition",
+      "ids": [
+        "XI-U09-V425-173",
+        "XI-U09-V425-178",
+        "XI-U09-V426-183",
+        "XI-U09-V426-185",
+        "XI-U09-V426-186",
+        "XI-U09-V426-187",
+        "XI-U09-V427-195",
+        "XI-U09-V428-202",
+        "XI-U09-V428-204"
+      ]
+    },
+    {
+      "family": "Sound apparatus, path control, blocking and inverse setting",
+      "ids": [
+        "XI-U09-V425-176",
+        "XI-U09-V425-177",
+        "XI-U09-V427-197",
+        "XI-U09-V427-198",
+        "XI-U09-V427-199",
+        "XI-U09-V427-200"
+      ]
+    },
+    {
+      "family": "Active noise-cancellation mechanism, phase matching, residual and control",
+      "ids": [
+        "XI-U09-V387-11",
+        "XI-U09-V425-179",
+        "XI-U09-V425-180",
+        "XI-U09-V426-184",
+        "XI-U09-V426-189",
+        "XI-U09-V426-190",
+        "XI-U09-V426-191",
+        "XI-U09-V426-192",
+        "XI-U09-V427-194"
+      ]
+    }
+  ],
+  "newBank": "question-bank/grade-11/unit-09-v428-4-original-provisional-ungraded.json",
+  "bankSha256": "8985634bc6add2bfcf3154b6872bef1c326779dfe5a3a74501048b5a64a1ec54",
+  "selectedFingerprint": "01914ee404789b51758769d925679cf39d6e507024a0786481a4a9406c79ea31",
+  "newIds": [
+    "XI-U09-V428-201",
+    "XI-U09-V428-202",
+    "XI-U09-V428-203",
+    "XI-U09-V428-204"
+  ],
+  "counts": {
+    "previousTopic": 30,
+    "proposedTopic": 34,
+    "distinctDemands": 25,
+    "relatedVariants": 9,
+    "standalone": 22,
+    "scenarioQuestions": 12,
+    "scenarioGroups": 3,
+    "D08": 25,
+    "D09": 9,
+    "unit9": 188,
+    "grade11": 2957,
+    "mixed689": 1213,
+    "unitScenarioGroups": 16,
+    "unitSpecificHolds": 16
+  },
+  "qc": {
+    "priorIntegratedCompared": 184,
+    "specificHeldCompared": 16,
+    "exactIdStemCollisions": 0,
+    "newOptionsReviewed": 16,
+    "existingTopicItemsRechecked": 30,
+    "scenarioIntegrityPreserved": true,
+    "independentApproval": false,
+    "officialItemCertification": false
+  },
+  "planning": {
+    "benchmark": 80,
+    "proposedTarget": 34,
+    "reason": "Core NBF section 9.4 concepts, phase/path rules, transverse/longitudinal figure interpretation, sound apparatus, active cancellation and supporting numerical variants represented. Further near-identical questions not justified; reopen if evidence identifies a meaningful gap.",
+    "completionScope": "Original MCQ development and QC only, pending validated merge. Publisher rights, independent human approval, printed deliverables and deployment separate."
+  },
+  "holds": {
+    "publisherRelease": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "After verified V428 merge, begin Topic9.5 Beats source-page audit and reconcile existing eight specific held items without release or hold override."
+}
