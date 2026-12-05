@@ -1,0 +1,27 @@
+name: V444 Unit 7 Recovered Original Manifest Additive Integration
+on:
+  pull_request:
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit7-v444.js"
+      - "scripts/test_grade11_v444_unit7_recovered_import.cjs"
+      - "quality/master-progress/v444-u7-*"
+      - ".github/workflows/validate-grade11-v444-unit7-recovered-import.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit7-v444.js"
+      - "scripts/test_grade11_v444_unit7_recovered_import.cjs"
+      - "quality/master-progress/v444-u7-*"
+permissions:
+  contents: read
+jobs:
+  exact-additive-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v444_unit7_recovered_import.cjs
