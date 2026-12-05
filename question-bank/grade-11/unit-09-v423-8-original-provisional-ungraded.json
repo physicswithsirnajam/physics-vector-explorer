@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "bankId": "PSN-XI-U09-V423-8-ORIGINAL-PROVISIONAL-UNGRADED",
+  "bankVersion": "v423-standing-policy",
+  "grade": 11,
+  "unit": 9,
+  "status": "public-provisional-original-ungraded-addition",
+  "testOnly": false,
+  "questionCount": 8,
+  "standaloneQuestionCount": 4,
+  "scenarioGroupCount": 1,
+  "scenarioQuestionCount": 4,
+  "originalGuidebookSourceSlotsHeld": 202,
+  "originalTextbookExerciseMcqsHeld": 11,
+  "officialPerItemSummativeSloCertified": false,
+  "qualifiedIndependentHumanTeacherSignedOff": false,
+  "schoolScoredEligible": false,
+  "studentScoreCloudSave": false,
+  "secureExam": false,
+  "selectedFingerprint": "24b5a9ed3e5e8e0ca056fc712eaec31f748f9cebb3554f4be72c4a7f7277e04a",
+  "keyDistribution": {
+    "A": 2,
+    "B": 2,
+    "C": 2,
+    "D": 2
+  },
+  "questions": [
+    {
+      "id": "XI-U09-V423-161",
+      "sourceQuestionNumber": 161,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "At one instant in a linear medium, pulse A contributes +5 mm at P, while pulse B is entirely away from P. What is the combined displacement at P?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0 mm"
+        },
+        {
+          "id": "B",
+          "text": "+10 mm"
+        },
+        {
+          "id": "C",
+          "text": "+5 mm"
+        },
+        {
+          "id": "D",
+          "text": "+2.5 mm"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "The absent local contribution is zero; +5+0=+5 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Pulse A contributes nonzero displacement.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Doubling requires another +5 mm contribution.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "The absent local contribution is zero; +5+0=+5 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "Use the sum, not the average.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "locality and zero contribution",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V423",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not unique physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q09"
+    },
+    {
+      "id": "XI-U09-V423-162",
+      "sourceQuestionNumber": 162,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "At the same point and instant in a linear medium, two waves each produce the same nonzero upward displacement d. What is the magnitude of the resultant relative to d?",
+      "options": [
+        {
+          "id": "A",
+          "text": "d/2"
+        },
+        {
+          "id": "B",
+          "text": "d"
+        },
+        {
+          "id": "C",
+          "text": "4d"
+        },
+        {
+          "id": "D",
+          "text": "2d"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Both have the same sign: d+d=2d.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Half is not the sum.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "This counts one contribution.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "Four times is not the displacement sum; intensity is different.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Both have the same sign: d+d=2d.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "symbolic same-sign sum",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V423",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related useful numerical or graph practice; no distinct demand credit.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q12"
+    },
+    {
+      "id": "XI-U09-V423-163",
+      "sourceQuestionNumber": 163,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "For two collinear wave contributions at the same point and instant in a linear medium, which triple (y₁, y₂, resultant y) satisfies superposition?",
+      "options": [
+        {
+          "id": "A",
+          "text": "(+2, −3, +5) mm"
+        },
+        {
+          "id": "B",
+          "text": "(+2, −3, −1) mm"
+        },
+        {
+          "id": "C",
+          "text": "(+2, −3, −5) mm"
+        },
+        {
+          "id": "D",
+          "text": "(+2, −3, +1) mm"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The signed sum is +2−3=−1 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "This adds magnitudes.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "The signed sum is +2−3=−1 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "This gives the negative sum of magnitudes.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The larger contribution is negative.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "verify supplied displacement triple",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V423",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not unique physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q15"
+    },
+    {
+      "id": "XI-U09-V423-164",
+      "sourceQuestionNumber": 164,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "For a transverse wave on a string, upward is positive. At P, the combined displacement of two waves at an instant is −4 cm. Which description is justified?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The particle is 4 cm above equilibrium."
+        },
+        {
+          "id": "B",
+          "text": "The particle is 4 cm below equilibrium."
+        },
+        {
+          "id": "C",
+          "text": "The particle has downward velocity 4 cm/s."
+        },
+        {
+          "id": "D",
+          "text": "The particle has travelled horizontally 4 cm."
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Negative displacement locates the particle below equilibrium.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Above equilibrium is positive.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "Negative displacement locates the particle below equilibrium.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "C",
+          "rationale": "Displacement does not determine instantaneous velocity.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "The displacement is transverse, not horizontal.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "interpret resultant sign as position",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": null,
+      "stimulusText": null,
+      "stimulusHtml": null,
+      "sourceType": "owner-notes-original-reconciled-V423",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not unique physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+      "sourceNotesId": "Q23"
+    },
+    {
+      "id": "XI-U09-V423-165",
+      "sourceQuestionNumber": 165,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "At x = 0 m, what is the resultant transverse displacement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "+2 mm"
+        },
+        {
+          "id": "B",
+          "text": "−2 mm"
+        },
+        {
+          "id": "C",
+          "text": "+4 mm"
+        },
+        {
+          "id": "D",
+          "text": "0 mm"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "At x=0, +3−1=+2 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "At x=0, +3−1=+2 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "The sum is positive.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "This adds magnitudes.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "Unequal opposite contributions do not cancel.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "read simultaneous graph coordinates",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT",
+      "stimulusText": "At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.",
+      "stimulusHtml": "<p>At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.</p>",
+      "sourceType": "original-independent-V423-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related useful numerical or graph practice; no distinct demand credit.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": null,
+      "sourceNotesId": null
+    },
+    {
+      "id": "XI-U09-V423-166",
+      "sourceQuestionNumber": 166,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "Among the four marked positions, where is the magnitude of the resultant displacement greatest?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x = 1 m only"
+        },
+        {
+          "id": "B",
+          "text": "x = 3 m only"
+        },
+        {
+          "id": "C",
+          "text": "x = 0 m and x = 2 m"
+        },
+        {
+          "id": "D",
+          "text": "All four positions"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "At x=0 and 2 the magnitudes are 2 mm; at 1 and 3 they are 1 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "At x=1 the magnitude is 1 mm.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "At x=3 the magnitude is 1 mm.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "At x=0 and 2 the magnitudes are 2 mm; at 1 and 3 they are 1 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "D",
+          "rationale": "The magnitudes differ.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "compare spatial resultant magnitudes",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT",
+      "stimulusText": "At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.",
+      "stimulusHtml": "<p>At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.</p>",
+      "sourceType": "original-independent-V423-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": false,
+      "targetCreditNote": "Related useful numerical or graph practice; no distinct demand credit.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": null,
+      "sourceNotesId": null
+    },
+    {
+      "id": "XI-U09-V423-167",
+      "sourceQuestionNumber": 167,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "At which marked positions does the resultant displacement have the opposite sign to wave A's individual displacement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x = 0 m only"
+        },
+        {
+          "id": "B",
+          "text": "x = 2 m only"
+        },
+        {
+          "id": "C",
+          "text": "x = 0 m and x = 2 m"
+        },
+        {
+          "id": "D",
+          "text": "x = 1 m and x = 3 m"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "At x=1, −1+2=+1 mm; at x=3, +1−2=−1 mm. Both reverse A's sign.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "At x=0 both are positive.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "B",
+          "rationale": "At x=2 both are negative.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "At both these points A's sign is retained.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "At x=1, −1+2=+1 mm; at x=3, +1−2=−1 mm. Both reverse A's sign.",
+          "provisionalCorrect": true
+        }
+      ],
+      "distinctAssessmentTarget": "locate spatial sign reversals",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT",
+      "stimulusText": "At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.",
+      "stimulusHtml": "<p>At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.</p>",
+      "sourceType": "original-independent-V423-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not unique physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": null,
+      "sourceNotesId": null
+    },
+    {
+      "id": "XI-U09-V423-168",
+      "sourceQuestionNumber": 168,
+      "grade": 11,
+      "unit": 9,
+      "type": "single_choice",
+      "topic": "9.3",
+      "stem": "Which sequence gives the four resultant graph ordinates at x = 0, 1, 2 and 3 m, respectively?",
+      "options": [
+        {
+          "id": "A",
+          "text": "(+2, +1, −2, −1) mm"
+        },
+        {
+          "id": "B",
+          "text": "(+4, +3, −4, −3) mm"
+        },
+        {
+          "id": "C",
+          "text": "(+3, −1, −3, +1) mm"
+        },
+        {
+          "id": "D",
+          "text": "(−1, +2, +1, −2) mm"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Add the signed ordinates at each common x: +2,+1,−2,−1 mm.",
+      "fourOptionScientificRationales": [
+        {
+          "optionId": "A",
+          "rationale": "Add the signed ordinates at each common x: +2,+1,−2,−1 mm.",
+          "provisionalCorrect": true
+        },
+        {
+          "optionId": "B",
+          "rationale": "This combines magnitudes with arbitrary signs.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "C",
+          "rationale": "This is wave A alone.",
+          "provisionalCorrect": false
+        },
+        {
+          "optionId": "D",
+          "rationale": "This is wave B alone.",
+          "provisionalCorrect": false
+        }
+      ],
+      "distinctAssessmentTarget": "reconstruct resultant graph ordinates",
+      "sourceEvidence": {
+        "nbfPrintedPages": [
+          161,
+          162
+        ],
+        "nbfPdfPages": [],
+        "guidebookPrintedPages": [
+          324,
+          325
+        ],
+        "guidebookRole": "comparison only, no publisher stem/options or answer imported",
+        "frameworkPrintedPages": [
+          9
+        ],
+        "frameworkPdfPages": [
+          15
+        ],
+        "officialSlo": "P-11-D-07",
+        "officialAssessment": "Summative",
+        "officialListedCognitiveLevels": [
+          "Application"
+        ],
+        "scopeNote": "D07 application; actual printed pages inspected, alternate NBF copy; independent wording/data only.",
+        "nbfReinspectionPending": false,
+        "guidebookReinspectionPending": false,
+        "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+        "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+        "guidebookPdfPages": [
+          8
+        ]
+      },
+      "topicSloCodes": [
+        "P-11-D-07"
+      ],
+      "sloCodes": [],
+      "assessmentClassification": "summative-topic-provisional",
+      "cognitiveLevel": "Unspecified",
+      "proposedCognitiveLevel": "Application",
+      "difficulty": "Unspecified",
+      "stimulusSetId": "XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT",
+      "stimulusText": "At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.",
+      "stimulusHtml": "<p>At one instant, the graph shows signed transverse displacement versus position for two small-amplitude waves A and B in a linear medium. Read the four marked points only. Positions x (m): 0, 1, 2, 3. Wave A (mm): +3, −1, −3, +1. Wave B (mm): −1, +2, +1, −2. Upward displacement is positive. Connecting segments are visual guides between samples; no interpolation is required.</p>",
+      "sourceType": "original-independent-V423-phase-A",
+      "originalNbfExercise": false,
+      "originalGuidebookExercise": false,
+      "rightsStatus": "independently-authored-not-publisher-transcription",
+      "active": true,
+      "publicSelfPractice": true,
+      "officialItemLevelCertified": false,
+      "independentHumanTeacherCertified": false,
+      "teacherReviewDecision": "PENDING",
+      "studentPublishApproved": true,
+      "schoolScoredEligible": false,
+      "studentScoreCloudSave": false,
+      "secureExam": false,
+      "aiQcStatus": "AI-reviewed-provisional-standing-authority",
+      "targetCreditRecommendation": true,
+      "targetCreditNote": "Distinct assessment demand, not unique physics concept.",
+      "releaseUse": "owner-authorized-provisional-ungraded",
+      "releaseAuthorizationPath": "quality/governance/V401_PROVISIONAL_ORIGINAL_RELEASE_AUTHORIZATION.json",
+      "sourceNotesManifest": null,
+      "sourceNotesId": null
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "version": "V423",
+  "baseCommit": "28dc5ff77c45fdc97cf87784e82f7a86dc03d5d1",
+  "verifiedPriorPR": 521,
+  "priorRecord": "quality/master-progress/v422-u9-superposition-notes-reconciliation.json",
+  "sourceManifest": "Grade11_Unit9_Topic9.3_PartA_45MCQs_Solved_Portal_Manifest.json",
+  "sourceReview": {
+    "guidebook": {
+      "uploadedName": "unit 9 (Guide Book) 11 physics(2).pdf",
+      "bytes": 11368181,
+      "pdfPages": 31,
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "originalHashMatched": true,
+      "inspectedPdfPage": 8,
+      "printedPages": [
+        324,
+        325
+      ],
+      "priorPositionsReinspected": 11,
+      "warning": "Equal amplitude not necessary for coherence; S1 proximity to Scenario6; no publisher release."
+    },
+    "nbf": {
+      "alternateName": "11 Physics Book(9).pdf",
+      "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "originalHashMatched": false,
+      "printedPages": [
+        161,
+        162
+      ]
+    },
+    "framework": {
+      "sha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+      "printedPage": 9,
+      "pdfPage": 15,
+      "scope": "D07 Application, D14 Understanding, both Summative"
+    }
+  },
+  "dispositions": [
+    {
+      "sourceId": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Definition prerequisite and guidebook scenario Q1 overlap.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_notes_overlap",
+      "reason": "Same signed-addition rule as Q01; retain separately unless a distinct demand is established.",
+      "relatedEvidenceId": "Q01",
+      "released": false,
+      "previousDisposition": "related_notes_overlap"
+    },
+    {
+      "sourceId": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Same-sign addition; useful numerical variation but not independent demand.",
+      "relatedEvidenceId": "XI-U09-V410-157",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Exact +6 and −4 mm arithmetic already tested at 2 s.",
+      "relatedEvidenceId": "XI-U09-V410-152",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Local cancellation also tested by existing three-contribution scenario; retain as related two-wave practice.",
+      "relatedEvidenceId": "XI-U09-V410-158",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "Explicit NBF Figure 9.3 numerical reproduction; not eligible for independent-original release without separate source/proximity disposition.",
+      "released": false,
+      "previousDisposition": "source_provenance_hold"
+    },
+    {
+      "sourceId": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Graph prerequisite; new independent graph applies it.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Three signed contributions already represented; numerical variant.",
+      "relatedEvidenceId": "XI-U09-V410-158",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "proposed_provisional_v423",
+      "reason": "Independent wording selected after source comparison and option QC; conditions clarified; pending CI/merge.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc",
+      "selectedRuntimeId": "XI-U09-V423-161"
+    },
+    {
+      "sourceId": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Textbook/guidebook ripple example proximity.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "related_portal_overlap",
+      "reason": "Same-point/same-time requirement already applied.",
+      "relatedEvidenceId": "XI-U09-V410-152",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "proposed_provisional_v423",
+      "reason": "Independent wording selected after source comparison and option QC; conditions clarified; pending CI/merge.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc",
+      "selectedRuntimeId": "XI-U09-V423-162"
+    },
+    {
+      "sourceId": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Two opposite signed contributions with positive residual.",
+      "relatedEvidenceId": "XI-U09-V387-08",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Cancellation supporting concept; no new demand.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "proposed_provisional_v423",
+      "reason": "Independent wording selected after source comparison and option QC; conditions clarified; pending CI/merge.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc",
+      "selectedRuntimeId": "XI-U09-V423-163"
+    },
+    {
+      "sourceId": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Commutativity is Understanding not Application.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory outcomes list overlaps guidebook-adapted G01; confirm textbook scope and provenance, not D07 application.",
+      "released": false,
+      "previousDisposition": "scope_and_provenance_hold"
+    },
+    {
+      "sourceId": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory interference outcome overlaps G03; preserve Topic 9.4 boundary and check proximity.",
+      "released": false,
+      "previousDisposition": "scope_and_provenance_hold"
+    },
+    {
+      "sourceId": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory standing-wave outcome overlaps G02; verify conditions and preserve Topic 9.6 boundary.",
+      "released": false,
+      "previousDisposition": "scope_and_provenance_hold"
+    },
+    {
+      "sourceId": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "scope_and_provenance_hold",
+      "reason": "Introductory beats outcome overlaps G04; preserve Topic 9.5 boundary and check proximity.",
+      "released": false,
+      "previousDisposition": "scope_and_provenance_hold"
+    },
+    {
+      "sourceId": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_scope_or_overlap",
+      "reason": "Notation prerequisite; not D07 Application.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_notes_overlap",
+      "reason": "Zero individual contribution already represented by Q09; numerical variant.",
+      "relatedEvidenceId": "Q09",
+      "released": false,
+      "previousDisposition": "related_notes_overlap"
+    },
+    {
+      "sourceId": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "proposed_provisional_v423",
+      "reason": "Independent wording selected after source comparison and option QC; conditions clarified; pending CI/merge.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc",
+      "selectedRuntimeId": "XI-U09-V423-164"
+    },
+    {
+      "sourceId": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "related_portal_overlap",
+      "reason": "Inverse signed sum already tested.",
+      "relatedEvidenceId": "XI-U09-V410-150",
+      "released": false,
+      "previousDisposition": "related_portal_overlap"
+    },
+    {
+      "sourceId": "Q25",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "Guidebook p325 Scenario6 shares ripple context, magnitudes and cancellation. Q28 diagnosis requires sign reversal, not ignoring negative sign. Hold entire group.",
+      "released": false,
+      "previousDisposition": "scenario_quality_hold"
+    },
+    {
+      "sourceId": "Q26",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "Guidebook p325 Scenario6 shares ripple context, magnitudes and cancellation. Q28 diagnosis requires sign reversal, not ignoring negative sign. Hold entire group.",
+      "released": false,
+      "previousDisposition": "scenario_quality_hold"
+    },
+    {
+      "sourceId": "Q27",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "source_provenance_hold",
+      "reason": "Guidebook p325 Scenario6 shares ripple context, magnitudes and cancellation. Q28 diagnosis requires sign reversal, not ignoring negative sign. Hold entire group.",
+      "released": false,
+      "previousDisposition": "scenario_quality_hold"
+    },
+    {
+      "sourceId": "Q28",
+      "origin": "original",
+      "scenarioId": "S1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "Guidebook p325 Scenario6 shares ripple context, magnitudes and cancellation. Q28 diagnosis requires sign reversal, not ignoring negative sign. Hold entire group.",
+      "released": false,
+      "previousDisposition": "scenario_quality_hold"
+    },
+    {
+      "sourceId": "Q29",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 repeats NBF Figure 9.3 numerical pair; preserve whole scenario pending provenance disposition.",
+      "released": false,
+      "previousDisposition": "source_provenance_hold"
+    },
+    {
+      "sourceId": "Q30",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false,
+      "previousDisposition": "source_provenance_hold"
+    },
+    {
+      "sourceId": "Q31",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false,
+      "previousDisposition": "source_provenance_hold"
+    },
+    {
+      "sourceId": "Q32",
+      "origin": "original",
+      "scenarioId": "S2",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "source_provenance_hold",
+      "reason": "S2 group held intact with Q29.",
+      "released": false,
+      "previousDisposition": "source_provenance_hold"
+    },
+    {
+      "sourceId": "Q33",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "retained_private_overlap_reviewed",
+      "reason": "Keep entire group intact; local cancellation, signed sums and continuation already represented or source-proximate.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q34",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_overlap_reviewed",
+      "reason": "Keep entire group intact; local cancellation, signed sums and continuation already represented or source-proximate.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q35",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "retained_private_overlap_reviewed",
+      "reason": "Keep entire group intact; local cancellation, signed sums and continuation already represented or source-proximate.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "Q36",
+      "origin": "original",
+      "scenarioId": "S3",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "retained_private_overlap_reviewed",
+      "reason": "Keep entire group intact; local cancellation, signed sums and continuation already represented or source-proximate.",
+      "released": false,
+      "previousDisposition": "candidate_pending_source_qc"
+    },
+    {
+      "sourceId": "G01",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q01",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G02",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q02",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G03",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q03",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G04",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q04",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G05",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-SUP-07-Q07",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G06",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q01",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G07",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q02",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G08",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Application",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q03",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    },
+    {
+      "sourceId": "G09",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "sourceSlo": "P-11-D-07",
+      "sourceCognitiveLevel": "Understanding",
+      "disposition": "guidebook_adapted_hold",
+      "reason": "Retain source identity and adaptation provenance; no publisher rights or independent-original clearance.",
+      "relatedEvidenceId": "XI-GB-U09-P325-S06-04-Q04",
+      "released": false,
+      "previousDisposition": "guidebook_adapted_hold"
+    }
+  ],
+  "dispositionCounts": {
+    "retained_private_scope_or_overlap": 6,
+    "related_notes_overlap": 2,
+    "related_portal_overlap": 7,
+    "source_provenance_hold": 9,
+    "proposed_provisional_v423": 4,
+    "scope_and_provenance_hold": 4,
+    "retained_private_overlap_reviewed": 4,
+    "guidebook_adapted_hold": 9
+  },
+  "newBank": "question-bank/grade-11/unit-09-v423-8-original-provisional-ungraded.json",
+  "bankSha256": "6d0cab9e1a4c5f8ab899f2d19e32cfc2cba0fa22fdc8b6890c1c76d6600b5469",
+  "selectedFingerprint": "24b5a9ed3e5e8e0ca056fc712eaec31f748f9cebb3554f4be72c4a7f7277e04a",
+  "proposedIds": [
+    "XI-U09-V423-161",
+    "XI-U09-V423-162",
+    "XI-U09-V423-163",
+    "XI-U09-V423-164",
+    "XI-U09-V423-165",
+    "XI-U09-V423-166",
+    "XI-U09-V423-167",
+    "XI-U09-V423-168"
+  ],
+  "graph": {
+    "asset": "assets/illustrations/unit9-v423-superposition-snapshot.svg",
+    "positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "waveA": [
+      3,
+      -1,
+      -3,
+      1
+    ],
+    "waveB": [
+      -1,
+      2,
+      1,
+      -2
+    ],
+    "result": [
+      2,
+      1,
+      -2,
+      -1
+    ],
+    "scenarioId": "XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT"
+  },
+  "qc": {
+    "priorIntegratedCompared": 144,
+    "specificHeldCompared": 16,
+    "exactIdStemCollisions": 0,
+    "optionsInspected": 32,
+    "scenarioGroups": 1,
+    "teacherApproval": false,
+    "officialCertification": false
+  },
+  "counts": {
+    "priorUnit9": 144,
+    "proposedUnit9": 152,
+    "priorGrade11": 2913,
+    "proposedGrade11": 2921,
+    "proposedTopic93": 22,
+    "newDistinctDemands": 5,
+    "newRelatedVariants": 3,
+    "topicDistinctDemands": 17,
+    "topicRelatedVariants": 5,
+    "scenarioGroups": 13,
+    "scenarioQuestions": 52,
+    "standalone": 100,
+    "mixed689": 1177
+  },
+  "holds": {
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "publisherRelease": false,
+    "overrideSpecificTeacherHold": false,
+    "academicCompletion": false
+  }
+}
