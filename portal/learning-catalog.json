@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogVersion": "pilot-v342-unit8-60-independent-provisional-browser-practice-preserve-50-14-held",
-  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Grade XI Units 1–5 have 1,690 provisional MCQs, partial Unit 6 Topics6.1–6.7 contribute 560, and 54 source-matched provisional Unit 7 MCQs (30 earlier + 12 V312 + 12 V318 owner-delegated review, 4 total enrichment) are available for ungraded browser-only Learn & Practise (2,769 provisional browser practice questions total). Qualified independent teacher and per-item FBISE certification are pending; no Unit 7 school grades, cloud result saving or secure exams. Unit8 now has 465 independently authored provisional ungraded browser MCQs (36 V326 + 12 V332 guide Set 3 + 12 V337 Set 4 original Topic 8.2–8.3 checks + 405 reconciled Topics 8.1–8.10 notes originals; Sets 3 and 4 are also available separately, not additional unique items), plus ten public lessons and four simulations; the 50 original NBF end exercises and 14 teacher candidates remain held. Public study pages and some answer keys remain accessible by direct URL; private progress uses Firebase Security Rules. V387 adds a separate Unit9 early-access preview with 24 independently authored, ungraded self-practice MCQs (16 standalone + two intact four-question scenarios). Its 202 guidebook source slots and 11 textbook end-exercise MCQs remain held; no teacher or individual FBISE item certification, school score or cloud result saving. The current Units1–8 subtotal is 2,769; with 311 Unit9 originals, Grade XI total is 3,080.",
+  "accessNote": "Course catalogue is public metadata only, NOT access authorization. Grade XI Units 1–5 have 1,690 provisional MCQs, partial Unit 6 Topics6.1–6.7 contribute 560, and 54 source-matched provisional Unit 7 MCQs (30 earlier + 12 V312 + 12 V318 owner-delegated review, 4 total enrichment) are available for ungraded browser-only Learn & Practise (2,769 provisional browser practice questions total). Qualified independent teacher and per-item FBISE certification are pending; no Unit 7 school grades, cloud result saving or secure exams. Unit8 now has 465 independently authored provisional ungraded browser MCQs (36 V326 + 12 V332 guide Set 3 + 12 V337 Set 4 original Topic 8.2–8.3 checks + 405 reconciled Topics 8.1–8.10 notes originals; Sets 3 and 4 are also available separately, not additional unique items), plus ten public lessons and four simulations; the 50 original NBF end exercises and 14 teacher candidates remain held. Public study pages and some answer keys remain accessible by direct URL; private progress uses Firebase Security Rules. V387 adds a separate Unit9 early-access preview with 24 independently authored, ungraded self-practice MCQs (16 standalone + two intact four-question scenarios). Its 202 guidebook source slots and 11 textbook end-exercise MCQs remain held; no teacher or individual FBISE item certification, school score or cloud result saving. The current Units1–8 subtotal is 2,769; with 311 Unit9 and 23 Unit10 Topic10.1 originals, Grade XI total is 3,103. Unit10 early access is ungraded only; publisher-source items and remaining topics stay held.",
   "grades": [
     {
       "grade": 11,
@@ -518,12 +518,12 @@
           "unit": 10,
           "title": "Electrostatics",
           "status": "planned",
-          "summary": "No verified portal resources have been released for this unit.",
+          "summary": "Early access: Topic 10.1 Coulomb’s Law only — 23 original provisional ungraded MCQs (15 standalone, two intact four-question scenarios). Other topics are in preparation.",
           "questionBankCount": 0,
           "assessmentStatus": "not-published",
           "resourceIds": [],
-          "qualityStatus": "not-reviewed",
-          "studentNotice": "Original interactive simulations are available for exploration. Formal unit lessons, notes and MCQ banks have not yet been published.",
+          "qualityStatus": "v437-original-provisional-first-topic",
+          "studentNotice": "23 original provisional MCQs; Learn & Practise only, no school scoring, cloud saving or official item certification.",
           "simulationCount": 2,
           "simulationHref": "./simulations.html?unit=10",
           "simulationMapStatus": "provisional-topic-navigation",
@@ -533,7 +533,46 @@
           "originalReferenceHref": "./legacy-hssc-resources.html?unit=10",
           "originalReferenceStatus": "External public links; original video hosts unverified; Drive sharing separate",
           "directYouTubeCount": 1,
-          "directVideoReviewRequired": true
+          "directVideoReviewRequired": true,
+          "practicePreviewStatus": "public-provisional",
+          "partialTestBuilderMcqCount": 23,
+          "partialTestBuilderHref": "../build-your-physics-test.html?unit=10",
+          "practiceHref": "../build-your-physics-test.html?unit=10",
+          "practiceStatus": "v437-public-original-provisional-self-practice-no-school-score",
+          "partialTestBuilderStatus": "v437-23-original-2-scenarios-ungraded-topic10.1",
+          "examReady": false,
+          "cloudResultSaving": false,
+          "originalGuidebookSourceSlotsIndexed": 120,
+          "originalGuidebookSourceKeysApproved": 0,
+          "officialIndividualSloMappingsCertified": 0,
+          "independentHumanTeacherApprovedCount": 0,
+          "earlyAccessStarterBankFile": "question-bank/grade-11/unit-10-v437-23-original-provisional-ungraded.json",
+          "previewResources": [
+            {
+              "id": "v437-unit10-practice",
+              "category": "PRACTISE",
+              "title": "Unit 10 · Build a Test · 23 original MCQs (Topic 10.1)",
+              "href": "../build-your-physics-test.html?unit=10",
+              "description": "Provisional ungraded original practice; other topics in preparation.",
+              "access": "public-link"
+            },
+            {
+              "id": "v437-unit10-combined",
+              "category": "PRACTISE",
+              "title": "Mix Unit 9 Waves with Unit 10 Electrostatics",
+              "href": "../build-your-physics-test.html?units=9,10",
+              "description": "Each selected unit contributes eligible questions.",
+              "access": "public-link"
+            },
+            {
+              "id": "v437-unit10-simulations",
+              "category": "SIMULATIONS",
+              "title": "Explore Electrostatics simulations",
+              "href": "./simulations.html?unit=10",
+              "description": "Existing interactive explorations; not certified school assessment.",
+              "access": "public-link"
+            }
+          ]
         },
         {
           "unit": 11,
