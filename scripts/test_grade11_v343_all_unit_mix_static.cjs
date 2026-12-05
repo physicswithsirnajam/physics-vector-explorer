@@ -10,7 +10,7 @@ const catalog=JSON.parse(read('portal/learning-catalog.json')).grades.find(g=>g.
 const builder=read('build-your-physics-test.html'),engine=read('practice-engine/index.html');
 const adapter=read('shared/practice-bank-adapter-v55.js');
 const plannerSource=read('shared/multi-unit-planner-v56.js');
-const context={};vm.runInNewContext(plannerSource,context,{filename:'shared/multi-unit-planner-v56.js',timeout:10000});
+const context={PSNPracticeBankV55:{expected:{10:manifest.liveEarlyAccessOverlays.find(x=>x.unit===10).liveMcqCount}}};vm.runInNewContext(plannerSource,context,{filename:'shared/multi-unit-planner-v56.js',timeout:10000});
 const planner=context.PSNMultiUnitV56;
 assert.ok(planner&&typeof planner.plan==='function');
 const core=[275,206,220,640,349,560];
@@ -88,8 +88,9 @@ assert.equal(planner.isValidUnits([6,6]),false);
 // V387: original V343 source-bank fixture remains eight units, but the live
 // planner now allows Unit9 once its independent 24-question starter bank loads.
 assert.equal(planner.isValidUnits([6,9]),true);
-assert.equal(planner.isValidUnits([6,10]),false);
+assert.equal(planner.isValidUnits([6,10]),true);
+assert.equal(planner.isValidUnits([6,11]),false);
 assert.match(engine,/PSNMultiUnitV56\.plan\(bank\.questions,eligible,cfg\.units,cfg\.arrangement,cfg\.count/);
 assert.match(engine,/!cfg\.units\.every\(u=>test\.some\(q=>q\.unit===u\)\)/);
-assert.match(engine,/cfg\.units\.some\(u=>u===7\|\|u===8\|\|u===9\)/,'Any provisional Unit7/8/9 result must never trigger school-result saving');
+assert.match(engine,/cfg\.units\.some\(u=>u>=7\)/,'Any provisional Unit7–10 result must never trigger school-result saving');
 console.log('V343 STATIC PASS: '+randomChecks+' random + '+groupedChecks+' grouped 20-MCQ subset combinations; '+shortChecks+' Unit6 count/mode cases; strict scenario-only rejection, complete groups, 8 historical baseline activation checks (V387 Waves overlay separately tested), inventory '+manifest.totalPublicBrowserPracticeMcqCount+'.');
