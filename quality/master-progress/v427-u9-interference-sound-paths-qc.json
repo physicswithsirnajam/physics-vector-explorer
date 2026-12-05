@@ -598,5 +598,27 @@
     "secureExam": false,
     "overrideV393SpecificHold": false
   },
-  "next": "Cumulative Topic9.4 coverage review against NBF figures 9.4/9.5, D08/D09, source audit and all 30 proposed originals; add only demonstrably meaningful remaining demands. All 48 notes records dispositioned; no quota filler."
+  "next": "Cumulative Topic9.4 coverage review against NBF figures 9.4/9.5, D08/D09, source audit and all 30 proposed originals; add only demonstrably meaningful remaining demands. All 48 notes records dispositioned; no quota filler.",
+  "ciRepair": {
+    "priorHead": "88e2b725e66d2dab178da7fde2cf590800fd17bc",
+    "screenshotFailingChecks": 8,
+    "retrievedFailedWorkflowRuns": [
+      47462491547,
+      47462490393,
+      47462490132,
+      47462489871
+    ],
+    "diagnosis": "All four inspected logs show disabled Next timeout. The production engine clamps count to 60, while V427 adds a 16th four-question group (64 total). Both historical browser scripts request and iterate the full inventory in one session.",
+    "studentPracticeCap": 60,
+    "scenarioCount": 64,
+    "repair": "Preserve production engine, bank, keys and 60-question cap. First normal balanced scenario session up to 60; follow-up sessions select only unseen complete groups via a deterministic test-only initial shuffle; assert exact union, group integrity, answer feedback, final Next state, figures, no cloud events and disabled saving. No CI failures ignored.",
+    "preflight": "Pure batch and permutation logic exercised for 1,15,16,31,61 groups; actual browser CI remains pending.",
+    "files": [
+      "scripts/lib/unit9-scenario-browser-sessions.cjs",
+      "scripts/test_unit9_scenario_browser_sessions.cjs",
+      "scripts/test_grade11_v401_release_browser.cjs",
+      "scripts/verify_grade11_v402_deployed_release.cjs",
+      ".github/workflows/validate-grade11-v427-interference-sound-paths.yml"
+    ]
+  }
 }
