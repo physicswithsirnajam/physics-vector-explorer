@@ -27,7 +27,7 @@ A.equal(b.summary.newSourceIdentities,0);A.equal(b.summary.newStudentItems,0);A.
 for(const k of ['studentBankImportAllowed','qualifiedHumanSignoff','officialItemCertification','publisherKeysImported','sourceRightsCleared','studentPublishAuthorized','schoolScoredEligible','cloudResultSaving'])A.equal(b[k],false);
 A.equal(v393.questions.length,16);A.ok(v393.questions.every(q=>q.active===false&&q.teacherReviewDecision==='PENDING'&&q.studentPublishApproved===false));
 const g=load('question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.liveEarlyAccessOverlays.find(x=>x.unit===9);
-A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+u.liveMcqCount);A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
+A.equal(g.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+g.liveEarlyAccessOverlays.reduce((sum,x)=>sum+x.liveMcqCount,0));A.ok(u.liveMcqCount>=24);A.equal(u.sourceGuidebookSlotsHeld,202);A.equal(u.originalTextbookEndExerciseMcqsHeld,11);
 // Independent generic physics sanity checks, not a published source answer key.
 A.equal((2*3)**2/3**2,4);A.equal(Math.abs(512-508),4);
 A.equal(2*1.5/3,1);A.equal((320/160)/2,1);
