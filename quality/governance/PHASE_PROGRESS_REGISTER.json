@@ -1402,15 +1402,15 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 73,
-        "originalDevelopedKnown": 180,
+        "liveProvisional": 78,
+        "originalDevelopedKnown": 185,
         "originalHeldKnown": 97,
-        "straightKnown": 124,
-        "scenarioQuestionsKnown": 56,
-        "scenarioGroupsKnown": 14,
+        "straightKnown": 125,
+        "scenarioQuestionsKnown": 60,
+        "scenarioGroupsKnown": 15,
         "textbookMcqPositionsKnown": 8,
         "guidebookMcqPositionsKnown": 120,
-        "originalIntegratedKnown": 73,
+        "originalIntegratedKnown": 78,
         "originalHumanApprovedKnown": 0,
         "originalFormativeStudyProposed": 10
       },
@@ -1460,9 +1460,9 @@
         {
           "topicId": "10.3",
           "title": "Electric Field Lines",
-          "existingOriginalCandidates": 36,
-          "liveProvisional": 12,
-          "developmentStatus": "original_notes_import_verified_merged_coverage_followup_pending",
+          "existingOriginalCandidates": 41,
+          "liveProvisional": 17,
+          "developmentStatus": "V443-original-diagram-gap-supplement-proposed",
           "printedPageRange": [
             190,
             191
@@ -1470,14 +1470,16 @@
           "planningBenchmarkOnly": true,
           "targetOriginal": null,
           "retainedOriginals": 24,
-          "standaloneCandidates": 24,
-          "scenarioQuestions": 12,
-          "scenarioGroupsKnown": 3,
-          "sourcePositionAudit": "Guidebook pp383–385 / U10-GB-060–079 and related source comparison; full source option audit pending; all publisher items held.",
+          "standaloneCandidates": 25,
+          "scenarioQuestions": 16,
+          "scenarioGroupsKnown": 4,
+          "sourcePositionAudit": "V443 exact guidebook scan pp383–386, GB060–079 screened, 16 fully visible option sets and four p386 partial. All source rights held.",
           "latestBatch": "question-bank/grade-11/unit-10-v439-12-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v439-u10-field-lines-direct-import.json",
-          "remainingCoverage": "V442 proposed audit maps all 12 current Topic10.3 originals to NBF pp190–191; explicit finite-plate fringing, uniform spacing, nonintersection reasoning, and actual diagram interpretation remain. Retain S1/S3 and source holds. No quota-driven additions.",
-          "cumulativeCoverageReview": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json"
+          "latestBatchQc": "quality/master-progress/v443-u10-field-lines-original-gap-release.json",
+          "remainingCoverage": "Five gap additions proposed (three distinct demands, two related variants). Actual isolated-charge and dipole diagram interpretation and cumulative source/coverage review remain. No quota filler.",
+          "cumulativeCoverageReview": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json",
+          "newGapOriginals": 5,
+          "additionalBatch": "question-bank/grade-11/unit-10-v443-5-field-lines-original-provisional-ungraded.json"
         },
         {
           "topicId": "10.4",
@@ -1525,17 +1527,17 @@
           "sourcePositionAudit": "GB109–112 compared; four adaptations held; full publisher option audit pending."
         }
       ],
-      "sourceVerification": "V441 verified merged; V442 visually reinspects NBF printed pp190–191 and 195–196, all eight textbook MCQ positions reviewed for topic crosslinks and source issues; actual guidebook scan not recovered this session, no new complete guidebook audit.",
-      "academicQC": "V441 merged, 100/100 retrieved PR workflows passed; V442 proposes coverage/source review only, no new original items or source keys.",
+      "sourceVerification": "V442 verified merged. V443 exact original 17-page guidebook hash matches prior; printed pp383–386 reopened. Alternate NBF pp190–191 verified, prior byte mismatch documented.",
+      "academicQC": "V443 five original gaps proposed; 3 distinct demands and 2 related variations; 16 full and 4 partial guidebook source screens, no publisher key release.",
       "humanApproval": "0 independent approvals; provisional only",
-      "publication": "Verified main: 73 Unit10 / 3153 Grade XI central plus 10 separate formative study questions; public deployment not independently verified.",
-      "latestVerifiedPR": 540,
-      "latestVerifiedMerge": "51ecca29a13d4bc14edf816581b629763d2e28cf",
+      "publication": "V442 verified main 73 Unit10/3153 Grade XI central. V443 proposes 78/3158 central and 10 unchanged separate formative questions; CI, merge and deployment separate.",
+      "latestVerifiedPR": 541,
+      "latestVerifiedMerge": "f8d32a980c8ab54f483baf82534161a88253c99c",
       "blockers": [
-        "V441 public deployment verification outstanding.",
-        "Complete guidebook position/option audit; targeted coverage gaps; publisher rights and independent teacher approval; Unit9 closeout retained."
+        "V443 required CI, reviewed merge, actual figure browser/print and deployment verification.",
+        "Remaining Unit10 coverage and publisher option audits, rights and independent teacher approval; Unit9 closeout tracked."
       ],
-      "nextTask": "Reopen actual guidebook scan and independently develop eligible Topic10.3 diagram/equal-spacing/fringing/nonintersection gap items; continue Phase A Unit10 and outstanding Unit9 closeout.",
+      "nextTask": "Verify V443, then targeted cumulative Topic10.3 and remaining Unit10 scope/source work, plus outstanding Unit9 closeout; Phase A unchanged.",
       "textbookExerciseAudit": {
         "record": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json",
         "positionsReinspected": 8,
