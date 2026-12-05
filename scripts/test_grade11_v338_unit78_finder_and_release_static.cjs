@@ -47,7 +47,7 @@ for(const [page,id] of links){
 }
 for(const page of ['portal/unit-07-learning-intro-v145.html','portal/unit-07-topic73-elastic-energy-v163.html','portal/unit-08-topic83-gas-laws-v227.html','portal/unit-08-topic85-heat-engine-v229.html','portal/unit-08-topic86-reversible-processes-v230.html','portal/unit-08-topic87-second-law-v231.html','portal/unit-08-learning-desk-v320.html','portal/textbook-exercise-status-v216.html'])assert.ok(fs.existsSync(path.join(root,page)));
 const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
-assert.ok(dashboard.includes('Explore Units 1–9 (Units 7–9 provisional, ungraded)'),'Units7–9 are discoverable as ungraded practice');
+assert.ok(dashboard.includes('Explore Units 1–10 (Units 7–10 provisional, ungraded)'),'Units7–10 are discoverable as ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
 assert.ok(dashboard.includes('./release-check-v338.html'));
 assert.ok(hub.includes('Unit 7 has 54 provisional ungraded MCQs')&&hub.includes('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has '+require('./lib/grade11-live-inventory.cjs').counts.get(9)+' original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
@@ -73,7 +73,7 @@ assert.ok(version.includes('cache:\\x27no-store\\x27')||version.includes("cache:
 assert.ok(version.includes('credentials:\\x27omit\\x27')||version.includes("credentials:'omit'"));
 assert.ok(!/localStorage|sessionStorage|indexedDB|sendBeacon|uploadResult|postMessage/.test(version));
 assert.ok(version.includes('Latest source detected')&&version.includes('Older source detected'));
-assert.ok(read('build-your-physics-test.html').includes('const n=i+1,live=n<=9'));
+assert.ok(read('build-your-physics-test.html').includes('const n=i+1,live=n<=10'));
 assert.ok(read('portal/exam-quick-access.html').includes('<option value="8">Unit 8 — Heat and Thermodynamics (ungraded practice)'));
 console.log('V338 STATIC PASS: Units7/8 accessible from three source finders and dashboard with real source anchors; immutable original 28/64/48 indexes, 48 Unit8 and 2352 total; no new school scoring, SLO certification, storage or original exercise release.');
 
