@@ -131,9 +131,9 @@ assert.ok(engine.includes('practice-bank-unit7-v306.js')&&
 assert.ok(sync.includes('if(v306ContainsUnit7){updateButton();return;}')&&
           sync.includes('if(v306ContainsUnit7||uploading||saved'),
  'Firebase result saving must stay blocked for any Unit7 test');
-assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u===7||u===8||u===9)"),
- 'Units 7–9 Class Test must remain blocked');
-assert.ok(builder.includes("Number(el.value)>9"),'Units 7, 8 and 9 ungraded browser practice must be selectable');
+assert.ok(builder.includes("p.mode==='class'&&!p.units.some(u=>u>=7)"),
+ 'Units 7–10 Class Test must remain blocked');
+assert.ok(builder.includes("Number(el.value)>10"),'Units 7–10 ungraded browser practice must be selectable');
 assert.ok(builder.includes('practice-bank-unit8-v326.js')&&engine.includes('practice-bank-unit8-v326.js'),'Original Unit8 36 runtime must remain');
 assert.equal(u8.publicRuntimeLoader,'shared/practice-bank-unit8-additions.js');
 assert.ok(builder.indexOf('practice-bank-unit8-additions.js')>builder.indexOf('practice-bank-unit9-v387-starter24.js')&&engine.indexOf('practice-bank-unit8-additions.js')>engine.indexOf('practice-bank-unit9-v387-starter24.js'),'New Unit 8 additive overlay must follow the preserved loader chain');

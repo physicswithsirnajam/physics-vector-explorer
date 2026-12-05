@@ -13,7 +13,7 @@
   },
   "activeGrade": 11,
   "activePhase": "A",
-  "activeUnit": 9,
+  "activeUnit": 10,
   "phaseOrder": [
     "A",
     "B",
@@ -47,7 +47,7 @@
       "documented_holds_and_release_states",
       "verified_merge"
     ],
-    "parallelUnit10": "Owner explicitly requested early Unit10 activation alongside preserved Unit9 closeout; Phase A unchanged."
+    "parallelUnit10": "Owner explicitly requested early Unit10 activation in Phase A while Unit9 closeout remains tracked; V437 proposed first topic."
   },
   "units": [
     {
@@ -1344,7 +1344,7 @@
           "remainingAfterVerifiedCredit": null,
           "minimumGapIfAllExistingCredited": 0,
           "sourcePositionAudit": "Four guidebook positions U09-GB-199–202 visually reviewed; one D18 summative, three formative; publisher rights held.",
-          "developmentStatus": "notes_import_proposed_pending_ci_merge",
+          "developmentStatus": "notes_import_verified_merged_coverage_followup_pending",
           "scenarioGroupsKnown": 2,
           "latestBatch": "question-bank/grade-11/unit-09-v436-16-original-provisional-ungraded.json",
           "latestBatchQc": "quality/master-progress/v436-u9-gravitational-waves-release.json",
@@ -1355,15 +1355,14 @@
       "sourceVerification": "V436 reopens exact guidebook pp356–358, NBF pp179–180 previously inspected; four additional guidebook positions individually reviewed.",
       "academicQC": "V434 verified merged; V435 merged preflight only; V436 proposes 16 originals after source reinspection, including two intact scenarios.",
       "humanApproval": "0 independent approvals; 16 V393 holds preserved",
-      "publication": "V436 proposed 311 Unit9 / 3080 Grade XI; verified prior 295/3064; actual deployment separate.",
-      "latestVerifiedPR": 534,
-      "latestVerifiedMerge": "452378d2e036a43803ae72a9f7b29371f5caa337",
+      "publication": "V436 verified repository integrated 311 Unit9 / 3080 prior Grade XI subtotal; deployment separate.",
+      "latestVerifiedPR": 535,
+      "latestVerifiedMerge": "2d06dac53d1d8be41eabb1737604976ed65271a0",
       "blockers": [
         "16 specific V393 teacher holds and publisher rights remain.",
-        "Targeted 9.5–9.9 coverage and source audits remain pending; Unit9 phase A not complete.",
-        "V436 CI and reviewed merge/deployment pending."
+        "Targeted 9.5–9.9 coverage and source audits remain pending; Unit9 phase A not complete."
       ],
-      "nextTask": "After V436 checks and merge, start Unit10 first eligible originals alongside targeted Unit9 closeout; no phase advance.",
+      "nextTask": "Retain targeted Unit9 closeout alongside Unit10 activation; no phase advance.",
       "releaseWorkflow": {
         "record": "quality/master-progress/v400-u9-original-release-reconciliation.json",
         "conditionalReady": 0,
@@ -1380,7 +1379,7 @@
         "releaseRegister": "quality/master-progress/v401-u9-provisional-release-register.json",
         "proposedRuntime": 311,
         "latestVerifiedPagesWorkflow": 47253979911,
-        "integratedCount": 295,
+        "integratedCount": 311,
         "verifiedMainReleaseRun": 47143368729,
         "latestCoverageAudit": "quality/master-progress/v404-u9-intensity-original-bank-closeout.json",
         "priorPublicEvidence": "quality/master-progress/v410-u9-superposition-source-audit-first12.json",
@@ -1395,7 +1394,7 @@
       "unit": 10,
       "title": "Electrostatics",
       "phaseStatus": {
-        "A": "not_yet_assessed",
+        "A": "in_progress",
         "B": "not_yet_assessed",
         "C": "not_yet_assessed",
         "D": "not_yet_assessed",
@@ -1403,26 +1402,79 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 0,
-        "originalDevelopedKnown": null,
-        "originalHeldKnown": null,
-        "straightKnown": null,
-        "scenarioQuestionsKnown": null,
-        "scenarioGroupsKnown": null,
-        "textbookMcqPositionsKnown": null,
-        "guidebookMcqPositionsKnown": null
+        "liveProvisional": 23,
+        "originalDevelopedKnown": 36,
+        "originalHeldKnown": 13,
+        "straightKnown": 24,
+        "scenarioQuestionsKnown": 12,
+        "scenarioGroupsKnown": 3,
+        "textbookMcqPositionsKnown": 8,
+        "guidebookMcqPositionsKnown": 120,
+        "originalIntegratedKnown": 23,
+        "originalHumanApprovedKnown": 0
       },
-      "topics": null,
-      "sourceVerification": "Five solved topic JSONs (216 items), guidebook-only JSON (120 positions), actual guidebook scan (17 pages, SHA256 049fc77a60d60faf7b5283105b9b838704108ac5bc3c3af58e47aee546e79888) recovered; NBF textbook available; individual verification pending.",
-      "academicQC": "source intake only; no release",
-      "humanApproval": "not_reconciled",
-      "publication": "no_live_bank_in_manifest",
+      "topics": [
+        {
+          "topicId": "10.1",
+          "title": "Coulomb’s Law",
+          "printedPageRange": [
+            185,
+            188
+          ],
+          "targetOriginal": null,
+          "planningBenchmarkOnly": true,
+          "existingOriginalCandidates": 36,
+          "liveProvisional": 23,
+          "retainedOriginals": 13,
+          "standaloneCandidates": 24,
+          "scenarioQuestions": 12,
+          "scenarioGroupsKnown": 3,
+          "sourcePositionAudit": "Guidebook pp373–379 / U10-GB-012–034 and EOU comparison, all publisher-source slots held; full position audit pending.",
+          "developmentStatus": "first_original_notes_import_proposed_pending_ci_merge",
+          "latestBatch": "question-bank/grade-11/unit-10-v437-23-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v437-u10-coulomb-first-activation.json",
+          "remainingCoverage": "Focused coverage review for source-proximate and supplementary holds; retain S1 whole; no forced numerical quota."
+        },
+        {
+          "topicId": "10.2",
+          "title": "Electric Field Intensity",
+          "existingOriginalCandidates": null,
+          "liveProvisional": 0,
+          "developmentStatus": "notes_manifest_recovered_pending_reconciliation"
+        },
+        {
+          "topicId": "10.3",
+          "title": "Electric Field Lines",
+          "existingOriginalCandidates": null,
+          "liveProvisional": 0,
+          "developmentStatus": "notes_manifest_recovered_pending_reconciliation"
+        },
+        {
+          "topicId": "10.4",
+          "title": "Potential Gradient, Charged Particle Motion and Faraday Cage",
+          "existingOriginalCandidates": null,
+          "liveProvisional": 0,
+          "developmentStatus": "notes_manifest_recovered_pending_reconciliation"
+        },
+        {
+          "topicId": "10.5",
+          "title": "Ferrofluid",
+          "existingOriginalCandidates": null,
+          "liveProvisional": 0,
+          "developmentStatus": "formative_source_review_pending"
+        }
+      ],
+      "sourceVerification": "Five topic JSONs (216 entries, 176 original-labelled, 40 adaptations); guidebook-only JSON 120 source-derived positions including 8 EOU; actual NBF pp185–188 and guidebook pp373–379 inspected for 10.1. No claim of whole-unit audit.",
+      "academicQC": "V437 proposes 23 independently authored selected originals, 92 option rationales, 2 intact scenarios. 13 original-labelled retained; 8 adaptations held. E07 free-space and E05 external sphere scope.",
+      "humanApproval": "0 independent approvals; provisional only",
+      "publication": "V437 proposes 23 Unit10 / 3103 Grade XI; reviewed merge and deployment pending.",
       "latestVerifiedPR": null,
       "latestVerifiedMerge": null,
       "blockers": [
-        "First-batch item QC, provenance review, runtime activation and regression tests pending; no new source upload needed."
+        "Required CI, reviewed merge and deployment.",
+        "Remaining 10.2–10.5 source reconciliation, formative boundary, publisher rights and independent teacher approval; Unit9 closeout retained."
       ],
-      "nextTask": "Reconcile 10.1 original candidates against actual NBF and guidebook then activate first eligible bank in Build Your Test, subject to CI and reviewed merge."
+      "nextTask": "After V437 verified merge, continue direct-import Topic10.2 and progressively grow Unit10; review targeted Unit9 gaps; stay in Phase A."
     },
     {
       "unit": 11,
@@ -1649,7 +1701,8 @@
     "topic98VerifiedImportPR": 532,
     "topic99DirectImport": "quality/master-progress/v434-u9-diffraction-direct-import.json",
     "topic910DirectImport": "quality/master-progress/v436-u9-gravitational-waves-release.json",
-    "topic99VerifiedImportPR": 533
+    "topic99VerifiedImportPR": 533,
+    "topic910VerifiedImportPR": 535
   },
   "security": {
     "automaticHumanApproval": false,

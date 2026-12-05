@@ -13,13 +13,15 @@ const v306Query=new URLSearchParams(location.search);
 const v306ContainsUnit7=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('7');
 // V326: Unit8 is equally ungraded and excluded before Firebase initializes.
 const v326ContainsUnit8=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('8');
+const v437ProvisionalUnit=(v306Query.get('units')??v306Query.get('unit')??'').split(',').some(x=>['9','10'].includes(x.trim()));
 const button=$('save-result'),status=$('save-result-status');
 let auth=null,db=null,record=null,saved=false,uploading=false,lastSaveError='';
 function say(s){status.textContent=s;}
 function updateButton(){
  const user=auth?.currentUser;
- const supported=!v306ContainsUnit7&&!v326ContainsUnit8&&(!record||[1,2].includes(record.unit));
+ const supported=!v437ProvisionalUnit&&!v306ContainsUnit7&&!v326ContainsUnit8&&(!record||[1,2].includes(record.unit));
  button.disabled=!record||!supported||saved||uploading||!user||!user.emailVerified;
+ if(v437ProvisionalUnit){say('Unit 9 or 10 provisional self-practice is not eligible for cloud result saving. Use Print / Save Results as PDF.');return;}
  if(v326ContainsUnit8){say('Unit 8 original provisional MCQ self-practice is not eligible for Firebase grades. Use Print / Save Results as PDF; this is not a school exam.');return;}
  if(v306ContainsUnit7){say('Unit 7 provisional self-practice is not eligible for Firebase results. Use Print / Save Results as PDF; this is not a school grade.');return;}
  if(record&&!supported){
@@ -40,6 +42,7 @@ window.addEventListener('psn:practice-finished',event=>{
 });
 // V100-M: optional App Check runs before saved-practice Firebase services.
 void (async()=>{
+ if(v437ProvisionalUnit){updateButton();return;}
  if(v326ContainsUnit8){updateButton();return;}
  if(v306ContainsUnit7){updateButton();return;}
  try{
@@ -52,6 +55,7 @@ void (async()=>{
 })();
 button.addEventListener('click',async()=>{
  const user=auth?.currentUser;
+ if(v437ProvisionalUnit)return;
  if(v326ContainsUnit8)return;
  if(v306ContainsUnit7||uploading||saved||!record||!user||!user.emailVerified||!db)return;
  uploading=true;lastSaveError='';updateButton();say('Saving your practice result…');

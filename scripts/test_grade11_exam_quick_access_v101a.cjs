@@ -17,19 +17,19 @@ function pass(name){checks++;console.log('V101-A PASS:',name)}
 function local(link){const u=new URL(link,base);assert.equal(u.origin,base.origin);assert.ok(u.pathname.startsWith('/physics-vector-explorer/'),'Link escaped project path '+link);return u.pathname.slice('/physics-vector-explorer/'.length)}
 function audit(){
  const categories=['study','numericals','answers','mcq','labs','original'];
- assert.equal((html.match(/<details class="unit"/g)||[]).length,9);
- for(let n=1;n<=9;n++){assert.ok(html.includes('data-unit="'+n+'"'));assert.ok(units.some(u=>u.unit===n));}
+ assert.equal((html.match(/<details class="unit"/g)||[]).length,10);
+ for(let n=1;n<=10;n++){assert.ok(html.includes('data-unit="'+n+'"'));assert.ok(units.some(u=>u.unit===n));}
  assert.ok(html.includes('Seven-topic provisional preview'));
  assert.ok(html.includes('not an official examination syllabus'));
  assert.ok(html.includes('exact textbook end-of-unit and derivation indexes are still being prepared'));
- pass('all nine source-grounded unit cards, with original provisional Unit9 Waves and held publisher items');
+ pass('all ten source-grounded unit cards, with original provisional Unit9 Waves and held publisher items');
  for(const kind of categories)assert.ok(html.includes('data-kind="'+kind+'"'));
  assert.ok(html.includes('id="unit-filter"')&&html.includes('id="kind-filter"'));
  assert.ok(html.includes('aria-live="polite"')&&html.includes('aria-label="Filter Grade XI examination resources"'));
  pass('unit and study-type dropdowns are labelled and announce filtered results');
  const groups=[...html.matchAll(/<section class="resource-group" data-kind="([^"]+)">([\s\S]*?)<\/section>/g)];
  const resourceLinks=groups.flatMap(g=>[...g[2].matchAll(/<a href="([^"]+)">([^<]+)</g)].map(m=>({category:g[1],href:m[1],label:m[2]})));
- assert.equal(resourceLinks.length,74,'Expected historical 69 links plus 5 source-aware Unit9 Waves desk, solo/mixed practice, simulations and exercise-status entries');
+ assert.equal(resourceLinks.length,77,'Expected 74 preserved links plus three Unit10 early-access links');
  for(const link of resourceLinks){
   const target=local(link.href).split('?')[0];
   let file=path.resolve(root,target);
@@ -71,7 +71,7 @@ function audit(){
  assert.equal(resourceLinks.filter(x=>x.href==='./unit-08-v337-topic82-83-set4-selfcheck.html'&&x.category==='mcq').length,1,'New V337 standalone Set4 must be present exactly once under Unit 8 MCQ practice');
   const set4Page=fs.readFileSync(path.join(root,'portal/unit-08-v337-topic82-83-set4-selfcheck.html'),'utf8');
   assert.ok(set4Page.includes('data-school-scored-release="false"')&&set4Page.includes('also included')&&set4Page.includes('not additional unique questions'),'Set4 standalone page must remain ungraded and truthfully disclose central reuse without duplication');
-  pass('all 74 source-backed public links resolve locally: 69 prior plus 5 new Unit9 study/practice links');
+  pass('all 77 source-backed public links resolve locally, including Unit10 early access');
  assert.ok(nav.includes("link('portal/exam-quick-access.html','Exam Quick Access','revision')"));
  assert.ok(nav.includes('permitNavigation(event)')||nav.includes('permitNavigation'));
  assert.ok(html.includes('shared/navigation.js?v=68')&&html.includes('shared/navigation.css?v=58'));
@@ -200,6 +200,6 @@ async function main(){
  await browserAudit();
  console.log('V101-A COMPLETE:',checks,'groups passed; independent academic answer-key signoff not claimed; all data remains unmodified.');
  fs.mkdirSync(out,{recursive:true});
- fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:9,resourceLinks:74,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
+ fs.writeFileSync(path.join(out,'audit.json'),JSON.stringify({version:'V332',checks,units:10,resourceLinks:77,approvedSource:'existing portal catalogue/public pages',firebaseWrites:false,firestoreRulesModified:false,appCheckEnforcementModified:false,studentReportSendEnabled:false,academicCertification:false},null,2)+'\n');
 }
 main().catch(e=>{console.error('V101-A FAILED:',e?.stack||String(e));process.exitCode=1;try{server.close()}catch{}});

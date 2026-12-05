@@ -1,0 +1,38 @@
+name: V437 Unit 10 Coulomb First Activation
+on:
+  pull_request:
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "portal/**"
+      - "quality/master-progress/v437-u10-*"
+      - "scripts/test_grade11_v437_unit10_activation.cjs"
+      - ".github/workflows/validate-grade11-v437-unit10-activation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit10-v437.js"
+      - "shared/multi-unit-planner-v56.js"
+      - "build-your-physics-test.html"
+      - "practice-engine/index.html"
+      - "portal/**"
+      - "quality/master-progress/v437-u10-*"
+      - "scripts/test_grade11_v437_unit10_activation.cjs"
+      - ".github/workflows/validate-grade11-v437-unit10-activation.yml"
+permissions:
+  contents: read
+jobs:
+  source-loader-planner-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v437_unit10_activation.cjs
+      - run: node scripts/test_grade11_v436_gravitational_waves_release.cjs
+      - run: node scripts/test_unit9_scenario_browser_sessions.cjs

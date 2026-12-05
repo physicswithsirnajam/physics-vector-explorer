@@ -31,7 +31,7 @@ function invariant(){
  for(const flag of ['studentBankImportAllowed','qualifiedHumanSignoff','officialItemCertification','studentPublishAuthorized','schoolScoredEligible','cloudResultSaving','publisherKeysImported'])A.equal(b[flag],false);
  for(const [p,hash] of Object.entries(b.historicalGitBlobLocks))A.equal(blob(read(p)),hash,'historical source altered: '+p);
  const live=JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11);
- const overlay=live.liveEarlyAccessOverlays.find(x=>x.unit===9);A.equal(live.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+overlay.liveMcqCount);
+ const overlay=live.liveEarlyAccessOverlays.find(x=>x.unit===9);A.equal(live.currentLiveBrowserPracticeMcqCount,u8Live.subtotal+live.liveEarlyAccessOverlays.reduce((sum,x)=>sum+x.liveMcqCount,0));
  A.ok(overlay.liveMcqCount>=24);A.equal(overlay.sourceGuidebookSlotsHeld,202);A.equal(overlay.originalTextbookEndExerciseMcqsHeld,11);
  const starter=JSON.parse(read('question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json'));
  A.equal(starter.questions.length,24);A.equal(starter.scenarioGroupCount,2);A.equal(starter.scenarioQuestionCount,8);

@@ -7,7 +7,7 @@
  */
 (function(root){
 'use strict';
-const MAX_UNIT=9; // V387: nine publicly eligible ungraded practice units; expand only with source/loader and CI approval.
+const MAX_UNIT=root.PSNPracticeBankV55?.expected?.[10]>0?10:9; // Unit10 only when its validated release overlay is configured.
 function isValidUnits(input){
  return Array.isArray(input)&&input.length>=1&&input.length<=MAX_UNIT&&
   input.every(Number.isInteger)&&input.every(n=>n>=1&&n<=MAX_UNIT)&&
@@ -62,7 +62,7 @@ function unitOptions(all,eligible,unit,arrangement,count,order){
    arrangement==='grouped'?singles.length+groups.reduce((n,g)=>n+g.length,0):qs.length};
 }
 function plan(all,eligible,units,arrangement,count,order){
- if(!isValidUnits(units))return {possible:false,available:0,reason:'Choose supported units among Units 1–9; Units 7, 8 and 9 are ungraded practice only.'};
+ if(!isValidUnits(units))return {possible:false,available:0,reason:'Choose supported units among Units 1–'+MAX_UNIT+'; Units 7–'+MAX_UNIT+' are ungraded practice only.'};
  if(!Array.isArray(all)||!Array.isArray(eligible))return {possible:false,available:0,reason:'Question banks are not ready.'};
  if(!['random','grouped','scenario'].includes(arrangement))return {possible:false,available:0,reason:'Unknown question arrangement.'};
  if(!Number.isInteger(count)||count<1||count>60)return {possible:false,available:0,reason:'Choose a supported number of questions.'};

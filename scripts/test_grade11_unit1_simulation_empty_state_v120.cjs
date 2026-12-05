@@ -48,7 +48,7 @@ function staticAudit(){
  assert.ok(quick.includes('<a href="./simulations.html?unit=1">Unit 1 simulation availability — no models mapped; see study alternatives'));
  assert.ok(!quick.includes('Browse Unit 1 simulations'));
  assert.ok(quick.includes('not an official examination syllabus'));
- assert.equal((quick.match(/<section class="resource-group" data-kind="labs">/g)||[]).length,9);
+ assert.equal((quick.match(/<section class="resource-group" data-kind="labs">/g)||[]).length,10);
  const records=[
  ['V111','question-bank/grade-11/unit-06-topic64-v111-approved-practice-overlay.json',4],
  ['V114','question-bank/grade-11/unit-06-topic65-v114-approved-practice-overlay.json',3],
