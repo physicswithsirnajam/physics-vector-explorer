@@ -5,6 +5,7 @@ const prior=root.PSNPracticeBankV55;
 const descriptor=Object.freeze({"file":"unit-10-v437-23-original-provisional-ungraded.json","sha256":"19f6dd5ef2dfcb79af99f903b3734251854f85b4d3dae675618920f57511a270","ids":["XI-U10-V437-Q03","XI-U10-V437-Q04","XI-U10-V437-Q06","XI-U10-V437-Q07","XI-U10-V437-Q10","XI-U10-V437-Q12","XI-U10-V437-Q13","XI-U10-V437-Q14","XI-U10-V437-Q16","XI-U10-V437-Q17","XI-U10-V437-Q18","XI-U10-V437-Q19","XI-U10-V437-Q21","XI-U10-V437-Q22","XI-U10-V437-Q24","XI-U10-V437-Q29","XI-U10-V437-Q30","XI-U10-V437-Q31","XI-U10-V437-Q32","XI-U10-V437-Q33","XI-U10-V437-Q34","XI-U10-V437-Q35","XI-U10-V437-Q36"]});
 function need(ok,msg){if(!ok)throw Error('Unit 10 provisional practice gate: '+msg);}
 const fieldIntensityDescriptor=Object.freeze({"file":"unit-10-v438-19-original-provisional-ungraded.json","sha256":"4b91f0f911fe127a1a7d61131f784f6416956348dc47cc5c168b98e90014dea9","ids":["XI-U10-V438-Q03","XI-U10-V438-Q04","XI-U10-V438-Q06","XI-U10-V438-Q09","XI-U10-V438-Q12","XI-U10-V438-Q14","XI-U10-V438-Q15","XI-U10-V438-Q18","XI-U10-V438-Q21","XI-U10-V438-Q22","XI-U10-V438-Q24","XI-U10-V438-Q29","XI-U10-V438-Q30","XI-U10-V438-Q31","XI-U10-V438-Q32","XI-U10-V438-Q33","XI-U10-V438-Q34","XI-U10-V438-Q35","XI-U10-V438-Q36"],"topic":"10.2","sourceType":"owner-notes-original-direct-import-V438","sloCodes":["P-11-E-01","P-11-E-02","P-11-E-05","P-11-E-08"]});
+const fieldLinesDescriptor=Object.freeze({"file":"unit-10-v439-12-original-provisional-ungraded.json","sha256":"4e43539f66740c2224c7679304f61302a6f7002fda409cbcab9fcbee8bc34824","ids":["XI-U10-V439-Q04","XI-U10-V439-Q06","XI-U10-V439-Q11","XI-U10-V439-Q13","XI-U10-V439-Q17","XI-U10-V439-Q18","XI-U10-V439-Q20","XI-U10-V439-Q23","XI-U10-V439-Q29","XI-U10-V439-Q30","XI-U10-V439-Q31","XI-U10-V439-Q32"],"topic":"10.3","sourceType":"owner-notes-original-direct-import-V439","sloCodes":["P-11-E-03"]});
 function validate(d,spec=descriptor){
  need(d.schemaVersion===1&&d.grade===11&&d.unit===10&&d.status==='public-provisional-original-ungraded-addition'&&d.testOnly===false&&d.questionCount===spec.ids.length&&d.questions?.length===spec.ids.length,'bank envelope/count');
  need(['officialPerItemSummativeSloCertified','qualifiedIndependentHumanTeacherSignedOff','schoolScoredEligible','studentScoreCloudSave','secureExam'].every(k=>d[k]===false),'bank approval and security');
@@ -38,18 +39,20 @@ function makeOverlay(previous){
  }
  return Object.freeze({...previous,expected,names,loadBank});
 }
-function makeExpandedOverlay(previous){
- need(previous?.expected?.[10]===descriptor.ids.length,'preserved first bank');
- const expected=Object.freeze({...previous.expected,10:descriptor.ids.length+fieldIntensityDescriptor.ids.length}),names=Object.freeze({...previous.names,10:'Electrostatics — '+expected[10]+' original provisional MCQs (Topics 10.1–10.2; ungraded)'});
+function appendOriginalBank(previous,spec,topics,previousCount){
+ need(previous?.expected?.[10]===previousCount,'preserved prior banks');
+ const expected=Object.freeze({...previous.expected,10:previousCount+spec.ids.length}),names=Object.freeze({...previous.names,10:'Electrostatics — '+expected[10]+' original provisional MCQs ('+topics+'; ungraded)'});
  async function loadBank(unit,basePath){
   const original=await previous.loadBank(unit,basePath);if(unit!==10)return original;
-  const spec=fieldIntensityDescriptor,r=await root.fetch(basePath+spec.file,{cache:'no-store'});need(r.ok,'field intensity bank unavailable');const raw=await r.text();
-  need(root.crypto?.subtle&&typeof TextEncoder==='function','fingerprint unavailable');const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('');need(hash===spec.sha256,'field intensity fingerprint mismatch');
+  const r=await root.fetch(basePath+spec.file,{cache:'no-store'});need(r.ok,'additional Unit10 bank unavailable');const raw=await r.text();
+  need(root.crypto?.subtle&&typeof TextEncoder==='function','fingerprint unavailable');const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('');need(hash===spec.sha256,'additional Unit10 fingerprint mismatch');
   const addition=JSON.parse(raw),selected=validate(addition,spec),questions=[...original.questions,...selected];
   const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();need(new Set(questions.map(q=>q.id)).size===expected[10]&&new Set(questions.map(q=>normalize(q.stem))).size===expected[10],'combined identity/stem');
-  return {...original,title:names[10],questionCount:questions.length,standaloneQuestionCount:original.standaloneQuestionCount+addition.standaloneQuestionCount,scenarioGroupCount:original.scenarioGroupCount+addition.scenarioGroupCount,scenarioQuestionCount:original.scenarioQuestionCount+addition.scenarioQuestionCount,questions,selectedFingerprint:undefined,componentFingerprints:[original.selectedFingerprint,addition.selectedFingerprint]};
+  return {...original,title:names[10],questionCount:questions.length,standaloneQuestionCount:original.standaloneQuestionCount+addition.standaloneQuestionCount,scenarioGroupCount:original.scenarioGroupCount+addition.scenarioGroupCount,scenarioQuestionCount:original.scenarioQuestionCount+addition.scenarioQuestionCount,questions,selectedFingerprint:undefined,componentFingerprints:[...(original.componentFingerprints||[original.selectedFingerprint]),addition.selectedFingerprint]};
  }
  return Object.freeze({...previous,expected,names,loadBank});
 }
-if(typeof module==='object'&&module.exports){module.exports={makeOverlay,makeExpandedOverlay,validate,descriptor,fieldIntensityDescriptor};}else{root.PSNPracticeBankV55=makeExpandedOverlay(makeOverlay(prior));}
+function makeExpandedOverlay(previous){return appendOriginalBank(previous,fieldIntensityDescriptor,'Topics 10.1–10.2',descriptor.ids.length);}
+function makeFieldLinesOverlay(previous){return appendOriginalBank(previous,fieldLinesDescriptor,'Topics 10.1–10.3',descriptor.ids.length+fieldIntensityDescriptor.ids.length);}
+if(typeof module==='object'&&module.exports){module.exports={makeOverlay,makeExpandedOverlay,makeFieldLinesOverlay,validate,descriptor,fieldIntensityDescriptor,fieldLinesDescriptor};}else{root.PSNPracticeBankV55=makeFieldLinesOverlay(makeExpandedOverlay(makeOverlay(prior)));}
 })(typeof window==='object'?window:globalThis);
