@@ -41,8 +41,8 @@ for(const q of audit.questions){
 assert.equal(IDs.size,12);assert.deepEqual([compulsory,optional,clean],[1,4,7]);
 assert.deepEqual(audit.criticalCandidateHold,['XI-U07-T073-Q029']);
 assert.equal(manifest.grades[0].totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
-assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,54);
+assert.equal(manifest.grades[0].provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
+assert.equal(catalog.grades[0].units.find(x=>x.unit===7).partialTestBuilderMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
 assert.equal(catalog.grades[0].units.find(x=>x.unit===8).questionBankCount,0);
 const builder=fs.readFileSync(path.join(ROOT,'build-your-physics-test.html'),'utf8');
 assert.doesNotMatch(builder,/practice-bank-unit7-v315\.js|unit07-v315-next12/);

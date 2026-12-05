@@ -109,7 +109,7 @@ assert.ok(manifest.liveEarlyAccessOverlays[0].liveMcqCount>=24);
 assert.equal(manifest.liveEarlyAccessOverlays[0].schoolScoredEligible,false);
 assert.equal(manifest.liveEarlyAccessOverlays[0].cloudResultSaving,false);
 assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount,u8Live.count);
-assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,54);
+assert.equal(manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
 assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u9.unit,9);assert.equal(u9.status,'planned');
 assert.equal(u9.practicePreviewStatus,'public-provisional');

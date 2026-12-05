@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{
     const u6=await page.locator('#unitsBody tr').nth(5).innerText();
     assert.match(u6,/560 published/);
     const u7=await page.locator('#unitsBody tr').nth(6).innerText();
-    assert.match(u7,/54 published/);
+    assert.match(u7,new RegExp(require('./lib/grade11-live-inventory.cjs').counts.get(7)+' published'));
     const u8=await page.locator('#unitsBody tr').nth(7).innerText();
     assert.match(u8,new RegExp(grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).liveMcqCount+' published'));
     assert.equal(await page.locator('#auditCards .audit').count(),2);

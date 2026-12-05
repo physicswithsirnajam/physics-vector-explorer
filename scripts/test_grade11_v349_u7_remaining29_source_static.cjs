@@ -114,7 +114,7 @@ assert.equal(count.prior,60);assert.equal(count.current,29);assert.equal(count.u
 const unit7=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const unit8=manifest.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 for(const u of [unit7,unit8]){assert.equal(u.schoolScoredEligible,false);assert.equal(u.cloudResultSaving,false);assert.equal(u.individualSloVerifiedCount,0);assert.equal(u.officialSummativeCountCertified,0)}
-assert.equal(unit7.originalNbfEndExerciseStillHeld,34);assert.equal(unit7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(unit7.originalNbfEndExerciseStillHeld,34);assert.equal(unit7.sourceTopicMcqRemainingHeldCount,240-unit7.liveMcqCount);
 assert.equal(unit8.sourceOriginalNbfHeldExerciseCount,50);assert.equal(unit8.independentTeacherAlternativesHeldCount,14);
 assert.equal(manifest.totalPublicBrowserPracticeMcqCount,
  manifest.coreReleasedBankMcqCount+manifest.provisionalBrowserPracticeAdditions.reduce((sum,u)=>sum+u.liveMcqCount,0));

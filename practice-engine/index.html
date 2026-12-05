@@ -87,7 +87,9 @@ const parsedUnits=rawUnits===null?
  (params.get('unit')===null?[1]:[/^(?:[1-9]|10)$/.test(params.get('unit'))?Number(params.get('unit')):0]):
  rawUnits.split(',').map(x=>/^\d+$/.test(x)?Number(x):0);
 const requestUnits=PSNMultiUnitV56.isValidUnits(parsedUnits)?parsedUnits.slice().sort((a,b)=>a-b):[];
-const cfg={units:requestUnits,unit:requestUnits.length===1?requestUnits[0]:null,count:Math.max(1,Math.min(60,Number(params.get('count'))||10)),scope:['all','summative','formative'].includes(params.get('scope'))?params.get('scope'):'all',feedback:['instant','end','hints'].includes(params.get('feedback'))?params.get('feedback'):'end',timer:Math.max(0,Math.min(120,Number(params.get('timer'))||0)),shuffle:params.get('shuffle')!=='false',cognitive:(params.get('cognitive')||'').split(',').filter(Boolean),difficulty:params.get('difficulty')||'balanced',arrangement:['random','grouped','scenario'].includes(params.get('arrangement'))?params.get('arrangement'):'random',selection:params.get('selection')==='random'?'random':'balanced',preferUnseen:params.get('unseen')!=='false',slo:(params.get('slo')||'').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean)};
+const rawCount=params.get('count');
+const validCount=rawCount===null||(/^[1-9]\d*$/.test(rawCount)&&Number(rawCount)<=60);
+const cfg={units:requestUnits,unit:requestUnits.length===1?requestUnits[0]:null,count:rawCount===null?10:Number(rawCount),scope:['all','summative','formative'].includes(params.get('scope'))?params.get('scope'):'all',feedback:['instant','end','hints'].includes(params.get('feedback'))?params.get('feedback'):'end',timer:Math.max(0,Math.min(120,Number(params.get('timer'))||0)),shuffle:params.get('shuffle')!=='false',cognitive:(params.get('cognitive')||'').split(',').filter(Boolean),difficulty:params.get('difficulty')||'balanced',arrangement:['random','grouped','scenario'].includes(params.get('arrangement'))?params.get('arrangement'):'random',selection:params.get('selection')==='random'?'random':'balanced',preferUnseen:params.get('unseen')!=='false',slo:(params.get('slo')||'').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean)};
 let bank,eligible=[],test=[],answers={},checked={},index=0,secondsLeft=0,timerHandle=null,submitted=false,lastReportQuestionId=null;
 const safely=(node,value)=>{node.textContent=String(value);return node};
 
@@ -447,7 +449,8 @@ function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearI
  }}));
  window.scrollTo({top:0,behavior:'smooth'})}
 $('copy-mcq-report').addEventListener('click',copyMcqIssue);$('download-mcq-report').addEventListener('click',downloadCurrentMcqIssue);$('begin').addEventListener('click',prepare);$('prev').addEventListener('click',()=>{if(index>0){index--;render()}});$('next').addEventListener('click',()=>{if(index<test.length-1){index++;render()}});$('check').addEventListener('click',()=>{const q=test[index];if(!answers[q.id])return;checked[q.id]=true;render()});$('showHint').addEventListener('click',()=>{$('hintBox').textContent=hint(test[index]);$('hintBox').classList.remove('hidden')});$('submit').addEventListener('click',()=>{const n=test.filter(q=>!answers[q.id]).length;if(n&&!confirm(`You have ${n} unanswered question(s). Submit anyway?`))return;finish()});$('retry').addEventListener('click',()=>{$('start').classList.remove('hidden');$('result').classList.add('hidden');window.scrollTo({top:0})});$('print').addEventListener('click',()=>window.print());
-Promise.all(cfg.units.map(unit=>PSNPracticeBankV55.loadBank(unit,'../question-bank/grade-11/')))
+if(!validCount)showError('Unsupported question count. Return to Build Your Physics Test and choose 1–60 questions.');
+else Promise.all(cfg.units.map(unit=>PSNPracticeBankV55.loadBank(unit,'../question-bank/grade-11/')))
  .then(sources=>{
    if(sources.length!==cfg.units.length||!sources.length)throw Error('Invalid selected units');
    const questions=sources.flatMap(data=>data.questions);
