@@ -124,7 +124,7 @@ function appendVerifiedFigure413(parent){
 function unit9DopplerFigure(q){
  if(q.grade!==11||q.unit!==9)return null;
  if(q.id==='XI-U09-V408-137')return {file:'unit9-v408-wavefront-centres.svg',alt:'Three overlapping circular wavefronts with radii 135, 90 and 45 and centres at x=210, 230 and 250 respectively. The source at x=270 moves to the right.',caption:'Original moving-source schematic; small dots mark emission centres.'};
- if(['XI-U09-V408-141','XI-U09-V408-142','XI-U09-V408-143','XI-U09-V408-144'].includes(q.id)&&q.stimulusSetId==='XI-U09-V408-S11-DOPPLER-PLOT')return {file:'unit9-v408-doppler-candidate-plot.svg',alt:'Candidate frequency versus signed source speed graph: (−120, 311), (−60, 300), (0, 360), (60, 450), (120, 600). Units m/s and Hz. One point is intentionally incorrect.',caption:'Candidate plot from the supplied scenario data; no answer marked.'};
+ if(['XI-U09-V408-141','XI-U09-V408-142','XI-U09-V408-143','XI-U09-V408-144'].includes(q.id)&&q.stimulusSetId==='XI-U09-V408-S11-DOPPLER-PLOT')return {file:'unit9-v408-doppler-candidate-plot.svg',alt:'Candidate frequency versus signed source speed graph: (−120, 295), (−60, 300), (0, 360), (60, 450), (120, 600). Units m/s and Hz. One point is intentionally incorrect.',caption:'Candidate plot from the supplied scenario data; no answer marked.'};
  if(q.stimulusSetId==='XI-U09-V423-S13-SUPERPOSITION-SNAPSHOT')return {file:'unit9-v423-superposition-snapshot.svg',alt:'Wave A ordinates at x 0, 1, 2, 3 m: +3, −1, −3, +1 mm. Wave B: −1, +2, +1, −2 mm.',caption:'Original spatial snapshot; marked samples only, no answer shown.',figureClass:'unit9-superposition-figure'};
  return null;
 }
