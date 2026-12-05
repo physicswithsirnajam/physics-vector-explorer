@@ -47,7 +47,7 @@ function renderResourceList(grade,active){
  const records=[...ids.map(id=>catalogue.resources.find(x=>x.id===id)),
    ...visibleUnits.filter(u=>u.practicePreviewStatus==='public-provisional').flatMap(u=>Array.isArray(u.previewResources)?u.previewResources:[]),
    ...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks),
-   ...visibleUnits.filter(u=>u.unit===7&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount===54)
+   ...visibleUnits.filter(u=>u.unit===7&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=54)
      .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise 84 provisional MCQs · Unscored',
        description:'Original-source-linked, provisional browser self-practice with four enrichment questions; no school score, cloud saving or certified per-question SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=7',access:'public-link'})),
@@ -175,7 +175,7 @@ function renderGrade(){
   card.append(top,desc,meta,note);
   const unitHref=(u.landingHref|| (isPublicStudyOnly(u)?u.learningPreviewHref:null))?safeHref(u.landingHref||u.learningPreviewHref):null;
   if(unitHref){const link=document.createElement('a');link.href=unitHref;link.className='btn btn-secondary btn-small';link.textContent=`Open Unit ${u.unit} ${u.practicePreviewStatus==='public-provisional'?'Learning Desk Preview':'Learning Desk'} ↗`;card.append(link);}
-  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount===54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount>=60)||(u.unit>=9&&u.practicePreviewStatus==='public-provisional'&&bankCount>0))){
+  if(hasBank&&Number.isInteger(u.unit)&&u.unit>=1&&(u.unit<=6||(u.unit===7&&u.practicePreviewStatus==='public-provisional'&&bankCount>=54)||(u.unit===8&&u.practicePreviewStatus==='public-provisional'&&bankCount>=60)||(u.unit>=9&&u.practicePreviewStatus==='public-provisional'&&bankCount>0))){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
     if(practiceHref){const practice=document.createElement('a');practice.href=practiceHref;practice.className='btn btn-primary btn-small';practice.textContent=`Practise Unit ${u.unit} MCQs ↗`;card.append(practice);}
   }
