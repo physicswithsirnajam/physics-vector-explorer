@@ -1,0 +1,31 @@
+name: V432 Unit 9 Air Column Direct Notes Import
+on:
+  pull_request:
+    paths:
+      - "question-bank/grade-11/unit-09-v432-*"
+      - "quality/master-progress/v432-u9-*"
+      - "scripts/test_grade11_v432_air_column_direct_import.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v432-air-column-direct-import.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/grade-11/unit-09-v432-*"
+      - "quality/master-progress/v432-u9-*"
+      - "scripts/test_grade11_v432_air_column_direct_import.cjs"
+      - "shared/practice-bank-unit9-v387-starter24.js"
+      - ".github/workflows/validate-grade11-v432-air-column-direct-import.yml"
+permissions:
+  contents: read
+jobs:
+  source-and-selected-bank:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_unit9_scenario_browser_sessions.cjs
+      - run: node scripts/test_grade11_v432_air_column_direct_import.cjs
+      - run: node scripts/test_grade11_v431_stationary_waves_direct_import.cjs
+      - run: node scripts/test_grade11_v430_beats_direct_import.cjs

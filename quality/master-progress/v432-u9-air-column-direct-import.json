@@ -1,0 +1,928 @@
+{
+  "version": "V432",
+  "baseCommit": "ad147da94e5a336deda0fecbde78d659d2d58eb8",
+  "verifiedPriorPR": 530,
+  "priorPrWorkflowsReturned": 100,
+  "priorV430MainWorkflowsReturned": 100,
+  "priorMainWorkflowsAtInitialCapture": {
+    "queued": 99,
+    "in_progress": 1
+  },
+  "priorRecord": "quality/master-progress/v431-u9-stationary-waves-direct-import.json",
+  "priorNotesDispositions": [
+    {
+      "id": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-226",
+      "released": false
+    },
+    {
+      "id": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-227",
+      "released": false
+    },
+    {
+      "id": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_existing_portal_overlap",
+      "reason": "Same definition already represented by XI-U09-V387-12; no duplicate release.",
+      "released": false
+    },
+    {
+      "id": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-228",
+      "released": false
+    },
+    {
+      "id": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close stem and wavelength options to guidebook U09-GB-102; retain for provenance review.",
+      "released": false
+    },
+    {
+      "id": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close stem and wavelength options to U09-GB-101 and adaptation Q37; retain.",
+      "released": false
+    },
+    {
+      "id": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-229",
+      "released": false
+    },
+    {
+      "id": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-230",
+      "released": false
+    },
+    {
+      "id": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-231",
+      "released": false
+    },
+    {
+      "id": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-232",
+      "released": false
+    },
+    {
+      "id": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Same fixed-end demand as source scenario U09-GB-124; retained conservatively.",
+      "released": false
+    },
+    {
+      "id": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-233",
+      "released": false
+    },
+    {
+      "id": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-234",
+      "released": false
+    },
+    {
+      "id": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close third-harmonic node/loop demand and options to U09-GB-131; retained.",
+      "released": false
+    },
+    {
+      "id": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-235",
+      "released": false
+    },
+    {
+      "id": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close formula-selection demand to U09-GB-118; retained.",
+      "released": false
+    },
+    {
+      "id": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-236",
+      "released": false
+    },
+    {
+      "id": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-237",
+      "released": false
+    },
+    {
+      "id": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close fourfold tension scaling to guidebook U09-GB-134; retained.",
+      "released": false
+    },
+    {
+      "id": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-238",
+      "released": false
+    },
+    {
+      "id": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close length/frequency scaling demand to U09-GB-130 and U09-GB-133; retained.",
+      "released": false
+    },
+    {
+      "id": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Stem/options/key preserved; explanation clarifies travelling components, not propagating standing modes. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-239",
+      "released": false
+    },
+    {
+      "id": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-240",
+      "released": false
+    },
+    {
+      "id": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-241",
+      "released": false
+    },
+    {
+      "id": "Q25",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-242",
+      "released": false
+    },
+    {
+      "id": "Q26",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-243",
+      "released": false
+    },
+    {
+      "id": "Q27",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-244",
+      "released": false
+    },
+    {
+      "id": "Q28",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-245",
+      "released": false
+    },
+    {
+      "id": "Q29",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-246",
+      "released": false
+    },
+    {
+      "id": "Q30",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-247",
+      "released": false
+    },
+    {
+      "id": "Q31",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-248",
+      "released": false
+    },
+    {
+      "id": "Q32",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-249",
+      "released": false
+    },
+    {
+      "id": "Q33",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-250",
+      "released": false
+    },
+    {
+      "id": "Q34",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-251",
+      "released": false
+    },
+    {
+      "id": "Q35",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-252",
+      "released": false
+    },
+    {
+      "id": "Q36",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "verified_merged_direct_import_v431",
+      "reason": "Original stem/options/key/explanation and scenario context preserved. PR #530 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V431-253",
+      "released": false
+    },
+    {
+      "id": "Q37",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q38",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q39",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q40",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q41",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q42",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q43",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q44",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q45",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q46",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q47",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    },
+    {
+      "id": "Q48",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Guidebook adaptation retained separately; no release or rights clearance.",
+      "released": false
+    }
+  ],
+  "sourceNotesManifest": "Grade11_Unit9_Topic9.7_PartA_44MCQs_Solved_Portal_Manifest.json",
+  "sourceNotesCanonicalJsonSha256": "ee41b34c5a45e9c915585b2a221f847477430698e40c829353f21e5fda551ac0",
+  "sourceNotesHashScope": "Parsed JSON serialization, not raw bytes.",
+  "sourceReinspection": {
+    "nbfPrintedPages": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175
+    ],
+    "nbfPdfPages": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175
+    ],
+    "nbfFigures": [
+      "9.9(a–c)",
+      "9.10(a–d)"
+    ],
+    "nbfAlternateSha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+    "guidebookPrintedPages": [
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346
+    ],
+    "guidebookPdfPages": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "guidebookSha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+    "guidebookTranscriptionCompared": "U09-GB-136–157, existing complete source transcription; scan spreads inspected, not every source option legible. No new fully audited publisher-position count.",
+    "frameworkPrintedPage": 9,
+    "frameworkPdfPage": 15,
+    "official": {
+      "D12": "Explain formation of harmonics in stationary waves; Summative Understanding",
+      "D10": "Illustrate experiments demonstrating stationary waves; Formative Application"
+    },
+    "scopeNotes": [
+      "Resonance tube experiment Fig9.10(d) retained for formative/activity phase; no end-correction knowledge required by framework.",
+      "Textbook pp173–174 labels second/third allowed closed-open modes second/third harmonics. Correct harmonic orders are 3 and 5 respectively; first and second overtones. Preserve source identity, avoid misleading terminology.",
+      "Direct pressure-node/antinode questions held for scope clarification: NBF describes particle motion, not an explicit pressure-pattern section.",
+      "Example9.4 and Assignment9.3 are string calculations; crosslink to 9.6 and later numerical phase, not new air-column coverage."
+    ]
+  },
+  "notesDispositions": [
+    {
+      "id": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-254",
+      "released": false
+    },
+    {
+      "id": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close to source U09-GB-145/146 and adapted Q40.",
+      "released": false
+    },
+    {
+      "id": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "scope_clarification_hold",
+      "reason": "Pressure standing-wave relation scientifically valid but not explicitly developed in inspected NBF pp170–174; retain for extension/scope review, not certified D12 harmonic content.",
+      "released": false
+    },
+    {
+      "id": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-255",
+      "released": false
+    },
+    {
+      "id": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "scope_clarification_hold",
+      "reason": "Pressure standing-wave relation scientifically valid but not explicitly developed in inspected NBF pp170–174; retain for extension/scope review, not certified D12 harmonic content.",
+      "released": false
+    },
+    {
+      "id": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-256",
+      "released": false
+    },
+    {
+      "id": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close to source U09-GB-140.",
+      "released": false
+    },
+    {
+      "id": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-257",
+      "released": false
+    },
+    {
+      "id": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_existing_portal_overlap",
+      "reason": "Existing XI-U09-V387-13 covers odd harmonics.",
+      "released": false
+    },
+    {
+      "id": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close to source U09-GB-139 including answer ratios.",
+      "released": false
+    },
+    {
+      "id": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-258",
+      "released": false
+    },
+    {
+      "id": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_existing_portal_overlap",
+      "reason": "Existing XI-U09-V387-14 covers second allowed mode/first overtone.",
+      "released": false
+    },
+    {
+      "id": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-259",
+      "released": false
+    },
+    {
+      "id": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close to source U09-GB-138 and adapted Q38.",
+      "released": false
+    },
+    {
+      "id": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Close to source U09-GB-137.",
+      "released": false
+    },
+    {
+      "id": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-260",
+      "released": false
+    },
+    {
+      "id": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-261",
+      "released": false
+    },
+    {
+      "id": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-262",
+      "released": false
+    },
+    {
+      "id": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-263",
+      "released": false
+    },
+    {
+      "id": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "scope_clarification_hold",
+      "reason": "Pressure standing-wave relation scientifically valid but not explicitly developed in inspected NBF pp170–174; retain for extension/scope review, not certified D12 harmonic content.",
+      "released": false
+    },
+    {
+      "id": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-264",
+      "released": false
+    },
+    {
+      "id": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Clarify unchanged end conditions; retain options/key/explanation.",
+      "selectedRuntimeId": "XI-U09-V432-265",
+      "released": false
+    },
+    {
+      "id": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-266",
+      "released": false
+    },
+    {
+      "id": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-267",
+      "released": false
+    },
+    {
+      "id": "Q25",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-268",
+      "released": false
+    },
+    {
+      "id": "Q26",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-269",
+      "released": false
+    },
+    {
+      "id": "Q27",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-270",
+      "released": false
+    },
+    {
+      "id": "Q28",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v432",
+      "reason": "Original stem/options/key/explanation and selected shared context retained.",
+      "selectedRuntimeId": "XI-U09-V432-271",
+      "released": false
+    },
+    {
+      "id": "Q29",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S2 retained: 0.50 m/340 m/s and 170/510 Hz closely match source U09-GB-152/153; no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q30",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S2 retained: 0.50 m/340 m/s and 170/510 Hz closely match source U09-GB-152/153; no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q31",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S2 retained: 0.50 m/340 m/s and 170/510 Hz closely match source U09-GB-152/153; no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q32",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S2 retained: 0.50 m/340 m/s and 170/510 Hz closely match source U09-GB-152/153; no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q33",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S3 retained: 400→200 Hz pair and ratio closely match source U09-GB-143/139; conservative review, no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q34",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S3 retained: 400→200 Hz pair and ratio closely match source U09-GB-143/139; conservative review, no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q35",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S3 retained: 400→200 Hz pair and ratio closely match source U09-GB-143/139; conservative review, no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q36",
+      "origin": "original",
+      "scenarioId": "S3",
+      "disposition": "source_proximity_hold",
+      "reason": "Complete S3 retained: 400→200 Hz pair and ratio closely match source U09-GB-143/139; conservative review, no partial release.",
+      "released": false
+    },
+    {
+      "id": "Q37",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q38",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q39",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q40",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q41",
+      "origin": "guidebook_adapted",
+      "scenarioId": "G1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q42",
+      "origin": "guidebook_adapted",
+      "scenarioId": "G1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q43",
+      "origin": "guidebook_adapted",
+      "scenarioId": "G1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    },
+    {
+      "id": "Q44",
+      "origin": "guidebook_adapted",
+      "scenarioId": "G1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Preserve source adaptation and complete G1 scenario separately; no rights or publication clearance.",
+      "released": false
+    }
+  ],
+  "notesDispositionCounts": {
+    "proposed_direct_import_v432": 18,
+    "source_proximity_hold": 13,
+    "scope_clarification_hold": 3,
+    "retained_existing_portal_overlap": 2,
+    "publisher_adaptation_hold": 8
+  },
+  "newBank": "question-bank/grade-11/unit-09-v432-18-original-provisional-ungraded.json",
+  "bankSha256": "df223b6a0f6f27f3aa49d7a60ff6e84fccbb96ee57179559a917334d17073147",
+  "selectedFingerprint": "bfa9c59ba11383373fce078ad2e51e002b161e1ae86dd3c96738f2c11be27c14",
+  "newIds": [
+    "XI-U09-V432-254",
+    "XI-U09-V432-255",
+    "XI-U09-V432-256",
+    "XI-U09-V432-257",
+    "XI-U09-V432-258",
+    "XI-U09-V432-259",
+    "XI-U09-V432-260",
+    "XI-U09-V432-261",
+    "XI-U09-V432-262",
+    "XI-U09-V432-263",
+    "XI-U09-V432-264",
+    "XI-U09-V432-265",
+    "XI-U09-V432-266",
+    "XI-U09-V432-267",
+    "XI-U09-V432-268",
+    "XI-U09-V432-269",
+    "XI-U09-V432-270",
+    "XI-U09-V432-271"
+  ],
+  "importPolicy": {
+    "exactStems": 17,
+    "exactOptionsKeysExplanations": 18,
+    "exactScenarioContexts": 1,
+    "newlyAuthoredQuestions": 0,
+    "amendment": {
+      "id": "Q22",
+      "original": "For an ideal pipe with unchanged effective length, if the speed of sound becomes 1.10 times its original value, every resonant frequency becomes:",
+      "revised": "For an ideal pipe with unchanged effective length and end conditions, if the speed of sound becomes 1.10 times its original value, every resonant frequency becomes:",
+      "reason": "Resonances scale with sound speed only if length, mode and end conditions are unchanged."
+    }
+  },
+  "counts": {
+    "priorTopicIntegrated": 2,
+    "proposedTopicIntegrated": 20,
+    "standaloneIntegrated": 16,
+    "scenarioQuestions": 4,
+    "scenarioGroups": 1,
+    "newDistinctDemands": 12,
+    "newRelatedVariants": 6,
+    "unit9": 255,
+    "grade11": 3024,
+    "mixed689": 1280,
+    "unitScenarioGroups": 22,
+    "unitSpecificHolds": 16
+  },
+  "qc": {
+    "priorIntegratedCompared": 237,
+    "specificHeldCompared": 16,
+    "exactIdStemCollisions": 0,
+    "newOptionsReviewed": 72,
+    "completeGroups": 1,
+    "independentApproval": false,
+    "officialItemCertification": false
+  },
+  "holds": {
+    "publisherRelease": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "After verified merge, direct import Topic9.8 Polarization existing 44-item manifest. Retain source-proximity, scope and diagram/experimental coverage follow-up for 9.5–9.7 before Unit9 closeout; no false completion or quota filler."
+}
