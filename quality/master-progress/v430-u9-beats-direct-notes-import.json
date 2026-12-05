@@ -1,0 +1,836 @@
+{
+  "version": "V430",
+  "baseCommit": "b145bc1ecf79c9473a48e4a17beca20412114b62",
+  "verifiedPriorPR": 528,
+  "priorPrWorkflowsReturned": 100,
+  "priorMainWorkflowsAtInitialCapture": {
+    "queued": 100
+  },
+  "priorRecord": "quality/master-progress/v429-u9-beats-source-audit-first8.json",
+  "sourceNotesManifest": "Grade11_Unit9_Topic9.5_PartA_44MCQs_Solved_Portal_Manifest.json",
+  "sourceNotesCanonicalJsonSha256": "05595bbb315d912e23869a9c3ade2910e4a75b1a5cc41ffbe729ef21e8057ee6",
+  "sourceNotesHashScope": "Parsed JSON serialization, not raw file bytes.",
+  "sourceReinspection": {
+    "nbf": {
+      "file": "11 Physics Book(9).pdf",
+      "sha256": "00cb6a4ac522ee1819d1b6d2384a152d3bd5b1035e2eb8fe8976e7453070f1fe",
+      "printedPages": [
+        165,
+        166,
+        180,
+        181
+      ],
+      "pdfPages": [
+        165,
+        166,
+        180,
+        181
+      ],
+      "originalScan": false
+    },
+    "guidebook": {
+      "file": "unit 9 (Guide Book) 11 physics(2).pdf",
+      "sha256": "fde0a66888294b77c061d639ed4405e75b89fae33f3f3112ff65a298ec07e7c6",
+      "printedPages": [
+        329,
+        330,
+        331,
+        332,
+        333
+      ],
+      "pdfPages": [
+        10,
+        11,
+        12
+      ],
+      "partialScenarioOptions": true
+    },
+    "framework": {
+      "sha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+      "printedPage": 10,
+      "pdfPage": 16,
+      "official": {
+        "D15": [
+          "Knowledge",
+          "Understanding"
+        ],
+        "D16": [
+          "Understanding",
+          "Application"
+        ]
+      }
+    }
+  },
+  "sourceCorrections": [
+    {
+      "id": "NBF-EX9.3",
+      "page": 166,
+      "guidebookPage": 331,
+      "status": "compulsory arithmetic correction",
+      "printedResultHz": 380,
+      "correctResultHz": 360,
+      "calculation": "abs(750-390)=360",
+      "laterPhase": "Preserve for numerical and textbook-solution QC; no source item release."
+    },
+    {
+      "id": "audibility",
+      "page": 165,
+      "status": "qualification",
+      "note": "10 Hz is an approximate separate-pulse perception guideline, not a physical maximum. Exact equal-frequency match inferred from no beats only when audible overlapping close tones and suitable observation conditions are known."
+    }
+  ],
+  "textbookCrosslinks": [
+    {
+      "position": 3,
+      "printedPage": 180,
+      "scope": "Slow beat perception versus physical interference; source wording qualified, previously indexed."
+    },
+    {
+      "position": 4,
+      "printedPage": 181,
+      "scope": "Direct beat-rate calculation; supporting Application under D15, previously indexed."
+    }
+  ],
+  "publisherAudit": {
+    "index": "quality/master-progress/v384-u9-guidebook-pdf7-14-83-source-slots.json",
+    "rows": [
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q01",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Wax loading generally lowers tuning-fork frequency; supplementary guidebook tuning technique, not explicitly NBF p166 string adjustment.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q02",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Rate is absolute frequency difference; avoid sign ambiguity.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q03",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Wording of maximum is scientifically overbroad: approximately 10 Hz is source audibility guideline, not a physical maximum.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q04",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Equal frequencies with fixed phase do not yield periodic beating.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q05",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Definition of beats; constructive interference alone is only one part of a beat cycle.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q06",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Simple frequency-difference calculation; supporting Application beyond D15 listed levels.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q07",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Ordered positive frequency difference, not sum or mean.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q08",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Different nearby frequencies required for clear slow beats; different phase alone is insufficient.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P331-BEAT-09-Q09",
+        "printedPage": 331,
+        "pdfPage": 11,
+        "review": "Musical beats arise from overlapping slightly unequal frequencies, not just physical string lengths.",
+        "reviewStatus": "individual_option_scope_review",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S09-04-Q01",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Nearby unequal-frequency superposition; source context preserved.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S09-04-Q02",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Absolute difference formula.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S09-04-Q03",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Two possible initial frequencies; a controlled adjustment can disambiguate.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S09-04-Q04",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "A reduced rate indicates closer tuning, not necessarily exact match.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S10-04-Q01",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Periodic loudness variation identifies beats.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S10-04-Q02",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Absolute difference leaves two possible source frequencies.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S10-04-Q03",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Increased difference suggests larger detuning under stated stable-reference assumption.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      },
+      {
+        "id": "XI-GB-U09-P332-S10-04-Q04",
+        "printedPage": 332,
+        "pdfPage": 12,
+        "review": "Large frequency separation prevents separate slow beat perception; no absolute physical cap.",
+        "reviewStatus": "partial_visual_review_fold_obscures_some_options",
+        "publisherStemImported": false,
+        "publisherOptionsImported": false,
+        "publisherKeyCertified": false,
+        "publisherRightsCleared": false,
+        "studentReleased": false
+      }
+    ],
+    "priorIndividuallyAudited": 83,
+    "newIndividuallyAudited": 9,
+    "cumulativeIndividuallyAudited": 92,
+    "partialScenarioPositions": 8,
+    "note": "All 17 source identities accounted for; eight scenario rows not counted fully audited because inner-fold text obscures some options. Preserve holds; complete source read needed for final publisher audit."
+  },
+  "notesDispositions": [
+    {
+      "id": "Q01",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc",
+      "selectedRuntimeId": "XI-U09-V430-213"
+    },
+    {
+      "id": "Q02",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-205",
+      "released": false
+    },
+    {
+      "id": "Q03",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-206",
+      "released": false
+    },
+    {
+      "id": "Q04",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-30 minimum mechanism; no release substitute.",
+      "released": false
+    },
+    {
+      "id": "Q05",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-207",
+      "released": false
+    },
+    {
+      "id": "Q06",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-208",
+      "released": false
+    },
+    {
+      "id": "Q07",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "source_proximity_hold",
+      "reason": "Uses guidebook Scenario9 frequency values; retain source-proximity hold.",
+      "released": false
+    },
+    {
+      "id": "Q08",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc",
+      "selectedRuntimeId": "XI-U09-V430-214"
+    },
+    {
+      "id": "Q09",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-31 equal-frequency boundary; preserve hold.",
+      "released": false
+    },
+    {
+      "id": "Q10",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc",
+      "selectedRuntimeId": "XI-U09-V430-215"
+    },
+    {
+      "id": "Q11",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-209",
+      "released": false
+    },
+    {
+      "id": "Q12",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-210",
+      "released": false
+    },
+    {
+      "id": "Q13",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-35 unsigned difference, numerical variation; review separately.",
+      "released": false
+    },
+    {
+      "id": "Q14",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-33 tuning convergence; no release substitute.",
+      "released": false
+    },
+    {
+      "id": "Q15",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Overlaps S1 Q27 and held equal-frequency boundary; retain without separate release.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc"
+    },
+    {
+      "id": "Q16",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-32 inverse period/frequency relation; related.",
+      "released": false
+    },
+    {
+      "id": "Q17",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-211",
+      "released": false
+    },
+    {
+      "id": "Q18",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-29 explains phase drift with steady source frequencies.",
+      "released": false
+    },
+    {
+      "id": "Q19",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "retained_related_no_additional_release",
+      "reason": "Difference-frequency interpretation already represented by V429.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc"
+    },
+    {
+      "id": "Q20",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "verified_merged_provisional_v429",
+      "reason": "Notes-derived independent rewrite; all four options reviewed, distinct numerical data where applicable; Q20 original source values replaced. PR #528 verified merged; deployment separate.",
+      "selectedRuntimeId": "XI-U09-V429-212",
+      "released": false
+    },
+    {
+      "id": "Q21",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc",
+      "selectedRuntimeId": "XI-U09-V430-216"
+    },
+    {
+      "id": "Q22",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-30 complete cancellation; related.",
+      "released": false
+    },
+    {
+      "id": "Q23",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "related_specific_held_no_substitution",
+      "reason": "Held V389-30 incomplete cancellation; related.",
+      "released": false
+    },
+    {
+      "id": "Q24",
+      "origin": "original",
+      "scenarioId": null,
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_pending_cumulative_qc",
+      "selectedRuntimeId": "XI-U09-V430-217"
+    },
+    {
+      "id": "Q25",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-218"
+    },
+    {
+      "id": "Q26",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-219"
+    },
+    {
+      "id": "Q27",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Stem/options/key preserved; explanation and shared S1 context clarify the matched resultant remains audible.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-220"
+    },
+    {
+      "id": "Q28",
+      "origin": "original",
+      "scenarioId": "S1",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-221"
+    },
+    {
+      "id": "Q29",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-222"
+    },
+    {
+      "id": "Q30",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-223"
+    },
+    {
+      "id": "Q31",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-224"
+    },
+    {
+      "id": "Q32",
+      "origin": "original",
+      "scenarioId": "S2",
+      "disposition": "proposed_direct_import_v430",
+      "reason": "Direct original stem/options/key/explanation preserved; source mapping and option QC added.",
+      "released": false,
+      "previousDisposition": "retained_complete_scenario_pending_qc",
+      "selectedRuntimeId": "XI-U09-V430-225"
+    },
+    {
+      "id": "Q33",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q34",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q35",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q36",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q37",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q38",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q39",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q40",
+      "origin": "guidebook_adapted",
+      "scenarioId": null,
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q41",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q42",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q43",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    },
+    {
+      "id": "Q44",
+      "origin": "guidebook_adapted",
+      "scenarioId": "GS1",
+      "disposition": "publisher_adaptation_hold",
+      "reason": "Keep publisher adaptation separate, no release or rights clearance. Q39 and GS1 altered demands require source crosswalk review.",
+      "released": false
+    }
+  ],
+  "notesDispositionCounts": {
+    "proposed_direct_import_v430": 13,
+    "verified_merged_provisional_v429": 8,
+    "related_specific_held_no_substitution": 8,
+    "source_proximity_hold": 1,
+    "retained_related_no_additional_release": 2,
+    "publisher_adaptation_hold": 12
+  },
+  "heldReview": [
+    {
+      "id": "XI-U09-V389-29",
+      "selectedVersion": "V390_PROPOSED",
+      "target": "beats origin relative phase drift",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-30",
+      "selectedVersion": "V393_REFINED",
+      "target": "beat minimum destructive interference",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-31",
+      "selectedVersion": "V390_PROPOSED",
+      "target": "equal-frequency boundary",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-32",
+      "selectedVersion": "V390_PROPOSED",
+      "target": "nonzero beat period inverse relation",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-33",
+      "selectedVersion": "V393_REFINED",
+      "target": "observed tuning convergence",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-34",
+      "selectedVersion": "V389_ORIGINAL",
+      "target": "prediction for tightening from below",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-35",
+      "selectedVersion": "V393_REFINED",
+      "target": "unsigned frequency difference",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    },
+    {
+      "id": "XI-U09-V389-36",
+      "selectedVersion": "V390_PROPOSED",
+      "target": "passing through matching pitch",
+      "review": "Selected text and four rationales re-read; key consistent with source scope. Preserve exact selected version and specific teacher hold; no activation or substitute release.",
+      "unchanged": true
+    }
+  ],
+  "newBank": "question-bank/grade-11/unit-09-v430-13-original-provisional-ungraded.json",
+  "bankSha256": "c7d8bde177dd21a8a59d4c857a319cd74735236ccc05e373f83dde1d5441d25d",
+  "selectedFingerprint": "993dcfd76d9e31c1277e87e019d5f4b60c25aad15d98b5bf5a48d63232b3673c",
+  "newIds": [
+    "XI-U09-V430-213",
+    "XI-U09-V430-214",
+    "XI-U09-V430-215",
+    "XI-U09-V430-216",
+    "XI-U09-V430-217",
+    "XI-U09-V430-218",
+    "XI-U09-V430-219",
+    "XI-U09-V430-220",
+    "XI-U09-V430-221",
+    "XI-U09-V430-222",
+    "XI-U09-V430-223",
+    "XI-U09-V430-224",
+    "XI-U09-V430-225"
+  ],
+  "importPolicy": {
+    "sourceOfTruth": "Use existing solved topic JSON; retain stems, options, keys, explanations and complete stimuli unless compulsory QC amendment. Deduplicate, preserve provenance and holds, add originals only for demonstrated gaps.",
+    "exactStemsOptionsKeys": 13,
+    "exactExplanations": 12,
+    "amendedExplanations": [
+      {
+        "id": "Q27",
+        "reason": "Equal frequency may produce silence under equal opposite phase; stimulus explicitly assumes audible resultant.",
+        "original": "Equal frequencies yield a zero beat rate, although sound continues.",
+        "revised": "Equal frequencies yield a zero beat rate; under the stated audible-resultant condition, the observer hears a steady note."
+      }
+    ],
+    "amendedScenarios": [
+      {
+        "id": "S1",
+        "reason": "Clarify audible resultant and stable phase at final setting; numerical data unchanged."
+      }
+    ],
+    "newlyAuthoredQuestions": 0,
+    "scenarioSourceComparison": "S1 known piano frequencies 444→442→440 and S2 300/303 Hz numerical/period tasks compared with prior guidebook index and supplied scenario transcription. Different context, data and question sequence; partial scan visibility remains and no full publisher audit or rights clearance claimed. Specific held IDs remain excluded; related applications not counted as distinct held-demand substitutes."
+  },
+  "counts": {
+    "priorTopicIntegrated": 8,
+    "proposedTopicIntegrated": 21,
+    "topicHeld": 8,
+    "topicCandidates": 29,
+    "standaloneIntegrated": 13,
+    "scenarioQuestions": 8,
+    "scenarioGroups": 2,
+    "newDistinctDemands": 3,
+    "newRelatedVariants": 10,
+    "unit9": 209,
+    "grade11": 2978,
+    "mixed689": 1234,
+    "unitScenarioGroups": 18,
+    "unitSpecificHolds": 16
+  },
+  "qc": {
+    "priorIntegratedCompared": 196,
+    "specificHeldCompared": 16,
+    "exactIdStemCollisions": 0,
+    "newOptionsReviewed": 52,
+    "completeGroups": 2,
+    "independentApproval": false,
+    "officialItemCertification": false
+  },
+  "holds": {
+    "publisherRelease": false,
+    "schoolScoring": false,
+    "cloudSaving": false,
+    "secureExam": false,
+    "overrideV393SpecificHold": false
+  },
+  "next": "After verified merge, compact Topic9.5 cumulative coverage review, then direct import Topic9.6 existing 48-item manifest. Remaining Unit9 manifests located. Units1–10 initial content milestone precedes UI/UX improvement; Grade XI Phase A has 14 units and is not complete at Unit10."
+}
