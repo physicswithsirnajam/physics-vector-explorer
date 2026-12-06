@@ -3,6 +3,11 @@ name: Publish approved GitHub Pages artifact
 
 on:
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main commit SHA
+        required: true
+        type: string
 
 permissions: {}
 
@@ -18,6 +23,16 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Confirm the dispatch resolves to the reviewed commit
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$EXPECTED_SHA" != "$RUN_SHA" ]]; then
+            echo "::error::Dispatch must resolve to the exact reviewed commit."
+            exit 1
+          fi
       - name: Confirm the owner selected Actions and preserved the existing URL
         shell: bash
         env:

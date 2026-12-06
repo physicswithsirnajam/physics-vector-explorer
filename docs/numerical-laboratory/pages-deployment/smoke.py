@@ -28,7 +28,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             pass
 
 
-def check(browser, base, width):
+def check(browser, base, width, additionally_absent):
     with browser.new_context(viewport={"width": width, "height": 900}, service_workers="block") as ctx:
         # Reject external requests and all methods that could write data.
         def loopback_only(route):
@@ -95,9 +95,13 @@ def check(browser, base, width):
         expect(page.locator("#login")).to_have_attribute("href", "./#learning-hub")
         assert page.goto(base + "portal/secure-lesson.html").ok
         expect(page.locator("#login-link")).to_have_attribute("href", "./#learning-hub")
-        assert page.goto(base + "build-your-physics-test.html").ok
+        assert page.goto(base + "build-your-physics-test.html?units=7%2C8").ok
         expect(page.locator("#units input").first).to_be_attached()
         expect(page.locator("#unit10-live-status")).to_contain_text("78")
+        expect(page.locator("#availabilityCount")).to_contain_text("567 eligible MCQ")
+        expect(page.locator("#pilotAvailability")).to_contain_text("Unit 7, Unit 8")
+        expect(page.locator('#units input[value="7"]')).to_be_checked()
+        expect(page.locator('#units input[value="8"]')).to_be_checked()
         assert page.goto(base + "practice-engine/").ok
         expect(page.locator("body")).to_contain_text("Physics with Sir Najam")
 
@@ -124,7 +128,7 @@ def check(browser, base, width):
                      "portal/firebase-config.js", "question-bank/manifest.json"):
             assert ctx.request.get(base + path, max_redirects=0).ok, path
         for path in ("local-dev/math-foundation/", "local-dev/math-foundation/index.html",
-                     "local-dev/math-foundation/catalog.js"):
+                     "local-dev/math-foundation/catalog.js", *additionally_absent):
             assert ctx.request.get(base + path, max_redirects=0).status == 404, path
         print(f"{width}px | project paths, navigation, simulations, portal shells, assets and {len(pages)} PDF pages passed")
 
@@ -133,6 +137,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("--chromium", help="path to system Chromium, if needed")
+    parser.add_argument("--expect-absent", action="append", default=[], metavar="PATH",
+                        help="verify another repository-relative URL returns 404")
     args = parser.parse_args()
     with TemporaryDirectory() as temporary:
         prefix = "physics-vector-explorer"
@@ -147,7 +153,7 @@ def main():
                     browser = playwright.chromium.launch(executable_path=args.chromium)
                     try:
                         for width in (1280, 390):
-                            check(browser, base, width)
+                            check(browser, base, width, args.expect_absent)
                     finally:
                         browser.close()
             finally:
