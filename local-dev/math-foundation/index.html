@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mathematical laboratory · Physics with Sir Najam</title>
+<link rel="stylesheet" href="lab.css">
+<script src="../../shared/sitewide-science-print-v112.js?v=112" defer></script>
+<script src="catalog.js" defer></script><script src="math.js" defer></script><script src="models.js" defer></script><script src="model-views.js" defer></script><script src="demo.js" defer></script>
+</head><body>
+<header><div class="wrap bar"><div class="brand"><img src="../../portal/assets/physics-with-sir-najam-official-logo.png" alt="" width="44" height="44">Physics with Sir Najam</div><a href="#notation">Notation ↓</a></div></header>
+<main class="wrap" data-psn-no-unit-format>
+<div class="intro"><p class="context">Numerical laboratory · Synthetic development fixtures</p><h1>Mathematical laboratory</h1><p>Change a measurement to trace it through the equation, calculation and plot.</p></div>
+<nav aria-label="Models"><button id="kinetic" aria-pressed="true">Kinetic energy</button><button id="uncertainty" aria-pressed="false">Power uncertainty</button></nav>
+<section class="panel" aria-labelledby="model-title">
+<div class="panel-head"><div><p class="context" id="field">Mechanics</p><h2 id="model-title">Kinetic energy</h2></div><button class="quiet" id="reset">Reset values</button></div>
+<div class="layout"><div class="controls"><p id="description">A cart moves at constant speed. Compare the effect of mass and speed on its kinetic energy.</p>
+<div id="inputs"></div><p id="error" role="status"></p>
+<div class="law"><h3>Model equation</h3><div id="symbol" class="equation">Energy equals half the mass times speed squared.</div></div>
+</div><div class="plot"><div class="plot-head"><h3 id="plot-title">Energy against speed</h3></div><label id="scale-control"><input id="fixed-scale" type="checkbox" checked> Fixed comparison scale</label><svg id="graph" viewBox="0 0 450 220" role="img" aria-labelledby="chart-name chart-summary"></svg><p id="legend"></p><p id="observation"></p></div></div>
+<section class="print-givens"><h3>Given and conditions</h3><p id="givens">No valid inputs selected.</p></section><div class="work"><div><h3>Live substitution</h3><div id="substitution" class="equation"></div><div id="intermediate" class="equation"></div></div><div class="result"><h3 id="result-title">Kinetic energy</h3><output id="result"></output></div></div>
+<details id="data"><summary>Numerical data</summary><table><caption id="caption"></caption><thead><tr><th id="x-head" scope="col"></th><th id="y-head" scope="col"></th><th id="ref-head" scope="col" hidden></th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+<div class="tools"><label><input id="text-mode" type="checkbox"> Read equations as text</label><button class="quiet" id="print">Print current view</button></div>
+<section id="notation" aria-labelledby="notation-title"><p class="context">Formula reference</p><h2 id="notation-title">Notation library</h2><div id="library"></div></section>
+<noscript><p>The static kinetic-energy law is shown above. Enable local JavaScript to change inputs and read the notation library.</p></noscript>
+</main></body></html>

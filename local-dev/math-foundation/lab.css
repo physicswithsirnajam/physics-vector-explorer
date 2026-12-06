@@ -1,0 +1,51 @@
+:root{color-scheme:light;--navy:#162d43;--teal:#11685b;--gold:#d6aa4e;--line:#cbd6d3;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--navy);background:#f4f6f2}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(1080px,calc(100% - 3rem));margin:auto}
+header{background:#142d41;color:white;border-bottom:3px solid var(--gold)}.bar,.brand,.panel-head,.tools,.plot-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.bar{padding:.65rem 0}.brand{justify-content:start;font-weight:650}.brand img{border-radius:50%}header a{color:#fff;font-size:.92rem}
+.intro{margin:2.25rem 0 1.5rem}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:.22em 0}h1{font-size:clamp(2.2rem,5vw,3.7rem)}h2{font-size:2.25rem}.context{font-size:.77rem;color:var(--teal);font-weight:700;letter-spacing:.095em;text-transform:uppercase;margin:0}p{line-height:1.55}h3,caption{font-size:.93rem;font-weight:680;margin:0 0 .8rem}
+button, input{font:inherit}button,summary,label input{cursor:pointer}button{border:1px solid var(--line);padding:.6em 1em;border-radius:.45rem;color:var(--navy);background:white}button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}:focus-visible{outline:3px solid #aa6406;outline-offset:3px}nav{display:flex;gap:.5em;margin-bottom:1rem;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1rem;overflow:hidden}.panel-head,.layout,.work{padding:1.4rem 1.65rem}.panel-head{border-bottom:1px solid var(--line)}.panel-head h2{margin-bottom:0}.layout,.work{display:grid;gap:1.65rem;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.controls>p:first-child{margin-top:0}.input-row{display:grid;grid-template-columns:1fr auto;gap:.2rem .7rem;margin:1rem 0;align-items:center}.input-row label{font-weight:650}.input-row input[type=number]{width:6.4em;padding:.45em;border:1px solid #8a9b9c;border-radius:.4rem}.input-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--teal)}.law{border-top:1px solid var(--line);padding-top:1rem}.law h3,.work h3{color:var(--teal)}.equation{max-width:100%;overflow-x:auto;padding:.35em .15em;line-height:1.7}.equation math{font-size:1.2em;margin:0;width:max-content;max-width:none}#error{color:#8d2822}
+.plot{background:#183b40;color:#fcfcf7;padding:1.1rem;border-radius:.7rem;align-self:stretch}.plot-head{align-items:baseline}.plot h3{font-size:1.13rem}.plot svg{display:block;width:100%;min-width:0;max-height:310px}.plot p{font-size:.9rem;color:#d1e7df;margin:.5rem 0 0}.plot svg text{fill:#e1efeb;font:13px system-ui,sans-serif}.work{border-top:1px solid var(--line);grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;background:#f8faf7}.result{border-left:3px solid var(--gold);padding-left:1.2rem}output{font:clamp(1.4rem,3vw,2.1rem) Georgia,serif}.quiet{font-size:.92em}details{border-top:1px solid var(--line);padding:1rem 1.65rem}summary{font-weight:650}table{border-collapse:collapse;width:100%;text-align:left;margin-top:.8rem}caption{text-align:left}td,th{border-bottom:1px solid var(--line);padding:.35rem}.tools{margin:1.1rem 0 3rem;flex-wrap:wrap}.tools input{accent-color:var(--teal)}#notation{margin-bottom:3rem}#library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1rem}.sample{padding:1.1rem;background:#fff;border:1px solid var(--line);border-radius:.6rem;min-width:0}
+@media(max-width:740px){.layout,.work{grid-template-columns:minmax(0,1fr)}.wrap{width:calc(100% - 1.5rem)}.panel-head,.layout,.work{padding:1rem}.panel-head{align-items:start}.panel-head h2{font-size:1.8rem}.intro{margin:1.45rem 0}.bar a{font-size:.82rem}.plot{padding:.8rem}#library{grid-template-columns:minmax(0,1fr)}}
+@media print{@page{size:A4;margin:14mm}body,.panel,.work,.sample,.plot{background:white;color:#142d41}.wrap{width:100%}header{background:white;color:#142d41;border-bottom:1pt solid}.intro{margin:1rem 0}.intro>p:last-child,header a,nav,.tools,.quiet,#inputs,.controls>p:first-child,summary{display:none}.panel{overflow:visible}.layout,.work{display:block}.plot{margin-top:1rem;border:1px solid #456;break-inside:avoid}.plot p,.plot svg text{color:#142d41;fill:#142d41}.plot svg line,.plot svg path{stroke:#315b60}.plot svg circle{fill:#ac6813;stroke:#152b3a}.result{margin-top:1rem}.sample,.work,.law,tr,.equation{break-inside:avoid}.equation{overflow:visible}.panel-head,.layout,.work,details{padding:.65rem 1rem}#notation{break-before:page}#library{grid-template-columns:1fr 1fr;gap:.4rem}.sample{padding:.65rem}.sample math{font-size:1em}h1{font-size:2rem}}
+
+@media print {
+  :root {font-size:10pt;background:white}
+  .plot svg {height:37mm}
+  .intro, .panel-head, .layout, .work, details {margin:0;padding:2.5mm}
+  .plot {padding:2mm;margin-top:2mm}
+  .layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);align-items:center}
+  .work {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .result {margin:0}
+  h1 {font-size:20pt}
+  .panel, .plot {overflow:visible}
+}
+
+#symbol, #substitution {background:#f0f6f4;border-radius:.4rem;padding:.45rem .65rem}
+#symbol math, #substitution math {font-size:1.5em}
+#intermediate math {font-size:1.28em}
+#intermediate {margin-top:.45rem}
+#scale-control {font-size:.9rem}
+#scale-control input {accent-color:#d6aa4e}
+.plot svg text {font-size:16px}
+.current-line {stroke:#a3e2d0}
+.reference-line {stroke:#f6c361;stroke-dasharray:7 5}
+.nominal {fill:#a3e2d0;stroke:#152e33;stroke-width:1.5}
+.reference-marker,.endpoint-marker {fill:none;stroke:#f6c361;stroke-width:2}
+#legend {font-weight:600}
+.print-givens {display:none}
+@media(max-width:390px) {
+  .plot svg text {font-size:18px}
+  td, th {font-size:.85rem;padding:.25rem}
+}
+@media print {
+  .print-givens {display:block;padding:2.5mm}
+  .print-givens p {margin:0}
+  #scale-control {display:none}
+  #symbol,#substitution {background:white}
+  #symbol math,#substitution math {font-size:1.36em}
+  .sample math {font-size:1.1em}
+  .plot svg .reference-marker,.plot svg .endpoint-marker {stroke:#745019}
+  body .psn-print-watermark {color:rgba(18,45,79,.075)!important}
+}
+
+#intermediate > div + div {margin-top:.28em}
