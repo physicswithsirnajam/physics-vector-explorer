@@ -1,0 +1,951 @@
+{
+  "version": "V447",
+  "baseCommit": "28517c332b250eaaac7ae063788a47c82b032f82",
+  "priorVerifiedPR": 545,
+  "priorPrWorkflowsAtCapture": {
+    "retrieved": 100,
+    "success": 100
+  },
+  "postMergeAtCapture": {
+    "retrieved": 100,
+    "queued": 99,
+    "inProgress": 1,
+    "publicDeploymentVerified": false
+  },
+  "counts": {
+    "unit7Integrated": 102,
+    "grade11Integrated": 3206,
+    "existingOriginalCandidates": 240,
+    "existingRetained": 138,
+    "liveScenarioGroups": 0,
+    "newDraftScenarioQuestions": 12,
+    "newDraftScenarioGroups": 3,
+    "newLiveQuestions": 0
+  },
+  "retainedByTopic": {
+    "7.1": 47,
+    "7.3": 44,
+    "7.2": 47
+  },
+  "retainedByPriorDisposition": {
+    "optional_teaching_or_cognitive_review": 15,
+    "held_overlap_or_related_practice": 7,
+    "source_explanation_repair": 2,
+    "compulsory_science_or_mapping_review": 48,
+    "supporting_or_cross_slo_scope_review": 40,
+    "retain_related_or_source_proximity_review": 12,
+    "stimulus_or_self_contained_revision": 14
+  },
+  "retainedIdentities": [
+    {
+      "id": "XI-U07-T071-Q001",
+      "topic": "7.1",
+      "number": 1,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q030",
+      "topic": "7.1",
+      "number": 30,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q031",
+      "topic": "7.1",
+      "number": 31,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q033",
+      "topic": "7.1",
+      "number": 33,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q034",
+      "topic": "7.1",
+      "number": 34,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q061",
+      "topic": "7.1",
+      "number": 61,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q063",
+      "topic": "7.1",
+      "number": 63,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q066",
+      "topic": "7.1",
+      "number": 66,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q068",
+      "topic": "7.1",
+      "number": 68,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q074",
+      "topic": "7.1",
+      "number": 74,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T073-Q005",
+      "topic": "7.3",
+      "number": 5,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T073-Q013",
+      "topic": "7.3",
+      "number": 13,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T073-Q023",
+      "topic": "7.3",
+      "number": 23,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T073-Q036",
+      "topic": "7.3",
+      "number": 36,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T073-Q052",
+      "topic": "7.3",
+      "number": 52,
+      "disposition": "optional_teaching_or_cognitive_review"
+    },
+    {
+      "id": "XI-U07-T071-Q009",
+      "topic": "7.1",
+      "number": 9,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "enrichment",
+      "reason": "Direct concept overlap with previously indexed guidebook B03 Q3; retain until exact scan comparison."
+    },
+    {
+      "id": "XI-U07-T072-Q064",
+      "topic": "7.2",
+      "number": 64,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "core",
+      "reason": "Near-equivalent to already integrated Q14 and guidebook B06 Q2/Q4/B08 Q5."
+    },
+    {
+      "id": "XI-U07-T072-Q065",
+      "topic": "7.2",
+      "number": 65,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "core",
+      "reason": "Near-equivalent to integrated Q32/Q73 residual deformation; preserve as related candidate."
+    },
+    {
+      "id": "XI-U07-T072-Q071",
+      "topic": "7.2",
+      "number": 71,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "core",
+      "reason": "Near-equivalent to integrated Q21 and guidebook S04 Q3 inverse-area demand; already enough at this milestone."
+    },
+    {
+      "id": "XI-U07-T072-Q075",
+      "topic": "7.2",
+      "number": 75,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "enrichment",
+      "reason": "Guidebook B07 Q3/Q5/Q11 directly covers glass brittleness; defer exact scan comparison."
+    },
+    {
+      "id": "XI-U07-T073-Q028",
+      "topic": "7.3",
+      "number": 28,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "core",
+      "reason": "Near-equivalent to integrated Q21 triangular area/linear mean force."
+    },
+    {
+      "id": "XI-U07-T073-Q050",
+      "topic": "7.3",
+      "number": 50,
+      "disposition": "held_overlap_or_related_practice",
+      "proposedRole": "core",
+      "reason": "Numerical doubling variant overlaps Q22 and source S07 Q4; retain, no new distinct credit."
+    },
+    {
+      "id": "XI-U07-T071-Q010",
+      "topic": "7.1",
+      "number": 10,
+      "disposition": "source_explanation_repair"
+    },
+    {
+      "id": "XI-U07-T071-Q076",
+      "topic": "7.1",
+      "number": 76,
+      "disposition": "source_explanation_repair"
+    },
+    {
+      "id": "XI-U07-T071-Q015",
+      "topic": "7.1",
+      "number": 15,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T071-Q062",
+      "topic": "7.1",
+      "number": 62,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q007",
+      "topic": "7.2",
+      "number": 7,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q008",
+      "topic": "7.2",
+      "number": 8,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q015",
+      "topic": "7.2",
+      "number": 15,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q017",
+      "topic": "7.2",
+      "number": 17,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q018",
+      "topic": "7.2",
+      "number": 18,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q019",
+      "topic": "7.2",
+      "number": 19,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q026",
+      "topic": "7.2",
+      "number": 26,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q038",
+      "topic": "7.2",
+      "number": 38,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q046",
+      "topic": "7.2",
+      "number": 46,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q047",
+      "topic": "7.2",
+      "number": 47,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q051",
+      "topic": "7.2",
+      "number": 51,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q052",
+      "topic": "7.2",
+      "number": 52,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q053",
+      "topic": "7.2",
+      "number": 53,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q054",
+      "topic": "7.2",
+      "number": 54,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q055",
+      "topic": "7.2",
+      "number": 55,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q056",
+      "topic": "7.2",
+      "number": 56,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q062",
+      "topic": "7.2",
+      "number": 62,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q063",
+      "topic": "7.2",
+      "number": 63,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q072",
+      "topic": "7.2",
+      "number": 72,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T072-Q076",
+      "topic": "7.2",
+      "number": 76,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q006",
+      "topic": "7.3",
+      "number": 6,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q007",
+      "topic": "7.3",
+      "number": 7,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q012",
+      "topic": "7.3",
+      "number": 12,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q014",
+      "topic": "7.3",
+      "number": 14,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q018",
+      "topic": "7.3",
+      "number": 18,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q019",
+      "topic": "7.3",
+      "number": 19,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q024",
+      "topic": "7.3",
+      "number": 24,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q031",
+      "topic": "7.3",
+      "number": 31,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q035",
+      "topic": "7.3",
+      "number": 35,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q042",
+      "topic": "7.3",
+      "number": 42,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q045",
+      "topic": "7.3",
+      "number": 45,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q046",
+      "topic": "7.3",
+      "number": 46,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q047",
+      "topic": "7.3",
+      "number": 47,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q049",
+      "topic": "7.3",
+      "number": 49,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q055",
+      "topic": "7.3",
+      "number": 55,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q056",
+      "topic": "7.3",
+      "number": 56,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q059",
+      "topic": "7.3",
+      "number": 59,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q060",
+      "topic": "7.3",
+      "number": 60,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q064",
+      "topic": "7.3",
+      "number": 64,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q065",
+      "topic": "7.3",
+      "number": 65,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q070",
+      "topic": "7.3",
+      "number": 70,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q071",
+      "topic": "7.3",
+      "number": 71,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q073",
+      "topic": "7.3",
+      "number": 73,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q078",
+      "topic": "7.3",
+      "number": 78,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q079",
+      "topic": "7.3",
+      "number": 79,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T073-Q080",
+      "topic": "7.3",
+      "number": 80,
+      "disposition": "compulsory_science_or_mapping_review"
+    },
+    {
+      "id": "XI-U07-T071-Q019",
+      "topic": "7.1",
+      "number": 19,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q020",
+      "topic": "7.1",
+      "number": 20,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q026",
+      "topic": "7.1",
+      "number": 26,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q037",
+      "topic": "7.1",
+      "number": 37,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q040",
+      "topic": "7.1",
+      "number": 40,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q044",
+      "topic": "7.1",
+      "number": 44,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q045",
+      "topic": "7.1",
+      "number": 45,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q046",
+      "topic": "7.1",
+      "number": 46,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q047",
+      "topic": "7.1",
+      "number": 47,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q048",
+      "topic": "7.1",
+      "number": 48,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q049",
+      "topic": "7.1",
+      "number": 49,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q050",
+      "topic": "7.1",
+      "number": 50,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q051",
+      "topic": "7.1",
+      "number": 51,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q052",
+      "topic": "7.1",
+      "number": 52,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q053",
+      "topic": "7.1",
+      "number": 53,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q054",
+      "topic": "7.1",
+      "number": 54,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q056",
+      "topic": "7.1",
+      "number": 56,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q057",
+      "topic": "7.1",
+      "number": 57,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q058",
+      "topic": "7.1",
+      "number": 58,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q059",
+      "topic": "7.1",
+      "number": 59,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q060",
+      "topic": "7.1",
+      "number": 60,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q064",
+      "topic": "7.1",
+      "number": 64,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q065",
+      "topic": "7.1",
+      "number": 65,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q071",
+      "topic": "7.1",
+      "number": 71,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q073",
+      "topic": "7.1",
+      "number": 73,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q077",
+      "topic": "7.1",
+      "number": 77,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q079",
+      "topic": "7.1",
+      "number": 79,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q080",
+      "topic": "7.1",
+      "number": 80,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T072-Q012",
+      "topic": "7.2",
+      "number": 12,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T072-Q013",
+      "topic": "7.2",
+      "number": 13,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T072-Q027",
+      "topic": "7.2",
+      "number": 27,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T072-Q036",
+      "topic": "7.2",
+      "number": 36,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T072-Q074",
+      "topic": "7.2",
+      "number": 74,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q032",
+      "topic": "7.3",
+      "number": 32,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q033",
+      "topic": "7.3",
+      "number": 33,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q048",
+      "topic": "7.3",
+      "number": 48,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q054",
+      "topic": "7.3",
+      "number": 54,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q061",
+      "topic": "7.3",
+      "number": 61,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q062",
+      "topic": "7.3",
+      "number": 62,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T073-Q067",
+      "topic": "7.3",
+      "number": 67,
+      "disposition": "supporting_or_cross_slo_scope_review"
+    },
+    {
+      "id": "XI-U07-T071-Q036",
+      "topic": "7.1",
+      "number": 36,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T071-Q067",
+      "topic": "7.1",
+      "number": 67,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T071-Q072",
+      "topic": "7.1",
+      "number": 72,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T071-Q075",
+      "topic": "7.1",
+      "number": 75,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q061",
+      "topic": "7.2",
+      "number": 61,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q066",
+      "topic": "7.2",
+      "number": 66,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q067",
+      "topic": "7.2",
+      "number": 67,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q070",
+      "topic": "7.2",
+      "number": 70,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q077",
+      "topic": "7.2",
+      "number": 77,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T073-Q039",
+      "topic": "7.3",
+      "number": 39,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T073-Q069",
+      "topic": "7.3",
+      "number": 69,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T073-Q076",
+      "topic": "7.3",
+      "number": 76,
+      "disposition": "retain_related_or_source_proximity_review"
+    },
+    {
+      "id": "XI-U07-T072-Q009",
+      "topic": "7.2",
+      "number": 9,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q020",
+      "topic": "7.2",
+      "number": 20,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q028",
+      "topic": "7.2",
+      "number": 28,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q029",
+      "topic": "7.2",
+      "number": 29,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q030",
+      "topic": "7.2",
+      "number": 30,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q031",
+      "topic": "7.2",
+      "number": 31,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q033",
+      "topic": "7.2",
+      "number": 33,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q034",
+      "topic": "7.2",
+      "number": 34,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q039",
+      "topic": "7.2",
+      "number": 39,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q040",
+      "topic": "7.2",
+      "number": 40,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q057",
+      "topic": "7.2",
+      "number": 57,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q079",
+      "topic": "7.2",
+      "number": 79,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T072-Q080",
+      "topic": "7.2",
+      "number": 80,
+      "disposition": "stimulus_or_self_contained_revision"
+    },
+    {
+      "id": "XI-U07-T073-Q003",
+      "topic": "7.3",
+      "number": 3,
+      "disposition": "stimulus_or_self_contained_revision"
+    }
+  ],
+  "sourceEvidence": {
+    "alternateTextbookFile": "11 Physics Book(10).pdf",
+    "actualPrintedPagesVisuallyInspected": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "exactPreviousExtractHashReverified": false,
+    "exactGuidebookScanReopened": false,
+    "guidebookFilenameRequested": "unit 7 (Guide Book) physics 11.pdf",
+    "priorGuidebookConceptPositions": 117,
+    "frameworkCandidateSloCodes": [
+      "P-11-B-22",
+      "P-11-B-24",
+      "P-11-B-25",
+      "P-11-B-27",
+      "P-11-B-28"
+    ]
+  },
+  "privateDraft": {
+    "filename": "V447_Unit7_Original_Scenario_Draft.json",
+    "sha256": "e2bfe6273ce15d310f18a3b65e2ef98914e9b1826cabe49e40b75f0b7a8f9b82",
+    "draftIds": [
+      "XI-U07-V447-Q001",
+      "XI-U07-V447-Q002",
+      "XI-U07-V447-Q003",
+      "XI-U07-V447-Q004",
+      "XI-U07-V447-Q005",
+      "XI-U07-V447-Q006",
+      "XI-U07-V447-Q007",
+      "XI-U07-V447-Q008",
+      "XI-U07-V447-Q009",
+      "XI-U07-V447-Q010",
+      "XI-U07-V447-Q011",
+      "XI-U07-V447-Q012"
+    ],
+    "groupIds": [
+      "XI-U07-V447-S01",
+      "XI-U07-V447-S02",
+      "XI-U07-V447-S03"
+    ],
+    "groupTopics": [
+      "7.1",
+      "7.2",
+      "7.3"
+    ],
+    "structuralChecks": "12 unique IDs, four options and one keyed option each, four complete members per group, disabled runtime, numerical recomputation; not portal loader tested",
+    "distinctDemandCredit": 0,
+    "provenance": "independently authored; overlapping conceptual practice deliberately not counted as new distinct demands",
+    "publicKeysIncluded": false
+  },
+  "safeguards": {
+    "noRuntimeChanges": true,
+    "noPublisherKeys": true,
+    "noSchoolScoring": true,
+    "noCloudSaving": true,
+    "noIndependentApprovalClaim": true,
+    "noOfficialItemCertification": true
+  },
+  "next": "Recover original guidebook and three exact private original manifests, screen all scenario items and retained originals against source and live inventory, then implement complete-group additive loader and regression tests before reviewed release. Phase A Unit7 remains priority."
+}
