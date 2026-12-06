@@ -7,12 +7,16 @@
   'use strict';
   const script=document.currentScript;
   if(!script || document.getElementById('psn-global-nav'))return;
+  if(script.hasAttribute('data-psn-compact-embed') && window.self!==window.top){
+    document.body.classList.add('psn-embedded-learning');
+    return;
+  }
   const root=new URL('../',script.src);
   const here=location.pathname;
   // V140: unit awareness from explicit unit filters, then physical learning pages.
   // Do not guess a unit for mixed-unit tests or unfiltered libraries.
   function activeUnitNumber(){
-    const chosen=new URLSearchParams(location.search).get('unit');
+    const chosen=script.dataset.psnUnit || new URLSearchParams(location.search).get('unit');
     if(/^(?:[1-9]|1[0-4])$/.test(chosen||''))return Number(chosen);
     const match=here.match(/\/unit-0?([1-9]|1[0-4])(?=[.\/-])/);
     return match?Number(match[1]):null;
@@ -78,6 +82,8 @@
   ];
   const isQuizInProgress=()=>{
     const quiz=document.getElementById('quiz'),result=document.getElementById('result');
+    const localQuiz=document.querySelector('[data-psn-active-quiz]');
+    if(localQuiz)return !localQuiz.hidden;
     return Boolean(quiz && !quiz.classList.contains('hidden') &&
       (!result||result.classList.contains('hidden')));
   };
@@ -97,6 +103,7 @@
   trigger.setAttribute('aria-label','Open unit resources menu');
   trigger.append(e('span','psn-nav-menu-icon','☰'),e('span','psn-nav-menu-text','Units & Resources'));
   const title=e('a','psn-nav-title');title.href=links[0].url;
+  title.addEventListener('click',permitNavigation);
   const logo=e('img');logo.src=new URL('portal/assets/physics-with-sir-najam-official-logo.png',root).href;
   logo.alt='';logo.loading='lazy';
   const brand=e('span',null,'Physics with Sir Najam');title.append(logo,brand);
@@ -655,6 +662,16 @@
       if(next.length)fragment.append(comingSoon(next,'Remaining Unit 10 · Planned learning'));
       if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
       content.replaceChildren(fragment);
+      // Give published numerical labs a visible shortcut as well as their unit
+      // entry. Only include links from the approved public catalogue.
+      const labLinks=active.flatMap(unit=>unit.resourceIds.map(id=>map.get(id)))
+        .filter(record=>record?.kind==='numerical-laboratory' && record.access==='public-link');
+      for(const record of [...new Set(labLinks)].reverse()){
+        const href=safeHref(record.href,portalBase);
+        if(!href)continue;
+        const shortcut=e('a',null,record.title);shortcut.href=href;
+        quick.prepend(setCurrent(shortcut));
+      }
       syncActiveUnit();
       live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
       loaded=true;

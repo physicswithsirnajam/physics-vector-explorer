@@ -22,12 +22,13 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 <main><p class="eyebrow">Explore · Public interactive activities</p><h1>Interactive Physics Simulations</h1>
 <p class="intro">Browse 31 original standalone models and 9 enhanced unit-specific learning labs already in this portal. Choose an NBF Grade XI unit (1–10), a broad topic, or a keyword. Concept videos and original notes are available in our Notes & Videos directory.</p>
 <div class="notice"><strong>Access & academic notice:</strong> These simulations are currently public GitHub Pages activities; opening the Student Portal is not required to view them. Unit and topic labels are provisional learning-navigation suggestions, not verified former Google Sites placements or independently confirmed FBISE/SLO mappings. These models are public demonstrations, not official assessments.</div>
+<div id="unit1-next-steps" class="notice" hidden aria-label="Unit 1 study alternatives"><strong>Unit 1 study alternatives:</strong> No original interactive simulation or enhanced learning lab is currently mapped to Unit 1. <a href="./unit-01.html">Open the Unit 1 Learning Desk</a> for study resources, or <a href="./simulations.html">browse simulations across other units</a>. This directory does not certify a Unit 1 simulation.</div>
 <section aria-label="Find simulations"><div class="controls">
 <div><label for="search">Search by name or topic</label><input id="search" type="search" placeholder="e.g., vectors, waves, energy" autocomplete="off"></div>
 <div><label for="topic">Physics topic</label><select id="topic"><option value="">All topics</option></select></div>
 <div><label for="unit">Grade XI unit</label><select id="unit"><option value="">All units (31)</option></select></div>
 </div><p id="results" role="status" aria-live="polite">Loading available simulations…</p><div class="cards" id="cards"></div>
-<div id="unit1-next-steps" class="notice" hidden aria-label="Unit 1 study alternatives"><strong>Unit 1 study alternatives:</strong> No original interactive simulation or enhanced learning lab is currently mapped to Unit 1. <a href="./unit-01.html">Open the Unit 1 Learning Desk</a> for study resources, or <a href="./simulations.html">browse simulations across other units</a>. This directory does not certify a Unit 1 simulation.</div></section>
+</section>
 <section class="lab-section" aria-label="Unit-specific interactive learning laboratories">
   <h2>Enhanced Unit Learning Labs</h2>
   <p class="lab-note">Nine additional interactive labs already exist in our lesson desks for Units 2–5. These are separate from the 31 original standalone simulations. They follow the same unit and topic filters.</p>
@@ -49,11 +50,11 @@ function render(){
   item.dataset.unit=String(s.unit);
   const ulabel=document.createElement('span');ulabel.className='unit-label';ulabel.textContent='Unit '+s.unit+' · '+(unitLabels[s.unit]||'Physics');
   const title=document.createElement('h2');title.textContent=s.title;
-  const note=document.createElement('p');note.textContent='Interactive public demonstration · Opens a separate simulation page.';
+  const note=document.createElement('p');note.textContent='Interactive public demonstration ·';
   const link=document.createElement('a');link.className='go';link.textContent='Open simulation ↗';
   // Only allow a simple filename with a .html suffix in this same GitHub Pages repository.
   if(!/^[a-z0-9-]+\.html$/.test(s.file))continue;
-  link.href=new URL('../'+s.file,location.href).href;link.target='_blank';link.rel='noopener noreferrer';
+  link.href=new URL('../'+s.file,location.href).href;
   item.append(badge,ulabel,title,note);
   if(s.additional){const extra=document.createElement('span');extra.className='enrichment';extra.textContent='Additional enrichment activity';item.append(extra);}
   item.append(link);cards.append(item);
@@ -68,7 +69,7 @@ function render(){
   const unitName=document.createElement('span');unitName.className='unit-label';unitName.textContent='Unit '+lab.unit+' · '+(unitLabels[lab.unit]||'Physics');
   const title=document.createElement('h2');title.textContent=lab.title;
   const note=document.createElement('p');note.textContent=lab.description||'Interactive unit laboratory';
-  const link=document.createElement('a');link.className='go';link.href=new URL(lab.file,location.href).href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open learning lab ↗';
+  const link=document.createElement('a');link.className='go';link.href=new URL(lab.file,location.href).href;link.textContent='Open learning lab ↗';
   item.append(badge,unitName,title,note,link);specializedLabs.append(item);
  }
  if(!matchingLabs.length)labResults.textContent='No unit-specific labs match these filters.';

@@ -11,7 +11,7 @@ const modelById = Object.fromEntries(Object.entries({
 }).map(([suffix, model]) => ['PHYS11-U01-' + suffix, model]));
 const academicIds = Object.keys(modelById);
 const Vm = require('node:vm');
-const {createOverlay, releasePath} = require('./unit1-stage.cjs');
+const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
 const digestPattern = /^[0-9a-f]{64}$/;
@@ -80,9 +80,23 @@ function assembleOverlay(records, read) {
   const base = 'local-dev/math-foundation/';
   for (const filename of interfaceFiles) files.set(releasePath + filename, read(base + 'interface/' + filename));
   for (const filename of foundationFiles) files.set('numerical-laboratory/' + filename, read(base + filename));
-  files.set(releasePath + 'index.html', read(base + 'interface/index.html')
+  let index = read(base + 'interface/index.html')
     .replace('  <meta name="robots" content="noindex,nofollow">\n', '')
-    .replaceAll('../../../', '../../').replace('private-activity.js', 'approved-activities.js'));
+    .replaceAll('../../../', '../../').replace('private-activity.js', 'approved-activities.js');
+  index = replaceOnce(index, "connect-src 'none'", "connect-src 'self'");
+  index = replaceOnce(index, '  <link rel="stylesheet" href="../lab.css">',
+    '  <link rel="stylesheet" href="../../shared/navigation.css?v=nav1">\n' +
+    '  <script src="../../shared/navigation.js?v=nav1" data-psn-unit="1" data-psn-compact-embed defer></script>\n' +
+    '  <link rel="stylesheet" href="../lab.css">');
+  index = replaceOnce(index, '<body>', '<body class="psn-student-lab">');
+  index = replaceOnce(index, '<div class="frame topbar">', '<div class="frame topbar">' +
+    '<div class="lab-portal-context"><nav aria-label="Breadcrumb"><ol>' +
+    '<li><a href="../../portal/">Grade XI Physics</a></li>' +
+    '<li><a href="../../portal/unit-01.html">Unit 1</a></li>' +
+    '<li aria-current="page">Numerical Laboratory</li></ol></nav>' +
+    '<a class="lab-desk-return" href="../../portal/unit-01.html">Return to Unit Learning Desk</a>' +
+    '<a id="open-full-lab" href="./" target="_blank" rel="noopener">Open full laboratory (new tab)</a></div>');
+  files.set(releasePath + 'index.html', index);
   files.set(releasePath + 'approved-activities.js',
     'globalThis.PSNApprovedActivities = ' + JSON.stringify(records) +
     ';globalThis.PSNAcademicOnly = true;globalThis.PSNStudentRelease = true;');

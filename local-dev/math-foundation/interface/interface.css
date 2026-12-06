@@ -291,3 +291,28 @@ body[data-batch="true"] .diagram:not([data-model=gravitational]):not([data-model
 [data-dimensional="true"] #intermediate { overflow-wrap: anywhere; }
 
 .source-identifier { white-space: nowrap; }
+
+
+/* The shared header provides on-screen branding. Keep the print header intact. */
+.psn-student-lab:has(> #psn-global-nav) .site-header .brand { display: none; }
+.psn-student-lab .skip:focus { position: fixed; z-index: 120; }
+.psn-student-lab .topbar { flex-wrap: wrap; gap: .55rem 1rem; padding-block: .65rem; }
+.psn-student-lab .lab-portal-context { min-width: 0; }
+.lab-portal-context ol {
+  display: flex; flex-wrap: wrap; gap: .2rem .5rem; align-items: baseline;
+  list-style: none; padding: 0; margin: 0 0 .25rem; color: #dce8f9; font-size: .85rem;
+}
+.lab-portal-context li + li::before { content: "/"; margin-inline-end: .5rem; color: #b1bfce; }
+.lab-portal-context a { color: #f5d18b; text-underline-offset: .18em; }
+.lab-desk-return, #open-full-lab { display: inline-block; padding-block: .25rem; font-size: .9rem; }
+#open-full-lab { display: none; }
+.psn-embedded-learning .lab-portal-context nav, .psn-embedded-learning .lab-desk-return { display: none; }
+.psn-embedded-learning #open-full-lab { display: inline-block; }
+.psn-student-lab.presentation #psn-global-nav,
+.psn-student-lab.presentation .lab-portal-context nav { display: none; }
+
+@media print {
+  .psn-student-lab .lab-portal-context { display: none; }
+  .psn-student-lab .site-header .brand { display: flex !important; }
+  .psn-student-lab .topbar { padding-top: 0; }
+}
