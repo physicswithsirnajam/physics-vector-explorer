@@ -66,7 +66,7 @@ assert.ok(!fs.existsSync(path.join(root,'portal','Grade11_Unit6_COMPLETE_MASTER_
 assert.ok(!fs.existsSync(path.join(root,'portal','unit-06.html')),'Full Unit6 course cannot be released with an unverified figure');
 console.log('V91 STATIC PASS — six original held keys, no certification, 560 Unit6 / 2,250 all XI unchanged, no cloud or auth changes.');
 async function verifyBrowser(){
- const {chromium}=require('playwright'),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
+ const {chromium}=require('playwright'),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'};
  const server=http.createServer((req,res)=>{
   const pathname=decodeURIComponent((req.url||'/').split('?')[0]),file=path.resolve(root,'.'+pathname);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}

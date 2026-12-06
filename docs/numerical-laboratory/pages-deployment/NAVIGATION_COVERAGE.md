@@ -4,10 +4,10 @@ The baseline is the 411-file Unit 1 archive published at `e6dc2fb2c178170c539f57
 
 | Published HTML shells | Before | Staged | Coverage |
 | --- | ---: | ---: | --- |
-| Shared portal navigation script | 91 | 103 | Unit 1 Laboratory, seven Unit 6 topic previews, Unit 6 Figure Study and Verification, Unit 6 balanced practice, Unit 10 ferrofluid formative study added. Portal sign-in and protected components retain their existing visibility and access controls. |
-| Shared compact simulation header | 25 | 30 | Archimedes flotation, Bernoulli–Venturi, continuity, superfluidity and terminal-velocity simulations gain the same library and portal links as the other standalone simulations. |
-| Purpose-specific HTML | 3 | 3 | Project-root redirect, Privacy & Account Information with a portal return, and V338 release verification with links to the relevant resources. |
-| Ordinary study, practice or simulation gap | 17 | 0 | The audit counts the 136 HTML files in each controlled inventory. A script reference counts a shell; visibility depends on its context. |
+| Shared portal navigation script | 91 | 102 | Unit 1 Laboratory, seven Unit 6 topic previews, Unit 6 Figure Verification, Unit 6 balanced practice, Unit 10 ferrofluid formative study added. Portal sign-in and protected components retain their existing visibility and access controls. |
+| Shared compact simulation header | 30 | 30 | 25 standalone brand headers and five Unit 6 return headers retained. Conventional simulation launches still open separately to keep the library selection available. |
+| Purpose-specific HTML | 4 | 4 | Project-root redirect, Privacy & Account Information with a portal return, V338 release verification with relevant resource links, and the intentionally script-free V90 figure gallery with its existing Learning Hub return. |
+| Ordinary study or practice gap | 11 | 0 | The audit counts the 136 HTML files in each controlled inventory. A script reference counts a shell; visibility depends on its context. |
 
 The shared Units & Resources drawer and Learning Hub read the same Lab resource entry from the staged learning catalogue. The release overlay supplies that entry only in **unit1** scope. Exam Quick Access lists the Laboratory under Unit 1 worked calculations. Signed-out portal and dashboard overview, Student Guide, Unit 1 Descriptive and Simulation Library gain direct links. The Unit 1 Learning Desk, Study Guide, Assignments, Worked Numericals, Textbook Resource Finder and SLO Study Finder retain their existing Laboratory links and stable activity IDs. The Simulation Library keeps numerical activities separate from the simulation counts.
 

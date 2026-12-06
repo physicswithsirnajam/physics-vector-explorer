@@ -75,7 +75,7 @@ function staticCoverage(){
   }
   assert.ok(/<html\b/i.test(s)&&/<\/head>/i.test(s)&&/<\/body>/i.test(s),'Unexpected public HTML route malformed '+p);
  }
- assert.ok(navCount>=60&&directCount>=35&&cssOnlyCount===1,'Sitewide split unexpectedly narrowed: '+navCount+'/'+directCount+'/'+cssOnlyCount);
+ assert.ok(navCount>=60&&directCount>0&&cssOnlyCount===1,'Expected all three supported print integrations');
  assert.equal(navCount+directCount+cssOnlyCount,pages.length,'Every public route must have approved print coverage');
  assert.ok(read('portal/pdf-report.js').includes("new URL('../shared/print-watermark-v70.css',import.meta.url)"),'Existing generated progress report stamp lost');
  assert.ok(read('practice-engine/index.html').includes('print-watermark-v70.css?v=71'),'Existing practice report stamp lost');

@@ -7,10 +7,6 @@
   'use strict';
   const script=document.currentScript;
   if(!script || document.getElementById('psn-global-nav'))return;
-  if(script.hasAttribute('data-psn-compact-embed') && window.self!==window.top){
-    document.body.classList.add('psn-embedded-learning');
-    return;
-  }
   const root=new URL('../',script.src);
   const here=location.pathname;
   // V140: unit awareness from explicit unit filters, then physical learning pages.
@@ -60,6 +56,11 @@
     document.head.appendChild(scienceScript);
   }
 
+  if(script.hasAttribute('data-psn-compact-embed') && window.self!==window.top){
+    document.body.classList.add('psn-embedded-learning');
+    return;
+  }
+
   const safeHref=(raw,base)=>{
     if(typeof raw!=='string'||!raw.trim())return null;
     try{
@@ -81,11 +82,10 @@
     link('assessment-blueprint/','FBISE Blueprint','blueprint')
   ];
   const isQuizInProgress=()=>{
-    const quiz=document.getElementById('quiz'),result=document.getElementById('result');
-    const localQuiz=document.querySelector('[data-psn-active-quiz]');
-    if(localQuiz)return !localQuiz.hidden;
-    return Boolean(quiz && !quiz.classList.contains('hidden') &&
-      (!result||result.classList.contains('hidden')));
+    const quiz=document.querySelector('[data-psn-active-quiz]')||document.getElementById('quiz');
+    const result=document.getElementById('result');
+    return Boolean(quiz && !quiz.hidden && !quiz.classList.contains('hidden') &&
+      (!result||result.hidden||result.classList.contains('hidden')));
   };
   function permitNavigation(event){
     if(isQuizInProgress() &&

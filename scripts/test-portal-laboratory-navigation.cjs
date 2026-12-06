@@ -130,10 +130,29 @@ async function main() {
     await page.goto(base + 'portal/simulations.html?unit=6');
     const simulation = page.locator('#cards .go').first();
     const simulationUrl = await simulation.getAttribute('href');
+    const popupEvent = page.waitForEvent('popup');
     await simulation.click();
-    await expect(page).toHaveURL(simulationUrl);
-    await page.getByRole('link', {name:'All Simulations', exact:true}).click();
-    await expect(page).toHaveURL(base + 'portal/simulations.html');
+    const simulationPage = await popupEvent;
+    await expect(simulationPage).toHaveURL(simulationUrl);
+    const libraryReturn = simulationPage.getByRole('link', {name:'Unit 6 Simulations', exact:true});
+    await expect(libraryReturn).toBeVisible();
+    await libraryReturn.click();
+    await expect(simulationPage).toHaveURL(base + 'portal/simulations.html?unit=6');
+    await simulationPage.close();
+
+    for (const name of [
+      ...Array.from({length:7}, (_, index) => 'unit-06-topic-6' + (index + 1) + '-preview'),
+      'unit-06-figure-verification-v91',
+      'unit-06-balanced-mcq-v95c1', 'unit-10-ferrofluid-v441'
+    ]) {
+      await page.goto(base + 'portal/' + name + '.html');
+      await expect(page.locator('#psn-global-nav')).toBeVisible();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, name);
+    }
+
+    await page.goto(base + 'portal/unit-06-topic-61-preview.html');
+    await page.locator('#psn-global-nav .psn-nav-links a[href$="exam-quick-access.html"]').click();
+    await expect(page).toHaveURL(base + 'portal/exam-quick-access.html');
 
     await page.goto(base + 'build-your-physics-test.html?unit=5');
     await page.locator('#quickStartLink').click();

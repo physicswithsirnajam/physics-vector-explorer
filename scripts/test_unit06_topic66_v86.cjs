@@ -100,7 +100,7 @@ assert.match(html,/2,250 MCQs/);
 assert.doesNotMatch(client,/firebase|firestore|localStorage\.setItem/i);
 assert.ok(!fs.existsSync(path.join(root,'portal','Grade11_Unit6_COMPLETE_MASTER_ALL.pdf')),'Owner private PDF unexpectedly published');
 async function browser(){
- const {chromium}=require('playwright'),mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
+ const {chromium}=require('playwright'),mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'};
  const server=http.createServer((req,res)=>{
   const pathname=decodeURIComponent((req.url||'/').split('?')[0]),local=path.resolve(root,'.'+pathname);
   if(!local.startsWith(root+path.sep)||!fs.existsSync(local)||!fs.statSync(local).isFile()){res.writeHead(404);res.end();return;}

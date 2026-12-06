@@ -83,6 +83,7 @@ function assembleOverlay(records, read) {
   let index = read(base + 'interface/index.html')
     .replace('  <meta name="robots" content="noindex,nofollow">\n', '')
     .replaceAll('../../../', '../../').replace('private-activity.js', 'approved-activities.js');
+  index = replaceOnce(index, '  <script src="../../shared/sitewide-science-print-v112.js?v=112" defer></script>\n', '');
   index = replaceOnce(index, "connect-src 'none'", "connect-src 'self'");
   index = replaceOnce(index, '  <link rel="stylesheet" href="../lab.css">',
     '  <link rel="stylesheet" href="../../shared/navigation.css?v=nav1">\n' +

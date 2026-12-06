@@ -92,7 +92,7 @@ async function browserCheck(){
      const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
      const file=path.resolve(root,'.'+pathname);
      if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return;}
-     const ext=path.extname(file),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png'};
+     const ext=path.extname(file),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png'};
      res.writeHead(200,{'Content-Type':mime[ext]||'text/plain','Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
    }catch(e){res.writeHead(500);res.end(String(e));}
  });
