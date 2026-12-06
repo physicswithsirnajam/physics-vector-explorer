@@ -120,7 +120,9 @@
     list.append(a);
   }
   inner.append(trigger,title,list);nav.append(inner);
-  document.body.prepend(nav);
+  const skipLink=document.body.firstElementChild;
+  if(skipLink?.matches('a.skip[href^="#"]'))skipLink.after(nav);
+  else document.body.prepend(nav);
 
   const backdrop=e('div');backdrop.id='psn-nav-backdrop';backdrop.hidden=true;
   backdrop.setAttribute('aria-hidden','true');

@@ -20,6 +20,7 @@
 | Workstream | Verified position | Next eligible work |
 | --- | --- | --- |
 | Grade XI Unit 1 Numerical Laboratory | **Complete for the approved V1.6 release.** All 15 ungraded Learn and Explore activities are live. All 411 deployed file hashes matched the approved archive. [External verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47685325267) | Maintain the released scope and address the recorded accessibility backlog. Each future unit is a separate scoped release. [Repeatable procedure](../../docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md) |
+| Universal portal navigation and Laboratory discoverability | **Essential usability improvement.** Staged Unit 1 header, desk return, catalogue discovery, and wider study route coverage. | Review and verify the next controlled **unit1** publication. Keep Unit 7 next for MCQ Phase A. [Coverage audit](../../docs/numerical-laboratory/pages-deployment/NAVIGATION_COVERAGE.md) |
 | Grade XI syllabus-wide MCQ Phase A | **Open.** The Unit 1 Laboratory milestone does not change MCQ completion, source dispositions or phase gates. | Continue **Unit 7** with exact private source recovery, V447 scenario overlap reconciliation, then loader/browser checks for eligible complete groups. [Phase register](PHASE_PROGRESS_REGISTER.json) |
 
 ## Phased delivery order
