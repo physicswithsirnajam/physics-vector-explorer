@@ -1,6 +1,8 @@
 # Unit 1 source and data audit
 
-The supplied solution manifest is a private review input. The audit used its original bytes, the repository’s Unit 1 resources and its assessment blueprint. The only unit supplied for this milestone was Unit 1. The project’s stated ten-unit total of 153 records remains outside this verification.
+The supplied solution manifest is a private review input. The audit used its original bytes, the repository’s Unit 1 resources and its assessment blueprint. Codex inspected the 15 Unit 1 records locally. The table below reports that audit.
+
+**Independent inventory reported by the owner and ChatGPT.** Across the ten Grade XI manifests, the reviewers counted 41 worked examples, 36 assignments and 76 end-of-unit numericals, for 153 records with 153 unique IDs. Codex did not repeat the ten-manifest count. The inventory establishes coverage by category and ID. Individual records retain their academic, grading, source-rights and publication holds.
 
 | Check | Result |
 | --- | --- |

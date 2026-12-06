@@ -30,3 +30,9 @@ Run each as `node scripts/<filename>` from the repository root with the test's n
 - Checked local Markdown targets in the new documents and the isolated branch's changed-file inventory. All additions are documentation. The supplied policy includes intentional Markdown hard breaks, preserved byte for byte.
 
 **Pending evidence.** The full workflow suite, production site, account permissions and student records were outside this local run. The proposed renderer, pilot controls, feedback, classroom projection, assistive technology, low-end performance, protected delivery and printed pilot worksheets require a future authorized build. All ten pilot release gates remain open. [Acceptance plan](ACCEPTANCE.md)
+
+## Draft PR verification · 6 December 2026
+
+Codex verified the reviewed foundation commit `d5a0c8df` contained nine added documents and 363 added lines, then rebased the unpublished branch cleanly on `b7e48339` (V445). All eleven scripts listed above were rerun against the rebased application tree and exited 0. The 91 local Markdown references resolved, including the linked HTML anchors. The policy matched the supplied bytes and the root agent instructions matched the reviewed foundation. The complete branch diff contains only the nine named Markdown documents. Private source manifests, keys, scans and the reviewer worksheet are excluded from the change set.
+
+The ten-manifest inventory, comparison with the owner's textbook page images, FBISE classification cross-check and agreement with the private calculation worksheet are findings reported by the owner and ChatGPT. Codex's local PR checks covered repository regressions, documentation and scope. All ten pilot release gates remain open.
