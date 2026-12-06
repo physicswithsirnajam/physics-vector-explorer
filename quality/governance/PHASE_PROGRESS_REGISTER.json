@@ -436,8 +436,9 @@
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
           "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
-          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
+          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
+          "nextHeldCandidateCount": 8
         },
         {
           "topicId": "7.2",
@@ -454,8 +455,9 @@
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
           "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
-          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
+          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
+          "nextHeldCandidateCount": 7
         },
         {
           "topicId": "7.3",
@@ -472,21 +474,23 @@
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
           "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
-          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
+          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
+          "nextHeldCandidateCount": 10
         }
       ],
-      "sourceVerification": "Four recovered JSONs matched 250/250 uploaded Word stems/options/key labels/explanations. Topic7.1 all 80 historical row fingerprints match despite changed DOCX hash; Topics7.2/7.3 exact historical file hashes. Prior NBF/official framework source audits retained; no fresh guidebook audit claimed.",
-      "academicQC": "30 selected originals with prior flag screening, four options, source IDs, numerical checks and explicit assumptions (16 derived stem clarifications). 156 originals remain for review; all publisher keys held.",
+      "sourceVerification": "V444 all 250 Word/JSON rows reconciled. V445 three exact recovered manifest hashes match V444; actual NBF printed pp113–116,121–123 visually reopened, framework B22–28 reviewed. No fresh full guidebook audit claimed.",
+      "academicQC": "156 remaining originals dispositioned by prior flag and next-pass priority; 25 private held candidates prepared (15 proposed core, 10 enrichment; 16 prior flagged). 12 near-equivalent or source-proximity review; remaining 119 prior flags triaged, not fully reviewed. See quality/master-progress/v445-u7-remaining156-source-dispositions.json",
       "humanApproval": "No independent human teacher signoff; provisional only.",
-      "publication": "V443 main has 54 Unit7/3158 GradeXI central; V444 draft proposes 84/3188. CI, reviewed merge and deployment pending.",
-      "latestVerifiedPR": null,
-      "latestVerifiedMerge": null,
+      "publication": "V444 verified merged; 84 Unit7 / 3188 GradeXI central; 193/193 retrieved pre-merge workflows passed. Post-merge deployment not yet verified. V445 25 source-linked candidates held, no current count change.",
+      "latestVerifiedPR": 543,
+      "latestVerifiedMerge": "0f113e57d1370a3c206f2a8ec2c5f4551cb93901",
       "blockers": [
-        "V444 historical count-based CI and browser verification pending; do not merge while failing.",
-        "Remaining 156 original candidates and genuine grouped scenarios, source audits, independent teacher review and rights."
+        "V444 post-merge Pages/deployment verification outstanding.",
+        "V445 candidate source-overlap and final four-option QC, technical integration and tests pending.",
+        "Remaining 131 other original candidates, complete shared-stimulus scenarios, publisher rights and independent academic approval."
       ],
-      "nextTask": "Finish V444 technical validation, then reconcile remaining candidates in larger source-bound batches and develop genuine grouped scenarios. No phase advance."
+      "nextTask": "Complete V445 candidate source review and eligible additive integration with stable source-derived inventory tests. Retain remaining flags and Phase A priority."
     },
     {
       "unit": 8,
