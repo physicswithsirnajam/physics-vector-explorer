@@ -15,6 +15,7 @@ import tempfile
 sys.dont_write_bytecode = True
 
 from compose import BANK, FEEDBACK, LAB_ADD, RESTRICTED, STUDENT, laboratory, unit5, verified_input
+from package_pages import pack
 
 REQUIRED = {
     ".nojekyll", "index.html", "vector-explorer.html", "portal/index.html",
@@ -159,29 +160,13 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             staged_input.unlink()
             shutil.rmtree(review)
 
-        with tarfile.open(artifact, "w", format=tarfile.PAX_FORMAT) as package:
-            for path in sorted(final_paths):
-                info = tarfile.TarInfo("./" + path)
-                info.size = (site / path).stat().st_size
-                with (site / path).open("rb") as copied:
-                    package.addfile(info, copied)
-        files = {}
-        with tarfile.open(artifact) as package:
-            for member in package:
-                path = member.name.removeprefix("./")
-                if not member.isfile() or path in files or path not in final_paths:
-                    raise ValueError(f"Unexpected Pages tar member: {member.name!r}")
-                files[path] = hashlib.file_digest(package.extractfile(member), "sha256").hexdigest()
-                with (site / path).open("rb") as copied:
-                    if files[path] != hashlib.file_digest(copied, "sha256").hexdigest():
-                        raise ValueError(f"Pages tar does not match the preview: {path!r}")
-        if missing := final_paths - files.keys():
-            raise ValueError(f"Missing tar members: {sorted(missing)}")
+        files, archive = pack(site, artifact, final_paths)
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
         inventory = json.dumps(
-            {"commit": commit, "exclusions": entries, "omitted": sorted(excluded), "content_pins": pins, "files": files},
+            {"commit": commit, "exclusions": entries, "omitted": sorted(excluded), "content_pins": pins,
+             "archive": archive, "files": files},
             sort_keys=True, indent=2,
         ).encode() + b"\n"
         digest = hashlib.sha256(inventory).hexdigest()
