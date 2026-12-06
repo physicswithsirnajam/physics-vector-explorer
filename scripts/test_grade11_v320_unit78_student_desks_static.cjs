@@ -17,9 +17,9 @@ const directory=read('portal/textbook-exercise-status-v216.html');
 const css=read('portal/unit78-learning-desk-v320.css');
 const core=manifest.grades.find(g=>g.grade===11);
 assert.equal(core.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(core.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,84);
-assert.equal(u7.partialTestBuilderMcqCount,84);
-assert.equal(u7.ungradedEnrichmentMcqCount,4);
+assert.equal(core.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+assert.equal(u7.ungradedEnrichmentMcqCount,require('./lib/unit7-live-inventory.cjs').enrichment);
 assert.equal(u7.cloudResultSaving,false);
 assert.equal(u7.examReady,false);
 assert.equal(u7.questionBankCount,0);
@@ -70,10 +70,10 @@ for(const u of [u7,u8]){
 }
 const page7=read('portal/unit-07-learning-desk-v320.html');
 const page8=read('portal/unit-08-learning-desk-v320.html');
-assert.match(page7,/84 provisional/);
-assert.match(page7,/84 MCQs/);
+assert.match(page7,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional'));
+assert.match(page7,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' MCQs'));
 assert.match(page7,/34 items/);
-assert.match(page7,/156 original topic MCQs/);
+assert.match(page7,new RegExp(require('./lib/unit7-live-inventory.cjs').held+' original topic MCQs'));
 assert.match(page7,/same applied load/);
 assert.ok(page7.includes('href="../build-your-physics-test.html?unit=7"'));
 assert.ok(page8.includes('build-your-physics-test.html?unit=8'),'Independent ungraded Unit8 practice must be accessible; original NBF exercises remain held');
@@ -99,8 +99,8 @@ assert.ok(hub.includes("id:'v320-unit7-provisional-practice'"),'Unit7 MCQs not i
 assert.match(hub,new RegExp('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs'));
 assert.match(hub,/u\.unit===7&&u\.practicePreviewStatus==='public-provisional'&&bankCount>=54/);
 assert.match(nav,/unit\.landingHref\|\|unit\.learningPreviewHref/);
-assert.match(quick,/84 original-source|84 source-linked/);
-assert.match(directory,/remaining 156 topic MCQs remain held/);
+assert.match(quick,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' (original-source|source-linked)'));
+assert.match(directory,new RegExp('remaining '+ require('./lib/unit7-live-inventory.cjs').held +' topic MCQs remain held'));
 assert.match(directory,/href="\.\/unit-07-learning-desk-v320\.html"/);
 assert.equal((quick.match(/href="\.\/unit-08-topic8/g)||[]).length,10,'Original ten quick-access links must remain');
 assert.ok(guide.includes('href="portal/exam-quick-access.html#unit7-unscored-study-preview"'));

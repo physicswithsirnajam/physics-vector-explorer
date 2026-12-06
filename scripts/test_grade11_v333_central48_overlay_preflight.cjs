@@ -83,7 +83,7 @@ assert.equal(stagedRuntime.expected[8],48);
  }
  assert.deepEqual(keys,{A:3,B:3,C:3,D:3});
  assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal,'V334 activates the already verified 36+12 overlay; V333 isolated adapter remains unchanged');
- assert.equal(unit7.partialTestBuilderMcqCount,84);
+ assert.equal(unit7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
  assert.equal(unit8.partialTestBuilderMcqCount,u8Live.count);
  assert.equal(unit8.assessmentStatus,'not-published');
  assert.equal(unit8.questionBankCount,0);

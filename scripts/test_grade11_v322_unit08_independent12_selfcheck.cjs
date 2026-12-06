@@ -80,8 +80,8 @@ for(const x of exactCalculationChecks){
 }
 assert.equal(g.coreReleasedBankMcqCount,2250);
 assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,84);
-assert.equal(u7.partialTestBuilderMcqCount,84);
+assert.equal(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(u8.questionBankCount,0);
 assert.equal(u8.assessmentStatus,'not-published');
 assert.notEqual(u8.examReady,true);

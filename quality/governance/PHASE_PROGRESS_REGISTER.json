@@ -408,15 +408,15 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 84,
+        "liveProvisional": 102,
         "originalDevelopedKnown": 240,
-        "originalHeldKnown": 156,
+        "originalHeldKnown": 138,
         "straightKnown": 180,
         "scenarioQuestionsKnown": 0,
         "scenarioGroupsKnown": 0,
         "textbookMcqPositionsKnown": 10,
-        "guidebookMcqPositionsKnown": null,
-        "originalIntegratedKnown": 84,
+        "guidebookMcqPositionsKnown": 117,
+        "originalIntegratedKnown": 102,
         "standaloneSituationKnown": 60,
         "textbookOtherExercisePositionsKnown": 24
       },
@@ -430,15 +430,15 @@
           ],
           "existingOriginalCandidates": 80,
           "planningBenchmarkOnly": true,
-          "liveProvisional": 26,
-          "retainedOriginals": 54,
+          "liveProvisional": 33,
+          "retainedOriginals": 47,
           "straightCandidates": 60,
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
-          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
-          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
-          "nextHeldCandidateCount": 8
+          "latestBatch": "question-bank/grade-11/unit-07-v446-18-reviewed-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v446-u7-18-original-additive-release.json",
+          "developmentStatus": "V446 proposed reviewed original additions; comprehensive coverage and independent approval pending",
+          "nextHeldCandidateCount": 1
         },
         {
           "topicId": "7.2",
@@ -449,15 +449,15 @@
           ],
           "existingOriginalCandidates": 80,
           "planningBenchmarkOnly": true,
-          "liveProvisional": 30,
-          "retainedOriginals": 50,
+          "liveProvisional": 33,
+          "retainedOriginals": 47,
           "straightCandidates": 60,
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
-          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
-          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
-          "nextHeldCandidateCount": 7
+          "latestBatch": "question-bank/grade-11/unit-07-v446-18-reviewed-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v446-u7-18-original-additive-release.json",
+          "developmentStatus": "V446 proposed reviewed original additions; comprehensive coverage and independent approval pending",
+          "nextHeldCandidateCount": 4
         },
         {
           "topicId": "7.3",
@@ -468,29 +468,28 @@
           ],
           "existingOriginalCandidates": 80,
           "planningBenchmarkOnly": true,
-          "liveProvisional": 28,
-          "retainedOriginals": 52,
+          "liveProvisional": 36,
+          "retainedOriginals": 44,
           "straightCandidates": 60,
           "standaloneSituations": 20,
           "scenarioGroupsKnown": 0,
-          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
-          "latestBatchQc": "quality/master-progress/v445-u7-remaining156-source-dispositions.json",
-          "developmentStatus": "V444 verified merged; V445 source-linked candidate review pending release",
-          "nextHeldCandidateCount": 10
+          "latestBatch": "question-bank/grade-11/unit-07-v446-18-reviewed-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v446-u7-18-original-additive-release.json",
+          "developmentStatus": "V446 proposed reviewed original additions; comprehensive coverage and independent approval pending",
+          "nextHeldCandidateCount": 2
         }
       ],
-      "sourceVerification": "V444 all 250 Word/JSON rows reconciled. V445 three exact recovered manifest hashes match V444; actual NBF printed pp113–116,121–123 visually reopened, framework B22–28 reviewed. No fresh full guidebook audit claimed.",
-      "academicQC": "156 remaining originals dispositioned by prior flag and next-pass priority; 25 private held candidates prepared (15 proposed core, 10 enrichment; 16 prior flagged). 12 near-equivalent or source-proximity review; remaining 119 prior flags triaged, not fully reviewed. See quality/master-progress/v445-u7-remaining156-source-dispositions.json",
+      "sourceVerification": "V445 verified merged. V446 rechecked 25/25 exact recovered-manifest source rows, hashes and original key labels, compared against 84 integrated originals and the 117 previously visually indexed guidebook positions (concept summaries, not fresh scan). Exact original guidebook scan unavailable; direct source-proximate items retained. Prior actual NBF scope retained.",
+      "academicQC": "V446 selects 18 of 25 private candidates (8 core/10 enrichment); all four options and source keys screened; 7 held for near-equivalent or source-proximity review. 138 originals remain. No item-level certification or teacher signoff.",
       "humanApproval": "No independent human teacher signoff; provisional only.",
-      "publication": "V444 verified merged; 84 Unit7 / 3188 GradeXI central; 193/193 retrieved pre-merge workflows passed. Post-merge deployment not yet verified. V445 25 source-linked candidates held, no current count change.",
-      "latestVerifiedPR": 543,
-      "latestVerifiedMerge": "0f113e57d1370a3c206f2a8ec2c5f4551cb93901",
+      "publication": "V445 verified merged; 84 Unit7/3188 GradeXI main, 19/19 premerge and 21/21 postmerge workflows passed including Pages. V446 proposes 102 Unit7/3206 GradeXI central (14 enrichment), all 84 prior intact, no scored or cloud use. CI, reviewed merge and independent deployed browser check pending.",
+      "latestVerifiedPR": 544,
+      "latestVerifiedMerge": "b7e48339a13cac76fb8061a50c09903782b8e3ad",
       "blockers": [
-        "V444 post-merge Pages/deployment verification outstanding.",
-        "V445 candidate source-overlap and final four-option QC, technical integration and tests pending.",
-        "Remaining 131 other original candidates, complete shared-stimulus scenarios, publisher rights and independent academic approval."
+        "V446 full CI, reviewed merge and deployment verification pending.",
+        "Recover exact Unit7 guidebook scan for direct option/wording review of retained source-proximate items; 138 originals, genuine linked scenario groups, source rights and independent human approval remain."
       ],
-      "nextTask": "Complete V445 candidate source review and eligible additive integration with stable source-derived inventory tests. Retain remaining flags and Phase A priority."
+      "nextTask": "Verify V446 technical and academic release, then address 138 remaining originals by prioritized flags and shared-stimulus gap work. Phase A unchanged."
     },
     {
       "unit": 8,

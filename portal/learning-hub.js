@@ -48,7 +48,7 @@ function renderResourceList(grade,active){
    ...visibleUnits.filter(u=>u.practicePreviewStatus==='public-provisional').flatMap(u=>Array.isArray(u.previewResources)?u.previewResources:[]),
    ...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks),
    ...visibleUnits.filter(u=>u.unit===7&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=54)
-     .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise 84 provisional MCQs · Unscored',
+     .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise 102 provisional MCQs · Unscored',
        description:'Original-source-linked, provisional browser self-practice with four enrichment questions; no school score, cloud saving or certified per-question SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=7',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
@@ -148,7 +148,7 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 84 provisional ungraded MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (184 grouped scenario questions); Unit 9 Waves has 311 original ungraded MCQs; Unit 10 Electrostatics has 78 original ungraded MCQs across Topics 10.1–10.4 and Faraday cage. Grade XI live total 3,188 MCQs; school-scored banks remain held.`;
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 102 provisional ungraded MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (184 grouped scenario questions); Unit 9 Waves has 311 original ungraded MCQs; Unit 10 Electrostatics has 78 original ungraded MCQs across Topics 10.1–10.4 and Faraday cage. Grade XI live total 3,206 MCQs; school-scored banks remain held.`;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -252,7 +252,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
  const needs=analytics?.needsEvidence?.[0];
  const target=focus||needs;
  if(!analytics?.attempts){
-  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 84 ungraded Unit 7 and 465 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
+  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 102 ungraded Unit 7 and 465 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
   note.textContent='No saved practice results have been loaded yet.';
   link.href=fallbackBuilder;link.textContent='Build my first test ↗';return;
  }

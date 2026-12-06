@@ -18,7 +18,8 @@ const newRelease=JSON.parse(read('question-bank/grade-11/unit-07-v312-additional
 const v318=JSON.parse(read('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json'));
 const currentRelease=JSON.parse(read('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json'));
 const v444=JSON.parse(read('question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json'));
-const original=new Map([...stage.questions,...added.questions,...v318.questions,...v444.questions].map(q=>[q.id,q]));
+const v446=JSON.parse(read('question-bank/grade-11/unit-07-v446-18-reviewed-original-provisional-ungraded.json'));
+const original=new Map([...stage.questions,...added.questions,...v318.questions,...v444.questions,...v446.questions].map(q=>[q.id,q]));
 const liveUnit7=original.size;
 const out=path.join(ROOT,'qa-artifacts/grade11-v312-unit7-real-browser');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8',
@@ -45,7 +46,7 @@ function sourceGates(){
  assert.equal(release.individualSloCertified,false);
  assert.equal(release.schoolScoredEligible,false);
  assert.equal(stage.questions.length,30);
- assert.equal(stage.questions.length+added.questions.length+v318.questions.length,54);assert.equal(v444.questions.length,30);assert.equal(liveUnit7,84);
+ assert.equal(stage.questions.length+added.questions.length+v318.questions.length,54);assert.equal(v444.questions.length,30);assert.equal(v446.questions.length,18);assert.equal(liveUnit7,require('./lib/unit7-live-inventory.cjs').count);
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
  assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 }
@@ -84,9 +85,9 @@ async function finishAndAudit(page,units,count,instant){
  assert.equal(await page.locator('#choices label').count(),4);
  const sourceId=(await page.locator('#question-reference').innerText()).replace(/^Question reference:\s*/, '').trim();
  const first=original.get(sourceId);
- assert.equal(units.length===1?Boolean(first):true,true,'Unit7-only question must come from the 84 original source-linked items');
+ assert.equal(units.length===1?Boolean(first):true,true,'Unit7-only question must come from the 102 original source-linked items');
  if(first){
-  assert.equal(await page.locator('#stimulusPanel').isVisible(),false,'The 84 released questions are standalone, not fabricated shared scenarios');
+  assert.equal(await page.locator('#stimulusPanel').isVisible(),false,'The 102 released questions are standalone, not fabricated shared scenarios');
   assert.match(await page.locator('#tags').innerText(),/Item-level SLO not independently verified/);
   assert.equal(await page.locator('#choices input').count(),4);
   await page.locator('#choices input[value="'+first.correctOptionId+'"]').check();
@@ -182,8 +183,8 @@ async function rejectionCase(browser,base,width){
   results.push(await practiceCase(browser,base,390,[1,7],10,false));
   results.push(await practiceCase(browser,base,1280,[1,2,3,4,5,6,7],20,false));
   const rejected=await rejectionCase(browser,base,390);
-  const evidence={version:'V312',kind:'browser-only-ungraded-regression',sourceRelease:'V306+V312+V318+V444',liveUnit7Count:84,
-   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:156,unreleasedNbfExerciseItems:34,
+  const evidence={version:'V312',kind:'browser-only-ungraded-regression',sourceRelease:'V306+V312+V318+V444+V446',liveUnit7Count:liveUnit7,
+   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:240-liveUnit7,unreleasedNbfExerciseItems:34,
    studentScoresWritten:0,schoolScoredRelease:false,teacherScienceSignoffNotImplied:true,
    results,blockedGates:rejected};
   fs.writeFileSync(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');

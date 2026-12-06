@@ -50,12 +50,12 @@ const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
 assert.ok(dashboard.includes('Explore Units 1–10 (Units 7–10 provisional, ungraded)'),'Units7–10 are discoverable as ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
 assert.ok(dashboard.includes('./release-check-v338.html'));
-assert.ok(hub.includes('Unit 7 has 84 provisional ungraded MCQs')&&hub.includes('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has '+require('./lib/grade11-live-inventory.cjs').counts.get(9)+' original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
+assert.ok(hub.includes('Unit 7 has '+ require('./lib/unit7-live-inventory.cjs').count +' provisional ungraded MCQs')&&hub.includes('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has '+require('./lib/grade11-live-inventory.cjs').counts.get(9)+' original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
 assert.ok(hub.includes('Number(u.partialTestBuilderMcqCount)>0'),'Public provisional resource access gate preserved');
 assert.equal(json('question-bank/manifest.json').grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const grade=json('portal/learning-catalog.json').grades.find(g=>g.grade===11);
 const u7=grade.units.find(u=>u.unit===7),u8=grade.units.find(u=>u.unit===8);
-assert.equal(u7.partialTestBuilderMcqCount,84);assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 for(const u of [u7,u8]){
  assert.equal(u.questionBankCount,0);assert.equal(u.assessmentStatus,'not-published');assert.equal(u.cloudResultSaving,false);assert.equal(u.examReady,false);
 }

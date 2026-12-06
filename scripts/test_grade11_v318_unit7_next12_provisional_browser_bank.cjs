@@ -92,29 +92,29 @@ function checks(){
  const g=manifest.grades.find(x=>x.grade===11),u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
  assert.equal(g.coreReleasedBankMcqCount,2250);
  assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
- assert.match(manifest.bankVersion,/^v[0-9]+-core2250-plus-unit7-84-plus-unit8-/);
- assert.equal(u7.liveMcqCount,84);
- assert.equal(u7.sourceTopicMcqRemainingHeldCount,156);
+ assert.match(manifest.bankVersion,new RegExp('^v[0-9]+-core2250-plus-unit7-'+ require('./lib/unit7-live-inventory.cjs').count +'-plus-unit8-'));
+ assert.equal(u7.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+ assert.equal(u7.sourceTopicMcqRemainingHeldCount,require('./lib/unit7-live-inventory.cjs').held);
  assert.equal(u7.originalNbfEndExerciseStillHeld,34);
  assert.equal(u7.individualSloVerifiedCount,0);
  assert.equal(u7.schoolScoredEligible,false);
  assert.equal(u7.cloudResultSaving,false);
- assert.equal(u7.publicRuntimeLoader,'shared/practice-bank-unit7-v444.js');
+ assert.equal(u7.publicRuntimeLoader,require('./lib/unit7-live-inventory.cjs').latestRuntimeLoader);
  const c7=catalog.grades[0].units.find(x=>x.unit===7),c8=catalog.grades[0].units.find(x=>x.unit===8);
- assert.equal(c7.partialTestBuilderMcqCount,84);
- assert.equal(c7.ungradedEnrichmentMcqCount,4);
- assert.equal(c7.newlyReviewedUnscoredCount,54);
+ assert.equal(c7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);
+ assert.equal(c7.ungradedEnrichmentMcqCount,require('./lib/unit7-live-inventory.cjs').enrichment);
+ assert.equal(c7.newlyReviewedUnscoredCount,require('./lib/unit7-live-inventory.cjs').reviewedCount);
  assert.equal(c7.questionBankCount,0);
  assert.equal(c7.examReady,false);
  assert.equal(c7.cloudResultSaving,false);
  assert.equal(c8.questionBankCount,0);
  assert.match(catalog.accessNote,new RegExp(u8Live.pretty));
  assert.match(builder,new RegExp(u8Live.pretty));
- assert.match(builder,/all 84 provisional source-matched MCQs/);
+ assert.match(builder,new RegExp('all '+ require('./lib/unit7-live-inventory.cjs').count +' provisional source-matched MCQs'));
  assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
- assert.match(guide,new RegExp('String\\(total\\+'+(84+u8Live.count)+'\\)')); // U7 54 + U8 60 ungraded in public guide
- assert.match(nav,/84 provisional ungraded Test Builder MCQs/);
- assert.match(framework,/84 original-source/);
+ assert.match(guide,new RegExp('String\\(total\\+'+(require('./lib/unit7-live-inventory.cjs').count+u8Live.count)+'\\)')); // U7 54 + U8 60 ungraded in public guide
+ assert.match(nav,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional ungraded Test Builder MCQs'));
+ assert.match(framework,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' original-source'));
  assert.match(framework,/same fixed applied load/i);
  for(const page of [builder,engine]){
   assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);
