@@ -8,6 +8,12 @@ on:
         description: Full reviewed main commit SHA
         required: true
         type: string
+      scope:
+        description: Approved public artifact scope
+        required: true
+        type: choice
+        default: portal
+        options: [portal, unit1]
 
 permissions: {}
 
@@ -20,6 +26,7 @@ jobs:
     if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    environment: pages-content
     permissions:
       contents: read
     steps:
@@ -29,7 +36,7 @@ jobs:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           RUN_SHA: ${{ github.sha }}
         run: |
-          if [[ "$EXPECTED_SHA" != "$RUN_SHA" ]]; then
+          if [[ ! "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ || "$EXPECTED_SHA" != "$RUN_SHA" ]]; then
             echo "::error::Dispatch must resolve to the exact reviewed commit."
             exit 1
           fi
@@ -48,8 +55,28 @@ jobs:
       - name: Stage and verify the owner-approved tar
         env:
           PAGES_APPROVED_INVENTORY_SHA256: ${{ vars.PAGES_APPROVED_INVENTORY_SHA256 }}
+          PAGES_UNIT5_FEEDBACK_SHA256: ${{ vars.PAGES_UNIT5_FEEDBACK_SHA256 }}
+          UNIT5_FEEDBACK: ${{ secrets.UNIT5_STUDENT_FEEDBACK }}
+          UNIT1_PART_1: ${{ secrets.UNIT1_STUDENT_PROJECTION_PART_1 }}
+          UNIT1_PART_2: ${{ secrets.UNIT1_STUDENT_PROJECTION_PART_2 }}
+          UNIT1_DIGEST: ${{ vars.PAGES_UNIT1_PROJECTION_SHA256 }}
+          SCOPE: ${{ inputs.scope }}
         run: |
-          python3 docs/numerical-laboratory/pages-deployment/stage.py . HEAD "$RUNNER_TEMP/verified-pages" --require-approval
+          set -euo pipefail
+          umask 077
+          input=$(mktemp -d "$RUNNER_TEMP/pages-content.XXXXXXXX")
+          trap 'rm -rf -- "$input"' EXIT
+          printf %s "$UNIT5_FEEDBACK" > "$input/unit5.json"
+          args=(--unit5-feedback "$input/unit5.json")
+          if [[ "$SCOPE" == unit1 ]]; then
+            printf %s "$UNIT1_PART_1" "$UNIT1_PART_2" > "$input/unit1.json"
+            export PAGES_UNIT1_PROJECTION_SHA256="$UNIT1_DIGEST"
+            args+=(--unit1-projection "$input/unit1.json")
+          elif [[ "$SCOPE" != portal ]]; then
+            exit 1
+          fi
+          unset UNIT5_FEEDBACK UNIT1_PART_1 UNIT1_PART_2 UNIT1_DIGEST
+          python3 docs/numerical-laboratory/pages-deployment/stage.py . "$GITHUB_SHA" "$RUNNER_TEMP/verified-pages" --require-approval "${args[@]}"
           sha256sum "$RUNNER_TEMP/verified-pages/artifact.tar"
       - name: Upload verified Pages tar
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
