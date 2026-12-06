@@ -70,7 +70,7 @@ function staticCoverage(){
    if(hasNavigation)navCount++;else directCount++;
   }
   if(hasDirect){
-   const relative=p.startsWith('portal/')?'../shared/':p.startsWith('quality/master-progress/')?'../../shared/':'shared/';
+   const relative=path.posix.relative(path.posix.dirname(p),'shared')+'/';
    assert.ok(s.includes('src="'+relative+direct+'"'),'Direct loader wrong base path '+p);
   }
   assert.ok(/<html\b/i.test(s)&&/<\/head>/i.test(s)&&/<\/body>/i.test(s),'Unexpected public HTML route malformed '+p);
