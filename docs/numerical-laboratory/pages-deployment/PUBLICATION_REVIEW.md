@@ -2,6 +2,8 @@
 
 **6 December 2026, Pakistan time.** Remote `main` is still `21cf9d86d68bc9ca022c2b451669d64e8a456f21`, the baseline of the accepted preparation patch. The rehearsal also uses the unchanged draft PR #548 head `d22c8152d04ebf03aedde032576334649724ae4d`. GitHub reports the existing HTTPS project URL, legacy `main:/` source and no custom domain. The environment API exposes a custom `main` branch rule and administrator bypass. It reports no required-reviewer rule. The live Pages hostname remained behind the workspace proxy's CONNECT 403, so actual public exposure of individual paths and external bookmarks still needs an owner-side check. [Pages settings evidence](https://api.github.com/repos/physicswithsirnajam/physics-vector-explorer/pages) · [Environment evidence](https://api.github.com/repos/physicswithsirnajam/physics-vector-explorer/environments/github-pages)
 
+This report records the original inventory review. The later [draft cutover checklist](CUTOVER_CHECKLIST.md) records the proposed full `quality/` and `docs/` exclusions and the remaining decisions.
+
 ## Owner review by resource group
 
 The [machine-readable inventory](publication-inventory.json) assigns all 2,315 tracked files to exactly one group. It lists paths and recommendations without file contents. The classification uses existing website structure, loader calls, catalogue links and recorded release scope. The existing provisional, formative, school-scoring and academic hold rules still apply.
@@ -25,7 +27,7 @@ The [machine-readable inventory](publication-inventory.json) assigns all 2,315 t
 
 ### Proposed exclusions and their URL effects
 
-[exclude.review.txt](exclude.review.txt) is the exact policy for local rehearsal. The workflow still reads [exclude.txt](exclude.txt), which carries the mandatory prototype rule. Adopt additional rules there only in the owner-authorized cutover change. Removing a path from Pages removes its corresponding project-relative static URL after propagation. This review could not establish whether the current Pages host already returns 404 for particular dotfiles or infrastructure paths.
+[exclude.review.txt](exclude.review.txt) records the original local rehearsal. The inactive workflow reads the updated [proposed cutover policy](exclude.txt). Refer to the checklist for its separate verification. Removing a path from Pages removes its corresponding project-relative static URL after propagation. This review could not establish whether the current Pages host already returns 404 for particular dotfiles or infrastructure paths.
 
 | Literal rule | Reason and expected effect |
 | --- | --- |

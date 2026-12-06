@@ -2,7 +2,7 @@
 
 **6 December 2026, Pakistan time.** Local preparation for owner review. Tested main is `21cf9d86d68bc9ca022c2b451669d64e8a456f21`. Tested PR #548 head is `d22c8152d04ebf03aedde032576334649724ae4d`. The implementation is separate from both revisions. Use the rehearsal archives locally.
 
-The [publication inventory and readiness review](PUBLICATION_REVIEW.md) adds the grouped classifications, proposed exact exclusions and current owner approval gates. Its local candidate still contains unresolved paths.
+The [publication inventory review](PUBLICATION_REVIEW.md) records the original classifications and narrow rehearsals. The [draft cutover checklist](CUTOVER_CHECKLIST.md) records the updated policy, owner decisions and current verification.
 
 ## Current publication audit
 
@@ -21,22 +21,23 @@ The governing references are the current [AGENTS.md](../../../AGENTS.md), the [o
 ## Staged architecture and policy
 
 1. **Select a committed Git tree.** [stage.py](stage.py) resolves the revision to a commit and enumerates its tracked files. The local worktree, untracked files, caches, environment files and external sources are outside the input. No application build, URL rewrite, secret access, Firebase call or deployment is required. The same code builds the preview tree and the uploadable tar.
-2. **Apply literal path rules.** [exclude.txt](exclude.txt) initially contains only `local-dev/math-foundation/`. A trailing slash matches descendants of that repository-relative directory. An entry without the slash matches one exact file. There are no glob rules or blanket development folder filters. Future exclusions require an explicit path, a review of the removed URLs and a rerun of the browser checks. The prototype rule is mandatory even while the subtree is absent from main.
+2. **Apply literal path rules.** [exclude.txt](exclude.txt) contains the proposed cutover exclusions, including the mandatory `local-dev/math-foundation/` subtree. A trailing slash matches descendants of that repository-relative directory. An entry without the slash matches one exact file. There are no glob rules or blanket development folder filters. Future exclusions require an explicit path, a review of the removed URLs and a rerun of the browser checks. The prototype rule is mandatory even while the subtree is absent from main.
 3. **Verify the final tar.** The stager compares included Git blobs, the staged files and the actual tar members. It checks completeness, paths, uniqueness, byte equality, required entry points, regular-file type and artifact size. The tar contains `.nojekyll`. GitHub's pinned `upload-pages-artifact` v4 wrapper skips dotfiles on Linux, so the example uses the same underlying artifact uploader with the already-verified `artifact.tar` and artifact name `github-pages`. Its contents are the only Pages input. [Upstream upload implementation](https://github.com/actions/upload-pages-artifact/blob/7b1f4a764d45c48632c6b24a0339c27f5614fb0b/action.yml) · [GitHub custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 4. **Require exact artifact approval before upload.** The inventory covers the commit, policy, omitted paths and SHA-256 digest of each file. An owner-approved inventory SHA-256 in repository variable `PAGES_APPROVED_INVENTORY_SHA256` is required by the production job. A new commit, path, exclusion, policy order or file content requires a new reviewed inventory and approval. The inventory describes bytes, so the owner must review their classification before setting the variable. Use the review to exclude any nonpublic files through precise rules and resolve any unknown classification before resuming.
 5. **Separate stage and deploy.** [The workflow example](deploy-pages.yml.example) is outside `.github/workflows`. If installed later, the only trigger is manual dispatch. It stages only for this repository and `refs/heads/main`, and first checks the Pages API for the expected Actions source, HTTPS and unchanged URL. The staging token has `contents: read` and no persisted checkout credentials. The deploy job depends on staging, uses the `github-pages` environment and receives only `pages: write` and `id-token: write`. Action revisions are pinned. Runs serialize with no cancellation of an in-progress deployment. Set a required environment reviewer and turn off admin bypass before activation so deployment has a second approval after the artifact is built.
 
-Treat the exact-preservation rehearsal as compatibility evidence. The baseline's Git inventory includes paths beyond the intended student site. Before the first upload the owner must confirm current public routes and classify the full candidate file list, including dotfiles, `.github/`, quality/hold records, local servers, test fixtures, experimental tools, security proposals and standalone teacher assets. Preserve approved routes and their dependencies. Add explicit exclusions for any other nonpublic resources and recheck the difference. The initial policy does not independently certify privacy or legal rights. Do not upload credentials, private academic records or identifiable student data as workflow artifacts. Such material belongs outside public Git and Pages under authorized access controls. Exclusion from Pages does not revoke GitHub commit, raw file, fork or cache access. Watermarks, `noindex` and unlinked URLs provide no access control.
+Treat the exact-preservation rehearsal as compatibility evidence. The baseline's Git inventory includes paths beyond the intended student site. Before the first upload the owner must approve the exact published inventory and resolve the open audience decisions in the checklist. Preserve approved routes and their dependencies. Add explicit exclusions for any other nonpublic resources and recheck the difference. The initial policy does not independently certify privacy or legal rights. Do not upload credentials, private academic records or identifiable student data as workflow artifacts. Such material belongs outside public Git and Pages under authorized access controls. Exclusion from Pages does not revoke GitHub commit, raw file, fork or cache access. Watermarks, `noindex` and unlinked URLs provide no access control.
 
-## Rehearsal evidence and commands
+## Original rehearsal evidence and commands
 
 Run from the isolated preparation checkout with Git, Python 3.12+, Playwright Chromium and Poppler (`pdftotext`, `pdfinfo`). Use temporary local output outside the source tree.
 
 ```sh
 kit=docs/numerical-laboratory/pages-deployment
 scratch=$(mktemp -d)
-python3 "$kit/stage.py" . 21cf9d86d68bc9ca022c2b451669d64e8a456f21 "$scratch/main"
-python3 "$kit/stage.py" . d22c8152d04ebf03aedde032576334649724ae4d "$scratch/pr548"
+printf '%s\n' 'local-dev/math-foundation/' > "$scratch/original-policy.txt"
+python3 "$kit/stage.py" . 21cf9d86d68bc9ca022c2b451669d64e8a456f21 "$scratch/main" --policy "$scratch/original-policy.txt"
+python3 "$kit/stage.py" . d22c8152d04ebf03aedde032576334649724ae4d "$scratch/pr548" --policy "$scratch/original-policy.txt"
 python3 "$kit/smoke.py" "$scratch/main/site"
 python3 "$kit/smoke.py" "$scratch/pr548/site"
 ```
