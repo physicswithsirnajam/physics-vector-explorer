@@ -21,7 +21,7 @@ const waitBuilder=async p=>{
  await p.waitForFunction(n=>{
   const s=document.getElementById('availabilityCount')?.textContent||'';
   return s.includes(n+' eligible MCQ')&&document.getElementById('pilotAvailability')?.textContent?.includes('Ready:');
- },84+u8Live.count,{timeout:60000});
+ },require('./lib/unit7-live-inventory.cjs').count+u8Live.count,{timeout:60000});
  assert.equal(await p.locator('input[name="unit"]:checked').count(),2);
  for(const u of [7,8])assert.equal(await p.locator('input[name="unit"][value="'+u+'"]').isChecked(),true);
  assert.equal(await p.locator('#quickStartLink').isVisible(),true);
