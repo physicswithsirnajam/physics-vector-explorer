@@ -1,4 +1,3 @@
-# Inactive proposal. The owner installs it under .github/workflows at cutover.
 name: Publish approved GitHub Pages artifact
 
 on:
@@ -22,36 +21,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  stage:
+  preflight:
     if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the exact revision, Pages source and owner protections
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: >-
+          python3 docs/numerical-laboratory/pages-deployment/preflight.py
+          "$EXPECTED_SHA" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_REF"
+
+  stage:
+    needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: pages-content
     permissions:
       contents: read
     steps:
-      - name: Confirm the dispatch resolves to the reviewed commit
-        shell: bash
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
-          RUN_SHA: ${{ github.sha }}
-        run: |
-          if [[ ! "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ || "$EXPECTED_SHA" != "$RUN_SHA" ]]; then
-            echo "::error::Dispatch must resolve to the exact reviewed commit."
-            exit 1
-          fi
-      - name: Confirm the owner selected Actions and preserved the existing URL
-        shell: bash
-        env:
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          curl --fail --silent --show-error "https://api.github.com/repos/$REPOSITORY/pages" |
-            jq -e '.build_type == "workflow" and .public == true and .cname == null and .https_enforced == true and
-                   .html_url == "https://physicswithsirnajam.github.io/physics-vector-explorer/"' >/dev/null
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Recheck owner protections after the staging approval
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: >-
+          python3 docs/numerical-laboratory/pages-deployment/preflight.py
+          "$EXPECTED_SHA" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_REF"
       - name: Stage and verify the owner-approved tar
         env:
           PAGES_APPROVED_INVENTORY_SHA256: ${{ vars.PAGES_APPROVED_INVENTORY_SHA256 }}
