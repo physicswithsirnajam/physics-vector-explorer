@@ -48,3 +48,23 @@ A representative loopback run loaded approximately 2.77 MB of resources, of whic
 - [Development directory](../../local-dev/math-foundation/) contains the authoring registry, compiler, locked development dependencies, generated catalogue, renderer, model and demonstration files, three test scripts and local ignore rules.
 - [Architecture](MATHEMATICS.md) now points to the evaluated implementation.
 - [V112 regression](../../scripts/test_grade11_v112_universal_science_print.cjs) verifies the relative shared loader at any tested directory depth.
+
+## Independent-review refinements
+
+Kinetic energy defaults to fixed axes of 0–12 m/s and 0–720 J, covering the supported cart masses. A dashed curve and square show the 2.4 kg reference. The solid curve and circle show the current cart. Both markers evaluate the same selected speed. The optional automatic vertical scale fits both curves and announces the scale change. The table includes the reference column and the selected speed. At zero speed both energies are zero and their ratio is undefined.
+
+The resistor view distinguishes the nominal point and exact endpoint markers, labels its zoomed current axis and reports the separate first-order result within the teaching range. Larger governing equations and typed intermediate steps preserve the text fallback. The scientific-notation fixture uses current I in milliamperes. The printed Given and conditions section uses the frozen model values. A prototype-only print style lightens the watermark and keeps the official logo and two-page A4 layout.
+
+The compiler, model and Chromium assertions passed locally. They cover fixed-scale stability across masses, automatic scaling, zero-speed ratio, comparison data, signed scientific notation, uncertainty markers and frozen printed givens. Chromium exported two A4 pages per variant, with backgrounds enabled and disabled. Visual inspection confirmed readable equations and watermark on each page. V112 science-print, V319 merge safety and V391 governance regressions also passed. Firefox, human screen-reader testing, low-end-device testing and physical projector testing remain open. All applicable student-facing release gates remain open.
+
+## GitHub Pages merge blocker
+
+The GitHub Pages API reports a public legacy branch build from `main:/`. Its latest completed build was at `21cf9d86`. That tree has a root `.nojekyll`, and the repository has no custom artifact-upload deployment workflow. The current publication source would include the tracked files under `local-dev/math-foundation/` after a merge. Navigation and crawler directives do not control direct access. Direct HTTP probes of the live Pages host were blocked by the environment proxy, so no live response status was verified. Public GitHub source visibility applies separately.
+
+Use an explicitly staged static Pages artifact with the existing root and URLs preserved. The staging rule must exclude exactly `local-dev/math-foundation/`. A local archive rehearsal used the command below and compared archive members against the tracked path list. The prototype was absent and all other tracked paths were present, including `.nojekyll`, the home and portal routes, shared print assets and the sibling teacher-review development file.
+
+```sh
+git archive HEAD -- . ':(exclude)local-dev/math-foundation'
+```
+
+Activating this proposal requires a separately authorized change to the Pages source and deployment workflow. Preview the staged artifact, assert exclusion before upload and verify representative public routes plus the prototype's absence after an authorized cutover. Keep PR #548 in draft while the root branch publisher is active. No production settings or workflow files changed in this refinement.

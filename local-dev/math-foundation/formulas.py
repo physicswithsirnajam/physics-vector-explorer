@@ -2,7 +2,7 @@
 FIXTURES = [
     ("fractions", "Nested ratios", r"\frac{a}{\frac{b}{c}}", "a divided by the quotient of b and c"),
     ("indices", "Indexed powers", r"T_{i}^{2}+x_{j}", "T sub i squared plus x sub j"),
-    ("scientific", "Scientific notation", r"q\approx 3.2\times10^{-7}\,\mathrm{mA}", "q is approximately 3.2 times ten to the negative seven milliamperes"),
+    ("scientific", "Scientific notation", r"I\approx 3.2\times10^{-7}\,\mathrm{mA}", "current I is approximately 3.2 times ten to the negative seven milliamperes"),
     ("roots", "Radicals", r"\sqrt{x^{2}+y^{2}}+\sqrt[3]{z}", "square root of the sum of x squared and y squared, plus the cube root of z"),
     ("vector", "Vector components", r"\vec{u}=u_x\hat{\imath}+u_y\hat{\jmath}", "vector u equals its x component times unit i plus its y component times unit j"),
     ("products", "Vector products", r"\vec{a}\cdot(\vec{b}\times\vec{c})", "vector a dotted with the cross product of vectors b and c"),
@@ -21,6 +21,8 @@ LIVE = [
     ("subEnergy", "Substitution", r"K=\frac{1}{2}(@mass){(@speed)}^2", "K equals one half times {mass} times the square of {speed}"),
     ("power", "Resistive power", r"P=RI^2,\quad\frac{\delta P}{P}\approx2\frac{\delta I}{I}", "Power equals resistance times current squared. Fractional power uncertainty is approximately twice the fractional current uncertainty"),
     ("subPower", "Substitution", r"P=(@resistance){(@current)}^2", "P equals {resistance} times the square of {current}"),
+    ("speedSquared", "Speed squared", r"v^2={(@speed)}^2", "speed squared equals the square of {speed}"),
+    ("relativeCurrent", "Relative current uncertainty", r"\frac{\delta I}{I}=\frac{@spread}{@current}", "relative current uncertainty equals {spread} divided by {current}"),
     ("subSpread", "First-order uncertainty", r"\delta P\approx2(@resistance)(@current)(@spread)", "Power uncertainty is approximately twice {resistance} times {current} times {spread}"),
 ]
 SLOT_UNITS = {"mass": "kg", "speed": "m/s", "resistance": "ohm", "current": "A", "spread": "A"}

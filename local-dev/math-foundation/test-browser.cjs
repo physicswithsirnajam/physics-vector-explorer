@@ -37,11 +37,28 @@ async function run() {
     const result=()=>get('result').textContent();
     assert.equal(await result(),'10.8 J');
     assert.equal(await page.locator('#library math').count(),14);
+    assert.equal(await get('graph').locator('path.reference-line').count(),1);
+    assert.equal(await get('graph').locator('rect.reference-marker').count(),1);
+    const initialReference = await get('graph').locator('path.reference-line').getAttribute('d');
+    await get('mass').fill('4.8');
+    assert.match(await get('observation').textContent(),/21.6 J.*10.8 J.*2 times/);
+    assert.equal(await get('graph').locator('path.reference-line').getAttribute('d'),initialReference);
+    assert.deepEqual(await get('rows').locator('tr').nth(1).locator('td').allTextContents(),
+      ['3','21.6','10.8']);
+    await get('fixed-scale').uncheck();
+    assert.match(await get('observation').textContent(),/vertical scale adjusts/);
+    assert.notEqual(await get('graph').locator('path.reference-line').getAttribute('d'),initialReference);
+    await get('speed').fill('0');
+    assert.match(await get('observation').textContent(),/Both energies are zero, so the ratio is undefined/);
+    assert.equal(await result(),'0 J');
+    await get('reset').click();
+    assert.equal(await get('fixed-scale').isChecked(),true);
     assert.equal(await page.locator('.psn-print-watermark').count(),1);
     // Each formula has exactly one exposed representation; inspect the actual Chromium accessibility tree.
     const cdp=await context.newCDPSession(page);
     const ax=async()=> (await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored);
-    assert.equal((await ax()).filter(n=>['math','MathMLMath'].includes(n.role.value)).length,16);
+    assert.equal((await ax()).filter(n=>['math','MathMLMath'].includes(n.role.value)).length,17);
+    await page.reload();
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#notation');
     await page.keyboard.press('Tab');
@@ -94,7 +111,9 @@ async function run() {
       assert.ok(dimensions[0]<=dimensions[1]+1);
       if(width===1280 || width===390) {
         await get('reset').blur();
+        await get('mass').fill('4.8');
         await page.screenshot({path:path.join(out,width===1280?'desktop.png':'mobile.png'),fullPage:true});
+        await get('reset').click();
       }
     }
     await page.setViewportSize({width:390,height:844});
@@ -109,6 +128,10 @@ async function run() {
     assert.equal(await result(),'37.5 W');
     assert.match(await get('observation').textContent(),/33.135 W to 42.135 W/);
     assert.match(await get('intermediate').textContent(),/6 %/);
+    assert.equal(await get('graph').locator('rect.endpoint-marker').count(),2);
+    assert.equal(await get('graph').locator('circle.nominal').count(),1);
+    assert.equal(await get('intermediate').locator('mfrac').count(),2);
+    assert.equal(await get('ref-head').isVisible(),false);
     await get('spread').fill('0.251');
     assert.match(await get('intermediate').textContent(),/Outside the 10%/);
     await get('current').fill('0.1');
@@ -127,6 +150,10 @@ async function run() {
       await page.pdf({path:file,format:'A4',printBackground,preferCSSPageSize:true});
       const text=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'});
       assert.match(text,/37\.5 W/);assert.match(text,/33\.135/);assert.match(text,/42\.135/);
+      assert.match(text,/Given and conditions/);
+      assert.match(text,/Current 2\.5 A ± 0\.15 A/);
+      assert.match(text,/fixed resistance 6 Ω/);
+      assert.equal(text.split('\f').filter(p=>p.trim()).length,2);
       assert.match(text,/Nested ratios/);assert.match(text,/Matrix and determinant/);
       assert.ok(!text.includes('SLOT'));
       assert.equal(await get('data').evaluate(el=>el.open),false);

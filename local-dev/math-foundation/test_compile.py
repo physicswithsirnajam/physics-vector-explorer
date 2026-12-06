@@ -32,7 +32,7 @@ class CompilerTests(unittest.TestCase):
         for key, path, expected in [
             ('fractions','mfrac/mi','a'), ('fractions','mfrac/mfrac','bc'),
             ('indices','msubsup','Ti2'), ('indices','msub','xj'),
-            ('scientific','msup','10−7'), ('roots','msqrt/mrow','x2+y2'),
+            ('scientific','mi','I'), ('scientific','msup','10−7'), ('roots','msqrt/mrow','x2+y2'),
             ('roots','mroot','z3'), ('vector','mover','u⃗'), ('vector','msub','ux'),
             ('vector','mover[2]','ı^'), ('vector','mover[3]','ȷ^'),
             ('derivative','mfrac/mrow[1]','dx'), ('derivative','mfrac/mrow[2]','dt'),

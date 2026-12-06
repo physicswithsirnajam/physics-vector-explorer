@@ -7,11 +7,20 @@ const LabModels = (() => {
   }
   const energyAt = (mass, speed) => mass * speed ** 2 / 2;
   const powerAt = (resistance, current) => resistance * current ** 2;
+  const referenceMass = 2.4;
+  const maxSpeed = 12;
+  const maxMass = 10;
   function energy(m, v) {
-    const mass = read(m, 0.1, 10, 'Mass');
-    const speed = read(v, 0, 12, 'Speed');
-    const curve = Array.from({length: 49}, (_, i) => [i / 4, energyAt(mass, i / 4)]);
-    return {mass, speed, square: speed ** 2, result: energyAt(mass, speed), curve};
+    const mass = read(m, 0.1, maxMass, 'Mass');
+    const speed = read(v, 0, maxSpeed, 'Speed');
+    const curve = forMass => Array.from({length: maxSpeed * 4 + 1}, (_, i) => [i / 4, energyAt(forMass, i / 4)]);
+    const result = energyAt(mass, speed);
+    const reference = energyAt(referenceMass, speed);
+    return {mass, speed, square: speed ** 2, result, reference, referenceMass,
+      ratio: reference === 0 ? null : result / reference,
+      curve: curve(mass), referenceCurve: curve(referenceMass),
+      fixedBounds: [0, maxSpeed, energyAt(maxMass, maxSpeed)],
+      autoBounds: [0, maxSpeed, energyAt(Math.max(mass, referenceMass), maxSpeed)]};
   }
   function power(i, d) {
     const current = read(i, 0.1, 8, 'Current');
@@ -31,6 +40,6 @@ const LabModels = (() => {
       lower: powerAt(resistance, current - spread), upper: powerAt(resistance, current + spread),
       withinLimit: fraction <= 0.1 + 4 * Number.EPSILON};
   }
-  return Object.freeze({energy, power});
+  return Object.freeze({energy, power, referenceMass, maxSpeed, maxMass});
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = LabModels;

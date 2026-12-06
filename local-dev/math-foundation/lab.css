@@ -19,3 +19,33 @@ button, input{font:inherit}button,summary,label input{cursor:pointer}button{bord
   h1 {font-size:20pt}
   .panel, .plot {overflow:visible}
 }
+
+#symbol, #substitution {background:#f0f6f4;border-radius:.4rem;padding:.45rem .65rem}
+#symbol math, #substitution math {font-size:1.5em}
+#intermediate math {font-size:1.28em}
+#intermediate {margin-top:.45rem}
+#scale-control {font-size:.9rem}
+#scale-control input {accent-color:#d6aa4e}
+.plot svg text {font-size:16px}
+.current-line {stroke:#a3e2d0}
+.reference-line {stroke:#f6c361;stroke-dasharray:7 5}
+.nominal {fill:#a3e2d0;stroke:#152e33;stroke-width:1.5}
+.reference-marker,.endpoint-marker {fill:none;stroke:#f6c361;stroke-width:2}
+#legend {font-weight:600}
+.print-givens {display:none}
+@media(max-width:390px) {
+  .plot svg text {font-size:18px}
+  td, th {font-size:.85rem;padding:.25rem}
+}
+@media print {
+  .print-givens {display:block;padding:2.5mm}
+  .print-givens p {margin:0}
+  #scale-control {display:none}
+  #symbol,#substitution {background:white}
+  #symbol math,#substitution math {font-size:1.36em}
+  .sample math {font-size:1.1em}
+  .plot svg .reference-marker,.plot svg .endpoint-marker {stroke:#745019}
+  body .psn-print-watermark {color:rgba(18,45,79,.075)!important}
+}
+
+#intermediate > div + div {margin-top:.28em}
