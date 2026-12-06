@@ -1,10 +1,12 @@
 """Verify Pages preflight decisions with synthetic GitHub API responses."""
 
+import io
 import unittest
 from copy import deepcopy
-from urllib.error import HTTPError
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
-from preflight import OWNER, REPO, SITE, check_dispatch, check_settings
+from preflight import OWNER, REPO, SITE, SettingsReadError, check_dispatch, check_settings, read_json
 
 
 def approved_settings():
@@ -87,6 +89,47 @@ class PagesPreflightTest(unittest.TestCase):
 
         with self.assertRaises(HTTPError):
             check_settings(missing_environment)
+
+    @patch("preflight.build_opener")
+    def test_read_uses_bearer_header_on_settings_endpoint(self, build_opener):
+        connection = build_opener.return_value
+        connection.open.return_value = io.BytesIO(b'{"public":true}')
+        self.assertEqual(read_json("pages", "unit-test-token"), {"public": True})
+        request = connection.open.call_args.args[0]
+        self.assertEqual(request.get_header("Authorization"), "Bearer unit-test-token")
+        self.assertEqual(request.full_url, f"https://api.github.com/repos/{REPO}/pages")
+        self.assertEqual(connection.open.call_args.kwargs["timeout"], 15)
+
+    @patch("preflight.build_opener")
+    def test_diagnostics_exclude_credentials_and_response_bodies(self, build_opener):
+        path = "environments/pages-content/deployment-branch-policies?per_page=100"
+        opener = build_opener.return_value
+        for error, detail in [
+            (HTTPError("https://example.test", 404, "sensitive-detail", {}, io.BytesIO(b"sensitive-detail")),
+             "HTTP 404"),
+            (HTTPError("https://example.test", 302, "sensitive-detail", {}, None), "HTTP 302"),
+            (URLError("sensitive-detail"), "could not be reached"),
+        ]:
+            with self.subTest(detail=detail):
+                opener.open.side_effect = error
+                with self.assertRaises(SettingsReadError) as caught:
+                    read_json(path, "unit-test-token")
+                message = str(caught.exception)
+                self.assertIn(path, message)
+                self.assertIn(detail, message)
+                self.assertNotIn("unit-test-token", message)
+                self.assertNotIn("sensitive-detail", message)
+        opener.open.side_effect = None
+        opener.open.return_value = io.BytesIO(b"invalid sensitive-detail")
+        with self.assertRaisesRegex(SettingsReadError, "returned invalid JSON") as caught:
+            read_json(path, "unit-test-token")
+        self.assertNotIn("sensitive-detail", str(caught.exception))
+
+    @patch("preflight.build_opener")
+    def test_token_is_never_sent_to_unlisted_endpoints(self, build_opener):
+        with self.assertRaises(SettingsReadError):
+            read_json("environments/pages-content/secrets", "unit-test-token")
+        build_opener.assert_not_called()
 
 
 if __name__ == "__main__":
