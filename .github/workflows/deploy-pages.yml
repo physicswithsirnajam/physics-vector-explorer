@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read
+      pages: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -34,6 +36,7 @@ jobs:
           persist-credentials: false
       - name: Check the exact revision, Pages source and owner protections
         env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: >-
           python3 docs/numerical-laboratory/pages-deployment/preflight.py
@@ -46,6 +49,8 @@ jobs:
     environment: pages-content
     permissions:
       contents: read
+      actions: read
+      pages: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -53,6 +58,7 @@ jobs:
           persist-credentials: false
       - name: Recheck owner protections after the staging approval
         env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: >-
           python3 docs/numerical-laboratory/pages-deployment/preflight.py
