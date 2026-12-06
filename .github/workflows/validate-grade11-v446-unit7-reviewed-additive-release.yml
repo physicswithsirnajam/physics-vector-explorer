@@ -1,0 +1,29 @@
+name: V446 Unit 7 Reviewed Original Additive Integration
+on:
+  pull_request:
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit7-v446.js"
+      - "scripts/test_grade11_v446_unit7_reviewed_additive_release.cjs"
+      - "quality/master-progress/v446-u7-*"
+      - ".github/workflows/validate-grade11-v446-unit7-reviewed-additive-release.yml"
+  push:
+    branches: [main]
+    paths:
+      - "question-bank/**"
+      - "shared/practice-bank-unit7-v446.js"
+      - "scripts/test_grade11_v446_unit7_reviewed_additive_release.cjs"
+      - "quality/master-progress/v446-u7-*"
+permissions:
+  contents: read
+jobs:
+  exact-additive-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test_grade11_v444_unit7_recovered_import.cjs
+      - run: node scripts/test_grade11_v446_unit7_reviewed_additive_release.cjs
+      - run: node scripts/test_grade11_v413_unit8_additions.cjs
