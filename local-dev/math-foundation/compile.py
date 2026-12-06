@@ -8,7 +8,7 @@ from formulas import FIXTURES, LIVE, SLOT_UNITS
 
 HERE = Path(__file__).resolve().parent
 NS = "{http://www.w3.org/1998/Math/MathML}"
-COMMANDS = set(r"frac sqrt times approx mathrm vec hat imath jmath cdot lVert rVert lvert rvert geq sin omega phi int quad sum begin end pm delta".split())
+COMMANDS = set(r"frac sqrt times approx mathrm vec hat imath jmath cdot lVert rVert lvert rvert geq sin omega phi int quad sum begin end pm delta Delta pi theta rho".split())
 TAGS = set("math mrow mn mi mo mfrac msup msub msubsup msqrt mroot mover munder munderover mtable mtr mtd mtext mstyle mspace".split())
 ATTRIBUTES = {
     'display': 'block', 'mathvariant': 'normal|italic', 'accent': 'true|false',

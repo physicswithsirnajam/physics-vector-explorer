@@ -2,7 +2,7 @@
 const LabMath = (() => {
   const namespace = 'http://www.w3.org/1998/Math/MathML';
   const units = Object.freeze({'1':'', kg:'kg', 'm/s':'m/s', 'm²/s²':'m²/s²', J:'J', A:'A',
-    ohm:'Ω', W:'W', '%':'%', mA:'mA'});
+    ohm:'Ω', W:'W', m:'m', cm:'cm', V:'V', 'm/s²':'m/s²', N:'N', '%':'%', mA:'mA'});
   function freezeTree(value) {
     if (value && typeof value === 'object') {
       Object.values(value).forEach(freezeTree);
