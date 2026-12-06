@@ -169,7 +169,7 @@ assert.equal(seen.size,318);
 assert.deepEqual(counts,{u7:117,u8:201,concept:236,exact:0,linked:0,key:0,signed:0});
 const manifest=grade.provisionalBrowserPracticeAdditions;
 assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(manifest.find(x=>x.unit===7).liveMcqCount,54);
+assert.equal(manifest.find(x=>x.unit===7).liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(manifest.find(x=>x.unit===8).liveMcqCount,u8Live.count);
 for(const p of manifest.filter(x=>x.unit===7||x.unit===8)){
  assert.equal(p.schoolScoredEligible,false);

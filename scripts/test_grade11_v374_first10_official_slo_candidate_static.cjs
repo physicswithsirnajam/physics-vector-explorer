@@ -179,7 +179,7 @@ assert.equal(grade.coreReleasedBankMcqCount,2250);
 assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7),
  p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
-assert.equal(p7.liveMcqCount,54);
+assert.equal(p7.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(p8.liveMcqCount,u8Live.count);
 assert.equal(p8.verifiedSharedStimulusCount,0);
 assert.equal(p8.sourceOriginalNbfHeldExerciseCount,50);

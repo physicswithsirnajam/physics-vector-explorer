@@ -57,7 +57,7 @@ assert.equal(pub.questions[9].options.find(x=>x.id==='D').text,'1.38 × 10⁻²�
 assert.equal(pub.questions[10].options.find(x=>x.id==='A').text,'5.80 × 10²³ molecules');
 assert.equal(pub.questions[11].options.find(x=>x.id==='C').text,'6.21 × 10⁻²¹ J');
 assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(u7.partialTestBuilderMcqCount,54);assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
+assert.equal(u7.partialTestBuilderMcqCount,require('./lib/unit7-live-inventory.cjs').count);assert.equal(u8.partialTestBuilderMcqCount,u8Live.count);
 assert.equal(u8.questionBankCount,0);assert.equal(u8.assessmentStatus,'not-published');assert.equal(u8.cloudResultSaving,false);
 assert.equal(central.questionCount,36);assert.equal(central.questions.length,36);
 const held50=read('quality/unit08/unit08-v290-fifty-original-teacher-signoff-gap-tracker.csv').trimEnd().split(/\r?\n/);

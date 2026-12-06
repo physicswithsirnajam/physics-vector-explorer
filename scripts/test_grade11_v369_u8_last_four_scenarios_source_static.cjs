@@ -167,13 +167,13 @@ const p7=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
 const p8=grade.provisionalBrowserPracticeAdditions.find(x=>x.unit===8);
 assert.equal(grade.coreReleasedBankMcqCount,2250);
 assert.equal(grade.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
-assert.equal(p7.liveMcqCount,54);
+assert.equal(p7.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(p8.liveMcqCount,u8Live.count);
 assert.equal(p7.scenarioGroupCount,0);
 assert.equal(p8.scenarioGroupCount,u8Live.groups);
 assert.equal(p8.verifiedSharedStimulusCount,0);
 assert.equal(p7.originalNbfEndExerciseStillHeld,34);
-assert.equal(p7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(p7.sourceTopicMcqRemainingHeldCount,require('./lib/unit7-live-inventory.cjs').held);
 assert.equal(p8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(p8.independentTeacherAlternativesHeldCount,14);
 for(const p of [p7,p8]){

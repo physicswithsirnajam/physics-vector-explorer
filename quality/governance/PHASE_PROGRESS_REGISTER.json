@@ -13,7 +13,7 @@
   },
   "activeGrade": 11,
   "activePhase": "A",
-  "activeUnit": 10,
+  "activeUnit": 7,
   "phaseOrder": [
     "A",
     "B",
@@ -47,7 +47,8 @@
       "documented_holds_and_release_states",
       "verified_merge"
     ],
-    "parallelUnit10": "Owner explicitly requested early Unit10 activation in Phase A while Unit9 closeout remains tracked; V437 proposed first topic."
+    "parallelUnit10": "Owner explicitly requested early Unit10 activation in Phase A while Unit9 closeout remains tracked; V437 proposed first topic.",
+    "priorityException": "Owner requested Unit7 original notes integration immediately after V443, before returning to remaining Unit10/9 and Units11–14. Phase A unchanged."
   },
   "units": [
     {
@@ -399,7 +400,7 @@
       "unit": 7,
       "title": "Physics of Solids",
       "phaseStatus": {
-        "A": "reconciliation_required",
+        "A": "in_progress",
         "B": "not_yet_assessed",
         "C": "not_yet_assessed",
         "D": "not_yet_assessed",
@@ -407,26 +408,85 @@
         "F": "not_yet_assessed"
       },
       "counts": {
-        "liveProvisional": 54,
+        "liveProvisional": 84,
         "originalDevelopedKnown": 240,
-        "originalHeldKnown": 186,
-        "straightKnown": null,
-        "scenarioQuestionsKnown": null,
+        "originalHeldKnown": 156,
+        "straightKnown": 180,
+        "scenarioQuestionsKnown": 0,
         "scenarioGroupsKnown": 0,
-        "textbookMcqPositionsKnown": 34,
-        "guidebookMcqPositionsKnown": null
+        "textbookMcqPositionsKnown": 10,
+        "guidebookMcqPositionsKnown": null,
+        "originalIntegratedKnown": 84,
+        "standaloneSituationKnown": 60,
+        "textbookOtherExercisePositionsKnown": 24
       },
-      "topics": null,
-      "sourceVerification": "inventory_required",
-      "academicQC": "reconciliation_required",
-      "humanApproval": "not_reconciled",
-      "publication": "repository_reported_provisional_practice",
+      "topics": [
+        {
+          "topicId": "7.1",
+          "title": "Classification of Solids",
+          "printedPageRange": [
+            113,
+            116
+          ],
+          "existingOriginalCandidates": 80,
+          "planningBenchmarkOnly": true,
+          "liveProvisional": 26,
+          "retainedOriginals": 54,
+          "straightCandidates": 60,
+          "standaloneSituations": 20,
+          "scenarioGroupsKnown": 0,
+          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
+          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+        },
+        {
+          "topicId": "7.2",
+          "title": "Deformation in Solids",
+          "printedPageRange": [
+            116,
+            121
+          ],
+          "existingOriginalCandidates": 80,
+          "planningBenchmarkOnly": true,
+          "liveProvisional": 30,
+          "retainedOriginals": 50,
+          "straightCandidates": 60,
+          "standaloneSituations": 20,
+          "scenarioGroupsKnown": 0,
+          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
+          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+        },
+        {
+          "topicId": "7.3",
+          "title": "Elastic Potential Energy",
+          "printedPageRange": [
+            122,
+            124
+          ],
+          "existingOriginalCandidates": 80,
+          "planningBenchmarkOnly": true,
+          "liveProvisional": 28,
+          "retainedOriginals": 52,
+          "straightCandidates": 60,
+          "standaloneSituations": 20,
+          "scenarioGroupsKnown": 0,
+          "latestBatch": "question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json",
+          "latestBatchQc": "quality/master-progress/v444-u7-recovered-manifest-reconciliation.json",
+          "developmentStatus": "V444-proposed-additive-original-import-remaining-qc-pending"
+        }
+      ],
+      "sourceVerification": "Four recovered JSONs matched 250/250 uploaded Word stems/options/key labels/explanations. Topic7.1 all 80 historical row fingerprints match despite changed DOCX hash; Topics7.2/7.3 exact historical file hashes. Prior NBF/official framework source audits retained; no fresh guidebook audit claimed.",
+      "academicQC": "30 selected originals with prior flag screening, four options, source IDs, numerical checks and explicit assumptions (16 derived stem clarifications). 156 originals remain for review; all publisher keys held.",
+      "humanApproval": "No independent human teacher signoff; provisional only.",
+      "publication": "V443 main has 54 Unit7/3158 GradeXI central; V444 draft proposes 84/3188. CI, reviewed merge and deployment pending.",
       "latestVerifiedPR": null,
       "latestVerifiedMerge": null,
       "blockers": [
-        "Reconcile earlier source records or obtain unit-specific sources; no completion inferred"
+        "V444 historical count-based CI and browser verification pending; do not merge while failing.",
+        "Remaining 156 original candidates and genuine grouped scenarios, source audits, independent teacher review and rights."
       ],
-      "nextTask": "Reconcile existing banks, topic targets, scenarios, source audits and eligibility; fill only confirmed gaps."
+      "nextTask": "Finish V444 technical validation, then reconcile remaining candidates in larger source-bound batches and develop genuine grouped scenarios. No phase advance."
     },
     {
       "unit": 8,
@@ -1530,14 +1590,13 @@
       "sourceVerification": "V442 verified merged. V443 exact original 17-page guidebook hash matches prior; printed pp383–386 reopened. Alternate NBF pp190–191 verified, prior byte mismatch documented.",
       "academicQC": "V443 five original gaps proposed; 3 distinct demands and 2 related variations; 16 full and 4 partial guidebook source screens, no publisher key release.",
       "humanApproval": "0 independent approvals; provisional only",
-      "publication": "V442 verified main 73 Unit10/3153 Grade XI central. V443 proposes 78/3158 central and 10 unchanged separate formative questions; CI, merge and deployment separate.",
-      "latestVerifiedPR": 541,
-      "latestVerifiedMerge": "f8d32a980c8ab54f483baf82534161a88253c99c",
+      "publication": "V443 verified merged; 78 Unit10 and 10 separate formative MCQs, 100 retrieved post-merge workflows passed; actual deployment not verified.",
+      "latestVerifiedPR": 542,
+      "latestVerifiedMerge": "5dc825074ef41be026cbc85f6a9d6882b350b132",
       "blockers": [
-        "V443 required CI, reviewed merge, actual figure browser/print and deployment verification.",
-        "Remaining Unit10 coverage and publisher option audits, rights and independent teacher approval; Unit9 closeout tracked."
+        "Actual browser/print and deployment verification pending; remaining Unit10 coverage and publisher option audits, rights and independent approval."
       ],
-      "nextTask": "Verify V443, then targeted cumulative Topic10.3 and remaining Unit10 scope/source work, plus outstanding Unit9 closeout; Phase A unchanged.",
+      "nextTask": "Owner-requested Unit7 priority; return to cumulative Unit10 scope/source and Unit9 closeout after Unit7 integration.",
       "textbookExerciseAudit": {
         "record": "quality/master-progress/v442-u10-textbook-mcq-and-field-lines-coverage-audit.json",
         "positionsReinspected": 8,

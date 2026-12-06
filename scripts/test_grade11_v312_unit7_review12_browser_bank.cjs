@@ -63,24 +63,24 @@ async function run(){
  assert.equal(g.coreReleasedBankMcqCount,2250);
  assert.equal(g.totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
  const u7=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7);
- assert.equal(u7.liveMcqCount,54);
- assert.equal(u7.sourceTopicMcqRemainingHeldCount,186);
+ assert.equal(u7.liveMcqCount,84);
+ assert.equal(u7.sourceTopicMcqRemainingHeldCount,156);
  assert.equal(u7.originalNbfEndExerciseStillHeld,34);
  assert.equal(u7.individualSloVerifiedCount,0);
  assert.equal(u7.cloudResultSaving,false);
  const c7=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===7);
  const c8=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===8);
- assert.equal(c7.partialTestBuilderMcqCount,54);assert.equal(c7.questionBankCount,0);
+ assert.equal(c7.partialTestBuilderMcqCount,84);assert.equal(c7.questionBankCount,0);
  assert.equal(c7.examReady,false);assert.equal(c7.cloudResultSaving,false);
- assert.equal(c7.newlyReviewedUnscoredCount,24);assert.equal(c7.ungradedEnrichmentMcqCount,4);
+ assert.equal(c7.newlyReviewedUnscoredCount,54);assert.equal(c7.ungradedEnrichmentMcqCount,4);
  assert.equal(c8.questionBankCount,0);
  // V313: prevent stale post-merge public counts while preserving 0 school-scored Unit 7/8 items.
- assert.match(manifest.bankVersion,/^v[0-9]+-core2250-plus-unit7-54-plus-unit8-/);
+ assert.match(manifest.bankVersion,/^v[0-9]+-core2250-plus-unit7-84-plus-unit8-/);
  assert.equal(catalog.catalogVersion,'pilot-v342-unit8-60-independent-provisional-browser-practice-preserve-50-14-held');
- assert.match(catalog.accessNote,/54 source-matched provisional Unit 7 MCQs/);
+ assert.match(catalog.accessNote,/84 source-matched provisional Unit 7 MCQs/);
  assert.match(catalog.accessNote,new RegExp(u8Live.pretty+' provisional browser practice questions total'));
  assert.doesNotMatch(catalog.accessNote,/30 owner-authorized, source-matched Unit 7 MCQs/);
- assert.match(builder,/Unit 7 caution:<\/strong> all 54 provisional source-matched MCQs/);
+ assert.match(builder,/Unit 7 caution:<\/strong> all 84 provisional source-matched MCQs/);
  assert.doesNotMatch(builder,/Unit 7 caution:<\/strong> all 30 provisional/);
  assert.match(builder,/Unit 7 cannot launch in Class Test mode or as a secure\/scored exam/);
  assert.match(builder,new RegExp('Unit 8 now offers '+u8Live.count+' original provisional questions'));assert.equal(c8.partialTestBuilderMcqCount,u8Live.count);assert.equal(c8.questionBankCount,0);
@@ -88,7 +88,7 @@ async function run(){
  assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
  for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);assert.match(page,/practice-bank-unit7-v318\.js\?v=318/);}
  assert.match(builder,new RegExp(u8Live.pretty));assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
- assert.match(guide,new RegExp('String\\(total\\+'+(54+u8Live.count)+'\\)'));assert.match(nav,/54 provisional ungraded Test Builder MCQs/);
+ assert.match(guide,new RegExp('String\\(total\\+'+(84+u8Live.count)+'\\)'));assert.match(nav,/84 provisional ungraded Test Builder MCQs/);
  assert.match(engine,/figure714TeachingCaution/);
  assert.match(engine,/unit7SloAuditNote/);
  assert.match(af,/P-11-B-22/);assert.match(af,/P-11-B-28/);assert.match(af,/50% MCQ marks and 50% descriptive marks/);

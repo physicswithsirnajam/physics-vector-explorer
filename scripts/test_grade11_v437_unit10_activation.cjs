@@ -8,7 +8,7 @@ const manifest=load('question-bank/manifest.json').grades.find(g=>g.grade===11),
 A.equal(sha(raw(e.bankPath)),e.bankSha256);A.equal(sha(JSON.stringify(b.questions)),e.selectedFingerprint);A.equal(descriptor.sha256,e.bankSha256);A.deepEqual(descriptor.ids,e.selectedIds);
 A.equal(e.notesDispositions.length,44);A.equal(new Set(e.notesDispositions.map(x=>x.id)).size,44);A.equal(e.notesDispositions.filter(x=>x.disposition==='proposed_original_direct_import').length,23);A.equal(e.notesDispositions.filter(x=>x.disposition==='publisher_adaptation_hold').length,8);A.equal(e.notesDispositions.filter(x=>x.scenarioId==='S1'&&x.runtimeId!==null).length,0);
 A.equal(validate(b).length,23);A.equal(b.standaloneQuestionCount,15);A.equal(b.scenarioQuestionCount,8);A.equal(b.scenarioGroupCount,2);
-A.equal(legacy.count,311);A.equal(legacy.total,3080);A.equal(manifest.currentLiveUnitCount,10);A.equal(legacy.gradeTotal,manifest.currentLiveBrowserPracticeMcqCount);
+A.equal(legacy.count,311);A.equal(legacy.total,manifest.totalPublicBrowserPracticeMcqCount+legacy.count);A.equal(manifest.currentLiveUnitCount,10);A.equal(legacy.gradeTotal,manifest.currentLiveBrowserPracticeMcqCount);
 const meta=manifest.liveEarlyAccessOverlays.find(x=>x.unit===10),c=catalog.units.find(x=>x.unit===10);
 A.ok(meta.liveMcqCount>=23);A.equal(meta.schoolScoredEligible,false);A.equal(meta.cloudResultSaving,false);A.equal(c.partialTestBuilderMcqCount,meta.liveMcqCount);A.equal(c.practicePreviewStatus,'public-provisional');A.equal(c.questionBankCount,0);A.equal(c.examReady,false);A.equal(c.cloudResultSaving,false);
 const clone=()=>JSON.parse(JSON.stringify(b));

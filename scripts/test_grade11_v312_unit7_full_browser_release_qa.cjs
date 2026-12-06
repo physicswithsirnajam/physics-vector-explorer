@@ -17,7 +17,9 @@ const added=JSON.parse(read('question-bank/grade-11/unit-07-v308-next12-staged-r
 const newRelease=JSON.parse(read('question-bank/grade-11/unit-07-v312-additional12-browser-practice-release.json'));
 const v318=JSON.parse(read('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json'));
 const currentRelease=JSON.parse(read('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json'));
-const original=new Map([...stage.questions,...added.questions,...v318.questions].map(q=>[q.id,q]));
+const v444=JSON.parse(read('question-bank/grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json'));
+const original=new Map([...stage.questions,...added.questions,...v318.questions,...v444.questions].map(q=>[q.id,q]));
+const liveUnit7=original.size;
 const out=path.join(ROOT,'qa-artifacts/grade11-v312-unit7-real-browser');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8',
  '.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
@@ -43,7 +45,7 @@ function sourceGates(){
  assert.equal(release.individualSloCertified,false);
  assert.equal(release.schoolScoredEligible,false);
  assert.equal(stage.questions.length,30);
- assert.equal(original.size,54,'V306 first30, V312 12 and V318 12 original source questions');
+ assert.equal(stage.questions.length+added.questions.length+v318.questions.length,54);assert.equal(v444.questions.length,30);assert.equal(liveUnit7,84);
  assert.deepEqual(Object.entries(stage.stagedTopicCounts).sort(),[['7.1',10],['7.2',10],['7.3',10]]);
  assert.equal(JSON.parse(read('question-bank/manifest.json')).grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 }
@@ -65,7 +67,7 @@ async function builderReady(page,base,units,count){
  await page.waitForFunction(n=>{
   const el=document.getElementById('availabilityCount');
   return el&&el.textContent.includes(n+' eligible MCQ');
- },units.length===1?54:units.length===2?329:2304,{timeout:30000});
+ },units.length===1?liveUnit7:units.length===2?275+liveUnit7:2250+liveUnit7,{timeout:30000});
  assert.equal(await page.locator('#units input[name="unit"][value="8"]').isDisabled(),false);
  assert.deepEqual((await page.locator('#units input[name="unit"]:checked').evaluateAll(xs=>xs.map(x=>Number(x.value)))).sort((a,b)=>a-b),units);
  assert.equal(await page.locator('#quickStartLink').isVisible(),true,'Launch must be available for approved ungraded configuration');
@@ -82,9 +84,9 @@ async function finishAndAudit(page,units,count,instant){
  assert.equal(await page.locator('#choices label').count(),4);
  const sourceId=(await page.locator('#question-reference').innerText()).replace(/^Question reference:\s*/, '').trim();
  const first=original.get(sourceId);
- assert.equal(units.length===1?Boolean(first):true,true,'Unit7-only question must come from the 54 original source-linked items');
+ assert.equal(units.length===1?Boolean(first):true,true,'Unit7-only question must come from the 84 original source-linked items');
  if(first){
-  assert.equal(await page.locator('#stimulusPanel').isVisible(),false,'The 54 released questions are standalone, not fabricated shared scenarios');
+  assert.equal(await page.locator('#stimulusPanel').isVisible(),false,'The 84 released questions are standalone, not fabricated shared scenarios');
   assert.match(await page.locator('#tags').innerText(),/Item-level SLO not independently verified/);
   assert.equal(await page.locator('#choices input').count(),4);
   await page.locator('#choices input[value="'+first.correctOptionId+'"]').check();
@@ -131,7 +133,7 @@ async function rejectionCase(browser,base,width){
  const {page,context,errors}=await pageContext(browser,width);
  try{
   await page.goto(base+'build-your-physics-test.html?unit=7',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.getElementById('availabilityCount')?.textContent.includes('54 eligible MCQ'),null,{timeout:30000});
+  await page.waitForFunction(n=>document.getElementById('availabilityCount')?.textContent.includes(n+' eligible MCQ'),liveUnit7,{timeout:30000});
   await page.locator('#mode-class').check({force:true});
   assert.equal(await page.locator('#quickStartLink').isVisible(),false,'Unit7 cannot be released as a Class Test');
   await page.locator('#mode-practice').check({force:true});
@@ -156,7 +158,9 @@ async function rejectionCase(browser,base,width){
    'practice-engine/index.html?unit=8&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&scope=summative',
    'practice-engine/index.html?unit=7&count=4&arrangement=scenario',
-   'practice-engine/index.html?unit=7&count=60'
+   'practice-engine/index.html?unit=7&count=100',
+   'practice-engine/index.html?unit=7&count=0',
+   'practice-engine/index.html?unit=7&count=4.5'
   ]){
    await page.goto(base+url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('loading')?.textContent.includes('Return to')||
@@ -164,7 +168,7 @@ async function rejectionCase(browser,base,width){
    assert.equal(await page.locator('#start').isVisible(),false,'Invalid direct URL must fail closed: '+url);
   }
   assert.deepEqual(errors,[],'No runtime errors in blocked configurations');
-  return {width,unit8ScoredBankHeld:true,independentUnit8PracticeEnabled:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:4};
+  return {width,unit8ScoredBankHeld:true,independentUnit8PracticeEnabled:true,classAndSummativeAndSloAndScenarioBlocked:true,directEngineInvalidRoutesBlocked:6};
  }finally{await context.close()}
 }
 (async()=>{
@@ -174,12 +178,12 @@ async function rejectionCase(browser,base,width){
  try{
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const results=[];
-  for(const count of [4,10,20,30,40])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
+  for(const count of [4,10,20,30,40,60])results.push(await practiceCase(browser,base,count===30?390:1280,[7],count,count===4));
   results.push(await practiceCase(browser,base,390,[1,7],10,false));
   results.push(await practiceCase(browser,base,1280,[1,2,3,4,5,6,7],20,false));
   const rejected=await rejectionCase(browser,base,390);
-  const evidence={version:'V312',kind:'browser-only-ungraded-regression',sourceRelease:'V306+V312+V318',liveUnit7Count:54,
-   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:186,unreleasedNbfExerciseItems:34,
+  const evidence={version:'V312',kind:'browser-only-ungraded-regression',sourceRelease:'V306+V312+V318+V444',liveUnit7Count:84,
+   coreEarlierUnitsCount:2250,unreleasedUnit7TopicQuestions:156,unreleasedNbfExerciseItems:34,
    studentScoresWritten:0,schoolScoredRelease:false,teacherScienceSignoffNotImplied:true,
    results,blockedGates:rejected};
   fs.writeFileSync(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');

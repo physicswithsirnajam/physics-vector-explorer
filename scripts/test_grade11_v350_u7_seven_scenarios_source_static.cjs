@@ -36,7 +36,7 @@ assert.ok(unit7.scenarioGroupReview.includes('not published scenarios'));
 assert.equal(unit7.scenarioSets.length,7);
 const publishedUnit7=grades.provisionalBrowserPracticeAdditions.find(u=>u.unit===7);
 const publishedUnit8=grades.provisionalBrowserPracticeAdditions.find(u=>u.unit===8);
-assert.equal(publishedUnit7.liveMcqCount,54);
+assert.equal(publishedUnit7.liveMcqCount,require('./lib/unit7-live-inventory.cjs').count);
 assert.equal(publishedUnit7.scenarioGroupCount,0,
  'A guidebook SOURCE scenario must not automatically become a published student scenario');
 assert.equal(publishedUnit7.verifiedSharedStimulusCount,0);
@@ -48,7 +48,7 @@ for(const u of [publishedUnit7,publishedUnit8]){
  assert.equal(u.officialSummativeCountCertified,0);
 }
 assert.equal(publishedUnit7.originalNbfEndExerciseStillHeld,34);
-assert.equal(publishedUnit7.sourceTopicMcqRemainingHeldCount,186);
+assert.equal(publishedUnit7.sourceTopicMcqRemainingHeldCount,require('./lib/unit7-live-inventory.cjs').held);
 assert.equal(publishedUnit8.sourceOriginalNbfHeldExerciseCount,50);
 assert.equal(publishedUnit8.independentTeacherAlternativesHeldCount,14);
 assert.equal(grades.totalPublicBrowserPracticeMcqCount,

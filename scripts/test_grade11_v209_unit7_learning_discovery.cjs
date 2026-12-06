@@ -36,7 +36,7 @@ function safety(){
  }
  assert.match(unit7.summary,/Three unscored Unit 7 lessons/);
  assert.equal(unit7.practicePreviewStatus,'public-provisional');
- assert.equal(unit7.partialTestBuilderMcqCount,54);
+ assert.equal(unit7.partialTestBuilderMcqCount,require('./lib/grade11-live-inventory.cjs').counts.get(7));
  assert.match(unit7.studentNotice,/no school grades or Firebase result saving/i);
  assert.ok(nav.includes('function comingSoon('));
  assert.ok(nav.includes('unit.additionalLearningPreviews||[]'));

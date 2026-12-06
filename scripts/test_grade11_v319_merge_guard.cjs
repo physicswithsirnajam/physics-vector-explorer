@@ -110,14 +110,14 @@ assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
 assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
-assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, 54 ungraded Unit 7 MCQs (4 enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, '+expectedUnit+' ungraded Unit 7 MCQs (4 enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
  'Student guide source inventory summary must match the current Unit7 count');
 assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
  'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
-assert.ok(guide.includes('String(total+'+(54+u8Live.count)+')'),'Student guide JS aggregate must match 54 Unit7 + 60 Unit8 provisional counts');
+assert.ok(guide.includes('String(total+'+(expectedUnit+u8Live.count)+')'),'Student guide JS aggregate must match current Unit7 and Unit8 provisional counts');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
-assert.ok(nav.includes('partialTestBuilderMcqCount==='+expectedUnit),
+assert.ok(nav.includes('unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54'),
  'Unit7 practice must remain discoverable in the navigation resource drawer');
 assert.ok(nav.includes('Unit 7 has '+expectedUnit+' provisional ungraded Test Builder MCQs'),
  'Sidebar accessibility summary stale');

@@ -176,7 +176,7 @@
       "provisionalBrowserPracticeAdditions": [
         {
           "unit": 7,
-          "name": "Physics of Solids (Topics 7.1–7.3; 54 provisional MCQs, 4 enrichment)",
+          "name": "Physics of Solids (Topics 7.1–7.3; 84 provisional MCQs, 4 enrichment)",
           "path": "grade-11/unit-07-v303-first30-staged-review.json",
           "sourceFiles": [
             "grade-11/unit-07-v303-first30-staged-review.json",
@@ -184,13 +184,14 @@
             "grade-11/unit-07-v308-next12-staged-review.json",
             "grade-11/unit-07-v312-additional12-browser-practice-release.json",
             "grade-11/unit-07-v318-next12-original-source-staged.json",
-            "grade-11/unit-07-v318-additional12-provisional-browser-release.json"
+            "grade-11/unit-07-v318-additional12-provisional-browser-release.json",
+            "grade-11/unit-07-v444-30-recovered-original-provisional-ungraded.json"
           ],
-          "publicRuntimeLoader": "shared/practice-bank-unit7-v318.js",
-          "liveMcqCount": 54,
-          "topicProvisionalCount": 54,
+          "publicRuntimeLoader": "shared/practice-bank-unit7-v444.js",
+          "liveMcqCount": 84,
+          "topicProvisionalCount": 84,
           "sourceOriginalTopicCount": 240,
-          "sourceTopicMcqRemainingHeldCount": 186,
+          "sourceTopicMcqRemainingHeldCount": 156,
           "originalNbfEndExerciseStillHeld": 34,
           "individualSloVerifiedCount": 0,
           "officialSummativeCountCertified": 0,
@@ -200,13 +201,15 @@
           "exactFbiseModeReady": false,
           "schoolScoredEligible": false,
           "cloudResultSaving": false,
-          "bankVersion": "v318-first30-plus-v312-12-plus-v318-12-source-corrected-ungraded",
-          "importNote": "V318 adds 12 owner-delegated AI-reviewed original-source MCQs (4 per topic; 10 core + 2 supplementary enrichment), including Topic7.3 Q29 corrected at student-display level to repeat extension readings at SAME FIXED APPLIED LOAD. Prior original source, first 42 public questions and two prior enrichment items remain immutable. Unit7 now has 54 provisional ungraded standalone questions, four total enrichment; 186 original topic items and 34 NBF end-exercise questions remain held. No qualified independent human science certification, official item-SLO/cognitive mapping, school-scored exam, secure test, Firebase grade writes, specific SLO filtering, or Unit8 bank is enabled.",
+          "bankVersion": "v444-v318-54-plus-30-recovered-originals",
+          "importNote": "V444 proposes 30 additional source-reconciled originals, eight Topic7.1, twelve Topic7.2, ten Topic7.3. Prior 54 unchanged, including V318 fixed-load correction; 156 originals and 10 NBF MCQs plus 24 other exercise items remain held. No school scoring/cloud/certified SLO.",
           "registryRole": "supplemental-public-practice-not-full-course-or-graded-bank",
-          "newlyReviewedSourceCount": 24,
-          "newlyReviewedCoreCount": 20,
+          "newlyReviewedSourceCount": 54,
+          "newlyReviewedCoreCount": 50,
           "newlyReviewedEnrichmentCount": 4,
-          "officialFrameworkSourceSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950"
+          "officialFrameworkSourceSha256": "b32750bffe85fb1515ab88c97def4bea78a3a5993294bb20c47d266521c05950",
+          "originalNbfEndExerciseMcqsHeld": 10,
+          "originalNbfOtherExerciseItemsHeld": 24
         },
         {
           "unit": 8,
@@ -326,9 +329,9 @@
           "archivedV342McqCount": 60
         }
       ],
-      "totalPublicBrowserPracticeMcqCount": 2769,
+      "totalPublicBrowserPracticeMcqCount": 2799,
       "archivedV386Units1To8PracticeCount": 2364,
-      "currentLiveBrowserPracticeMcqCount": 3158,
+      "currentLiveBrowserPracticeMcqCount": 3188,
       "currentLiveUnitCount": 10,
       "liveEarlyAccessOverlays": [
         {
@@ -406,6 +409,6 @@
       ]
     }
   ],
-  "bankVersion": "v421-core2250-plus-unit7-54-plus-unit8-465-browser-ungraded",
+  "bankVersion": "v444-core2250-plus-unit7-84-plus-unit8-465-browser-ungraded",
   "lastUpdated": "2026-11-30"
 }
