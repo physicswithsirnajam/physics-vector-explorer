@@ -1,0 +1,55 @@
+name: Check Pages preflight
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/check-pages-preflight.yml'
+      - '.github/workflows/deploy-pages.yml'
+      - 'docs/numerical-laboratory/pages-deployment/preflight.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_preflight.py'
+
+permissions: {}
+
+jobs:
+  settings-read:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run preflight unit tests
+        run: python3 -B docs/numerical-laboratory/pages-deployment/test_preflight.py
+      - name: Verify GitHub settings reads without staging or publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd docs/numerical-laboratory/pages-deployment
+          python3 -B - <<'PY'
+          import os
+          from preflight import SETTINGS_ENDPOINTS, SettingsReadError, check_settings, read_json
+
+          token = os.environ.get("GH_TOKEN")
+          if not token:
+              raise SystemExit("Missing built-in workflow token.")
+          responses = {}
+          for path in SETTINGS_ENDPOINTS:
+              for label, credential in (("anonymous", None), ("workflow token", token)):
+                  try:
+                      result = read_json(path, credential)
+                  except SettingsReadError as error:
+                      print(error, flush=True)
+                  else:
+                      print(f"GET {path} ({label}) returned HTTP 200.", flush=True)
+                      if credential:
+                          responses[path] = result
+          if responses.keys() != set(SETTINGS_ENDPOINTS):
+              raise SystemExit("Required authenticated GitHub settings reads failed.")
+          check_settings(responses.__getitem__)
+          print("Installed preflight predicates passed with live settings.")
+          PY

@@ -28,6 +28,10 @@
 - Robust two-way issue reporting and moderation: receive, triage, de-duplicate, remediate and close student-submitted question problems.
 - Automated release/governance reports driven from GitHub, with qualified academic approval tracked independently.
 
+### Integration of approved interactive numericals
+
+For each approved interactive numerical, record its grade, unit and existing source identifier. The later integration change must verify that the resource is reachable from its correct grade and unit, the unit-aware main sidebar, the unit learning desk, the appropriate worked-example, assignment or end-of-unit numerical section, the Numerical Laboratory catalogue, and relevant resource and study finders. Keep existing academic publication and audience approvals in force. This planning item authorizes no navigation or content change.
+
 ## Brainstorming capture template
 Record new ideas with **idea ID, description, academic/source constraints, potential benefit, risk, dependency, proposed owner, priority, next verification and status**. Items begin as *proposals*. Do not mark them implemented without source-controlled and student-facing evidence.
 

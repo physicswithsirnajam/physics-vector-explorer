@@ -1,0 +1,130 @@
+name: Check Pages packaging
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**pages*.yml'
+      - 'docs/numerical-laboratory/pages-deployment/package_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_package_pages.py'
+
+permissions: {}
+
+jobs:
+  archive-transport:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify deterministic packaging with a synthetic site
+        run: |
+          python3 -B docs/numerical-laboratory/pages-deployment/test_package_pages.py
+          cd docs/numerical-laboratory/pages-deployment
+          python3 -B - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from package_pages import pack
+
+          root = Path(environ["RUNNER_TEMP"])
+          site = root / "synthetic-site"
+          (site / "portal").mkdir(parents=True)
+          (site / ".nojekyll").touch()
+          (site / "portal/index.html").write_text("Synthetic fixture for Pages artifact packaging.")
+          (root / "candidate").mkdir()
+          pack(site, root / "candidate/artifact.tar", {".nojekyll", "portal/index.html"})
+          PY
+      - name: Upload synthetic fixture with the official Pages action
+        id: official
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          name: official-pages-fixture
+          path: ${{ runner.temp }}/synthetic-site
+          include-hidden-files: true
+      - name: Upload the exact verified synthetic candidate tar
+        id: candidate
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: verified-pages-fixture
+          path: ${{ runner.temp }}/candidate/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - name: Compare both uploaded ZIPs and their inner tar bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OFFICIAL_ID: ${{ steps.official.outputs.artifact_id }}
+          CANDIDATE_ID: ${{ steps.candidate.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          get_artifact() {
+            if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2" 2>/dev/null; then
+              echo "GitHub artifact $1 could not be downloaded."
+              return 1
+            fi
+          }
+          get_artifact "$OFFICIAL_ID" "$RUNNER_TEMP/official.zip"
+          get_artifact "$CANDIDATE_ID" "$RUNNER_TEMP/candidate.zip"
+          python3 -B - <<'PY'
+          import hashlib
+          import io
+          import os
+          from pathlib import Path
+          import tarfile
+          import zipfile
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          def check(name, expected):
+              with zipfile.ZipFile(root / f"{name}.zip") as archive:
+                  assert archive.namelist() == ["artifact.tar"]
+                  tar_bytes = archive.read("artifact.tar")
+                  assert tar_bytes == expected.read_bytes()
+              with tarfile.open(fileobj=io.BytesIO(tar_bytes), mode="r:") as tar:
+                  files = {m.name: hashlib.sha256(tar.extractfile(m).read()).hexdigest()
+                           for m in tar if m.isfile()}
+                  dirs = {m.name for m in tar if m.isdir()}
+              assert "./.nojekyll" in files and dirs == {".", "./portal"}
+              print(f"{name}: one ZIP member, exact source tar, hidden file and directory tree verified.")
+              return files
+
+          assert check("official", root / "artifact.tar") == check("candidate", root / "candidate/artifact.tar")
+          PY
+      - name: Inspect the failed artifact from the two production attempts
+        if: github.head_ref == 'fix/v1.6-pages-packaging'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15997434729/zip" > "$RUNNER_TEMP/failed.zip" 2>/dev/null; then
+            echo "Historical artifact 15997434729 is no longer downloadable to this job."
+            exit 0
+          fi
+          python3 -B - <<'PY'
+          import hashlib
+          import io
+          import os
+          from pathlib import Path
+          import tarfile
+          import zipfile
+
+          old = Path(os.environ["RUNNER_TEMP"]) / "failed.zip"
+          assert hashlib.sha256(old.read_bytes()).hexdigest() == "3d9a8c4e520c486e5102d2fb16f0f8aea16af9d3f6e89f7862c44d828cd987df"
+          with zipfile.ZipFile(old) as archive:
+              assert archive.namelist() == ["artifact.tar"]
+              tar_bytes = archive.read("artifact.tar")
+          assert hashlib.sha256(tar_bytes).hexdigest() == "2697d489a8b48e1c97158bbaac7737b4a2f0d41d40d7781a1cb3f1d0d71e212a"
+          with tarfile.open(fileobj=io.BytesIO(tar_bytes), mode="r:") as tar:
+              members = tar.getmembers()
+          assert len(members) == len({m.name for m in members}) == 396
+          assert all(m.isfile() and m.name.startswith("./") for m in members)
+          assert any(m.name == "./.nojekyll" and m.size == 0 for m in members)
+          print("Historical ZIP and inner tar digests match.")
+          print(f"Old tar: {len(members)} regular files, zero directories, "
+                f"{sum(bool(m.pax_headers) for m in members)} extended PAX headers, .nojekyll present.")
+          print(f"Old tar ownership/modes: {sorted({(m.uid, m.gid, oct(m.mode)) for m in members})}")
+          PY
