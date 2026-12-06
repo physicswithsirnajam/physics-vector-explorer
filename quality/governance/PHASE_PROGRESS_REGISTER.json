@@ -482,14 +482,26 @@
       "sourceVerification": "V445 verified merged. V446 rechecked 25/25 exact recovered-manifest source rows, hashes and original key labels, compared against 84 integrated originals and the 117 previously visually indexed guidebook positions (concept summaries, not fresh scan). Exact original guidebook scan unavailable; direct source-proximate items retained. Prior actual NBF scope retained.",
       "academicQC": "V446 selects 18 of 25 private candidates (8 core/10 enrichment); all four options and source keys screened; 7 held for near-equivalent or source-proximity review. 138 originals remain. No item-level certification or teacher signoff.",
       "humanApproval": "No independent human teacher signoff; provisional only.",
-      "publication": "V445 verified merged; 84 Unit7/3188 GradeXI main, 19/19 premerge and 21/21 postmerge workflows passed including Pages. V446 proposes 102 Unit7/3206 GradeXI central (14 enrichment), all 84 prior intact, no scored or cloud use. CI, reviewed merge and independent deployed browser check pending.",
-      "latestVerifiedPR": 544,
-      "latestVerifiedMerge": "b7e48339a13cac76fb8061a50c09903782b8e3ad",
+      "publication": "V446 verified merged, 102 Unit7 / 3206 Grade XI central. 100/100 retrieved pre-merge workflows passed; post-merge checks queued/in progress at capture, public deployment not independently verified. V447 draft-only, counts unchanged.",
+      "latestVerifiedPR": 545,
+      "latestVerifiedMerge": "28517c332b250eaaac7ae063788a47c82b032f82",
       "blockers": [
-        "V446 full CI, reviewed merge and deployment verification pending.",
-        "Recover exact Unit7 guidebook scan for direct option/wording review of retained source-proximate items; 138 originals, genuine linked scenario groups, source rights and independent human approval remain."
+        "V446 post-merge checks and independent deployed browser verification pending.",
+        "Exact original Unit7 guidebook scan and private original manifests needed for retained source/option comparison; 138 originals remain held.",
+        "V447 three newly drafted groups require exact overlap and loader/browser regression before any release; source rights and independent human approval remain separate."
       ],
-      "nextTask": "Verify V446 technical and academic release, then address 138 remaining originals by prioritized flags and shared-stimulus gap work. Phase A unchanged."
+      "nextTask": "Recover exact private source files, complete V447 scenario and retained-original overlap review, implement eligible groups with full loader and browser tests; preserve Phase A Unit7 priority.",
+      "v447Continuation": {
+        "status": "draft_only_no_runtime_release",
+        "baselineVerifiedPR": 545,
+        "baselineVerifiedCommit": "28517c332b250eaaac7ae063788a47c82b032f82",
+        "retainedOriginals": 138,
+        "draftNewScenarioQuestions": 12,
+        "draftGroups": 3,
+        "publicScenarioGroups": 0,
+        "record": "quality/master-progress/v447-u7-shared-scenario-draft-and-hold-ledger.json",
+        "sourceGap": "Exact original guidebook scan and private manifests must be recovered for remaining overlap review; no new distinct demand credit."
+      }
     },
     {
       "unit": 8,
