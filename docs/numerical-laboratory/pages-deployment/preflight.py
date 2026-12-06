@@ -2,10 +2,11 @@
 """Confirm the owner-approved GitHub controls before entering protected jobs."""
 
 import json
+import os
 import re
 import sys
-from urllib.error import URLError
-from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 REPO = "physicswithsirnajam/physics-vector-explorer"
 OWNER = REPO.split("/")[0]
@@ -13,16 +14,48 @@ SITE = "https://physicswithsirnajam.github.io/physics-vector-explorer/"
 API = f"https://api.github.com/repos/{REPO}"
 
 
-def read_json(path):
-    request = Request(f"{API}/{path}", headers={
+SETTINGS_ENDPOINTS = (
+    "pages",
+    "environments/pages-content",
+    "environments/pages-content/deployment-branch-policies?per_page=100",
+    "environments/github-pages",
+    "environments/github-pages/deployment-branch-policies?per_page=100",
+)
+
+
+class SettingsReadError(ValueError):
+    """A sanitized failure reading a single GitHub settings endpoint."""
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def read_json(path, token=None):
+    if path not in SETTINGS_ENDPOINTS:
+        raise SettingsReadError("Unsupported GitHub settings endpoint.")
+    endpoint = f"GET /repos/{REPO}/{path}"
+    mode = "workflow token" if token else "anonymous"
+    headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "physics-vector-explorer-pages-preflight",
-    })
-    with urlopen(request, timeout=15) as response:
-        result = json.load(response)
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        request = Request(f"{API}/{path}", headers=headers)
+        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        raise SettingsReadError(f"{endpoint} ({mode}) returned HTTP {error.code}.") from None
+    except (URLError, OSError):
+        raise SettingsReadError(f"{endpoint} ({mode}) could not be reached.") from None
+    except (ValueError, UnicodeError):
+        raise SettingsReadError(f"{endpoint} ({mode}) returned invalid JSON.") from None
     if not isinstance(result, dict):
-        raise ValueError("GitHub returned an unexpected response.")
+        raise SettingsReadError(f"{endpoint} ({mode}) returned an unexpected response.")
     return result
 
 
@@ -33,7 +66,7 @@ def check_dispatch(expected, actual, repo, ref):
         raise ValueError("Dispatch must resolve to the exact reviewed commit.")
 
 
-def check_settings(get=read_json):
+def check_settings(get):
     pages = get("pages")
     if (pages.get("build_type") != "workflow" or pages.get("public") is not True
             or pages.get("cname") is not None or pages.get("https_enforced") is not True
@@ -70,7 +103,10 @@ def check_settings(get=read_json):
 if __name__ == "__main__":
     try:
         check_dispatch(*sys.argv[1:])
-        check_settings()
-    except (ValueError, TypeError, URLError, OSError) as error:
+        token = os.environ.get("GH_TOKEN")
+        if not token:
+            raise ValueError("The workflow token is required to verify GitHub settings.")
+        check_settings(lambda path: read_json(path, token))
+    except (ValueError, TypeError) as error:
         sys.exit(f"Pages preflight failed: {error}")
     print("Exact revision, Pages source, HTTPS, and both protected environments verified.")
