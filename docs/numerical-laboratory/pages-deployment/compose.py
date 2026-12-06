@@ -121,6 +121,9 @@ def unit5(site, data, commit):
         html = (site / path).read_text()
         if name == "unit-05":
             html = trim(html, rf'(?s)<article class="card">(?:(?!</article>).)*?href="\./(?:{restricted_names})"(?:(?!</article>).)*?</article>\n?', 4)
+            for claim in (" and their separate public worked teacher keys", " and a public teacher marking key",
+                          " A separate step-by-step public teacher projector viewer is now available for after-practice discussion."):
+                html = replace(html, claim, "")
         elif name == "exam-quick-access":
             html = trim(html, rf'<li><a href="\./(?:{restricted_names})"[^>]*>.*?</a></li>', 3)
             html = trim(html, r'<section class="resource-group" data-kind="answers"><h3>Short and long responses</h3><ul></ul></section>\n?', 1)
@@ -134,7 +137,8 @@ def unit5(site, data, commit):
                         '<p class="boundary"><strong>Current publication status.</strong> Unit 5 study, simulations, '
                         'student practice papers and ungraded MCQ feedback are available. Classroom marking resources are managed by the teacher.</p>')
         elif name == "unit-05-descriptive-student":
-            html = html.replace("The separate teacher answer key", "Teacher-managed feedback")
+            html = replace(html, "This page <strong>never loads the separate teacher key</strong>.",
+                           "Your teacher manages feedback for this paper.")
         generated[path] = html.encode()
 
     path = "portal/learning-catalog.json"
@@ -145,7 +149,8 @@ def unit5(site, data, commit):
     catalog["resources"] = [item for item in catalog["resources"] if item["id"] not in removed]
     for grade in catalog["grades"]:
         for unit in grade["units"]:
-            unit["resourceIds"] = [item for item in unit.get("resourceIds", []) if item not in removed]
+            if "resourceIds" in unit:
+                unit["resourceIds"] = [item for item in unit["resourceIds"] if item not in removed]
     generated[path] = json_bytes(catalog)
 
     path = "question-bank/manifest.json"
@@ -161,6 +166,7 @@ def unit5(site, data, commit):
                   "teacherAnswerKeyPages", "descriptivePracticeTeacherPage", "descriptivePracticeTeacherKey"):
         audit.pop(field)
     audit.update(teacherAnswerKeyPublished=False, teacherAnswerKeyStatus="teacher-managed")
+    audit["academicRisk"] = replace(audit["academicRisk"], " and a PUBLIC after-practice teacher marking key", "")
     audit["assessmentPublicationGate"] = [text for text in audit["assessmentPublicationGate"]
                                           if "separately accessed public teacher key" not in text]
     audit["descriptivePractice"]["teacherKeyPublicNotSecured"] = False

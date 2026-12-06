@@ -14,7 +14,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from compose import BANK, FEEDBACK, LAB_ADD, RESTRICTED, laboratory, unit5, verified_input
+from compose import BANK, FEEDBACK, LAB_ADD, RESTRICTED, STUDENT, laboratory, unit5, verified_input
 
 REQUIRED = {
     ".nojekyll", "index.html", "vector-explorer.html", "portal/index.html",
@@ -23,6 +23,13 @@ REQUIRED = {
     "shared/navigation.js", "shared/sitewide-science-print-v112.js",
     "shared/print-watermark-v70.css", "portal/firebase-config.js",
     "portal/assets/physics-with-sir-najam-official-logo.png",
+    "manifest.json", "grade-11/unit-01.json",
+    "portal/unit-05-mcq-practice.html", "portal/unit-05-mcq-set-b.html",
+    "portal/unit-05-descriptive-student.html", "portal/unit-05-work-energy-lab.html",
+    "portal/textbook-exercise-status-v216.html",
+    *(BANK + name for name in STUDENT),
+    BANK + "unit-05-master-topic-v59-317.json",
+    BANK + "unit-05-v52-descriptive-student.json",
 }
 PROTOTYPE = "local-dev/math-foundation/"
 
