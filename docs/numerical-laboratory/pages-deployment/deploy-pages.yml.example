@@ -1,0 +1,60 @@
+# Inactive proposal. The owner installs it under .github/workflows at cutover.
+name: Publish approved GitHub Pages artifact
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Confirm the owner selected Actions and preserved the existing URL
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          curl --fail --silent --show-error "https://api.github.com/repos/$REPOSITORY/pages" |
+            jq -e '.build_type == "workflow" and .public == true and .cname == null and .https_enforced == true and
+                   .html_url == "https://physicswithsirnajam.github.io/physics-vector-explorer/"' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Stage and verify the owner-approved tar
+        env:
+          PAGES_APPROVED_INVENTORY_SHA256: ${{ vars.PAGES_APPROVED_INVENTORY_SHA256 }}
+        run: |
+          python3 docs/numerical-laboratory/pages-deployment/stage.py . HEAD "$RUNNER_TEMP/verified-pages" --require-approval
+          sha256sum "$RUNNER_TEMP/verified-pages/artifact.tar"
+      - name: Upload verified Pages tar
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/verified-pages/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish staged artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
