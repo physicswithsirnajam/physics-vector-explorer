@@ -151,7 +151,7 @@
     link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
-  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 114 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
+  const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 14 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');

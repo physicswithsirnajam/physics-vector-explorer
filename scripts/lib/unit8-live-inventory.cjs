@@ -2,7 +2,8 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),root=path.resolve(__dirname,'../..');
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8'),read=p=>JSON.parse(raw(p));
 const g=read('question-bank/manifest.json').grades.find(x=>x.grade===11),u=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===8),catalog=read('portal/learning-catalog.json').grades.find(x=>x.grade===11).units.find(x=>x.unit===8);
-const unit7Count=g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount;
+const unit7Count=require('./unit7-live-inventory.cjs').count;
+A.equal(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount,unit7Count);
 const files=['unit-08-v326-36-provisional-practice.json','unit-08-v332-original-guide-set3-12-ungraded.json','unit-08-v337-original-topic82-83-set4-12-ungraded.json'];
 const base=files.flatMap(f=>read('question-bank/grade-11/'+f).questions);A.equal(base.length,60);A.equal(new Set(base.map(q=>q.id)).size,60);
 const descriptors=JSON.parse(raw('shared/practice-bank-unit8-additions.js').match(/const approved=Object\.freeze\((\[[^\n]*\])\);/)[1]);

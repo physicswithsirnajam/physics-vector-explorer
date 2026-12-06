@@ -101,7 +101,9 @@ const nav=read('shared/navigation.js');
 const sync=read('portal/attempt-sync.js');
 const total=grade.totalPublicBrowserPracticeMcqCount;
 const pretty=n=>n.toLocaleString('en-US');
-const expectedUnit=u7.liveMcqCount;
+const unit7Live=require('./lib/unit7-live-inventory.cjs');
+const expectedUnit=unit7Live.count;
+assert.equal(u7.liveMcqCount,expectedUnit);assert.equal(c7.ungradedEnrichmentMcqCount,unit7Live.enrichment);
 assert.ok(u7.publicRuntimeLoader.startsWith('shared/practice-bank-unit7-')&&
           u7.publicRuntimeLoader.endsWith('.js')&&exists(u7.publicRuntimeLoader),
  'No source-verified Unit7 runtime adapter');
@@ -110,7 +112,7 @@ assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
 assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
-assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, '+expectedUnit+' ungraded Unit 7 MCQs (4 enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
+assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, '+expectedUnit+' ungraded Unit 7 MCQs ('+unit7Live.enrichment+' enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
  'Student guide source inventory summary must match the current Unit7 count');
 assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
  'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
