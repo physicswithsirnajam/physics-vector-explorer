@@ -8,7 +8,7 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname,'../..');
 const out = path.resolve(process.argv[2] || require('node:os').tmpdir()+'/math-foundation-evidence');
 const route = '/local-dev/math-foundation/';
-const files = new Set(['index.html','math.js','catalog.js','models.js','demo.js','lab.css'].map(f=>route+f));
+const files = new Set(['index.html','math.js','catalog.js','models.js','model-views.js','demo.js','lab.css'].map(f=>route+f));
 for (const file of ['/shared/sitewide-science-print-v112.js','/shared/sitewide-science-print-v112.css',
   '/shared/print-watermark-v70.css','/portal/assets/physics-with-sir-najam-official-logo.png']) files.add(file);
 const mime = {'.png':'image/png','.js':'text/javascript','.css':'text/css','.html':'text/html'};
@@ -22,7 +22,7 @@ async function run() {
   fs.mkdirSync(out,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
-  const browser=await chromium.launch();
+  const browser=await chromium.launch({executablePath: process.env.PSN_CHROMIUM_EXECUTABLE_PATH});
   try {
     const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
     const external=[], errors=[];

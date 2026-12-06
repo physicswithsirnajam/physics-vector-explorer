@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Numerical Laboratory · Physics with Sir Najam</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="interface.css">
+  <script src="../../../shared/sitewide-science-print-v112.js?v=112" defer></script>
+  <script src="../catalog.js" defer></script>
+  <script src="../math.js" defer></script>
+  <script src="../models.js" defer></script>
+  <script src="../uncertainty.js" defer></script>
+  <script src="../unit1-methods.js" defer></script>
+  <script src="../model-views.js" defer></script>
+  <script src="private-activity.js" defer></script>
+  <script src="catalogue.js" defer></script>
+  <script src="uncertainty-views.js" defer></script>
+  <script src="completion-views.js" defer></script>
+  <script src="interface.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#activity">Skip to activity</a>
+  <header class="site-header">
+    <div class="frame topbar">
+      <div class="brand"><img src="../../../portal/assets/physics-with-sir-najam-official-logo.png" alt="" width="44" height="44">Physics with Sir Najam</div>
+      <button id="presentation" type="button" aria-pressed="false">Presentation view</button>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="frame">
+      <p class="eyebrow" id="preview-scope">Synthetic development fixtures</p>
+      <h1>Numerical Laboratory</h1>
+      <p>Work through a numerical, then vary its inputs and compare the results.</p>
+    </div>
+  </div>
+  <main class="frame shell" data-psn-no-unit-format>
+    <aside class="catalogue" aria-label="Activity catalogue">
+      <details id="catalogue-panel" open>
+        <summary>Activity catalogue</summary>
+        <div class="catalogue-body">
+          <label for="search">Search activities</label>
+          <input id="search" type="search" placeholder="Title, topic or ID">
+          <label for="kind">Problem type</label>
+          <select id="kind"><option value="">All problem types</option></select>
+          <details class="filters">
+            <summary>Grade, subject, unit and topic</summary>
+            <div id="facets"></div>
+          </details>
+          <p id="match-count" role="status"></p>
+          <ul id="activities"></ul>
+        </div>
+      </details>
+    </aside>
+
+    <p id="unavailable-activity" role="status" hidden>This activity is unavailable. Choose an activity from the catalogue.</p>
+    <article id="activity" aria-labelledby="activity-title">
+      <div class="activity-head">
+        <p class="eyebrow" id="context"></p>
+        <h2 id="activity-title" tabindex="-1">Kinetic energy of a cart</h2>
+        <p class="source" id="source-line"></p>
+        <p class="source" id="assessment-line" hidden></p>
+      </div>
+      <div class="mode-bar">
+        <div id="modes" role="group" aria-label="Learning mode"></div>
+        <label class="equation-toggle"><input id="text-mode" type="checkbox"> Equations as text</label>
+      </div>
+      <p class="basis" id="basis" role="status"></p>
+
+      <div class="workspace">
+        <section class="box question">
+          <h3>Original question</h3>
+          <p id="original-question">A 2.4 kg cart moves at 3 m/s along a straight track. Find its kinetic energy and predict what happens if its speed doubles.</p>
+          <dl class="facts">
+            <div><dt id="original-values-label">Original givens</dt><dd id="original-givens"></dd></div>
+            <div><dt>Required</dt><dd id="required"></dd></div>
+            <div><dt>Learning objective</dt><dd id="objective"></dd></div>
+          </dl>
+        </section>
+        <section class="box setup" aria-labelledby="setup-title">
+          <div class="section-head"><h3 id="setup-title">Model setup</h3><button id="reset" type="button" hidden>Reset to original</button></div>
+          <figure class="diagram" id="diagram" data-model="energy">
+            <div class="schematic" aria-hidden="true">
+              <div class="track"></div>
+              <div class="object"></div>
+              <div class="motion"></div>
+              <div class="power-source"></div>
+            </div>
+            <svg id="staircase" viewBox="0 0 390 174" aria-hidden="true" hidden></svg>
+            <figcaption id="diagram-caption"></figcaption>
+          </figure>
+          <div id="inputs" hidden></div>
+          <div id="gravity-options" role="group" aria-label="Gravity presets" hidden>
+            <button type="button" data-gravity="10">10 m/s² · textbook</button>
+            <button type="button" data-gravity="9.81">9.81 m/s² · alternative</button>
+          </div>
+          <p id="input-help" hidden>Type a value or use the arrow keys on a slider.</p>
+          <p id="error" role="status"></p>
+        </section>
+        <section class="box calculation" aria-labelledby="calculation-title">
+          <div class="section-head">
+            <h3 id="calculation-title">Worked solution</h3>
+            <button type="button" id="print">Print solution</button>
+          </div>
+          <p id="concept"></p>
+          <p class="assumptions" id="assumptions"></p>
+          <dl class="steps">
+            <div><dt>Given values used</dt><dd id="givens"></dd></div>
+            <div><dt>Symbolic formula</dt><dd><div id="symbol" class="equation">Energy equals half the mass times speed squared.</div></dd></div>
+            <div><dt>Substitution</dt><dd><div id="substitution" class="equation"></div></dd></div>
+            <div><dt>Intermediate calculation</dt><dd><div id="intermediate" class="equation"></div></dd></div>
+            <div class="answer"><dt id="result-title">Kinetic energy</dt><dd><output id="result"></output><p id="source-comparison" hidden></p></dd></div>
+          </dl>
+        </section>
+        <section class="plot comparison" aria-labelledby="plot-title">
+          <div class="section-head"><h3 id="plot-title">Energy against speed</h3><span id="plot-value" aria-hidden="true"></span></div>
+          <label id="scale-control" hidden>Vertical scale
+            <select id="plot-scale">
+              <option value="fixed">Fixed comparison scale</option>
+              <option value="auto">Automatic scale</option>
+            </select>
+          </label>
+          <svg id="graph" viewBox="0 0 450 220" role="img" aria-labelledby="chart-name chart-summary"></svg>
+          <p id="legend"></p>
+          <p id="observation"></p>
+          <details id="data">
+            <summary>Numerical data table</summary>
+            <table>
+              <caption id="caption"></caption>
+              <thead><tr><th id="x-head" scope="col"></th><th id="y-head" scope="col"></th><th id="ref-head" scope="col" hidden></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </details>
+        </section>
+        <section class="box reasoning">
+          <h3>Interpret the result</h3>
+          <p id="interpretation"></p>
+          <p id="source-commentary" class="source" hidden></p>
+          <details id="mistake"><summary>Common mistake</summary><p id="misconception"></p></details>
+          <div class="hints"><button type="button" id="hint" aria-controls="hints">Reveal next hint</button>
+            <p id="hint-status" role="status"></p><ol id="hints"></ol>
+          </div>
+        </section>
+      </div>
+    </article>
+    <noscript><p>Enable local JavaScript to calculate the result, explore the models and use the activity catalogue.</p></noscript>
+  </main>
+</body>
+</html>
