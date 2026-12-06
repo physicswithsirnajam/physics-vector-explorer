@@ -295,6 +295,9 @@ body[data-batch="true"] .diagram:not([data-model=gravitational]):not([data-model
 
 /* The shared header provides on-screen branding. Keep the print header intact. */
 .psn-student-lab:has(> #psn-global-nav) .site-header .brand { display: none; }
+.psn-student-lab #psn-global-nav, .psn-student-lab .lab-portal-context nav { margin-bottom: 0; }
+.psn-student-lab #psn-global-nav .psn-nav-inner { max-width: 1340px; }
+.psn-student-lab #psn-global-nav .psn-nav-menu-text { display: inline; }
 .psn-student-lab .skip:focus { position: fixed; z-index: 120; }
 .psn-student-lab .topbar { flex-wrap: wrap; gap: .55rem 1rem; padding-block: .65rem; }
 .psn-student-lab .lab-portal-context { min-width: 0; }

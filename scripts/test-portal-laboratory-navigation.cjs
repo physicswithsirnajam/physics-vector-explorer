@@ -91,6 +91,7 @@ async function main() {
     await page.emulateMedia({media:'screen'});
     await page.setViewportSize({width:390, height:844});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await expect(trigger.locator('.psn-nav-menu-text')).toBeVisible();
     await snapshot('laboratory-mobile');
     await page.getByRole('link', {name:'Return to Unit Learning Desk'}).click();
     await expect(page).toHaveURL(desk);
@@ -139,6 +140,7 @@ async function main() {
     await page.locator('#begin').click();
     await expect(page.locator('#quiz')).toBeVisible();
     await page.locator('#choices label').first().click();
+    await expect(page.locator('#choices input:checked')).toHaveCount(1);
     const practiceUrl = page.url();
     const navigationPrompt = page.waitForEvent('dialog').then(async dialog => {
       assert.match(dialog.message(), /discard unsaved answers/);
@@ -147,6 +149,7 @@ async function main() {
     await page.locator('#psn-global-nav .psn-nav-title').click();
     await navigationPrompt;
     await expect(page).toHaveURL(practiceUrl);
+    await expect(page.locator('#choices input:checked')).toHaveCount(1);
     await expect(page.locator('#quiz')).toBeVisible();
     await page.getByRole('button', {name:'Open unit resources menu'}).click();
     const labShortcut = drawer.locator('.psn-drawer-quick').getByRole('link', {name:'Unit 1 Numerical Laboratory'});
@@ -155,7 +158,7 @@ async function main() {
     await labShortcut.click();
     await confirm;
     await expect(page).toHaveURL(lab);
-    console.log('Passed discovery on 11 staged routes, same-tab journeys, keyboard and focus, scoped drawer, mobile width, presentation, print, embedded escape, and active quiz cancel/leave.');
+    console.log('Passed 11 staged discovery routes, emulated Learning Hub, simulation round trip, same-tab navigation, keyboard and focus, mobile width, presentation, print, embedded escape, and active quiz cancel/leave.');
   } finally {
     await browser.close();
   }

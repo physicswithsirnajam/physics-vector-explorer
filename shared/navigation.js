@@ -103,6 +103,7 @@
   trigger.setAttribute('aria-label','Open unit resources menu');
   trigger.append(e('span','psn-nav-menu-icon','☰'),e('span','psn-nav-menu-text','Units & Resources'));
   const title=e('a','psn-nav-title');title.href=links[0].url;
+  title.setAttribute('aria-label','Physics with Sir Najam dashboard');
   title.addEventListener('click',permitNavigation);
   const logo=e('img');logo.src=new URL('portal/assets/physics-with-sir-najam-official-logo.png',root).href;
   logo.alt='';logo.loading='lazy';
