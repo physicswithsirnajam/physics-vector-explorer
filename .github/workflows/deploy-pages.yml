@@ -1,0 +1,113 @@
+name: Publish approved GitHub Pages artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main commit SHA
+        required: true
+        type: string
+      scope:
+        description: Approved public artifact scope
+        required: true
+        type: choice
+        default: portal
+        options: [portal, unit1]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the exact revision, Pages source and owner protections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: >-
+          python3 docs/numerical-laboratory/pages-deployment/preflight.py
+          "$EXPECTED_SHA" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_REF"
+
+  stage:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pages-content
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Recheck owner protections after the staging approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: >-
+          python3 docs/numerical-laboratory/pages-deployment/preflight.py
+          "$EXPECTED_SHA" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_REF"
+      - name: Stage and verify the owner-approved tar
+        env:
+          PAGES_APPROVED_INVENTORY_SHA256: ${{ vars.PAGES_APPROVED_INVENTORY_SHA256 }}
+          PAGES_UNIT5_FEEDBACK_SHA256: ${{ vars.PAGES_UNIT5_FEEDBACK_SHA256 }}
+          UNIT5_FEEDBACK: ${{ secrets.UNIT5_STUDENT_FEEDBACK }}
+          UNIT1_PART_1: ${{ secrets.UNIT1_STUDENT_PROJECTION_PART_1 }}
+          UNIT1_PART_2: ${{ secrets.UNIT1_STUDENT_PROJECTION_PART_2 }}
+          UNIT1_DIGEST: ${{ vars.PAGES_UNIT1_PROJECTION_SHA256 }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          umask 077
+          input=$(mktemp -d "$RUNNER_TEMP/pages-content.XXXXXXXX")
+          trap 'rm -rf -- "$input"' EXIT
+          printf %s "$UNIT5_FEEDBACK" > "$input/unit5.json"
+          args=(--unit5-feedback "$input/unit5.json")
+          if [[ "$SCOPE" == unit1 ]]; then
+            printf %s "$UNIT1_PART_1" "$UNIT1_PART_2" > "$input/unit1.json"
+            export PAGES_UNIT1_PROJECTION_SHA256="$UNIT1_DIGEST"
+            args+=(--unit1-projection "$input/unit1.json")
+          elif [[ "$SCOPE" != portal ]]; then
+            exit 1
+          fi
+          unset UNIT5_FEEDBACK UNIT1_PART_1 UNIT1_PART_2 UNIT1_DIGEST
+          python3 docs/numerical-laboratory/pages-deployment/stage.py . "$GITHUB_SHA" "$RUNNER_TEMP/verified-pages" --require-approval "${args[@]}"
+          sha256sum "$RUNNER_TEMP/verified-pages/artifact.tar"
+      - name: Upload verified Pages tar
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0, used by upload-pages-artifact v5.0.0
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/verified-pages/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish staged artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
