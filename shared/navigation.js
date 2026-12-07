@@ -194,11 +194,14 @@
       return target.hash && normalized(target.pathname)===normalized(page.pathname) && target.hash===page.hash;
     }) || links.find(item=>{
       const target=new URL(item.url);
-      return !target.hash && normalized(target.pathname)===normalized(page.pathname);
+      return !target.hash && (normalized(target.pathname)===normalized(page.pathname) ||
+        item.key==='blueprint' && page.pathname.startsWith(target.pathname));
     });
     for(const anchor of globalAnchors){
       if(anchor.dataset.psnGlobalDestination===current?.key){
-        anchor.setAttribute('aria-current',new URL(anchor.href).hash?'location':'page');
+        const target=new URL(anchor.href);
+        const section=target.hash || normalized(target.pathname)!==normalized(page.pathname);
+        anchor.setAttribute('aria-current',section?'location':'page');
       }else{
         anchor.removeAttribute('aria-current');
       }

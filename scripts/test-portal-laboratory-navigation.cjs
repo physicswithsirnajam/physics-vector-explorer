@@ -56,6 +56,9 @@ async function main() {
       await expect(page).toHaveURL(base + destination);
       if (key==='progress'||key==='learn') await expect(page.locator('#auth-screen')).toBeVisible();
     }
+    await page.goto(base + 'assessment-blueprint/unit-01-tos.html');
+    await page.getByRole('button', {name:'Open unit resources menu'}).click();
+    await expect(page.locator('#psn-resource-drawer [data-psn-global-destination="blueprint"]')).toHaveAttribute('aria-current','location');
     const resources = [
       'portal/', 'portal/exam-quick-access.html', 'portal/unit-01-descriptive.html', 'portal/unit-01.html',
       'portal/unit-01-study-guide.html', 'portal/unit-01-assignments-v210.html', 'portal/unit-01-numericals.html',
