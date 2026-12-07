@@ -156,8 +156,9 @@ async function staticAudit(){
  for(const p of ['portal/unit-06-topic-65-preview.html','portal/unit-06-balanced-mcq-v95c1.html','practice-engine/index.html','build-your-physics-test.html'])
   assert.ok(read(p).includes('practice-bank-adapter-v55.js?v=116'),'Stale V116 JavaScript version '+p);
  assert.ok(read('portal/unit-06-topic-64-preview.html').includes('practice-bank-adapter-v55.js?v=111'));
- assert.ok(read('portal/unit-06-topic-65-preview.html').includes('sitewide-science-print-v112.js'));
- assert.ok(read('portal/unit-06-balanced-mcq-v95c1.html').includes('sitewide-science-print-v112.js'));
+ assert.match(read('portal/unit-06-topic-65-preview.html'),/shared\/navigation\.js\?v=nav1/);
+ assert.match(read('portal/unit-06-balanced-mcq-v95c1.html'),/shared\/navigation\.js\?v=nav1/);
+ assert.ok(read('shared/navigation.js').includes('shared/sitewide-science-print-v112.js?v=112'));
  assert.equal(json(v111File).overlayQuestionCount,4);
  assert.equal(json(v114File).overlayQuestionCount,3);
  pass('all 4 student routes include safe V116 adapter; V111 and V114 files and V112 native superscripts/watermark preserved');

@@ -156,8 +156,9 @@ async function auditStatic(){
  for(const p of ['portal/unit-06-topic-65-preview.html','portal/unit-06-balanced-mcq-v95c1.html','practice-engine/index.html','build-your-physics-test.html']){
   assert.ok(read(p).includes('practice-bank-adapter-v55.js?v=116'),'V114+V116 combined safety adapter stale on '+p);
  }
- assert.ok(read('portal/unit-06-topic-65-preview.html').includes('sitewide-science-print-v112.js'));
- assert.ok(read('portal/unit-06-balanced-mcq-v95c1.html').includes('sitewide-science-print-v112.js'));
+ assert.match(read('portal/unit-06-topic-65-preview.html'),/shared\/navigation\.js\?v=nav1/);
+ assert.match(read('portal/unit-06-balanced-mcq-v95c1.html'),/shared\/navigation\.js\?v=nav1/);
+ assert.ok(read('shared/navigation.js').includes('shared/sitewide-science-print-v112.js?v=112'));
  assert.ok(read('portal/unit-06-topic-64-preview.html').includes('practice-bank-adapter-v55.js?v=111'));
  assert.ok(read('shared/practice-bank-adapter-v55.js').includes('applyUnit6Topic64PracticeOverlay'));
  assert.ok(fs.existsSync(path.join(root,v111File)));
