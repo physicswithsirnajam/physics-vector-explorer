@@ -64,7 +64,7 @@ const LabCatalogue = (() => {
   }
 
   function extension(model) {
-    return typeof LabVectorPilot === 'undefined' ? undefined : LabVectorPilot.models[model];
+    if (typeof LabVectorPilot !== 'undefined' && Object.hasOwn(LabVectorPilot.models, model)) return LabVectorPilot.models[model];
   }
 
   function calculate(item, values, baseline) {

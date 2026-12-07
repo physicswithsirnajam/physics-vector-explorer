@@ -72,7 +72,7 @@ function render() {
   const method = LabUnit1Methods.methods[activity.model];
   const model = modelViews[activity.model];
   const extension = LabCatalogue.extension(activity.model);
-  if (!extension) typeset(byId('symbol'), method?.expression ?? (batch ? batch[0] : model.formula));
+  typeset(byId('symbol'), extension?.formula ?? method?.expression ?? (batch ? batch[0] : model.formula));
   const academic = activity.model === 'gravitational';
   byId('diagram').dataset.model = method || extension ? 'completion' : activity.model;
   byId('staircase').toggleAttribute('hidden', !academic);
@@ -105,7 +105,7 @@ function render() {
 
   byId('error').textContent = '';
   if (extension) {
-    extension.render(activity, snapshot, calculate(baseline, baseline), byId, views, typeset);
+    extension.render(activity, snapshot, calculate(baseline, baseline), byId, views);
     refreshEquations();
     return;
   }
@@ -277,7 +277,8 @@ function selectActivity(item, focus = false) {
       item.source.slo.map(code => item.source.slo.length > 1 ? code + ' ' + item.source.frameworkCognitiveLevels[code] : item.source.frameworkCognitiveLevels[code]).join(', ') + ' · Task: ' + item.source.cognitiveDemand : '',
     'original-question': item.question,
     'original-values-label': academic && !batch && !method ? 'Adopted estimation assumptions' : 'Original givens',
-    'original-givens': method || extension ? item.originalGivens.join(' · ') : batch ? LabUncertaintyViews.givens(item, draft)
+    'original-givens': method ? item.originalGivens.join(' · ') : extension
+      ? item.inputs.map(input => input.label + ' ' + draft[input.id] + ' ' + input.unit).join(' · ') : batch ? LabUncertaintyViews.givens(item, draft)
       : academic ? gravitationalGivens(draft) : model.given(original, views.display),
     required: item.required,
     objective: item.objective, concept: item.concept, assumptions: item.assumptions,

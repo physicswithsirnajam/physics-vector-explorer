@@ -18,7 +18,7 @@ const LabVectorPilot = (() => {
     const magnitude = number(values, 'magnitude', 0, limit);
     const direction = number(values, 'direction', 0, 360);
     const angle = radians(direction);
-    return {magnitude, direction, x:tidy(magnitude * Math.cos(angle)), y:tidy(magnitude * Math.sin(angle))};
+    return {magnitude, direction, x:magnitude * tidy(Math.cos(angle)), y:magnitude * tidy(Math.sin(angle))};
   }
 
   function resultant(values) {
@@ -29,7 +29,7 @@ const LabVectorPilot = (() => {
     return {x,y,magnitude,direction:magnitude === 0 ? null : (degrees(Math.atan2(y,x)) + 360) % 360,ax,ay,bx,by};
   }
 
-  function render(item, value, reference, byId, chart, typeset) {
+  function render(item, value, reference, byId, chart) {
     const {svg, table} = chart;
     const text = (id, message) => { byId(id).textContent = message; };
     const format = n => {
@@ -37,12 +37,11 @@ const LabVectorPilot = (() => {
       return String(Number(q.coefficient)).replace('-', '−');
     };
     const point = v => '(' + format(v.x) + ', ' + format(v.y) + ') m';
-    const angle = value.direction === null ? 'Direction undefined for a zero vector' : format(value.direction) + '° counterclockwise from +x';
+    const angle = value.magnitude === 0 ? 'Direction undefined for a zero vector' : format(value.direction) + '° counterclockwise from +x';
     const sum = item.model === 'vector-resultant';
     text('givens', sum
       ? 'A = ' + point({x:value.ax,y:value.ay}) + ' · B = ' + point({x:value.bx,y:value.by})
       : 'Magnitude ' + format(value.magnitude) + ' m · direction ' + format(value.direction) + '°');
-    typeset(byId('symbol'),sum ? 'vectorSumLaw' : 'vectorResolutionLaw');
     text('substitution', sum
       ? '(' + format(value.ax) + ' + ' + format(value.bx) + ', ' + format(value.ay) + ' + ' + format(value.by) + ') m'
       : format(value.magnitude) + ' × (cos ' + format(value.direction) + '°, sin ' + format(value.direction) + '°) m');
@@ -72,8 +71,8 @@ const LabVectorPilot = (() => {
   }
 
   const models = Object.freeze({
-    'vector-components':Object.freeze({calculate:components,render,title:'Vector components'}),
-    'vector-resultant':Object.freeze({calculate:resultant,render,title:'Vector resultant'})
+    'vector-components':Object.freeze({calculate:components,render,title:'Vector components',formula:'vectorResolutionLaw'}),
+    'vector-resultant':Object.freeze({calculate:resultant,render,title:'Vector resultant',formula:'vectorSumLaw'})
   });
   return Object.freeze({models});
 })();

@@ -54,11 +54,13 @@ function validateRecords(records, unit) {
     if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !Object.hasOwn(unit.models, s.id) || record.model !== unit.models[s.id] || ids.has(s.id) ||
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
         record.unit !== unit.label || record.kind !== kind || s.type !== 'original_nbf_textbook' ||
+        (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
         s.status !== 'approved_for_publication' || s.teacherReviewRequired !== false ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
-          ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code])) ||
+          (unit.frameworkLevel ? s.frameworkCognitiveLevels?.[code] === unit.frameworkLevel :
+            ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code]))) ||
         !Array.isArray(record.inputs) || !record.inputs.length || !record.inputs.every(input => fields(input, inputKeys) &&
           [input.id, input.label, input.unit].every(string) && [input.original, input.min, input.max, input.step].every(Number.isFinite)) ||
         ![record.title, record.question, record.required, record.objective, record.topic, record.model,
