@@ -14,7 +14,10 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from compose import BANK, FEEDBACK, LAB_ADD, LAB_EXPANSION_ADD, RESTRICTED, STUDENT, laboratory, unit5, verified_input
+from compose import (
+    BANK, CUMULATIVE_EXPANSION_LIMIT, FEEDBACK, LAB_ADD, LAB_EXPANSION_ADD, RESTRICTED, STUDENT,
+    laboratory, unit5, verified_input,
+)
 from package_pages import pack
 
 REQUIRED = {
@@ -94,7 +97,7 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         raise ValueError("Cumulative staging requires the approved Unit 1 projection")
     if not expansion_path and expansion_pin:
         raise ValueError("Expansion digest supplied without its projection")
-    expansion = verified_input(expansion_path, expansion_pin) if expansion_path else None
+    expansion = verified_input(expansion_path, expansion_pin, CUMULATIVE_EXPANSION_LIMIT) if expansion_path else None
     algorithm = git(repo, "rev-parse", "--show-object-format").decode().strip()
     entries, included, excluded = select(repo, commit, policy)
     if output.exists():

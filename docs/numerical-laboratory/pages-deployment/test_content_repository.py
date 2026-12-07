@@ -63,9 +63,10 @@ class ContentRepositoryTest(unittest.TestCase):
                 self.assertEqual(kwargs["env"][transport.FILENAMES[item.name]], self.manifest["inputs"][item.name])
             self.assertEqual(kwargs["env"]["PAGES_APPROVED_INVENTORY_SHA256"], INVENTORY)
             self.assertNotIn("PAGES_CONTENT_READ_TOKEN", kwargs["env"])
+            self.assertNotIn("UNRELATED_PRIVATE_SECRET", kwargs["env"])
             snapshots.extend(paths)
 
-        with patch.dict(os.environ, {"PAGES_CONTENT_READ_TOKEN": "placeholder"}), patch.object(subprocess,"run",side_effect=run):
+        with patch.dict(os.environ, {"PAGES_CONTENT_READ_TOKEN": "placeholder", "UNRELATED_PRIVATE_SECRET": "synthetic"}), patch.object(subprocess,"run",side_effect=run):
             self.stage()
         self.assertEqual(len(snapshots), 3)
         self.assertTrue(all(not path.exists() for path in snapshots))
@@ -119,6 +120,58 @@ class ContentRepositoryTest(unittest.TestCase):
                                         checkout, revision, self.root / "output")
         self.assertIn("Expected a revision-bound Unit 5 feedback projection", failure.exception.stderr)
         self.assertFalse((self.root / "output").exists())
+
+    def test_revocation_policy_and_offline_verification(self):
+        self.sign(json.dumps(self.manifest).encode())
+        digest = hashlib.sha256(self.files["release.json"]).hexdigest()
+        policy = {
+            "schema": "psn-pages-transport-policy-v1", "repository": "owner/content", "repository_id": 23,
+            "trusted_key_sha256": hashlib.sha256(self.public_key.read_bytes()).hexdigest(),
+            "revoked_commits": [], "revoked_manifests": [],
+        }
+        policy_file = self.root / "policy.json"
+        backup = self.root / "backup"
+        backup.mkdir()
+        for name, data in self.files.items():
+            (backup / name).write_bytes(data)
+        read = transport.backup_reader(backup)
+
+        def validate():
+            policy_file.write_text(json.dumps(policy))
+            return transport.validate_policy(policy_file, "owner/content", 23, CONTENT_COMMIT, self.public_key)
+
+        with patch.object(transport,"git_bytes",side_effect=AssertionError("Unexpected network read")):
+            transport.stage_release(read, self.public_key, self.root, REVISION, None, validate())
+        policy["revoked_commits"] = [CONTENT_COMMIT]
+        with self.assertRaisesRegex(ValueError, "commit is revoked"):
+            validate()
+        policy["revoked_commits"] = []
+        policy["revoked_manifests"] = [digest]
+        with self.assertRaisesRegex(ValueError, "manifest is revoked"):
+            transport.stage_release(read, self.public_key, self.root, REVISION, None, validate())
+        policy["trusted_key_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            validate()
+        (backup / "unit1.json").unlink()
+        (backup / "unit1.json").symlink_to(self.public_key)
+        with self.assertRaisesRegex(ValueError, "regular backup"):
+            read("unit1.json", 4096)
+
+    def test_expansion_limit_applies_to_transport_and_stager(self):
+        data = b"x" * transport.CUMULATIVE_EXPANSION_LIMIT
+        candidate = self.root / "expansion.json"
+        candidate.write_bytes(data)
+        digest = hashlib.sha256(data).hexdigest()
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            transport.verified_input(candidate, digest)
+        self.assertEqual(transport.verified_input(candidate,digest,transport.INPUT_LIMITS["expansion.json"]), data)
+        self.assertEqual(transport.backup_reader(self.root)("expansion.json",transport.INPUT_LIMITS["expansion.json"]),data)
+        with candidate.open("ab") as file:
+            file.write(b"x")
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            transport.verified_input(candidate,digest,transport.INPUT_LIMITS["expansion.json"])
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            transport.backup_reader(self.root)("expansion.json",transport.INPUT_LIMITS["expansion.json"])
 
     def test_private_repo_identity_ref_and_redirect_rejection(self):
         with patch.object(transport, "build_opener") as opener:

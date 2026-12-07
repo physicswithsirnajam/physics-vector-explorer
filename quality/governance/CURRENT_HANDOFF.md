@@ -23,6 +23,10 @@ Grade XI MCQ Phase A remains open with **Unit 7** next. The owner authorized the
 
 The multi-unit foundation uses the existing Laboratory route, preserves the complete Unit 1 scope, and extends the two synthetic vector models to support private review of all 11 numbered Unit 2 Vectors items. The cumulative publisher contract is offline and admits only explicitly reviewed additions. The Unit 2 allowlist is empty while item-level academic and publication decisions are pending. Exact NBF printed pages 22–31 have been reconciled in the private review package. Continue Unit 7 as the next Grade XI MCQ Phase A task. [Implementation and recovery](../../docs/numerical-laboratory/pages-deployment/MULTI_UNIT_IMPLEMENTATION.md) · [Units 2–10 register](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
 
+## 7 December 2026 — Cumulative transport continuation
+
+PR #558 merged at `89fa7b2571c75a90ecac06cf5bb60bd9590e80ae`. Unit 2 academic and publication holds remain in place. PR #559 targets main with its original reviewed transport patch. The next code-only increment prepares the private GitHub App rehearsal, protected revocation policy, offline recovery and expansion size checks. It needs a separate owner decision before provisioning or activating any production change. The existing Unit 1 production scope and recovery mechanism remain in force. Grade XI MCQ Phase A remains primary with Unit 7 next. [Transport procedure](../../docs/numerical-laboratory/pages-deployment/PRIVATE_CONTENT_TRANSPORT.md)
+
 ## Student runtime — source-verified baseline
 - Grade XI [manifest](../../question-bank/manifest.json) recorded **2,388 current live browser self-practice MCQs across Units 1–9** at V390. Older historical count snapshots may differ.
 - Unit 9 Waves offers **24 original provisional, ungraded** live questions: 16 standalone plus two complete four-question linked situations. The guarded source is [V387 bank](../../question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json); public loader is `shared/practice-bank-unit9-v387-starter24.js`.

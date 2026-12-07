@@ -51,11 +51,16 @@ def json_bytes(data):
     return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def verified_input(path, digest):
+LEGACY_INPUT_LIMIT = 192_000
+CUMULATIVE_EXPANSION_LIMIT = 4 * 1024 * 1024
+
+
+def verified_input(path, digest, limit=LEGACY_INPUT_LIMIT):
     if not path or not re.fullmatch(r"[a-f0-9]{64}", digest or ""):
         raise ValueError("A separate owner-pinned content SHA-256 is required")
-    data = path.read_bytes()
-    if len(data) > 192_000 or hashlib.sha256(data).hexdigest() != digest:
+    with path.open("rb") as source:
+        data = source.read(limit + 1)
+    if len(data) > limit or hashlib.sha256(data).hexdigest() != digest:
         raise ValueError("Content input does not match its approved bytes")
     return data
 
