@@ -177,25 +177,36 @@ def unit5(site, data, commit):
     return generated
 
 
-def laboratory(source, site, data_file, commit, digest):
+LAB_EXPANSION_ADD = {"numerical-laboratory/vectors.js"}
+LAB_EXPANSION_REPLACE = {"portal/unit-02.html"}
+
+
+def laboratory(source, site, data_file, commit, digest, expansion_file=None, expansion_digest=None):
     builder = source / "local-dev/math-foundation/interface/release-overlay.cjs"
     if not builder.is_file():
         raise ValueError("The reviewed Laboratory release code is missing")
     bridge = """
 const fs = require('node:fs'), path = require('node:path');
-const [builder, src, site, input, revision, digest] = process.argv.slice(1);
-const {readApprovedProjection, assembleOverlay} = require(builder);
+const [builder, src, site, input, revision, digest, expansionFile, expansionDigest] = process.argv.slice(1);
+const {readApprovedProjection, readApprovedExpansion, assembleOverlay} = require(builder);
 const records = readApprovedProjection(fs.readFileSync(input), revision, digest);
 if (records.length !== 15) process.exit(1);
+const expansion = expansionFile
+  ? readApprovedExpansion(fs.readFileSync(expansionFile), revision, expansionDigest, digest) : [];
 const output = assembleOverlay(records, name => fs.readFileSync(path.join(
-  name.startsWith('local-dev/') ? src : site, name), 'utf8'));
+  name.startsWith('local-dev/') ? src : site, name), 'utf8'), expansion);
 process.stdout.write(JSON.stringify(Object.fromEntries(output)));
 """
-    execution = subprocess.run(["node", "-e", bridge, str(builder), str(source), str(site), str(data_file),
-                                commit, digest], capture_output=True, check=False)
+    arguments = ["node", "-e", bridge, str(builder), str(source), str(site), str(data_file), commit, digest]
+    if expansion_file:
+        arguments.extend([str(expansion_file), expansion_digest])
+    execution = subprocess.run(arguments, capture_output=True, check=False)
     if execution.returncode:
         raise ValueError("The complete revision-bound Laboratory projection failed validation")
     contents = decode(execution.stdout)
-    if contents.keys() != LAB_REPLACE | LAB_ADD or not all(isinstance(item, str) for item in contents.values()):
+    expected = LAB_REPLACE | LAB_ADD
+    if expansion_file:
+        expected |= LAB_EXPANSION_REPLACE | LAB_EXPANSION_ADD
+    if contents.keys() != expected or not all(isinstance(item, str) for item in contents.values()):
         raise ValueError("Laboratory composition returned an unexpected file list")
     return {name: content.encode() for name, content in contents.items()}

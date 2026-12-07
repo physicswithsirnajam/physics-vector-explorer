@@ -11,6 +11,7 @@ const modelById = Object.fromEntries(Object.entries({
 }).map(([suffix, model]) => ['PHYS11-U01-' + suffix, model]));
 const academicIds = Object.keys(modelById);
 const Vm = require('node:vm');
+const units = require('./units.cjs');
 const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
@@ -42,17 +43,21 @@ function readApprovedProjection(bytes, revision, digest) {
       file.ownerReview !== 'approved_student_release' || file.publicationRights !== 'cleared_for_publication' ||
       !Array.isArray(file.records) || file.records.length === 0 || file.records.length > academicIds.length)
     throw Error('An approved student projection is required.');
+  return validateRecords(file.records, {...units[1],models:modelById,slo:/^P-11-A-0[1-7]$/});
+}
+
+function validateRecords(records, unit) {
   const ids = new Set();
-  return file.records.map(record => {
+  return records.map(record => {
     const s = record?.source;
     const kind = {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
-    if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !academicIds.includes(s.id) || record.model !== modelById[s.id] || ids.has(s.id) ||
+    if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !Object.hasOwn(unit.models, s.id) || record.model !== unit.models[s.id] || ids.has(s.id) ||
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
-        record.unit !== 'Unit 1' || record.kind !== kind || s.type !== 'original_nbf_textbook' ||
+        record.unit !== unit.label || record.kind !== kind || s.type !== 'original_nbf_textbook' ||
         s.status !== 'approved_for_publication' || s.teacherReviewRequired !== false ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
-        !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => /^P-11-A-0[1-7]$/.test(code) &&
+        !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
           ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code])) ||
         !Array.isArray(record.inputs) || !record.inputs.length || !record.inputs.every(input => fields(input, inputKeys) &&
           [input.id, input.label, input.unit].every(string) && [input.original, input.min, input.max, input.step].every(Number.isFinite)) ||
@@ -70,10 +75,40 @@ function readApprovedProjection(bytes, revision, digest) {
   });
 }
 
-function assembleOverlay(records, read) {
-  const validation = Vm.createContext({PSNApprovedActivities: records, PSNStudentRelease: true, PSNAcademicOnly: true});
+function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = units) {
+  if (!revisionPattern.test(revision) || !digestPattern.test(baseDigest) ||
+      !digestPattern.test(digest) || createHash('sha256').update(bytes).digest('hex') !== digest) {
+    throw Error('Expansion revision or digest does not match.');
+  }
+  const file = JSON.parse(bytes);
+  if (!fields(file, ['schema', 'revision', 'baseProjectionSha256', 'units']) ||
+      file.schema !== 'psn-lab-expansion-v1' || file.revision !== revision ||
+      file.baseProjectionSha256 !== baseDigest || !Array.isArray(file.units) || !file.units.length) {
+    throw Error('An expansion bound to the exact approved Unit 1 projection is required.');
+  }
+  let last = 1;
+  return file.units.map(entry => {
+    const unit = Number.isInteger(entry?.unit) && Object.hasOwn(contracts, entry.unit) ? contracts[entry.unit] : null;
+    if (!fields(entry, ['unit', 'ownerReview', 'publicationRights', 'records']) ||
+        !unit || entry.unit <= last || entry.ownerReview !== 'approved_student_release' ||
+        entry.publicationRights !== 'cleared_for_publication' || !Array.isArray(entry.records) ||
+        !entry.records.length || entry.records.length !== Object.keys(unit.models).length) {
+      throw Error('An eligible unit and its exact approved record set are required.');
+    }
+    last = entry.unit;
+    const prefix = 'PHYS11-U' + String(unit.number).padStart(2, '0') + '-';
+    if (!entry.records.every(record => record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
+    return {unit, records:validateRecords(entry.records, unit)};
+  });
+}
+
+function assembleOverlay(records, read, expansion = []) {
+  const cumulative = [...records, ...expansion.flatMap(entry => entry.records)];
+  const validation = Vm.createContext({PSNApprovedActivities: cumulative, PSNStudentRelease: true, PSNAcademicOnly: true});
   const root = 'local-dev/math-foundation/';
-  for (const filename of ['models.js', 'uncertainty.js', 'unit1-methods.js', 'interface/catalogue.js']) {
+  const validationFiles = ['models.js', 'uncertainty.js', 'unit1-methods.js',
+    ...(expansion.length ? ['vectors.js'] : []), 'interface/catalogue.js'];
+  for (const filename of validationFiles) {
     Vm.runInContext(read(root + filename), validation, {filename, timeout: 1000});
   }
   const files = createOverlay(records, read, {review:false});
@@ -97,11 +132,39 @@ function assembleOverlay(records, read) {
     '<li aria-current="page">Numerical Laboratory</li></ol></nav>' +
     '<a class="lab-desk-return" href="../../portal/unit-01.html">Return to Unit Learning Desk</a>' +
     '<a id="open-full-lab" href="./" target="_blank" rel="noopener">Open full laboratory (new tab)</a></div>');
+  if (expansion.length) {
+    index = replaceOnce(index, '  <script src="catalogue.js" defer></script>',
+      '  <script src="../vectors.js" defer></script>\n  <script src="catalogue.js" defer></script>');
+    files.set('numerical-laboratory/vectors.js', read(base + 'vectors.js'));
+    addUnitDiscovery(files, read, expansion);
+  }
   files.set(releasePath + 'index.html', index);
   files.set(releasePath + 'approved-activities.js',
-    'globalThis.PSNApprovedActivities = ' + JSON.stringify(records) +
-    ';globalThis.PSNAcademicOnly = true;globalThis.PSNStudentRelease = true;');
+    'globalThis.PSNApprovedActivities = ' + JSON.stringify(cumulative) +
+    ';globalThis.PSNAcademicOnly = true;globalThis.PSNStudentRelease = true;' +
+    (expansion.length ? 'globalThis.PSNLabUnits = ' +
+      JSON.stringify([units[1], ...expansion.map(({unit}) => ({number:unit.number,label:unit.label,desk:unit.desk}))]) + ';' : ''));
   return files;
+}
+
+function addUnitDiscovery(files, read, expansion) {
+  const path = 'portal/learning-catalog.json';
+  const catalog = JSON.parse(files.get(path));
+  const grade = catalog.grades.find(item => item.grade === 11);
+  for (const {unit} of expansion) {
+    const row = grade?.units.find(item => item.unit === unit.number);
+    const id = 'numerical-lab-unit' + unit.number;
+    if (!row || row.landingHref !== './' + unit.desk || catalog.resources.some(item => item.id === id) ||
+        !/^unit-[0-9]{2}[-a-z0-9]*\.html$/.test(unit.desk)) throw Error('Unreviewed or conflicting unit discovery route.');
+    const href = '../' + releasePath + '?unit=' + unit.number;
+    row.resourceIds.unshift(id);
+    catalog.resources.push({id, title:unit.label + ' Numerical Laboratory', category:'EXPLORE',
+      kind:'numerical-laboratory', href, public:true, external:false, access:'public-link',
+      description:'Learn and Explore with interactive Grade XI Physics numericals.'});
+    const desk = 'portal/' + unit.desk;
+    files.set(desk, replaceOnce(read(desk), '</h1>', '</h1><p><a href="' + href + '">Open the Numerical Laboratory</a></p>'));
+  }
+  files.set(path, JSON.stringify(catalog, null, 2) + '\n');
 }
 
 if (require.main === module) {
@@ -123,4 +186,4 @@ if (require.main === module) {
   console.log(destination);
 }
 
-module.exports = {readApprovedProjection, assembleOverlay};
+module.exports = {readApprovedProjection, readApprovedExpansion, assembleOverlay};

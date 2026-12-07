@@ -96,3 +96,10 @@ LIVE += [
 ]
 SLOT_UNITS.update(dict.fromkeys(("massPower", "lengthPower", "gravityPower", "velocityPower", "timePower",
                                 "radiusPower", "speedPower", "densityPower", "depthPower"), "1"))
+
+LIVE += [
+    ("vectorResolutionLaw", "Resolve a vector", r"A_x=A\mathrm{cos}\theta,\quad A_y=A\mathrm{sin}\theta",
+     "A sub x equals magnitude A times cosine theta; A sub y equals magnitude A times sine theta."),
+    ("vectorSumLaw", "Add two vectors", r"R_x=A_x+B_x,\quad R_y=A_y+B_y,\quad |R|=\sqrt{R_x^2+R_y^2}",
+     "Add x and y components separately; magnitude is the square root of the sum of squares."),
+]

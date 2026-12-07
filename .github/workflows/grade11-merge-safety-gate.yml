@@ -27,6 +27,7 @@ jobs:
           node scripts/test_grade11_v319_merge_guard.cjs
           node scripts/test_grade11_v413_unit8_additions.cjs
           node scripts/test-portal-laboratory-overlay.cjs
+          node scripts/test-multi-unit-laboratory.cjs
       - name: Original 54-question source, science and numerical regression
         run: |
           node scripts/test_grade11_v318_unit7_next12_provisional_browser_bank.cjs

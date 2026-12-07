@@ -14,7 +14,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from compose import BANK, FEEDBACK, LAB_ADD, RESTRICTED, STUDENT, laboratory, unit5, verified_input
+from compose import BANK, FEEDBACK, LAB_ADD, LAB_EXPANSION_ADD, RESTRICTED, STUDENT, laboratory, unit5, verified_input
 from package_pages import pack
 
 REQUIRED = {
@@ -77,18 +77,24 @@ def select(repo, commit, policy):
     return entries, included, excluded
 
 
-def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin, lab_path, lab_pin):
+def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin, lab_path, lab_pin,
+          expansion_path=None, expansion_pin=None):
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     head = git(repo, "rev-parse", "HEAD").decode().strip()
     if revision != commit or commit != head or git(repo, "status", "--porcelain", "--untracked-files=all"):
         raise ValueError("An exact full commit SHA and clean checkout at HEAD are required")
-    for path in (feedback_path, lab_path, output):
+    for path in (feedback_path, lab_path, expansion_path, output):
         if path and path.resolve().is_relative_to(repo):
             raise ValueError("Keep inputs and generated output outside the source checkout")
     feedback = verified_input(feedback_path, feedback_pin)
     lab = verified_input(lab_path, lab_pin) if lab_path else None
     if not lab_path and lab_pin:
         raise ValueError("Laboratory digest supplied without its projection")
+    if expansion_path and not lab_path:
+        raise ValueError("Cumulative staging requires the approved Unit 1 projection")
+    if not expansion_path and expansion_pin:
+        raise ValueError("Expansion digest supplied without its projection")
+    expansion = verified_input(expansion_path, expansion_pin) if expansion_path else None
     algorithm = git(repo, "rev-parse", "--show-object-format").decode().strip()
     entries, included, excluded = select(repo, commit, policy)
     if output.exists():
@@ -154,8 +160,17 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         if lab:
             staged_input = work / ".approved-lab-input.json"
             staged_input.write_bytes(lab)
-            apply(laboratory(review, site, staged_input, commit, lab_pin), LAB_ADD)
-            final_paths |= LAB_ADD
+            additions = LAB_ADD
+            staged_expansion = None
+            if expansion is not None:
+                staged_expansion = work / ".approved-expansion-input.json"
+                staged_expansion.write_bytes(expansion)
+                pins["laboratory_expansion_sha256"] = expansion_pin
+                additions |= LAB_EXPANSION_ADD
+            apply(laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin), additions)
+            final_paths |= additions
+            if staged_expansion:
+                staged_expansion.unlink()
             pins["unit1_projection_sha256"] = lab_pin
             staged_input.unlink()
             shutil.rmtree(review)
@@ -188,6 +203,7 @@ def main():
     parser.add_argument("--policy", type=Path, default=Path(__file__).with_name("exclude.txt"))
     parser.add_argument("--unit5-feedback", required=True, type=Path)
     parser.add_argument("--unit1-projection", type=Path)
+    parser.add_argument("--lab-expansion", type=Path, help="offline cumulative rehearsal with a separately pinned expansion")
     parser.add_argument("--require-approval", action="store_true",
                         help="compare the inventory to PAGES_APPROVED_INVENTORY_SHA256")
     args = parser.parse_args()
@@ -205,7 +221,8 @@ def main():
             raise ValueError("Exclusion policy does not match the reviewed commit")
         stage(repo, args.revision, policy, args.output.resolve(), approved, args.unit5_feedback,
               os.environ.get("PAGES_UNIT5_FEEDBACK_SHA256"), args.unit1_projection,
-              os.environ.get("PAGES_UNIT1_PROJECTION_SHA256"))
+              os.environ.get("PAGES_UNIT1_PROJECTION_SHA256"), args.lab_expansion,
+              os.environ.get("PAGES_LAB_EXPANSION_SHA256"))
     except (ValueError, OSError, subprocess.CalledProcessError, tarfile.TarError) as error:
         parser.exit(1, f"Pages staging failed: {error}\n")
 
