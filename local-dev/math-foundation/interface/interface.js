@@ -277,14 +277,14 @@ function selectActivity(item, focus = false) {
       ' · ' + item.source.assessment + ' · Framework: ' +
       item.source.slo.map(code => item.source.slo.length > 1 ? code + ' ' + item.source.frameworkCognitiveLevels[code] : item.source.frameworkCognitiveLevels[code]).join(', ') + ' · Task: ' + item.source.cognitiveDemand : '',
     'original-question': item.question,
-    'original-values-label': academic && !batch && !method ? 'Adopted estimation assumptions' : 'Original givens',
-    'original-givens': method ? item.originalGivens.join(' · ') : extension
+    'original-values-label': academic && !batch && !method && !extension ? 'Adopted estimation assumptions' : 'Original givens',
+    'original-givens': method || (extension && item.originalGivens?.length) ? item.originalGivens.join(' · ') : extension
       ? item.inputs.map(input => input.label + ' ' + draft[input.id] + ' ' + input.unit).join(' · ') : batch ? LabUncertaintyViews.givens(item, draft)
       : academic ? gravitationalGivens(draft) : model.given(original, views.display),
     required: item.required,
     objective: item.objective, concept: item.concept, assumptions: item.assumptions,
     interpretation: item.interpretation, misconception: item.misconception,
-    'source-commentary': item.sourceCommentary ? 'Original textbook commentary · ' + item.sourceCommentary : '',
+    'source-commentary': item.sourceCommentary ? (extension ? 'Source and review note · ' : 'Original textbook commentary · ') + item.sourceCommentary : '',
     'result-title': batch || method || extension ? 'Calculated result' : model.answer,
     'plot-title': extension ? extension.title : method ? (method.dimensional ? 'Dimensional exponent table' : 'Powers-of-ten comparison') : batch ? batch[2] : model.plot,
     'source-comparison': batch || method ? (item.source.printedReference

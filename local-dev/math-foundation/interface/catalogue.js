@@ -81,7 +81,8 @@ const LabCatalogue = (() => {
     const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     for (const item of records) {
       const academic = item.source.type === 'original_nbf_textbook';
-      const statusOK = globalThis.PSNStudentRelease ? item.source.teacherReviewRequired === false &&
+      const review = globalThis.PSNLabReviewUnits?.includes(item.unit);
+      const statusOK = globalThis.PSNStudentRelease && !review ? item.source.teacherReviewRequired === false &&
         item.source.status === 'approved_for_publication' : item.source.teacherReviewRequired === true &&
         item.source.status === 'teacher_review_required';
       const sourceId = item.source.id;

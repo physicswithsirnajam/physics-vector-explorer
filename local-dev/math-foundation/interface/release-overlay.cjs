@@ -1,4 +1,4 @@
-/* Build an offline overlay from independently approved student projections only. */
+/* Build an offline release overlay, or an explicitly isolated review overlay. */
 const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
@@ -46,7 +46,7 @@ function readApprovedProjection(bytes, revision, digest) {
   return validateRecords(file.records, {...units[1],models:modelById,slo:/^P-11-A-0[1-7]$/});
 }
 
-function validateRecords(records, unit) {
+function validateRecords(records, unit, review = false) {
   const ids = new Set();
   return records.map(record => {
     const s = record?.source;
@@ -55,7 +55,7 @@ function validateRecords(records, unit) {
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
         record.unit !== unit.label || record.kind !== kind || s.type !== 'original_nbf_textbook' ||
         (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
-        s.status !== 'approved_for_publication' || s.teacherReviewRequired !== false ||
+        s.status !== (review ? 'teacher_review_required' : 'approved_for_publication') || s.teacherReviewRequired !== review ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
@@ -73,7 +73,9 @@ function validateRecords(records, unit) {
       throw Error('Invalid, duplicated or held student record.');
     }
     ids.add(s.id);
-    return {...record, review: 'Approved for student practice', publication: 'Student practice'};
+    return {...record,
+      review: review ? 'Teacher review required' : 'Approved for student practice',
+      publication: review ? 'Private review only' : 'Student practice'};
   });
 }
 
@@ -108,9 +110,33 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
   });
 }
 
-function assembleOverlay(records, read, expansion = []) {
+function readPrivateReview(bytes, digest) {
+  if (!digestPattern.test(digest) || createHash('sha256').update(bytes).digest('hex') !== digest) {
+    throw Error('The private review digest does not match.');
+  }
+  const file = JSON.parse(bytes);
+  if (!fields(file, ['schema','sourceSha256','ownerReview','publicationRights','records']) ||
+      file.schema !== 'psn-unit2-review-v1' || !digestPattern.test(file.sourceSha256) ||
+      file.ownerReview !== 'pending' || file.publicationRights !== 'pending' ||
+      !Array.isArray(file.records) || !file.records.length || file.records.length > 30 ||
+      !file.records.every(record => /^PHYS11-U02-(EX|AS|NP)[0-9]{2}$/.test(record?.source?.id))) {
+    throw Error('Expected an explicitly held Unit 2 review manifest.');
+  }
+  const reviewed = validateRecords(file.records, {...units[2],
+    models:Object.fromEntries(file.records.map(record => [record.source.id,record.model]))}, true);
+  return {unit:units[2],records:reviewed};
+}
+
+function assembleOverlay(records, read, expansion = [], {privateReview = false} = {}) {
   const cumulative = [...records, ...expansion.flatMap(entry => entry.records)];
-  const validation = Vm.createContext({PSNApprovedActivities: cumulative, PSNStudentRelease: true, PSNAcademicOnly: true});
+  const containsHeld = expansion.some(({records}) => records.some(record => record.source.teacherReviewRequired));
+  if (containsHeld !== privateReview || (privateReview && expansion.some(({records}) =>
+    records.some(record => record.source.status !== 'teacher_review_required' || !record.source.teacherReviewRequired)))) {
+    throw Error('Held records require an explicit private review overlay.');
+  }
+  const reviewUnits = privateReview ? expansion.map(({unit}) => unit.label) : [];
+  const validation = Vm.createContext({PSNApprovedActivities: cumulative, PSNStudentRelease: true,
+    PSNAcademicOnly: true, PSNLabReviewUnits:reviewUnits});
   const root = 'local-dev/math-foundation/';
   const validationFiles = ['models.js', 'uncertainty.js', 'unit1-methods.js',
     ...(expansion.length ? ['vectors.js'] : []), 'interface/catalogue.js'];
@@ -138,16 +164,22 @@ function assembleOverlay(records, read, expansion = []) {
     '<li aria-current="page">Numerical Laboratory</li></ol></nav>' +
     '<a class="lab-desk-return" href="../../portal/unit-01.html">Return to Unit Learning Desk</a>' +
     '<a id="open-full-lab" href="./" target="_blank" rel="noopener">Open full laboratory (new tab)</a></div>');
+  if (privateReview) {
+    index = replaceOnce(index, '<body class="psn-student-lab">', '<body class="psn-student-lab">' +
+      '<p class="frame">Private Unit 2 review · Academic and publication approval pending.</p>');
+    index = replaceOnce(index, '<head>', '<head><meta name="robots" content="noindex,nofollow">');
+  }
   if (expansion.length) {
     index = replaceOnce(index, '  <script src="catalogue.js" defer></script>',
       '  <script src="../vectors.js" defer></script>\n  <script src="catalogue.js" defer></script>');
     files.set('numerical-laboratory/vectors.js', read(base + 'vectors.js'));
-    addUnitDiscovery(files, read, expansion);
+    if (!privateReview) addUnitDiscovery(files, read, expansion);
   }
   files.set(releasePath + 'index.html', index);
   files.set(releasePath + 'approved-activities.js',
     'globalThis.PSNApprovedActivities = ' + JSON.stringify(cumulative) +
     ';globalThis.PSNAcademicOnly = true;globalThis.PSNStudentRelease = true;' +
+    (privateReview ? 'globalThis.PSNLabReviewUnits = ' + JSON.stringify(reviewUnits) + ';' : '') +
     (expansion.length ? 'globalThis.PSNLabUnits = ' +
       JSON.stringify([units[1], ...expansion.map(({unit}) => ({number:unit.number,label:unit.label,desk:unit.desk}))]) + ';' : ''));
   return files;
@@ -192,4 +224,4 @@ if (require.main === module) {
   console.log(destination);
 }
 
-module.exports = {readApprovedProjection, readApprovedExpansion, assembleOverlay};
+module.exports = {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay};
