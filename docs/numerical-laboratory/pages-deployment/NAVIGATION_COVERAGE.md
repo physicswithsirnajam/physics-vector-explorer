@@ -23,6 +23,14 @@ The 136 public HTML paths still comprise 102 shared-navigation consumers, 30 com
 
 The browser regression covers 320, 375, 390, 768, 900, 1024, 1200, 1280, 1440 and 1920 px on the Laboratory, Exam Quick Access and Student Guide. It checks all destinations, active highlighting, focus order, visible focus, reverse Tab, Escape, drawer scrolling and document geometry. The staged candidate adds only the shared navigation JavaScript, shared navigation stylesheet and Laboratory stylesheet changes to the previous 411-file navigation candidate. The archive path set and academic payload bytes are verified against the approved Unit 1 publication.
 
+## Live closeout — 7 December 2026
+
+The combined release published `1cc044abb614460a60aaf64e64a506996f6c269f` with scope **unit1**. All 411 live HTTP file hashes matched the production tar, including .nojekyll. The comparison with the previous live artifact shows **22** reviewed navigation changes, **389** unchanged files, and zero additions or removals. All 13 restricted URLs and both unpublished Laboratory source paths returned 404. [Production workflow](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47743734545) · [External verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47746058077)
+
+The external runner checked all eight destinations, 11 Laboratory discovery routes, same-tab links, the Learning Desk return, breadcrumbs, focused view exits and unsaved-answer confirmation. It ran the ten-width matrix from 320 to 1920 px on the Laboratory, Exam Quick Access and Student Guide, including visible focus, reverse Tab, Escape and focus restoration. Native Chrome zoom passed at 100%, 125%, 150% and 200%. Emulated touch passed at 320, 390 and 768 px. The Learning Hub renderer was exercised with emulated enrollment, while real portal routes retained their signed-out boundaries. [External browser job](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47746058077/job/146388023610)
+
+All 15 approved Unit 1 activities and all 32 Unit 5 feedback records matched the archive. Unit 5 retained 349 questions and 26 groups, and the Units 1 and 5 combined quiz retained 624 eligible items with result saving disabled. The release leaves the approved academic payloads and authentication assets byte-identical to their previous live versions. Keep authenticated testing, manual assistive-technology checks, physical projector checks and Node.js maintenance in the backlog. [Open verification work](../../../quality/governance/DECISIONS_AND_BACKLOG.md)
+
 ## Regression instructions
 
 - Run `node scripts/test-portal-laboratory-overlay.cjs` for the fast catalogue, discovery and scope regression. The same check runs in repository-invariants.

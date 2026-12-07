@@ -15,12 +15,13 @@
 | Personalized progress, class enrollment, authorized school exams | Future vision recorded in project requirements | **Future work, not assumed released** | Academic approval, consent, security architecture and explicit authorization |
 | Additional grades, subjects, curriculum units | Long-range platform direction | **Backlog** | Scope and source intake per grade/unit |
 
-## 6 December 2026 release checkpoint
+## 7 December 2026 release checkpoint
 
 | Workstream | Verified position | Next eligible work |
 | --- | --- | --- |
-| Grade XI Unit 1 Numerical Laboratory | **Complete for the approved V1.6 release.** All 15 ungraded Learn and Explore activities are live. All 411 deployed file hashes matched the approved archive. [External verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47685325267) | Maintain the released scope and address the recorded accessibility backlog. Each future unit is a separate scoped release. [Repeatable procedure](../../docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md) |
-| Universal portal navigation and Laboratory discoverability | **Essential usability improvement.** Staged Unit 1 header, desk return, catalogue discovery, and wider study route coverage. | Review and verify the next controlled **unit1** publication. Keep Unit 7 next for MCQ Phase A. [Coverage audit](../../docs/numerical-laboratory/pages-deployment/NAVIGATION_COVERAGE.md) |
+| Grade XI Unit 1 Numerical Laboratory | **Complete for the approved V1.6 scope.** All 15 ungraded Learn and Explore activities remain live after the navigation release. All 411 live hashes matched the release archive. [External verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47746058077) | Maintain verified scope and the accessibility backlog. [Release procedure](../../docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md) |
+| Universal portal navigation and Laboratory discoverability | **Published and externally verified.** Eight global destinations, 11 Laboratory discovery routes, and responsive focus and drawer behavior. [Coverage audit](../../docs/numerical-laboratory/pages-deployment/NAVIGATION_COVERAGE.md) | Monitor drift and retain the previous 411-file Unit 1 recovery point. |
+| Units 2–10 Numerical Laboratory extension | **Readiness assessed.** Existing source resources and reusable models are indexed, with publisher and academic gates identified. | Await explicit scope and authorization for parallel work alongside MCQ Phase A. [Readiness assessment](../../docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md) |
 | Grade XI syllabus-wide MCQ Phase A | **Open.** The Unit 1 Laboratory milestone does not change MCQ completion, source dispositions or phase gates. | Continue **Unit 7** with exact private source recovery, V447 scenario overlap reconciliation, then loader/browser checks for eligible complete groups. [Phase register](PHASE_PROGRESS_REGISTER.json) |
 
 ## Phased delivery order
