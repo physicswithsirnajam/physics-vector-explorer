@@ -13,6 +13,16 @@ The shared Units & Resources drawer and Learning Hub read the same Lab resource 
 
 The Laboratory header provides breadcrumbs and a same-tab desk return. Presentation hides the primary navigation and keeps Exit presentation and the desk link. Embedded Lab views link to the same activity in a full browser tab. Print hides navigation and retains the branded header and one watermark. The public catalogue contains only the Unit 1 Laboratory and its existing approved records. Shared-navigation links ask for confirmation before leaving an active practice session, including a click on the brand.
 
+## Responsive navigation correction
+
+The merged navigation candidate `64c4427b` served all eight destinations through a horizontal link strip. Chromium showed only two full Laboratory links at 390 px, with no initial scrollbar or partial-link cue. At 320 px, keyboard focus could land on a nearly invisible Student Guide link. Learning Hub was absent from the drawer's direct destinations.
+
+The shared header now displays its complete eight-link row when the header container is at least 84 rem wide. Below that width it exposes the labelled **Units & Resources** button. The drawer derives all eight destinations from the same list as the wide row, including Learning Hub. A visible **Browse Grade XI units** control leads directly to the existing unit stages in the vertically scrolling drawer. Keyboard focus brings links and disclosure controls fully into view. Escape restores focus to the trigger, and the current page or portal section is marked in both views.
+
+The 136 public HTML paths still comprise 102 shared-navigation consumers, 30 compact simulation headers, and four focused pages described above. The signed-out portal and protected shells retain their existing access boundaries. Embedded Laboratory views keep the full-activity link, presentation keeps its exit and desk link, and print keeps the branded header and watermark. Reuse the shared assets for future Laboratory units.
+
+The browser regression covers 320, 375, 390, 768, 900, 1024, 1200, 1280, 1440 and 1920 px on the Laboratory, Exam Quick Access and Student Guide. It checks all destinations, active highlighting, focus order, visible focus, reverse Tab, Escape, drawer scrolling and document geometry. The staged candidate adds only the shared navigation JavaScript, shared navigation stylesheet and Laboratory stylesheet changes to the previous 411-file navigation candidate. The archive path set and academic payload bytes are verified against the approved Unit 1 publication.
+
 ## Regression instructions
 
 - Run `node scripts/test-portal-laboratory-overlay.cjs` for the fast catalogue, discovery and scope regression. The same check runs in repository-invariants.

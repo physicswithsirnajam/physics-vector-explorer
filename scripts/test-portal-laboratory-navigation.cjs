@@ -4,6 +4,7 @@ const {createServer} = require('node:http');
 const {createReadStream, mkdirSync, statSync} = require('node:fs');
 const path = require('node:path');
 const {chromium, expect} = require('playwright/test');
+const {destinations, verifyResponsiveNavigation} = require('./lib/responsive-navigation.cjs');
 
 const [site, screenshots] = process.argv.slice(2);
 assert.ok(site, 'Usage: node scripts/test-portal-laboratory-navigation.cjs STAGED_SITE [SCREENSHOTS]');
@@ -38,6 +39,26 @@ async function main() {
       mkdirSync(screenshots, {recursive:true});
       await page.screenshot({path:path.join(screenshots, name + '.png')});
     };
+    await verifyResponsiveNavigation(page, base, [
+      'numerical-laboratory/interface/', 'portal/exam-quick-access.html', 'student-guide.html'
+    ], async (surfacePage, surface, width, state) => {
+      if (surface==='numerical-laboratory/interface/' && [390,768,1440].includes(width)) {
+        await snapshot('responsive-'+width+'-'+state);
+      }
+    });
+    await page.setViewportSize({width:390,height:800});
+    for (const [key, destination] of destinations) {
+      await page.goto(lab);
+      await page.getByRole('button', {name:'Open unit resources menu'}).click();
+      const link = page.locator('#psn-resource-drawer [data-psn-global-destination="'+key+'"]');
+      await link.focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(base + destination);
+      if (key==='progress'||key==='learn') await expect(page.locator('#auth-screen')).toBeVisible();
+    }
+    await page.goto(base + 'assessment-blueprint/unit-01-tos.html');
+    await page.getByRole('button', {name:'Open unit resources menu'}).click();
+    await expect(page.locator('#psn-resource-drawer [data-psn-global-destination="blueprint"]')).toHaveAttribute('aria-current','location');
     const resources = [
       'portal/', 'portal/exam-quick-access.html', 'portal/unit-01-descriptive.html', 'portal/unit-01.html',
       'portal/unit-01-study-guide.html', 'portal/unit-01-assignments-v210.html', 'portal/unit-01-numericals.html',
@@ -151,7 +172,8 @@ async function main() {
     }
 
     await page.goto(base + 'portal/unit-06-topic-61-preview.html');
-    await page.locator('#psn-global-nav .psn-nav-links a[href$="exam-quick-access.html"]').click();
+    await page.getByRole('button', {name:'Open unit resources menu'}).click();
+    await drawer.locator('[data-psn-global-destination="revision"]').click();
     await expect(page).toHaveURL(base + 'portal/exam-quick-access.html');
 
     await page.goto(base + 'build-your-physics-test.html?unit=5');
