@@ -42,6 +42,10 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
       assert.equal(await header.locator('.psn-nav-menu-text').isVisible(),true);
       assert.deepEqual(await readLinks(drawerLinks),expected);
       assert.deepEqual(await readLinks(inline),expected);
+      const current=surface==='portal/exam-quick-access.html'?'revision':surface==='student-guide.html'?'guide':null;
+      const marked=links=>links.evaluateAll(items=>items.filter(a=>a.hasAttribute('aria-current')).map(a=>a.dataset.psnGlobalDestination));
+      assert.deepEqual(await marked(drawerLinks),current?[current]:[]);
+      assert.deepEqual(await marked(inline),current?[current]:[]);
       assert.equal(await inline.first().isVisible(),width>=1344, width+' '+surface);
       await trigger.focus();
       // A keyboard event establishes the same focus modality as entering the header with Tab.

@@ -62,6 +62,8 @@ Keep grade-, unit- and topic-aware navigation, existing login/profile convention
 
 Ordinary student learning pages must use the shared portal navigation and provide a clear same-tab onward path and a return to the nearest learning desk or library. Use the public learning catalogue to register approved laboratories with their grade and unit. Provide a stable activity link from the appropriate question or learning resource and keep direct URLs usable on reload. Display the Laboratory separately from standalone simulations. Validate coverage against the staged publication inventory on desktop, mobile and keyboard.
 
+Keep the complete navigation row on wide layouts. Use the labelled shared drawer at compact widths and browser zoom levels where the row would overflow. The drawer must expose the same global destinations and the unit catalogue. Test visible keyboard focus throughout the drawer, including after scrolling and when restoring focus to its trigger. Avoid undisclosed horizontal scrolling for primary navigation.
+
 Document valid navigation exceptions. Standalone simulations may use the shared compact simulation header with library and portal return links. Keep redirects, sign-in, protected shells and print-specific views focused on their purpose, with access enforcement at the existing service. Embedded and presentation views keep an accessible exit or an explicit link to open the full activity. Confirm before shared navigation discards answers in an active test.
 
 ## 19. Structured data and source management
