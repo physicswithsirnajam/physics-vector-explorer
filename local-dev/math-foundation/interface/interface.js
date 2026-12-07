@@ -88,7 +88,7 @@ function render() {
     if (!(error instanceof RangeError)) throw error;
     setText({error: error.message, result: 'Unavailable', givens: 'No valid inputs selected.'});
     const invalid = [...controls.values()].filter(number => number.value === '' || !number.validity.valid);
-    for (const number of invalid.length ? invalid : batch || method ? [...controls.values()] : [controls.get('spread') || [...controls.values()][0]]) {
+    for (const number of invalid.length ? invalid : batch || method || extension ? [...controls.values()] : [controls.get('spread') || [...controls.values()][0]]) {
       number.setAttribute('aria-invalid', 'true');
     }
   }

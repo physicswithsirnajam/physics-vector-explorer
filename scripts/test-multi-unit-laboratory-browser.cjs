@@ -45,6 +45,10 @@ async function main() {
     await page.locator('#direction').fill('270');
     await expect(page.locator('#result')).toContainText('(0, −10) m');
     await expect(page.locator('#graph desc')).toHaveText('Selected (0, −10) m; original (−5, 8.6603) m.');
+    await page.locator('#magnitude').fill('101');
+    await expect(page.locator('#magnitude')).toHaveAttribute('aria-invalid','true');
+    await expect(page.locator('#result')).toHaveText('Unavailable');
+    await page.locator('#magnitude').fill('10');
     await page.locator('#direction').fill('361');
     await expect(page.locator('#result')).toHaveText('Unavailable');
     await expect(page.locator('#print')).toBeDisabled();

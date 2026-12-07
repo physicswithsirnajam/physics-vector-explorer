@@ -69,7 +69,16 @@ const LabCatalogue = (() => {
 
   function calculate(item, values, baseline) {
     const extended = extension(item.model);
-    if (extended) return extended.calculate(values);
+    if (extended) {
+      for (const {id, label, min, max} of item.inputs) {
+        const raw = values[id];
+        const value = typeof raw === 'string' && raw.trim() ? Number(raw) : raw;
+        if (!Number.isFinite(value) || value < min || value > max) {
+          throw new RangeError(label + ' must be between ' + min + ' and ' + max + '.');
+        }
+      }
+      return extended.calculate(values);
+    }
     if (Object.hasOwn(LabUnit1Methods.methods, item.model)) return LabUnit1Methods.calculate(item.model, values, baseline);
     return Object.hasOwn(LabUncertainty.inputs, item.model)
       ? LabUncertainty.calculate(item.model, values)
