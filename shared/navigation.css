@@ -1,14 +1,23 @@
 /* Site-wide, non-invasive Physics with Sir Najam navigation. Namespaced to avoid CSS collisions. */
-#psn-global-nav { position:sticky; top:0; z-index:110; width:100%; background:#08172d; border-bottom:1px solid #354d6e; font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#e8f0fa; }
+#psn-global-nav { position:sticky; top:0; z-index:110; width:100%; container:psn-navigation / inline-size; background:#08172d; border-bottom:1px solid #354d6e; font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#e8f0fa; }
 #psn-global-nav, #psn-global-nav * { box-sizing:border-box; }
-#psn-global-nav .psn-nav-inner { width:100%; min-width:0; max-width:1220px; padding:9px 20px; margin:auto; display:flex; align-items:center; gap:14px; }
+#psn-global-nav .psn-nav-inner { width:100%; min-width:0; max-width:1440px; padding:9px 20px; margin:auto; display:flex; align-items:center; gap:14px; }
 #psn-global-nav .psn-nav-title { display:flex; flex:0 0 auto; gap:8px; white-space:nowrap; align-items:center; color:#f5d18b; font-weight:800; text-decoration:none; font-size:13px; }
 #psn-global-nav .psn-nav-title img { display:block; width:29px; height:29px; object-fit:contain; }
-#psn-global-nav .psn-nav-links { display:flex; min-width:0; max-width:100%; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:thin; -webkit-overflow-scrolling:touch; flex:1 1 0; }
+#psn-global-nav .psn-nav-links { display:none; }
 #psn-global-nav .psn-nav-links a { display:block; padding:9px 11px; border-radius:8px; color:#e8f0fa; text-decoration:none; white-space:nowrap; line-height:1.25; }
 #psn-global-nav .psn-nav-links a:hover,#psn-global-nav .psn-nav-links a:focus-visible { background:#25405f; color:#fff; }
 #psn-global-nav .psn-nav-links a[aria-current="page"] { background:#e5bc6e; color:#172a42; }
-@media(max-width:820px){#psn-global-nav .psn-nav-inner{padding:7px 10px; gap:5px;}#psn-global-nav .psn-nav-title span{display:none;}#psn-global-nav .psn-nav-links a{padding:8px 9px;font-size:12px;} }
+/* Keep the whole row available together. Browser zoom also narrows the container. */
+@container psn-navigation (min-width:84rem){
+  #psn-global-nav .psn-nav-links { display:flex; align-items:center; gap:4px; }
+}
+@media(max-width:820px){
+  #psn-global-nav .psn-nav-inner{padding:7px 12px;gap:12px;}
+}
+@media(max-width:32rem){
+  #psn-global-nav .psn-nav-title span{display:none;}
+}
 @media print{#psn-global-nav {display:none!important;}}
 
 
@@ -25,11 +34,13 @@
   background:#385577;border-color:#dbbd82;
 }
 #psn-global-nav .psn-nav-menu-icon{font-size:17px;line-height:1}
-#psn-global-nav .psn-nav-menu-button:focus-visible,
+#psn-global-nav :is(button,a):focus-visible{
+  outline:3px solid #e7c383;outline-offset:2px;
+}
 #psn-resource-drawer a:focus-visible,
 #psn-resource-drawer summary:focus-visible,
 #psn-resource-drawer button:focus-visible{
-  outline:3px solid #e7c383;outline-offset:3px;
+  outline:3px solid #e7c383;outline-offset:-3px;
 }
 #psn-nav-backdrop{
   position:fixed;inset:0;background:rgba(4,14,28,.66);
@@ -37,7 +48,7 @@
 }
 #psn-resource-drawer{
   position:fixed;z-index:901;left:0;top:0;bottom:0;
-  width:min(390px,94vw);max-width:100%;overflow-y:auto;
+  width:min(390px,94vw);max-width:100%;overflow-y:auto;scroll-padding-block:12px;
   overscroll-behavior:contain;background:#0b1b32;color:#f4f7ff;
   box-shadow:18px 0 45px rgba(0,0,0,.38);
   border-right:1px solid #506d92;
@@ -61,7 +72,7 @@
 #psn-resource-drawer .psn-drawer-close{
   display:inline-flex;align-items:center;justify-content:center;
   flex:none;border:1px solid #8298b4;border-radius:9px;
-  color:#fff;background:#1f3754;width:39px;height:39px;
+  color:#fff;background:#1f3754;width:44px;height:44px;
   font-size:28px;line-height:1;cursor:pointer;
 }
 #psn-resource-drawer .psn-drawer-quick{
@@ -73,9 +84,11 @@
   text-align:center;min-height:44px;padding:9px;
   text-decoration:none;background:#1b385a;border:1px solid #567392;
   border-radius:9px;color:#f7fafc;font-weight:750;font-size:12px;
-  line-height:1.35;
+  line-height:1.35;overflow-wrap:anywhere;
 }
 #psn-resource-drawer .psn-drawer-quick a:hover{background:#31557d}
+#psn-resource-drawer .psn-drawer-quick a[aria-current]{background:#e5bc6e;color:#172a42}
+#psn-resource-drawer .psn-drawer-quick a[aria-current]:focus-visible{outline-color:#172a42}
 #psn-resource-drawer .psn-drawer-hint{
   margin:9px 0;color:#c3d2e6;font-size:12px;line-height:1.65;
 }
@@ -191,7 +204,6 @@
 }
 @media(max-width:820px){
   #psn-global-nav .psn-nav-menu-button{padding:8px 10px}
-  #psn-global-nav .psn-nav-menu-text{display:none}
   #psn-resource-drawer{width:min(385px,95vw);padding:14px}
 }
 @media(max-width:420px){

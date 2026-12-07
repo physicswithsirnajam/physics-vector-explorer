@@ -6,6 +6,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
+const {verifyResponsiveNavigation}=require('./lib/responsive-navigation.cjs');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-artifacts','drawer-v58');
 fs.mkdirSync(out,{recursive:true});
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -54,6 +55,8 @@ async function main(){
   const page=await browser.newPage({viewport:{width:1320,height:900}});
   const errs=[];page.on('pageerror',e=>errs.push(e.message));
   const base='http://127.0.0.1:'+server.address().port+'/';
+  await verifyResponsiveNavigation(page,base,['student-guide.html','portal/exam-quick-access.html']);
+  await page.setViewportSize({width:1320,height:900});
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   const trigger=page.locator('#psn-global-nav .psn-nav-menu-button');
   assert.equal(await trigger.count(),1);

@@ -109,16 +109,18 @@
   logo.alt='';logo.loading='lazy';
   const brand=e('span',null,'Physics with Sir Najam');title.append(logo,brand);
   const list=e('div','psn-nav-links');
+  const globalAnchors=[];
+  function globalLink(item,label=item.label){
+    const anchor=e('a',null,label);
+    anchor.href=item.url;
+    anchor.dataset.psnGlobalDestination=item.key;
+    globalAnchors.push(anchor);
+    return anchor;
+  }
   for(const item of links){
-    const a=e('a',null,item.label);a.href=item.url;
-    if(item.key==='portal'&&/\/portal\/?$/.test(here))a.setAttribute('aria-current','page');
-    if(item.key==='builder'&&here.endsWith('/build-your-physics-test.html'))a.setAttribute('aria-current','page');
-    if(item.key==='guide'&&here.endsWith('/student-guide.html'))a.setAttribute('aria-current','page');
-    if(item.key==='revision'&&here.endsWith('/portal/exam-quick-access.html'))a.setAttribute('aria-current','page');
-    if(item.key==='blueprint'&&here.includes('/assessment-blueprint/'))a.setAttribute('aria-current','page');
-    if(item.key==='simulations'&&here.endsWith('/portal/simulations.html'))a.setAttribute('aria-current','page');
-    a.addEventListener('click',permitNavigation);
-    list.append(a);
+    const anchor=globalLink(item);
+    anchor.addEventListener('click',permitNavigation);
+    list.append(anchor);
   }
   inner.append(trigger,title,list);nav.append(inner);
   const skipLink=document.body.firstElementChild;
@@ -133,7 +135,7 @@
   const header=e('div','psn-drawer-header');
   const headingWrap=e('div');
   const eyebrow=e('span','psn-drawer-eyebrow','GRADE XI · HSSC-I');
-  const heading=e('h2',null,'Unit Resources');heading.id='psn-drawer-heading';
+  const heading=e('h2',null,'Units & Resources');heading.id='psn-drawer-heading';
   headingWrap.append(eyebrow,heading);
   const close=e('button','psn-drawer-close','×');close.type='button';
   close.setAttribute('aria-label','Close unit resources menu');
@@ -141,7 +143,6 @@
   const quick=e('nav','psn-drawer-quick');
   quick.setAttribute('aria-label','Quick physics learning links');
   const quickLinks=[
-    link('portal/exam-quick-access.html','Exam Quick Access','revision'),
     link('portal/exam-quick-access.html#unit7-unscored-study-preview','Unit 7 · Study lessons (unscored)','unit7-study'),
     link('portal/exam-quick-access.html#unit8-unscored-study-preview','Unit 8 · 10 study lessons (unscored)','unit8-study'),
     link('portal/unit-08-v322-independent-selfcheck.html','Unit 8 · 12 original self-checks (ungraded)','unit8-selfcheck'),
@@ -153,12 +154,6 @@
     link('build-your-physics-test.html?unit=9','Unit 9 · 311 original MCQs / 27 scenarios · Build Your Test (ungraded)','unit9-builder-v387'),
     link('build-your-physics-test.html?unit=10','Unit 10 · 78 original Topics 10.1–10.4 and Faraday cage MCQs / 7 scenarios · Build Your Test (ungraded)','unit10-builder-v437'),
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
-    link('student-guide.html','Start Here','guide'),
-    link('build-your-physics-test.html','Build a Physics Test','builder'),
-    link('portal/','Student Dashboard','portal'),
-    link('portal/#my-progress','My Private Progress','progress'),
-    link('assessment-blueprint/','FBISE Blueprint','blueprint'),
-    link('portal/simulations.html','Simulation Library','simulations'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
   const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 14 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
@@ -183,11 +178,33 @@
   const setCurrent=(a)=>{
     if(isCurrent(a.href))a.setAttribute('aria-current','page');
     a.addEventListener('click',event=>{
-      if(permitNavigation(event))closeDrawer(false);
+      if(permitNavigation(event))closeDrawer();
     });
     return a;
   };
+  function markGlobalCurrent(){
+    const page=new URL(location.href);
+    const normalized=pathname=>pathname.replace(/\/(?:index\.html)?$/,'');
+    const current=links.find(item=>{
+      const target=new URL(item.url);
+      return target.hash && normalized(target.pathname)===normalized(page.pathname) && target.hash===page.hash;
+    }) || links.find(item=>{
+      const target=new URL(item.url);
+      return !target.hash && normalized(target.pathname)===normalized(page.pathname);
+    });
+    for(const anchor of globalAnchors){
+      if(anchor.dataset.psnGlobalDestination===current?.key){
+        anchor.setAttribute('aria-current',new URL(anchor.href).hash?'location':'page');
+      }else{
+        anchor.removeAttribute('aria-current');
+      }
+    }
+  }
   function addQuickLinks(){
+    for(const item of links){
+      const label=item.key==='guide'?'Student Guide · Start Here':item.label;
+      quick.append(setCurrent(globalLink(item,label)));
+    }
     for(const item of quickLinks){
       const a=e('a',null,item.label);a.href=item.url;
       if(new URL(a.href).origin!==root.origin){a.target='_blank';a.rel='noopener noreferrer';}
@@ -195,6 +212,8 @@
     }
   }
   addQuickLinks();
+  markGlobalCurrent();
+  window.addEventListener('hashchange',markGlobalCurrent);
   function closeDrawer(restore=true){
     if(!opened)return;
     opened=false;drawer.hidden=true;backdrop.hidden=true;
@@ -212,6 +231,7 @@
     previousFocus=document.activeElement;
     previousOverflow=document.body.style.overflow;
     opened=true;drawer.hidden=false;backdrop.hidden=false;
+    drawer.scrollTop=0;
     document.body.classList.add('psn-resource-menu-open');
     document.body.style.overflow='hidden';
     trigger.setAttribute('aria-expanded','true');
@@ -223,6 +243,9 @@
   trigger.addEventListener('click',()=>opened?closeDrawer():openDrawer());
   close.addEventListener('click',()=>closeDrawer());
   backdrop.addEventListener('click',()=>closeDrawer());
+  drawer.addEventListener('focusin',event=>{
+    event.target.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
   document.addEventListener('keydown',event=>{
     if(!opened)return;
     if(event.key==='Escape'){event.preventDefault();closeDrawer();return;}
