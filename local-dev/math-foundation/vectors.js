@@ -196,7 +196,11 @@ const LabVectorPilot = (() => {
     text('substitution', substitution);
     text('intermediate', explanation);
     text('result', summarize(value));
-    text('plot-value', summarize(value));
+    const comparison = 'angles' in value ? (value.angles.map(angle => f(angle) + '°').join(' / ') || 'Undefined') :
+      'factor' in value ? (value.magnitude === null ? 'No unique result' : f(value.magnitude) + ' ' + operandUnit('component')) :
+        item.model === 'vector-area' ? f(value.crossMagnitude) + ' m²' :
+          value.angle === null ? 'Angle undefined' : f(value.angle) + '°';
+    text('plot-value', comparison);
     text('diagram-caption', 'Selected and original values');
     text('legend', 'The table compares the selected calculation with the original values.');
     text('observation', explanation);
@@ -210,12 +214,27 @@ const LabVectorPilot = (() => {
       return [line(220,109,x,y,index ? '#f3cb84' : '#f1ffff'),
         svg('text',{x,y:y<100 ? y-9 : y+20,'text-anchor':'middle'},f(angle)+'°')];
     });
-    const title = 'factor' in value ? 'Direction from positive x' : 'Angle between normalized directions';
-    text('diagram-caption', title + '. Ray lengths are illustrative.');
+    const area = item.model === 'vector-area' && value.angle !== null;
+    const title = area ? 'Parallelogram in its own plane' :
+      'factor' in value ? 'Direction from positive x' : 'Angle between normalized directions';
+    const areaShape = [];
+    if (area) {
+      const lengthA = Math.hypot(value.ax,value.ay,value.az), lengthB = Math.hypot(value.bx,value.by,value.bz);
+      const scale = 90 / Math.max(lengthA,lengthB);
+      const bx = lengthB*scale*Math.cos(radians(value.angle));
+      const by = lengthB*scale*Math.sin(radians(value.angle));
+      const ax = lengthA*scale;
+      areaShape.push(svg('polygon',{points:
+        '180,160 ' + (180+ax) + ',160 ' + (180+ax+bx) + ',' + (160-by) + ' ' + (180+bx) + ',' + (160-by),
+        fill:'#28404f',stroke:'#f3cb84','stroke-width':2}),
+        svg('text',{x:180+ax/2,y:181,'text-anchor':'middle'},'A'),
+        svg('text',{x:169+bx/2,y:158-by/2,'text-anchor':'end'},'B'));
+    }
+    text('diagram-caption', title + (area ? '. Side lengths share a common scale.' : '. Ray lengths are illustrative.'));
     byId('graph').replaceChildren(svg('title',{id:'chart-name'},title),
       svg('desc',{id:'chart-summary'},summarize(value)),
-      line(220,109,300,109,'#97b0b5'), svg('text',{x:304,y:113},'Reference'),
-      ...rays, ...(rays.length ? [] : [svg('text',{x:220,y:170,'text-anchor':'middle'},'Direction undefined')]));
+      ...(area ? areaShape : [line(220,109,300,109,'#97b0b5'), svg('text',{x:304,y:113},'Reference'),
+        ...rays, ...(rays.length ? [] : [svg('text',{x:220,y:170,'text-anchor':'middle'},'Direction undefined')])]));
   }
 
   const models = Object.freeze({
