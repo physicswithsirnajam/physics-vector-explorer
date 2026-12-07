@@ -20,10 +20,11 @@ RESTRICTED = {
     )),
 }
 LAB_REPLACE = {
-    "shared/navigation.js",
+    "portal/learning-catalog.json", "student-guide.html",
     *("portal/" + path + ".html" for path in (
         "unit-01", "unit-01-study-guide", "unit-01-assignments-v210", "unit-01-numericals",
         "textbook-exercise-status-v216", "textbook-resource-finder", "slo-study-finder",
+        "index", "exam-quick-access", "unit-01-descriptive", "simulations",
     )),
 }
 LAB_ADD = {

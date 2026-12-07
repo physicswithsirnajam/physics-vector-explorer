@@ -3,6 +3,10 @@ const portalPages = Object.freeze([
   'unit-01.html', 'unit-01-study-guide.html', 'unit-01-assignments-v210.html', 'unit-01-numericals.html',
   'textbook-exercise-status-v216.html', 'textbook-resource-finder.html', 'slo-study-finder.html'
 ]);
+const discoveryPages = [
+  'portal/index.html', 'portal/exam-quick-access.html', 'portal/unit-01-descriptive.html',
+  'portal/simulations.html', 'student-guide.html'
+];
 const prototypePath = 'local-dev/math-foundation/interface/';
 const releasePath = 'numerical-laboratory/interface/';
 const sections = {
@@ -81,6 +85,10 @@ function createOverlay(records, read, {review = true} = {}) {
     html = appendAfter(html, '<head>', '<link rel="stylesheet" href="' + route + 'stage-links.css">');
     paths.set(relative, html);
   }
+  if (!review) {
+    addDiscovery(paths, read, route);
+    return paths;
+  }
   const navigation = 'shared/navigation.js';
   const scopedAnchor = "if(unit.unit===1){\n      [";
   const nav = read(navigation);
@@ -90,4 +98,47 @@ function createOverlay(records, read, {review = true} = {}) {
   return paths;
 }
 
-module.exports = {createOverlay, portalPages, prototypePath, releasePath};
+function addDiscovery(paths, read, route) {
+  const title = 'Unit 1 Numerical Laboratory';
+  const lab = (href = route) => '<a data-unit1-lab href="' + href + '">' + title + '</a>';
+  const [dashboard, exam, descriptive, simulations, guide] = discoveryPages;
+  let portal = replaceOnce(read(dashboard), '<div class="public-demo">',
+    '<p class="privacy-inline-note">' + lab() + ' · Public Learn and Explore activities</p><div class="public-demo">');
+  portal = appendAfter(portal, '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>',
+    '<p class="hub-explanation" data-workspace-panel="overview">' + lab() + ' · Explore interactive worked solutions</p>');
+  paths.set(dashboard, portal);
+  paths.set(exam, appendAfter(read(exam),
+    '<li><a href="./unit-01-numericals.html">Ten worked numerical problems <span aria-hidden="true">↗</span></a></li>',
+    '<li>' + lab() + '</li>'));
+  paths.set(descriptive, appendAfter(read(descriptive), '</h1>',
+    '<p>Explore measurement and uncertainty in the ' + lab() + '.</p>'));
+  let library = replaceOnce(read(simulations),
+    'hidden aria-label="Unit 1 study alternatives"><strong>Unit 1 study alternatives:</strong> No original interactive simulation or enhanced learning lab is currently mapped to Unit 1.',
+    'aria-label="Unit 1 Numerical Laboratory"><strong>Numerical learning:</strong> ' + lab() +
+      ' offers interactive worked examples, assignments and end-of-unit numericals. Unit 1 has no mapped standalone simulation.');
+  library = replaceOnce(library, "unit1NextSteps.hidden=!(u==='1'&&!filtered.length&&!matchingLabs.length);",
+    "unit1NextSteps.hidden=Boolean(u&&u!=='1');");
+  paths.set(simulations, library);
+  paths.set(guide, appendAfter(read(guide), '<a href="portal/unit-01.html">Open Learning Desk</a>',
+    lab(releasePath)));
+
+  const catalogPath = 'portal/learning-catalog.json';
+  const catalog = JSON.parse(read(catalogPath));
+  const unit = catalog.grades.find(grade => grade.grade === 11)?.units.find(unit => unit.unit === 1);
+  const id = 'numerical-lab-unit1';
+  if (!Array.isArray(unit?.resourceIds) || unit.resourceIds.includes(id) ||
+      catalog.resources.some(resource => resource.id === id)) throw Error('Unexpected Unit 1 catalogue registration.');
+  unit.resourceIds.unshift(id);
+  catalog.resources.push({id, title, category:'EXPLORE', kind:'numerical-laboratory', href:route,
+    public:true, external:false, access:'public-link',
+    description:'Learn and Explore with interactive textbook numericals for Grade XI Physics, Unit 1.'});
+  paths.set(catalogPath, JSON.stringify(catalog, null, 2) + '\n');
+}
+
+function replaceOnce(html, anchor, replacement) {
+  const marked = appendAfter(html, anchor, replacement);
+  const start = marked.indexOf(anchor);
+  return marked.slice(0, start) + marked.slice(start + anchor.length);
+}
+
+module.exports = {createOverlay, portalPages, prototypePath, releasePath, replaceOnce};

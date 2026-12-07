@@ -179,6 +179,14 @@ function renderGrade(){
     const practiceHref=safeHref('../build-your-physics-test.html?unit='+u.unit);
     if(practiceHref){const practice=document.createElement('a');practice.href=practiceHref;practice.className='btn btn-primary btn-small';practice.textContent=`Practise Unit ${u.unit} MCQs ↗`;card.append(practice);}
   }
+  const laboratory=catalogue.resources.find(record=>record.kind==='numerical-laboratory' &&
+    record.access==='public-link' && u.resourceIds?.includes(record.id));
+  const laboratoryHref=laboratory && safeHref(laboratory.href);
+  if(laboratoryHref){
+    const explore=document.createElement('a');explore.href=laboratoryHref;
+    explore.className='hub-sim-shortcut';explore.textContent='Open Numerical Laboratory';
+    card.append(explore);
+  }
   if(u.simulationCount>0&&u.simulationHref){
     const simulationHref=safeHref(u.simulationHref);
     if(simulationHref){const explore=document.createElement('a');explore.href=simulationHref;

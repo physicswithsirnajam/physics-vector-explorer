@@ -229,6 +229,8 @@ function selectActivity(item, focus = false) {
     return;
   }
   activity = item;
+  const fullLabLink = byId('open-full-lab');
+  if (fullLabLink) fullLabLink.hash = item.id;
   const model = modelViews[item.model];
   const batch = LabUncertaintyViews.labels[item.model];
   const method = LabUnit1Methods.methods[item.model];

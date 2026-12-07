@@ -58,7 +58,7 @@ async function browser(){
  const server=http.createServer((req,res)=>{
   const clean=decodeURIComponent((req.url||'/').split('?')[0]).replace(/^\/+/,''),p=path.resolve(root,clean);
   if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){res.writeHead(404);res.end();return;}
-  res.writeHead(200,{'content-type':p.endsWith('.html')?'text/html':p.endsWith('.js')?'text/javascript':p.endsWith('.json')?'application/json':'application/octet-stream'});res.end(fs.readFileSync(p));
+  res.writeHead(200,{'content-type':p.endsWith('.html')?'text/html':p.endsWith('.js')?'text/javascript':p.endsWith('.json')?'application/json':p.endsWith('.css')?'text/css':'application/octet-stream'});res.end(fs.readFileSync(p));
  });
  await new Promise(done=>server.listen(0,'127.0.0.1',done));let b;
  try{
