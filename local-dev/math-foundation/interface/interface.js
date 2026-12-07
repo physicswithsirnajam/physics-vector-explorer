@@ -71,9 +71,11 @@ function render() {
   const batch = LabUncertaintyViews.labels[activity.model];
   const method = LabUnit1Methods.methods[activity.model];
   const model = modelViews[activity.model];
-  typeset(byId('symbol'), method?.expression ?? (batch ? batch[0] : model.formula));
+  const extension = LabCatalogue.extension(activity.model);
+  typeset(byId('symbol'), extension?.formula ?? method?.expression ?? (batch ? batch[0] : model.formula));
   const academic = activity.model === 'gravitational';
-  byId('diagram').dataset.model = method ? 'completion' : activity.model;
+  byId('diagram').dataset.model = method || extension ? 'completion' : activity.model;
+  byId('diagram').querySelector('.schematic').hidden = Boolean(extension);
   byId('staircase').toggleAttribute('hidden', !academic);
   for (const number of controls.values()) number.removeAttribute('aria-invalid');
   const original = LabCatalogue.modes[mode].basis === 'original';
@@ -86,7 +88,7 @@ function render() {
     if (!(error instanceof RangeError)) throw error;
     setText({error: error.message, result: 'Unavailable', givens: 'No valid inputs selected.'});
     const invalid = [...controls.values()].filter(number => number.value === '' || !number.validity.valid);
-    for (const number of invalid.length ? invalid : batch || method ? [...controls.values()] : [controls.get('spread') || [...controls.values()][0]]) {
+    for (const number of invalid.length ? invalid : batch || method || extension ? [...controls.values()] : [controls.get('spread') || [...controls.values()][0]]) {
       number.setAttribute('aria-invalid', 'true');
     }
   }
@@ -103,6 +105,11 @@ function render() {
   }
 
   byId('error').textContent = '';
+  if (extension) {
+    extension.render(activity, snapshot, calculate(baseline, baseline), byId, views);
+    refreshEquations();
+    return;
+  }
   if (method) {
     completionViews.render(activity, snapshot, selected);
     refreshEquations();
@@ -229,6 +236,17 @@ function selectActivity(item, focus = false) {
     return;
   }
   activity = item;
+  const unit = globalThis.PSNLabUnits?.find(entry => entry.label === item.unit);
+  if (unit) {
+    const desk = new URL('../../portal/' + unit.desk, location.href);
+    const breadcrumb = document.querySelector('.lab-portal-context ol li:nth-child(2) a');
+    const returnLink = document.querySelector('.lab-desk-return');
+    if (breadcrumb && returnLink) {
+      breadcrumb.textContent = unit.label;
+      breadcrumb.href = returnLink.href = desk.href;
+      document.querySelector('script[data-psn-unit]').dataset.psnUnit = unit.number;
+    }
+  }
   const fullLabLink = byId('open-full-lab');
   if (fullLabLink) fullLabLink.hash = item.id;
   const model = modelViews[item.model];
@@ -243,6 +261,7 @@ function selectActivity(item, focus = false) {
   byId('data').open = Boolean(method?.dimensional);
   const academic = item.source.type === 'original_nbf_textbook';
   const original = calculate(draft, draft);
+  const extension = LabCatalogue.extension(item.model);
   document.body.dataset.academic = String(academic);
   document.body.dataset.batch = String(Boolean(batch || method));
   document.body.dataset.dimensional = String(Boolean(method?.dimensional));
@@ -258,15 +277,16 @@ function selectActivity(item, focus = false) {
       ' · ' + item.source.assessment + ' · Framework: ' +
       item.source.slo.map(code => item.source.slo.length > 1 ? code + ' ' + item.source.frameworkCognitiveLevels[code] : item.source.frameworkCognitiveLevels[code]).join(', ') + ' · Task: ' + item.source.cognitiveDemand : '',
     'original-question': item.question,
-    'original-values-label': academic && !batch && !method ? 'Adopted estimation assumptions' : 'Original givens',
-    'original-givens': method ? item.originalGivens.join(' · ') : batch ? LabUncertaintyViews.givens(item, draft)
+    'original-values-label': academic && !batch && !method && !extension ? 'Adopted estimation assumptions' : 'Original givens',
+    'original-givens': method || (extension && item.originalGivens?.length) ? item.originalGivens.join(' · ') : extension
+      ? item.inputs.map(input => input.label + ' ' + draft[input.id] + ' ' + input.unit).join(' · ') : batch ? LabUncertaintyViews.givens(item, draft)
       : academic ? gravitationalGivens(draft) : model.given(original, views.display),
     required: item.required,
     objective: item.objective, concept: item.concept, assumptions: item.assumptions,
     interpretation: item.interpretation, misconception: item.misconception,
-    'source-commentary': item.sourceCommentary ? 'Original textbook commentary · ' + item.sourceCommentary : '',
-    'result-title': batch || method ? 'Calculated result' : model.answer,
-    'plot-title': method ? (method.dimensional ? 'Dimensional exponent table' : 'Powers-of-ten comparison') : batch ? batch[2] : model.plot,
+    'source-commentary': item.sourceCommentary ? (extension ? 'Source and review note · ' : 'Original textbook commentary · ') + item.sourceCommentary : '',
+    'result-title': batch || method || extension ? 'Calculated result' : model.answer,
+    'plot-title': extension ? extension.title : method ? (method.dimensional ? 'Dimensional exponent table' : 'Powers-of-ten comparison') : batch ? batch[2] : model.plot,
     'source-comparison': batch || method ? (item.source.printedReference
       ? 'Printed reference (original): ' + item.source.printedReference : 'No printed answer accompanies this question.') : '',
     'hint-status': ''
@@ -294,10 +314,12 @@ function updateSelection() {
 
 function restoreFromHash() {
   const linked = records.find(item => '#' + item.id === location.hash);
+  const requested = globalThis.PSNLabUnits?.find(unit => String(unit.number) === new URLSearchParams(location.search).get('unit'));
+  const unitStart = requested && records.find(item => item.unit === requested.label);
   const unavailable = Boolean(location.hash && location.hash !== '#activity' && !linked && globalThis.PSNAcademicOnly);
   byId('activity').hidden = unavailable;
   byId('unavailable-activity').hidden = !unavailable;
-  if (!unavailable && (linked || !activity || !location.hash)) selectActivity(linked || records[0]);
+  if (!unavailable && (linked || !activity || !location.hash)) selectActivity(linked || unitStart || records[0]);
 }
 
 function refreshCatalogue() {
@@ -336,6 +358,10 @@ for (const field of fields) {
   select.add(new Option('All', ''));
   for (const value of new Set(records.map(item => item[field]))) select.add(new Option(value, value));
   byId('facets').append(label, select);
+  if (field === 'unit' && globalThis.PSNLabUnits) {
+    const chosen = globalThis.PSNLabUnits.find(unit => String(unit.number) === new URLSearchParams(location.search).get('unit'));
+    if (chosen) select.value = chosen.label;
+  }
   select.addEventListener('change', refreshCatalogue);
 }
 for (const [key, definition] of Object.entries(LabCatalogue.modes)) {
@@ -351,7 +377,8 @@ for (const [key, definition] of Object.entries(LabCatalogue.modes)) {
   byId('modes').append(button);
 }
 
-if (globalThis.PSNStudentRelease) byId('preview-scope').textContent = 'Grade XI Physics · Unit 1';
+if (globalThis.PSNStudentRelease) byId('preview-scope').textContent = globalThis.PSNLabUnits?.length > 1
+  ? 'Grade XI Physics · Numerical Laboratory' : 'Grade XI Physics · Unit 1';
 else if (globalThis.PSNPrivateActivities?.length) byId('preview-scope').textContent = 'Private development review';
 for (const button of byId('gravity-options').children) button.addEventListener('click', () => {
   const control = controls.get('gravity');

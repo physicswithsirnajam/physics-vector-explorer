@@ -96,3 +96,31 @@ LIVE += [
 ]
 SLOT_UNITS.update(dict.fromkeys(("massPower", "lengthPower", "gravityPower", "velocityPower", "timePower",
                                 "radiusPower", "speedPower", "densityPower", "depthPower"), "1"))
+
+LIVE += [
+    ("vectorResolutionLaw", "Resolve a vector", r"A_x=A\mathrm{cos}\theta,\quad A_y=A\mathrm{sin}\theta",
+     "A sub x equals magnitude A times cosine theta; A sub y equals magnitude A times sine theta."),
+    ("vectorSumLaw", "Add two vectors", r"R_x=A_x+B_x,\quad R_y=A_y+B_y,\quad |R|=\sqrt{R_x^2+R_y^2}",
+     "Add x and y components separately; magnitude is the square root of the sum of squares."),
+]
+
+LIVE += [
+    ("vectorCartesianLaw", "Reconstruct a vector", r"A=\sqrt{A_x^2+A_y^2},\quad\theta=\mathrm{atan2}(A_y,A_x)",
+     "Magnitude is the square root of the sum of squared components. The two-argument arctangent selects the direction."),
+    ("vectorProductsLaw", "Dot product and cross-product magnitude",
+     r"\vec{A}\cdot\vec{B}=AB\mathrm{cos}\theta,\quad\lVert\vec{A}\times\vec{B}\rVert=AB\mathrm{sin}\theta",
+     "Dot product equals A B cosine theta. Cross-product magnitude equals A B sine theta."),
+    ("vectorProductRatioLaw", "Angle from the signed dot product",
+     r"\theta=\mathrm{atan2}(\lVert\vec{A}\times\vec{B}\rVert,\vec{A}\cdot\vec{B})",
+     "For nonzero vectors, use the cross-product magnitude and signed dot product in the two-argument arctangent."),
+    ("vectorProductAnglesLaw", "Angles from absolute products",
+     r"\theta_0=\mathrm{atan2}(\lVert\vec{A}\times\vec{B}\rVert,\lvert\vec{A}\cdot\vec{B}\rvert),\quad\theta=\theta_0\quad\mathrm{or}\quad\theta=180^\mathrm{o}-\theta_0",
+     "The reference angle uses both product magnitudes. The angle is either the reference angle or its supplement."),
+    ("vectorProjectionLaw", "Signed scalar projections",
+     r"\frac{\vec{A}\cdot\vec{B}}{\lVert\vec{B}\rVert},\quad\frac{\vec{A}\cdot\vec{B}}{\lVert\vec{A}\rVert}",
+     "Divide the dot product by the magnitude of the vector onto which you project."),
+    ("vectorPowerLaw", "Instantaneous power", r"P=\vec{F}\cdot\vec{v}=F_xv_x+F_yv_y",
+     "Instantaneous power is the dot product of force and velocity."),
+    ("vectorAreaLaw", "Parallelogram area", r"S=\lVert\vec{A}\times\vec{B}\rVert",
+     "The area is the magnitude of the cross product of the adjacent side vectors."),
+]

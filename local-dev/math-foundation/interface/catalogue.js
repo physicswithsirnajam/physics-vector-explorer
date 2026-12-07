@@ -63,7 +63,22 @@ const LabCatalogue = (() => {
     return Object.freeze(object);
   }
 
+  function extension(model) {
+    if (typeof LabVectorPilot !== 'undefined' && Object.hasOwn(LabVectorPilot.models, model)) return LabVectorPilot.models[model];
+  }
+
   function calculate(item, values, baseline) {
+    const extended = extension(item.model);
+    if (extended) {
+      for (const {id, label, min, max} of item.inputs) {
+        const raw = values[id];
+        const value = typeof raw === 'string' && raw.trim() ? Number(raw) : raw;
+        if (!Number.isFinite(value) || value < min || value > max) {
+          throw new RangeError(label + ' must be between ' + min + ' and ' + max + '.');
+        }
+      }
+      return extended.calculate(values);
+    }
     if (Object.hasOwn(LabUnit1Methods.methods, item.model)) return LabUnit1Methods.calculate(item.model, values, baseline);
     return Object.hasOwn(LabUncertainty.inputs, item.model)
       ? LabUncertainty.calculate(item.model, values)
@@ -75,7 +90,8 @@ const LabCatalogue = (() => {
     const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     for (const item of records) {
       const academic = item.source.type === 'original_nbf_textbook';
-      const statusOK = globalThis.PSNStudentRelease ? item.source.teacherReviewRequired === false &&
+      const review = globalThis.PSNLabReviewUnits?.includes(item.unit);
+      const statusOK = globalThis.PSNStudentRelease && !review ? item.source.teacherReviewRequired === false &&
         item.source.status === 'approved_for_publication' : item.source.teacherReviewRequired === true &&
         item.source.status === 'teacher_review_required';
       const sourceId = item.source.id;
@@ -86,7 +102,7 @@ const LabCatalogue = (() => {
       if (typeof item.id !== 'string' || !identifier.test(item.id) || ids.has(item.id) ||
           typeof sourceId !== 'string' || !sourceOK ||
           sources.has(sourceId.toLowerCase()) || !Object.hasOwn(kinds, item.kind) ||
-          (!Object.hasOwn(LabUnit1Methods.methods, item.model) && !Object.hasOwn(LabUncertainty.inputs, item.model) &&
+          (!extension(item.model) && !Object.hasOwn(LabUnit1Methods.methods, item.model) && !Object.hasOwn(LabUncertainty.inputs, item.model) &&
             (!Object.hasOwn(LabModels, item.model) || typeof LabModels[item.model] !== 'function')) ||
           !Array.isArray(item.source.slo) || !item.modes.includes('learn') ||
           new Set(item.modes).size !== item.modes.length ||
@@ -97,7 +113,7 @@ const LabCatalogue = (() => {
             !Number.isFinite(input.step) || input.step <= 0 || input.min >= input.max ||
             input.original < input.min || input.original > input.max ||
             (input.originalText !== undefined && (typeof input.originalText !== 'string' ||
-              !/^\d+(?:\.\d+)?$/.test(input.originalText) || Number(input.originalText) !== input.original)))) {
+              !/^[-+]?\d+(?:\.\d+)?$/.test(input.originalText) || Number(input.originalText) !== input.original)))) {
         throw new TypeError('Invalid numerical activity: ' + item.id);
       }
       const original = Object.fromEntries(item.inputs.map(input => [input.id, input.original]));
@@ -115,5 +131,5 @@ const LabCatalogue = (() => {
         item.id, item.source.id, ...item.source.slo].some(text => text.toLowerCase().includes(term))));
   }
 
-  return Object.freeze({records: validate([...(globalThis.PSNPrivateActivities || globalThis.PSNApprovedActivities || []), ...(globalThis.PSNAcademicOnly ? [] : fixtures)]), kinds, modes: freeze(modeDefinitions), filter, validate, calculate});
+  return Object.freeze({records: validate([...(globalThis.PSNPrivateActivities || globalThis.PSNApprovedActivities || []), ...(globalThis.PSNAcademicOnly ? [] : fixtures)]), kinds, modes: freeze(modeDefinitions), filter, validate, calculate, extension});
 })();
