@@ -79,6 +79,16 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
       await close.waitFor({state:'visible'});
       await assertVisibleFocus(page);
       assert.equal(await close.evaluate(node=>document.activeElement===node),true);
+      await page.keyboard.press('Tab');
+      const browse = drawer.getByRole('button',{name:'Browse Grade XI units ↓'});
+      assert.equal(await browse.evaluate(node=>document.activeElement===node),true);
+      await assertVisibleFocus(page);
+      await page.keyboard.press('Enter');
+      const units = drawer.getByRole('heading',{name:'Grade XI unit resources',exact:true});
+      assert.equal(await units.evaluate(node=>document.activeElement===node),true);
+      await assertVisibleFocus(page);
+      assert.ok(await drawer.evaluate(node=>node.scrollTop>0));
+      await browse.focus();
       for (let i=0;i<expected.length;i++) {
         // A released Laboratory shortcut may precede the global links.
         await page.keyboard.press('Tab');

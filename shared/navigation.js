@@ -140,6 +140,8 @@
   const close=e('button','psn-drawer-close','×');close.type='button';
   close.setAttribute('aria-label','Close unit resources menu');
   header.append(headingWrap,close);
+  const browse=e('button','psn-drawer-browse','Browse Grade XI units ↓');
+  browse.type='button';
   const quick=e('nav','psn-drawer-quick');
   quick.setAttribute('aria-label','Quick physics learning links');
   const quickLinks=[
@@ -157,12 +159,14 @@
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
   const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 14 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
+  const unitsHeading=e('h3','psn-drawer-units-heading','Grade XI unit resources');
+  unitsHeading.tabIndex=-1;
   const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
   const access=e('p','psn-drawer-access',
     'Public links open without sign-in. Enrolled lessons and My Progress require the appropriate account access. These are provisional learning resources, not certified FBISE examinations.');
-  drawer.append(header,quick,info,live,content,access);
+  drawer.append(header,browse,quick,unitsHeading,info,live,content,access);
   document.body.append(backdrop,drawer);
   let opened=false,loaded=false,loading=false,previousFocus=null,previousOverflow='';
   const isCurrent=(url)=>{
@@ -242,6 +246,7 @@
   }
   trigger.addEventListener('click',()=>opened?closeDrawer():openDrawer());
   close.addEventListener('click',()=>closeDrawer());
+  browse.addEventListener('click',()=>unitsHeading.focus());
   backdrop.addEventListener('click',()=>closeDrawer());
   drawer.addEventListener('focusin',event=>{
     event.target.scrollIntoView({block:'nearest',inline:'nearest'});
