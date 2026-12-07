@@ -49,17 +49,20 @@ const LabVectorPilot = (() => {
     text('result', point(value) + ' · magnitude ' + format(value.magnitude) + ' m · ' + angle);
     text('plot-value', point(value));
     text('diagram-caption', 'Cartesian vector · ' + point(value));
-    text('legend', 'Solid line: selected vector. Dashed line: original vector. Both axes use metres.');
+    text('legend', 'Solid line: selected vector. Dashed line: original vector. Both axes use the same scale in metres and fit both vectors.');
     text('observation', sum ? 'Opposite equal vectors cancel; a zero resultant has no direction.' : 'At a fixed magnitude, changing direction redistributes the components.');
     table('Vector', 'x (m)', [['Selected',format(value.x),format(value.y)], ['Original',format(reference.x),format(reference.y)]], 'y (m)');
     const line = (x1,y1,x2,y2,attrs={}) => svg('line',{x1,y1,x2,y2,...attrs});
-    const extent = sum ? 2 * limit : limit;
-    const offset = 72 / extent;
+    const extent = Math.max(1, Math.ceil(Math.max(Math.abs(value.x),Math.abs(value.y),
+      Math.abs(reference.x),Math.abs(reference.y))));
+    const offset = 70 / extent;
     function draw(v, referenceLine) {
+      if (v.magnitude === 0) return svg('circle',{cx:220,cy:108,r:4,fill:'none',stroke:'#f1ffff'});
       const style = referenceLine ? {stroke:'#f3cb84','stroke-dasharray':'5 4'} : {stroke:'#f1ffff','marker-end':'url(#vector-tip)'};
       return line(220,108,220+v.x*offset,108-v.y*offset,{...style,'stroke-width':3});
     }
-    const marker = svg('marker',{id:'vector-tip',orient:'auto',refX:7,refY:4,markerWidth:8,markerHeight:8,viewBox:'0 0 8 8'});
+    const marker = svg('marker',{id:'vector-tip',orient:'auto',refX:7,refY:4,markerWidth:8,markerHeight:8,
+      markerUnits:'userSpaceOnUse',viewBox:'0 0 8 8'});
     marker.append(svg('path',{d:'M0 0 L8 4 L0 8 z',fill:'#f1ffff'}));
     const defs = svg('defs',{}); defs.append(marker);
     byId('graph').replaceChildren(
@@ -67,6 +70,9 @@ const LabVectorPilot = (() => {
       svg('desc',{id:'chart-summary'},'Selected ' + point(value) + '; original ' + point(reference) + '.'),
       defs, line(140,108,300,108,{stroke:'#97b0b5'}), line(220,30,220,188,{stroke:'#97b0b5'}),
       svg('text',{x:306,y:112},'+x (m)'), svg('text',{x:229,y:32},'+y (m)'),
+      line(290,104,290,112,{stroke:'#97b0b5'}), line(216,38,224,38,{stroke:'#97b0b5'}),
+      svg('text',{x:290,y:128,'text-anchor':'middle'},String(extent)),
+      svg('text',{x:212,y:42,'text-anchor':'end'},String(extent)),
       draw(reference,true), draw(value,false), svg('circle',{cx:220,cy:108,r:2,fill:'#fff'}));
   }
 

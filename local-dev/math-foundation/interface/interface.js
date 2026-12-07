@@ -75,6 +75,7 @@ function render() {
   typeset(byId('symbol'), extension?.formula ?? method?.expression ?? (batch ? batch[0] : model.formula));
   const academic = activity.model === 'gravitational';
   byId('diagram').dataset.model = method || extension ? 'completion' : activity.model;
+  byId('diagram').querySelector('.schematic').hidden = Boolean(extension);
   byId('staircase').toggleAttribute('hidden', !academic);
   for (const number of controls.values()) number.removeAttribute('aria-invalid');
   const original = LabCatalogue.modes[mode].basis === 'original';

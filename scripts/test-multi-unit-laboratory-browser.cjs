@@ -37,6 +37,7 @@ async function main() {
     await expect(page.locator('#activity-title')).toHaveText('Synthetic displacement resolution');
     await expect(page.locator('#result')).toContainText('(−5, 8.6603) m');
     await expect(page.locator('#symbol math')).toBeVisible();
+    await expect(page.locator('#diagram .schematic')).toBeHidden();
     await page.locator('#text-mode').check();
     await expect(page.locator('#symbol math')).toHaveCount(0);
     await expect(page.locator('#symbol')).toContainText('cosine');
