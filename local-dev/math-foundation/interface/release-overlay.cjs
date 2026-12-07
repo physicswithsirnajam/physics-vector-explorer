@@ -88,16 +88,20 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
       file.baseProjectionSha256 !== baseDigest || !Array.isArray(file.units) || !file.units.length) {
     throw Error('An expansion bound to the exact approved Unit 1 projection is required.');
   }
-  let last = 1;
+  const requiredUnits = Object.values(contracts).filter(unit => unit.number > 1 && Object.keys(unit.models).length)
+    .map(unit => unit.number).sort((a,b) => a - b);
+  if (file.units.length !== requiredUnits.length ||
+      !file.units.every((entry,index) => entry?.unit === requiredUnits[index])) {
+    throw Error('The cumulative release must contain the exact approved unit set.');
+  }
   return file.units.map(entry => {
-    const unit = Number.isInteger(entry?.unit) && Object.hasOwn(contracts, entry.unit) ? contracts[entry.unit] : null;
+    const unit = contracts[entry.unit];
     if (!fields(entry, ['unit', 'ownerReview', 'publicationRights', 'records']) ||
-        !unit || entry.unit <= last || entry.ownerReview !== 'approved_student_release' ||
+        entry.ownerReview !== 'approved_student_release' ||
         entry.publicationRights !== 'cleared_for_publication' || !Array.isArray(entry.records) ||
         !entry.records.length || entry.records.length !== Object.keys(unit.models).length) {
       throw Error('An eligible unit and its exact approved record set are required.');
     }
-    last = entry.unit;
     const prefix = 'PHYS11-U' + String(unit.number).padStart(2, '0') + '-';
     if (!entry.records.every(record => record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
     return {unit, records:validateRecords(entry.records, unit)};
