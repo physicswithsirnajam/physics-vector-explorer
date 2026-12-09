@@ -7,6 +7,8 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/package_pages.py'
       - 'docs/numerical-laboratory/pages-deployment/stage.py'
       - 'docs/numerical-laboratory/pages-deployment/content_repository.py'
+      - 'docs/numerical-laboratory/pages-deployment/cumulative_release.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_cumulative_release.py'
       - 'docs/numerical-laboratory/pages-deployment/test_content_repository.py'
       - 'docs/numerical-laboratory/pages-deployment/test_package_pages.py'
 
@@ -28,6 +30,7 @@ jobs:
         run: |
           python3 -B docs/numerical-laboratory/pages-deployment/test_package_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_content_repository.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_cumulative_release.py
           cd docs/numerical-laboratory/pages-deployment
           python3 -B - <<'PY'
           from os import environ

@@ -133,9 +133,21 @@ assert.match(privateOverlay.get('numerical-laboratory/interface/approved-activit
 const legacy = assembleOverlay(base,read);
 const cumulative = assembleOverlay(base,read,[extra]);
 assert.deepEqual([...cumulative.keys()].filter(key=>!legacy.has(key)).sort(),
-  ['numerical-laboratory/vectors.js','portal/unit-02.html']);
+  ['numerical-laboratory/vectors.js','portal/unit-02-numericals.html','portal/unit-02.html']);
 assert.deepEqual([...cumulative], [...assembleOverlay(base,read,[extra])]);
 assert.equal(cumulative.get('portal/unit-01.html'),legacy.get('portal/unit-01.html'));
+for (const page of ['exam-quick-access.html','index.html','simulations.html','unit-02-numericals.html']) {
+  assert.match(cumulative.get('portal/' + page),/data-lab-unit="2"/);
+  assert.doesNotMatch(legacy.get('portal/' + page) || '',/data-lab-unit="2"/);
+}
+const reviewBase = name => name === 'portal/exam-quick-access.html'
+  ? (legacy.get(name) || read(name)) + '<!-- approved restricted-link cleanup already applied -->'
+  : legacy.get(name) || read(name);
+const previewDiscovery = assembleOverlay(base,read,[privateUnit],{privateReview:true,reviewBase});
+assert.match(previewDiscovery.get('portal/exam-quick-access.html'),/Private review/);
+assert.match(previewDiscovery.get('portal/exam-quick-access.html'),/cleanup already applied/);
+assert.doesNotMatch(previewDiscovery.get('portal/exam-quick-access.html'),/Private review.*Private review/);
+assert.throws(() => assembleOverlay(base,read,[extra],{reviewBase}),/private only/);
 assert.match(cumulative.get('portal/unit-02.html'),/numerical-laboratory\/interface\/\?unit=2/);
 assert.match(cumulative.get('numerical-laboratory/interface/index.html'),/vectors\.js/);
 assert.doesNotMatch(legacy.get('numerical-laboratory/interface/index.html'),/vectors\.js/);

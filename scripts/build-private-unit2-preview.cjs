@@ -17,11 +17,13 @@ if (!relative || (!relative.startsWith('..' + path.sep) && relative !== '..')) {
 const review = readPrivateReview(fs.readFileSync(draft), draftDigest);
 const unit1 = readApprovedProjection(fs.readFileSync(approved), revision, approvedDigest);
 if (unit1.length !== 15) throw Error('The verified Unit 1 baseline must contain all 15 activities.');
-const overlay = assembleOverlay(unit1, name => fs.readFileSync(path.join(root, name),'utf8'), [review], {privateReview:true});
-
 if (fs.readdirSync(baseline,{recursive:true,withFileTypes:true}).some(entry => entry.isSymbolicLink())) {
   throw Error('The verified baseline must contain only regular files and directories.');
 }
+const overlay = assembleOverlay(unit1, name => fs.readFileSync(path.join(root, name),'utf8'), [review], {
+  privateReview:true,
+  reviewBase:name => fs.readFileSync(path.join(baseline, name),'utf8')
+});
 process.umask(0o077);
 fs.mkdirSync(output, {mode:0o700});
 fs.cpSync(baseline, output, {recursive:true, verbatimSymlinks:true});

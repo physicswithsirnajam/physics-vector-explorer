@@ -127,7 +127,8 @@ function readPrivateReview(bytes, digest) {
   return {unit:units[2],records:reviewed};
 }
 
-function assembleOverlay(records, read, expansion = [], {privateReview = false} = {}) {
+function assembleOverlay(records, read, expansion = [], {privateReview = false, reviewBase} = {}) {
+  if (reviewBase && !privateReview) throw Error('Review discovery is private only.');
   const cumulative = [...records, ...expansion.flatMap(entry => entry.records)];
   const containsHeld = expansion.some(({records}) => records.some(record => record.source.teacherReviewRequired));
   if (containsHeld !== privateReview || (privateReview && expansion.some(({records}) =>
@@ -143,7 +144,7 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false} 
   for (const filename of validationFiles) {
     Vm.runInContext(read(root + filename), validation, {filename, timeout: 1000});
   }
-  const files = createOverlay(records, read, {review:false});
+  const files = reviewBase ? new Map() : createOverlay(records, read, {review:false});
   const base = 'local-dev/math-foundation/';
   for (const filename of interfaceFiles) files.set(releasePath + filename, read(base + 'interface/' + filename));
   for (const filename of foundationFiles) files.set('numerical-laboratory/' + filename, read(base + filename));
@@ -173,7 +174,7 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false} 
     index = replaceOnce(index, '  <script src="catalogue.js" defer></script>',
       '  <script src="../vectors.js" defer></script>\n  <script src="catalogue.js" defer></script>');
     files.set('numerical-laboratory/vectors.js', read(base + 'vectors.js'));
-    if (!privateReview) addUnitDiscovery(files, read, expansion);
+    if (!privateReview || reviewBase) addUnitDiscovery(files, reviewBase || read, expansion, privateReview);
   }
   files.set(releasePath + 'index.html', index);
   files.set(releasePath + 'approved-activities.js',
@@ -185,9 +186,9 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false} 
   return files;
 }
 
-function addUnitDiscovery(files, read, expansion) {
+function addUnitDiscovery(files, read, expansion, privateReview) {
   const path = 'portal/learning-catalog.json';
-  const catalog = JSON.parse(files.get(path));
+  const catalog = JSON.parse(files.get(path) ?? read(path));
   const grade = catalog.grades.find(item => item.grade === 11);
   for (const {unit} of expansion) {
     const row = grade?.units.find(item => item.unit === unit.number);
@@ -199,8 +200,23 @@ function addUnitDiscovery(files, read, expansion) {
     catalog.resources.push({id, title:unit.label + ' Numerical Laboratory', category:'EXPLORE',
       kind:'numerical-laboratory', href, public:true, external:false, access:'public-link',
       description:'Learn and Explore with interactive Grade XI Physics numericals.'});
-    const desk = 'portal/' + unit.desk;
-    files.set(desk, replaceOnce(read(desk), '</h1>', '</h1><p><a href="' + href + '">Open the Numerical Laboratory</a></p>'));
+    const label = privateReview ? unit.label + ' Numerical Laboratory · Private review' : unit.label + ' Numerical Laboratory';
+    const link = '<a data-lab-unit="' + unit.number + '" href="' + href + '">' + label + '</a>';
+    const insert = (page, anchor, html) => {
+      const file = 'portal/' + page;
+      files.set(file, replaceOnce(files.get(file) ?? read(file), anchor, anchor + html));
+    };
+    insert(unit.desk, '</h1>', '<p><a data-lab-unit="' + unit.number + '" href="' + href + '">Open the Numerical Laboratory</a>' +
+      (privateReview ? ' · Private review' : '') + '</p>');
+    if (unit.number === 2) {
+      insert('exam-quick-access.html',
+        '<li><a href="./unit-02.html">Unit 2 Learning Desk <span aria-hidden="true">↗</span></a></li>',
+        '<li>' + link + '</li>');
+      insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
+      insert('unit-02-numericals.html', '</h1>', '<p>' + link + ' · Learn and Explore</p>');
+      insert('index.html', '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>',
+        '<p class="hub-explanation" data-workspace-panel="overview">' + link + '</p>');
+    }
   }
   files.set(path, JSON.stringify(catalog, null, 2) + '\n');
 }

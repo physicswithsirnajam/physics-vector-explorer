@@ -192,13 +192,16 @@ def backup_reader(directory):
     return read
 
 
-def stage_release(read, public_key, repository, source_revision, output, revoked_manifests=()):
+def stage_release(read, public_key, repository, source_revision, output, revoked_manifests=(), approved_inventory=None):
 
     with TemporaryDirectory(prefix="psn-release-") as directory:
         work = Path(directory)
         manifest = verified_manifest(read, work, public_key, source_revision)
-        if hashlib.sha256((work / "release.json").read_bytes()).hexdigest() in revoked_manifests:
+        manifest_digest = hashlib.sha256((work / "release.json").read_bytes()).hexdigest()
+        if manifest_digest in revoked_manifests:
             raise ValueError("Signed release manifest is revoked")
+        if approved_inventory is not None and manifest["inventory_sha256"] != approved_inventory:
+            raise ValueError("Signed inventory differs from the independent approval")
         env = {"PATH": os.environ.get("PATH", os.defpath), "LC_ALL": "C.UTF-8"}
         env["PAGES_APPROVED_INVENTORY_SHA256"] = manifest["inventory_sha256"]
         for filename, variable in FILENAMES.items():
@@ -209,7 +212,7 @@ def stage_release(read, public_key, repository, source_revision, output, revoked
             (work / filename).write_bytes(data)
             env[variable] = digest
         if output is None:
-            return
+            return manifest_digest
         stager = Path(__file__).resolve().with_name("stage.py")
         subprocess.run(
             [sys.executable, "-B", str(stager),
@@ -219,6 +222,7 @@ def stage_release(read, public_key, repository, source_revision, output, revoked
              "--lab-expansion", str(work / "expansion.json")],
             env=env, check=True,
         )
+        return manifest_digest
 
 
 def main():
