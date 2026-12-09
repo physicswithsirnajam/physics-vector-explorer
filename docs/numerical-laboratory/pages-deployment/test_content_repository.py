@@ -1,5 +1,6 @@
 """Exercise the transporter with disposable keys and synthetic projections."""
 
+import base64
 import hashlib
 import io
 import json
@@ -172,6 +173,70 @@ class ContentRepositoryTest(unittest.TestCase):
             transport.verified_input(candidate,digest,transport.INPUT_LIMITS["expansion.json"])
         with self.assertRaisesRegex(ValueError, "size limit"):
             transport.backup_reader(self.root)("expansion.json",transport.INPUT_LIMITS["expansion.json"])
+
+    def blob_replies(self, signature):
+        oid = hashlib.sha1(b"blob 64\x00" + signature, usedforsecurity=False).hexdigest()
+        encoded = base64.b64encode(signature).decode("ascii")
+        return [
+            {"id": 23, "private": True},
+            {"sha": CONTENT_COMMIT, "tree": {"sha": "d" * 40}},
+            {"sha": "d" * 40, "truncated": False, "tree": [
+                {"path": "release.sig", "type": "blob", "mode": "100644", "size": 64, "sha": oid},
+            ]},
+            {"sha": oid, "encoding": "base64", "size": 64, "content": encoded[:60] + "\n" + encoded[60:] + "\n"},
+        ]
+
+    def test_blob_transfer_preserves_signature_and_openssl_verification(self):
+        self.sign(json.dumps(self.manifest).encode())
+        signature = self.files["release.sig"]
+        for corrupt in (False, True):
+            with self.subTest(corrupt=corrupt), patch.object(transport, "build_opener") as opener:
+                candidate = bytes([signature[0] ^ 255]) + signature[1:] if corrupt else signature
+                metadata, commit, tree, blob = self.blob_replies(candidate)
+                get = opener.return_value.open
+                get.side_effect = [
+                    io.BytesIO(json.dumps(metadata).encode()), io.BytesIO(self.files["release.json"]),
+                    *(io.BytesIO(json.dumps(doc).encode()) for doc in (commit, tree, blob)),
+                ]
+                read = transport.git_bytes("owner/content", "placeholder", 23, CONTENT_COMMIT)
+                if corrupt:
+                    with self.assertRaisesRegex(ValueError, "signature did not verify"):
+                        transport.verified_manifest(read, self.root, self.public_key, REVISION)
+                else:
+                    self.assertEqual(transport.verified_manifest(read,self.root,self.public_key,REVISION),self.manifest)
+                    self.assertEqual((self.root / "release.sig").read_bytes(), signature)
+                request = get.call_args.args[0]
+                self.assertTrue(request.full_url.endswith("/git/blobs/" + blob["sha"]))
+                self.assertEqual(request.get_header("Accept"), "application/vnd.github+json")
+                self.assertFalse(any("/contents/release.sig" in call.args[0].full_url for call in get.call_args_list))
+
+    def test_signature_blob_fails_closed(self):
+        mutations = [
+            (1, {"sha": "e" * 40}, "commit or tree"),
+            (2, {"truncated": True}, "truncation"),
+            (2, {"tree": [{"path": "release.sig", "mode": "120000"}]}, "regular 64-byte"),
+            (3, {"sha": "a" * 40}, "blob metadata"),
+            (3, {"encoding": "utf-8"}, "blob metadata"),
+            (3, {"content": "not-valid"}, "Base64"),
+            (3, {"content": "YQ=A"}, "Base64"),
+            (3, {"content": base64.b64encode(bytes(64)).decode("ascii")}, "Git blob identity"),
+            (3, {"content": base64.b64encode(bytes(65)).decode("ascii")}, "Base64 or size"),
+            (3, {"content": "A" * 4097}, "size limit"),
+        ]
+        for index, change, error in mutations:
+            with self.subTest(change=list(change), error=error), patch.object(transport, "build_opener") as opener:
+                replies = self.blob_replies(b"X" * 64)
+                replies[index].update(change)
+                opener.return_value.open.side_effect = [io.BytesIO(json.dumps(doc).encode()) for doc in replies]
+                read = transport.git_bytes("owner/content", "placeholder", 23, CONTENT_COMMIT)
+                with self.assertRaisesRegex(ValueError, error):
+                    read("release.sig",64)
+
+    def test_observed_95_byte_transport_cannot_be_used_as_signature(self):
+        self.sign(json.dumps(self.manifest).encode())
+        self.files["release.sig"] = b"X" * 95
+        with self.assertRaisesRegex(ValueError, "Invalid release signature size"):
+            self.stage()
 
     def test_private_repo_identity_ref_and_redirect_rejection(self):
         with patch.object(transport, "build_opener") as opener:
