@@ -1,6 +1,7 @@
 """Stage from an owner-selected private GitHub commit and signed release manifest."""
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -27,6 +28,30 @@ INPUT_LIMITS = {"unit5.json": LEGACY_INPUT_LIMIT, "unit1.json": LEGACY_INPUT_LIM
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+SIGNATURE_SIZE = 64
+SIGNATURE_JSON_LIMIT = 4096
+
+
+def signature_bytes(blob, oid):
+    """Decode only the exact binary Git object selected by the release commit."""
+    if (not isinstance(blob, dict) or blob.get("sha") != oid or blob.get("size") != SIGNATURE_SIZE
+            or blob.get("encoding") != "base64" or not isinstance(blob.get("content"), str)):
+        raise ValueError("Unexpected release signature blob metadata")
+    encoded = blob["content"]
+    if not re.fullmatch(r"[A-Za-z0-9+/=]+(?:\n[A-Za-z0-9+/=]+)*\n?", encoded):
+        raise ValueError("Invalid release signature Base64")
+    compact = encoded.replace("\n", "")
+    try:
+        signature = base64.b64decode(compact, validate=True)
+    except ValueError:
+        raise ValueError("Invalid release signature Base64") from None
+    if len(signature) != SIGNATURE_SIZE or base64.b64encode(signature).decode("ascii") != compact:
+        raise ValueError("Invalid release signature Base64 or size")
+    if hashlib.sha1(b"blob 64\x00" + signature, usedforsecurity=False).hexdigest() != oid:
+        raise ValueError("Release signature Git blob identity mismatch")
+    return signature
 
 
 def git_bytes(repository, token, repository_id, commit):
@@ -57,8 +82,37 @@ def git_bytes(repository, token, repository_id, commit):
     if not isinstance(metadata, dict) or metadata.get("id") != repository_id or metadata.get("private") is not True:
         raise ValueError("Unexpected content repository identity or visibility")
 
+    def get_json(path, limit=64 * 1024):
+        return json.loads(fetch(endpoint + path, "application/vnd.github+json", limit),
+                          object_pairs_hook=unique_fields)
+
+    def read_signature():
+        revision = get_json(f"/git/commits/{commit}")
+        tree_ref = revision.get("tree") if isinstance(revision, dict) else None
+        tree_oid = tree_ref.get("sha") if isinstance(tree_ref, dict) else None
+        if (not isinstance(tree_oid, str) or not re.fullmatch(r"[0-9a-f]{40}", tree_oid)
+                or revision.get("sha") != commit):
+            raise ValueError("Unexpected release commit or tree identity")
+        tree = get_json(f"/git/trees/{tree_oid}")
+        if (not isinstance(tree, dict) or tree.get("sha") != tree_oid or tree.get("truncated") is not False
+                or not isinstance(tree.get("tree"), list)):
+            raise ValueError("Unexpected release tree identity or truncation")
+        entries = [entry for entry in tree["tree"] if isinstance(entry, dict) and entry.get("path") == "release.sig"]
+        if len(entries) != 1:
+            raise ValueError("Expected one release signature in the root tree")
+        entry = entries[0]
+        oid = entry.get("sha")
+        if (entry.get("type") != "blob" or entry.get("mode") != "100644" or entry.get("size") != SIGNATURE_SIZE
+                or not isinstance(oid, str) or not re.fullmatch(r"[0-9a-f]{40}", oid)):
+            raise ValueError("Expected a regular 64-byte release signature blob")
+        return signature_bytes(get_json(f"/git/blobs/{oid}", SIGNATURE_JSON_LIMIT), oid)
+
     def read(name, limit):
-        if name not in {*FILENAMES, "release.json", "release.sig"}:
+        if name == "release.sig":
+            if limit < SIGNATURE_SIZE:
+                raise ValueError("Release signature exceeds its size limit")
+            return read_signature()
+        if name not in {*FILENAMES, "release.json"}:
             raise ValueError("Unexpected content path")
         return fetch(f"{endpoint}/contents/{name}?ref={commit}", "application/vnd.github.raw+json", limit)
 
@@ -76,8 +130,8 @@ def verified_manifest(read, work, public_key, source_revision):
     manifest = work / "release.json"
     signature = work / "release.sig"
     manifest.write_bytes(read("release.json", 4096))
-    signature.write_bytes(read("release.sig", 64))
-    if signature.stat().st_size != 64:
+    signature.write_bytes(read("release.sig", SIGNATURE_SIZE))
+    if signature.stat().st_size != SIGNATURE_SIZE:
         raise ValueError("Invalid release signature size")
     status = subprocess.run(
         ["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(public_key), "-rawin",
