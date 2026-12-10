@@ -99,6 +99,12 @@ class ContentRepositoryTest(unittest.TestCase):
                 self.assertFalse((self.root / "output").exists())
                 self.files["expansion.json"] = json.dumps({"synthetic": "expansion.json"}).encode()
 
+    def test_independent_inventory_pin_cannot_be_overridden_by_signature(self):
+        self.sign(json.dumps(self.manifest).encode())
+        with self.assertRaisesRegex(ValueError, "independent approval"):
+            transport.stage_release(lambda name, limit: self.files[name], self.public_key,
+                                    self.root, REVISION, None, approved_inventory="d" * 64)
+
     def test_stager_still_owns_content_policy(self):
         root = Path(__file__).resolve().parents[3]
         revision = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()

@@ -183,7 +183,7 @@ def unit5(site, data, commit):
 
 
 LAB_EXPANSION_ADD = {"numerical-laboratory/vectors.js"}
-LAB_EXPANSION_REPLACE = {"portal/unit-02.html"}
+LAB_EXPANSION_REPLACE = {"portal/unit-02.html", "portal/unit-02-numericals.html"}
 
 
 def laboratory(source, site, data_file, commit, digest, expansion_file=None, expansion_digest=None):
