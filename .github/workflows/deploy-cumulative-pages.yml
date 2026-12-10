@@ -1,4 +1,4 @@
-# Inert candidate. Keep outside .github/workflows until separately authorized.
+# Disabled until the owner approves the exact independently restored inventory and enables cumulative Pages.
 name: Publish approved cumulative Numerical Laboratory
 on:
   workflow_dispatch:
@@ -19,11 +19,12 @@ env:
   RELEASE_SOURCE: ${{ inputs.expected_sha }}
   CONTENT_COMMIT: ${{ inputs.private_content_commit }}
   APPROVED_INVENTORY: ${{ vars.PAGES_CUMULATIVE_INVENTORY_SHA256 }}
+  RESTORED_INVENTORY: ${{ vars.PAGES_CUMULATIVE_RECOVERY_INVENTORY_SHA256 }}
   RELEASE_DIR: docs/numerical-laboratory/pages-deployment
 
 jobs:
   preflight:
-    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main' && vars.PAGES_CUMULATIVE_ENABLED == 'true'
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main' && vars.PAGES_CUMULATIVE_ENABLED == 'true' && vars.PAGES_CUMULATIVE_RECOVERY_INVENTORY_SHA256 != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -40,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -B "$RELEASE_DIR/cumulative_runner.py" preflight --source "$RELEASE_SOURCE" \
-            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" \
+            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --recovered-inventory "$RESTORED_INVENTORY" \
             --policy "$RELEASE_DIR/cumulative-policy.json" --public-key "$RELEASE_DIR/cumulative-trusted.pem" \
             --repository "$GITHUB_WORKSPACE" --bundle "$RUNNER_TEMP/cumulative-bundle"
 
@@ -68,7 +69,7 @@ jobs:
         run: |
           umask 077
           python3 -B "$RELEASE_DIR/cumulative_runner.py" stage --source "$RELEASE_SOURCE" \
-            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" \
+            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --recovered-inventory "$RESTORED_INVENTORY" \
             --policy "$RELEASE_DIR/cumulative-policy.json" --public-key "$RELEASE_DIR/cumulative-trusted.pem" \
             --repository "$GITHUB_WORKSPACE" --bundle "$RUNNER_TEMP/cumulative-bundle"
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
@@ -108,7 +109,7 @@ jobs:
           STAGE_PROOF: ${{ needs.stage.outputs.proof }}
         run: |
           python3 -B "$RELEASE_DIR/cumulative_runner.py" recheck --source "$RELEASE_SOURCE" \
-            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --stage-proof-pin "$STAGE_PROOF" \
+            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --recovered-inventory "$RESTORED_INVENTORY" --stage-proof-pin "$STAGE_PROOF" \
             --policy "$RELEASE_DIR/cumulative-policy.json" --public-key "$RELEASE_DIR/cumulative-trusted.pem" \
             --repository "$GITHUB_WORKSPACE" --bundle "$RUNNER_TEMP/cumulative-bundle"
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
@@ -123,7 +124,7 @@ jobs:
           STAGE_PROOF: ${{ needs.stage.outputs.proof }}
         run: |
           python3 -B "$RELEASE_DIR/cumulative_runner.py" recheck --source "$RELEASE_SOURCE" \
-            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --stage-proof-pin "$STAGE_PROOF" \
+            --content-commit "$CONTENT_COMMIT" --inventory-pin "$APPROVED_INVENTORY" --recovered-inventory "$RESTORED_INVENTORY" --stage-proof-pin "$STAGE_PROOF" \
             --policy "$RELEASE_DIR/cumulative-policy.json" --public-key "$RELEASE_DIR/cumulative-trusted.pem" \
             --repository "$GITHUB_WORKSPACE" --bundle "$RUNNER_TEMP/cumulative-bundle"
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

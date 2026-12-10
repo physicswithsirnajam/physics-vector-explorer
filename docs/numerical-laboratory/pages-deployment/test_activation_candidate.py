@@ -10,11 +10,14 @@ from prepare_projection import canonical, project
 
 
 class ActivationTest(unittest.TestCase):
-    def test_template_is_inert_and_has_both_gates(self):
-        path = Path(__file__).with_name("cumulative-pages.workflow.yml")
-        self.assertNotIn(".github", path.resolve().parts)
+    def test_workflow_is_manual_disabled_by_default_and_has_both_gates(self):
+        path = Path(__file__).resolve().parents[3] / ".github/workflows/deploy-cumulative-pages.yml"
         workflow = path.read_text()
         self.assertIn("vars.PAGES_CUMULATIVE_ENABLED == 'true'", workflow)
+        self.assertIn("vars.PAGES_CUMULATIVE_RECOVERY_INVENTORY_SHA256 != ''", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("\n  push:", workflow)
+        self.assertEqual(workflow.count('--recovered-inventory "$RESTORED_INVENTORY"'), 4)
         self.assertIn("  group: pages", workflow)
         preflight, stage = workflow.split("  stage:\n")
         stage, deploy = stage.split("  deploy:\n")
@@ -31,7 +34,7 @@ class ActivationTest(unittest.TestCase):
         self.assertNotIn("--backup", workflow)
 
     def test_stale_main_and_wrong_dispatch_fail(self):
-        args = Namespace(source="a" * 40)
+        args = Namespace(source="a" * 40, inventory_pin="c" * 64, recovered_inventory="c" * 64)
         with patch.dict(runner.os.environ, {"GITHUB_SHA": args.source,
                         "GITHUB_REPOSITORY": "physicswithsirnajam/physics-vector-explorer",
                         "GITHUB_REF": "refs/heads/main"}), patch.object(runner, "check_settings"), patch.object(
@@ -42,6 +45,17 @@ class ActivationTest(unittest.TestCase):
         with patch.dict(runner.os.environ, {"GITHUB_REF": "refs/pull/1/merge"}), patch.object(runner, "request") as api:
             with self.assertRaises(ValueError):
                 runner.public_controls(args, "synthetic")
+            api.assert_not_called()
+
+    def test_missing_or_stale_recovery_record_stops_before_provider_queries(self):
+        args = Namespace(source="a" * 40, inventory_pin="c" * 64, recovered_inventory="")
+        with patch.dict(runner.os.environ, {"GITHUB_SHA": args.source,
+                        "GITHUB_REPOSITORY": "physicswithsirnajam/physics-vector-explorer",
+                        "GITHUB_REF": "refs/heads/main"}), patch.object(runner, "request") as api:
+            for recovery in ("", "d" * 64):
+                args.recovered_inventory = recovery
+                with self.assertRaisesRegex(ValueError, "independently restored"):
+                    runner.public_controls(args, "synthetic")
             api.assert_not_called()
 
     def test_scoped_token_and_cleanup_on_failure(self):
