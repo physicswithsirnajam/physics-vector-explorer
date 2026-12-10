@@ -37,6 +37,12 @@ The code-only cumulative proposal stages and rechecks exact artifact proofs and 
 
 [#562](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/562) merged at `5a7a115e5c941af56cdec3de3ec0d515d2324592`. The merged tree equals the reviewed PR tree and all sixteen returned checks passed. Unit 2 remains held against its eleven exact decisions. The next code-only candidate prepares gated workflow wiring, approved projection selection, offline Ed25519 signing and independent encrypted recovery instructions. Its workflow is outside the active GitHub workflow directory. No credential, activation, publication, scoring or protected data change is authorized. Grade XI MCQ Phase A remains primary with Unit 7 next. [Activation preparation](../../docs/numerical-laboratory/pages-deployment/CUMULATIVE_RELEASE_PREPARATION.md)
 
+## 10 December 2026 — Accelerated Laboratory release and Unit 3 intake
+
+[#563](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/563) merged at `89a934214841fd5faae4caceb5a84217b1073a62`. Its tree matched the reviewed head and all five returned checks passed. The owner declared publication-rights clearance for the eleven exact reviewed Unit 2 activities. The exact rights record is retained privately. Independent qualified academic decisions, recovery and production gates remain open. The currently live site still has the published Unit 1 scope.
+
+Unit 3 notes and assessments were recovered from an authorized source. Four notes-derived activities reuse the existing motion/collision engines in the private cumulative Laboratory. Direct printed NBF comparison, individual academic decisions and rights remain open. Units 4–10 are inventoried in batches and retain their holds. Grade XI MCQ Phase A remains primary, with Unit 7 next. [Laboratory readiness](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
+
 ## Student runtime — source-verified baseline
 - Grade XI [manifest](../../question-bank/manifest.json) recorded **2,388 current live browser self-practice MCQs across Units 1–9** at V390. Older historical count snapshots may differ.
 - Unit 9 Waves offers **24 original provisional, ungraded** live questions: 16 standalone plus two complete four-question linked situations. The guarded source is [V387 bank](../../question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json); public loader is `shared/practice-bank-unit9-v387-starter24.js`.

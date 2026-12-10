@@ -46,14 +46,14 @@ function readApprovedProjection(bytes, revision, digest) {
   return validateRecords(file.records, {...units[1],models:modelById,slo:/^P-11-A-0[1-7]$/});
 }
 
-function validateRecords(records, unit, review = false) {
+function validateRecords(records, unit, review = false, sourceType = 'original_nbf_textbook') {
   const ids = new Set();
   return records.map(record => {
     const s = record?.source;
     const kind = {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
     if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !Object.hasOwn(unit.models, s.id) || record.model !== unit.models[s.id] || ids.has(s.id) ||
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
-        record.unit !== unit.label || record.kind !== kind || s.type !== 'original_nbf_textbook' ||
+        record.unit !== unit.label || record.kind !== kind || s.type !== sourceType ||
         (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
         s.status !== (review ? 'teacher_review_required' : 'approved_for_publication') || s.teacherReviewRequired !== review ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
@@ -115,16 +115,20 @@ function readPrivateReview(bytes, digest) {
     throw Error('The private review digest does not match.');
   }
   const file = JSON.parse(bytes);
+  const unit = file?.schema === 'psn-unit2-review-v1' ? units[2] :
+    file?.schema === 'psn-unit3-notes-review-v1' ? units[3] : null;
   if (!fields(file, ['schema','sourceSha256','ownerReview','publicationRights','records']) ||
-      file.schema !== 'psn-unit2-review-v1' || !digestPattern.test(file.sourceSha256) ||
+      !unit || !digestPattern.test(file.sourceSha256) ||
       file.ownerReview !== 'pending' || file.publicationRights !== 'pending' ||
       !Array.isArray(file.records) || !file.records.length || file.records.length > 30 ||
-      !file.records.every(record => /^PHYS11-U02-(EX|AS|NP)[0-9]{2}$/.test(record?.source?.id))) {
-    throw Error('Expected an explicitly held Unit 2 review manifest.');
+      !file.records.every(record => /^PHYS11-U0[23]-(EX|AS|NP)[0-9]{2}$/.test(record?.source?.id) &&
+        record.source.id.startsWith('PHYS11-U0' + unit.number + '-'))) {
+    throw Error('Expected an explicitly held review manifest.');
   }
-  const reviewed = validateRecords(file.records, {...units[2],
-    models:Object.fromEntries(file.records.map(record => [record.source.id,record.model]))}, true);
-  return {unit:units[2],records:reviewed};
+  const reviewed = validateRecords(file.records, {...unit,
+    models:Object.fromEntries(file.records.map(record => [record.source.id,record.model]))}, true,
+    unit.number === 3 ? 'private_teacher_notes' : 'original_nbf_textbook');
+  return {unit,records:reviewed};
 }
 
 function assembleOverlay(records, read, expansion = [], {privateReview = false, reviewBase} = {}) {
@@ -139,8 +143,17 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
   const validation = Vm.createContext({PSNApprovedActivities: cumulative, PSNStudentRelease: true,
     PSNAcademicOnly: true, PSNLabReviewUnits:reviewUnits});
   const root = 'local-dev/math-foundation/';
+  const hasMotion = expansion.some(({unit}) => unit.number === 3);
+  if (hasMotion && !privateReview) throw Error('Motion activities are held for private review.');
+  const motionEngines = ['unit-03-motion-engine.js','unit-03-collision-engine.js'];
+  if (hasMotion) {
+    Vm.runInContext('globalThis.window = globalThis;',validation,{timeout:1000});
+    for (const engine of motionEngines) {
+      Vm.runInContext(read('portal/' + engine),validation,{filename:engine,timeout:1000});
+    }
+  }
   const validationFiles = ['models.js', 'uncertainty.js', 'unit1-methods.js',
-    ...(expansion.length ? ['vectors.js'] : []), 'interface/catalogue.js'];
+    ...(expansion.length ? ['vectors.js'] : []), ...(hasMotion ? ['motion-review.js'] : []), 'interface/catalogue.js'];
   for (const filename of validationFiles) {
     Vm.runInContext(read(root + filename), validation, {filename, timeout: 1000});
   }
@@ -167,13 +180,19 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
     '<a id="open-full-lab" href="./" target="_blank" rel="noopener">Open full laboratory (new tab)</a></div>');
   if (privateReview) {
     index = replaceOnce(index, '<body class="psn-student-lab">', '<body class="psn-student-lab">' +
-      '<p class="frame">Private Unit 2 review · Academic and publication approval pending.</p>');
+      '<p class="frame">Private ' + reviewUnits.join(' and ') + ' review · Academic and publication approval pending.</p>');
     index = replaceOnce(index, '<head>', '<head><meta name="robots" content="noindex,nofollow">');
   }
   if (expansion.length) {
     index = replaceOnce(index, '  <script src="catalogue.js" defer></script>',
       '  <script src="../vectors.js" defer></script>\n  <script src="catalogue.js" defer></script>');
     files.set('numerical-laboratory/vectors.js', read(base + 'vectors.js'));
+    if (hasMotion) {
+      const scripts = motionEngines.map(engine => '  <script src="../../portal/' + engine + '" defer></script>').join('\n');
+      index = replaceOnce(index, '  <script src="catalogue.js" defer></script>', scripts +
+        '\n  <script src="../motion-review.js" defer></script>\n  <script src="catalogue.js" defer></script>');
+      files.set('numerical-laboratory/motion-review.js', read(base + 'motion-review.js'));
+    }
     if (!privateReview || reviewBase) addUnitDiscovery(files, reviewBase || read, expansion, privateReview);
   }
   files.set(releasePath + 'index.html', index);
@@ -212,8 +231,15 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
       insert('exam-quick-access.html',
         '<li><a href="./unit-02.html">Unit 2 Learning Desk <span aria-hidden="true">↗</span></a></li>',
         '<li>' + link + '</li>');
+    }
+    if (unit.number === 3) {
+      insert('exam-quick-access.html',
+        '<li><a href="./unit-03-numericals.html">Textbook Numericals 3.1–3.8 (worked) <span aria-hidden="true">↗</span></a></li>',
+        '<li>' + link + '</li>');
+    }
+    if (unit.number === 2 || unit.number === 3) {
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
-      insert('unit-02-numericals.html', '</h1>', '<p>' + link + ' · Learn and Explore</p>');
+      insert(unit.desk.replace('.html','-numericals.html'), '</h1>', '<p>' + link + ' · Learn and Explore</p>');
       insert('index.html', '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>',
         '<p class="hub-explanation" data-workspace-panel="overview">' + link + '</p>');
     }

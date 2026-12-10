@@ -64,6 +64,7 @@ const LabCatalogue = (() => {
   }
 
   function extension(model) {
+    if (typeof LabMotionReview !== 'undefined' && Object.hasOwn(LabMotionReview.models, model)) return LabMotionReview.models[model];
     if (typeof LabVectorPilot !== 'undefined' && Object.hasOwn(LabVectorPilot.models, model)) return LabVectorPilot.models[model];
   }
 
@@ -89,8 +90,10 @@ const LabCatalogue = (() => {
     const ids = new Set(), sources = new Set();
     const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     for (const item of records) {
-      const academic = item.source.type === 'original_nbf_textbook';
       const review = globalThis.PSNLabReviewUnits?.includes(item.unit);
+      const notesDerived = item.source.type === 'private_teacher_notes';
+      const academic = item.source.type === 'original_nbf_textbook' || notesDerived;
+      if (notesDerived && !review) throw new TypeError('Notes-derived activities require private review.');
       const statusOK = globalThis.PSNStudentRelease && !review ? item.source.teacherReviewRequired === false &&
         item.source.status === 'approved_for_publication' : item.source.teacherReviewRequired === true &&
         item.source.status === 'teacher_review_required';

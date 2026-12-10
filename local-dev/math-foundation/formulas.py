@@ -124,3 +124,14 @@ LIVE += [
     ("vectorAreaLaw", "Parallelogram area", r"S=\lVert\vec{A}\times\vec{B}\rVert",
      "The area is the magnitude of the cross product of the adjacent side vectors."),
 ]
+
+LIVE += [
+    ("unit3MotionLaw", "Constant acceleration", r"v=u+at,\quad s=ut+\frac{1}{2}at^2",
+     "Final velocity equals initial velocity plus acceleration times time. Displacement equals initial velocity times time plus half acceleration times time squared."),
+    ("unit3ProjectileLaw", "Equal-level projectile travel",
+     r"T=\frac{2u_y}{g},\quad H=\frac{u_y^2}{2g},\quad R=u_xT",
+     "Flight time is twice the initial vertical component divided by gravity. Maximum height is the squared vertical component divided by twice gravity. Range is the horizontal component times flight time."),
+    ("unit3CollisionLaw", "Elastic collision momentum",
+     r"m_1u_1+m_2u_2=m_1v_1+m_2v_2",
+     "Total signed momentum before and after the collision is equal. An elastic collision also conserves kinetic energy."),
+]
