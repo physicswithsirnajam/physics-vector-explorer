@@ -1,6 +1,6 @@
 # Cumulative release preparation
 
-This is a code-only proposal. The live workflow still offers its existing portal and Unit 1 scopes. This tool has no publication operation and the production Unit 2 allowlist remains empty.
+This is a code-only proposal. The live workflow still offers its existing portal and Unit 1 scopes. This tool has no publication operation and the production candidate admits only the eleven exact approved Unit 2 activity IDs.
 
 ## Operator sequence
 
@@ -35,7 +35,7 @@ Before a later authorized deploy workflow change, simulate stale protected refs,
 
 ## Inert workflow candidate and exact projection
 
-The [candidate workflow](cumulative-pages.workflow.yml) lives in this documentation directory and cannot be dispatched. It preserves the legacy workflow and shares its Pages concurrency group. A separate authorized review must install it, explicitly enable its protected variable and provide reviewed policy, public verification key and inventory pin. Until then no trigger, trust file or staging credential is installed. Keep the Ed25519 private signing key offline. The existing App credential would require separate owner authorization for a protected staging-only binding.
+The [production activation PR candidate](../../../.github/workflows/deploy-cumulative-pages.yml) prepares the manual cumulative hook. It is disabled by default and shares the legacy Pages concurrency group, without replacing the legacy workflow. Do not merge it as an activation or set enablement or recovery variables before the exact academic and rights decisions, independent recovery and owner authorization. The recovery inventory pin must independently match the approved inventory, both before any scoped token is minted and again at the final verification. The reviewed policy and public key, exact inventory and protected App binding are separate owner-controlled settings. Keep the Ed25519 private signing key offline.
 
 Use `prepare_projection.py --help` in a clean checkout of the exact eventual release source. Supply the unchanged manifest and its verified fingerprint, the final private decision file and its independent hash, and the exact hashes and paths of the retained Unit 1 and Unit 5 envelopes. Each decision row requires the exact source ID and record hash, separate academic and rights status, named appropriate authority, decision date and evidence. The tool requires all eleven decisions to be represented, selects only items with both approvals and verifies that the selection exactly matches the separately reviewed production allowlist. With today's empty allowlist it refuses output. The projection retains content and alters only release status fields and revision bindings. Run the existing stager before signing and approve the inventory independently. Authority and proof references remain private and never enter the student envelope.
 
@@ -43,4 +43,4 @@ Use `Sign-CumulativeRelease.ps1` with the reviewed manifest and protected public
 
 For no-cost independent recovery, use an existing owner-controlled phone or spare drive with an offline copy of the **already encrypted** archive. Disable any sync for that copy, keep the passphrase separate, compare the encrypted hash after copying and restore from that independent copy. Validate the restored ZIP against the approved hash. A separately authorized private storage location already available to the owner is another option. The local Windows restore passed earlier. The independent copy and restore remain open.
 
-The PR checks exercise the template's inactive location and independent job gates, simulated scoped App issuance/revocation, stale revision and staged-proof rejection, exact fingerprint selection and refusal of held input. Production environment and provider behavior are unchanged. The previously closed live provider and local restore rehearsals do not need repeating.
+The PR checks exercise the workflow's manual trigger, default-disabled controls and independent job gates, simulated scoped App issuance/revocation, stale revision and staged-proof rejection, exact fingerprint selection and refusal of held input. Production environment and provider behavior are unchanged. The previously closed live provider and local restore rehearsals do not need repeating.

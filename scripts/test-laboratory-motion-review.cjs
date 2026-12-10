@@ -33,7 +33,6 @@ near(c.kineticBefore,c.kineticAfter);
 assert.throws(()=>evaluate('motion-collision',{m1:5,m2:10,u1:5,u2:5}), /approach and collide/);
 const units = require('../local-dev/math-foundation/interface/units.cjs');
 const {assembleOverlay} = require('../local-dev/math-foundation/interface/release-overlay.cjs');
-assert.deepEqual(units[2].models,{});
 assert.deepEqual(units[3].models,{});
 assert.throws(()=>assembleOverlay([],read,[{unit:units[3],records:[]}]),/held for private review/);
 console.log('PASS Unit 3 shared-adapter oracles, signed reversal, complementary range, momentum/energy, invalid domains and private-only boundary.');

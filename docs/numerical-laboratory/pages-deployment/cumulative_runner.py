@@ -46,6 +46,8 @@ def public_controls(args, token):
         raise ValueError("A workflow token is required")
     check_dispatch(args.source, os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_REPOSITORY"),
                    os.environ.get("GITHUB_REF"))
+    if not release.exact(args.inventory_pin, 64) or args.recovered_inventory != args.inventory_pin:
+        raise ValueError("The exact independently restored cumulative inventory must be recorded")
     check_settings(lambda path: read_json(path, token))
     ref = request(API + "/git/ref/heads/main", token)
     if ref.get("ref") != "refs/heads/main" or ref.get("object", {}).get("type") != "commit":
@@ -96,7 +98,7 @@ def with_installation(jwt, run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("preflight", "stage", "recheck"))
-    for name in ("source", "content-commit", "inventory-pin"):
+    for name in ("source", "content-commit", "inventory-pin", "recovered-inventory"):
         parser.add_argument("--" + name, required=True)
     for name in ("policy", "public-key", "bundle", "repository"):
         parser.add_argument("--" + name, required=True, type=Path)
