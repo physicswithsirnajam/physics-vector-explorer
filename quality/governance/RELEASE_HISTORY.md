@@ -154,3 +154,7 @@ V443 / [#542](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## 10 December 2026 — Cumulative preparation merge
 
 [#562](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/562) merged at `5a7a115e5c941af56cdec3de3ec0d515d2324592`. Tree matched exact reviewed head and all sixteen returned checks passed. No activation, Unit 2 decision or publication occurred. Independent encrypted recovery remains required.
+
+## 10 December 2026 — Unit 2 eligibility and production signing trust preparation
+
+[#564](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/564) merged at `b7064c716962de561def459f58c6d54e87960491` with the exact reviewed tree and five passing post-merge workflows. The project owner, acting as a Physics teacher, approved the eleven exact Unit 2 Vectors activities for public, ungraded Learn and Explore. The owner cleared publication rights separately. The staged 412-file archive retained 15 Unit 1 activities and 32 approved Unit 5 feedback records. The owner generated the encrypted Ed25519 signing identity locally; the code-only trust proposal registers only the public PEM and the authorized content repository, with the rehearsal commit barred. The live release remains Unit 1. Final revision binding, the owner's release signature, independent encrypted recovery and explicit production authorization through both reviewer gates remain outstanding.
