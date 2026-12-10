@@ -1,6 +1,6 @@
 # Cumulative release preparation
 
-This is a code-only proposal. The live workflow still offers its existing portal and Unit 1 scopes. This tool has no publication operation and the production Unit 2 allowlist remains empty.
+This is a code-only proposal. The live workflow still offers its existing portal and Unit 1 scopes. This tool has no publication operation and the production candidate admits only the eleven exact approved Unit 2 activity IDs.
 
 ## Operator sequence
 

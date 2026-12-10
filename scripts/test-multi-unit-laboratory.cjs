@@ -48,7 +48,7 @@ const pinned = value => {
 };
 const inspect = bundle => readApprovedExpansion(...pinned(bundle), basePin, fixtureContracts);
 
-assert.throws(() => readApprovedExpansion(...pinned(expansion),basePin),/exact approved unit set/);
+assert.throws(() => readApprovedExpansion(...pinned(expansion),basePin),/exact approved record set/);
 assert.throws(() => readApprovedExpansion(pinned(expansion)[0],exact,basePin,basePin,fixtureContracts),/digest/);
 assert.throws(() => readApprovedExpansion(...pinned(expansion),sha('other'),fixtureContracts),/bound/);
 const threeUnits = {...fixtureContracts, 3:{number:3,models:{'PHYS11-U03-EX01':'gravitational'}}};
