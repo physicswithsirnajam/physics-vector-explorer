@@ -33,6 +33,10 @@ The owner-local scoped authenticated provider rehearsal verified all five exact 
 
 The code-only cumulative proposal stages and rechecks exact artifact proofs and adds Unit 2 discovery in the cumulative and private-review scopes. Unit 2's eleven reviewed activities remain held for item-level academic and separate rights decisions. The production allowlist stays empty and both reviewer gates and current recovery remain in force. No production activation or publication is authorized. [Cumulative preparation](../../docs/numerical-laboratory/pages-deployment/CUMULATIVE_RELEASE_PREPARATION.md)
 
+## 10 December 2026 — Verified cumulative preparation merge
+
+[#562](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/562) merged at `5a7a115e5c941af56cdec3de3ec0d515d2324592`. The merged tree equals the reviewed PR tree and all sixteen returned checks passed. Unit 2 remains held against its eleven exact decisions. The next code-only candidate prepares gated workflow wiring, approved projection selection, offline Ed25519 signing and independent encrypted recovery instructions. Its workflow is outside the active GitHub workflow directory. No credential, activation, publication, scoring or protected data change is authorized. Grade XI MCQ Phase A remains primary with Unit 7 next. [Activation preparation](../../docs/numerical-laboratory/pages-deployment/CUMULATIVE_RELEASE_PREPARATION.md)
+
 ## Student runtime — source-verified baseline
 - Grade XI [manifest](../../question-bank/manifest.json) recorded **2,388 current live browser self-practice MCQs across Units 1–9** at V390. Older historical count snapshots may differ.
 - Unit 9 Waves offers **24 original provisional, ungraded** live questions: 16 standalone plus two complete four-question linked situations. The guarded source is [V387 bank](../../question-bank/grade-11/unit-09-v387-24-original-provisional-ungraded.json); public loader is `shared/practice-bank-unit9-v387-starter24.js`.
