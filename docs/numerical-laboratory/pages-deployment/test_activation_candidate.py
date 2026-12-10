@@ -2,14 +2,42 @@
 from argparse import Namespace
 import hashlib
 from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
 import cumulative_runner as runner
+from content_repository import validate_policy, verified_manifest
 from prepare_projection import canonical, project
 
 
 class ActivationTest(unittest.TestCase):
+    def test_production_policy_and_exact_public_key(self):
+        directory = Path(__file__).resolve().parent
+        policy = directory / "cumulative-policy.json"
+        key = directory / "cumulative-trusted.pem"
+        fixture_commit = "71ee95df54dfb4418a39026df4fe18943e12dea7"
+        identity = (runner.CONTENT_REPOSITORY, runner.REPOSITORY_ID)
+        commit = "1" * 40
+        self.assertIsInstance(validate_policy(policy, *identity, commit, key), set)
+        with self.assertRaisesRegex(ValueError, "commit is revoked"):
+            validate_policy(policy, *identity, fixture_commit, key)
+        with self.assertRaisesRegex(ValueError, "transport policy"):
+            validate_policy(policy, identity[0], identity[1] + 1, commit, key)
+        public_der = subprocess.check_output(
+            ["openssl", "pkey", "-pubin", "-in", str(key), "-outform", "DER"])
+        self.assertEqual(len(public_der), 44)
+        self.assertTrue(public_der.startswith(bytes.fromhex("302a300506032b6570032100")))
+        with TemporaryDirectory() as work:
+            altered_key = Path(work) / "different.pem"
+            altered_key.write_bytes(key.read_bytes() + b"\n")
+            with self.assertRaises(ValueError):
+                validate_policy(policy, *identity, commit, altered_key)
+            files = {"release.json": b"{}", "release.sig": bytes(64)}
+            with self.assertRaisesRegex(ValueError, "signature did not verify"):
+                verified_manifest(lambda name, limit: files[name], Path(work), key, commit)
+
     def test_workflow_is_manual_disabled_by_default_and_has_both_gates(self):
         path = Path(__file__).resolve().parents[3] / ".github/workflows/deploy-cumulative-pages.yml"
         workflow = path.read_text()
