@@ -27,3 +27,7 @@ After review, the owner updates `UNIT5_STUDENT_FEEDBACK`, `UNIT1_STUDENT_PROJECT
 3. If an authorized rollback is needed, stage and review the previous public scope using the matching revision-bound inputs and its independently approved inventory. Use both reviewer gates and verify external continuity afterward. A recovery revision change requires fresh binding and digests. Keep unsafe legacy source publishing out of the recovery path. If GitHub reports a repeated publication failure without a useful reason, preserve run and artifact IDs and escalate with backend evidence instead of repeatedly dispatching.
 
 Unit 1's publication does not close Grade XI MCQ Phase A. Consult the register for the active academic milestone and obtain explicit scope before advancing the Laboratory to another unit.
+
+## Cloud-first operation
+
+Use the [cloud-first release procedure](CLOUD_FIRST_RELEASE.md) for automated verification and independently encrypted recovery. Keep the source revision frozen through signing and publication. Apply later procedure edits after the frozen release, or rebind and reverify the exact revision if a change is required for release.
