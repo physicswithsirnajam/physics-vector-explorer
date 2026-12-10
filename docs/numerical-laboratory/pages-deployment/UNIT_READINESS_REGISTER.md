@@ -4,7 +4,7 @@ Baseline resource audit at `5e490175`, with release readiness refreshed after PR
 
 | Unit | Existing evidence and source confidence | Model reuse and gaps | QC and approval |
 | --- | --- | --- | --- |
-| 2 Vectors | Exact NBF printed pages 22–31 checked privately, five textbook-labelled teacher adaptations, 25 additional SLO practice solutions, formula sheet and vector activities | Private review covers the three worked examples, three assignments and five exercise numericals using the shared vector models. | Framework and scientific QC complete. Shared discovery and gated staging merged in #562. Exact academic, rights, independent recovery and activation decisions remain open. Production allowlist remains empty. |
+| 2 Vectors | Exact NBF printed pages 22–31 checked privately, five textbook-labelled teacher adaptations, 25 additional SLO practice solutions, formula sheet and vector activities | Private review covers the three worked examples, three assignments and five exercise numericals using the shared vector models. | Framework and scientific QC complete. Shared discovery and gated staging merged in #562. Owner-declared rights clearance covers the eleven exact reviewed activities. Qualified academic signoff, independent recovery and activation remain open. Production allowlist remains empty. |
 | 3 Translatory Motion | Eleven finder entries mixing example and exercise labels, a public desk and motion models | Reuse the existing motion and collision engines. Verified their equations, signed displacement/distance, level-flight complementarity and collision conservation. Preserve domain assumptions on the existing components. | Repository examples 3.1, 3.2 and 3.5 and the existing elastic-collision example pass the model oracles. Exact printed source and per-item decision reconciliation remain pending. |
 | 4 Rotational and Circular Motion | Two indexed worked positions, topic studies and five enhanced labs | Reuse graph and vector primitives. Add angular dynamics and inertia models as source scope requires. | Independent curriculum and source-page confirmation pending. |
 | 5 Work and Energy | Worked study resources and existing Work and Energy lab. Student feedback already approved separately. | Reuse energy model where applicable. Check force work, efficiency and conservation assumptions. | Exact numerical sources and per-item rights open. Teacher-only pack remains excluded. |
@@ -36,3 +36,26 @@ The supplied cover, publication information and ten printed Unit 2 pages were ve
 ### Unit 3 technical intake
 
 The existing motion and collision engines already provide bounded pure calculation entry points. Adapt these through the shared numerical model interface only once each exact source position and its requirements are reconciled. Keep the current constant-acceleration, equal-launch/landing-height and one-dimensional collision assumptions visible. Drag material stays qualitative until its scope and model are reviewed. Existing textbook labels and finder entries are useful pointers for reconciliation. The tests do not independently establish original print placement, per-item exact wording, teacher approval or publication rights. No Unit 3 projection or publication allowlist is proposed. [Motion engine](../../../portal/unit-03-motion-engine.js) · [Collision engine](../../../portal/unit-03-collision-engine.js)
+
+
+## Accelerated intake · 10 December 2026
+
+Unit 3 teacher notes and assessments were recovered from the authorized Drive. They identify seven numbered examples, four assignment numbers with five prompts, and eight end exercises. The repository finder covers eleven positions: examples 3.1, 3.2 and 3.5, plus numericals 3.1–3.8. The notes, finder and original printed edition are separate evidence. No original NBF Unit 3 pages were available for direct print comparison in this intake. The notes are private and the production Unit 3 allowlist is empty.
+
+Private integrations cover notes examples 3.1, 3.2, 3.5 and 3.7 through shared constant-acceleration, equal-level projectile and elastic-collision adapters. The model for the oblique projectile uses full trigonometric precision. Its displayed range can differ slightly from the notes' early rounded sine. Unit 3 Learn and Explore marks these as notes-derived and held. The preview reuses the existing catalogue, protected navigation, MathML, text fallback, accessible tables, SVG plot, presentation and print.
+
+| Unit 3 remaining source group | Reuse and unresolved checks |
+| --- | --- |
+| Examples 3.3, 3.4 and 3.6 | Verify the printed jump, unequal-height horizontal launch and recoil values. Use vertical kinematics, a height-aware projectile adapter only if needed, and momentum conservation. |
+| Assignments 3.1 (Q1 and Q2), 3.2, 3.3 and 3.4 | Notes locate all five prompts. Reconcile signs, vertical/drop conditions, launch and landing levels, and recoil reference frame against the print source. |
+| Numericals 3.1–3.8 | Notes and repository both enumerate all eight. Resolve the stopping-distance and runway cases, nonzero projectile angle, unequal-height launch, sticky and elastic collision variants, and the barrel problem's model and rounding. Avoid a single forced SLO for mixed mechanics. |
+
+### Subsequent intake batches
+
+Counts below are repository references, not independently reconciled textbook item counts. Notes from Grade XI Units 4 and 5 were located in the authorized Drive. Generic lower-grade or unclassified matches were excluded. No new rights or academic approvals are implied.
+
+| Batch | Verified inventory available now | Model intake |
+| --- | --- | --- |
+| Units 4–5 | Unit 4 has two indexed worked positions and four mapped simulations. Unit 5 has one mapped simulation, a worked-study collection and unchanged approved feedback. The recovered notes enumerate four examples, four assignments and nine exercises for Unit 4, and two examples, two assignments and seven exercises for Unit 5. | Check those notes positions against the printed edition. Keep the Unit 5 cooling-energy and average-power distinction under explicit scientific review. Reuse curve and vector infrastructure for circular quantities and test energy sign conventions using the existing work/energy model. Check exact printed positions before new unit projections. |
+| Units 6–8 | Existing catalogues map five, two and four simulations respectively, with seven Unit 6 worked-topic references and Unit 7/8 desks. | Prioritize exact source identification for fluid, stress–strain and thermodynamic models. Check regime, units and sign conventions. Keep Unit 7 teacher worklist excluded and primary Phase A eligibility unchanged. |
+| Units 9–10 | Seven mapped wave simulations, two electrostatics simulations and existing study material. | Keep guidebook Wave references separate. Reuse graphing and vectors for phase and electrostatics only after verifying source placement. Unit 10 desk and coverage remain open. |

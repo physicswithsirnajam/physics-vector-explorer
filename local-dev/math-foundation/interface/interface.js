@@ -259,7 +259,7 @@ function selectActivity(item, focus = false) {
   byId('hint').disabled = false;
   byId('mistake').open = false;
   byId('data').open = Boolean(method?.dimensional);
-  const academic = item.source.type === 'original_nbf_textbook';
+  const academic = ['original_nbf_textbook','private_teacher_notes'].includes(item.source.type);
   const original = calculate(draft, draft);
   const extension = LabCatalogue.extension(item.model);
   document.body.dataset.academic = String(academic);
@@ -273,7 +273,7 @@ function selectActivity(item, focus = false) {
   setText({
     context: 'Grade ' + item.grade + ' · ' + item.subject + ' · ' + item.unit + ' · ' + LabCatalogue.kinds[item.kind],
     'activity-title': item.title,
-    'assessment-line': academic ? item.source.wording + ' · Printed pp. ' + item.source.printedPages +
+    'assessment-line': academic ? item.source.wording + (item.source.type === 'private_teacher_notes' ? ' · Notes source: ' : ' · Printed pp. ') + item.source.printedPages +
       ' · ' + item.source.assessment + ' · Framework: ' +
       item.source.slo.map(code => item.source.slo.length > 1 ? code + ' ' + item.source.frameworkCognitiveLevels[code] : item.source.frameworkCognitiveLevels[code]).join(', ') + ' · Task: ' + item.source.cognitiveDemand : '',
     'original-question': item.question,
