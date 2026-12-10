@@ -150,3 +150,7 @@ V443 / [#542](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## 9 December 2026 — Laboratory transport closeout
 
 [#561](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/561) merged at `cafe5c2219cced8239e8968ba7f0417d24f5c6cb`. Scoped authenticated transport, binary transfer, anonymous HTTP 404, revocation and exact local encrypted restoration passed. Independent disaster recovery remains deferred and required. The cumulative release preparation is code-only; Unit 2 remains held and no deployment occurred.
+
+## 10 December 2026 — Cumulative preparation merge
+
+[#562](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/562) merged at `5a7a115e5c941af56cdec3de3ec0d515d2324592`. Tree matched exact reviewed head and all sixteen returned checks passed. No activation, Unit 2 decision or publication occurred. Independent encrypted recovery remains required.
