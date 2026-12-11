@@ -61,3 +61,9 @@ Counts below are repository references, not independently reconciled textbook it
 | Units 9–10 | Seven mapped wave simulations, two electrostatics simulations and existing study material. | Keep guidebook Wave references separate. Reuse graphing and vectors for phase and electrostatics only after verifying source placement. Unit 10 desk and coverage remain open. |
 
 [Unit 2 cumulative external verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/48600086684)
+
+### Recovered Unit 3 print comparison and later-unit private integration · 11 December 2026 PKT
+
+The owner supplied a 21-page NBF Unit 3 chapter extract with visible printed pages 32–52 and the recovered historical source controls. The chapter was compared with 20 identified prompt positions under 19 stable source IDs. The 16 held Unit 3 preview activities now account for 17 prompts, including both Assignment 3.1 prompts under its existing ID. Three historical solved positions remain study-only in this scope. Exact-version artifacts and source checks are retained privately for owner academic and rights decisions. A chapter extract without its imprint does not establish the full edition or publication clearance.
+
+The same held private preview adds four activities each to Units 4 and 5, for nine per unit. Unit 4 and Unit 5 each cover all identified end-of-unit numerical positions in the notes. The private preview adds one original synthetic practice activity per unit for Units 6–10, with no numbered textbook or formal item-level SLO attribution. The existing 26 live activities, protected feedback and Grade XI MCQ Phase A Unit 7 priority stay in force. [Cloud-first release procedure](CLOUD_FIRST_RELEASE.md)
