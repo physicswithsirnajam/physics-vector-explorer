@@ -32,7 +32,7 @@ jobs:
       pages: read
       actions: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -57,7 +57,7 @@ jobs:
     outputs:
       proof: ${{ steps.verified.outputs.proof }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -95,7 +95,7 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -113,11 +113,18 @@ jobs:
             --policy "$RELEASE_DIR/cumulative-policy.json" --public-key "$RELEASE_DIR/cumulative-trusted.pem" \
             --repository "$GITHUB_WORKSPACE" --bundle "$RUNNER_TEMP/cumulative-bundle"
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        id: pages_archive
         with:
           name: github-pages
           path: ${{ runner.temp }}/cumulative-bundle/artifact.tar
           if-no-files-found: error
           retention-days: 1
+      - name: Wait for the exact Pages artifact in this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.pages_archive.outputs.artifact-id }}
+          EXPECTED_ARTIFACT_NAME: github-pages
+        run: python3 -B "$RELEASE_DIR/wait_pages_artifact.py"
       - name: Recheck protected main and revocation immediately before publication
         env:
           GH_TOKEN: ${{ github.token }}

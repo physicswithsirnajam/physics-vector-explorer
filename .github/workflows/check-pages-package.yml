@@ -17,6 +17,8 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/test_cumulative_release.py'
       - 'docs/numerical-laboratory/pages-deployment/test_content_repository.py'
       - 'docs/numerical-laboratory/pages-deployment/test_package_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/wait_pages_artifact.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_wait_pages_artifact.py'
 
 permissions: {}
 
@@ -29,7 +31,7 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Verify deterministic packaging with a synthetic site
@@ -38,6 +40,7 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_content_repository.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_cumulative_release.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_activation_candidate.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_wait_pages_artifact.py
           cd docs/numerical-laboratory/pages-deployment
           python3 -B - <<'PY'
           from os import environ
@@ -67,6 +70,12 @@ jobs:
           path: ${{ runner.temp }}/candidate/artifact.tar
           retention-days: 1
           if-no-files-found: error
+      - name: Discover this run's exact synthetic Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.candidate.outputs.artifact-id }}
+          EXPECTED_ARTIFACT_NAME: verified-pages-fixture
+        run: python3 -B docs/numerical-laboratory/pages-deployment/wait_pages_artifact.py
       - name: Compare both uploaded ZIPs and their inner tar bytes
         env:
           GH_TOKEN: ${{ github.token }}
