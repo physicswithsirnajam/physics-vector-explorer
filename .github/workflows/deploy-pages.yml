@@ -7,6 +7,11 @@ on:
         description: Full reviewed main commit SHA
         required: true
         type: string
+      authorize_legacy_recovery:
+        description: Explicitly authorize a legacy recovery deployment that can replace the cumulative site
+        required: true
+        default: false
+        type: boolean
       scope:
         description: Approved public artifact scope
         required: true
@@ -22,7 +27,7 @@ concurrency:
 
 jobs:
   preflight:
-    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main'
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main' && inputs.authorize_legacy_recovery == true
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -30,7 +35,7 @@ jobs:
       actions: read
       pages: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -52,7 +57,7 @@ jobs:
       actions: read
       pages: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
