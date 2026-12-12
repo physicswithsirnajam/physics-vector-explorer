@@ -26,7 +26,7 @@ const LabRotationPractice = (() => {
       const text={givens:item.inputs.map(i=>i.label+' = '+current.inputs[i.id]+' '+i.unit).join(' · '),substitution:current.substitution,intermediate:current.intermediate,result,'plot-value':fmtUnit(value,unit),'diagram-caption':name+' versus '+input.label,legend:'Solid line: vary '+input.label+' with other calculation inputs fixed · circle: calculation · square: original (other inputs may differ)',observation:current.observation||item.interpretation};
       for (const [id,s] of Object.entries(text)) byId(id).textContent=s;
       views.table('Quantity','Calculation',current.results.map(([k,n,u],i)=>[k,fmtUnit(n,u),fmtUnit(original.results[i][1],u)]),'Original');
-      views.plot([[curve,'current-line']],[[current.inputs[input.id],value,'nominal'],[original.inputs[input.id],previous,'reference']],[input.min,input.max,ceil],input.label+' ('+input.unit+')',name+' ('+unit+')',name+' versus '+input.label+'. Original comparison uses original inputs, which may differ from the curve.');
+      views.plot([[curve,'current-line']],[[current.inputs[input.id],value,'nominal'],[original.inputs[input.id],previous,'reference']],[input.min,input.max,ceil],input.label+' ('+input.unit+')',name+' ('+unit+')',name+' versus '+input.label+'. Original comparison uses original inputs, which may differ from the curve.', 112);
     }});
   }
   const models=Object.freeze({
