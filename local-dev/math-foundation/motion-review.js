@@ -74,8 +74,11 @@ const LabMotionReview = (() => {
 
   function brakingRow(item, v, ref, byId, views) {
     const comparison = Object.hasOwn(v,'dry');
+    const originalPractice = item.source.type === 'independent_original_practice';
+    const firstLabel = originalPractice ? item.inputs.find(input => input.id === 'first')?.label : 'Dry braking';
+    const secondLabel = originalPractice ? item.inputs.find(input => input.id === 'second')?.label : 'Wet braking';
     const rows = comparison
-      ? [['Dry braking distance','dry','m'],['Wet braking distance','wet','m']]
+      ? [[firstLabel + ' · distance','dry','m'],[secondLabel + ' · distance','wet','m']]
       : [['Stopping time','time','s'],['Braking distance','distance','m'],['Remaining length','margin','m']];
     const result = comparison ? format(v.dry) + ' m · ' + format(v.wet) + ' m'
       : format(v.time) + ' s · ' + format(v.distance) + ' m · margin ' + format(v.margin) + ' m';
@@ -88,8 +91,8 @@ const LabMotionReview = (() => {
         ', s = ' + stop.speed + ' × ' + format(stop.time) + ' ÷ 2').join(' · '),
       intermediate:'The area under each speed–time line equals the braking distance.',
       result,'plot-value':result,'diagram-caption':'Ideal braking',
-      legend:comparison ? 'Solid: dry · dashed: wet' : 'Solid: current · dashed: original',
-      observation:comparison ? 'Compare the two areas for the chosen surfaces.'
+      legend:comparison ? 'Solid: ' + firstLabel + ' · dashed: ' + secondLabel : 'Solid: current · dashed: original',
+      observation:comparison ? 'Compare the stopping distances represented by the two areas.'
         : (v.margin < 0 ? 'The required ideal braking distance exceeds the available length.' : 'The ideal braking distance fits the stated length.')
     },rows);
     const other = comparison ? v.b : ref.a;

@@ -278,3 +278,7 @@ Unit 3's existing production preflight and exact decision sheet are current. The
 ### Exact Unit 3 teacher decision · 12 December 2026 PKT
 
 All 16 exact Unit 3 activities received qualified owner academic approval. The existing preflight and the 26-activity production baseline remain current. The chapter-derived selection requires evidence-backed rights and separate protected release authorization before it is added in the existing draft PR. An independent 16-item alternative batch was privately authored and checked without changing the 100-activity checkpoint. Later-unit work retains source gates. Routine QC and implementation continue under delegated authority. MCQ Phase A remains primary, with Unit 7 next.
+
+### Standing original Laboratory policy · 12 December 2026 PKT
+
+The owner authorized original public ungraded Laboratory practice after exact-version scientific, technical and accessibility QC. The candidate Unit 3 release adds sixteen original activities through exact allowlist pins. Retain the existing offline signing, independent recovery and protected publication process. The teacher-approved Unit 3 textbook batch remains separately held for rights. Complete the reviewed cumulative cutover, then continue exact Units 4–5 reconciliation and the eligible later-unit batches. MCQ Phase A remains the primary workstream, with Unit 7 next.

@@ -184,6 +184,8 @@ def unit5(site, data, commit):
 
 LAB_EXPANSION_ADD = {"numerical-laboratory/vectors.js"}
 LAB_EXPANSION_REPLACE = {"portal/unit-02.html", "portal/unit-02-numericals.html"}
+LAB_MOTION_ADD = {"numerical-laboratory/motion-review.js", "numerical-laboratory/motion-formulas.js"}
+LAB_MOTION_REPLACE = {"portal/unit-03.html", "portal/unit-03-numericals.html"}
 
 
 def laboratory(source, site, data_file, commit, digest, expansion_file=None, expansion_digest=None):
@@ -200,7 +202,7 @@ const expansion = expansionFile
   ? readApprovedExpansion(fs.readFileSync(expansionFile), revision, expansionDigest, digest) : [];
 const output = assembleOverlay(records, name => fs.readFileSync(path.join(
   name.startsWith('local-dev/') ? src : site, name), 'utf8'), expansion);
-process.stdout.write(JSON.stringify(Object.fromEntries(output)));
+process.stdout.write(JSON.stringify({units:expansion.map(({unit})=>unit.number), files:Object.fromEntries(output)}));
 """
     arguments = ["node", "-e", bridge, str(builder), str(source), str(site), str(data_file), commit, digest]
     if expansion_file:
@@ -208,10 +210,13 @@ process.stdout.write(JSON.stringify(Object.fromEntries(output)));
     execution = subprocess.run(arguments, capture_output=True, check=False)
     if execution.returncode:
         raise ValueError("The complete revision-bound Laboratory projection failed validation")
-    contents = decode(execution.stdout)
+    result = decode(execution.stdout)
+    contents = result["files"]
     expected = LAB_REPLACE | LAB_ADD
     if expansion_file:
         expected |= LAB_EXPANSION_REPLACE | LAB_EXPANSION_ADD
+    if 3 in result["units"]:
+        expected |= LAB_MOTION_REPLACE | LAB_MOTION_ADD
     if contents.keys() != expected or not all(isinstance(item, str) for item in contents.values()):
         raise ValueError("Laboratory composition returned an unexpected file list")
     return {name: content.encode() for name, content in contents.items()}

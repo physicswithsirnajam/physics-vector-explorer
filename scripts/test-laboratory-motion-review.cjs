@@ -51,6 +51,20 @@ assert.ok(sticking.kineticAfter < sticking.kineticBefore);
 
 const units = require('../local-dev/math-foundation/interface/units.cjs');
 const {assembleOverlay} = require('../local-dev/math-foundation/interface/release-overlay.cjs');
-assert.deepEqual(units[3].models,{});
+assert.ok(units[3].originalPractice);
+assert.equal(Object.keys(units[3].models).length,16);
+assert.deepEqual(Object.keys(units[3].models),Object.keys(units[3].approvedRecordSha256));
+const reversal = evaluate('motion-constant',{u:-2.5,a:.8,t:5});
+near(reversal.s,-2.5);
+near(reversal.distance,5.3125);
+for (const [speed,angle,time,peak,range] of [
+  [8,55,1.336027799,2.188819806,6.130512511],
+  [16,40,2.096758768,5.391082225,25.699366439],
+  [11,25,.947767763,1.101495903,9.448662346]]) {
+  const result = evaluate('motion-projectile',{speed,angle,gravity:9.81});
+  near(result.flightTime,time);
+  near(result.maxHeight,peak);
+  near(result.range,range);
+}
 assert.throws(()=>assembleOverlay([],read,[{unit:units[3],records:[]}]),/held for private review/);
 console.log('PASS Unit 3 shared-adapter oracles, signed reversal, complementary range, momentum/energy, invalid domains and private-only boundary.');

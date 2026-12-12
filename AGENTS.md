@@ -10,3 +10,8 @@ Read the [project governance entry point](quality/governance/README.md) and foll
 - Hand off the changed paths, checks actually run and their results, remaining limitations and decisions outstanding. Report source inspection, local tests, CI, merge, deployment and academic approval separately when claiming any of them.
 
 Run routine reconciliation, approved-projection validation, build, regression and live verification in existing authorized cloud environments when feasible. Keep owner participation to academic decisions, protected operations and production authorization. Follow the [cloud-first release procedure](docs/numerical-laboratory/pages-deployment/CLOUD_FIRST_RELEASE.md) for encrypted recovery and controlled publication across units, grades and subjects.
+
+
+Resume from the current handoff and relevant changed records. Verify main and relevant PRs once per checkpoint. Reuse pinned sources, models and verified evidence while their inputs and trust boundaries stay unchanged. Use deterministic scripts for reproducible checks and run all affected regressions, required CI and release gates. Package changed deliverables, preserve earlier evidence and save private checkpoints after meaningful increments. Prioritize a usable, reviewable release. In handoffs identify changes, verification, blockers, owner actions and the next milestone.
+
+Delegate only substantial independent tasks. Prefer at most two concurrent specialists with narrow context and distinct file ownership. The coordinating agent owns shared architecture, repository policy, signing and release. Compare the benefit of parallel work with the execution allowance where available.

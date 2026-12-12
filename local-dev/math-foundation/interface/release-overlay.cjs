@@ -16,6 +16,8 @@ const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
 const digestPattern = /^[0-9a-f]{64}$/;
+const originalPracticeType = 'independent_original_practice';
+const originalPracticeId = /^phys11-u03-original-alt(0[1-9]|1[0-6])$/;
 const interfaceFiles = ['catalogue.js', 'completion-views.js', 'interface.css', 'interface.js', 'stage-links.css', 'uncertainty-views.js'];
 const foundationFiles = ['lab.css', 'catalog.js', 'math.js', 'model-views.js', 'models.js', 'uncertainty.js', 'unit1-methods.js'];
 const sourceKeys = ['id', 'label', 'type', 'kind', 'textbookNumber', 'printedPages', 'wording', 'slo', 'assessment',
@@ -54,7 +56,9 @@ function recordSha256(record) {
 }
 
 function validateApprovedUnit(records, unit) {
-  const validated = validateRecords(records, unit);
+  const validated = validateRecords(records, unit, false,
+    unit.originalPractice ? originalPracticeType : 'original_nbf_textbook');
+  if (unit.originalPractice && !unit.approvedRecordSha256) throw Error('Missing original practice fingerprints.');
   if (unit.approvedRecordSha256 && (
     Object.keys(unit.approvedRecordSha256).length !== Object.keys(unit.models).length ||
     !records.every(record => Object.hasOwn(unit.approvedRecordSha256, record?.source?.id) &&
@@ -66,14 +70,20 @@ function validateApprovedUnit(records, unit) {
 
 function validateRecords(records, unit, review = false, sourceType = 'original_nbf_textbook') {
   const ids = new Set();
+  const originalPractice = sourceType === originalPracticeType;
+  const status = originalPractice ? 'provisional_ai_reviewed' :
+    review ? 'teacher_review_required' : 'approved_for_publication';
   return records.map(record => {
     const s = record?.source;
-    const kind = {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
+    const kind = originalPractice ? 'exercise' : {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
     if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !Object.hasOwn(unit.models, s.id) || record.model !== unit.models[s.id] || ids.has(s.id) ||
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
         record.unit !== unit.label || record.kind !== kind || s.type !== sourceType ||
         (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
-        s.status !== (review ? 'teacher_review_required' : 'approved_for_publication') || s.teacherReviewRequired !== review ||
+        s.status !== status || s.teacherReviewRequired !== review ||
+        (originalPractice && (!originalPracticeId.test(s.id) || s.printedPages !== 'Not applicable' ||
+          s.textbookNumber !== 'Not applicable' || s.strictSummativeEligible !== false ||
+          s.printedReference !== undefined || s.discrepancyFlags !== undefined)) ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
@@ -95,8 +105,8 @@ function validateRecords(records, unit, review = false, sourceType = 'original_n
     }
     ids.add(s.id);
     return {...record,
-      review: review ? 'Teacher review required' : 'Approved for student practice',
-      publication: review ? 'Private review only' : 'Student practice'};
+      review: originalPractice ? 'Provisionally AI-reviewed' : review ? 'Teacher review required' : 'Approved for student practice',
+      publication: originalPractice ? 'Public, ungraded Learn and Explore' : review ? 'Private review only' : 'Student practice'};
   });
 }
 
@@ -120,13 +130,14 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
   return file.units.map(entry => {
     const unit = contracts[entry.unit];
     if (!fields(entry, ['unit', 'ownerReview', 'publicationRights', 'records']) ||
-        entry.ownerReview !== 'approved_student_release' ||
-        entry.publicationRights !== 'cleared_for_publication' || !Array.isArray(entry.records) ||
+        entry.ownerReview !== (unit.originalPractice ? 'standing_policy_ai_reviewed' : 'approved_student_release') ||
+        entry.publicationRights !== (unit.originalPractice ? 'independent_original_content' : 'cleared_for_publication') || !Array.isArray(entry.records) ||
         !entry.records.length || entry.records.length !== Object.keys(unit.models).length) {
       throw Error('An eligible unit and its exact approved record set are required.');
     }
     const prefix = 'PHYS11-U' + String(unit.number).padStart(2, '0') + '-';
-    if (!entry.records.every(record => record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
+    if (!entry.records.every(record => unit.originalPractice ? originalPracticeId.test(record?.source?.id) :
+      record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
     return {unit, records:validateApprovedUnit(entry.records, unit)};
   });
 }
@@ -274,6 +285,10 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
         '<li>' + link + '</li>');
       const names = {EX:'Worked example', AS:'Assignment', NP:'End-of-unit numerical'};
       const activities = records.map(({source}) => {
+        if (source.type === originalPracticeType && originalPracticeId.test(source.id)) {
+          return '<li><a href="' + href + '#lab-' + source.id + '">Original practice ' +
+            Number(source.id.slice(-2)) + '</a></li>';
+        }
         const match = /^PHYS11-U03-(EX|AS|NP)([0-9]{2})$/.exec(source.id);
         if (!match) throw Error('Invalid direct activity discovery ID.');
         return '<li><a href="' + href + '#lab-' + source.id.toLowerCase() + '">' +
