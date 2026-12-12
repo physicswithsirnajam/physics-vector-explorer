@@ -17,7 +17,7 @@ const units = Object.freeze({
     }),
     slo:/^P-11-B-0[12]$/, assessment:'Summative', frameworkLevel:'Understanding + Application'}),
   3: Object.freeze({number:3,label:'Unit 3',desk:'unit-03.html',title:'Unit 3 · Translatory Motion',
-    models:Object.freeze({}), slo:/^P-11-B-(04|05|11|12)$/, frameworkLevel:'Application',
+    models:Object.freeze({}), approvedRecordSha256:Object.freeze({}), slo:/^P-11-B-(04|05|11|12)$/, frameworkLevel:'Application',
     assessmentBySlo:Object.freeze({
       'P-11-B-04':'Summative', 'P-11-B-05':'Summative',
       'P-11-B-11':'Formative', 'P-11-B-12':'Summative',

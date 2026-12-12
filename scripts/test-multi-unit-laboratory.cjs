@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay} =
+const {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay, recordSha256} =
   require('../local-dev/math-foundation/interface/release-overlay.cjs');
 const units = require('../local-dev/math-foundation/interface/units.cjs');
 const {models} = require('../local-dev/math-foundation/vectors.js');
@@ -80,13 +80,19 @@ for (const [item, slo, assessment] of [[formative, 'P-11-B-11', 'Formative'],
 }
 formative.source.strictSummativeEligible = false;
 const unit3Fixture = {...fixtureContracts, 3:{...units[3],
-  models:{[formative.source.id]:formative.model,[summative.source.id]:summative.model}}};
+  models:{[formative.source.id]:formative.model,[summative.source.id]:summative.model},
+  approvedRecordSha256:{[formative.source.id]:recordSha256(formative),[summative.source.id]:recordSha256(summative)}}};
 const cumulativeFixture = {...expansion, units:[...expansion.units,
   {unit:3,ownerReview,publicationRights,records:[formative,summative]}]};
 assert.deepEqual(Object.keys(units[3].models), []);
 assert.throws(() => inspect(cumulativeFixture), /exact approved unit set/);
 const inspectUnit3 = bundle => readApprovedExpansion(...pinned(bundle), basePin, unit3Fixture);
 assert.deepEqual(inspectUnit3(cumulativeFixture)[1].records.map(item=>item.source.assessment), ['Formative','Summative']);
+const tampered = structuredClone(cumulativeFixture);
+tampered.units[1].records[0].title = 'Changed after review';
+assert.throws(() => inspectUnit3(tampered), /reviewed fingerprints/);
+assert.throws(() => assembleOverlay([], read, [inspectUnit3(cumulativeFixture)[1]]), /held for private review/);
+
 for (const change of [
   source => source.assessment = 'Summative',
   source => source.strictSummativeEligible = true,
