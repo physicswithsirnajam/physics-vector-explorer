@@ -1,0 +1,76 @@
+name: Check synthetic cloud release signing
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/check-cloud-signing-pilot.yml'
+      - 'docs/numerical-laboratory/pages-deployment/*cloud_signing_pilot.py'
+
+permissions:
+  contents: read
+
+env:
+  PROGRAM: docs/numerical-laboratory/pages-deployment/cloud_signing_pilot.py
+
+jobs:
+  prepare-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare exact synthetic inputs and exercise fail-closed cases
+        run: |
+          python3 -B docs/numerical-laboratory/pages-deployment/test_cloud_signing_pilot.py
+          python3 -B "$PROGRAM" prepare "$RUNNER_TEMP/fixture" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: synthetic-authorized-fixture
+          path: ${{ runner.temp }}/fixture
+          if-no-files-found: error
+          retention-days: 1
+
+  sign-fixture:
+    needs: prepare-fixture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: synthetic-authorized-fixture
+          path: ${{ runner.temp }}/fixture
+      - name: Sign with a job-local disposable identity
+        run: python3 -B "$PROGRAM" sign "$RUNNER_TEMP/fixture" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: synthetic-signed-fixture
+          path: |
+            ${{ runner.temp }}/fixture/approval.json
+            ${{ runner.temp }}/fixture/inventory.json
+            ${{ runner.temp }}/fixture/release.json
+            ${{ runner.temp }}/fixture/release.sig
+            ${{ runner.temp }}/fixture/public.pem
+            ${{ runner.temp }}/fixture/unit1.json
+            ${{ runner.temp }}/fixture/unit5.json
+            ${{ runner.temp }}/fixture/expansion.json
+          if-no-files-found: error
+          retention-days: 1
+
+  restore-and-verify-fixture:
+    needs: sign-fixture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: synthetic-signed-fixture
+          path: ${{ runner.temp }}/fixture
+      - name: Restore encrypted fixture and reproduce approved TAR
+        run: python3 -B "$PROGRAM" recover "$RUNNER_TEMP/fixture" "$GITHUB_SHA"
