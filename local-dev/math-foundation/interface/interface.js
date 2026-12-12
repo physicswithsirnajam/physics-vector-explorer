@@ -337,7 +337,7 @@ function refreshCatalogue() {
     button.dataset.activity = item.id;
     const kind = document.createElement('span');
     kind.className = 'activity-kind';
-    kind.textContent = LabCatalogue.kinds[item.kind] + ' · ' + item.publication;
+    kind.textContent = (item.source.type === 'independent_original_practice' ? 'Original practice' : LabCatalogue.kinds[item.kind]) + ' · ' + item.publication;
     const title = document.createElement('strong');
     title.textContent = item.title;
     button.append(kind, title);
