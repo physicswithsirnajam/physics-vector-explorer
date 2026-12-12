@@ -162,7 +162,7 @@ const LabMotionReview = (() => {
         for (const [id, text] of Object.entries({
           givens: 'Calculation inputs · ' + item.inputs.map(control =>
             control.label + ' = ' + inputs[control.id] + ' ' + control.unit).join(' · '),
-          substitution, intermediate, result, 'plot-value':result,
+          substitution, intermediate, result, 'plot-value':format(value) + ' ' + unit,
           'diagram-caption': 'Calculated and original values',
           legend: 'Circle: calculation · square: original',
           observation: 'The chart compares magnitudes. The table preserves signed results.'
