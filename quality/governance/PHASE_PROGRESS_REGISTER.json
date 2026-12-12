@@ -18,7 +18,10 @@
     "unit": 1,
     "status": "approved_scope_live_verified",
     "approvedActivities": 15,
-    "modes": ["learn", "explore"],
+    "modes": [
+      "learn",
+      "explore"
+    ],
     "audience": "Grade XI public ungraded learning",
     "approval": "owner academic and publication-rights approval for the exact release",
     "publishedRevision": "e6dc2fb2c178170c539f5706d5647adb430bf360",
@@ -31,7 +34,18 @@
     "parallelWorkstreamException": {
       "ownerAuthorizedOn": "2026-12-07",
       "grade": 11,
-      "units": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "pilotUnit": 2,
       "scope": "Development, synthetic rehearsal and private exact-source review; new academic and publication approvals remain separate",
       "pilotPrivateReviewItems": 11,
@@ -52,21 +66,33 @@
       "productionActivation": "authorized_and_completed_for_unit2_exact_release"
     },
     "latestCumulativePublication": {
-      "sourceRevision": "333fee67df1a364ebc80ca54c31beeef71f632ec",
+      "sourceRevision": "1e11c965bf24c9413b71a8400634a6b773b1abc5",
       "developmentStatus": "implemented",
       "scientificAndTechnicalQcStatus": "verified",
       "approvalStatus": "approved_exact_release",
       "sourceMergeStatus": "merged",
       "deploymentStatus": "deployed",
       "studentAvailabilityStatus": "externally_verified_live",
-      "deploymentRun": 48597176429,
-      "externalVerificationRun": 48600086684,
-      "activitiesByUnit": {"1": 15, "2": 11},
-      "approvedActivities": 26,
-      "activityHashesVerified": 26,
-      "publicFileHashesVerified": 412,
+      "deploymentRun": 49001458165,
+      "externalVerificationRun": 49002466549,
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 16
+      },
+      "approvedActivities": 42,
+      "activityHashesVerified": 42,
+      "publicFileHashesVerified": 414,
       "restrictedUrlsVerifiedAbsent": 13,
-      "retainedUnit5FeedbackRecords": 32
+      "retainedUnit5FeedbackRecords": 32,
+      "activityHashVerificationScope": "exact live activity bundle SHA-256 and all 42 unique identities verified; retained prior normalized checks for Units 1–2, no new per-item normalized hashing claim",
+      "unit3OriginalPractice": 16,
+      "unit3TextbookDerivedHeld": 16,
+      "unit3AcademicStatus": "independent originals provisional AI-reviewed ungraded; separate chapter-derived exact teacher approval and rights hold",
+      "approvedInventorySha256": "f7e4f5602c4eeabecaad931bff0b6dd129034e729adaff7ef95bd1edd9b02796",
+      "productionTarSha256": "4a0dc96151d5db158c708df9d4d0ff221be84c3a507f6d4316d99a6e7f6dfdad",
+      "externalVerificationRepository": "private owner release signing repository",
+      "freshInteractiveBrowserVerification": false
     },
     "latestNavigationPublication": {
       "publishedRevision": "1cc044abb614460a60aaf64e64a506996f6c269f",
@@ -80,7 +106,45 @@
       "restrictedUrlsVerifiedAbsent": 13
     },
     "multiUnitReadiness": "docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md",
-    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md"
+    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md",
+    "previousCumulativePublication": {
+      "sourceRevision": "333fee67df1a364ebc80ca54c31beeef71f632ec",
+      "developmentStatus": "implemented",
+      "scientificAndTechnicalQcStatus": "verified",
+      "approvalStatus": "approved_exact_release",
+      "sourceMergeStatus": "merged",
+      "deploymentStatus": "deployed",
+      "studentAvailabilityStatus": "externally_verified_live",
+      "deploymentRun": 48597176429,
+      "externalVerificationRun": 48600086684,
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11
+      },
+      "approvedActivities": 26,
+      "activityHashesVerified": 26,
+      "publicFileHashesVerified": 412,
+      "restrictedUrlsVerifiedAbsent": 13,
+      "retainedUnit5FeedbackRecords": 32
+    },
+    "nextSourceIntake": {
+      "unit": 4,
+      "notesDerivedActivities": 17,
+      "examples": 4,
+      "assignments": 4,
+      "exerciseNumericals": 9,
+      "exactNbfPrintedPages": [
+        53,
+        76
+      ],
+      "status": "awaiting exact source reconciliation; no new release authorized",
+      "nextUnit": 5,
+      "nextUnitNotesDerivedActivities": 11,
+      "nextUnitPrintedPages": [
+        77,
+        87
+      ]
+    }
   },
   "phaseOrder": [
     "A",
