@@ -14,7 +14,7 @@ const LabModelViews = (() => {
       if (content !== undefined) el.textContent = content;
       return el;
     }
-    function plot(series, markers, bounds, xUnit, yUnit, summary, left = 57) {
+    function plot(series, markers, bounds, xUnit, yUnit, summary, left = 57, tickLabel = value => display(value,'1')) {
       const graph = byId('graph');
       const [xmin, xmax, ymax] = bounds;
       const X = x => left + (x - xmin) * (417 - left) / (xmax - xmin);
@@ -25,8 +25,8 @@ const LabModelViews = (() => {
         const x = xmin + (xmax - xmin) * i / 4, y = ymax * i / 4;
         graph.append(svg('line',{x1:X(x),x2:X(x),y1:25,y2:175,stroke:'#476569'}),
           svg('line',{x1:left,x2:417,y1:Y(y),y2:Y(y),stroke:'#476569'}),
-          svg('text',{x:X(x),y:197,'text-anchor':'middle'},display(x,'1')),
-          svg('text',{x:left-7,y:Y(y)+4,'text-anchor':'end'},display(y,'1')));
+          svg('text',{x:X(x),y:197,'text-anchor':'middle'},tickLabel(x)),
+          svg('text',{x:left-7,y:Y(y)+4,'text-anchor':'end'},tickLabel(y)));
       }
       graph.append(svg('text',{x:left,y:15},yUnit),svg('text',{x:420,y:216,'text-anchor':'end'},xUnit));
       for (const [points, style] of series) {
