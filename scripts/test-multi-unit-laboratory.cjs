@@ -71,6 +71,33 @@ for (const mutate of [
   const copy=structuredClone(expansion); mutate(copy);
   assert.throws(() => inspect(copy));
 }
+// The focused Unit 3 assessment contract is exercised via a synthetic allowlist.
+const formative = academic('PHYS11-U03-EX99', 3, 'motion-constant', first.inputs);
+const summative = academic('PHYS11-U03-EX98', 3, 'motion-constant', first.inputs);
+for (const [item, slo, assessment] of [[formative, 'P-11-B-11', 'Formative'],
+  [summative, 'P-11-B-04', 'Summative']]) {
+  Object.assign(item.source, {slo:[slo], assessment, frameworkCognitiveLevels:{[slo]:'Application'}});
+}
+formative.source.strictSummativeEligible = false;
+const unit3Fixture = {...fixtureContracts, 3:{...units[3],
+  models:{[formative.source.id]:formative.model,[summative.source.id]:summative.model}}};
+const cumulativeFixture = {...expansion, units:[...expansion.units,
+  {unit:3,ownerReview,publicationRights,records:[formative,summative]}]};
+assert.deepEqual(Object.keys(units[3].models), []);
+assert.throws(() => inspect(cumulativeFixture), /exact approved unit set/);
+const inspectUnit3 = bundle => readApprovedExpansion(...pinned(bundle), basePin, unit3Fixture);
+assert.deepEqual(inspectUnit3(cumulativeFixture)[1].records.map(item=>item.source.assessment), ['Formative','Summative']);
+for (const change of [
+  source => source.assessment = 'Summative',
+  source => source.strictSummativeEligible = true,
+  source => source.slo.push('P-11-B-13'),
+  source => source.frameworkCognitiveLevels['P-11-B-11'] = 'Understanding',
+  source => source.kind = 'exercise'
+]) {
+  const copy = structuredClone(cumulativeFixture);
+  change(copy.units[1].records[0].source);
+  assert.throws(() => inspectUnit3(copy), /Invalid, duplicated or held/);
+}
 const base=readApprovedProjection(...pinned({schema:'psn-unit1-student-v1',revision:exact,ownerReview,publicationRights,records:[first]}));
 const [extra] = inspect(expansion);
 const componentModel = models['vector-components'].calculate;

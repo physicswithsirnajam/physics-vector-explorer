@@ -61,6 +61,9 @@ function validateRecords(records, unit, review = false, sourceType = 'original_n
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
           (unit.frameworkLevel ? s.frameworkCognitiveLevels?.[code] === unit.frameworkLevel :
             ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code]))) ||
+        (unit.assessmentBySlo && (s.slo.length !== 1 || s.assessment !== unit.assessmentBySlo[s.slo[0]] ||
+          s.kind !== kind || (s.assessment === 'Formative' && s.strictSummativeEligible !== undefined &&
+            s.strictSummativeEligible !== false))) ||
         !Array.isArray(record.inputs) || !record.inputs.length || !record.inputs.every(input => fields(input, inputKeys) &&
           [input.id, input.label, input.unit].every(string) && [input.original, input.min, input.max, input.step].every(Number.isFinite)) ||
         ![record.title, record.question, record.required, record.objective, record.topic, record.model,
