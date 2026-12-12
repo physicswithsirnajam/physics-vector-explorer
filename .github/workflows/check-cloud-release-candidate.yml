@@ -1,0 +1,27 @@
+name: Check cloud authority candidate and portable recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/check-cloud-release-candidate.yml'
+      - 'docs/numerical-laboratory/pages-deployment/cloud_release_candidate.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_cloud_release_candidate.py'
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise candidate signer with disposable fixture keys
+        run: python3 -B docs/numerical-laboratory/pages-deployment/test_cloud_release_candidate.py -v
+      - name: Emit portable non-confidential encrypted probe for independent provider transfer
+        run: python3 -B docs/numerical-laboratory/pages-deployment/test_cloud_release_candidate.py --emit-probe "$RUNNER_TEMP/psn-synthetic-probe"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: psn-synthetic-recovery-probe
+          path: ${{ runner.temp }}/psn-synthetic-probe
+          if-no-files-found: error
+          retention-days: 1

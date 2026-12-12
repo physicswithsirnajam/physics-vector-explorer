@@ -1,0 +1,69 @@
+name: Cloud signing owner-gate pilot (synthetic only)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cloud-signing-owner-gate-pilot.yml'
+      - 'docs/numerical-laboratory/pages-deployment/cloud_signing_gate_probe.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cloud-signing-owner-gate-pilot
+  cancel-in-progress: false
+
+jobs:
+  unit-checks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test owner-gate verification without credentials or deployments
+        run: python3 -B docs/numerical-laboratory/pages-deployment/cloud_signing_gate_probe.py test
+
+  preflight:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      environment_id: ${{ steps.gate.outputs.environment_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify pre-existing protected pilot environment and current main
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B docs/numerical-laboratory/pages-deployment/cloud_signing_gate_probe.py preflight
+
+  approved-synthetic:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: cloud-signing-pilot
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify explicit owner approval and recheck current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PILOT_ENVIRONMENT_ID: ${{ needs.preflight.outputs.environment_id }}
+        run: python3 -B docs/numerical-laboratory/pages-deployment/cloud_signing_gate_probe.py approved
+      - name: Exercise disposable signing and encrypted recovery only
+        run: python3 -B docs/numerical-laboratory/pages-deployment/test_cloud_release_candidate.py --emit-probe "$RUNNER_TEMP/gated-synthetic-probe"
+      - name: Record gate evidence without production secrets or publishing
+        run: |
+          {
+            echo '## Synthetic signing owner-gate proof'
+            echo 'Approved run:' "$GITHUB_RUN_ID"
+            echo 'Exact source revision:' "$GITHUB_SHA"
+            echo 'No production signing key, private content, or deployment used.'
+          } >> "$GITHUB_STEP_SUMMARY"
