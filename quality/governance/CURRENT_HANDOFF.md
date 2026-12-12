@@ -255,6 +255,10 @@ Protected source `333fee67df1a364ebc80ca54c31beeef71f632ec` published after both
 
 Keep the 412-file cumulative recovery set and the preceding 411-file Unit 1 recovery set under their existing custody. A code or documentation merge advances source only. Never use the legacy Unit 1 scope as routine publication following this cumulative release. Any intentional rollback needs separate authorization, the reviewed recovery inputs and both existing reviewer gates. Continue held private Unit 3 work. Grade XI MCQ Phase A remains primary with Unit 7 next.
 
+### Disposable cloud release signing pilot · 11 December 2026 PKT
+
+The zero-cost pilot uses three hosted jobs, a disposable Ed25519 key, synthetic approval evidence and a simulated independent ciphertext store. It verifies signatures with the existing verifier and reproduces deterministic TARs with the existing packer. It has no production credentials or publishing permissions. A real independent store and any production signing authority require separate owner authorization. The verified 26-activity live release, both approval gates and both recovery points retain their status. Private Unit 3–5 preparation and source holds are tracked in the [Readiness register](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md).
+
 ### Recovered Unit 3 source and held numerical development · 11 December 2026 PKT
 
 The private Unit 3 review records the supplied print extract, historical source controls, reconciled source identities and exact preview fingerprints. Edition provenance and separate teacher and rights approvals are still pending. Unit 4/5 notes-derived and Units 6–10 original synthetic additions remain private. The verified 26-activity cumulative release is unchanged. Grade XI MCQ Phase A stays primary, with Unit 7 next. [Laboratory readiness](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)

@@ -62,6 +62,10 @@ Counts below are repository references, not independently reconciled textbook it
 
 [Unit 2 cumulative external verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/48600086684)
 
+### Held Units 3–5 review batch · 11 December 2026 PKT
+
+The private baseline retains the 11 prior Unit 3 activity fingerprints. The derivative preview contains 16 Unit 3 activities, five Unit 4 and five Unit 5. Exact printed-page fields are marked unverified; prior notes locations are retained as secondary evidence. The 20 Unit 3 notes positions have documented engineering or hold dispositions, including Numerical 3.8. The original printed chapter remains the missing authorization and reconciliation input. No new academic approval, rights clearance or publication is asserted. Units 6–10 retain their existing source and model-intake decisions and Grade XI MCQ Phase A remains primary with Unit 7 next.
+
 ### Recovered Unit 3 print comparison and later-unit private integration · 11 December 2026 PKT
 
 The owner supplied a 21-page NBF Unit 3 chapter extract with visible printed pages 32–52 and the recovered historical source controls. The chapter was compared with 20 identified prompt positions under 19 stable source IDs. The 16 held Unit 3 preview activities now account for 17 prompts, including both Assignment 3.1 prompts under its existing ID. Three historical solved positions remain study-only in this scope. Exact-version artifacts and source checks are retained privately for owner academic and rights decisions. A chapter extract without its imprint does not establish the full edition or publication clearance.
