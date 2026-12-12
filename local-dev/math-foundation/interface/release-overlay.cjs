@@ -17,7 +17,9 @@ const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 const revisionPattern = /^[0-9a-f]{40}$/;
 const digestPattern = /^[0-9a-f]{64}$/;
 const originalPracticeType = 'independent_original_practice';
-const originalPracticeId = /^phys11-u03-original-alt(0[1-9]|1[0-6])$/;
+const originalPracticeId = (id, unit) => typeof id === 'string' && (unit.number === 3
+  ? /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(id)
+  : unit.number === 4 && /^phys11-u04-original-alt(0[1-9]|1[0-7])$/.test(id));
 const interfaceFiles = ['catalogue.js', 'completion-views.js', 'interface.css', 'interface.js', 'stage-links.css', 'uncertainty-views.js'];
 const foundationFiles = ['lab.css', 'catalog.js', 'math.js', 'model-views.js', 'models.js', 'uncertainty.js', 'unit1-methods.js'];
 const sourceKeys = ['id', 'label', 'type', 'kind', 'textbookNumber', 'printedPages', 'wording', 'slo', 'assessment',
@@ -81,13 +83,14 @@ function validateRecords(records, unit, review = false, sourceType = 'original_n
         record.unit !== unit.label || record.kind !== kind || s.type !== sourceType ||
         (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
         s.status !== status || s.teacherReviewRequired !== review ||
-        (originalPractice && (!originalPracticeId.test(s.id) || s.printedPages !== 'Not applicable' ||
+        (originalPractice && (!originalPracticeId(s.id, unit) || s.printedPages !== 'Not applicable' ||
           s.textbookNumber !== 'Not applicable' || s.strictSummativeEligible !== false ||
           s.printedReference !== undefined || s.discrepancyFlags !== undefined)) ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
           (unit.frameworkLevel ? s.frameworkCognitiveLevels?.[code] === unit.frameworkLevel :
+            unit.frameworkLevelBySlo ? s.frameworkCognitiveLevels?.[code] === unit.frameworkLevelBySlo[code] :
             ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code]))) ||
         (unit.assessmentBySlo && (s.slo.length !== 1 || s.assessment !== unit.assessmentBySlo[s.slo[0]] ||
           s.kind !== kind || (s.assessment === 'Formative' && s.strictSummativeEligible !== undefined &&
@@ -123,7 +126,9 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
   }
   const requiredUnits = Object.values(contracts).filter(unit => unit.number > 1 && Object.keys(unit.models).length)
     .map(unit => unit.number).sort((a,b) => a - b);
-  if (file.units.length !== requiredUnits.length ||
+  // Historical signed Unit 1–3 archives remain reproducible; the only new shape is the full pinned Unit 4 extension.
+  const minimum = requiredUnits.filter(number => !contracts[number].optionalCumulativeExtension).length;
+  if (file.units.length < minimum || file.units.length > requiredUnits.length ||
       !file.units.every((entry,index) => entry?.unit === requiredUnits[index])) {
     throw Error('The cumulative release must contain the exact approved unit set.');
   }
@@ -136,7 +141,7 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
       throw Error('An eligible unit and its exact approved record set are required.');
     }
     const prefix = 'PHYS11-U' + String(unit.number).padStart(2, '0') + '-';
-    if (!entry.records.every(record => unit.originalPractice ? originalPracticeId.test(record?.source?.id) :
+    if (!entry.records.every(record => unit.originalPractice ? originalPracticeId(record?.source?.id, unit) :
       record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
     return {unit, records:validateApprovedUnit(entry.records, unit)};
   });
@@ -178,6 +183,13 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
     PSNAcademicOnly: true, PSNLabReviewUnits:reviewUnits});
   const root = 'local-dev/math-foundation/';
   const hasMotion = expansion.some(({unit}) => unit.number === 3);
+  const rotation = expansion.filter(({unit}) => unit.number === 4);
+  const hasRotation = rotation.length > 0;
+  if (hasRotation) {
+    if (privateReview || !hasMotion || rotation.length !== 1 ||
+        rotation[0].records.length !== Object.keys(units[4].models).length) throw Error('Invalid Unit 4 release scope.');
+    validateApprovedUnit(rotation[0].records.map(({review, publication, ...record}) => record), units[4]);
+  }
   if (hasMotion && !privateReview) {
     const motionEntries = expansion.filter(({unit}) => unit.number === 3);
     const selected = motionEntries[0].records;
@@ -195,7 +207,7 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
     }
   }
   const validationFiles = ['models.js', 'uncertainty.js', 'unit1-methods.js',
-    ...(expansion.length ? ['vectors.js'] : []), ...(hasMotion ? ['motion-review.js'] : []), 'interface/catalogue.js'];
+    ...(expansion.length ? ['vectors.js'] : []), ...(hasMotion ? ['motion-review.js'] : []), ...(hasRotation ? ['rotation-practice.js'] : []), 'interface/catalogue.js'];
   for (const filename of validationFiles) {
     Vm.runInContext(read(root + filename), validation, {filename, timeout: 1000});
   }
@@ -237,6 +249,13 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
       index = replaceOnce(index, '  <script src="catalogue.js" defer></script>', scripts +
         '\n  <script src="../motion-review.js" defer></script>\n  <script src="catalogue.js" defer></script>');
       files.set('numerical-laboratory/motion-review.js', read(base + 'motion-review.js'));
+    }
+    if (hasRotation) {
+      index = replaceOnce(index, '  <script src="../math.js" defer></script>',
+        '  <script src="../rotation-formulas.js" defer></script>\n  <script src="../math.js" defer></script>');
+      index = replaceOnce(index, '  <script src="catalogue.js" defer></script>',
+        '  <script src="../rotation-practice.js" defer></script>\n  <script src="catalogue.js" defer></script>');
+      for (const name of ['rotation-formulas.js','rotation-practice.js']) files.set('numerical-laboratory/' + name, read(base + name));
     }
     if (!privateReview || reviewBase) {
       addUnitDiscovery(files, reviewBase || read, privateReview ? reviewExpansion : expansion, privateReview);
@@ -285,7 +304,7 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
         '<li>' + link + '</li>');
       const names = {EX:'Worked example', AS:'Assignment', NP:'End-of-unit numerical'};
       const activities = records.map(({source}) => {
-        if (source.type === originalPracticeType && originalPracticeId.test(source.id)) {
+        if (source.type === originalPracticeType && originalPracticeId(source.id, unit)) {
           return '<li><a href="' + href + '#lab-' + source.id + '">Original practice ' +
             Number(source.id.slice(-2)) + '</a></li>';
         }
@@ -296,6 +315,16 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
       });
       insert('unit-03-numericals.html', '</h1>',
         '<nav aria-label="Unit 3 Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
+    }
+    if (unit.number === 4) {
+      const activities = records.map(({source}) => {
+        if (!originalPracticeId(source.id, unit)) throw Error('Invalid Unit 4 original activity link.');
+        return '<li><a href="' + href + '#lab-' + source.id + '">Original practice ' + Number(source.id.slice(-2)) + '</a></li>';
+      });
+      insert(unit.desk, '</h1>', '<nav aria-label="Unit 4 Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
+      insert('exam-quick-access.html', '<li><a href="./simulations.html?unit=4">Browse Unit 4 simulations <span aria-hidden="true">↗</span></a></li>', '<li>' + link + '</li>');
+      insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
+      insert('index.html', '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>', '<p class="hub-explanation" data-workspace-panel="overview">' + link + '</p>');
     }
     if (unit.number === 2 || unit.number === 3) {
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
