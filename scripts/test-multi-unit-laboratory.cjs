@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay} =
+const {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay, recordSha256} =
   require('../local-dev/math-foundation/interface/release-overlay.cjs');
 const units = require('../local-dev/math-foundation/interface/units.cjs');
 const {models} = require('../local-dev/math-foundation/vectors.js');
@@ -38,7 +38,7 @@ const third = academic('PHYS11-U02-EX98', 2, 'vector-resultant', [
   control('ax',3,'m',-100,100),control('ay',4,'m',-100,100),
   control('bx',-6,'m',-100,100),control('by',0,'m',-100,100)
 ]);
-const fixtureContracts = {...units, 2:{...units[2],models:{'PHYS11-U02-EX99':second.model,'PHYS11-U02-EX98':third.model}}};
+const fixtureContracts = {...units, 3:{...units[3],models:{},approvedRecordSha256:{}}, 2:{...units[2],models:{'PHYS11-U02-EX99':second.model,'PHYS11-U02-EX98':third.model}}};
 const ownerReview = 'approved_student_release', publicationRights = 'cleared_for_publication';
 const expansion = {schema:'psn-lab-expansion-v1', revision:exact, baseProjectionSha256:basePin,
   units:[{unit:2,ownerReview,publicationRights,records:[second,third]}]};
@@ -48,7 +48,7 @@ const pinned = value => {
 };
 const inspect = bundle => readApprovedExpansion(...pinned(bundle), basePin, fixtureContracts);
 
-assert.throws(() => readApprovedExpansion(...pinned(expansion),basePin),/exact approved record set/);
+assert.throws(() => readApprovedExpansion(...pinned(expansion),basePin),/exact approved unit set/);
 assert.throws(() => readApprovedExpansion(pinned(expansion)[0],exact,basePin,basePin,fixtureContracts),/digest/);
 assert.throws(() => readApprovedExpansion(...pinned(expansion),sha('other'),fixtureContracts),/bound/);
 const threeUnits = {...fixtureContracts, 3:{number:3,models:{'PHYS11-U03-EX01':'gravitational'}}};
@@ -70,6 +70,66 @@ for (const mutate of [
 ]) {
   const copy=structuredClone(expansion); mutate(copy);
   assert.throws(() => inspect(copy));
+}
+// The focused Unit 3 assessment contract is exercised via a synthetic allowlist.
+const formative = academic('PHYS11-U03-EX99', 3, 'motion-constant', first.inputs);
+const summative = academic('PHYS11-U03-EX98', 3, 'motion-constant', first.inputs);
+for (const [item, slo, assessment] of [[formative, 'P-11-B-11', 'Formative'],
+  [summative, 'P-11-B-04', 'Summative']]) {
+  Object.assign(item.source, {slo:[slo], assessment, frameworkCognitiveLevels:{[slo]:'Application'}});
+}
+formative.source.strictSummativeEligible = false;
+const unit3Fixture = {...fixtureContracts, 3:{...units[3],originalPractice:false,
+  models:{[formative.source.id]:formative.model,[summative.source.id]:summative.model},
+  approvedRecordSha256:{[formative.source.id]:recordSha256(formative),[summative.source.id]:recordSha256(summative)}}};
+const cumulativeFixture = {...expansion, units:[...expansion.units,
+  {unit:3,ownerReview,publicationRights,records:[formative,summative]}]};
+assert.ok(Object.keys(units[3].models).every(id=>/^phys11-u03-original-alt[0-9]{2}$/.test(id)));
+assert.throws(() => inspect(cumulativeFixture), /exact approved unit set/);
+const inspectUnit3 = bundle => readApprovedExpansion(...pinned(bundle), basePin, unit3Fixture);
+assert.deepEqual(inspectUnit3(cumulativeFixture)[1].records.map(item=>item.source.assessment), ['Formative','Summative']);
+const tampered = structuredClone(cumulativeFixture);
+tampered.units[1].records[0].title = 'Changed after review';
+assert.throws(() => inspectUnit3(tampered), /reviewed fingerprints/);
+const original = structuredClone(formative);
+original.id = 'lab-phys11-u03-original-alt01';
+original.kind = 'exercise';
+Object.assign(original.source,{id:'phys11-u03-original-alt01',kind:'exercise',type:'independent_original_practice',
+  textbookNumber:'Not applicable',printedPages:'Not applicable',status:'provisional_ai_reviewed'});
+const originalContracts = {...fixtureContracts, 3:{...units[3],models:{[original.source.id]:original.model},
+  approvedRecordSha256:{[original.source.id]:recordSha256(original)}}};
+const originalFixture = {...expansion,units:[...expansion.units,{
+  unit:3,ownerReview:'standing_policy_ai_reviewed',publicationRights:'independent_original_content',records:[original]
+}]};
+const inspectOriginal = bundle => readApprovedExpansion(...pinned(bundle),basePin,originalContracts);
+assert.equal(inspectOriginal(originalFixture)[1].records[0].review,'Provisionally AI-reviewed');
+for (const change of [
+  entry => entry.ownerReview = 'approved_student_release',
+  entry => entry.publicationRights = 'cleared_for_publication',
+  entry => entry.records[0].source.strictSummativeEligible = true,
+  entry => entry.records[0].source.status = 'approved_for_publication',
+  entry => entry.records[0].source.type = 'original_nbf_textbook',
+  entry => entry.records[0].source.printedPages = '52',
+  entry => entry.records[0].source.teacherReviewRequired = true,
+  entry => entry.records[0].modes.push('test'),
+  entry => entry.records[0].question = 'Modified draft',
+]) {
+  const modified=structuredClone(originalFixture);
+  change(modified.units[1]);
+  assert.throws(() => inspectOriginal(modified));
+}
+assert.throws(() => assembleOverlay([], read, [inspectUnit3(cumulativeFixture)[1]]), /held for private review/);
+
+for (const change of [
+  source => source.assessment = 'Summative',
+  source => source.strictSummativeEligible = true,
+  source => source.slo.push('P-11-B-13'),
+  source => source.frameworkCognitiveLevels['P-11-B-11'] = 'Understanding',
+  source => source.kind = 'exercise'
+]) {
+  const copy = structuredClone(cumulativeFixture);
+  change(copy.units[1].records[0].source);
+  assert.throws(() => inspectUnit3(copy), /Invalid, duplicated or held/);
 }
 const base=readApprovedProjection(...pinned({schema:'psn-unit1-student-v1',revision:exact,ownerReview,publicationRights,records:[first]}));
 const [extra] = inspect(expansion);

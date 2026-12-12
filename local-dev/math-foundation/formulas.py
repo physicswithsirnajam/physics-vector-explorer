@@ -135,3 +135,28 @@ LIVE += [
      r"m_1u_1+m_2u_2=m_1v_1+m_2v_2",
      "Total signed momentum before and after the collision is equal. An elastic collision also conserves kinetic energy."),
 ]
+
+
+MOTION = [
+    ("unit3BrakeLaw", "Uniform braking",
+     r"t=\frac{u}{a},\quad s=\frac{ut}{2}",
+     "Stopping time is speed divided by braking magnitude. Distance is half the initial speed times stopping time."),
+    ("unit3RatioLaw", "Height-to-range ratio", r"\frac{H}{R}=\frac{\mathrm{tan}\theta}{4}",
+     "For nonzero range, maximum height divided by range is one quarter of the tangent of the launch angle."),
+    ("unit3CliffLaw", "Horizontal launch from height", r"t=\sqrt{\frac{2h}{g}},\quad u_x=\frac{R}{t}",
+     "Time is the square root of twice drop height divided by gravity. Horizontal speed is range divided by time."),
+    ("unit3StickLaw", "Shared velocity", r"v=\frac{m_1u_1+m_2u_2}{m_1+m_2}",
+     "The shared signed velocity equals initial total momentum divided by total mass."),
+    ("unit3JumpLaw", "Vertical jump and return",
+     r"u=\sqrt{2gh},\quad T=\frac{2u}{g}",
+     "Launch speed is the square root of twice gravity times rise. Equal-level flight time is twice launch speed divided by gravity."),
+    ("unit3HorizontalLaw", "Horizontal range from a height",
+     r"t=\sqrt{\frac{2h}{g}},\quad R=u_xt",
+     "Time is the square root of twice drop height divided by gravity. Range is horizontal speed times time."),
+    ("unit3PairedLaw", "Uniform slowing and speeding up",
+     r"\begin{aligned}t_1&=\frac{u_1-v_1}{a_1}\\a_2&=\frac{v_2^2-u_2^2}{2s_2}\\t_2&=\frac{2s_2}{u_2+v_2}\end{aligned}",
+     "Q1: convert speeds to metres per second, then divide their difference by the braking magnitude. Q2: divide the difference in squared speeds by twice distance. Divide twice distance by the sum of speeds for elapsed time."),
+    ("unit3DropLaw", "Free fall from rest",
+     r"h=\frac{gt^2}{2},\quad v=-gt",
+     "Height is half gravity times elapsed time squared. Velocity is negative gravity times elapsed time with upward positive."),
+]

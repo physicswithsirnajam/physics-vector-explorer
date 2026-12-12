@@ -16,6 +16,8 @@ const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
 const digestPattern = /^[0-9a-f]{64}$/;
+const originalPracticeType = 'independent_original_practice';
+const originalPracticeId = /^phys11-u03-original-alt(0[1-9]|1[0-6])$/;
 const interfaceFiles = ['catalogue.js', 'completion-views.js', 'interface.css', 'interface.js', 'stage-links.css', 'uncertainty-views.js'];
 const foundationFiles = ['lab.css', 'catalog.js', 'math.js', 'model-views.js', 'models.js', 'uncertainty.js', 'unit1-methods.js'];
 const sourceKeys = ['id', 'label', 'type', 'kind', 'textbookNumber', 'printedPages', 'wording', 'slo', 'assessment',
@@ -46,21 +48,50 @@ function readApprovedProjection(bytes, revision, digest) {
   return validateRecords(file.records, {...units[1],models:modelById,slo:/^P-11-A-0[1-7]$/});
 }
 
+function recordSha256(record) {
+  const canonical = value => Array.isArray(value) ? value.map(canonical) :
+    value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
+  return createHash('sha256').update(JSON.stringify(canonical(record))).digest('hex');
+}
+
+function validateApprovedUnit(records, unit) {
+  const validated = validateRecords(records, unit, false,
+    unit.originalPractice ? originalPracticeType : 'original_nbf_textbook');
+  if (unit.originalPractice && !unit.approvedRecordSha256) throw Error('Missing original practice fingerprints.');
+  if (unit.approvedRecordSha256 && (
+    Object.keys(unit.approvedRecordSha256).length !== Object.keys(unit.models).length ||
+    !records.every(record => Object.hasOwn(unit.approvedRecordSha256, record?.source?.id) &&
+      recordSha256(record) === unit.approvedRecordSha256[record.source.id]))) {
+    throw Error('The selected student projection must match its reviewed fingerprints.');
+  }
+  return validated;
+}
+
 function validateRecords(records, unit, review = false, sourceType = 'original_nbf_textbook') {
   const ids = new Set();
+  const originalPractice = sourceType === originalPracticeType;
+  const status = originalPractice ? 'provisional_ai_reviewed' :
+    review ? 'teacher_review_required' : 'approved_for_publication';
   return records.map(record => {
     const s = record?.source;
-    const kind = {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
+    const kind = originalPractice ? 'exercise' : {EX:'example', AS:'assignment', NP:'exercise'}[s?.id?.slice(-4, -2)];
     if (!fields(record, recordKeys) || !fields(s, sourceKeys) || !Object.hasOwn(unit.models, s.id) || record.model !== unit.models[s.id] || ids.has(s.id) ||
         record.id !== 'lab-' + s.id.toLowerCase() || record.grade !== 'XI' || record.subject !== 'Physics' ||
         record.unit !== unit.label || record.kind !== kind || s.type !== sourceType ||
         (unit.assessment && (s.assessment !== unit.assessment || s.kind !== kind)) ||
-        s.status !== (review ? 'teacher_review_required' : 'approved_for_publication') || s.teacherReviewRequired !== review ||
+        s.status !== status || s.teacherReviewRequired !== review ||
+        (originalPractice && (!originalPracticeId.test(s.id) || s.printedPages !== 'Not applicable' ||
+          s.textbookNumber !== 'Not applicable' || s.strictSummativeEligible !== false ||
+          s.printedReference !== undefined || s.discrepancyFlags !== undefined)) ||
         !Array.isArray(record.modes) || record.modes.join(',') !== 'learn,explore' ||
         !Array.isArray(record.hints) || !record.hints.length || !record.hints.every(string) ||
         !Array.isArray(s.slo) || !s.slo.length || !fields(s.frameworkCognitiveLevels, s.slo) || !s.slo.every(code => unit.slo.test(code) &&
           (unit.frameworkLevel ? s.frameworkCognitiveLevels?.[code] === unit.frameworkLevel :
             ['Application', 'Understanding'].includes(s.frameworkCognitiveLevels?.[code]))) ||
+        (unit.assessmentBySlo && (s.slo.length !== 1 || s.assessment !== unit.assessmentBySlo[s.slo[0]] ||
+          s.kind !== kind || (s.assessment === 'Formative' && s.strictSummativeEligible !== undefined &&
+            s.strictSummativeEligible !== false))) ||
         !Array.isArray(record.inputs) || !record.inputs.length || !record.inputs.every(input => fields(input, inputKeys) &&
           [input.id, input.label, input.unit].every(string) && [input.original, input.min, input.max, input.step].every(Number.isFinite)) ||
         ![record.title, record.question, record.required, record.objective, record.topic, record.model,
@@ -74,8 +105,8 @@ function validateRecords(records, unit, review = false, sourceType = 'original_n
     }
     ids.add(s.id);
     return {...record,
-      review: review ? 'Teacher review required' : 'Approved for student practice',
-      publication: review ? 'Private review only' : 'Student practice'};
+      review: originalPractice ? 'Provisionally AI-reviewed' : review ? 'Teacher review required' : 'Approved for student practice',
+      publication: originalPractice ? 'Public, ungraded Learn and Explore' : review ? 'Private review only' : 'Student practice'};
   });
 }
 
@@ -99,14 +130,15 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
   return file.units.map(entry => {
     const unit = contracts[entry.unit];
     if (!fields(entry, ['unit', 'ownerReview', 'publicationRights', 'records']) ||
-        entry.ownerReview !== 'approved_student_release' ||
-        entry.publicationRights !== 'cleared_for_publication' || !Array.isArray(entry.records) ||
+        entry.ownerReview !== (unit.originalPractice ? 'standing_policy_ai_reviewed' : 'approved_student_release') ||
+        entry.publicationRights !== (unit.originalPractice ? 'independent_original_content' : 'cleared_for_publication') || !Array.isArray(entry.records) ||
         !entry.records.length || entry.records.length !== Object.keys(unit.models).length) {
       throw Error('An eligible unit and its exact approved record set are required.');
     }
     const prefix = 'PHYS11-U' + String(unit.number).padStart(2, '0') + '-';
-    if (!entry.records.every(record => record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
-    return {unit, records:validateRecords(entry.records, unit)};
+    if (!entry.records.every(record => unit.originalPractice ? originalPracticeId.test(record?.source?.id) :
+      record?.source?.id?.startsWith(prefix))) throw Error('Wrong unit source ID.');
+    return {unit, records:validateApprovedUnit(entry.records, unit)};
   });
 }
 
@@ -115,8 +147,9 @@ function readPrivateReview(bytes, digest) {
     throw Error('The private review digest does not match.');
   }
   const file = JSON.parse(bytes);
+  const notesReview = file?.schema === 'psn-unit3-notes-review-v1';
   const unit = file?.schema === 'psn-unit2-review-v1' ? units[2] :
-    file?.schema === 'psn-unit3-notes-review-v1' ? units[3] : null;
+    notesReview || file?.schema === 'psn-unit3-print-review-v1' ? units[3] : null;
   if (!fields(file, ['schema','sourceSha256','ownerReview','publicationRights','records']) ||
       !unit || !digestPattern.test(file.sourceSha256) ||
       file.ownerReview !== 'pending' || file.publicationRights !== 'pending' ||
@@ -127,24 +160,33 @@ function readPrivateReview(bytes, digest) {
   }
   const reviewed = validateRecords(file.records, {...unit,
     models:Object.fromEntries(file.records.map(record => [record.source.id,record.model]))}, true,
-    unit.number === 3 ? 'private_teacher_notes' : 'original_nbf_textbook');
+    notesReview ? 'private_teacher_notes' : 'original_nbf_textbook');
   return {unit,records:reviewed};
 }
 
 function assembleOverlay(records, read, expansion = [], {privateReview = false, reviewBase} = {}) {
   if (reviewBase && !privateReview) throw Error('Review discovery is private only.');
   const cumulative = [...records, ...expansion.flatMap(entry => entry.records)];
-  const containsHeld = expansion.some(({records}) => records.some(record => record.source.teacherReviewRequired));
-  if (containsHeld !== privateReview || (privateReview && expansion.some(({records}) =>
-    records.some(record => record.source.status !== 'teacher_review_required' || !record.source.teacherReviewRequired)))) {
-    throw Error('Held records require an explicit private review overlay.');
+  const reviewExpansion = expansion.filter(({records}) =>
+    records.some(record => record.source.teacherReviewRequired));
+  if (Boolean(reviewExpansion.length) !== privateReview || reviewExpansion.some(({records}) =>
+    records.some(record => record.source.status !== 'teacher_review_required' || !record.source.teacherReviewRequired))) {
+    throw Error('Held records require an explicit private review overlay and a uniformly held unit.');
   }
-  const reviewUnits = privateReview ? expansion.map(({unit}) => unit.label) : [];
+  const reviewUnits = reviewExpansion.map(({unit}) => unit.label);
   const validation = Vm.createContext({PSNApprovedActivities: cumulative, PSNStudentRelease: true,
     PSNAcademicOnly: true, PSNLabReviewUnits:reviewUnits});
   const root = 'local-dev/math-foundation/';
   const hasMotion = expansion.some(({unit}) => unit.number === 3);
-  if (hasMotion && !privateReview) throw Error('Motion activities are held for private review.');
+  if (hasMotion && !privateReview) {
+    const motionEntries = expansion.filter(({unit}) => unit.number === 3);
+    const selected = motionEntries[0].records;
+    if (motionEntries.length !== 1 || !selected.length || selected.length !== Object.keys(units[3].models).length) {
+      throw Error('Motion activities are held for private review until the exact scope is selected.');
+    }
+    // Use the repository-owned contract, even when the caller passed a unit object.
+    validateApprovedUnit(selected.map(({review, publication, ...record}) => record), units[3]);
+  }
   const motionEngines = ['unit-03-motion-engine.js','unit-03-collision-engine.js'];
   if (hasMotion) {
     Vm.runInContext('globalThis.window = globalThis;',validation,{timeout:1000});
@@ -189,11 +231,16 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
     files.set('numerical-laboratory/vectors.js', read(base + 'vectors.js'));
     if (hasMotion) {
       const scripts = motionEngines.map(engine => '  <script src="../../portal/' + engine + '" defer></script>').join('\n');
+      index = replaceOnce(index, '  <script src="../math.js" defer></script>',
+        '  <script src="../motion-formulas.js" defer></script>\n  <script src="../math.js" defer></script>');
+      files.set('numerical-laboratory/motion-formulas.js', read(base + 'motion-formulas.js'));
       index = replaceOnce(index, '  <script src="catalogue.js" defer></script>', scripts +
         '\n  <script src="../motion-review.js" defer></script>\n  <script src="catalogue.js" defer></script>');
       files.set('numerical-laboratory/motion-review.js', read(base + 'motion-review.js'));
     }
-    if (!privateReview || reviewBase) addUnitDiscovery(files, reviewBase || read, expansion, privateReview);
+    if (!privateReview || reviewBase) {
+      addUnitDiscovery(files, reviewBase || read, privateReview ? reviewExpansion : expansion, privateReview);
+    }
   }
   files.set(releasePath + 'index.html', index);
   files.set(releasePath + 'approved-activities.js',
@@ -209,7 +256,7 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
   const path = 'portal/learning-catalog.json';
   const catalog = JSON.parse(files.get(path) ?? read(path));
   const grade = catalog.grades.find(item => item.grade === 11);
-  for (const {unit} of expansion) {
+  for (const {unit, records} of expansion) {
     const row = grade?.units.find(item => item.unit === unit.number);
     const id = 'numerical-lab-unit' + unit.number;
     if (!row || row.landingHref !== './' + unit.desk || catalog.resources.some(item => item.id === id) ||
@@ -236,6 +283,19 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
       insert('exam-quick-access.html',
         '<li><a href="./unit-03-numericals.html">Textbook Numericals 3.1–3.8 (worked) <span aria-hidden="true">↗</span></a></li>',
         '<li>' + link + '</li>');
+      const names = {EX:'Worked example', AS:'Assignment', NP:'End-of-unit numerical'};
+      const activities = records.map(({source}) => {
+        if (source.type === originalPracticeType && originalPracticeId.test(source.id)) {
+          return '<li><a href="' + href + '#lab-' + source.id + '">Original practice ' +
+            Number(source.id.slice(-2)) + '</a></li>';
+        }
+        const match = /^PHYS11-U03-(EX|AS|NP)([0-9]{2})$/.exec(source.id);
+        if (!match) throw Error('Invalid direct activity discovery ID.');
+        return '<li><a href="' + href + '#lab-' + source.id.toLowerCase() + '">' +
+          names[match[1]] + ' 3.' + Number(match[2]) + '</a></li>';
+      });
+      insert('unit-03-numericals.html', '</h1>',
+        '<nav aria-label="Unit 3 Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
     }
     if (unit.number === 2 || unit.number === 3) {
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
@@ -266,4 +326,4 @@ if (require.main === module) {
   console.log(destination);
 }
 
-module.exports = {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay};
+module.exports = {readApprovedProjection, readApprovedExpansion, readPrivateReview, assembleOverlay, recordSha256};

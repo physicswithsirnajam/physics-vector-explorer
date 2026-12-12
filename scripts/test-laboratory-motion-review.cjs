@@ -31,8 +31,40 @@ near(c.v2,25/3);
 near(c.momentumBefore,c.momentumAfter);
 near(c.kineticBefore,c.kineticAfter);
 assert.throws(()=>evaluate('motion-collision',{m1:5,m2:10,u1:5,u2:5}), /approach and collide/);
+const jump = evaluate('jump',{h:5,g:10});
+near(jump.results[1][1],2);
+assert.match(jump.substitution,/10 × 5/);
+const launch = evaluate('horizontal',{h:20,u:6,g:10});
+near(launch.results[0][1],12);
+assert.match(launch.substitution,/6 × 2/);
+const pair = evaluate('paired-kinematics',{u:72,v:36,a:2,carInitial:4,carFinal:8,carDistance:24});
+for (const [index, expected] of [5,1,4].entries()) near(pair.results[index][1],expected);
+assert.match(pair.intermediate,/10 m\/s.*6 m\/s/);
+assert.throws(()=>evaluate('paired-kinematics',{u:0,v:1,a:2,carInitial:4,carFinal:8,carDistance:24}),{name:'RangeError'});
+const drop = evaluate('drop',{t:3,g:10});
+near(drop.results[1][1],-30);
+assert.match(drop.substitution,/−10 × 3/);
+const sticking = evaluate('motion-sticking',{m1:2,m2:3,u1:5,u2:0});
+near(sticking.v1,2);
+near(sticking.v2,2);
+assert.ok(sticking.kineticAfter < sticking.kineticBefore);
+
 const units = require('../local-dev/math-foundation/interface/units.cjs');
 const {assembleOverlay} = require('../local-dev/math-foundation/interface/release-overlay.cjs');
-assert.deepEqual(units[3].models,{});
+assert.ok(units[3].originalPractice);
+assert.equal(Object.keys(units[3].models).length,16);
+assert.deepEqual(Object.keys(units[3].models),Object.keys(units[3].approvedRecordSha256));
+const reversal = evaluate('motion-constant',{u:-2.5,a:.8,t:5});
+near(reversal.s,-2.5);
+near(reversal.distance,5.3125);
+for (const [speed,angle,time,peak,range] of [
+  [8,55,1.336027799,2.188819806,6.130512511],
+  [16,40,2.096758768,5.391082225,25.699366439],
+  [11,25,.947767763,1.101495903,9.448662346]]) {
+  const result = evaluate('motion-projectile',{speed,angle,gravity:9.81});
+  near(result.flightTime,time);
+  near(result.maxHeight,peak);
+  near(result.range,range);
+}
 assert.throws(()=>assembleOverlay([],read,[{unit:units[3],records:[]}]),/held for private review/);
 console.log('PASS Unit 3 shared-adapter oracles, signed reversal, complementary range, momentum/energy, invalid domains and private-only boundary.');

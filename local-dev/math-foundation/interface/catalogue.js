@@ -91,6 +91,7 @@ const LabCatalogue = (() => {
     const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     for (const item of records) {
       const review = globalThis.PSNLabReviewUnits?.includes(item.unit);
+      const originalPractice = item.source.type === 'independent_original_practice';
       const notesDerived = item.source.type === 'private_teacher_notes';
       const academic = item.source.type === 'original_nbf_textbook' || notesDerived;
       if (notesDerived && !review) throw new TypeError('Notes-derived activities require private review.');
@@ -98,7 +99,13 @@ const LabCatalogue = (() => {
         item.source.status === 'approved_for_publication' : item.source.teacherReviewRequired === true &&
         item.source.status === 'teacher_review_required';
       const sourceId = item.source.id;
-      const sourceOK = academic
+      const sourceOK = originalPractice
+        ? globalThis.PSNStudentRelease && !review && item.unit === 'Unit 3' &&
+          /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(sourceId) &&
+          item.id === 'lab-' + sourceId && item.source.status === 'provisional_ai_reviewed' &&
+          item.source.teacherReviewRequired === false && item.source.strictSummativeEligible === false &&
+          item.modes.join(',') === 'learn,explore'
+        : academic
         ? /^PHYS[0-9]{2}-U[0-9]{2}-(EX|AS|NP)[0-9]{2}$/.test(sourceId) &&
           item.id === 'lab-' + sourceId.toLowerCase() && statusOK
         : identifier.test(sourceId);

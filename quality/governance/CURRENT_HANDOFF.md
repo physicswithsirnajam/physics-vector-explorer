@@ -266,3 +266,19 @@ The private Unit 3 review records the supplied print extract, historical source 
 ### Verified governance merge baseline and Unit 3 decisions · 12 December 2026 PKT
 
 PR #569 merged at `26a9398c5e9e52409af1b67452cf9c085ad685ce`. Five post-merge checks passed. The versioned readiness register now records direct FBISE assessment classification and the NBF edition evidence, 16 Unit 3, 10 Unit 4, 11 Unit 5 and two original practice activities each for Units 6–10. The 47 activities are private and held. The next release can add a maximum of 16 Unit 3 activities once exact teacher, rights and release decisions are recorded and the selected motion adapters and allowlist are reviewed. Keep the 26 already verified public activities and recovery points in place, along with both reviewer gates. Grade XI MCQ Phase A remains primary, with Unit 7 next. [Merged synthetic pilot](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/569) · [Laboratory readiness](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
+
+### Unit 3 production-compatible preflight · 12 December 2026 PKT
+
+PR #570 merged at `e2e68a19aadb6b1e6faf13db2ced0f1f427f8158`. Four retrieved post-merge workflows passed. The code-only Unit 3 adapter change stages 26 retained and 16 held activities in the private preview. Focused browser testing verified live Learn/Explore calculations, the 16 direct links, shared return navigation and responsive views. The existing 26-activity live release remains in place. The conditional cumulative ceiling is 42, subject to exact teacher and rights decisions, release authorization, approved projection pins and the protected signing, recovery and deployment procedure. The later preview has 58 held activities and preserves the existing academic priority. [Laboratory readiness](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
+
+### Later-unit exercise continuation · 12 December 2026 PKT
+
+Unit 3's existing production preflight and exact decision sheet are current. The live release remains 26 activities. The private preview now holds 74 activities, including eight additional historical-audit numbered exercises in each of Units 6 and 8. Units 4–5 have fingerprint-bound notes-position review packages pending exact printed sources. Units 7 and 9 retain historical numbered-source qualifications and Unit 10 awaits exact numbered material. The Laboratory remains the authorized parallel workstream. Grade XI MCQ Phase A remains primary, with Unit 7 next. [Readiness register](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
+
+### Exact Unit 3 teacher decision · 12 December 2026 PKT
+
+All 16 exact Unit 3 activities received qualified owner academic approval. The existing preflight and the 26-activity production baseline remain current. The chapter-derived selection requires evidence-backed rights and separate protected release authorization before it is added in the existing draft PR. An independent 16-item alternative batch was privately authored and checked without changing the 100-activity checkpoint. Later-unit work retains source gates. Routine QC and implementation continue under delegated authority. MCQ Phase A remains primary, with Unit 7 next.
+
+### Standing original Laboratory policy · 12 December 2026 PKT
+
+The owner authorized original public ungraded Laboratory practice after exact-version scientific, technical and accessibility QC. The candidate Unit 3 release adds sixteen original activities through exact allowlist pins. Retain the existing offline signing, independent recovery and protected publication process. The teacher-approved Unit 3 textbook batch remains separately held for rights. Complete the reviewed cumulative cutover, then continue exact Units 4–5 reconciliation and the eligible later-unit batches. MCQ Phase A remains the primary workstream, with Unit 7 next.

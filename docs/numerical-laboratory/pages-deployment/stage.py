@@ -15,7 +15,7 @@ import tempfile
 sys.dont_write_bytecode = True
 
 from compose import (
-    BANK, CUMULATIVE_EXPANSION_LIMIT, FEEDBACK, LAB_ADD, LAB_EXPANSION_ADD, RESTRICTED, STUDENT,
+    BANK, CUMULATIVE_EXPANSION_LIMIT, FEEDBACK, LAB_ADD, LAB_EXPANSION_ADD, LAB_MOTION_ADD, RESTRICTED, STUDENT,
     laboratory, unit5, verified_input,
 )
 from package_pages import pack
@@ -170,7 +170,9 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 staged_expansion.write_bytes(expansion)
                 pins["laboratory_expansion_sha256"] = expansion_pin
                 additions |= LAB_EXPANSION_ADD
-            apply(laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin), additions)
+            generated = laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin)
+            additions |= LAB_MOTION_ADD & generated.keys()
+            apply(generated, additions)
             final_paths |= additions
             if staged_expansion:
                 staged_expansion.unlink()

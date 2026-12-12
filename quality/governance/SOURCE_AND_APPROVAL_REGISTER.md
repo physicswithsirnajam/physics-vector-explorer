@@ -68,3 +68,7 @@ V404 / [#503](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 ## 6 December 2026 — Unit 1 Numerical Laboratory
 
 Owner academic approval and publication rights cover the exact **15 Unit 1** Learn and Explore activities for public ungraded learning and the exact **32 Unit 5** approved continuity feedback rows. The private source and approval records remain privately retained. This records owner approval; independent certification requires separate evidence. No protected student data, cloud scoring, teacher-only materials or unapproved variants were part of this release. [Controlled deployment](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47683208537) · [Live verification](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/47685325267)
+
+### Unit 3 Laboratory academic approval · 12 December 2026 PKT
+
+The owner, acting as a qualified Physics teacher, approved all 16 exact Translatory Motion activities for public, ungraded Learn and Explore. The private decision register pins each record to the reviewed manifest. Fifteen summative activities, one formative activity and three study-only exclusions retain their dispositions. The supplied edition and chapter substantiate provenance. The available documentation does not establish a Unit 3 publication permission grant. Rights and protected release authorization remain pending, and the active production selection is empty. A separate sixteen-item original practice batch is held for exact-version review.
