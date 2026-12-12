@@ -20,6 +20,8 @@ Continue offline signing until the owner separately approves an alternative trus
 
 Owner actions remain limited to exact-version academic and rights decisions, reviewed merges, distinct security authority operations, independent storage custody and protected production approval.
 
+The owner delegates routine scientific QC, calculations, source reconciliation, academic preparation, implementation, test emulation, corrections and technical release preparation. Continue eligible work autonomously and reuse results while the exact inputs and trust boundaries stay the same. Escalate qualified human review, rights, unavailable source evidence and security or publication authorization as separate decisions. Release selections may be a subset of the academically approved records when matching rights and protected release authorization exist for every selected fingerprint.
+
 ## Verified cumulative baseline and next maintenance increment
 
 After the verified Unit 2 release, code-only merges do not replace the served release. Preserve Units 1 and 2 in the next normal cumulative release. A change to intended public bytes requires an independently reviewed source revision, approved inventory, signed input and recovery. Retain the legacy Unit 1 scope for separately authorized recovery. Both deployment workflows use explicit dispatch. Leave publishing outside pull-request and push checks. [External release audit](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/48600086684)

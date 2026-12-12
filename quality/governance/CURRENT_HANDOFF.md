@@ -274,3 +274,7 @@ PR #570 merged at `e2e68a19aadb6b1e6faf13db2ced0f1f427f8158`. Four retrieved pos
 ### Later-unit exercise continuation · 12 December 2026 PKT
 
 Unit 3's existing production preflight and exact decision sheet are current. The live release remains 26 activities. The private preview now holds 74 activities, including eight additional historical-audit numbered exercises in each of Units 6 and 8. Units 4–5 have fingerprint-bound notes-position review packages pending exact printed sources. Units 7 and 9 retain historical numbered-source qualifications and Unit 10 awaits exact numbered material. The Laboratory remains the authorized parallel workstream. Grade XI MCQ Phase A remains primary, with Unit 7 next. [Readiness register](../../docs/numerical-laboratory/pages-deployment/UNIT_READINESS_REGISTER.md)
+
+### Exact Unit 3 teacher decision · 12 December 2026 PKT
+
+All 16 exact Unit 3 activities received qualified owner academic approval. The existing preflight and the 26-activity production baseline remain current. The chapter-derived selection requires evidence-backed rights and separate protected release authorization before it is added in the existing draft PR. An independent 16-item alternative batch was privately authored and checked without changing the 100-activity checkpoint. Later-unit work retains source gates. Routine QC and implementation continue under delegated authority. MCQ Phase A remains primary, with Unit 7 next.
