@@ -143,7 +143,30 @@
       "nextUnitPrintedPages": [
         77,
         87
-      ]
+      ],
+      "privateRecordIntegrity": {
+        "unit4": 17,
+        "unit5": 11,
+        "matchedFingerprints": 28,
+        "packageSha256": "508dae1b9a0bf026cd954a27ee57adb8a4aabbf24b6e23b8fbb82bf7d7dda07e",
+        "unit4BaselineModelOracle": {
+          "recordsPassed": 17,
+          "quantityComparisonsPassed": 31,
+          "scope": "Archived private model calculations only, not printed-source or public release certification"
+        }
+      }
+    },
+    "temporaryExecutionSequence": {
+      "ownerDirectedOn": "2026-12-12",
+      "scope": "Finish eligible Numerical Laboratory releases for Units 4–10 while the owner prepares unit-wise MCQ scans; then prioritize batch MCQ import and remaining Phase A coverage. This is an explicit execution-order exception, not completion or replacement of Phase A; active MCQ unit remains 7.",
+      "ownerReportedPublicationSwitch": "false; owner confirmed, fresh settings readback unavailable",
+      "mcqIntake": {
+        "ownerEstimatedQuestionCount": "3000+",
+        "verifiedImportedCount": 0,
+        "sourceStatus": "scanning in progress; source ownership/publication rights and exact counts not yet verified",
+        "method": "reuse existing schema, loader and validators; scan extraction, source positions and keys, duplicate detection against current bank, intact scenario groups/figures, item-level SLO and cognitive review, exception queue, eligible additive releases, solo and arbitrary mixed-unit regression",
+        "publication": "only rights-cleared and academically eligible items; no automatic public release"
+      }
     }
   },
   "phaseOrder": [
