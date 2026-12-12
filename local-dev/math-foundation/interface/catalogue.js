@@ -64,6 +64,7 @@ const LabCatalogue = (() => {
   }
 
   function extension(model) {
+    if (typeof LabRotationPractice !== 'undefined' && Object.hasOwn(LabRotationPractice.models, model)) return LabRotationPractice.models[model];
     if (typeof LabMotionReview !== 'undefined' && Object.hasOwn(LabMotionReview.models, model)) return LabMotionReview.models[model];
     if (typeof LabVectorPilot !== 'undefined' && Object.hasOwn(LabVectorPilot.models, model)) return LabVectorPilot.models[model];
   }
@@ -100,8 +101,9 @@ const LabCatalogue = (() => {
         item.source.status === 'teacher_review_required';
       const sourceId = item.source.id;
       const sourceOK = originalPractice
-        ? globalThis.PSNStudentRelease && !review && item.unit === 'Unit 3' &&
-          /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(sourceId) &&
+        ? globalThis.PSNStudentRelease && !review && (
+          item.unit === 'Unit 3' && /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(sourceId) ||
+          item.unit === 'Unit 4' && /^phys11-u04-original-alt(0[1-9]|1[0-7])$/.test(sourceId)) &&
           item.id === 'lab-' + sourceId && item.source.status === 'provisional_ai_reviewed' &&
           item.source.teacherReviewRequired === false && item.source.strictSummativeEligible === false &&
           item.modes.join(',') === 'learn,explore'
