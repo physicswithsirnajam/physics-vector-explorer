@@ -44,11 +44,12 @@ async function main() {
       await expect(page.locator('#symbol math')).toHaveCount(1);
       check='Explore, invalid input and reset';
       await page.getByRole('button',{name:'Explore',exact:true}).click();
+      const explorationBaseline=await result.innerText();
       const input=page.locator('#inputs input[type=number]').first();
       await input.fill(String(Number(await input.getAttribute('max'))+1));
       await expect(result).toHaveText('Unavailable');
       await page.locator('#reset').click();
-      await expect(result).toHaveText(baseline);
+      await expect(result).toHaveText(explorationBaseline);
       check='mobile overflow';
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),id);
       check='presentation';

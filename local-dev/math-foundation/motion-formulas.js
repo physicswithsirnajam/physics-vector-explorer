@@ -12,3 +12,11 @@ formulaCatalog.unit5RampWork = {
     ['mtr',{},[['mtd',{},[['mrow',{},[['mi',{},['W']],['mo',{},['=']],['msub',{},[['mi',{},['F']],['mo',{},['∥']]]],['mi',{},['s']],['mo',{},['=']],['mi',{},['m']],['mi',{},['g']],['mi',{},['h']]]]]]]]
   ]], slots:{}
 };
+
+formulaCatalog.unit5StoppingWork = {
+  revision:1,title:'Work–energy theorem for stopping',
+  fallback:'Negative force times stopping distance equals the change in kinetic energy, from one half mass times initial speed squared to zero.',
+  tree:['mrow',{},[['mo',{},['−']],['mi',{},['F']],['mi',{},['d']],['mo',{},['=']],['mo',{},['−']],
+    ['mfrac',{},[['mn',{},['1']],['mn',{},['2']]]],['mi',{},['m']],['msup',{},[['mi',{},['v']],['mn',{},['2']]]]]],
+  slots:{}
+};

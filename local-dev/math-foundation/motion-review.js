@@ -284,7 +284,47 @@ const LabMotionReview = (() => {
     }
   };
 
+  const stoppingWork={
+    ...worked('Work against motion','unit5StoppingWork',inputs=>{
+      const {mass,speed,force}=inputs;
+      if (![mass,speed,force].every(Number.isFinite) || mass<=0 || speed<0 || force<=0) {
+        throw new RangeError('Use a positive mass and opposing force, and a nonnegative initial speed.');
+      }
+      const kinetic=mass*speed**2/2, distance=kinetic/force;
+      return {inputs,substitution:`K = ½ × ${mass} × ${speed}²; d = ${format(kinetic)} ÷ ${force}`,
+        intermediate:'The force points opposite travel. Its negative work removes the initial kinetic energy.',
+        results:[['Stopping distance',distance,'m'],['Initial kinetic energy',kinetic,'J'],['Work by opposing force',-kinetic,'J']]};
+    }),
+    setup(item,current,canvas) {
+      const {speed,force}=current.inputs, distance=current.results[0][1];
+      canvas.replaceChildren();
+      canvas.dataset.setupModel=item.model;
+      canvas.setAttribute('viewBox','0 0 390 190');
+      function add(tag,attrs,value) {
+        const element=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for (const [key,val] of Object.entries(attrs)) element.setAttribute(key,val);
+        if(value!==undefined) element.textContent=value;
+        canvas.append(element);
+      }
+      const text=(x,y,value)=>add('text',{x,y,fill:'currentColor','font-size':13,'text-anchor':'middle'},value);
+      const description='Forward is right. A constant opposing force acts while the cart moves. The track is level and the drawing is schematic.';
+      add('title',{id:'physical-setup-title'},'Cart stopped by a constant opposing force');
+      add('desc',{id:'physical-setup-desc'},description);
+      add('path',{d:'M24 111 H366',stroke:'#245984','stroke-width':3});
+      add('rect',{x:80,y:81,width:60,height:27,rx:4,fill:'#f2d59e',stroke:'#172b45'});
+      if (speed>0) {
+        add('path',{d:'M143 82 H189 l-8 -5 m8 5 l-8 5 M77 95 H35 l8 -5 m-8 5 l8 5',stroke:'#146d5c',fill:'none','stroke-width':2});
+        text(271,84,`Forward speed ${format(speed)} m/s`);
+        text(271,105,`Opposing force ${format(force)} N`);
+      } else text(271,95,'Initially at rest');
+      text(195,148,`Stopping distance ${format(distance)} m`);
+      text(195,174,'Schematic · arrows show direction');
+      return description;
+    }
+  };
+
   const workedModels = {
+    'work-stop-track':stoppingWork,
     reviewRampWorkGraph:rampModel,
     'motion-recoil-frames': {...worked('Recoil and relative velocity','unit3RecoilFrames',inputs=>{
       const {m,w}=inputs, M=inputs.massA ?? inputs.M;if(![M,m,w].every(Number.isFinite)||M<=0||m<=0||w<0)throw new RangeError('Use positive masses and nonnegative speed.');

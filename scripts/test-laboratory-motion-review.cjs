@@ -121,3 +121,7 @@ near(values(rotation['rotation-centrifuge'].calculate({diameter:.6,rpm:120}))[0]
 assert.throws(()=>rotation['rotation-wheel-counts'].calculate({turnsA:1,turnsB:2,elapsed:0}),{name:'RangeError'});
 assert.throws(()=>rotation['rotation-stop'].calculate({w:1,elapsed:0}),{name:'RangeError'});
 console.log('PASS compliant recoil control and explicit Unit 4 method inputs and arithmetic.');
+
+assert.deepEqual(values(evaluate('work-stop-track',{mass:4,speed:3,force:2})),[9,18,-18]);
+assert.ok(values(evaluate('work-stop-track',{mass:4,speed:0,force:2})).every(value=>value===0));
+assert.throws(()=>evaluate('work-stop-track',{mass:4,speed:3,force:0}),{name:'RangeError'});
