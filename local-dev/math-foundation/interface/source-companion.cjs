@@ -53,7 +53,7 @@ const groups = Object.freeze({
       ['4.6',15,'Composite inertia; convert the applied tangential force to torque and adapt the mass arrangement','partial'],
       ['4.7',11,'Rotation rate in revolutions per minute for a target inward acceleration','same'],
       ['4.8',2,'Arc-length relation; the worked inverse is a check, and length is not an input','partial'],
-      ['4.9',5,'Uniform angular braking; stopping time in seconds and minutes','same']
+      ['4.9',5,'Uniform angular braking; revolutions are shown, but elapsed stopping time is calculated rather than supplied','partial']
     ]]
   ]
 });
