@@ -20,6 +20,36 @@
       "validComponentStates": 106,
       "invalidStatesRejected": 10,
       "status": "Private component and baseline visual review; no public selection; three study-only prompts not part of interactive approval."
+    },
+    "latestModelSetupPublication": {
+      "sourceRevision": "919c5c0f3d745e76884eba95b0a77bb9018b9f55",
+      "deploymentRun": 49069222291,
+      "externalVerificationRun": 49069887265,
+      "activityCount": 59,
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsDenied": 13,
+      "catalogueSha256": "063249b67e1cf6fb0e86971514d4e4b8d8b47142e4e0dfb47e9dc190689774de"
+    },
+    "ownerConsent": {
+      "date": "2026-12-13",
+      "scope": "Standing portal-owner publication consent for material the owner controls or has authorization to publish; not independent evidence of permission from third-party copyright owners.",
+      "noRepeatRoutineOwnerConsent": true,
+      "thirdPartyHolds": "unchanged"
+    },
+    "referenceCompanion": {
+      "status": "draft_not_deployed",
+      "unit3": {
+        "knownPrompts": 20,
+        "sameSkillLinks": 17,
+        "unlinkedGaps": 3
+      },
+      "unit4": {
+        "knownNumberedPositions": 17,
+        "sameSkillLinks": 6,
+        "partialSkillLinks": 11,
+        "sourceStatus": "provisional indexed/notes reconciliation"
+      },
+      "scope": "Reference numbers and independently authored skill labels only; no textbook question/answer reproduction, not exact worked solutions or textbook coverage certification."
     }
   },
   "units": [
@@ -34,7 +64,7 @@
           "activityId": "lab-phys11-u01-ex01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-EX01",
           "printedPages": "9–10",
           "slo": [
@@ -54,7 +84,7 @@
           "activityId": "lab-phys11-u01-ex02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-EX02",
           "printedPages": "13–14",
           "slo": [
@@ -74,7 +104,7 @@
           "activityId": "lab-phys11-u01-ex03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-EX03",
           "printedPages": "17–18",
           "slo": [
@@ -94,7 +124,7 @@
           "activityId": "lab-phys11-u01-ex04",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-EX04",
           "printedPages": "18",
           "slo": [
@@ -114,7 +144,7 @@
           "activityId": "lab-phys11-u01-as01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-AS01",
           "printedPages": "10",
           "slo": [
@@ -134,7 +164,7 @@
           "activityId": "lab-phys11-u01-as02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-AS02",
           "printedPages": "14",
           "slo": [
@@ -154,7 +184,7 @@
           "activityId": "lab-phys11-u01-as03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-AS03",
           "printedPages": "18",
           "slo": [
@@ -174,7 +204,7 @@
           "activityId": "lab-phys11-u01-np01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP01",
           "printedPages": "20",
           "slo": [
@@ -194,7 +224,7 @@
           "activityId": "lab-phys11-u01-np02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP02",
           "printedPages": "20",
           "slo": [
@@ -214,7 +244,7 @@
           "activityId": "lab-phys11-u01-np03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP03",
           "printedPages": "20",
           "slo": [
@@ -234,7 +264,7 @@
           "activityId": "lab-phys11-u01-np04",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP04",
           "printedPages": "20–21",
           "slo": [
@@ -256,7 +286,7 @@
           "activityId": "lab-phys11-u01-np05",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP05",
           "printedPages": "21",
           "slo": [
@@ -276,7 +306,7 @@
           "activityId": "lab-phys11-u01-np06",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP06",
           "printedPages": "21",
           "slo": [
@@ -296,7 +326,7 @@
           "activityId": "lab-phys11-u01-np07",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP07",
           "printedPages": "21",
           "slo": [
@@ -316,7 +346,7 @@
           "activityId": "lab-phys11-u01-np08",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U01-NP08",
           "printedPages": "21",
           "slo": [
@@ -334,7 +364,7 @@
       "liveCount": 15,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "preserve rights dispositions and verify model setup",
+      "nextEvidence": "Retain previous exact release; independent full chapter completeness remains separate.",
       "selectedIndependentOriginalIds": []
     },
     {
@@ -348,7 +378,7 @@
           "activityId": "lab-phys11-u02-ex01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-EX01",
           "printedPages": "24–25",
           "slo": [
@@ -368,7 +398,7 @@
           "activityId": "lab-phys11-u02-ex02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-EX02",
           "printedPages": "27",
           "slo": [
@@ -388,7 +418,7 @@
           "activityId": "lab-phys11-u02-ex03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-EX03",
           "printedPages": "29",
           "slo": [
@@ -408,7 +438,7 @@
           "activityId": "lab-phys11-u02-as01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-AS01",
           "printedPages": "25",
           "slo": [
@@ -428,7 +458,7 @@
           "activityId": "lab-phys11-u02-as02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-AS02",
           "printedPages": "27",
           "slo": [
@@ -448,7 +478,7 @@
           "activityId": "lab-phys11-u02-as03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-AS03",
           "printedPages": "29",
           "slo": [
@@ -468,7 +498,7 @@
           "activityId": "lab-phys11-u02-np01",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-NP01",
           "printedPages": "31",
           "slo": [
@@ -488,7 +518,7 @@
           "activityId": "lab-phys11-u02-np02",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-NP02",
           "printedPages": "31",
           "slo": [
@@ -508,7 +538,7 @@
           "activityId": "lab-phys11-u02-np03",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-NP03",
           "printedPages": "31",
           "slo": [
@@ -528,7 +558,7 @@
           "activityId": "lab-phys11-u02-np04",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-NP04",
           "printedPages": "31",
           "slo": [
@@ -548,7 +578,7 @@
           "activityId": "lab-phys11-u02-np05",
           "sourceEvidence": "retained_approved_release",
           "status": "live",
-          "modelSetup": "repaired_or_retained_candidate_not_yet_deployed",
+          "modelSetup": "live_verified_corrected_release",
           "sourceId": "PHYS11-U02-NP05",
           "printedPages": "31",
           "slo": [
@@ -566,7 +596,7 @@
       "liveCount": 11,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "preserve rights dispositions and verify model setup",
+      "nextEvidence": "Retain previous exact release; independent full chapter completeness remains separate.",
       "selectedIndependentOriginalIds": []
     },
     {
@@ -974,7 +1004,7 @@
       "liveCount": 16,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "preserve rights dispositions and verify model setup",
+      "nextEvidence": "Retain exact academic approval and model QC; unresolved third-party reproduction authorization. Companion navigation may link original practice without reproducing numbered problems.",
       "selectedIndependentOriginalIds": []
     },
     {
@@ -988,7 +1018,7 @@
           "activityId": "lab-phys11-u04-np02",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP03",
@@ -997,7 +1027,7 @@
           "activityId": "lab-phys11-u04-np03",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP05",
@@ -1006,7 +1036,7 @@
           "activityId": "lab-phys11-u04-np05",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP07",
@@ -1015,7 +1045,7 @@
           "activityId": "lab-phys11-u04-np07",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP09",
@@ -1024,7 +1054,7 @@
           "activityId": "lab-phys11-u04-np09",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP01",
@@ -1033,7 +1063,7 @@
           "activityId": "lab-phys11-u04-np01",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP04",
@@ -1042,7 +1072,7 @@
           "activityId": "lab-phys11-u04-np04",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP06",
@@ -1051,7 +1081,7 @@
           "activityId": "lab-phys11-u04-np06",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-NP08",
@@ -1060,7 +1090,7 @@
           "activityId": "lab-phys11-u04-np08",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-EX01",
@@ -1069,7 +1099,7 @@
           "activityId": "lab-phys11-u04-ex01",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-EX02",
@@ -1078,7 +1108,7 @@
           "activityId": "lab-phys11-u04-ex02",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-EX03",
@@ -1087,7 +1117,7 @@
           "activityId": "lab-phys11-u04-ex03",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-EX04",
@@ -1096,7 +1126,7 @@
           "activityId": "lab-phys11-u04-ex04",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-AS01",
@@ -1105,7 +1135,7 @@
           "activityId": "lab-phys11-u04-as01",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-AS02",
@@ -1114,7 +1144,7 @@
           "activityId": "lab-phys11-u04-as02",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-AS03",
@@ -1123,7 +1153,7 @@
           "activityId": "lab-phys11-u04-as03",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         },
         {
           "position": "PHYS11-U04-AS04",
@@ -1132,7 +1162,7 @@
           "activityId": "lab-phys11-u04-as04",
           "sourceEvidence": "historical_notes_or_audit_not_exact_print",
           "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "modelSetup": "private_component_QC_passed_not_public"
         }
       ],
       "liveIndependentOriginalIds": [
@@ -1157,7 +1187,7 @@
       "liveCount": 17,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "Obtain authorized exact page images or publisher copy; check all printed subparts, diagrams and data against retained notes; secure publication permission or document eligible alternative use.",
+      "nextEvidence": "Exact May 2025 printed pp53–76, academic review of exact selection, and third-party reproduction authorization still needed.",
       "indexedCandidateReconciliation": {
         "examples": 4,
         "assignments": 4,
@@ -1166,7 +1196,16 @@
         "printedChapterRange": "53–76",
         "status": "All indexed numbered headings/positions found and retained notes-position counts agree; direct page-image, multi-part, given/figure/answer and rights verification pending."
       },
-      "selectedIndependentOriginalIds": []
+      "selectedIndependentOriginalIds": [],
+      "notesReview": {
+        "sourceSha256": "122c522828639f9530780899ed6acd81c03490f98449f52e1e64eb080ef3c13b",
+        "reviewPackageSha256": "48bd3d7840e582d36ef6485345c9fa7cb441d50659eb079b3337f299b6a396ee",
+        "modelStatesPassed": 104,
+        "independentComparisonsPassed": 198,
+        "invalidStatesRejected": 3,
+        "privateInterfaceComponentActivitiesPassed": 17,
+        "fullHostedRoutes": "pending"
+      }
     },
     {
       "unit": 5,
