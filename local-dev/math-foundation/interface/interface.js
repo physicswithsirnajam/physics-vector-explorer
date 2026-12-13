@@ -105,6 +105,7 @@ function render() {
   physicalSetup.toggleAttribute('hidden', !snapshot || !customSetup);
   physicalSetup.replaceChildren();
   delete physicalSetup.dataset.activityId;
+  delete physicalSetup.dataset.setupModel;
   delete byId('diagram').dataset.setupKind;
   const finishSetup=()=>{
     if (customSetup) {
