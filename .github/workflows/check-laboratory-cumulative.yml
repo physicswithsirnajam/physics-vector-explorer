@@ -47,6 +47,16 @@ jobs:
               archive.extractall(root / "site", filter="data")
           PY
           node scripts/check-retained-laboratory.cjs "$RUNNER_TEMP/site"
+      - name: Transfer the pinned already-public catalogue for private restaging
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, hashlib, os, pathlib
+          catalogue = pathlib.Path(os.environ["RUNNER_TEMP"], "site/numerical-laboratory/interface/approved-activities.js").read_bytes()
+          assert hashlib.sha256(catalogue).hexdigest() == "063249b67e1cf6fb0e86971514d4e4b8d8b47142e4e0dfb47e9dc190689774de"
+          encoded = base64.b64encode(gzip.compress(catalogue)).decode()
+          for i in range(0, len(encoded), 7500):
+              print(f"::notice::PUBLIC_CATALOGUE_{i:05d}=" + encoded[i:i+7500])
+          PY
       - name: Install browser test dependencies
         run: |
           npm install --no-package-lock --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
