@@ -41,6 +41,7 @@ const LabRotationPractice = (() => {
     const labels=(rows,x=210,y=68)=>rows.forEach((s,i)=>text(x,y+25*i,s,14));
     canvas.replaceChildren();
     canvas.setAttribute('data-setup-model',item.model);
+    canvas.setAttribute('viewBox','0 0 390 200');
     const title=node('title',{id:'physical-setup-title'},item.title+' — physical setup');
     const desc=node('desc',{id:'physical-setup-desc'},'');
     text(15,22,'Physical model · schematic',14,ink);
@@ -49,6 +50,10 @@ const LabRotationPractice = (() => {
       case 'rotation-sector': case 'rotation-arc': case 'rotation-start': case 'rotation-stop': {
         const a=item.model==='rotation-sector'?result(0):item.model==='rotation-arc'?p.theta:result(0);
         wheel(100,108,65);sweep(100,108,60,a);
+        if(item.model==='rotation-sector'){text(100,184,'Dial · clockwise',12,ink,'middle');}
+        else if(item.model==='rotation-arc'){rect(88,99,24,17,'#f6dfaf');text(100,184,'Lighthouse pointer',12,ink,'middle');}
+        else if(item.model==='rotation-start'){circle(100,108,48,'none',blue);text(100,184,'Turntable',12,ink,'middle');}
+        else {text(100,184,'Rotor',12,ink,'middle');}
         if(item.model==='rotation-sector')labels([f(p.deg)+'° clockwise','θ = '+f(a)+' rad','Full turns: '+Math.floor(a/(2*Math.PI))]);
         else if(item.model==='rotation-arc')labels(['r = '+f(p.r)+' m','θ = '+f(a)+' rad','s = '+f(result(0))+' m']);
         else if(item.model==='rotation-start')labels(['ω₀ = '+f(p.u)+' rad/s','ω = '+f(result(1))+' rad/s','θ = '+f(a)+' rad']);
@@ -80,7 +85,7 @@ const LabRotationPractice = (() => {
         line(103,110,171,110,blue,item.model==='rotation-tether'?undefined:'5 4');
         if(item.model==='rotation-track'||item.model==='rotation-friction') {rect(161,96,20,27,'#f6dfaf');circle(160,101,3,ink,ink);circle(182,101,3,ink,ink);circle(160,119,3,ink,ink);circle(182,119,3,ink,ink);}
         else if(item.model==='rotation-habitat'){circle(151,110,5,gold,gold);path('M156 110 H166 M160 102 V118 M166 110 L171 105 M166 110 L171 115',gold);}
-        else if(item.model==='rotation-centrifuge'){rect(162,98,18,24,'#f6dfaf');}
+        else if(item.model==='rotation-centrifuge'){rect(162,98,18,24,'#f6dfaf');rect(165,103,12,15,'#d3eae5');}
         else circle(171,110,8,gold,gold);
         const moving=item.model==='rotation-tether'?p.speed>0:item.model==='rotation-centrifuge'?p.rpm>0:true;
         if(moving){arrow(171,110,0,-48,teal);arrow(163,110,-42,0,gold);text(183,65,'v',15,teal);text(127,100,'inward',12,gold,'middle');}
@@ -126,7 +131,7 @@ const LabRotationPractice = (() => {
             labels(['r = '+f(p.r)+' m','each m = '+f(p.m)+' kg','I = '+f(result(0))+' kg m²']);
           }else labels(['r = '+f(p.r)+' m','τ = '+f(p.torque)+' N m','α = '+f(result(0))+' rad/s²']);
           if((p.torque??p.tau)>0)arrow(103,84,0,-32,teal);
-          note=item.model==='rotation-assembly'?'Two equal point masses are fixed at equal radii on a rotating platform. The axis is central. The torque and angular acceleration point along the chosen axis.':'A uniform disk rotates about its central axis. The arrow marks net torque and angular acceleration along the chosen axis, not a tangential force.';
+          note=item.model==='rotation-assembly'?'Two equal point masses are fixed at equal radii on a rotating platform. The axis is central. When nonzero, torque and angular acceleration point along the chosen axis.':'A uniform disk rotates about its central axis. When nonzero, the arrow marks net torque and angular acceleration along the chosen axis, not a tangential force.';
         }break;
       }
       case 'rotation-conserve': {
