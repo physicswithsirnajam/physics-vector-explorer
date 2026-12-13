@@ -56,6 +56,10 @@ with sync_playwright() as p:
         assert result and "NaN" not in result and "Unavailable" not in result
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+2"),item["id"]
         page.locator("#modes [data-mode=explore]").click()
+        # Original Learn formatting can differ from Explore rounding. Reset must
+        # return the exact Explore baseline, including its diagram and formatting.
+        original=setup(item)
+        result=page.locator("#result").inner_text()
         for inp in item["inputs"]:
             field=page.locator("#inputs input[type=number]#"+inp["id"])
             for value in (inp["min"],inp["max"]):
@@ -64,7 +68,7 @@ with sync_playwright() as p:
                     assert not page.locator("#diagram").is_visible() and page.locator("#print").is_disabled()
                 else: setup(item)
                 page.locator("#reset").click()
-                assert page.locator("#result").inner_text()==result,item["id"]
+                assert page.locator("#result").inner_text()==result,(item["id"],inp["id"],value,result,page.locator("#result").inner_text())
                 assert setup(item)==original,(item["id"],"reset setup")
         inp=item["inputs"][0]
         page.locator("#inputs input[type=number]#"+inp["id"]).fill(str(inp["max"]+max(1,inp["step"])))
