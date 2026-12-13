@@ -12,7 +12,8 @@ permissions: {}
 
 jobs:
   current-models:
-    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository
+    # This historical acceptance run is pinned to the PR and its retained artifact.
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'lab/numbered-source-companion'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
