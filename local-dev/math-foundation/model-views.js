@@ -185,7 +185,7 @@ const LabPhysicalSetups = (() => {
   const f=n=>n==null?'undefined':Number.isFinite(+n)?String(Number((+n).toPrecision(4))):'undefined';
   const legacy=new Set(['gravitational','disc','circle','percentage']);
   const unit1=new Set(['pendulum','resistance','computer','acceleration','heartbeat','expressions','drag','pressure','proton','solar','electrical']);
-  const vectors=new Set(['vector-components','vector-cartesian','vector-power','vector-area','vector-projections','vector-cross-magnitude','vector-product-ratio','vector-recover','vector-product-magnitudes','vector-product-angles']);
+  const vectors=new Set(['vector-resultant','vector-components','vector-cartesian','vector-power','vector-area','vector-projections','vector-cross-magnitude','vector-product-ratio','vector-recover','vector-product-magnitudes','vector-product-angles']);
   const motion=new Set(['motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-cliff','jump','horizontal','paired-kinematics','drop']);
   function supports(item){return unit1.has(item.model)||vectors.has(item.model)||motion.has(item.model);}
   function kind(item){return supports(item)?'custom':legacy.has(item.model)?'legacy':null;}
@@ -211,7 +211,17 @@ const LabPhysicalSetups = (() => {
     let summary='';
     txt(12,19,'Model setup · schematic',ink,13);
     if(item.model.startsWith('vector-')){
-      if(['vector-components','vector-cartesian','vector-recover'].includes(item.model)){
+      if(item.model==='vector-resultant'){
+        const pts=[[0,0],[s.ax,s.ay],[s.x,s.y]], xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+        const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+        const k=Math.min(290/Math.max(1,xmax-xmin),110/Math.max(1,ymax-ymin));
+        const pos=([x,y])=>[195+(x-(xmin+xmax)/2)*k,105-(y-(ymin+ymax)/2)*k];
+        const [o,a,b]=pts.map(pos);
+        arrow(...o,...a,blue);arrow(...a,...b,green);arrow(...o,...b,gold);
+        if(s.magnitude===0)circle(...o,4,gold);
+        bottom('Resultant ('+f(s.x)+', '+f(s.y)+')','Blue: A · green: B · gold: resultant; common scale.');
+        summary='Head-to-tail vector addition with signed components and the resultant.';
+      } else if(['vector-components','vector-cartesian','vector-recover'].includes(item.model)){
         let a=s.direction,mag=s.magnitude,x=s.x,y=s.y;
         if(item.model==='vector-recover'){x=mag===null?0:mag*Math.cos(a*Math.PI/180);y=mag===null?0:mag*Math.sin(a*Math.PI/180);}
         if(item.model==='vector-cartesian'){x=s.x;y=s.y;}
