@@ -241,3 +241,30 @@ if (process.argv[2]) {
   }
 }
 console.log('PASS cumulative contracts, fail-closed production admission, Unit 1 links, vector oracles and deterministic composition.');
+
+
+/* Reference-only companion must never bind held data or invent an activity. */
+{
+  const {renderSourceCompanion,groups}=require('../local-dev/math-foundation/interface/source-companion.cjs');
+  for (const unit of [3,4]) {
+    const count=unit===3?16:17;
+    const prefix='lab-phys11-u0'+unit+'-original-alt';
+    const sample=Array.from({length:count},(_,i)=>({id:prefix+String(i+1).padStart(2,'0'),unit:'Unit '+unit,source:{type:'independent_original_practice'}}));
+    const href='../numerical-laboratory/interface/?unit='+unit;
+    const html=renderSourceCompanion(unit,sample,href);
+    const rows=groups[unit].flatMap(g=>g[1]);
+    assert.equal(rows.length,unit===3?20:17);
+    assert.equal(new Set(groups[unit].flatMap(([g,rs])=>rs.map(r=>g+':'+r[0]))).size,rows.length);
+    assert.match(html,/not the original questions or exact textbook solutions/);
+    const links=[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(links.length,unit===3?17:17);
+    assert.ok(links.every(link=>sample.some(r=>link===href+'#'+r.id)));
+    assert.throws(()=>renderSourceCompanion(unit,sample.slice(1),href),/complete selected original batch/);
+    assert.throws(()=>renderSourceCompanion(unit,sample,'https://external.example/'),/Unexpected companion route/);
+    const held=sample.map(r=>({...r,source:{type:'held'}}));
+    assert.throws(()=>renderSourceCompanion(unit,held,href),/complete selected original batch/);
+    assert.equal(rows.filter(r=>r[3]==='gap').length,unit===3?3:0);
+    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:11);
+  }
+  console.log('PASS reference-only companion: 37 positions, 34 valid links, 11 partial and 3 gap dispositions; held records rejected.');
+}
