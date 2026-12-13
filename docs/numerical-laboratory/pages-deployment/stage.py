@@ -171,6 +171,40 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 pins["laboratory_expansion_sha256"] = expansion_pin
                 additions |= LAB_EXPANSION_ADD
             generated = laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin)
+            # Compare actual selected records against the keyless source-position inventory.
+            # This gate does not infer publisher rights or academic approval from an ID.
+            register = json.loads((repo / "docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json").read_text(encoding="utf-8"))
+            if register.get("schema") != "psn-lab-source-position-register-v1":
+                raise ValueError("Missing or incompatible Numerical Laboratory source-position register")
+            positions, originals = {}, {}
+            for unit in register["units"]:
+                number = unit["unit"]
+                for row in unit["numberedPositions"]:
+                    if row["status"] == "live":
+                        key = row["activityId"]
+                        if key in positions:
+                            raise ValueError("Duplicate live source-position identity")
+                        positions[key] = (number, row["kind"])
+                for key in unit["liveIndependentOriginalIds"]:
+                    if key in originals:
+                        raise ValueError("Duplicate original practice identity")
+                    originals[key] = number
+            if positions.keys() & originals.keys():
+                raise ValueError("Original practice must not count as numbered textbook coverage")
+            prefix = "globalThis.PSNApprovedActivities = "
+            payload = generated["numerical-laboratory/interface/approved-activities.js"].decode("utf-8")
+            if not payload.startswith(prefix):
+                raise ValueError("Unexpected generated Laboratory catalogue")
+            records, _ = json.JSONDecoder().raw_decode(payload[len(prefix):])
+            for record in records:
+                key = record["id"]
+                number = int(record["unit"].split()[-1])
+                original = record["source"]["type"] == "independent_original_practice"
+                if (original and originals.get(key) != number) or (
+                    not original and positions.get(key) != (number, record["kind"])
+                ):
+                    raise ValueError("Selected activity missing from matching approved source-position inventory: " + key)
+
             additions |= (LAB_MOTION_ADD | LAB_ROTATION_ADD) & generated.keys()
             apply(generated, additions)
             final_paths |= additions
