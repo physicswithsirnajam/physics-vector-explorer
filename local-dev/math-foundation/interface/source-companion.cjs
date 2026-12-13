@@ -1,0 +1,78 @@
+/* Numbered textbook reference companion. No textbook stems, givens, answers or figures.
+ * These links point to independent original practice, not exact numbered solutions.
+ * Unit 3 locators: retained direct-print inventory. Unit 4: provisional notes/index.
+ */
+const groups = Object.freeze({
+  3: [
+    ['Examples',[
+      ['3.1',1,'Uniform acceleration','same'],
+      ['3.2',2,'Uniform acceleration and displacement','same'],
+      ['3.3',12,'Vertical motion and flight time','same'],
+      ['3.4',13,'Horizontal launch','same'],
+      ['3.5',3,'Ideal oblique projectile','same'],
+      ['3.6',null,'Recoil and momentum','gap'],
+      ['3.7',4,'One-dimensional elastic collision','same']
+    ]],
+    ['Assignments',[
+      ['3.1 (i)',14,'Uniform retardation','same'],
+      ['3.1 (ii)',14,'Acceleration from displacement','same'],
+      ['3.2',15,'Ideal free fall','same'],
+      ['3.3',16,'Ideal oblique projectile','same'],
+      ['3.4',null,'Recoil and reference frames','gap']
+    ]],
+    ['End-of-unit numericals',[
+      ['3.1',6,'Compare stopping distances','same'],
+      ['3.2',7,'Projectile height-to-range ratio','same'],
+      ['3.3',8,'Ideal braking and stopping length','same'],
+      ['3.4',9,'Projectile time, height and range','same'],
+      ['3.5',10,'Infer horizontal launch speed','same'],
+      ['3.6',5,'Bodies that join after impact','same'],
+      ['3.7',11,'Elastic collision with signed velocities','same'],
+      ['3.8',null,'Combined kinematics and momentum','gap']
+    ]]
+  ],
+  4: [
+    ['Examples',[
+      ['4.1',5,'Angular stopping; rolling-distance conversion not included','partial'],
+      ['4.2',8,'Radius from inward net force','same'],
+      ['4.3',14,'Torque and angular acceleration; stopping-time method not included','partial'],
+      ['4.4',11,'Rotation for artificial gravity','same']
+    ]],
+    ['Assignments',[
+      ['4.1',3,'Rotation-rate conversion; separate wheel comparisons not included','partial'],
+      ['4.2',8,'Turn radius; requires a specified inward acceleration or force','partial'],
+      ['4.3',13,'Uniform solid-sphere angular momentum','same'],
+      ['4.4',17,'Radial acceleration; convert diameter to radius separately','partial']
+    ]],
+    ['End-of-unit numericals',[
+      ['4.1',3,'Rotation-rate conversion; elapsed revolutions not an input','partial'],
+      ['4.2',9,'Crest contact; effective centre-of-mass radius must be considered','partial'],
+      ['4.3',12,'Inertia of a uniform rod','same'],
+      ['4.4',13,'Solid sphere only; hollow shell requires a different inertia model','partial'],
+      ['4.5',16,'Conservation of angular momentum','same'],
+      ['4.6',15,'Composite inertia and torque; a different mass arrangement','partial'],
+      ['4.7',11,'Rotation for a target inward acceleration','same'],
+      ['4.8',2,'Arc-length relation; inverse calculation not included','partial'],
+      ['4.9',5,'Uniform angular braking; stopping time must be converted separately','partial']
+    ]]
+  ]
+});
+const statusLabels = {same:'Same numerical skill',partial:'Related model — incomplete method',gap:'No matching model yet'};
+function renderSourceCompanion(unit, records, href) {
+  if (!groups[unit]) return '';
+  if (href !== '../numerical-laboratory/interface/?unit='+unit) throw Error('Unexpected companion route');
+  const ids = new Set(records.filter(r=>r.source?.type==='independent_original_practice' && r.unit==='Unit '+unit).map(r=>r.id));
+  const expected = unit===3?16:17;
+  if (ids.size!==expected) throw Error('Companion requires complete selected original batch');
+  const link = number => 'lab-phys11-u'+String(unit).padStart(2,'0')+'-original-alt'+String(number).padStart(2,'0');
+  for(let i=1;i<=expected;i++) if(!ids.has(link(i))) throw Error('Missing companion activity identity');
+  const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const scope=unit===3?'Numbering reconciled to the retained May 2025 chapter.':'Provisional numbering from retained notes and indexed edition; printed-page confirmation pending.';
+  return '<section class="notice" aria-labelledby="textbook-companion-'+unit+'"><h2 id="textbook-companion-'+unit+'">Textbook-position practice companion</h2>'+
+    '<p>Use your own NBF textbook for the original question. These links open independently authored worked practice with adjustable inputs and Model Setup. They are not the original questions or exact textbook solutions. '+scope+'</p>'+
+    groups[unit].map(([label,rows])=>'<details><summary><strong>'+label+' ('+rows.length+' positions)</strong></summary><ul>'+
+      rows.map(([position,n,skill,status])=>'<li><strong>'+escape(position)+'</strong> — '+escape(skill)+'<br><span>'+escape(statusLabels[status])+'</span>'+
+       (n===null?'':' · <a href="'+href+'#'+link(n)+'">Open related practice '+n+'<span class="sr-only"> for '+escape(label)+' '+escape(position)+'</span></a>')+'</li>').join('')+
+      '</ul></details>').join('')+'</section>';
+}
+module.exports={renderSourceCompanion,groups};
