@@ -1,6 +1,6 @@
 /* Numbered textbook reference companion. No textbook stems, givens, answers or figures.
  * These links point to independent original practice, not exact numbered solutions.
- * Unit 3 locators: retained direct-print inventory. Unit 4: provisional notes/index.
+ * Unit 3 locators: retained direct-print inventory. Unit 4: owner-supplied printed chapter, numbered positions reconciled.
  */
 const groups = Object.freeze({
   3: [
@@ -71,7 +71,7 @@ function renderSourceCompanion(unit, records, href) {
     if(records.find(r=>r.id===link(i))?.model!==models[i-1]) throw Error('Companion model binding mismatch');
   }
   const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const scope=unit===3?'Numbering reconciled to the retained May 2025 chapter.':'Provisional numbering from retained notes and indexed edition; printed-page confirmation pending.';
+  const scope=unit===3?'Numbering reconciled to the retained May 2025 chapter.':'Numbering reconciled against the supplied printed Unit 4 chapter; linked practice is still independent of the original questions.';
   return '<section class="notice" aria-labelledby="textbook-companion-'+unit+'"><h2 id="textbook-companion-'+unit+'">Textbook-position practice companion</h2>'+
     '<p>Use your own NBF textbook for the original question. These links open independently authored worked practice with adjustable inputs and Model Setup. They are not the original questions or exact textbook solutions. '+scope+'</p>'+
     groups[unit].map(([label,rows])=>'<details><summary><strong>'+label+' ('+rows.length+' positions)</strong></summary><ul>'+
