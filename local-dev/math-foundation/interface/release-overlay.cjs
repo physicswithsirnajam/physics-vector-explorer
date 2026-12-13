@@ -12,14 +12,16 @@ const modelById = Object.fromEntries(Object.entries({
 const academicIds = Object.keys(modelById);
 const Vm = require('node:vm');
 const units = require('./units.cjs');
+const expandedOriginalUnits = require('./expanded-original-units.cjs');
+const {renderSourceCompanion} = require('./source-companion.cjs');
 const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
 const digestPattern = /^[0-9a-f]{64}$/;
 const originalPracticeType = 'independent_original_practice';
-const originalPracticeId = (id, unit) => typeof id === 'string' && (unit.number === 3
-  ? /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(id)
-  : unit.number === 4 && /^phys11-u04-original-alt(0[1-9]|1[0-7])$/.test(id));
+const originalPracticeId = (id, unit) => typeof id === 'string' &&
+  id.startsWith('phys11-u'+String(unit.number).padStart(2,'0')+'-original-alt') &&
+  /-original-alt[0-9]{2}$/.test(id) && Object.hasOwn(unit.models,id);
 const interfaceFiles = ['catalogue.js', 'completion-views.js', 'interface.css', 'interface.js', 'stage-links.css', 'uncertainty-views.js'];
 const foundationFiles = ['lab.css', 'catalog.js', 'math.js', 'model-views.js', 'models.js', 'uncertainty.js', 'unit1-methods.js'];
 const sourceKeys = ['id', 'label', 'type', 'kind', 'textbookNumber', 'printedPages', 'wording', 'slo', 'assessment',
@@ -124,10 +126,12 @@ function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = 
       file.baseProjectionSha256 !== baseDigest || !Array.isArray(file.units) || !file.units.length) {
     throw Error('An expansion bound to the exact approved Unit 1 projection is required.');
   }
+  if (contracts === units && file.units.some(entry=>entry?.unit===5)) contracts=expandedOriginalUnits;
   const requiredUnits = Object.values(contracts).filter(unit => unit.number > 1 && Object.keys(unit.models).length)
     .map(unit => unit.number).sort((a,b) => a - b);
-  // Historical signed Unit 1–3 archives remain reproducible; the only new shape is the full pinned Unit 4 extension.
-  const minimum = requiredUnits.filter(number => !contracts[number].optionalCumulativeExtension).length;
+  // Selecting Unit 5 requires the complete additive profile. Earlier signed shapes still replay.
+  const minimum = contracts===expandedOriginalUnits ? requiredUnits.length :
+    requiredUnits.filter(number => !contracts[number].optionalCumulativeExtension).length;
   if (file.units.length < minimum || file.units.length > requiredUnits.length ||
       !file.units.every((entry,index) => entry?.unit === requiredUnits[index])) {
     throw Error('The cumulative release must contain the exact approved unit set.');
@@ -171,6 +175,14 @@ function readPrivateReview(bytes, digest) {
 
 function assembleOverlay(records, read, expansion = [], {privateReview = false, reviewBase} = {}) {
   if (reviewBase && !privateReview) throw Error('Review discovery is private only.');
+  const expanded = expansion.some(({unit})=>unit.number===5);
+  const contracts = expanded ? expandedOriginalUnits : units;
+  if (expanded && (privateReview || expansion.map(({unit})=>unit.number).join(',')!=='2,3,4,5' ||
+      expansion.some(({unit,records})=>unit!==contracts[unit.number] ||
+        records.length!==Object.keys(contracts[unit.number].models).length))) {
+    throw Error('Unit 5 requires the exact complete cumulative original-practice profile.');
+  }
+  if (expanded) validateApprovedUnit(expansion[3].records.map(({review,publication,...record})=>record),contracts[5]);
   const cumulative = [...records, ...expansion.flatMap(entry => entry.records)];
   const reviewExpansion = expansion.filter(({records}) =>
     records.some(record => record.source.teacherReviewRequired));
@@ -187,17 +199,17 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
   const hasRotation = rotation.length > 0;
   if (hasRotation) {
     if (privateReview || !hasMotion || rotation.length !== 1 ||
-        rotation[0].records.length !== Object.keys(units[4].models).length) throw Error('Invalid Unit 4 release scope.');
-    validateApprovedUnit(rotation[0].records.map(({review, publication, ...record}) => record), units[4]);
+        rotation[0].records.length !== Object.keys(contracts[4].models).length) throw Error('Invalid Unit 4 release scope.');
+    validateApprovedUnit(rotation[0].records.map(({review, publication, ...record}) => record), contracts[4]);
   }
   if (hasMotion && !privateReview) {
     const motionEntries = expansion.filter(({unit}) => unit.number === 3);
     const selected = motionEntries[0].records;
-    if (motionEntries.length !== 1 || !selected.length || selected.length !== Object.keys(units[3].models).length) {
+    if (motionEntries.length !== 1 || !selected.length || selected.length !== Object.keys(contracts[3].models).length) {
       throw Error('Motion activities are held for private review until the exact scope is selected.');
     }
     // Use the repository-owned contract, even when the caller passed a unit object.
-    validateApprovedUnit(selected.map(({review, publication, ...record}) => record), units[3]);
+    validateApprovedUnit(selected.map(({review, publication, ...record}) => record), contracts[3]);
   }
   const motionEngines = ['unit-03-motion-engine.js','unit-03-collision-engine.js'];
   if (hasMotion) {
@@ -325,15 +337,20 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
       insert('unit-03-numericals.html', '</h1>',
         '<nav aria-label="Unit 3 Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
     }
-    if (unit.number === 4) {
+    if (unit.number === 4 || unit.number === 5) {
       const activities = records.map(({source}) => {
-        if (!originalPracticeId(source.id, unit)) throw Error('Invalid Unit 4 original activity link.');
+        if (!originalPracticeId(source.id, unit)) throw Error('Invalid original activity link.');
         return '<li><a href="' + href + '#lab-' + source.id + '">Original practice ' + Number(source.id.slice(-2)) + '</a></li>';
       });
-      insert(unit.desk, '</h1>', '<nav aria-label="Unit 4 Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
-      insert('exam-quick-access.html', '<li><a href="./simulations.html?unit=4">Browse Unit 4 simulations <span aria-hidden="true">↗</span></a></li>', '<li>' + link + '</li>');
+      insert(unit.desk, '</h1>', '<nav aria-label="Unit ' + unit.number + ' Laboratory activities"><ul>' + activities.join('') + '</ul></nav>');
+      const examLink = unit.number===4 ? 'Browse Unit 4 simulations' : 'Explore Unit 5 simulations';
+      insert('exam-quick-access.html', '<li><a href="./simulations.html?unit=' + unit.number + '">' + examLink + ' <span aria-hidden="true">↗</span></a></li>', '<li>' + link + '</li>');
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
       insert('index.html', '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>', '<p class="hub-explanation" data-workspace-panel="overview">' + link + '</p>');
+    }
+    if (!privateReview && (unit.number === 3 || unit.number === 4)) {
+      const companion = renderSourceCompanion(unit.number, records, href);
+      insert(unit.number === 3 ? 'unit-03-numericals.html' : unit.desk, '</h1>', companion);
     }
     if (unit.number === 2 || unit.number === 3) {
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');

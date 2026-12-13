@@ -241,3 +241,50 @@ if (process.argv[2]) {
   }
 }
 console.log('PASS cumulative contracts, fail-closed production admission, Unit 1 links, vector oracles and deterministic composition.');
+
+
+/* Reference-only companion must never bind held data or invent an activity. */
+{
+  const {renderSourceCompanion,groups}=require('../local-dev/math-foundation/interface/source-companion.cjs');
+  for (const unit of [3,4]) {
+    const count=unit===3?16:17;
+    const prefix='lab-phys11-u0'+unit+'-original-alt';
+    const models=unit===3?['motion-constant','motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-projectile','motion-cliff','motion-collision','jump','horizontal','paired-kinematics','drop','motion-projectile']:['rotation-sector','rotation-arc','rotation-rim','rotation-start','rotation-stop','rotation-two-marks','rotation-tether','rotation-track','rotation-crest','rotation-friction','rotation-habitat','rotation-rod','rotation-sphere','rotation-torque','rotation-assembly','rotation-conserve','rotation-centrifuge'];
+    const sample=Array.from({length:count},(_,i)=>({id:prefix+String(i+1).padStart(2,'0'),unit:'Unit '+unit,model:models[i],source:{type:'independent_original_practice'}}));
+    const href='../numerical-laboratory/interface/?unit='+unit;
+    const html=renderSourceCompanion(unit,sample,href);
+    const rows=groups[unit].flatMap(g=>g[1]);
+    assert.equal(rows.length,unit===3?20:17);
+    assert.equal(new Set(groups[unit].flatMap(([g,rs])=>rs.map(r=>g+':'+r[0]))).size,rows.length);
+    assert.match(html,/not the original questions or exact textbook solutions/);
+    const links=[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(links.length,unit===3?17:17);
+    assert.ok(links.every(link=>sample.some(r=>link===href+'#'+r.id)));
+    assert.throws(()=>renderSourceCompanion(unit,sample.slice(1),href),/complete selected original batch/);
+    assert.throws(()=>renderSourceCompanion(unit,sample,'https://external.example/'),/Unexpected companion route/);
+    const held=sample.map(r=>({...r,source:{type:'held'}}));
+    assert.throws(()=>renderSourceCompanion(unit,held,href),/complete selected original batch/);
+    assert.equal(rows.filter(r=>r[3]==='gap').length,unit===3?3:0);
+    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:11);
+    assert.throws(()=>renderSourceCompanion(unit,sample.map((r,i)=>i===0?{...r,model:'incorrect-model'}:r),href),/Companion model binding mismatch/);
+  }
+  console.log('PASS reference-only companion: 37 positions, 34 valid links, 11 partial and 3 gap dispositions; held records rejected.');
+}
+
+{
+  const old = require('../local-dev/math-foundation/interface/units.cjs');
+  const next = require('../local-dev/math-foundation/interface/expanded-original-units.cjs');
+  const pins = require('../local-dev/math-foundation/interface/original-expansion-pins.json');
+  assert.equal(Object.keys(pins).length,12);
+  for (const [number,expected] of [[3,18],[4,25],[5,2]]) {
+    assert.equal(Object.keys(next[number].models).length,expected);
+    assert.equal(Object.keys(next[number].approvedRecordSha256).length,expected);
+    for (const [id,digest] of Object.entries(old[number]?.approvedRecordSha256??{})) {
+      assert.equal(next[number].approvedRecordSha256[id],digest);
+      assert.equal(next[number].models[id],old[number].models[id]);
+    }
+  }
+  const {assembleOverlay}=require('../local-dev/math-foundation/interface/release-overlay.cjs');
+  assert.throws(()=>assembleOverlay([],()=>'', [{unit:next[5],records:[]}]),/complete cumulative original-practice/);
+  console.log('PASS additive 71-record profile preserves historical contracts and rejects incomplete Unit 5 selection.');
+}

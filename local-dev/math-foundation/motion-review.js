@@ -179,7 +179,164 @@ const LabMotionReview = (() => {
     };
   }
 
+  // Shared mechanics models. Record admission is handled separately from calculation.
+  function gapSetup(item,current,canvas) {
+    const p=current.inputs, results=current.results, ns='http://www.w3.org/2000/svg';
+    canvas.replaceChildren(); canvas.setAttribute('viewBox','0 0 390 240');canvas.setAttribute('role','img');canvas.dataset.setupModel=item.model;
+    function add(tag,attrs,body){const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,String(v));if(body!==undefined)x.textContent=body;canvas.append(x);return x;}
+    const ink='#172b45', blue='#245984', green='#146d5c';
+    const text=(x,y,s,size=12)=>add('text',{x,y,'font-size':size,fill:ink,'text-anchor':'middle'},s);
+    const line=(x,y,X,Y)=>add('line',{x1:x,y1:y,x2:X,y2:Y,stroke:blue,'stroke-width':2});
+    const rect=(x,y,w,h,c)=>add('rect',{x,y,width:w,height:h,rx:4,fill:c,stroke:ink,'stroke-width':1.5});
+    function arrow(x,y,v){if(!v)return;const len=Math.sign(v)*Math.min(46,18+Math.abs(v)*4),X=x+len;line(x,y,X,y);add('path',{d:`M ${X-Math.sign(v)*7} ${y-5} L ${X} ${y} L ${X-Math.sign(v)*7} ${y+5}`,stroke:blue,fill:'none','stroke-width':2});}
+    add('title',{id:'physical-setup-title'},item.title);const desc=add('desc',{id:'physical-setup-desc'},'');
+    if(item.model==='motion-recoil-frames'){
+      text(195,17,'Two independent trials · lab frame',14);
+      for(let i=0;i<2;i++){
+        const y=50+i*98,a=results[i*2][1],b=results[i*2+1][1];
+        text(195,y-12,i?'B: speed relative to glider A':'A: speed relative to lab');
+        line(24,y+28,366,y+28);rect(78,y,62,26,'#c5d9ed');rect(250,y+6,36,20,'#f2d59e');
+        text(109,y+17,'A (M)');text(268,y+20,'B (m)');arrow(78,y+12,a);arrow(286,y+12,b);
+        text(109,y+45,format(a)+' m/s');text(268,y+45,format(b)+' m/s');
+      }
+      text(195,231,'Both total momenta = 0 · arrows schematic',11);
+      desc.textContent='Gliders A and B separate in opposite directions; in trial A quoted speed is lab-frame, in trial B relative to glider A. Arrow lengths illustrative.';
+    }else{
+      text(195,21,'Positive direction → · constant net force',14);
+      line(22,106,368,106);rect(42,72,60,30,'#c5d9ed');rect(263,72,60,30,'#c5d9ed');
+      for(const x of [54,90,275,311])add('circle',{cx:x,cy:105,r:7,fill:ink});
+      arrow(103,65,p.u);arrow(323,65,p.v);text(73,49,'Before: '+format(p.u)+' m/s');text(293,49,'After: '+format(p.v)+' m/s');
+      line(72,129,292,129);text(182,145,'Displacement = '+format(p.s)+' m');
+      const F=results[2][1];rect(173,155,44,23,'#d7e6ec');text(195,170,'cart');arrow(F<0?173:217,166,F);text(195,196,'During interval: net force = '+format(F)+' N');text(195,221,'Impulse = '+format(results[3][1])+' N s · schematic',11);
+      desc.textContent='Two snapshots of the same cart on a rail, with signed net-force direction during the interval. Arrow lengths are illustrative; no arrow for zero velocity or force.';
+    }return desc.textContent;
+  }
+  function rampWork(inputs) {
+    const {m,h,g,angle}=inputs;
+    if (![m,h,g,angle].every(Number.isFinite) || m<=0 || g<=0 || h<0 || angle<=0 || angle>90) {
+      throw new RangeError('Use positive mass and gravity, nonnegative descent and an angle above 0° through 90°.');
+    }
+    const sine=Math.sin(angle*Math.PI/180);
+    const pathLength=h/sine, force=m*g*sine, work=m*g*h;
+    if (![pathLength,force,work].every(Number.isFinite)) throw new RangeError('Use inputs in the finite model range.');
+    return {inputs,pathLength,force,work,
+      substitution:'F∥ = '+m+' × '+g+' × sin('+angle+'°); s = '+h+' ÷ sin('+angle+'°); W = '+m+' × '+g+' × '+h,
+      intermediate:'F∥ = '+format(force)+' N; s = '+format(pathLength)+' m. The product F∥s equals mgh before rounding.',
+      results:[['Work by gravity',work,'J'],['Work by gravity',work/1000,'kJ'],
+        ['Downhill gravity component',force,'N'],['Distance along ramp',pathLength,'m']]};
+  }
+
+  function rampSetup(item,current,canvas) {
+    const {inputs:{h,angle},pathLength,force}=current;
+    const {sin,cos,PI}=Math;
+    const radians=angle*PI/180, dx=135*cos(radians),dy=135*sin(radians);
+    const x=84,y=48, footX=x+dx,footY=y+dy;
+    const sx=x+dx*.47,sy=y+dy*.47;
+    const description='Straight incline at '+format(angle)+'° to horizontal. Vertical drop '+format(h)+
+      ' m, path length '+format(pathLength)+' m. Downhill component of gravity '+format(force)+
+      ' N. Friction and other forces are outside the graph. Diagram lengths are schematic.';
+    function add(tag,attributes,value) {
+      const element=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [key,val] of Object.entries(attributes)) element.setAttribute(key,val);
+      if(value!==undefined) element.textContent=value;
+      canvas.append(element);
+    }
+    canvas.replaceChildren();
+    canvas.setAttribute('viewBox','0 0 390 250');
+    canvas.dataset.setupModel=item.model;
+    add('title',{id:'physical-setup-title'},'Geometry and gravity along the incline');
+    add('desc',{id:'physical-setup-desc'},description);
+    add('path',{d:`M ${x} ${y} V ${footY} H ${footX+43}`,fill:'none',stroke:'currentColor','stroke-dasharray':'4 3'});
+    if(h>0) {
+      add('path',{d:`M ${x} ${y} L ${footX} ${footY}`,fill:'none',stroke:'#245984','stroke-width':4});
+      add('rect',{x:sx-12,y:sy-10,width:24,height:20,rx:2,fill:'#f2d59e',stroke:'#172b45',transform:`rotate(${angle} ${sx} ${sy})`});
+      const ax=sx+33*cos(radians),ay=sy+33*sin(radians);
+      add('path',{d:'M 0 0 H 33 M 25 -5 L 33 0 L 25 5',transform:`translate(${sx} ${sy-14}) rotate(${angle})`,fill:'none',stroke:'#146d5c','stroke-width':2});
+      add('text',{x:Math.min(ax+16,234),y:ay-11,fill:'currentColor','font-size':13},'F∥');
+    } else add('circle',{cx:x,cy:y,r:7,fill:'#245984'});
+    const lines=['θ = '+format(angle)+'°','h = '+format(h)+' m','s = '+format(pathLength)+' m','F∥ = '+format(force)+' N'];
+    lines.forEach((label,index)=>add('text',{x:258,y:56+index*28,fill:'currentColor','font-size':13},label));
+    add('text',{x:195,y:230,'text-anchor':'middle',fill:'currentColor','font-size':12},
+      h===0?'Zero-length path · no displacement and no work':'Downhill is positive · schematic lengths');
+    return description;
+  }
+
+  const rampModel={
+    ...worked('Force along the ramp against distance','unit5RampWork',rampWork),
+    setup:rampSetup,
+    render(item,current,original,byId,views) {
+      const {pathLength,force,work}=current;
+      for(const [id,value] of Object.entries({
+        givens:item.inputs.map(control=>control.label+' = '+current.inputs[control.id]+' '+control.unit).join(' · '),
+        substitution:current.substitution,intermediate:current.intermediate,
+        result:format(work)+' J ('+format(work/1000)+' kJ)', 'plot-value':format(force)+' N',
+        'diagram-caption':'Work by gravity is the area under the downhill force component.',
+        legend:pathLength ? 'Shaded rectangle: work by gravity over the chosen path.' : 'Only the starting point is plotted at zero path length.',
+        observation:'At fixed vertical descent, a steeper ramp has a larger downhill force component and a shorter path. Gravity does the same work.'
+      })) byId(id).textContent=value;
+      views.table('Quantity','Calculation',current.results.map(([label,n,unit],index)=>
+        [label,format(n)+' '+unit,format(original.results[index][1])+' '+unit]),'Original');
+      views.plot(pathLength ? [[[[0,force],[pathLength,force]],'current-line']] : [],
+        [[pathLength,force,'nominal']],[0,Math.max(pathLength,original.pathLength,0.01)*1.08,Math.max(force,original.force)*1.12],
+        'Distance along ramp (m)','Downhill component (N)',
+        'Constant downhill gravity component '+format(force)+' N over '+format(pathLength)+' m. Area '+format(work)+' J.',
+        82,value=>format(value),{start:0,end:pathLength,height:force});
+    }
+  };
+
+  const stoppingWork={
+    ...worked('Work against motion','unit5StoppingWork',inputs=>{
+      const {mass,speed,force}=inputs;
+      if (![mass,speed,force].every(Number.isFinite) || mass<=0 || speed<0 || force<=0) {
+        throw new RangeError('Use a positive mass and opposing force, and a nonnegative initial speed.');
+      }
+      const kinetic=mass*speed**2/2, distance=kinetic/force;
+      return {inputs,substitution:`K = ½ × ${mass} × ${speed}²; d = ${format(kinetic)} ÷ ${force}`,
+        intermediate:'The force points opposite travel. Its negative work removes the initial kinetic energy.',
+        results:[['Stopping distance',distance,'m'],['Initial kinetic energy',kinetic,'J'],['Work by opposing force',-kinetic,'J']]};
+    }),
+    setup(item,current,canvas) {
+      const {speed,force}=current.inputs, distance=current.results[0][1];
+      canvas.replaceChildren();
+      canvas.dataset.setupModel=item.model;
+      canvas.setAttribute('viewBox','0 0 390 190');
+      function add(tag,attrs,value) {
+        const element=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for (const [key,val] of Object.entries(attrs)) element.setAttribute(key,val);
+        if(value!==undefined) element.textContent=value;
+        canvas.append(element);
+      }
+      const text=(x,y,value)=>add('text',{x,y,fill:'currentColor','font-size':13,'text-anchor':'middle'},value);
+      const description='Forward is right. A constant opposing force acts while the cart moves. The track is level and the drawing is schematic.';
+      add('title',{id:'physical-setup-title'},'Cart stopped by a constant opposing force');
+      add('desc',{id:'physical-setup-desc'},description);
+      add('path',{d:'M24 111 H366',stroke:'#245984','stroke-width':3});
+      add('rect',{x:80,y:81,width:60,height:27,rx:4,fill:'#f2d59e',stroke:'#172b45'});
+      if (speed>0) {
+        add('path',{d:'M143 82 H189 l-8 -5 m8 5 l-8 5 M77 95 H35 l8 -5 m-8 5 l8 5',stroke:'#146d5c',fill:'none','stroke-width':2});
+        text(271,84,`Forward speed ${format(speed)} m/s`);
+        text(271,105,`Opposing force ${format(force)} N`);
+      } else text(271,95,'Initially at rest');
+      text(195,148,`Stopping distance ${format(distance)} m`);
+      text(195,174,'Schematic · arrows show direction');
+      return description;
+    }
+  };
+
   const workedModels = {
+    'work-stop-track':stoppingWork,
+    reviewRampWorkGraph:rampModel,
+    'motion-recoil-frames': {...worked('Recoil and relative velocity','unit3RecoilFrames',inputs=>{
+      const {m,w}=inputs, M=inputs.massA ?? inputs.M;if(![M,m,w].every(Number.isFinite)||M<=0||m<=0||w<0)throw new RangeError('Use positive masses and nonnegative speed.');
+      const a=-m*w/M,b=w,c=-m*w/(M+m),d=M*w/(M+m);
+      return {inputs,substitution:'A: V = −('+m+' × '+w+')/'+M+'; B: V = −('+m+' × '+w+')/('+M+' + '+m+')',intermediate:'A: lab speed given; B: glider B lab velocity = quoted relative speed + glider A lab velocity. Both start with zero momentum.',results:[['Trial A: glider A',a,'m/s'],['Trial A: glider B',b,'m/s'],['Trial B: glider A',c,'m/s'],['Trial B: glider B',d,'m/s']]};
+    }),setup:gapSetup},
+    'motion-impulse-rail': {...worked('Uniform motion and impulse','unit3ImpulseRail',inputs=>{
+      const {m,u,v,s}=inputs;if(![m,u,v,s].every(Number.isFinite)||m<=0||u<0||v<0||s<=0||u+v<=0)throw new RangeError('Use positive mass and distance, nonnegative speeds, and nonzero mean speed.');
+      const t=2*s/(u+v),a=(v-u)/t,F=m*a,J=F*t;
+      return {inputs,substitution:'t = 2 × '+s+' / ('+u+' + '+v+'); a = ('+v+' − '+u+') / '+format(t)+'; F = '+m+' × '+format(a),intermediate:'Impulse = F t = m(v − u). Initial momentum = m u; final momentum = m v.',results:[['Acceleration',a,'m/s²'],['Time',t,'s'],['Net force',F,'N'],['Impulse',J,'N s'],['Initial momentum',m*u,'kg m/s'],['Final momentum',m*v,'kg m/s']]};
+    }),setup:gapSetup},
+
     jump: worked('Vertical jump', 'unit3JumpLaw', inputs => {
       const {g,h} = inputs;
       if (g <= 0 || h < 0) throw new RangeError('Use positive gravity and a nonnegative height.');

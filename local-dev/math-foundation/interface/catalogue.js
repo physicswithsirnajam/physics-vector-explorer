@@ -102,8 +102,9 @@ const LabCatalogue = (() => {
       const sourceId = item.source.id;
       const sourceOK = originalPractice
         ? globalThis.PSNStudentRelease && !review && (
-          item.unit === 'Unit 3' && /^phys11-u03-original-alt(0[1-9]|1[0-6])$/.test(sourceId) ||
-          item.unit === 'Unit 4' && /^phys11-u04-original-alt(0[1-9]|1[0-7])$/.test(sourceId)) &&
+          item.unit === 'Unit 3' && /^phys11-u03-original-alt(0[1-9]|1[0-8])$/.test(sourceId) ||
+          item.unit === 'Unit 4' && /^phys11-u04-original-alt(0[1-9]|1[0-9]|2[0-5])$/.test(sourceId) ||
+          item.unit === 'Unit 5' && /^phys11-u05-original-alt0[12]$/.test(sourceId)) &&
           item.id === 'lab-' + sourceId && item.source.status === 'provisional_ai_reviewed' &&
           item.source.teacherReviewRequired === false && item.source.strictSummativeEligible === false &&
           item.modes.join(',') === 'learn,explore'

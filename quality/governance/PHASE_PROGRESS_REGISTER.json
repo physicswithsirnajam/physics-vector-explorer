@@ -66,6 +66,53 @@
       "productionActivation": "authorized_and_completed_for_unit2_exact_release"
     },
     "latestCumulativePublication": {
+      "sourceRevision": "919c5c0f3d745e76884eba95b0a77bb9018b9f55",
+      "developmentStatus": "implemented",
+      "scientificAndTechnicalQcStatus": "verified",
+      "approvalStatus": "approved_exact_release",
+      "sourceMergeStatus": "merged",
+      "deploymentStatus": "deployed",
+      "studentAvailabilityStatus": "externally_verified_live",
+      "deploymentRun": 49069222291,
+      "externalVerificationRun": 49069887265,
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 16,
+        "4": 17
+      },
+      "approvedActivities": 59,
+      "activityHashesVerified": 59,
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsVerifiedAbsent": 13,
+      "retainedUnit5FeedbackRecords": 32,
+      "activityHashVerificationScope": "exact live activity bundle SHA-256 and 59 unique identities verified; no new per-record normalized hash claim",
+      "unit3OriginalPractice": 16,
+      "unit3TextbookDerivedHeld": 16,
+      "unit3AcademicStatus": "independent originals provisional AI-reviewed ungraded; separate chapter-derived exact teacher approval and rights hold",
+      "approvedInventorySha256": "c905a5266b8ccd3ea58103a4f9b03dba76d27ecf0b2b561f7ca68680c6b2208d",
+      "productionTarSha256": "f8c006f3b37bfc818a2c8eabe529fbfba020d6ba53248dcfa7be89d58da8a0a0",
+      "externalVerificationRepository": "private owner release signing repository",
+      "freshInteractiveBrowserVerification": false,
+      "unit4OriginalPractice": 17,
+      "unit4NotesDerivedHeld": 17,
+      "modelSetupActivities": 59,
+      "scope": "Model Setup repair only; all 59 prior activity records unchanged"
+    },
+    "latestNavigationPublication": {
+      "publishedRevision": "1cc044abb614460a60aaf64e64a506996f6c269f",
+      "deploymentRun": 47743734545,
+      "externalVerificationRun": 47746058077,
+      "publicFileHashesVerified": 411,
+      "approvedInventorySha256": "a80004e68f223c48f41de9550ffcda2dac74eb42cadbd47f26c5f88cdc25486b",
+      "productionTarSha256": "b85003f36fbbecde9b6b485574de425a4c88556d3d547bdfe7525bc54c9e6787",
+      "reviewedNavigationChanges": 22,
+      "unchangedPublicFiles": 389,
+      "restrictedUrlsVerifiedAbsent": 13
+    },
+    "multiUnitReadiness": "docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md",
+    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md",
+    "previousCumulativePublication": {
       "sourceRevision": "d6e1039b7c6ece3808dac098ed47fc2c0a151a14",
       "developmentStatus": "implemented",
       "scientificAndTechnicalQcStatus": "verified",
@@ -96,48 +143,6 @@
       "freshInteractiveBrowserVerification": false,
       "unit4OriginalPractice": 17,
       "unit4NotesDerivedHeld": 17
-    },
-    "latestNavigationPublication": {
-      "publishedRevision": "1cc044abb614460a60aaf64e64a506996f6c269f",
-      "deploymentRun": 47743734545,
-      "externalVerificationRun": 47746058077,
-      "publicFileHashesVerified": 411,
-      "approvedInventorySha256": "a80004e68f223c48f41de9550ffcda2dac74eb42cadbd47f26c5f88cdc25486b",
-      "productionTarSha256": "b85003f36fbbecde9b6b485574de425a4c88556d3d547bdfe7525bc54c9e6787",
-      "reviewedNavigationChanges": 22,
-      "unchangedPublicFiles": 389,
-      "restrictedUrlsVerifiedAbsent": 13
-    },
-    "multiUnitReadiness": "docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md",
-    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md",
-    "previousCumulativePublication": {
-      "sourceRevision": "1e11c965bf24c9413b71a8400634a6b773b1abc5",
-      "developmentStatus": "implemented",
-      "scientificAndTechnicalQcStatus": "verified",
-      "approvalStatus": "approved_exact_release",
-      "sourceMergeStatus": "merged",
-      "deploymentStatus": "deployed",
-      "studentAvailabilityStatus": "externally_verified_live",
-      "deploymentRun": 49001458165,
-      "externalVerificationRun": 49002466549,
-      "activitiesByUnit": {
-        "1": 15,
-        "2": 11,
-        "3": 16
-      },
-      "approvedActivities": 42,
-      "activityHashesVerified": 42,
-      "publicFileHashesVerified": 414,
-      "restrictedUrlsVerifiedAbsent": 13,
-      "retainedUnit5FeedbackRecords": 32,
-      "activityHashVerificationScope": "exact live activity bundle SHA-256 and all 42 unique identities verified; retained prior normalized checks for Units 1–2, no new per-item normalized hashing claim",
-      "unit3OriginalPractice": 16,
-      "unit3TextbookDerivedHeld": 16,
-      "unit3AcademicStatus": "independent originals provisional AI-reviewed ungraded; separate chapter-derived exact teacher approval and rights hold",
-      "approvedInventorySha256": "f7e4f5602c4eeabecaad931bff0b6dd129034e729adaff7ef95bd1edd9b02796",
-      "productionTarSha256": "4a0dc96151d5db158c708df9d4d0ff221be84c3a507f6d4316d99a6e7f6dfdad",
-      "externalVerificationRepository": "private owner release signing repository",
-      "freshInteractiveBrowserVerification": false
     },
     "nextSourceIntake": {
       "unit": 4,
@@ -210,7 +215,74 @@
         "actualStagedRoutes": "pending",
         "publication": "not released"
       },
-      "next": "Audit Units 1–3, implement necessary setups, reconcile numbered source positions, integrate Unit 5 using same quality gates; batch release, no premature completion claims"
+      "next": "Audit Units 1–3, implement necessary setups, reconcile numbered source positions, integrate Unit 5 using same quality gates; batch release, no premature completion claims",
+      "verifiedPublicActivities": 59,
+      "publication": "externally_verified_live",
+      "privateUnit4Review": {
+        "activities": 17,
+        "validStates": 104,
+        "comparisons": 198,
+        "invalidStates": 3,
+        "componentTests": 17,
+        "hostedRoutes": "pending"
+      }
+    },
+    "numberedSourceCompanion": {
+      "status": "draft",
+      "scope": "reference-only links; not exact textbook solutions",
+      "unit3": {
+        "prompts": 20,
+        "sameSkill": 17,
+        "gaps": 3
+      },
+      "unit4": {
+        "positions": 17,
+        "sameSkill": 6,
+        "partial": 11
+      },
+      "ownerConsent": "standing authorization for owned/authorized material; third-party rights not inferred",
+      "remaining": "Run exact retained 59-record staged check and disposition review before release selection. Two Unit 3 gap candidates remain private. Eleven partial Unit 4 links retain limitations. Unit 5 exact academic and rights decisions remain separate."
+    },
+    "nextOriginalPracticeCandidate": {
+      "status": "selected_candidate_pending_protected_release",
+      "retainedPublicActivities": 59,
+      "proposedAdditions": {"unit3": 2, "unit4": 8, "unit5": 2},
+      "retainedCatalogueProof": "Read-only PR runner verifies historical public TAR and catalogue digests before current-head smoke",
+      "sourceRightsAndAcademicDecisions": "Unit 5 source-derived records remain separately held"
+    },
+    "directPrintAudit": {
+      "date": "2026-12-13",
+      "unit4": {
+        "pages": "53–76",
+        "examples": 4,
+        "assignments": 4,
+        "exercises": 9,
+        "fullMethod": 12,
+        "conditional": 5,
+        "incomplete": 0
+      },
+      "unit5": {
+        "pages": "77–87",
+        "examples": 2,
+        "assignments": 2,
+        "exercises": 7,
+        "fullMethod": 8,
+        "conditional": 2,
+        "incomplete": 1
+      },
+      "baselineComparisonsPassed": 56,
+      "sourceEvidence": "Direct uploaded chapter images reviewed; consistent with previously identified edition, no standalone imprint included",
+      "auditPackageSha256": "2aa1cd9e6aa0e03cfe8fb8285d00a4536b80e24e91dfb5ce8249fd556aac22de",
+      "status": "numbered inventory reconciled; private correction, exact academic and rights gates remain; no public expansion",
+      "unit5GraphStateDraft": {
+        "validStates": 81,
+        "numericComparisons": 408,
+        "rejected": 7,
+        "ui": "implemented and privately staged; no release selection",
+        "archivedCoverageDisposition": "incomplete; preserve the original 20 full, 7 conditional and 1 incomplete audit baseline",
+        "amendment": "Graph, inclination input, explicit slope geometry, same-state work and accessible table",
+        "unit5PrivateSetupAndMappingItems": 11
+      }
     }
   },
   "phaseOrder": [
