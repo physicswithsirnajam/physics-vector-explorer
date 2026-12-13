@@ -188,6 +188,7 @@ LAB_MOTION_ADD = {"numerical-laboratory/motion-review.js", "numerical-laboratory
 LAB_MOTION_REPLACE = {"portal/unit-03.html", "portal/unit-03-numericals.html"}
 LAB_ROTATION_ADD = {"numerical-laboratory/rotation-practice.js", "numerical-laboratory/rotation-formulas.js"}
 LAB_ROTATION_REPLACE = {"portal/unit-04.html"}
+LAB_WORK_REPLACE = {"portal/unit-05.html"}
 
 
 def laboratory(source, site, data_file, commit, digest, expansion_file=None, expansion_digest=None):
@@ -221,6 +222,8 @@ process.stdout.write(JSON.stringify({units:expansion.map(({unit})=>unit.number),
         expected |= LAB_MOTION_REPLACE | LAB_MOTION_ADD
     if 4 in result["units"]:
         expected |= LAB_ROTATION_REPLACE | LAB_ROTATION_ADD
+    if 5 in result["units"]:
+        expected |= LAB_WORK_REPLACE
     if contents.keys() != expected or not all(isinstance(item, str) for item in contents.values()):
         raise ValueError("Laboratory composition returned an unexpected file list")
     return {name: content.encode() for name, content in contents.items()}

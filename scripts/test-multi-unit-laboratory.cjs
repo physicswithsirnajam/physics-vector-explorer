@@ -270,3 +270,21 @@ console.log('PASS cumulative contracts, fail-closed production admission, Unit 1
   }
   console.log('PASS reference-only companion: 37 positions, 34 valid links, 11 partial and 3 gap dispositions; held records rejected.');
 }
+
+{
+  const old = require('../local-dev/math-foundation/interface/units.cjs');
+  const next = require('../local-dev/math-foundation/interface/expanded-original-units.cjs');
+  const pins = require('../local-dev/math-foundation/interface/original-expansion-pins.json');
+  assert.equal(Object.keys(pins).length,12);
+  for (const [number,expected] of [[3,18],[4,25],[5,2]]) {
+    assert.equal(Object.keys(next[number].models).length,expected);
+    assert.equal(Object.keys(next[number].approvedRecordSha256).length,expected);
+    for (const [id,digest] of Object.entries(old[number]?.approvedRecordSha256??{})) {
+      assert.equal(next[number].approvedRecordSha256[id],digest);
+      assert.equal(next[number].models[id],old[number].models[id]);
+    }
+  }
+  const {assembleOverlay}=require('../local-dev/math-foundation/interface/release-overlay.cjs');
+  assert.throws(()=>assembleOverlay([],()=>'', [{unit:next[5],records:[]}]),/complete cumulative original-practice/);
+  console.log('PASS additive 71-record profile preserves historical contracts and rejects incomplete Unit 5 selection.');
+}

@@ -6,6 +6,7 @@ const path = require('node:path');
 const {chromium, expect} = require('playwright/test');
 
 const root = fs.realpathSync(process.argv[2]);
+const candidate = process.argv.includes('--candidate');
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server = createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -29,7 +30,28 @@ async function main() {
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(lab);
     const records=await page.evaluate(()=>PSNApprovedActivities.map(({id,title,unit})=>({id,title,unit})));
-    assert.equal(records.length,59);
+    assert.equal(records.length,candidate?71:59);
+    if (candidate) {
+      check='candidate discovery';
+      const pins=require('../local-dev/math-foundation/interface/original-expansion-pins.json');
+      for(const unit of [3,4,5]) {
+        const desk=unit===3?'unit-03-numericals.html':'unit-0'+unit+'.html';
+        await page.goto(base+'portal/'+desk);
+        for(const id of Object.keys(pins).filter(id=>id.startsWith('phys11-u0'+unit))) {
+          const direct=page.locator('nav[aria-label="Unit '+unit+' Laboratory activities"] a[href$="#lab-'+id+'"]');
+          await expect(direct).toBeVisible();
+          assert.equal(await direct.evaluate(link=>link.href),lab+'?unit='+unit+'#lab-'+id);
+        }
+      }
+      for(const file of ['portal/exam-quick-access.html','portal/simulations.html','portal/index.html']) {
+        const response=await page.request.get(base+file);
+        assert.ok(response.ok(),file);
+        assert.match(await response.text(),/data-lab-unit="5" href="[^"]*\?unit=5"/,file);
+      }
+      const catalogue=await (await page.request.get(base+'portal/learning-catalog.json')).json();
+      const grade=catalogue.grades.find(grade=>grade.grade===11);
+      assert.ok(grade.units.find(unit=>unit.unit===5).resourceIds.includes('numerical-lab-unit5'));
+    }
     for (const {id,title,unit} of records) {
       activity=id;
       check='route and exact retained title';
@@ -60,7 +82,7 @@ async function main() {
       await page.setViewportSize({width:390,height:850});
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS all 59 current-head retained-activity routes, setup, math, Explore, invalid control, reset and presentation.');
+    console.log('PASS '+records.length+' exact activity routes, setup, math, Explore, invalid control, reset and presentation.');
   } finally {
     await browser.close();
   }

@@ -58,25 +58,45 @@ const groups = Object.freeze({
   ]
 });
 const statusLabels = {same:'Same numerical skill',partial:'Related model — incomplete method',gap:'No matching model yet'};
+const additions = {
+  3:{'Examples:3.6':[17,'Compare recoil in two reference frames','same'],
+    'Assignments:3.4':[17,'Compare recoil in two reference frames','same'],
+    'End-of-unit numericals:3.8':[18,'Combined kinematics and momentum','same']},
+  4:{'Examples:4.1':[19,'Stopping distance for a wheel rolling without slip','same'],
+    'Examples:4.3':[23,'Stopping time from a constant opposing torque','same'],
+    'Assignments:4.1':[21,'Independent wheel counts over a common interval','same'],
+    'Assignments:4.4':[25,'Radial acceleration from the measured diameter','same'],
+    'End-of-unit numericals:4.1':[21,'Angular rate from elapsed revolutions','same'],
+    'End-of-unit numericals:4.2':[22,'Ideal crest contact with centre-of-mass radius','same'],
+    'End-of-unit numericals:4.6':[24,'Tangential force and separately placed point loads','same'],
+    'End-of-unit numericals:4.8':[18,'Inverse arc length','same'],
+    'End-of-unit numericals:4.9':[20,'Revolutions during uniform slowdown over a known interval','same']}
+};
 function renderSourceCompanion(unit, records, href) {
   if (!groups[unit]) return '';
   if (href !== '../numerical-laboratory/interface/?unit='+unit) throw Error('Unexpected companion route');
   const ids = new Set(records.filter(r=>r.source?.type==='independent_original_practice' && r.unit==='Unit '+unit).map(r=>r.id));
   const expected = unit===3?16:17;
   const models = unit===3 ? ['motion-constant','motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-projectile','motion-cliff','motion-collision','jump','horizontal','paired-kinematics','drop','motion-projectile'] : ['rotation-sector','rotation-arc','rotation-rim','rotation-start','rotation-stop','rotation-two-marks','rotation-tether','rotation-track','rotation-crest','rotation-friction','rotation-habitat','rotation-rod','rotation-sphere','rotation-torque','rotation-assembly','rotation-conserve','rotation-centrifuge'];
-  if (ids.size!==expected) throw Error('Companion requires complete selected original batch');
+  const expanded = ids.size === (unit===3?18:25);
+  if (!expanded && ids.size!==expected) throw Error('Companion requires complete selected original batch');
   const link = number => 'lab-phys11-u'+String(unit).padStart(2,'0')+'-original-alt'+String(number).padStart(2,'0');
   for(let i=1;i<=expected;i++) {
     if(!ids.has(link(i))) throw Error('Missing companion activity identity');
     if(records.find(r=>r.id===link(i))?.model!==models[i-1]) throw Error('Companion model binding mismatch');
   }
+  const reviewed = expanded ? require('./expanded-original-units.cjs')[unit].models : null;
+  if (expanded && [...ids].some(id=>records.find(r=>r.id===id)?.model!==reviewed[id.slice(4)] ||
+      !Object.hasOwn(reviewed,id.slice(4)))) throw Error('Expanded companion model binding mismatch');
   const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const scope=unit===3?'Numbering reconciled to the retained May 2025 chapter.':'Numbering reconciled against the supplied printed Unit 4 chapter; linked practice is still independent of the original questions.';
   return '<section class="notice" aria-labelledby="textbook-companion-'+unit+'"><h2 id="textbook-companion-'+unit+'">Textbook-position practice companion</h2>'+
     '<p>Use your own NBF textbook for the original question. These links open independently authored worked practice with adjustable inputs and Model Setup. They are not the original questions or exact textbook solutions. '+scope+'</p>'+
     groups[unit].map(([label,rows])=>'<details><summary><strong>'+label+' ('+rows.length+' positions)</strong></summary><ul>'+
-      rows.map(([position,n,skill,status])=>'<li><strong>'+escape(position)+'</strong> — '+escape(skill)+'<br><span>'+escape(statusLabels[status])+'</span>'+
-       (n===null?'':' · <a href="'+href+'#'+link(n)+'">Open related practice '+n+'<span class="sr-only"> for '+escape(label)+' '+escape(position)+'</span></a>')+'</li>').join('')+
+      rows.map(([position,n,skill,status])=>{
+        if (expanded) [n,skill,status]=additions[unit][label+':'+position] ?? [n,skill,status];
+        return '<li><strong>'+escape(position)+'</strong> — '+escape(skill)+'<br><span>'+escape(statusLabels[status])+'</span>'+
+       (n===null?'':' · <a href="'+href+'#'+link(n)+'">Open related practice '+n+'<span class="sr-only"> for '+escape(label)+' '+escape(position)+'</span></a>')+'</li>';}).join('')+
       '</ul></details>').join('')+'</section>';
 }
 module.exports={renderSourceCompanion,groups};
