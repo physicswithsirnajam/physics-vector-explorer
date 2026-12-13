@@ -4,6 +4,11 @@ const byId = id => document.getElementById(id);
 const nativeMath = LabMath.supportsMath();
 const mathsAsText = byId('text-mode');
 const graphScale = byId('plot-scale');
+// Optional model-specific physical setup; keep legacy Unit 1 views unchanged.
+const physicalSetup = document.createElementNS('http://www.w3.org/2000/svg','svg');
+for (const [key,value] of Object.entries({id:'physical-setup',viewBox:'0 0 390 200',role:'img','aria-labelledby':'physical-setup-title physical-setup-desc',hidden:''})) physicalSetup.setAttribute(key,value);
+Object.assign(physicalSetup.style,{display:'block',width:'100%',maxHeight:'260px',border:'1px solid #d9e4ef',borderRadius:'.55rem',background:'#f2f6fa',fontFamily:'system-ui, sans-serif'});
+byId('diagram').insertBefore(physicalSetup,byId('diagram-caption'));
 const records = LabCatalogue.records;
 const fields = ['grade', 'subject', 'unit', 'topic'];
 const modelViews = {
@@ -96,6 +101,8 @@ function render() {
   byId('data').hidden = !snapshot;
   byId('graph').toggleAttribute('hidden', !snapshot);
   byId('diagram').hidden = !snapshot;
+  physicalSetup.toggleAttribute('hidden', !snapshot || !extension?.setup);
+  if (!snapshot || !extension?.setup) physicalSetup.replaceChildren();
   if (!snapshot) {
     setText({substitution: '', intermediate: '', legend: '', observation: 'Enter valid values to restore the model.', caption: '', 'plot-value': ''});
     byId('graph').replaceChildren();
@@ -107,6 +114,7 @@ function render() {
   byId('error').textContent = '';
   if (extension) {
     extension.render(activity, snapshot, calculate(baseline, baseline), byId, views);
+    if (extension.setup) byId('diagram-caption').textContent = extension.setup(activity,snapshot,physicalSetup);
     refreshEquations();
     return;
   }
