@@ -36,7 +36,7 @@ const groups = Object.freeze({
       ['4.1',5,'Angular stopping; rolling-distance conversion not included','partial'],
       ['4.2',8,'Radius from inward net force','same'],
       ['4.3',14,'Torque and angular acceleration; stopping-time method not included','partial'],
-      ['4.4',11,'Rotation for artificial gravity','same']
+      ['4.4',11,'Rotation for artificial gravity; frequency is the reciprocal of period','partial']
     ]],
     ['Assignments',[
       ['4.1',3,'Rotation-rate conversion; separate wheel comparisons not included','partial'],
@@ -50,8 +50,8 @@ const groups = Object.freeze({
       ['4.3',12,'Inertia of a uniform rod','same'],
       ['4.4',13,'Solid sphere only; hollow shell requires a different inertia model','partial'],
       ['4.5',16,'Conservation of angular momentum','same'],
-      ['4.6',15,'Composite inertia and torque; a different mass arrangement','partial'],
-      ['4.7',11,'Rotation for a target inward acceleration','same'],
+      ['4.6',15,'Composite inertia; convert the applied tangential force to torque and adapt the mass arrangement','partial'],
+      ['4.7',11,'Rotation for a target inward acceleration; convert angular speed to revolutions per minute','partial'],
       ['4.8',2,'Arc-length relation; inverse calculation not included','partial'],
       ['4.9',5,'Uniform angular braking; stopping time must be converted separately','partial']
     ]]
@@ -63,9 +63,13 @@ function renderSourceCompanion(unit, records, href) {
   if (href !== '../numerical-laboratory/interface/?unit='+unit) throw Error('Unexpected companion route');
   const ids = new Set(records.filter(r=>r.source?.type==='independent_original_practice' && r.unit==='Unit '+unit).map(r=>r.id));
   const expected = unit===3?16:17;
+  const models = unit===3 ? ['motion-constant','motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-projectile','motion-cliff','motion-collision','jump','horizontal','paired-kinematics','drop','motion-projectile'] : ['rotation-sector','rotation-arc','rotation-rim','rotation-start','rotation-stop','rotation-two-marks','rotation-tether','rotation-track','rotation-crest','rotation-friction','rotation-habitat','rotation-rod','rotation-sphere','rotation-torque','rotation-assembly','rotation-conserve','rotation-centrifuge'];
   if (ids.size!==expected) throw Error('Companion requires complete selected original batch');
   const link = number => 'lab-phys11-u'+String(unit).padStart(2,'0')+'-original-alt'+String(number).padStart(2,'0');
-  for(let i=1;i<=expected;i++) if(!ids.has(link(i))) throw Error('Missing companion activity identity');
+  for(let i=1;i<=expected;i++) {
+    if(!ids.has(link(i))) throw Error('Missing companion activity identity');
+    if(records.find(r=>r.id===link(i))?.model!==models[i-1]) throw Error('Companion model binding mismatch');
+  }
   const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const scope=unit===3?'Numbering reconciled to the retained May 2025 chapter.':'Provisional numbering from retained notes and indexed edition; printed-page confirmation pending.';
   return '<section class="notice" aria-labelledby="textbook-companion-'+unit+'"><h2 id="textbook-companion-'+unit+'">Textbook-position practice companion</h2>'+
