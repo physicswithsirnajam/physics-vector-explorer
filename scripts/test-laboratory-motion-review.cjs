@@ -106,3 +106,18 @@ near(values(rotation['rotation-arc'].calculate({theta:1.2,r:2}))[1],1.2);
 const sphere=values(rotation['rotation-sphere'].calculate({m:3,r:2,omega:5}));
 [24,4.8,8,40].forEach((n,i)=>near(sphere[i],n));
 console.log('PASS retained recoil and impulse, ramp area and invalid domains, and rotation conversion oracles.');
+
+const corrected = evaluate('motion-recoil-frames',{massA:2.4,m:.6,w:5});
+assert.deepEqual(values(corrected),values(evaluate('motion-recoil-frames',{M:2.4,m:.6,w:5})));
+near(values(rotation['rotation-arc'].calculate({length:3,r:.5}))[1],6);
+near(values(rotation['rotation-stop'].calculate({w:10,b:2,r:.2}))[4],5);
+near(values(rotation['rotation-stop'].calculate({w:10,elapsed:5}))[2],12.5/Math.PI);
+near(values(rotation['rotation-wheel-counts'].calculate({turnsA:11,turnsB:8,elapsed:4}))[0],5.5*Math.PI);
+near(values(rotation['rotation-wheel-counts'].calculate({turnsA:11,turnsB:8,elapsed:4}))[1],4*Math.PI);
+near(values(rotation['rotation-crest'].calculate({r:9,offset:1,speed:0,m:2,g:10}))[0],10);
+near(values(rotation['rotation-torque'].calculate({r:.5,m:4,torque:1,speed:8}))[0],4);
+near(values(rotation['rotation-assembly'].calculate({r:.5,otherRadius:1,m:4,otherMass:2,base:1,force:5,lever:.4}))[1],.5);
+near(values(rotation['rotation-centrifuge'].calculate({diameter:.6,rpm:120}))[0],.3*(4*Math.PI)**2);
+assert.throws(()=>rotation['rotation-wheel-counts'].calculate({turnsA:1,turnsB:2,elapsed:0}),{name:'RangeError'});
+assert.throws(()=>rotation['rotation-stop'].calculate({w:1,elapsed:0}),{name:'RangeError'});
+console.log('PASS compliant recoil control and explicit Unit 4 method inputs and arithmetic.');

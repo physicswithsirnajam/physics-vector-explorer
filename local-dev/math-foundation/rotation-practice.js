@@ -48,7 +48,7 @@ const LabRotationPractice = (() => {
     let note='';
     switch(item.model){
       case 'rotation-sector': case 'rotation-arc': case 'rotation-start': case 'rotation-stop': {
-        const a=item.model==='rotation-sector'?result(0):item.model==='rotation-arc'?p.theta:result(0);
+        const a=item.model==='rotation-sector'?result(0):item.model==='rotation-arc'?(p.theta??result(1)):result(0);
         wheel(100,108,65);sweep(100,108,60,a);
         if(item.model==='rotation-sector'){text(100,184,'Dial · clockwise',12,ink,'middle');}
         else if(item.model==='rotation-arc'){rect(88,99,24,17,'#f6dfaf');text(100,184,'Lighthouse pointer',12,ink,'middle');}
@@ -61,6 +61,14 @@ const LabRotationPractice = (() => {
         note='Dashed line is the initial direction. The solid radius marks the final direction; gold shows the remaining sweep after complete turns. Total angle is '+f(a)+' rad.';
         if(item.model==='rotation-start')note+=' Constant angular acceleration over '+f(p.t)+' s.';
         if(item.model==='rotation-stop')note+=' Stops after '+f(result(1))+' s; no reversal is modeled.';
+        break;
+      }
+      case 'rotation-wheel-counts': {
+        wheel(70,85,40);wheel(286,85,40);
+        text(70,146,'Wheel A · '+f(p.turnsA)+' rev',13,ink,'middle');
+        text(286,146,'Wheel B · '+f(p.turnsB)+' rev',13,ink,'middle');
+        text(195,176,'Common interval '+f(p.elapsed)+' s',13,ink,'middle');
+        note='Independent revolution counters over the same interval. Wheel sizes are illustrative. Angular rates are averages.';
         break;
       }
       case 'rotation-rim': case 'rotation-two-marks': {
@@ -78,7 +86,7 @@ const LabRotationPractice = (() => {
         }break;
       }
       case 'rotation-tether': case 'rotation-track': case 'rotation-friction': case 'rotation-habitat': case 'rotation-centrifuge': {
-        const r=item.model==='rotation-track'?result(0):p.r;
+        const r=item.model==='rotation-track'?result(0):(p.r??p.diameter/2);
         wheel(103,110,68);
         if(item.model==='rotation-track'||item.model==='rotation-friction'||item.model==='rotation-centrifuge')circle(103,110,58,'none',blue);
         if(item.model==='rotation-habitat')circle(103,110,60,'none',blue);
@@ -106,7 +114,7 @@ const LabRotationPractice = (() => {
         if(p.speed>0){arrow(120,82,38,0,teal);text(161,78,'v',13,teal);}
         arrow(100,111,0,44,ink);text(111,155,'mg',13);
         if(contact&&result(1)>0){const n=44*result(1)/(p.m*p.g);arrow(100,86,0,-n,gold);text(112,Math.max(34,82-n),'N',14,gold);}
-        labels(['r = '+f(p.r)+' m','v = '+f(p.speed)+' m/s','N = '+f(result(1))+' N',contact?'Contact possible':'Contact lost'],205,57);
+        labels(['R = '+f(p.r+(p.offset??0))+' m','v = '+f(p.speed)+' m/s','N = '+f(result(1))+' N',contact?'Contact possible':'Contact lost'],205,57);
         note=contact?'At the crest, weight points down and the normal force points up. The force-arrow lengths are scaled relative to weight. The net radial force is inward when moving.':'At the threshold or beyond, the track cannot pull the cart downward. The drawing marks the crest at separation, not a later trajectory. Normal support is zero.';
         break;
       }
@@ -127,11 +135,16 @@ const LabRotationPractice = (() => {
           note='Solid sphere viewed with its diameter axis; dashed ellipse marks the equator. The arrow marks angular momentum along the chosen positive axis, not a surface velocity.';
         }else{
           if(item.model==='rotation-assembly'){
-            const d=64*p.r/item.inputs[0].max;line(103-d,110,103+d,110);circle(103-d,110,7,gold,gold);circle(103+d,110,7,gold,gold);
-            labels(['r = '+f(p.r)+' m','each m = '+f(p.m)+' kg','I = '+f(result(0))+' kg m²']);
-          }else labels(['r = '+f(p.r)+' m','τ = '+f(p.torque)+' N m','α = '+f(result(0))+' rad/s²']);
-          if((p.torque??p.tau)>0)arrow(103,84,0,-32,teal);
-          note=item.model==='rotation-assembly'?'Two equal point masses are fixed at equal radii on a rotating platform. The axis is central. When nonzero, torque and angular acceleration point along the chosen axis.':'A uniform disk rotates about its central axis. When nonzero, the arrow marks net torque and angular acceleration along the chosen axis, not a tangential force.';
+            const other=p.otherRadius??p.r, scale=Object.hasOwn(p,'force')?62/Math.max(p.r,other,0.01):64/item.inputs[0].max;
+            line(103-p.r*scale,110,103+other*scale,110);
+            circle(103-p.r*scale,110,7,gold,gold);circle(103+other*scale,110,7,gold,gold);
+            labels(Object.hasOwn(p,'force')?['rA = '+f(p.r)+' m','rB = '+f(other)+' m','τ = '+f(result(2))+' N m']:
+              ['r = '+f(p.r)+' m','each m = '+f(p.m)+' kg','I = '+f(result(0))+' kg m²']);
+          }else labels(['r = '+f(p.r)+' m','τ = '+f(Object.hasOwn(p,'speed')?-p.torque:p.torque)+' N m','α = '+f(result(Object.hasOwn(p,'speed')?1:0))+' rad/s²']);
+          if((p.torque??p.tau??p.force)>0)arrow(103,84,0,Object.hasOwn(p,'speed')?32:-32,teal);
+          note=item.model==='rotation-assembly'?(Object.hasOwn(p,'force')
+          ?'Two point masses can have different distances from the central axis. The applied tangential force produces the torque shown along that axis.'
+          :'Two equal point masses are fixed at equal radii on a rotating platform. The axis is central. When nonzero, torque and angular acceleration point along the chosen axis.'):'A uniform disk rotates about its central axis. When nonzero, the arrow marks net torque and angular acceleration along the chosen axis, not a tangential force.';
         }break;
       }
       case 'rotation-conserve': {
@@ -178,6 +191,11 @@ const LabRotationPractice = (() => {
     return state(p, `θ = ${p.deg} × π ÷ 180`, 'Convert the angle by the exact degree-to-radian factor.', [['Angle',a,'rad']]);
   }),
   "rotation-arc": worked("Sweep of a lighthouse model", "unit4Rotation2", p => {
+    if (Object.hasOwn(p,'length')) {
+      if (p.r<=0 || p.length<0) throw new RangeError('Use positive radius and nonnegative arc length.');
+      const theta=p.length/p.r;
+      return state(p,`θ = ${p.length} ÷ ${p.r}`,'The arc and radius must use the same unit.',[['Arc length',p.length,'m'],['Angular sweep',theta,'rad']]);
+    }
     const arc=p.r*p.theta;
     return state(p,`s = ${p.r} × ${p.theta}; θ = ${fmt(arc)} ÷ ${p.r}`,
       'Forward: multiply radius by angle in radians. Inverse: divide the resulting arc length by radius to recover the angle.',
@@ -189,16 +207,33 @@ const LabRotationPractice = (() => {
       'Frequency is revolutions per second; angular speed is radians per second.',
       [['Angular speed',w,'rad/s'],['Tangential speed',p.r*w,'m/s'],['Frequency',frequency,'Hz']]);
   }),
+  "rotation-wheel-counts": worked("Compare two revolution counters", "unit4WheelCounts", p => {
+    if (p.elapsed<=0 || p.turnsA<0 || p.turnsB<0) throw new RangeError('Use nonnegative revolution counts and positive elapsed time.');
+    const a=p.turnsA/p.elapsed, b=p.turnsB/p.elapsed;
+    return state(p,`fA = ${p.turnsA} ÷ ${p.elapsed}; fB = ${p.turnsB} ÷ ${p.elapsed}`,
+      'Multiply each average frequency by 2π for radians per second.',
+      [['Wheel A angular rate',2*Math.PI*a,'rad/s'],['Wheel B angular rate',2*Math.PI*b,'rad/s'],
+        ['Wheel A frequency',a,'Hz'],['Wheel B frequency',b,'Hz']]);
+  }),
   "rotation-start": worked("Spin-up of a turntable", "unit4Rotation4", p => {
     const w=p.u+p.a*p.t,s=p.u*p.t+.5*p.a*p.t**2;
     return state(p,`ω = ${p.u} + ${p.a} × ${p.t}; θ = ${p.u} × ${p.t} + ½ × ${p.a} × ${p.t}²`,`Initial-speed contribution = ${fmt(p.u*p.t)} rad; acceleration contribution = ${fmt(.5*p.a*p.t**2)} rad.`,[['Angular displacement',s,'rad'],['Final angular velocity',w,'rad/s']]);
   }),
   "rotation-stop": worked("Braking a display rotor", "unit4Rotation5", p => {
+    if (Object.hasOwn(p,'elapsed')) {
+      if (p.elapsed<=0 || p.w<0) throw new RangeError('Use positive elapsed time and nonnegative initial speed.');
+      const angle=p.w*p.elapsed/2;
+      return state(p,`θ = ½ × ${p.w} × ${p.elapsed}; N = ${fmt(angle)} ÷ (2π)`,
+        'Initial speed and elapsed time determine turns only when slowdown is uniform to rest.',
+        [['Stopping angle',angle,'rad'],['Stopping time',p.elapsed,'s'],['Revolutions until stop',angle/(2*Math.PI),'rev'],
+          ['Signed angular acceleration',-p.w/p.elapsed,'rad/s²']]);
+    }
     const t=p.w/p.b, angle=p.w*p.w/(2*p.b);
     return state(p,`t = ${p.w} ÷ ${p.b}; θ = ${p.w} × ${fmt(t)} ÷ 2`,
-      `Signed α = −${p.b} rad/s². Divide θ by 2π for revolutions and t by 60 for minutes.`,
+      `Signed α = −${p.b} rad/s². Divide θ by 2π for revolutions and t by 60 for minutes.` +
+      (Object.hasOwn(p,'r') ? ` Rolling distance is ${p.r} × ${fmt(angle)} m under no slip.` : ''),
       [['Stopping angle',angle,'rad'],['Stopping time',t,'s'],['Revolutions until stop',angle/(2*Math.PI),'rev'],
-        ['Stopping time in minutes',t/60,'min']]);
+        ['Stopping time in minutes',t/60,'min'], ...(Object.hasOwn(p,'r') ? [['Rolling distance without slip',p.r*angle,'m']] : [])]);
   }),
   "rotation-two-marks": worked("Two marks on a rotating disk", "unit4Rotation6", p => {
     return state(p,`vA = ${p.r1} × ${p.omega}; vB = ${p.r2} × ${p.omega}`,'Both markers rotate through the same angle in a given time.',[['Marker A speed',p.r1*p.omega,'m/s'],['Marker B speed',p.r2*p.omega,'m/s']]);
@@ -211,8 +246,9 @@ const LabRotationPractice = (() => {
     return state(p,`r = ${p.m} × ${p.speed}² ÷ ${p.f}`,'The specified force is the net radial force.',[['Radius',p.m*p.speed**2/p.f,'m']]);
   }),
   "rotation-crest": worked("Contact at a model coaster crest", "unit4Rotation9", p => {
-    const limit=Math.sqrt(p.g*p.r),candidate=p.m*(p.g-p.speed**2/p.r);
-    return state(p,`vlim = √(${p.g} × ${p.r}); N(contact assumption) = ${p.m} × (${p.g} − ${p.speed}² ÷ ${p.r})`,candidate>=0?'Contact solution is nonnegative.':`Trial normal = ${fmt(candidate)} N: negative, so the assumed circular contact fails.`,[['Limiting speed',limit,'m/s'],['Contact normal',Math.max(0,candidate),'N']],candidate>=0?'Ideal contact is possible; the calculated normal is the contact force.':'Contact is lost; normal support is zero at separation. The subsequent trajectory is not modeled.');
+    const radialDistance=p.r+(p.offset??0);
+    const limit=Math.sqrt(p.g*radialDistance),candidate=p.m*(p.g-p.speed**2/radialDistance);
+    return state(p,`vlim = √(${p.g} × ${radialDistance}); N(contact assumption) = ${p.m} × (${p.g} − ${p.speed}² ÷ ${radialDistance})`,candidate>=0?'Contact solution is nonnegative. The radial distance is measured to the centre of mass.':`Trial normal = ${fmt(candidate)} N: negative, so the assumed circular contact fails.`,[['Limiting speed',limit,'m/s'],['Contact normal',Math.max(0,candidate),'N']],candidate>=0?'Ideal contact is possible; the calculated normal is the contact force.':'Contact is lost; normal support is zero at separation. The subsequent trajectory is not modeled.');
   }),
   "rotation-friction": worked("Grip on a level demonstration track", "unit4Rotation10", p => {
     return state(p,`vmax = √(${p.mu} × ${p.g} × ${p.r})`,'Mass cancels from μmg = mv²/r at the threshold.',[['Maximum ideal speed',Math.sqrt(p.mu*p.g*p.r),'m/s']]);
@@ -233,10 +269,24 @@ const LabRotationPractice = (() => {
   }),
   "rotation-torque": worked("Motor torque on a disk", "unit4Rotation14", p => {
     const i=.5*p.m*p.r**2;
+    if (Object.hasOwn(p,'speed')) {
+      if (p.torque<=0 || p.speed<0 || i<=0) throw new RangeError('Use positive braking torque magnitude and disk inertia, and nonnegative speed.');
+      const deceleration=p.torque/i;
+      return state(p,`I = ½ × ${p.m} × ${p.r}²; |α| = ${p.torque} ÷ ${fmt(i)}; t = ${p.speed} ÷ ${fmt(deceleration)}`,
+        'The torque is a magnitude; it opposes the initially positive angular velocity.',
+        [['Stopping time',p.speed/deceleration,'s'],['Signed angular acceleration',-deceleration,'rad/s²'],['Moment of inertia',i,'kg m²']]);
+    }
     return state(p,`I = ${p.m} × ${p.r}² ÷ 2; α = ${p.torque} ÷ ${fmt(i)}`,'All torques about the fixed axis have already been combined. If a constant net torque opposes a specified initial angular velocity, the stopping time is |ω₀| ÷ |α|.',[['Angular acceleration',p.torque/i,'rad/s²'],['Moment of inertia',i,'kg m²']]);
   }),
   "rotation-assembly": worked("Loaded demonstration platform", "unit4Rotation15", p => {
     const i=p.base+2*p.m*p.r**2;
+    if (Object.hasOwn(p,'force')) {
+      if (p.force<0 || p.lever<=0 || p.otherRadius<0 || p.otherMass<0 || p.base<=0) throw new RangeError('Use positive base inertia and lever radius, and nonnegative loads and force.');
+      const inertia=p.base+p.m*p.r**2+p.otherMass*p.otherRadius**2, torque=p.lever*p.force;
+      return state(p,`I = ${p.base} + ${p.m} × ${p.r}² + ${p.otherMass} × ${p.otherRadius}²; τ = ${p.lever} × ${p.force}; α = τ ÷ I`,
+        'Both loads are point masses. The applied force is perpendicular to its lever arm.',
+        [['Total inertia',inertia,'kg m²'],['Angular acceleration',torque/inertia,'rad/s²'],['Net torque',torque,'N m']]);
+    }
     return state(p,`I = ${p.base} + 2 × ${p.m} × ${p.r}²; α = ${p.tau} ÷ ${fmt(i)}`,`Added inertia = ${fmt(2*p.m*p.r**2)} kg m². Combine the terms mᵢrᵢ² for other layouts; a tangential force at radius R gives torque RF.`,[['Total inertia',i,'kg m²'],['Angular acceleration',p.tau/i,'rad/s²']]);
   }),
   "rotation-conserve": worked("A rotating stool with movable masses", "unit4Rotation16", p => {
@@ -244,8 +294,8 @@ const LabRotationPractice = (() => {
     return state(p,`L = ${p.i1} × ${p.w}; ωf = ${fmt(l)} ÷ ${p.i2}`,'External torque is negligible; internal work can change rotational kinetic energy.',[['Final angular speed',l/p.i2,'rad/s'],['Conserved angular momentum',l,'kg m²/s']]);
   }),
   "rotation-centrifuge": worked("Radial acceleration in a sample rotor", "unit4Rotation17", p => {
-    const w=2*Math.PI*p.rpm/60,a=p.r*w*w;
-    return state(p,`ω = 2π × ${p.rpm} ÷ 60; a = ${p.r} × ${fmt(w)}²; ratio = ${fmt(a)} ÷ 9.8`,`Angular speed = ${fmt(w)} rad/s. The ratio is dimensionless. Convert diameter to radius by halving it.`,[['Radial acceleration',a,'m/s²'],['Acceleration ratio to g',a/9.8,'1'],['Rotor diameter',2*p.r,'m']]);
+    const r=p.r??p.diameter/2, w=2*Math.PI*p.rpm/60,a=r*w*w;
+    return state(p,`ω = 2π × ${p.rpm} ÷ 60; a = ${r} × ${fmt(w)}²; ratio = ${fmt(a)} ÷ 9.8`,`Angular speed = ${fmt(w)} rad/s. The ratio is dimensionless. Convert diameter to radius by halving it.`,[['Radial acceleration',a,'m/s²'],['Acceleration ratio to g',a/9.8,'1'],['Rotor diameter',2*r,'m']]);
   }),
   });
   return Object.freeze({models});

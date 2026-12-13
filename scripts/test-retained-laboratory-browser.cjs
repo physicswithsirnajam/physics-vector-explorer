@@ -15,6 +15,8 @@ const server = createServer((req,res)=>{
   fs.createReadStream(file).pipe(res);
 });
 
+let activity = 'workspace setup';
+let check = 'launch browser';
 async function main() {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base = 'http://127.0.0.1:'+server.address().port+'/';
@@ -29,21 +31,27 @@ async function main() {
     const records=await page.evaluate(()=>PSNApprovedActivities.map(({id,title,unit})=>({id,title,unit})));
     assert.equal(records.length,59);
     for (const {id,title,unit} of records) {
+      activity=id;
+      check='route and exact retained title';
       await page.goto(lab+'#'+id);
       await expect(page.locator('#activity-title')).toHaveText(title);
       const result=page.locator('#result');
       const baseline=await result.innerText();
       assert.ok(baseline && baseline!=='Unavailable',id);
       await expect(page.getByRole('link',{name:'Return to Unit Learning Desk'})).toHaveAttribute('href',new RegExp('unit-0'+unit.at(-1)+'\\.html$'));
+      check='Model Setup and formula';
       await expect(page.locator('#diagram')).toBeVisible();
       await expect(page.locator('#symbol math')).toHaveCount(1);
+      check='Explore, invalid input and reset';
       await page.getByRole('button',{name:'Explore',exact:true}).click();
       const input=page.locator('#inputs input[type=number]').first();
       await input.fill(String(Number(await input.getAttribute('max'))+1));
       await expect(result).toHaveText('Unavailable');
       await page.locator('#reset').click();
       await expect(result).toHaveText(baseline);
+      check='mobile overflow';
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),id);
+      check='presentation';
       await page.setViewportSize({width:1440,height:900});
       await page.getByRole('button',{name:'Presentation view'}).click();
       await expect(page.locator('#diagram')).toBeVisible();
@@ -56,4 +64,7 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());
+main().catch(error=>{
+  if (process.env.GITHUB_ACTIONS) console.log('::error::'+activity+' — '+check+': '+String(error.message).split('\n').slice(0,4).join('%0A'));
+  console.error(error);process.exitCode=1;
+}).finally(()=>server.close());

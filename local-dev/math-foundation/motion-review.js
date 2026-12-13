@@ -287,7 +287,7 @@ const LabMotionReview = (() => {
   const workedModels = {
     reviewRampWorkGraph:rampModel,
     'motion-recoil-frames': {...worked('Recoil and relative velocity','unit3RecoilFrames',inputs=>{
-      const {M,m,w}=inputs;if(![M,m,w].every(Number.isFinite)||M<=0||m<=0||w<0)throw new RangeError('Use positive masses and nonnegative speed.');
+      const {m,w}=inputs, M=inputs.massA ?? inputs.M;if(![M,m,w].every(Number.isFinite)||M<=0||m<=0||w<0)throw new RangeError('Use positive masses and nonnegative speed.');
       const a=-m*w/M,b=w,c=-m*w/(M+m),d=M*w/(M+m);
       return {inputs,substitution:'A: V = −('+m+' × '+w+')/'+M+'; B: V = −('+m+' × '+w+')/('+M+' + '+m+')',intermediate:'A: lab speed given; B: glider B lab velocity = quoted relative speed + glider A lab velocity. Both start with zero momentum.',results:[['Trial A: glider A',a,'m/s'],['Trial A: glider B',b,'m/s'],['Trial B: glider A',c,'m/s'],['Trial B: glider B',d,'m/s']]};
     }),setup:gapSetup},
