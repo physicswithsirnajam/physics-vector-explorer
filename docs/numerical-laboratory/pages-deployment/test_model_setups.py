@@ -14,6 +14,8 @@ import threading
 from playwright.sync_api import sync_playwright
 
 root=Path(sys.argv[1]).resolve()
+captures=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else None
+if captures: captures.mkdir(parents=True,exist_ok=True)
 raw=(root/"numerical-laboratory/interface/approved-activities.js").read_text()
 records,_=json.JSONDecoder().raw_decode(raw.removeprefix("globalThis.PSNApprovedActivities = "))
 assert records and len({r["id"] for r in records})==len(records)
@@ -40,6 +42,7 @@ with sync_playwright() as p:
         assert not any(x in svg.inner_html() for x in ("NaN","Infinity")),(item["id"],"nonfinite geometry")
         if kind=="custom":
             assert svg.get_attribute("data-activity-id")==item["id"]
+            assert svg.get_attribute("data-setup-model")==item["model"],(item["id"],"stale setup model")
             assert svg.locator("title").text_content().strip() and svg.locator("desc").text_content().strip()
             assert svg.evaluate("""g=>[...g.querySelectorAll('text')].every(e=>{const b=e.getBBox(),v=g.viewBox.baseVal;return b.x>=-1&&b.y>=-1&&b.x+b.width<=v.width+1&&b.y+b.height<=v.height+1})"""),(item["id"],"setup label clipped")
         else:
@@ -53,6 +56,7 @@ with sync_playwright() as p:
         page.goto(origin+"/numerical-laboratory/interface/?unit="+item["unit"].split()[-1]+"#"+item["id"],wait_until="domcontentloaded")
         assert page.locator("#activity-title").inner_text()==item["title"],item["id"]
         original=setup(item)
+        if captures: page.locator("#diagram").screenshot(path=str(captures/(item["id"]+".png")))
         result=page.locator("#result").inner_text()
         assert result and "NaN" not in result and "Unavailable" not in result
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+2"),item["id"]
