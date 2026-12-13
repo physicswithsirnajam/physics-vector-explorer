@@ -1,0 +1,54 @@
+name: Check retained Laboratory release
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/check-laboratory-cumulative.yml'
+      - 'local-dev/math-foundation/**'
+      - 'scripts/check-retained-laboratory.cjs'
+      - 'scripts/test-retained-laboratory-browser.cjs'
+
+permissions: {}
+
+jobs:
+  current-models:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Retrieve and verify the retained public Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16657625719/zip" > "$RUNNER_TEMP/retained.zip" 2>/dev/null || {
+            echo "::error::The retained public artifact could not be retrieved."
+            exit 1
+          }
+          unzip -p "$RUNNER_TEMP/retained.zip" artifact.tar > "$RUNNER_TEMP/retained.tar"
+          echo "f8c006f3b37bfc818a2c8eabe529fbfba020d6ba53248dcfa7be89d58da8a0a0  $RUNNER_TEMP/retained.tar" | sha256sum -c
+          mkdir "$RUNNER_TEMP/site"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib, sys, tarfile
+          root = pathlib.Path(sys.argv[1])
+          with tarfile.open(root / "retained.tar") as archive:
+              members = archive.getmembers()
+              assert sum(m.isfile() for m in members) == 416
+              assert all(m.isfile() or m.isdir() for m in members)
+              archive.extractall(root / "site", filter="data")
+          PY
+          node scripts/check-retained-laboratory.cjs "$RUNNER_TEMP/site"
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-package-lock --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
+      - name: Exercise exact retained public data with current models
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/test-retained-laboratory-browser.cjs "$RUNNER_TEMP/site"
