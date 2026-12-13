@@ -39,10 +39,11 @@ with sync_playwright() as p:
         assert svg.get_attribute("role")=="img"
         if kind=="custom":
             assert svg.get_attribute("data-activity-id")==item["id"]
-            assert svg.locator("title").inner_text().strip() and svg.locator("desc").text_content().strip()
+            assert svg.locator("title").text_content().strip() and svg.locator("desc").text_content().strip()
             assert svg.evaluate("""g=>[...g.querySelectorAll('text')].every(e=>{const b=e.getBBox(),v=g.viewBox.baseVal;return b.x>=-1&&b.y>=-1&&b.x+b.width<=v.width+1&&b.y+b.height<=v.height+1})"""),(item["id"],"setup label clipped")
         else:
             assert svg.get_attribute("aria-label")
+            assert svg.evaluate("""g=>[...g.querySelectorAll(\'text\')].every(e=>{const b=e.getBBox(),v=g.viewBox.baseVal;return b.x>=-1&&b.y>=-1&&b.x+b.width<=v.width+1&&b.y+b.height<=v.height+1})"""),(item["id"],"legacy setup label clipped")
         assert page.locator("#diagram-caption").inner_text().strip()
         assert not errors,errors
         return svg.inner_html(),page.locator("#diagram-caption").inner_text()
