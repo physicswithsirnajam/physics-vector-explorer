@@ -4,6 +4,11 @@ const byId = id => document.getElementById(id);
 const nativeMath = LabMath.supportsMath();
 const mathsAsText = byId('text-mode');
 const graphScale = byId('plot-scale');
+// Optional model-specific physical setup; keep legacy Unit 1 views unchanged.
+const physicalSetup = document.createElementNS('http://www.w3.org/2000/svg','svg');
+for (const [key,value] of Object.entries({id:'physical-setup',viewBox:'0 0 390 200',role:'img','aria-labelledby':'physical-setup-title physical-setup-desc',hidden:''})) physicalSetup.setAttribute(key,value);
+Object.assign(physicalSetup.style,{display:'block',width:'100%',maxHeight:'280px',border:'1px solid #d9e4ef',borderRadius:'.55rem',background:'#f2f6fa',fontFamily:'system-ui, sans-serif'});
+byId('diagram').insertBefore(physicalSetup,byId('diagram-caption'));
 const records = LabCatalogue.records;
 const fields = ['grade', 'subject', 'unit', 'topic'];
 const modelViews = {
@@ -96,6 +101,28 @@ function render() {
   byId('data').hidden = !snapshot;
   byId('graph').toggleAttribute('hidden', !snapshot);
   byId('diagram').hidden = !snapshot;
+  const customSetup=Boolean(extension?.setup)||LabPhysicalSetups.supports(activity);
+  physicalSetup.toggleAttribute('hidden', !snapshot || !customSetup);
+  physicalSetup.replaceChildren();
+  delete physicalSetup.dataset.activityId;
+  delete physicalSetup.dataset.setupModel;
+  delete byId('diagram').dataset.setupKind;
+  const finishSetup=()=>{
+    if (customSetup) {
+      byId('staircase').toggleAttribute('hidden',true);
+      byId('diagram').querySelector('.schematic').hidden=true;
+      byId('diagram-caption').textContent=extension?.setup
+        ? extension.setup(activity,snapshot,physicalSetup)
+        : LabPhysicalSetups.render(activity,snapshot,selected,physicalSetup);
+      physicalSetup.dataset.activityId=activity.id;
+      byId('diagram').dataset.setupKind='custom';
+    } else if (LabPhysicalSetups.kind(activity)==='legacy') {
+      byId('staircase').setAttribute('role','img');
+      byId('staircase').setAttribute('aria-hidden','false');
+      byId('staircase').setAttribute('aria-label',byId('diagram-caption').textContent);
+      byId('diagram').dataset.setupKind='legacy';
+    }
+  };
   if (!snapshot) {
     setText({substitution: '', intermediate: '', legend: '', observation: 'Enter valid values to restore the model.', caption: '', 'plot-value': ''});
     byId('graph').replaceChildren();
@@ -107,16 +134,19 @@ function render() {
   byId('error').textContent = '';
   if (extension) {
     extension.render(activity, snapshot, calculate(baseline, baseline), byId, views);
+    finishSetup();
     refreshEquations();
     return;
   }
   if (method) {
     completionViews.render(activity, snapshot, selected);
+    finishSetup();
     refreshEquations();
     return;
   }
   if (batch) {
     uncertaintyViews.render(activity, snapshot, selected);
+    finishSetup();
     refreshEquations();
     return;
   }
@@ -142,6 +172,7 @@ function render() {
     byId('diagram').style.setProperty('--magnitude', magnitude);
   }
   byId('plot-value').textContent = byId('result').textContent;
+  finishSetup();
   refreshEquations();
 }
 

@@ -80,6 +80,74 @@ def select(repo, commit, policy):
     return entries, included, excluded
 
 
+def validate_source_positions(register, records):
+    """Separate deployed evidence from eligible next-release selection.
+
+    Source-position rows may share one activity for distinct subparts of the
+    same source identity. Selection never grants rights or academic approval.
+    The independent exact-record release contract remains authoritative.
+    """
+    if register.get("schema") != "psn-lab-source-position-register-v1":
+        raise ValueError("Missing or incompatible Numerical Laboratory source-position register")
+    positions, originals, units = {}, {}, set()
+    for unit in register["units"]:
+        number = unit["unit"]
+        if number in units:
+            raise ValueError("Duplicate source inventory unit")
+        units.add(number)
+        row_ids, deployed, selected = set(), set(), set()
+        for row in unit["numberedPositions"]:
+            position = row["position"]
+            if position in row_ids:
+                raise ValueError("Duplicate numbered source position")
+            row_ids.add(position)
+            if row["status"] not in {"live", "selected_for_reviewed_release"}:
+                continue
+            key = row["activityId"]
+            kind = "exercise" if row["kind"] == "end_of_unit" else row["kind"]
+            source_id = row.get("sourceId", position).casefold()
+            binding = (number, kind, source_id)
+            if not key or kind not in {"example", "assignment", "exercise"}:
+                raise ValueError("Invalid selected numbered source position")
+            if row["status"] == "selected_for_reviewed_release" and not (
+                row.get("academicStatus") == "approved_exact_selection"
+                and row.get("rightsStatus") == "cleared_exact_selection"
+                and row.get("approvalEvidence")
+            ):
+                raise ValueError("New numbered selection lacks recorded approval or rights evidence")
+            if key in positions and positions[key] != binding:
+                raise ValueError("Conflicting shared source activity identity")
+            positions[key] = binding
+            (deployed if row["status"] == "live" else selected).add(key)
+        if deployed & selected:
+            raise ValueError("A shared source activity cannot mix deployed and new-selection status")
+        live_originals = unit["liveIndependentOriginalIds"]
+        next_originals = unit.get("selectedIndependentOriginalIds", [])
+        if len(set(live_originals + next_originals)) != len(live_originals + next_originals):
+            raise ValueError("Duplicate original practice identity")
+        if unit["liveCount"] != len(deployed) + len(live_originals):
+            raise ValueError("Deployed count must exclude proposed selections and repeated subparts")
+        for key in live_originals + next_originals:
+            if key in originals:
+                raise ValueError("Duplicate original practice identity across units")
+            originals[key] = number
+    if positions.keys() & originals.keys():
+        raise ValueError("Original practice must not count as numbered textbook coverage")
+    seen = set()
+    for record in records:
+        key = record["id"]
+        number = int(record["unit"].split()[-1])
+        source = record["source"]
+        if key in seen:
+            raise ValueError("Duplicate selected activity identity")
+        seen.add(key)
+        original = source["type"] == "independent_original_practice"
+        if (original and originals.get(key) != number) or (
+            not original and positions.get(key) != (number, record["kind"], source["id"].casefold())
+        ):
+            raise ValueError("Selected activity missing from matching approved source-position inventory: " + key)
+
+
 def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin, lab_path, lab_pin,
           expansion_path=None, expansion_pin=None):
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
@@ -171,6 +239,18 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 pins["laboratory_expansion_sha256"] = expansion_pin
                 additions |= LAB_EXPANSION_ADD
             generated = laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin)
+            # Compare actual selected records against the keyless source-position inventory.
+            # This gate does not infer publisher rights or academic approval from an ID.
+            register = json.loads((repo / "docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json").read_text(encoding="utf-8"))
+            if register.get("schema") != "psn-lab-source-position-register-v1":
+                raise ValueError("Missing or incompatible Numerical Laboratory source-position register")
+            prefix = "globalThis.PSNApprovedActivities = "
+            payload = generated["numerical-laboratory/interface/approved-activities.js"].decode("utf-8")
+            if not payload.startswith(prefix):
+                raise ValueError("Unexpected generated Laboratory catalogue")
+            records, _ = json.JSONDecoder().raw_decode(payload[len(prefix):])
+            validate_source_positions(register, records)
+
             additions |= (LAB_MOTION_ADD | LAB_ROTATION_ADD) & generated.keys()
             apply(generated, additions)
             final_paths |= additions
