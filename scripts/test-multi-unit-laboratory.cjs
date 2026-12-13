@@ -265,8 +265,8 @@ console.log('PASS cumulative contracts, fail-closed production admission, Unit 1
     const held=sample.map(r=>({...r,source:{type:'held'}}));
     assert.throws(()=>renderSourceCompanion(unit,held,href),/complete selected original batch/);
     assert.equal(rows.filter(r=>r[3]==='gap').length,unit===3?3:0);
-    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:13);
+    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:10);
     assert.throws(()=>renderSourceCompanion(unit,sample.map((r,i)=>i===0?{...r,model:'incorrect-model'}:r),href),/Companion model binding mismatch/);
   }
-  console.log('PASS reference-only companion: 37 positions, 34 valid links, 13 partial and 3 gap dispositions; held records rejected.');
+  console.log('PASS reference-only companion: 37 positions, 34 valid links, 10 partial and 3 gap dispositions; held records rejected.');
 }

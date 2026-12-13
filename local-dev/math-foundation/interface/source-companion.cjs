@@ -36,7 +36,7 @@ const groups = Object.freeze({
       ['4.1',5,'Angular stopping; rolling-distance conversion not included','partial'],
       ['4.2',8,'Radius from inward net force','same'],
       ['4.3',14,'Torque and angular acceleration; stopping-time method not included','partial'],
-      ['4.4',11,'Rotation for artificial gravity; frequency is the reciprocal of period','partial']
+      ['4.4',11,'Rotation for artificial gravity; period and frequency','same']
     ]],
     ['Assignments',[
       ['4.1',3,'Rotation-rate conversion; separate wheel comparisons not included','partial'],
@@ -48,12 +48,12 @@ const groups = Object.freeze({
       ['4.1',3,'Rotation-rate conversion; elapsed revolutions not an input','partial'],
       ['4.2',9,'Crest contact; effective centre-of-mass radius must be considered','partial'],
       ['4.3',12,'Inertia of a uniform rod','same'],
-      ['4.4',13,'Solid sphere only; hollow shell requires a different inertia model','partial'],
+      ['4.4',13,'Inertia and momentum: uniform solid sphere versus ideal thin shell','partial'],
       ['4.5',16,'Conservation of angular momentum','same'],
       ['4.6',15,'Composite inertia; convert the applied tangential force to torque and adapt the mass arrangement','partial'],
-      ['4.7',11,'Rotation for a target inward acceleration; convert angular speed to revolutions per minute','partial'],
-      ['4.8',2,'Arc-length relation; inverse calculation not included','partial'],
-      ['4.9',5,'Uniform angular braking; stopping time must be converted separately','partial']
+      ['4.7',11,'Rotation rate in revolutions per minute for a target inward acceleration','same'],
+      ['4.8',2,'Arc-length relation; the worked inverse is a check, and length is not an input','partial'],
+      ['4.9',5,'Uniform angular braking; stopping time in seconds and minutes','same']
     ]]
   ]
 });

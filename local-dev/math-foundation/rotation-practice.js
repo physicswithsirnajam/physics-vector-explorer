@@ -178,19 +178,27 @@ const LabRotationPractice = (() => {
     return state(p, `θ = ${p.deg} × π ÷ 180`, 'Convert the angle by the exact degree-to-radian factor.', [['Angle',a,'rad']]);
   }),
   "rotation-arc": worked("Sweep of a lighthouse model", "unit4Rotation2", p => {
-    return state(p,`s = ${p.r} × ${p.theta}`,'The radian is dimensionless for SI multiplication.',[['Arc length',p.r*p.theta,'m']]);
+    const arc=p.r*p.theta;
+    return state(p,`s = ${p.r} × ${p.theta}; θ = ${fmt(arc)} ÷ ${p.r}`,
+      'Forward: multiply radius by angle in radians. Inverse: divide the resulting arc length by radius to recover the angle.',
+      [['Arc length',arc,'m'],['Angle recovered from arc length',arc/p.r,'rad']]);
   }),
   "rotation-rim": worked("Speed at a pottery wheel rim", "unit4Rotation3", p => {
-    const w=2*Math.PI*p.rpm/60;
-    return state(p,`ω = 2π × ${p.rpm} ÷ 60; v = ${p.r} × ${fmt(w)}`,`Frequency = ${fmt(p.rpm/60)} Hz.`,[['Angular speed',w,'rad/s'],['Tangential speed',p.r*w,'m/s']]);
+    const frequency=p.rpm/60, w=2*Math.PI*p.rpm/60;
+    return state(p,`f = ${p.rpm} ÷ 60; ω = 2π × ${fmt(frequency)}; v = ${p.r} × ${fmt(w)}`,
+      'Frequency is revolutions per second; angular speed is radians per second.',
+      [['Angular speed',w,'rad/s'],['Tangential speed',p.r*w,'m/s'],['Frequency',frequency,'Hz']]);
   }),
   "rotation-start": worked("Spin-up of a turntable", "unit4Rotation4", p => {
     const w=p.u+p.a*p.t,s=p.u*p.t+.5*p.a*p.t**2;
     return state(p,`ω = ${p.u} + ${p.a} × ${p.t}; θ = ${p.u} × ${p.t} + ½ × ${p.a} × ${p.t}²`,`Initial-speed contribution = ${fmt(p.u*p.t)} rad; acceleration contribution = ${fmt(.5*p.a*p.t**2)} rad.`,[['Angular displacement',s,'rad'],['Final angular velocity',w,'rad/s']]);
   }),
   "rotation-stop": worked("Braking a display rotor", "unit4Rotation5", p => {
-    const t=p.w/p.b;
-    return state(p,`t = ${p.w} ÷ ${p.b}; θ = ${p.w}² ÷ (2 × ${p.b})`,`Signed α = −${p.b} rad/s²; mean angular speed = ${fmt(p.w/2)} rad/s.`,[['Stopping angle',p.w*p.w/(2*p.b),'rad'],['Stopping time',t,'s']]);
+    const t=p.w/p.b, angle=p.w*p.w/(2*p.b);
+    return state(p,`t = ${p.w} ÷ ${p.b}; θ = ${p.w} × ${fmt(t)} ÷ 2`,
+      `Signed α = −${p.b} rad/s². Divide θ by 2π for revolutions and t by 60 for minutes.`,
+      [['Stopping angle',angle,'rad'],['Stopping time',t,'s'],['Revolutions until stop',angle/(2*Math.PI),'rev'],
+        ['Stopping time in minutes',t/60,'min']]);
   }),
   "rotation-two-marks": worked("Two marks on a rotating disk", "unit4Rotation6", p => {
     return state(p,`vA = ${p.r1} × ${p.omega}; vB = ${p.r2} × ${p.omega}`,'Both markers rotate through the same angle in a given time.',[['Marker A speed',p.r1*p.omega,'m/s'],['Marker B speed',p.r2*p.omega,'m/s']]);
@@ -210,23 +218,26 @@ const LabRotationPractice = (() => {
     return state(p,`vmax = √(${p.mu} × ${p.g} × ${p.r})`,'Mass cancels from μmg = mv²/r at the threshold.',[['Maximum ideal speed',Math.sqrt(p.mu*p.g*p.r),'m/s']]);
   }),
   "rotation-habitat": worked("Rotation rate of a model habitat", "unit4Rotation11", p => {
-    const w=Math.sqrt(p.a/p.r);
-    return state(p,`ω = √(${p.a} ÷ ${p.r}); T = 2π ÷ ${fmt(w)}`,'The target acceleration is supplied by the inward support force per unit mass.',[['Angular speed',w,'rad/s'],['Period',2*Math.PI/w,'s']]);
+    const w=Math.sqrt(p.a/p.r), frequency=w/(2*Math.PI);
+    return state(p,`ω = √(${p.a} ÷ ${p.r}); T = 2π ÷ ${fmt(w)}; f = ${fmt(w)} ÷ 2π; rpm = 60f`,
+      'The target acceleration is supplied by inward support per unit mass. Each revolution is 2π radians.',
+      [['Angular speed',w,'rad/s'],['Period',2*Math.PI/w,'s'],['Frequency',frequency,'Hz'],
+        ['Rotation rate',60*frequency,'rpm']]);
   }),
   "rotation-rod": worked("Inertia of a balanced beam", "unit4Rotation12", p => {
     return state(p,`I = ${p.m} × ${p.length}² ÷ 12`,'This shape factor applies only to the stated midpoint axis.',[['Moment of inertia',p.m*p.length**2/12,'kg m²']]);
   }),
   "rotation-sphere": worked("Angular momentum of a solid practice ball", "unit4Rotation13", p => {
     const i=.4*p.m*p.r**2;
-    return state(p,`I = 2 × ${p.m} × ${p.r}² ÷ 5; L = ${fmt(i)} × ${p.omega}`,'Use the solid-sphere factor 2/5 for a diameter axis.',[['Angular momentum',i*p.omega,'kg m²/s'],['Moment of inertia',i,'kg m²']]);
+    return state(p,`I = 2 × ${p.m} × ${p.r}² ÷ 5; L = ${fmt(i)} × ${p.omega}`,'About a diameter, use 2/5 for a uniform solid sphere and 2/3 for an ideal thin spherical shell of the same mass and outer radius.',[['Angular momentum',i*p.omega,'kg m²/s'],['Moment of inertia',i,'kg m²'],['Thin-shell comparison: moment of inertia',2*p.m*p.r**2/3,'kg m²'],['Thin-shell comparison: angular momentum',2*p.m*p.r**2*p.omega/3,'kg m²/s']]);
   }),
   "rotation-torque": worked("Motor torque on a disk", "unit4Rotation14", p => {
     const i=.5*p.m*p.r**2;
-    return state(p,`I = ${p.m} × ${p.r}² ÷ 2; α = ${p.torque} ÷ ${fmt(i)}`,'All torques about the fixed axis have already been combined.',[['Angular acceleration',p.torque/i,'rad/s²'],['Moment of inertia',i,'kg m²']]);
+    return state(p,`I = ${p.m} × ${p.r}² ÷ 2; α = ${p.torque} ÷ ${fmt(i)}`,'All torques about the fixed axis have already been combined. If a constant net torque opposes a specified initial angular velocity, the stopping time is |ω₀| ÷ |α|.',[['Angular acceleration',p.torque/i,'rad/s²'],['Moment of inertia',i,'kg m²']]);
   }),
   "rotation-assembly": worked("Loaded demonstration platform", "unit4Rotation15", p => {
     const i=p.base+2*p.m*p.r**2;
-    return state(p,`I = ${p.base} + 2 × ${p.m} × ${p.r}²; α = ${p.tau} ÷ ${fmt(i)}`,`Added inertia = ${fmt(2*p.m*p.r**2)} kg m².`,[['Total inertia',i,'kg m²'],['Angular acceleration',p.tau/i,'rad/s²']]);
+    return state(p,`I = ${p.base} + 2 × ${p.m} × ${p.r}²; α = ${p.tau} ÷ ${fmt(i)}`,`Added inertia = ${fmt(2*p.m*p.r**2)} kg m². Combine the terms mᵢrᵢ² for other layouts; a tangential force at radius R gives torque RF.`,[['Total inertia',i,'kg m²'],['Angular acceleration',p.tau/i,'rad/s²']]);
   }),
   "rotation-conserve": worked("A rotating stool with movable masses", "unit4Rotation16", p => {
     const l=p.i1*p.w;
@@ -234,7 +245,7 @@ const LabRotationPractice = (() => {
   }),
   "rotation-centrifuge": worked("Radial acceleration in a sample rotor", "unit4Rotation17", p => {
     const w=2*Math.PI*p.rpm/60,a=p.r*w*w;
-    return state(p,`ω = 2π × ${p.rpm} ÷ 60; a = ${p.r} × ${fmt(w)}²; ratio = ${fmt(a)} ÷ 9.8`,`Angular speed = ${fmt(w)} rad/s. The ratio is dimensionless.`,[['Radial acceleration',a,'m/s²'],['Acceleration ratio to g',a/9.8,'1']]);
+    return state(p,`ω = 2π × ${p.rpm} ÷ 60; a = ${p.r} × ${fmt(w)}²; ratio = ${fmt(a)} ÷ 9.8`,`Angular speed = ${fmt(w)} rad/s. The ratio is dimensionless. Convert diameter to radius by halving it.`,[['Radial acceleration',a,'m/s²'],['Acceleration ratio to g',a/9.8,'1'],['Rotor diameter',2*p.r,'m']]);
   }),
   });
   return Object.freeze({models});
