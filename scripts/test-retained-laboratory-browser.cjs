@@ -49,7 +49,7 @@ async function main() {
       await input.fill(String(Number(await input.getAttribute('max'))+1));
       await expect(result).toHaveText('Unavailable');
       await page.locator('#reset').click();
-      await expect(result).toHaveText(explorationBaseline);
+      await expect(result).toHaveText(explorationBaseline,{useInnerText:true});
       check='mobile overflow';
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),id);
       check='presentation';
