@@ -8,13 +8,149 @@ const LabRotationPractice = (() => {
     if (results.some(([,value]) => !Number.isFinite(value))) throw new RangeError('The selected state is not finite.');
     return {inputs, substitution, intermediate, results, observation};
   };
+  // Physical setup is separate from the analytical graph. Use the same validated
+  // state as the worked solution; geometry is schematic unless stated otherwise.
+  function setup(item, current, canvas) {
+    const p=current.inputs, result=i=>current.results[i][1];
+    const f=fmt, ink='#172b45', blue='#245984', teal='#12645d', gold='#976411';
+    const node=(tag,attrs,content)=>{
+      const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,String(v));
+      if(content!==undefined) el.textContent=content;
+      canvas.append(el);return el;
+    };
+    const text=(x,y,s,size=14,color=ink,anchor='start')=>node('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor},s);
+    const line=(x1,y1,x2,y2,stroke=blue,dash)=>node('line',{x1,y1,x2,y2,stroke,'stroke-width':2.5,...(dash?{'stroke-dasharray':dash}:{})});
+    const circle=(cx,cy,r,fill='#eaf1f8',stroke=blue)=>node('circle',{cx,cy,r,fill,stroke,'stroke-width':2});
+    const rect=(x,y,width,height,fill='#eaf1f8')=>node('rect',{x,y,width,height,rx:3,fill,stroke:blue,'stroke-width':2});
+    const path=(d,stroke=blue)=>node('path',{d,fill:'none',stroke,'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+    const arrow=(x,y,dx,dy,color=teal)=>{
+      const len=Math.hypot(dx,dy); if(len<1e-8)return;
+      const ex=x+dx,ey=y+dy,ux=dx/len,uy=dy/len,h=Math.min(8,len*.4);
+      line(x,y,ex,ey,color);path(`M${ex-h*ux+h*.55*uy} ${ey-h*uy-h*.55*ux} L${ex} ${ey} L${ex-h*ux-h*.55*uy} ${ey-h*uy+h*.55*ux}`,color);
+    };
+    const point=(cx,cy,r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+    const axis=(cx,cy)=>{circle(cx,cy,5,'white',ink);circle(cx,cy,1.6,ink,ink);};
+    const dimension=(x1,y1,x2,y2)=>{line(x1,y1,x2,y2,gold);line(x1,y1-4,x1,y1+4,gold);line(x2,y2-4,x2,y2+4,gold);};
+    const wheel=(cx,cy,r)=>{circle(cx,cy,r);axis(cx,cy);};
+    const sweep=(cx,cy,r,angle)=>{
+      const a=angle%(2*Math.PI);line(cx,cy,cx+r,cy,blue,'4 4');
+      const [x,y]=point(cx,cy,r,a);line(cx,cy,x,y,blue);circle(x,y,4,teal,teal);
+      if(a>1e-7){const rr=r*.7,[ex,ey]=point(cx,cy,rr,a);path(`M${cx+rr} ${cy} A${rr} ${rr} 0 ${a>Math.PI?1:0} 1 ${ex} ${ey}`,gold);arrow(ex,ey,-Math.sin(a)*11,Math.cos(a)*11,gold);}
+    };
+    const labels=(rows,x=210,y=68)=>rows.forEach((s,i)=>text(x,y+25*i,s,14));
+    canvas.replaceChildren();
+    canvas.setAttribute('data-setup-model',item.model);
+    const title=node('title',{id:'physical-setup-title'},item.title+' — physical setup');
+    const desc=node('desc',{id:'physical-setup-desc'},'');
+    text(15,22,'Physical model · schematic',14,ink);
+    let note='';
+    switch(item.model){
+      case 'rotation-sector': case 'rotation-arc': case 'rotation-start': case 'rotation-stop': {
+        const a=item.model==='rotation-sector'?result(0):item.model==='rotation-arc'?p.theta:result(0);
+        wheel(100,108,65);sweep(100,108,60,a);
+        if(item.model==='rotation-sector')labels([f(p.deg)+'° clockwise','θ = '+f(a)+' rad','Full turns: '+Math.floor(a/(2*Math.PI))]);
+        else if(item.model==='rotation-arc')labels(['r = '+f(p.r)+' m','θ = '+f(a)+' rad','s = '+f(result(0))+' m']);
+        else if(item.model==='rotation-start')labels(['ω₀ = '+f(p.u)+' rad/s','ω = '+f(result(1))+' rad/s','θ = '+f(a)+' rad']);
+        else labels(['ω₀ = '+f(p.w)+' rad/s','ω final = 0','θ = '+f(a)+' rad']);
+        note='Dashed line is the initial direction. The solid radius marks the final direction; gold shows the remaining sweep after complete turns. Total angle is '+f(a)+' rad.';
+        if(item.model==='rotation-start')note+=' Constant angular acceleration over '+f(p.t)+' s.';
+        if(item.model==='rotation-stop')note+=' Stops after '+f(result(1))+' s; no reversal is modeled.';
+        break;
+      }
+      case 'rotation-rim': case 'rotation-two-marks': {
+        wheel(103,110,72);
+        if(item.model==='rotation-rim'){
+          line(103,110,175,110);circle(175,110,5,teal,teal);if(result(1)>0)arrow(175,110,0,-45);
+          labels(['r = '+f(p.r)+' m','ω = '+f(result(0))+' rad/s','v = '+f(result(1))+' m/s']);
+          note='The rim point moves tangentially; its radius is perpendicular to the velocity. The tangent is omitted at zero speed.';
+        }else{
+          const radius=Math.max(p.r1,p.r2),a=68*p.r1/radius,b=68*p.r2/radius;
+          const x=103+a,y=110-b;line(103,110,x,110);line(103,110,103,y,gold);circle(x,110,5,teal,teal);circle(103,y,5,gold,gold);
+          if(result(0)>0)arrow(x,110,0,-36,teal);if(result(1)>0)arrow(103,y,-36,0,gold);
+          labels(['rA = '+f(p.r1)+' m','rB = '+f(p.r2)+' m','vA = '+f(result(0))+' m/s','vB = '+f(result(1))+' m/s'],205,53);
+          note='The radii share one scale; markers occupy different angular positions for readability. Both have the same angular speed, while tangential speed depends on radius.';
+        }break;
+      }
+      case 'rotation-tether': case 'rotation-track': case 'rotation-friction': case 'rotation-habitat': case 'rotation-centrifuge': {
+        const r=item.model==='rotation-track'?result(0):p.r;
+        wheel(103,110,68);
+        if(item.model==='rotation-track'||item.model==='rotation-friction'||item.model==='rotation-centrifuge')circle(103,110,58,'none',blue);
+        if(item.model==='rotation-habitat')circle(103,110,60,'none',blue);
+        line(103,110,171,110,blue,item.model==='rotation-tether'?undefined:'5 4');
+        if(item.model==='rotation-track'||item.model==='rotation-friction') {rect(161,96,20,27,'#f6dfaf');circle(160,101,3,ink,ink);circle(182,101,3,ink,ink);circle(160,119,3,ink,ink);circle(182,119,3,ink,ink);}
+        else if(item.model==='rotation-habitat'){circle(151,110,5,gold,gold);path('M156 110 H166 M160 102 V118 M166 110 L171 105 M166 110 L171 115',gold);}
+        else if(item.model==='rotation-centrifuge'){rect(162,98,18,24,'#f6dfaf');}
+        else circle(171,110,8,gold,gold);
+        const moving=item.model==='rotation-tether'?p.speed>0:item.model==='rotation-centrifuge'?p.rpm>0:true;
+        if(moving){arrow(171,110,0,-48,teal);arrow(163,110,-42,0,gold);text(183,65,'v',15,teal);text(127,100,'inward',12,gold,'middle');}
+        if(item.model==='rotation-tether')labels(['r = '+f(r)+' m','T = '+f(result(0))+' N','aᵣ = '+f(result(1))+' m/s²']);
+        if(item.model==='rotation-track')labels(['r = '+f(r)+' m','v = '+f(p.speed)+' m/s','Fᵣ = '+f(p.f)+' N']);
+        if(item.model==='rotation-friction')labels(['μ = '+f(p.mu),'r = '+f(r)+' m','v limit = '+f(result(0))+' m/s']);
+        if(item.model==='rotation-habitat')labels(['r = '+f(r)+' m','aᵣ = '+f(p.a)+' m/s²','ω = '+f(result(0))+' rad/s']);
+        if(item.model==='rotation-centrifuge')labels(['r = '+f(r)+' m','rev/min = '+f(p.rpm),'aᵣ = '+f(result(0))+' m/s²']);
+        const what={'rotation-tether':'tether tension','rotation-track':'net radial force','rotation-friction':'static friction at the ideal threshold','rotation-habitat':'radial floor support','rotation-centrifuge':'sample support and radial acceleration'}[item.model];
+        note='Top view: teal indicates tangential velocity; gold indicates the direction of '+what+'. Arrows indicate directions, not a common magnitude scale.';
+        if(!moving)note+=' At rest, the required radial force and tangential speed are zero.';
+        break;
+      }
+      case 'rotation-crest': {
+        const contact=p.speed<=result(0);
+        path('M18 173 Q100 43 182 173');line(100,108,100,173,blue,'5 4');
+        rect(80,88,40,19,contact?'#f6dfaf':'#fff');circle(87,107,4,ink,ink);circle(113,107,4,ink,ink);
+        if(p.speed>0){arrow(120,82,38,0,teal);text(161,78,'v',13,teal);}
+        arrow(100,111,0,44,ink);text(111,155,'mg',13);
+        if(contact&&result(1)>0){const n=44*result(1)/(p.m*p.g);arrow(100,86,0,-n,gold);text(112,Math.max(34,82-n),'N',14,gold);}
+        labels(['r = '+f(p.r)+' m','v = '+f(p.speed)+' m/s','N = '+f(result(1))+' N',contact?'Contact possible':'Contact lost'],205,57);
+        note=contact?'At the crest, weight points down and the normal force points up. The force-arrow lengths are scaled relative to weight. The net radial force is inward when moving.':'At the threshold or beyond, the track cannot pull the cart downward. The drawing marks the crest at separation, not a later trajectory. Normal support is zero.';
+        break;
+      }
+      case 'rotation-rod': {
+        const half=22+60*p.length/item.inputs[0].max;
+        rect(103-half,99,2*half,22);axis(103,110);dimension(103-half,143,103+half,143);text(103,163,'length',13,gold,'middle');
+        labels(['ℓ = '+f(p.length)+' m','m = '+f(p.m)+' kg','I = '+f(result(0))+' kg m²']);
+        note='The central dot marks an axis perpendicular to the rod and the page. The length changes with the input; width is exaggerated for legibility.';break;
+      }
+      case 'rotation-sphere': case 'rotation-torque': case 'rotation-assembly': {
+        if(item.model==='rotation-sphere')wheel(103,110,64);
+        else {node('ellipse',{cx:103,cy:117,rx:64,ry:24,fill:'#cbdced',stroke:blue,'stroke-width':2});node('ellipse',{cx:103,cy:109,rx:64,ry:24,fill:'#eaf1f8',stroke:blue,'stroke-width':2});axis(103,109);}
+        line(103,45,103,175,ink,'5 4');text(111,45,'axis',12);
+        if(item.model==='rotation-sphere'){
+          node('ellipse',{cx:103,cy:110,rx:64,ry:18,fill:'none',stroke:blue,'stroke-dasharray':'5 4'});
+          if(p.omega>0)arrow(103,87,0,-33,teal);
+          labels(['m = '+f(p.m)+' kg','r = '+f(p.r)+' m','L = '+f(result(0))+' kg m²/s']);
+          note='Solid sphere viewed with its diameter axis; dashed ellipse marks the equator. The arrow marks angular momentum along the chosen positive axis, not a surface velocity.';
+        }else{
+          if(item.model==='rotation-assembly'){
+            const d=64*p.r/item.inputs[0].max;line(103-d,110,103+d,110);circle(103-d,110,7,gold,gold);circle(103+d,110,7,gold,gold);
+            labels(['r = '+f(p.r)+' m','each m = '+f(p.m)+' kg','I = '+f(result(0))+' kg m²']);
+          }else labels(['r = '+f(p.r)+' m','τ = '+f(p.torque)+' N m','α = '+f(result(0))+' rad/s²']);
+          if((p.torque??p.tau)>0)arrow(103,84,0,-32,teal);
+          note=item.model==='rotation-assembly'?'Two equal point masses are fixed at equal radii on a rotating platform. The axis is central. The torque and angular acceleration point along the chosen axis.':'A uniform disk rotates about its central axis. The arrow marks net torque and angular acceleration along the chosen axis, not a tangential force.';
+        }break;
+      }
+      case 'rotation-conserve': {
+        const max=Math.max(p.i1,p.i2),w1=120*p.i1/max,w2=120*p.i2/max;
+        const rider=(cx,spread)=>{circle(cx,52,7,'#f6dfaf');line(cx,59,cx,83,ink);line(cx-spread,68,cx+spread,68,blue);circle(cx-spread,68,5,gold,gold);circle(cx+spread,68,5,gold,gold);path(`M${cx} 82 l-11 12 h11 l11 0`,ink);node('ellipse',{cx,cy:96,rx:33,ry:6,fill:'#eaf1f8',stroke:blue});line(cx,102,cx,115,ink);};
+        text(92,37,'Before',13,ink,'middle');text(288,37,'After',13,ink,'middle');
+        rider(92,p.i1>p.i2?40:p.i1<p.i2?17:28);rider(288,p.i2>p.i1?40:p.i2<p.i1?17:28);
+        rect(22,120,w1,8);rect(215,120,w2,8,'#d9eee9');text(22,145,'I = '+f(p.i1)+' kg m²',13);text(22,164,'ω = '+f(p.w)+' rad/s',13);
+        text(215,145,'I = '+f(p.i2)+' kg m²',13);text(215,164,'ω = '+f(result(0))+' rad/s',13);
+        arrow(159,85,54,0,gold);text(195,190,'L = '+f(result(1))+' kg m²/s',15,teal,'middle');
+        note='The rider and mass positions are illustrative; the bars compare system moment of inertia on one scale. Exact mass distances cannot be inferred from these inputs. With negligible external torque, angular momentum remains constant.';break;
+      }
+      default:throw new Error('Missing rotation setup: '+item.model);
+    }
+    desc.textContent=note+' '+item.inputs.map(i=>i.label+' '+f(p[i.id])+' '+i.unit).join('; ')+'. '+current.results.map(([k,v,u])=>k+' '+f(v)+' '+u).join('; ')+'.';
+    return note;
+  }
   function worked(title, formula, solve) {
     function calculate(raw) {
       const p=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,typeof v==='string' && v.trim()===''?NaN:Number(v)]));
       if (Object.values(p).some(x=>!Number.isFinite(x))) throw new RangeError('Enter finite inputs.');
       return solve(p);
     }
-    return Object.freeze({title, formula, calculate, render(item,current,original,byId,views) {
+    return Object.freeze({title, formula, calculate, setup, render(item,current,original,byId,views) {
       const input=item.inputs[0], [name,value,unit]=current.results[0];
       const previous=original.results[0][1];
       const curve=Array.from({length:33},(_,i)=>{
