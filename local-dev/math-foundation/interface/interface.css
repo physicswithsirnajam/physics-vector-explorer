@@ -317,3 +317,18 @@ body[data-batch="true"] .diagram:not([data-model=gravitational]):not([data-model
   .psn-student-lab .site-header .brand { display: flex !important; }
   .psn-student-lab .topbar { padding-top: 0; }
 }
+
+
+/* Model Setup is learning content, not a transient control. Keep it in print and projector views. */
+.presentation #physical-setup { max-height: 310px !important; }
+@media print {
+  .workspace:has(#diagram[data-setup-kind]) .setup {
+    display:block !important; grid-area:2 / 1 / 3 / 3;
+  }
+  .workspace:has(#diagram[data-setup-kind]) .calculation { grid-area:3 / 1 / 4 / 2; }
+  .workspace:has(#diagram[data-setup-kind]) .comparison { grid-area:3 / 2 / 4 / 3; align-self:start; }
+  .workspace:has(#diagram[data-setup-kind]) .reasoning { grid-area:4 / 1 / 5 / 3; }
+  #physical-setup, #staircase { max-height:52mm !important; }
+  #gravity-options, #error { display:none !important; }
+  .setup figure { break-inside:avoid; }
+}
