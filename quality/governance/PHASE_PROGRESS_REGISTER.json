@@ -66,6 +66,51 @@
       "productionActivation": "authorized_and_completed_for_unit2_exact_release"
     },
     "latestCumulativePublication": {
+      "sourceRevision": "d6e1039b7c6ece3808dac098ed47fc2c0a151a14",
+      "developmentStatus": "implemented",
+      "scientificAndTechnicalQcStatus": "verified",
+      "approvalStatus": "approved_exact_release",
+      "sourceMergeStatus": "merged",
+      "deploymentStatus": "deployed",
+      "studentAvailabilityStatus": "externally_verified_live",
+      "deploymentRun": 49056100440,
+      "externalVerificationRun": 49056552238,
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 16,
+        "4": 17
+      },
+      "approvedActivities": 59,
+      "activityHashesVerified": 59,
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsVerifiedAbsent": 13,
+      "retainedUnit5FeedbackRecords": 32,
+      "activityHashVerificationScope": "exact live activity bundle SHA-256 and 59 unique identities verified; no new per-record normalized hash claim",
+      "unit3OriginalPractice": 16,
+      "unit3TextbookDerivedHeld": 16,
+      "unit3AcademicStatus": "independent originals provisional AI-reviewed ungraded; separate chapter-derived exact teacher approval and rights hold",
+      "approvedInventorySha256": "5911221d5c8718c1ab1b178b795d491e8903f2b007b81eba82b3450416f6fd8e",
+      "productionTarSha256": "247d8180e8a270db044c9ca5d35e77567c3fa633985caa133d21cdf3094f4391",
+      "externalVerificationRepository": "private owner release signing repository",
+      "freshInteractiveBrowserVerification": false,
+      "unit4OriginalPractice": 17,
+      "unit4NotesDerivedHeld": 17
+    },
+    "latestNavigationPublication": {
+      "publishedRevision": "1cc044abb614460a60aaf64e64a506996f6c269f",
+      "deploymentRun": 47743734545,
+      "externalVerificationRun": 47746058077,
+      "publicFileHashesVerified": 411,
+      "approvedInventorySha256": "a80004e68f223c48f41de9550ffcda2dac74eb42cadbd47f26c5f88cdc25486b",
+      "productionTarSha256": "b85003f36fbbecde9b6b485574de425a4c88556d3d547bdfe7525bc54c9e6787",
+      "reviewedNavigationChanges": 22,
+      "unchangedPublicFiles": 389,
+      "restrictedUrlsVerifiedAbsent": 13
+    },
+    "multiUnitReadiness": "docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md",
+    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md",
+    "previousCumulativePublication": {
       "sourceRevision": "1e11c965bf24c9413b71a8400634a6b773b1abc5",
       "developmentStatus": "implemented",
       "scientificAndTechnicalQcStatus": "verified",
@@ -93,39 +138,6 @@
       "productionTarSha256": "4a0dc96151d5db158c708df9d4d0ff221be84c3a507f6d4316d99a6e7f6dfdad",
       "externalVerificationRepository": "private owner release signing repository",
       "freshInteractiveBrowserVerification": false
-    },
-    "latestNavigationPublication": {
-      "publishedRevision": "1cc044abb614460a60aaf64e64a506996f6c269f",
-      "deploymentRun": 47743734545,
-      "externalVerificationRun": 47746058077,
-      "publicFileHashesVerified": 411,
-      "approvedInventorySha256": "a80004e68f223c48f41de9550ffcda2dac74eb42cadbd47f26c5f88cdc25486b",
-      "productionTarSha256": "b85003f36fbbecde9b6b485574de425a4c88556d3d547bdfe7525bc54c9e6787",
-      "reviewedNavigationChanges": 22,
-      "unchangedPublicFiles": 389,
-      "restrictedUrlsVerifiedAbsent": 13
-    },
-    "multiUnitReadiness": "docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md",
-    "procedure": "docs/numerical-laboratory/pages-deployment/UNIT_RELEASE_PROCEDURE.md",
-    "previousCumulativePublication": {
-      "sourceRevision": "333fee67df1a364ebc80ca54c31beeef71f632ec",
-      "developmentStatus": "implemented",
-      "scientificAndTechnicalQcStatus": "verified",
-      "approvalStatus": "approved_exact_release",
-      "sourceMergeStatus": "merged",
-      "deploymentStatus": "deployed",
-      "studentAvailabilityStatus": "externally_verified_live",
-      "deploymentRun": 48597176429,
-      "externalVerificationRun": 48600086684,
-      "activitiesByUnit": {
-        "1": 15,
-        "2": 11
-      },
-      "approvedActivities": 26,
-      "activityHashesVerified": 26,
-      "publicFileHashesVerified": 412,
-      "restrictedUrlsVerifiedAbsent": 13,
-      "retainedUnit5FeedbackRecords": 32
     },
     "nextSourceIntake": {
       "unit": 4,
@@ -167,6 +179,38 @@
         "method": "reuse existing schema, loader and validators; scan extraction, source positions and keys, duplicate detection against current bank, intact scenario groups/figures, item-level SLO and cognitive review, exception queue, eligible additive releases, solo and arbitrary mixed-unit regression",
         "publication": "only rights-cleared and academically eligible items; no automatic public release"
       }
+    },
+    "modelSetupQualityCorrection": {
+      "ownerDirectedOn": "2026-12-13",
+      "scope": "All numbered examples, assignments and exercise numerical positions per unit; preserve original practice separately. Per-activity physical model setup distinct from graph, with accessible mathematical model when physical geometry is inapplicable.",
+      "liveSourceKinds": {
+        "1": {
+          "examples": 4,
+          "assignments": 3,
+          "exerciseNumericals": 8
+        },
+        "2": {
+          "examples": 3,
+          "assignments": 3,
+          "exerciseNumericals": 5
+        },
+        "3": {
+          "independentOriginalPractice": 16,
+          "textbookDerivedHeld": 16
+        },
+        "4": {
+          "independentOriginalPractice": 17,
+          "notesDerivedHeld": 17
+        }
+      },
+      "observedImplementationGap": "extension adapters hide generic schematic; graph-only visual QA insufficient",
+      "draftUnit4": {
+        "activities": 17,
+        "componentStatesPassed": 107,
+        "actualStagedRoutes": "pending",
+        "publication": "not released"
+      },
+      "next": "Audit Units 1–3, implement necessary setups, reconcile numbered source positions, integrate Unit 5 using same quality gates; batch release, no premature completion claims"
     }
   },
   "phaseOrder": [
