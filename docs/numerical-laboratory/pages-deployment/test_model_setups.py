@@ -37,6 +37,7 @@ with sync_playwright() as p:
         assert svg.is_visible() and svg.locator("path,rect,circle,line,polygon,text").count()>=3,item["id"]
         assert not page.locator("#diagram .schematic").is_visible(),item["id"]
         assert svg.get_attribute("role")=="img"
+        assert not any(x in svg.inner_html() for x in ("NaN","Infinity")),(item["id"],"nonfinite geometry")
         if kind=="custom":
             assert svg.get_attribute("data-activity-id")==item["id"]
             assert svg.locator("title").text_content().strip() and svg.locator("desc").text_content().strip()
@@ -80,10 +81,24 @@ with sync_playwright() as p:
         page.locator("#text-mode").uncheck()
         page.set_viewport_size({"width":1440,"height":900})
         setup(item)
+        page.locator("#presentation").click()
+        setup(item)
+        assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+2"),(item["id"],"projector overflow")
+        page.locator("#presentation").click()
         page.emulate_media(media="print")
         setup(item)
         page.emulate_media(media="screen")
         print("PASS setup, bounds, reset, invalid state, accessible screen and print:",item["id"],flush=True)
+    # Same-document switch, not just reload. Verify no prior drawing survives.
+    for unit in sorted({r["unit"] for r in records}):
+        group=[r for r in records if r["unit"]==unit]
+        if len(group)<2: continue
+        first,last=group[0],group[-1]
+        page.goto(origin+"/numerical-laboratory/interface/?unit="+unit.split()[-1]+"#"+first["id"],wait_until="domcontentloaded")
+        setup(first)
+        page.evaluate("id=>{location.hash=id}",last["id"])
+        page.wait_for_function("title=>document.getElementById('activity-title').textContent===title",arg=last["title"])
+        setup(last)
     browser.close()
 server.shutdown()
 print("PASS all",len(records),"exact released activity routes. Catalogue SHA-256",hashlib.sha256(raw.encode()).hexdigest())
