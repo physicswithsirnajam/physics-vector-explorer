@@ -211,6 +211,15 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
   for (const filename of validationFiles) {
     Vm.runInContext(read(root + filename), validation, {filename, timeout: 1000});
   }
+  // A graph or an empty placeholder cannot satisfy the public Model Setup contract.
+  // The private exact-artifact browser audit additionally checks actual rendered geometry.
+  if (!privateReview) {
+    Vm.runInContext(read(root + 'model-views.js'), validation, {filename:'model-views.js', timeout:1000});
+    const missing = Vm.runInContext(`LabCatalogue.records.filter(item =>
+      typeof LabCatalogue.extension(item.model)?.setup !== 'function' &&
+      !LabPhysicalSetups.kind(item)).map(item => item.id)`, validation, {timeout:1000});
+    if (missing.length) throw Error('Missing required Model Setup: ' + missing.join(', '));
+  }
   const files = reviewBase ? new Map() : createOverlay(records, read, {review:false});
   const base = 'local-dev/math-foundation/';
   for (const filename of interfaceFiles) files.set(releasePath + filename, read(base + 'interface/' + filename));
