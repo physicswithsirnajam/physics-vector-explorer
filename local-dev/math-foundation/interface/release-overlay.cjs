@@ -12,6 +12,7 @@ const modelById = Object.fromEntries(Object.entries({
 const academicIds = Object.keys(modelById);
 const Vm = require('node:vm');
 const units = require('./units.cjs');
+const {renderSourceCompanion} = require('./source-companion.cjs');
 const {createOverlay, releasePath, replaceOnce} = require('./unit1-stage.cjs');
 
 const revisionPattern = /^[0-9a-f]{40}$/;
@@ -334,6 +335,10 @@ function addUnitDiscovery(files, read, expansion, privateReview) {
       insert('exam-quick-access.html', '<li><a href="./simulations.html?unit=4">Browse Unit 4 simulations <span aria-hidden="true">↗</span></a></li>', '<li>' + link + '</li>');
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
       insert('index.html', '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>', '<p class="hub-explanation" data-workspace-panel="overview">' + link + '</p>');
+    }
+    if (!privateReview && (unit.number === 3 || unit.number === 4)) {
+      const companion = renderSourceCompanion(unit.number, records, href);
+      insert(unit.number === 3 ? 'unit-03-numericals.html' : unit.desk, '</h1>', companion);
     }
     if (unit.number === 2 || unit.number === 3) {
       insert('simulations.html', '</h1>', '<p>' + link + ' · Interactive worked numericals</p>');
