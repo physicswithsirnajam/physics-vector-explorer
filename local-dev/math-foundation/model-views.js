@@ -176,3 +176,95 @@ const LabModelViews = (() => {
   }
   return Object.freeze({create});
 })();
+
+/* Scenario-specific teaching setups. All quantities are read from the validated
+   calculation snapshot or its exact selected input state. Never a replacement for
+   the analytical graph. No external images, animation or source-derived artwork. */
+const LabPhysicalSetups = (() => {
+  const ink='#183651',blue='#285b87',gold='#9b6517',green='#17694e',red='#9f3835',muted='#526779';
+  const f=n=>n==null?'undefined':Number.isFinite(+n)?String(Number((+n).toPrecision(4))):'undefined';
+  const legacy=new Set(['gravitational','disc','circle','percentage']);
+  const unit1=new Set(['pendulum','resistance','computer','acceleration','heartbeat','expressions','drag','pressure','proton','solar','electrical']);
+  const vectors=new Set(['vector-components','vector-cartesian','vector-power','vector-area','vector-projections','vector-cross-magnitude','vector-product-ratio','vector-recover','vector-product-magnitudes','vector-product-angles']);
+  const motion=new Set(['motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-cliff','jump','horizontal','paired-kinematics','drop']);
+  function supports(item){return unit1.has(item.model)||vectors.has(item.model)||motion.has(item.model);}
+  function kind(item){return supports(item)?'custom':legacy.has(item.model)?'legacy':null;}
+  function render(item,s,selected,root){
+    if(!supports(item)) throw Error('No scenario setup for '+item.id);
+    const ns='http://www.w3.org/2000/svg';
+    const node=(tag,attrs={},value)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(value!==undefined)el.textContent=value;return el;};
+    root.setAttribute('viewBox','0 0 390 220');
+    const title=node('title',{id:'physical-setup-title'},item.title+' — model setup');
+    const desc=node('desc',{id:'physical-setup-desc'},'');
+    root.replaceChildren(title,desc);
+    const add=(tag,attrs,value)=>{const n=node(tag,attrs,value);root.append(n);return n;};
+    const txt=(x,y,t,color=ink,size=12,align='start')=>add('text',{x,y,fill:color,'font-size':size,'text-anchor':align,'font-weight':500},t);
+    const ln=(x1,y1,x2,y2,color=ink,width=2,dash='')=>add('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})});
+    const box=(x,y,w,h,fill='#dae7f1',stroke=blue,rx=4)=>add('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':1.5});
+    const circle=(x,y,r,fill=blue,stroke=ink)=>add('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':1.4});
+    const path=(d,color=blue,fill='none',width=2)=>add('path',{d,stroke:color,fill,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+    function arrow(x,y,xx,yy,color=blue){const d=Math.hypot(xx-x,yy-y);if(d<1)return;ln(x,y,xx,yy,color,2.4);const a=Math.atan2(yy-y,xx-x),l=Math.min(8,d*.45);path(`M${xx-l*Math.cos(a-.48)} ${yy-l*Math.sin(a-.48)} L${xx} ${yy} L${xx-l*Math.cos(a+.48)} ${yy-l*Math.sin(a+.48)}`,color,'none',2.4);}
+    function cart(x,y,label,color=blue,type='cart'){if(type==='puck'){circle(x,y,13,color);return;}box(x-20,y-15,40,23,color,ink);circle(x-11,y+10,5,ink);circle(x+11,y+10,5,ink);if(type==='camera'){box(x-9,y-29,18,13,'#d4ac63');path(`M${x+9} ${y-27} l8 -4 v14 l-8 -4`,ink,gold);}if(type==='crawler'){box(x-22,y+6,44,9,'#d0d9df',ink,5);}if(label)txt(x,y-20,label,ink,11,'middle');}
+    const bottom=(a,b)=>{txt(12,194,a,ink,12);txt(12,211,b,muted,11);};
+    const vals=(ids)=>ids.map(id=>{const i=item.inputs.find(q=>q.id===id);return i?f(selected[id])+' '+(i.unit==='exponent'?'':i.unit):'';});
+    const tuple=a=>'('+a.map(f).join(', ')+')';
+    let summary='';
+    txt(12,19,'Model setup · schematic',ink,13);
+    if(item.model.startsWith('vector-')){
+      if(['vector-components','vector-cartesian','vector-recover'].includes(item.model)){
+        let a=s.direction,mag=s.magnitude,x=s.x,y=s.y;
+        if(item.model==='vector-recover'){x=mag===null?0:mag*Math.cos(a*Math.PI/180);y=mag===null?0:mag*Math.sin(a*Math.PI/180);}
+        if(item.model==='vector-cartesian'){x=s.x;y=s.y;}
+        const ox=185,oy=106,k=65/Math.max(1e-12,Math.abs(x),Math.abs(y),Math.abs(mag||0));
+        ln(28,oy,356,oy,muted,1);ln(ox,28,ox,177,muted,1);txt(359,oy+4,'x',muted);txt(ox+7,34,'y',muted);
+        if(item.source.id.endsWith('ex01'))cart(ox-28,oy+20,'',blue);
+        if(item.model==='vector-cartesian'){path('M26 160 L116 106 L116 160 Z',muted,'#e1e9ef');box(96,117,24,20,'#d6ac63');}
+        if(mag===null){const rad=a*Math.PI/180;ln(ox,oy,ox+60*Math.cos(rad),oy-60*Math.sin(rad),gold,2,'5 4');txt(195,161,'Magnitude not determined',red,12,'middle');}
+        else if(mag===0)circle(ox,oy,4,gold);
+        else {const xx=ox+x*k,yy=oy-y*k;ln(xx,yy,xx,oy,muted,1,'4 3');ln(xx,yy,ox,yy,muted,1,'4 3');arrow(ox,oy,xx,oy,gold);arrow(ox,oy,ox,yy,green);arrow(ox,oy,xx,yy,blue);txt(ox+8,oy-9,'F',blue,12);}
+        bottom('F = '+f(mag)+' N · θ = '+f(a)+'°','Fx = '+(mag===null?'—':f(x))+' N · Fy = '+(mag===null?'—':f(y))+' N');
+        summary='Force and its signed Cartesian components; '+(mag===null?'the magnitude is not uniquely determined.':'arrows share a local scale.');
+      } else {
+        const pair=(cx,cy,angle,lA=58,lB=58,area=false,labels=['A','B'])=>{const a=angle*Math.PI/180,bx=cx+lB*Math.cos(a),by=cy-lB*Math.sin(a);if(area&&lA&&lB)path(`M${cx} ${cy} L${cx+lA} ${cy} L${bx+lA} ${by} L${bx} ${by} Z`,gold,'#f4e8d0');arrow(cx,cy,cx+lA,cy,blue);arrow(cx,cy,bx,by,green);txt(cx+lA+4,cy+16,labels[0],blue,11);txt(bx,Math.max(35,by-7),labels[1],green,11,'middle');};
+        if(s.angles){const angles=s.angles;if(!angles.length){txt(195,95,'No defined angle',red,15,'middle');txt(195,118,'Both product magnitudes are zero.',muted,12,'middle');}else if(angles.length===2){pair(100,124,angles[0],48,48);pair(288,124,angles[1],48,48);txt(100,155,f(angles[0])+'°',ink,12,'middle');txt(288,155,f(angles[1])+'°',ink,12,'middle');}else{pair(170,130,angles[0]);txt(195,164,'θ = '+f(angles[0])+'°',ink,12,'middle');}bottom('Possible included angles: '+(angles.length?angles.map(a=>f(a)+'°').join(' or '):'undefined'),'Ray lengths are illustrative; signs determine ambiguity.');summary='Possible relative directions from the given product information.';}
+        else if(s.angle===null){txt(195,95,'Angle undefined for a zero vector',red,13,'middle');bottom('Dot = '+f(s.dot)+' · |cross| = '+f(s.crossMagnitude),'No direction is assigned to a zero vector.');summary='At least one vector is zero.';}
+        else {const A='a' in s?s.a:Math.hypot(s.ax,s.ay,s.az),B='b' in s?s.b:Math.hypot(s.bx,s.by,s.bz),k=65/Math.max(1e-12,A,B),area=item.model==='vector-area',power=item.model==='vector-power';if(power){cart(160,141,'Engine',blue);ln(24,154,360,154,muted,1);}pair(160,115,s.angle,A*k,B*k,area,power?['F','v']:['A','B']);if(item.model==='vector-projections'){const proj=B*k*Math.cos(s.angle*Math.PI/180);ln(160+proj,115,160+B*k*Math.cos(s.angle*Math.PI/180),115-B*k*Math.sin(s.angle*Math.PI/180),muted,1,'4 3');arrow(160,115,160+proj,115,gold);const theta=s.angle*Math.PI/180, aOnB=A*k*Math.cos(theta);const px=160+aOnB*Math.cos(theta),py=115-aOnB*Math.sin(theta);ln(160+A*k,115,px,py,muted,1,'4 3');arrow(160,115,px,py,red);}bottom('Included angle = '+f(s.angle)+'°',area?'Area = '+f(s.crossMagnitude)+' m² · sides in their own plane':power?'Power = '+f(s.dot)+' W · vector lengths illustrative':item.model==='vector-projections'?'A on B '+f(s.aOnB)+' · B on A '+f(s.bOnA):'Dot = '+f(s.dot)+' · |cross| = '+f(s.crossMagnitude));summary=area?'Parallelogram in the plane of the two side vectors.':power?'Force and velocity at the engine; their relative angle determines instantaneous power.':item.model==='vector-projections'?'Gold: B on A; red: A on B. A-aligned view.':'Relative directions and signed vector products; A-aligned plane illustration.';}
+      }
+    } else if(motion.has(item.model)){
+      const model=item.model;
+      if(model==='motion-constant'){
+        const turn=s.turnTime===null?null:s.u*s.turnTime+.5*s.a*s.turnTime**2, positions=[0,s.s,...(turn===null?[]:[turn])],lo=Math.min(...positions),hi=Math.max(...positions),X=x=>hi===lo?195:52+286*(x-lo)/(hi-lo);
+        ln(25,139,365,139,muted);ln(25,149,365,149,muted,1);const kind=item.id.endsWith('alt01')?'camera':'crawler';cart(X(0),91,'',blue,kind);cart(X(s.s),132,'',green,kind);txt(12,51,'Initial u = '+f(s.u)+' m/s',blue);txt(12,169,'Final v = '+f(s.v)+' m/s',green);const vmax=Math.max(1,Math.abs(s.u),Math.abs(s.v));arrow(X(0),58,X(0)+s.u/vmax*26,58,blue);arrow(X(s.s),103,X(s.s)+s.v/vmax*26,103,green);if(turn!==null){ln(X(turn),75,X(turn),149,gold,1,'4 3');txt(195,36,'Turn at t = '+f(s.turnTime)+' s',gold,11,'middle');}bottom('Displacement '+f(s.s)+' m · distance '+f(s.distance)+' m','Rail positions share a scale; arrows show signed motion.');summary='Start and finish on a straight rail; '+(turn===null?'no reversal.':'turning position included.');
+      } else if(model==='motion-collision'||model==='motion-sticking'){
+        const puck=item.id.endsWith('alt11'),type=puck?'puck':'cart',vmax=Math.max(1,Math.abs(s.u1),Math.abs(s.u2),Math.abs(s.v1),Math.abs(s.v2));const vel=(x,y,v,c)=>arrow(x,y,x+v/vmax*48,y,c);
+        txt(12,43,'Before · '+f(s.m1)+' kg and '+f(s.m2)+' kg');ln(30,95,360,95,muted);cart(110,83,'',blue,type);cart(270,83,'',green,type);vel(110,53,s.u1,blue);vel(270,53,s.u2,green);txt(110,112,'u₁ '+f(s.u1),blue,11,'middle');txt(270,112,'u₂ '+f(s.u2),green,11,'middle');ln(30,172,360,172,muted);txt(12,131,'After');cart(s.type==='stick'?174:110,160,'',blue,type);cart(s.type==='stick'?216:270,160,'',green,type);if(s.type==='stick'){ln(194,157,196,157,gold,5);vel(195,136,s.v1,blue);}else{vel(110,136,s.v1,blue);vel(270,136,s.v2,green);}bottom('v₁ = '+f(s.v1)+' m/s · v₂ = '+f(s.v2)+' m/s','Before/after snapshots; sizes illustrative; right is positive.');summary='Two objects before and after an ideal '+(s.type==='stick'?'joining':'elastic')+' collision.';
+      } else if(model==='motion-braking'||model==='motion-runway'){
+        const runs=s.b?[s.a,s.b]:[s.a],avail=s.b?0:s.margin+s.distance,max=Math.max(1,avail,...runs.map(a=>a.distance));runs.forEach((a,i)=>{const y=70+i*70;ln(42,y+18,354,y+18,muted);cart(42,y+4,'',blue);const x=42+a.distance/max*298;cart(x,y+4,'',green);arrow(42,y-24,70,y-24,blue);ln(42,y+27,x,y+27,gold,2);txt(190,y-15,(s.b?'Setting '+(i+1)+': ':'Ideal stop: ')+f(a.distance)+' m',ink,12,'middle');if(!s.b){const q=42+avail/max*298;ln(q,y-20,q,y+23,red,2,'3 3');txt(195,143,'Available = '+f(avail)+' m',red,12,'middle');}});bottom('Initial speed '+f(s.a.speed)+' m/s',s.b?'Shared distance scale · stop positions compared.':'Margin '+f(s.margin)+' m · dashed limit is available track.');summary='Braking rail with calculated stopping positions and '+(s.b?'two controller settings.':'available distance limit.');
+      } else if(['motion-projectile','motion-angle-ratio','motion-cliff','horizontal'].includes(model)){
+        const flight=model==='motion-angle-ratio'?s.flight:s, horizontal=model==='motion-cliff'||model==='horizontal';const h=horizontal?(model==='horizontal'?s.inputs.h:s.height):flight.maxHeight,R=horizontal?(model==='horizontal'?s.results[0][1]:s.range):flight.range;
+        const y0=168,scale=Math.min(300/Math.max(R,1e-8),112/Math.max(h,1e-8)),x0=42;
+        ln(20,y0,372,y0,muted);if(horizontal){box(17,y0-h*scale,25,Math.max(2,h*scale),'#cbd6e0');}const points=Array.from({length:41},(_,i)=>{const q=i/40;return [x0+R*scale*q,y0-scale*(horizontal?h*(1-q*q):4*h*q*(1-q))];});path(points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),blue,'none',2.6);circle(...points[0],5,gold);circle(...points.at(-1),5,green);if(!horizontal&&R>0&&h>0){const a=flight.angle*Math.PI/180;arrow(x0,y0,x0+34*Math.cos(a),y0-34*Math.sin(a),green);const peak=points[20];ln(peak[0],peak[1],peak[0],y0,gold,1,'4 3');}if(horizontal)arrow(x0,points[0][1],x0+30,points[0][1],green);txt(195,42,horizontal?'Horizontal launch':'Launch and landing at equal height',ink,12,'middle');txt(195,58,horizontal?'Initial vertical speed = 0':'Launch angle '+f(flight.angle)+'°',muted,11,'middle');bottom('Height '+f(h)+' m · range '+f(R)+' m',model==='motion-angle-ratio'?'Illustrative speed 20 m/s; g = 9.8 m/s².':'Ideal trajectory; no air resistance. Equal spatial scale.');summary='Model of the '+(horizontal?'horizontal launch from an elevated surface.':'equal-level projectile trajectory.');
+      } else if(model==='jump'||model==='drop'){
+        const jump=model==='jump',h=jump?s.inputs.h:s.results[0][1],speed=jump?s.results[0][1]:s.results[1][1];ln(110,54,110,158,muted,2,'4 4');circle(110,jump?158:54,6,blue);circle(110,jump?54:158,6,green);arrow(137,jump?146:68,137,jump?74:145,green);ln(67,54,67,158,gold);ln(62,54,72,54,gold);ln(62,158,72,158,gold);txt(18,102,'h',gold);txt(160,58,jump?'Peak: v = 0':'Released from rest');txt(160,157,jump?'Release / return level':'Light gate');txt(160,110,'g downward',red);arrow(148,94,148,122,red);bottom('Vertical change '+f(h)+' m · '+(jump?'launch speed ':'gate velocity ')+f(speed)+' m/s','Vertical path, schematic; upward is positive.');summary=jump?'Vertical tracer rises and returns to its release level.':'Sensor falls from rest to a lower light gate.';
+      } else if(model==='paired-kinematics'){
+        const v=s.inputs;for(const [i,u,w] of [[0,v.u,v.v],[1,v.carInitial,v.carFinal]]){const y=62+i*74;ln(28,y+22,363,y+22,muted);cart(62,y+9,'',blue);cart(304,y+9,'',green);arrow(62,y-17,62+36*u/Math.max(1,u,w),y-17,blue);arrow(304,y-17,304+36*w/Math.max(1,u,w),y-17,green);txt(195,y-10,'Trial '+(i+1)+' · '+f(u)+' → '+f(w)+(i?' m/s':' km/h'),ink,12,'middle');}bottom('Q1 time '+f(s.results[0][1])+' s · Q2 a '+f(s.results[1][1])+' m/s²','Separate trials; arrow lengths comparable within each trial.');summary='Two independent motor trials: slowing cart and accelerating trolley.';
+      }
+    } else {
+      const model=item.model;
+      if(model==='pendulum'){ln(115,40,275,40,muted,3);ln(195,40,195,152,muted,1,'5 4');ln(195,40,240,143,blue,2);circle(240,143,14,gold);txt(246,93,'ℓ',blue);txt(210,75,'θ',ink);txt(258,148,'m',ink);arrow(240,151,240,178,red);txt(252,175,'g',red);bottom('Dimensions: '+tuple(s.active.result)+' · target '+tuple(s.active.target),'Powers are varied, not the physical pendulum dimensions.');summary='Simple pendulum with length, bob mass, angle and gravity.';}
+      else if(model==='resistance'||model==='electrical'){path('M70 105 V48 H155 l8 -9 13 18 13 -18 13 18 13 -18 13 9 H320 V156 H223 M167 156 H70 V105',blue);ln(182,141,182,171,ink,3);ln(197,147,197,165,ink,2);ln(167,156,182,156,blue);ln(197,156,223,156,blue);arrow(86,48,130,48,green);txt(105,37,'I',green);txt(195,28,'R',gold,12,'middle');txt(195,184,'Voltage source',muted,11,'middle');bottom('I = '+f(s.current.value)+' ± '+f(s.current.delta)+' A',model==='resistance'?'V = '+f(s.other.value)+' ± '+f(s.other.delta)+' V':'R = '+f(s.other.value)+' ± '+f(s.other.delta)+' Ω');summary='Closed circuit showing current direction and resistor; measurement bounds below.';}
+      else if(model==='computer'){for(let i=0;i<3;i++){box(90+i*72,42,58,109,'#dce7f1');for(let j=0;j<4;j++){box(96+i*72,51+j*23,46,16,'#b9cfe1');circle(135+i*72,59+j*23,2,green);}}bottom('Elapsed '+f(s.left)+' s ÷ '+f(s.right)+' s per operation','Estimate '+f(s.result)+' operations; ideal uniform rate.');summary='Supercomputer rack and the operation time used for the estimate.';}
+      else if(model==='heartbeat'){path('M195 143 C158 115 111 91 133 63 C151 41 179 50 195 71 C211 50 239 41 257 63 C279 91 232 115 195 143 Z',red,'#efd4d0');path('M105 104 H158 l10 -10 11 28 12 -50 14 32 H282',blue,'none',2.5);bottom('Elapsed '+f(s.left)+' s · rate '+f(s.right)+' beats/s','Estimated beats '+f(s.result)+' · pulse trace illustrative.');summary='Stylized heart and illustrative pulse, with the actual rate and duration.';}
+      else if(model==='proton'||model==='solar'){if(model==='proton'){box(35,50,134,77,'#d7e9da',green,35);for(let i=0;i<5;i++)circle(59+i*19,89,5,green);circle(294,89,19,gold);txt(102,147,'Bacterium',ink,12,'middle');txt(294,147,'Comparison proton',ink,12,'middle');}else{circle(100,94,53,'#f2cc72',gold);circle(287,94,17,'#d6e8f2',blue);ln(47,94,153,94,ink);ln(270,94,304,94,ink);txt(100,156,'Sun',ink,12,'middle');txt(287,156,'Comparison diameter',ink,12,'middle');}bottom('Compared values '+f(s.left)+' ÷ '+f(s.right), 'Ratio '+f(s.result)+' · objects not drawn to common scale.');summary=model==='proton'?'Mass-equivalent comparison, not a count of actual protons.':'Diameter-ratio comparison, not a drawing to a shared scale.';}
+      else if(model==='drag'){circle(194,103,34,'#d5e5f2');ln(194,103,228,103,gold);txt(211,96,'r',gold);arrow(231,74,315,74,green);txt(274,63,'v',green);arrow(158,103,82,103,red);txt(89,89,'drag F',red);bottom('Coefficient dimension '+tuple(s.active.result),'M, L, T exponents · geometry illustrative.');summary='Spherical object moving through fluid; drag opposes velocity.';}
+      else if(model==='pressure'){path('M66 40 V157 H319 V40',blue,'none',3);box(68,66,249,89,'#cbe8f3',blue,0);ln(68,66,317,66,blue);ln(193,67,193,132,gold);circle(193,132,4,ink);txt(205,101,'h',gold);txt(90,88,'density ρ');arrow(280,88,280,122,red);txt(290,112,'g',red);bottom('Right side '+tuple(s.active.result)+' · target '+tuple(s.active.target),'Exponents varied; liquid geometry illustrative.');summary='Hydrostatic pressure at depth h below a liquid surface.';}
+      else {const rows=s.rows;txt(195,40,'Dimensional balance (M, L, T)',ink,14,'middle');rows.slice(0,4).forEach((row,i)=>{const y=58+i*29;box(18,y,354,25,row===s.active?'#e2edda':'#e4edf4');txt(28,y+17,row.label,ink,11);txt(360,y+17,tuple(row.result),row.matches===false?red:green,12,'end');});bottom('Selected: '+tuple(s.active.result)+(s.active.target?' · target '+tuple(s.active.target):''),'Exponent vectors, not a physical scale.');summary='Mathematical setup comparing dimensional exponent vectors.';}
+    }
+    if(!summary)throw Error('Missing setup description '+item.id);
+    desc.textContent=summary+' Selected inputs: '+item.inputs.map(i=>i.label+' '+f(selected[i.id])+' '+i.unit).join('; ')+'.';
+    root.dataset.activityId=item.id;
+    return summary;
+  }
+  return Object.freeze({supports,kind,render});
+})();
+
