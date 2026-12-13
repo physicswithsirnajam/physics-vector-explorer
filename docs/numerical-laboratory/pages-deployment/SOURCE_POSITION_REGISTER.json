@@ -47,9 +47,29 @@
         "knownNumberedPositions": 17,
         "sameSkillLinks": 4,
         "partialSkillLinks": 13,
-        "sourceStatus": "provisional indexed/notes reconciliation"
+        "sourceStatus": "Direct uploaded page images and numbered inventory reconciled; links remain independently authored related practice, not exact solutions"
       },
       "scope": "Reference numbers and independently authored skill labels only; no textbook question/answer reproduction, not exact worked solutions or textbook coverage certification."
+    },
+    "directPrintReconciliation": {
+      "date": "2026-12-13",
+      "sourceCount": 2,
+      "pages": 35,
+      "numberedPositions": 28,
+      "independentBaselineComparisons": 56,
+      "coverage": {
+        "fullMethod": 20,
+        "conditional": 7,
+        "incomplete": 1
+      },
+      "privateAuditZipSha256": "2aa1cd9e6aa0e03cfe8fb8285d00a4536b80e24e91dfb5ce8249fd556aac22de",
+      "unit5GraphDraft": {
+        "validStates": 81,
+        "comparisons": 408,
+        "invalidRejected": 7,
+        "scope": "pure calculation and graph-state helper; UI integration pending"
+      },
+      "sourceRights": "unchanged; no new selection authorized"
     }
   },
   "units": [
@@ -1009,160 +1029,286 @@
     },
     {
       "unit": 4,
-      "inventoryScope": "incomplete_print_reconciliation",
+      "inventoryScope": "direct_print_numbered_inventory_reconciled",
       "numberedPositions": [
         {
           "position": "PHYS11-U04-NP02",
           "kind": "exercise",
           "textbookNumber": "4.2",
           "activityId": "lab-phys11-u04-np02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "ideal_convex_crest_contact_limit"
         },
         {
           "position": "PHYS11-U04-NP03",
           "kind": "exercise",
           "textbookNumber": "4.3",
           "activityId": "lab-phys11-u04-np03",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-NP05",
           "kind": "exercise",
           "textbookNumber": "4.5",
           "activityId": "lab-phys11-u04-np05",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-NP07",
           "kind": "exercise",
           "textbookNumber": "4.7",
           "activityId": "lab-phys11-u04-np07",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-NP09",
           "kind": "exercise",
           "textbookNumber": "4.9",
           "activityId": "lab-phys11-u04-np09",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "uniform_angular_deceleration_assumption"
         },
         {
           "position": "PHYS11-U04-NP01",
           "kind": "exercise",
           "textbookNumber": "4.1",
           "activityId": "lab-phys11-u04-np01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-NP04",
           "kind": "exercise",
           "textbookNumber": "4.4",
           "activityId": "lab-phys11-u04-np04",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "printed_answer_model_ambiguity"
         },
         {
           "position": "PHYS11-U04-NP06",
           "kind": "exercise",
           "textbookNumber": "4.6",
           "activityId": "lab-phys11-u04-np06",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-NP08",
           "kind": "exercise",
           "textbookNumber": "4.8",
           "activityId": "lab-phys11-u04-np08",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            76
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-EX01",
           "kind": "example",
           "textbookNumber": "Example 4.1",
           "activityId": "lab-phys11-u04-ex01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            58,
+            59
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-EX02",
           "kind": "example",
           "textbookNumber": "Example 4.2",
           "activityId": "lab-phys11-u04-ex02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            63,
+            64
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-EX03",
           "kind": "example",
           "textbookNumber": "Example 4.3",
           "activityId": "lab-phys11-u04-ex03",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            70
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-EX04",
           "kind": "example",
           "textbookNumber": "Example 4.4",
           "activityId": "lab-phys11-u04-ex04",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            73
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-AS01",
           "kind": "assignment",
           "textbookNumber": "Assignment 4.1",
           "activityId": "lab-phys11-u04-as01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            59
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U04-AS02",
           "kind": "assignment",
           "textbookNumber": "Assignment 4.2",
           "activityId": "lab-phys11-u04-as02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            64
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "insufficient_conditions_for_unique_radius"
         },
         {
           "position": "PHYS11-U04-AS03",
           "kind": "assignment",
           "textbookNumber": "Assignment 4.3",
           "activityId": "lab-phys11-u04-as03",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            70
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "adopted_earth_constants_and_uniform_sphere"
         },
         {
           "position": "PHYS11-U04-AS04",
           "kind": "assignment",
           "textbookNumber": "Assignment 4.4",
           "activityId": "lab-phys11-u04-as04",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_component_QC_passed_not_public"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_component_QC_passed_not_public",
+          "printedPages": [
+            74
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         }
       ],
       "liveIndependentOriginalIds": [
@@ -1187,14 +1333,14 @@
       "liveCount": 17,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "Exact May 2025 printed pp53–76, academic review of exact selection, and third-party reproduction authorization still needed.",
+      "nextEvidence": "Resolve explicit source conditions, review exact selected revisions academically and retain rights hold; continue independent original model gaps.",
       "indexedCandidateReconciliation": {
         "examples": 4,
         "assignments": 4,
         "exerciseNumericals": 9,
         "numberedCount": 17,
         "printedChapterRange": "53–76",
-        "status": "All indexed numbered headings/positions found and retained notes-position counts agree; direct page-image, multi-part, given/figure/answer and rights verification pending."
+        "status": "Superseded for page-image inventory by owner-supplied scans; publisher authorization not established."
       },
       "selectedIndependentOriginalIds": [],
       "notesReview": {
@@ -1205,126 +1351,249 @@
         "invalidStatesRejected": 3,
         "privateInterfaceComponentActivitiesPassed": 17,
         "fullHostedRoutes": "pending"
+      },
+      "directPrintSource": {
+        "sha256": "1b5c572936ab95083b2c6848c64364895f298e6dc4eecca1eb4f3894992407b9",
+        "pages": [
+          53,
+          76
+        ],
+        "count": 24,
+        "examples": 4,
+        "assignments": 4,
+        "exercises": 9,
+        "provenance": "Owner-supplied chapter scan, page images directly reviewed, consistent with retained May 2025 edition content/pagination; standalone imprint not included",
+        "scope": "All numbered numerical positions; not full chapter MCQ or conceptual audit"
+      },
+      "numberedCoverageAudit": {
+        "fullMethod": 12,
+        "conditional": 5,
+        "incomplete": 0,
+        "publication": "not_selected"
       }
     },
     {
       "unit": 5,
-      "inventoryScope": "incomplete_print_reconciliation",
+      "inventoryScope": "direct_print_numbered_inventory_reconciled",
       "numberedPositions": [
         {
           "position": "PHYS11-U05-NP01",
           "kind": "exercise",
           "textbookNumber": "5.1",
           "activityId": "lab-phys11-u05-np01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_graph_state_amendment_tested_UI_integration_pending",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "incomplete",
+          "sourceQualificationCode": "missing_printed_force_displacement_graph_and_angle",
+          "candidateSlo": [
+            "P-11-B-30"
+          ]
         },
         {
           "position": "PHYS11-U05-NP02",
           "kind": "exercise",
           "textbookNumber": "5.2",
           "activityId": "lab-phys11-u05-np02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-NP03",
           "kind": "exercise",
           "textbookNumber": "5.3",
           "activityId": "lab-phys11-u05-np03",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-NP06",
           "kind": "exercise",
           "textbookNumber": "5.6",
           "activityId": "lab-phys11-u05-np06",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-NP07",
           "kind": "exercise",
           "textbookNumber": "5.7",
           "activityId": "lab-phys11-u05-np07",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "classroom_efficiency_model_rate_energy_distinction"
         },
         {
           "position": "PHYS11-U05-EX01",
           "kind": "example",
           "textbookNumber": "5.1",
           "activityId": "lab-phys11-u05-ex01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            80,
+            81
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-AS01",
           "kind": "assignment",
           "textbookNumber": "5.1",
           "activityId": "lab-phys11-u05-as01",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            81
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-NP04",
           "kind": "exercise",
           "textbookNumber": "5.4",
           "activityId": "lab-phys11-u05-np04",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-NP05",
           "kind": "exercise",
           "textbookNumber": "5.5",
           "activityId": "lab-phys11-u05-np05",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            87
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         },
         {
           "position": "PHYS11-U05-EX02",
           "kind": "example",
           "textbookNumber": "Example 5.2",
           "activityId": "lab-phys11-u05-ex02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            84,
+            85
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "conditional",
+          "sourceQualificationCode": "ideal_ballistic_coast_assumptions"
         },
         {
           "position": "PHYS11-U05-AS02",
           "kind": "assignment",
           "textbookNumber": "Assignment 5.2",
           "activityId": "lab-phys11-u05-as02",
-          "sourceEvidence": "historical_notes_or_audit_not_exact_print",
-          "status": "held_source_and_rights",
-          "modelSetup": "private_review_required"
+          "sourceEvidence": "direct_owner_supplied_printed_page_images_reviewed",
+          "status": "held_rights_and_academic_review",
+          "modelSetup": "private_review_required",
+          "printedPages": [
+            85
+          ],
+          "rightsStatus": "third_party_authorization_not_established",
+          "academicStatus": "exact_selection_pending",
+          "baselineNumericQC": "independent_formula_match",
+          "methodCoverage": "full_with_documented_standard_assumptions"
         }
       ],
       "liveIndependentOriginalIds": [],
       "liveCount": 0,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "Obtain authorized exact page images or publisher copy; check all printed subparts, diagrams and data against retained notes; secure publication permission or document eligible alternative use.",
+      "nextEvidence": "Implement and test all private scenario models, restore missing graph requirement, map item demand to actual framework, review exact selection academically and retain rights hold.",
       "indexedCandidateReconciliation": {
         "examples": 2,
         "assignments": 2,
         "exerciseNumericals": 7,
         "numberedCount": 11,
         "printedChapterRange": "77–87",
-        "status": "All indexed numbered headings/positions found and retained notes-position counts agree; direct page-image, multi-part, given/figure/answer and rights verification pending."
+        "status": "Superseded for page-image inventory by owner-supplied scans; publisher authorization not established."
       },
-      "selectedIndependentOriginalIds": []
+      "selectedIndependentOriginalIds": [],
+      "directPrintSource": {
+        "sha256": "ffbd8ee27e05ffc968f285dbd88be92d9670ba9f44f03ad0fc6c80e51cdd17da",
+        "pages": [
+          77,
+          87
+        ],
+        "count": 11,
+        "examples": 2,
+        "assignments": 2,
+        "exercises": 7,
+        "provenance": "Owner-supplied chapter scan, page images directly reviewed, consistent with retained May 2025 edition content/pagination; standalone imprint not included",
+        "scope": "All numbered numerical positions; not full chapter MCQ or conceptual audit"
+      },
+      "numberedCoverageAudit": {
+        "fullMethod": 8,
+        "conditional": 2,
+        "incomplete": 1,
+        "publication": "not_selected"
+      }
     },
     {
       "unit": 6,
