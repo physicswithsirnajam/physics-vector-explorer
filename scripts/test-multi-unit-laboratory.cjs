@@ -249,7 +249,8 @@ console.log('PASS cumulative contracts, fail-closed production admission, Unit 1
   for (const unit of [3,4]) {
     const count=unit===3?16:17;
     const prefix='lab-phys11-u0'+unit+'-original-alt';
-    const sample=Array.from({length:count},(_,i)=>({id:prefix+String(i+1).padStart(2,'0'),unit:'Unit '+unit,source:{type:'independent_original_practice'}}));
+    const models=unit===3?['motion-constant','motion-constant','motion-projectile','motion-collision','motion-sticking','motion-braking','motion-angle-ratio','motion-runway','motion-projectile','motion-cliff','motion-collision','jump','horizontal','paired-kinematics','drop','motion-projectile']:['rotation-sector','rotation-arc','rotation-rim','rotation-start','rotation-stop','rotation-two-marks','rotation-tether','rotation-track','rotation-crest','rotation-friction','rotation-habitat','rotation-rod','rotation-sphere','rotation-torque','rotation-assembly','rotation-conserve','rotation-centrifuge'];
+    const sample=Array.from({length:count},(_,i)=>({id:prefix+String(i+1).padStart(2,'0'),unit:'Unit '+unit,model:models[i],source:{type:'independent_original_practice'}}));
     const href='../numerical-laboratory/interface/?unit='+unit;
     const html=renderSourceCompanion(unit,sample,href);
     const rows=groups[unit].flatMap(g=>g[1]);
@@ -264,7 +265,8 @@ console.log('PASS cumulative contracts, fail-closed production admission, Unit 1
     const held=sample.map(r=>({...r,source:{type:'held'}}));
     assert.throws(()=>renderSourceCompanion(unit,held,href),/complete selected original batch/);
     assert.equal(rows.filter(r=>r[3]==='gap').length,unit===3?3:0);
-    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:11);
+    assert.equal(rows.filter(r=>r[3]==='partial').length,unit===3?0:13);
+    assert.throws(()=>renderSourceCompanion(unit,sample.map((r,i)=>i===0?{...r,model:'incorrect-model'}:r),href),/Companion model binding mismatch/);
   }
-  console.log('PASS reference-only companion: 37 positions, 34 valid links, 11 partial and 3 gap dispositions; held records rejected.');
+  console.log('PASS reference-only companion: 37 positions, 34 valid links, 13 partial and 3 gap dispositions; held records rejected.');
 }
