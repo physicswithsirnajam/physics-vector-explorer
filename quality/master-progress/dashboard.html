@@ -13,13 +13,25 @@ main{max-width:1350px;margin:0 auto;padding:22px}.intro{max-width:900px;color:va
 section{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;margin:20px 0}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}p{margin:8px 0}.note{font-size:13px;color:var(--muted)}.notice{background:#fff8ed;border:1px solid #eac58e;border-radius:9px;padding:12px 14px;color:#69470b}
 .controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:16px 0}.controls label{font-weight:700;display:grid;gap:4px}.controls select{font:inherit;padding:9px 11px;min-width:190px;border:1px solid #93a7c0;border-radius:8px;background:white}.table-wrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;min-width:960px;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #e7ebf1;vertical-align:top}thead th{background:#eaf0f8;color:#203653;position:sticky;top:0}td:first-child{font-weight:700;white-space:nowrap}.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;font-size:11px;background:#edf3fa;border-radius:15px;padding:3px 8px;color:#29486c}.warn{background:#fff0ce;color:#774b00}.ok{background:#e4f6e9;color:#225e36}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.audit{border:1px solid var(--border);border-radius:11px;padding:16px}.audit strong{font-size:22px;color:var(--navy)}.audit small{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.actions a{display:inline-flex;padding:8px 11px;border:1px solid #adc0d7;border-radius:9px;text-decoration:none;background:#f7fbff;font-weight:650}.foot{font-size:12px;color:var(--muted);padding:12px 0 25px}
 @media(max-width:850px){.metrics,.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:12px}section{padding:14px}.metrics,.grid2{grid-template-columns:1fr}.header-inner{padding:23px 15px}.controls select{min-width:0;width:100%}}
+.actions button{font:inherit;color:#075b8e;background:#f7fbff;border:1px solid #adc0d7;border-radius:9px;padding:8px 11px;cursor:pointer;font-weight:650}.actions button[aria-pressed="true"]{background:#0c1b34;color:white}.actions button:focus-visible{outline:3px solid #bd8936;outline-offset:3px}#labStages{display:grid;gap:12px;margin:12px 0}#labStages progress{width:100%;height:16px} [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="header-inner"><div class="eyebrow">Physics with Sir Najam · Editorial quality operations</div><h1>Master Production Dashboard</h1><p>One source of truth for released MCQ counts, guidebook crosswalk progress and seven production stages.</p></div></header>
 <main>
 <p class="intro">This is a read-only quality dashboard. It uses the repository's live manifest and learning catalog; it contains no student accounts, personal results, unpublished question text or secret answer keys. Published practice does not imply independent teacher or FBISE certification.</p>
-<div id="load" class="notice" role="status" aria-live="polite">Reading repository inventories…</div>
+<nav aria-label="Production dashboard views" class="actions"><button type="button" id="labTab" aria-controls="labProgress" aria-pressed="false">Numerical Laboratory progress</button><button type="button" id="generalTab" aria-controls="generalProgress" aria-pressed="true">General production tracker</button></nav>
+<section id="labProgress" hidden>
+<h2>Numerical Laboratory — production progress</h2>
+<p id="labStatus" role="status" aria-live="polite">Reading the source-position and release registers…</p>
+<div class="metrics" id="labMetrics"></div>
+<h3>Milestone stages</h3><div id="labStages"></div>
+<h3>Textbook coverage by unit</h3>
+<p class="note">Numbers are recorded source positions, not guaranteed chapter totals. Unknown positions are not zero. Original alternatives are not exact textbook publication. Unit 3 counts five assignment prompts across four assignment numbers.</p>
+<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Examples</th><th>Assignments</th><th>Exercise numericals</th><th>Source scope</th><th>Exact numbered live</th><th>Independent originals deployed</th><th>Total deployed</th><th>Next evidence</th></tr></thead><tbody id="labRows"></tbody></table></div>
+<p class="note">No complete textbook-unit certification is inferred from a published practice activity. No student records, credentials or held questions displayed.</p>
+<div class="actions"><a href="../governance/PHASE_PROGRESS_REGISTER.json">Phase register</a><a href="../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json">Source-position register</a><a href="https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/49131603046">71-activity deployment evidence</a></div>
+</section><div id="generalProgress"><div id="load" class="notice" role="status" aria-live="polite">Reading repository inventories…</div>
 <div class="metrics" aria-label="Current Grade XI inventory">
  <div class="metric"><b id="totalMcqs">—</b><span>Grade XI published browser-practice MCQs</span></div>
  <div class="metric"><b id="activeUnits">—</b><span>Grade XI units with central MCQ practice</span></div>
@@ -50,7 +62,7 @@ section{background:white;border:1px solid var(--border);border-radius:14px;paddi
 <p><strong>5.</strong> Develop learner-authenticated attempt autosave and cross-unit personalization through separate privacy- and Firebase-rules-approved milestones, never as an accidental effect of this dashboard.</p>
 </section>
 <div class="foot">Source of live Grade XI counts: question-bank/manifest.json and portal/learning-catalog.json. Source crosswalk is an internal editorial work queue, with zero individual exact matches assumed. Grade IX is shown for planning only until its content source and portal catalog are formally connected.</div>
-</main>
+</div></main>
 <script src="../../shared/sitewide-science-print-v112.js?v=112" defer></script>
 <script>
 'use strict';
@@ -96,6 +108,38 @@ function sourceCard(unit,meta,roll,published){const card=elt('div',undefined,'au
  card.append(elt('p','Source slots without verified exact match: '+pending+' (NOT equivalent to missing questions).','note'));
  card.append(elt('small','Source scan: '+meta.sourceFilename+'; second visual audit pending.'));
  return card}
+function showProgressView(lab){
+ $('labProgress').hidden=!lab;$('generalProgress').hidden=lab;
+ $('labTab').setAttribute('aria-pressed',String(lab));$('generalTab').setAttribute('aria-pressed',String(!lab));
+}
+$('labTab').addEventListener('click',()=>showProgressView(true));
+$('generalTab').addEventListener('click',()=>showProgressView(false));
+function labMetric(n,label){const d=elt('div',undefined,'metric');d.append(elt('b',n),elt('span',label));return d}
+Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json')]).then(([phase,source])=>{
+ const lab=phase.numericalLaboratory,w=lab.productionWorkflow,d=lab.latestDeployedRelease;
+ if(!w||!d||source.units.length!==10||w.stages.length!==8)throw Error('Incomplete production registers');
+ const counts=Object.values(d.activitiesByUnit);
+ if(counts.reduce((a,b)=>a+b,0)!==d.approvedActivities)throw Error('Deployment totals disagree');
+ const direct=source.units.filter(u=>u.inventoryScope.startsWith('direct_print')).length;
+ $('labMetrics').replaceChildren(labMetric(d.approvedActivities,'Activities deployed'),labMetric(counts.filter(n=>n>0).length+'/10','Units with deployed activities'),labMetric(source.units.reduce((n,u)=>n+u.numberedPositions.length,0),'Recorded textbook positions'),labMetric(direct+'/10','Direct printed-position reconciliations'));
+ for(const m of [w.currentRelease,w.nextMilestone]){
+  if(m.stageStatus.length!==w.stages.length)throw Error('Milestone stages disagree');
+  const n=m.stageStatus.filter(s=>s==='complete').length,card=elt('div',undefined,'audit');
+  card.append(elt('h3',m.label+' — '+n+'/'+w.stages.length+' stages complete'));
+  const bar=document.createElement('progress');bar.max=w.stages.length;bar.value=n;bar.setAttribute('aria-label',m.label+' completed stages');card.append(bar);
+  const ol=document.createElement('ol');for(const [i,s] of w.stages.entries())ol.append(elt('li',s.name+' — '+m.stageStatus[i].replaceAll('_',' ')));card.append(ol,elt('p',m.evidence||m.next,'note'));$('labStages').append(card);
+ }
+ for(const u of source.units){
+  const tr=document.createElement('tr'),p=u.numberedPositions,complete=u.inventoryScope.startsWith('direct_print'),known=u.inventoryScope.startsWith('retained_live')||complete;
+  const count=(k)=>p.filter(x=>k.includes(x.kind)).length;
+  const display=(n)=>n>0?String(n)+(known?'':' (indexed)'):known?'0':'Unknown';
+  const numbered=p.filter(x=>x.status==='live').length,total=d.activitiesByUnit[String(u.unit)]||0;
+  if(numbered>total)throw Error('Numbered count exceeds deployed activities');
+  [String(u.unit)+' — '+(phase.units.find(x=>x.unit===u.unit)?.title||''),display(count(['example'])),display(count(['assignment'])),display(count(['exercise','end_of_unit'])),u.inventoryScope.replaceAll('_',' '),String(numbered),String(total-numbered),String(total),u.nextEvidence].forEach(v=>addCell(tr,v));$('labRows').append(tr);
+ }
+ $('labStatus').textContent='Deployment confirmed by workflow '+d.deploymentRun+'. External live audit: '+d.externalLiveAuditStatus.replaceAll('_',' ')+'. MCQ Phase '+phase.activePhase+' remains open, Unit '+phase.activeUnit+' next.';
+}).catch(err=>{$('labStatus').textContent='Laboratory tracker unavailable: '+String(err.message||err)+'. Do not infer completion.'});
+
 let cached=[];
 Promise.all([loadJson('../../question-bank/manifest.json'),loadJson('../../portal/learning-catalog.json'),loadJson('./guidebook-source-blocks-v344.json'),loadText('./guidebook-crosswalk-v344.csv')]).then(([manifest,catalog,ledger,csv])=>{
  const grade=manifest.grades.find(g=>g.grade===11),learning=catalog.grades.find(g=>g.grade===11);
