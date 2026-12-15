@@ -26,6 +26,7 @@ section{background:white;border:1px solid var(--border);border-radius:14px;paddi
 <p id="labStatus" role="status" aria-live="polite">Reading the source-position and release registers…</p>
 <div class="metrics" id="labMetrics"></div>
 <h3>Milestone stages</h3><div id="labStages"></div>
+<h3>Head-supervised production queue</h3><p class="note" id="crewStatus"></p><div class="table-wrap"><table><thead><tr><th>Work package</th><th>Role</th><th>Scope</th><th>Status</th><th>Dependencies</th><th>Evidence</th></tr></thead><tbody id="crewRows"></tbody></table></div>
 <h3>Textbook coverage by unit</h3>
 <p class="note">Numbers are recorded source positions, not guaranteed chapter totals. Unknown positions are not zero. Original alternatives are not exact textbook publication. Unit 3 counts five assignment prompts across four assignment numbers.</p>
 <div class="table-wrap"><table><thead><tr><th>Unit</th><th>Examples</th><th>Assignments</th><th>Exercise numericals</th><th>Source scope</th><th>Exact numbered live</th><th>Independent originals deployed</th><th>Total deployed</th><th>Next evidence</th></tr></thead><tbody id="labRows"></tbody></table></div>
@@ -122,6 +123,12 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
  if(counts.reduce((a,b)=>a+b,0)!==d.approvedActivities)throw Error('Deployment totals disagree');
  const direct=source.units.filter(u=>u.inventoryScope.startsWith('direct_print')).length;
  $('labMetrics').replaceChildren(labMetric(d.approvedActivities,'Activities deployed'),labMetric(counts.filter(n=>n>0).length+'/10','Units with deployed activities'),labMetric(source.units.reduce((n,u)=>n+u.numberedPositions.length,0),'Recorded textbook positions'),labMetric(direct+'/10','Direct printed-position reconciliations'));
+ const ops=w.supervisedOperations;
+ if(!ops||!Array.isArray(ops.pilotTasks)||!Array.isArray(ops.roles))throw Error('Production queue not available');
+ const ids=new Set(ops.pilotTasks.map(t=>t.id)),roles=new Map(ops.roles.map(r=>[r.id,r.role]));
+ if(ids.size!==ops.pilotTasks.length||ops.pilotTasks.some(t=>!roles.has(t.role)||!Array.isArray(t.dependencies)||t.dependencies.some(d=>!ids.has(d)||d===t.id)))throw Error('Invalid production queue');
+ $('crewStatus').textContent=ops.executionState.replaceAll('_',' ')+'; up to '+ops.maximumInitialConcurrentSpecialists+' concurrent specialists. Ready means assigned scope is defined, not that a worker is running.';
+ for(const t of ops.pilotTasks){const tr=document.createElement('tr');[t.id,roles.get(t.role),t.scope,t.status.replaceAll('_',' '),t.dependencies.join(', ')||'None',t.evidence||'Pending'].forEach(v=>addCell(tr,v));$('crewRows').append(tr);}
  for(const m of [w.currentRelease,w.nextMilestone]){
   if(m.stageStatus.length!==w.stages.length)throw Error('Milestone stages disagree');
   const n=m.stageStatus.filter(s=>s==='complete').length,card=elt('div',undefined,'audit');
