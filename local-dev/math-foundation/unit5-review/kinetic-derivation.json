@@ -1,0 +1,82 @@
+{
+  "id": "lab-phys11-u05-original-alt06",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Derivation from equations of motion",
+  "kind": "assignment",
+  "title": "Derive kinetic energy on an air track",
+  "model": "work-derive-kinetic",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt06",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-29"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-29": "Application"
+    },
+    "cognitiveDemand": "Derive the kinetic-energy expression from constant-acceleration motion and net work.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A 2.4 kg glider enters a level air track at 1.5 m/s. A constant net force accelerates it at 0.8 m/s² over 3.5 m. Eliminate the acceleration between Newton’s second law and the motion equation to derive kinetic energy. Check the result against the work on the glider.",
+  "required": "A derivation of K from equations of motion, the final speed, initial and final kinetic energies and net work.",
+  "objective": "Derive the kinetic-energy expression from constant-acceleration motion and net work.",
+  "concept": "Write W = Fd = mad. With v² − u² = 2ad, work becomes ½mv² − ½mu². Choose u = 0 and zero energy at rest to identify K(v) = ½mv².",
+  "assumptions": "Positive is along the track. Use constant mass, constant positive horizontal net force and one-dimensional nonrelativistic translation. Use K = 0 at rest.",
+  "interpretation": "At each point, the energy added by the net force equals the increase from the initial kinetic energy.",
+  "misconception": "The final kinetic energy includes energy the glider already had when it entered.",
+  "hints": [
+    "Use F = ma in W = Fd.",
+    "Use the motion equation to replace ad by half the change in squared speed.",
+    "Start from rest to identify the kinetic energy at a single speed."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Glider mass",
+      "unit": "kg",
+      "min": 0.4,
+      "max": 6,
+      "step": 0.2,
+      "original": 2.4
+    },
+    {
+      "id": "initial",
+      "label": "Entry speed",
+      "unit": "m/s",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "original": 1.5
+    },
+    {
+      "id": "acceleration",
+      "label": "Acceleration",
+      "unit": "m/s²",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.2,
+      "original": 0.8
+    },
+    {
+      "id": "distance",
+      "label": "Track displacement",
+      "unit": "m",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "original": 3.5
+    }
+  ]
+}

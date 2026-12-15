@@ -1,0 +1,69 @@
+{
+  "id": "lab-phys11-u05-original-alt05",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Supplementary teaching · device efficiency",
+  "kind": "assignment",
+  "title": "Account for the energy of a signal lamp",
+  "model": "work-lamp-budget",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt05",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [],
+    "assessment": "Supplementary teaching",
+    "frameworkCognitiveLevels": {},
+    "cognitiveDemand": "Distinguish power from energy and account for the fraction delivered as light.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A signal lamp draws 12 W for 30 s. A calibrated optical collector measures 3 W of total emitted light. Find the electrical input energy, useful light energy, energy transferred by other pathways and conversion efficiency.",
+  "required": "Input, light and other energy in joules, and useful-light efficiency as a percentage.",
+  "objective": "Distinguish power from energy and account for the fraction delivered as light.",
+  "concept": "Power is the rate of energy transfer. The integrated input energy is shared between light and other pathways.",
+  "assumptions": "Use constant average powers during steady operation with negligible energy storage. The collector captures all emitted light. Count radiant output as useful and all remaining energy transfer as losses.",
+  "interpretation": "At fixed powers a longer run scales both energies together. Their ratio stays constant.",
+  "misconception": "A watt measures joules per second. A difference in watts must be multiplied by the running time to give energy in joules.",
+  "hints": [
+    "Multiply each measured power by the duration.",
+    "Subtract useful energy from input energy.",
+    "Divide useful output by input and express the ratio as a percentage."
+  ],
+  "inputs": [
+    {
+      "id": "inputPower",
+      "label": "Electrical input power",
+      "unit": "W",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "original": 12
+    },
+    {
+      "id": "lightPower",
+      "label": "Collected light power",
+      "unit": "W",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "original": 3
+    },
+    {
+      "id": "time",
+      "label": "Operating time",
+      "unit": "s",
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "original": 30
+    }
+  ]
+}
