@@ -375,7 +375,7 @@
         "evidence": "Completion applies only to selected 71-record release, not whole-unit textbook coverage. All deployment jobs succeeded; owner reports live verification command completed but exact PASS output not inspected."
       },
       "nextMilestone": {
-        "label": "Complete eligible Units 5–10 and reconcile Units 1–4",
+        "label": "Unit 5 — complete eligible Numerical Laboratory scope",
         "stageStatus": [
           "in_progress",
           "pending",
@@ -386,7 +386,7 @@
           "pending",
           "pending"
         ],
-        "next": "Full May 2025 292-page scan recovered; Unit 6 pp88–111 visually inventoried: 4 examples, 4 assignments (one conceptual), 11 exercise numericals = 19 positions; eight additional positions beyond the 11 previously indexed. Reconcile actual private models and solutions before updating the canonical source-position register. Finish Unit 5 independent same-skill coverage, inventory Units 7–10 and reconcile Units 1–2; batch eligible originals and authorized exact content, automate read-only live verification and advance authorized private signing/storage pilot."
+        "next": "Complete Unit 5 first, including all 11 source-position dispositions and eligible practice, QC, reviewed merge, protected publication and live verification. Unit 6 inventory (19 positions) and full textbook recovery are preserved for the next unit. Proceed sequentially through Units 6–10, then reconcile all ten units including outstanding earlier-unit gaps. Retain separate academic/rights holds and MCQ Phase A Unit 7 priority."
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
@@ -511,23 +511,23 @@
           "integrate",
           "record"
         ],
-        "executionState": "operating_charter_recorded_hosted_supervisor_not_started",
+        "executionState": "operating_charter_recorded_dot_activation_owner_pending",
         "pilotTasks": [
           {
             "id": "LAB-PILOT-ACADEMIC",
             "role": "academic",
-            "scope": "Unit 6 nineteen numbered source positions and Unit 7–10 printed inventories; reuse recovered source; return exact private reconciliation, solutions, assumptions, SLOs, exceptions and fingerprints.",
+            "scope": "Active Unit 5: reconcile all 11 already inventoried textbook positions (2 examples, 2 assignments, 7 exercises), reuse private solutions and exact audits, verify SLOs, assumptions, coverage and rights dispositions. Identify missing same-skill practice without republishing held source.",
             "dependencies": [],
             "status": "ready",
-            "evidence": "Unit 6 print-position inventory recorded; actual model and solution comparison pending."
+            "evidence": "Unit 5 print inventory and earlier private model QC recorded; two independent originals deployed."
           },
           {
             "id": "LAB-PILOT-ENGINEERING",
             "role": "engineering",
-            "scope": "Unit 5 eleven private source-derived setups and two deployed originals; identify and implement remaining meaningful original skill gaps, retaining held exact content and shared contracts.",
+            "scope": "Active Unit 5 only: reconcile existing private Model Setups and two deployed originals; implement needed independent original alternatives and reusable model improvements, preserve shared contracts and held exact content.",
             "dependencies": [],
             "status": "ready",
-            "evidence": "Eleven private models reviewed in earlier checkpoint; two originals deployed; additional eligible coverage not yet selected."
+            "evidence": "Earlier 11 private setups reviewed; two originals deployed."
           },
           {
             "id": "LAB-PILOT-QC",
@@ -561,7 +561,13 @@
             "evidence": null
           }
         ],
-        "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles."
+        "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles.",
+        "ownerExecutionOrder": {
+          "recordedOn": "2026-12-15",
+          "numericalLaboratory": "Complete one unit at a time, beginning with remaining Unit 5; then Units 6–10 sequentially. Preserve Units 1–4 and reconcile their outstanding exact source-position gaps before declaring all ten complete. Parallel specialists work within the active unit. Finish each unit's eligible live scope and independently verify it before advancing; document rights or academic holds separately and never claim held content is live.",
+          "subsequent": "Return to Grade XI Phase A, expand Build Your Test unit by unit with owner-supplied scans after provenance, rights, scientific, duplicate, scenario, SLO and integration QC. Follow the syllabus-wide Phase A register, with Unit 7 next. Then Grade IX nine-unit development using existing owner banks and additional scans; reconcile overlapping collections before counting. Later portal appearance, engagement, achievement celebrations and other enhancements remain in backlog; no security or scoring changes implied.",
+          "counts": "Owner estimates only: Grade XI additional MCQ scans to be supplied unit-wise; Grade IX over 2500 previously prepared and a separate approximately 3000-item collection. Actual unique, eligible and imported counts unknown."
+        }
       }
     }
   },
