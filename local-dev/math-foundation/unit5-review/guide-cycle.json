@@ -1,0 +1,73 @@
+{
+  "id": "lab-phys11-u05-original-alt03",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Conservative and non-conservative forces",
+  "kind": "assignment",
+  "title": "A return trip on a vertical guide",
+  "model": "work-guide-cycle",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt03",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-31"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-31": "Understanding"
+    },
+    "cognitiveDemand": "Compare signed work over a closed path",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A drive raises a 3 kg instrument carriage 2 m on a vertical guide and lowers it to its starting point. A rubbing pad exerts a 4 N sliding force on each leg. Compare the work of gravity and the pad on each leg and over the round trip.",
+  "required": "Signed work in joules for each force on each leg and around the closed path.",
+  "objective": "Use a closed path to distinguish gravity from sliding friction.",
+  "concept": "Work depends on the component of the force along each displacement.",
+  "assumptions": "Use uniform gravity of 9.8 m/s². The sliding pad opposes motion with constant magnitude. Ignore reversal transients. The drive controls the motion and its work is outside this comparison.",
+  "interpretation": "Gravity returns the energy it removes on the ascent. The rubbing pad removes mechanical energy on both legs.",
+  "misconception": "Zero total displacement does not make the work of every force zero.",
+  "hints": [
+    "Draw the force directions on the upward and downward legs.",
+    "Give work a positive sign when force and displacement point the same way.",
+    "Add the two signed contributions separately for each force."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Carriage mass",
+      "unit": "kg",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "original": 3
+    },
+    {
+      "id": "height",
+      "label": "Travel per leg",
+      "unit": "m",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "original": 2
+    },
+    {
+      "id": "friction",
+      "label": "Sliding friction magnitude",
+      "unit": "N",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "original": 4
+    }
+  ]
+}

@@ -324,6 +324,48 @@ const LabMotionReview = (() => {
   };
 
   const workedModels = {
+    'work-guide-cycle': {
+      ...worked('Round-trip friction work','unit5GuideCycle',inputs => {
+        const {mass,height,friction} = inputs;
+        if (![mass,height,friction].every(Number.isFinite) || mass <= 0 || height < 0 || friction < 0) {
+          throw new RangeError('Use positive mass and nonnegative travel and friction.');
+        }
+        const gravityLeg = mass * 9.8 * height;
+        const padLeg = -friction * height;
+        return {inputs, substitution:`Gravity up/down = ∓(${mass} × 9.8 × ${height}) J. Pad per leg = −${friction} × ${height} J.`,
+          intermediate:'Sum the signed work for each force across both legs.',
+          results:[['Pad round trip',2*padLeg,'J'],['Gravity round trip',0,'J'],
+            ['Gravity uphill',-gravityLeg,'J'],['Gravity downhill',gravityLeg,'J'],
+            ['Pad uphill',padLeg,'J'],['Pad downhill',padLeg,'J']]};
+      }),
+      setup(item,current,canvas) {
+        const {height,friction,mass} = current.inputs;
+        canvas.replaceChildren();
+        canvas.dataset.setupModel = item.model;
+        canvas.setAttribute('viewBox','0 0 390 200');
+        function add(tag,attrs,value) {
+          const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+          for (const [name,v] of Object.entries(attrs)) node.setAttribute(name,v);
+          if (value !== undefined) node.textContent = value;
+          canvas.append(node);
+        }
+        const label = (x,y,value) => add('text',{x,y,'text-anchor':'middle','font-size':13,fill:'currentColor'},value);
+        const desc = height === 0 ? 'No travel. Both forces do zero work.' :
+          'Two views of the same carriage. Gravity points down throughout. '+(friction ? 'Sliding friction reverses when the carriage reverses.' : 'The pad exerts zero friction.');
+        add('title',{id:'physical-setup-title'},'Instrument carriage on a vertical guide');
+        add('desc',{id:'physical-setup-desc'},desc+' Mass '+mass+' kg, travel per leg '+height+' m, pad '+friction+' N.');
+        for (const [x,up] of [[102,true],[288,false]]) {
+          label(x,21,height ? (up ? 'Upward leg ↑' : 'Downward leg ↓') : 'At starting height');
+          add('path',{d:`M ${x-14} 33 v75 M ${x+14} 33 v75`,stroke:'#245984','stroke-width':3});
+          add('rect',{x:x-24,y:60,width:48,height:27,rx:3,fill:'#f2d59e',stroke:'#172b45'});
+          label(x,79,mass+' kg');
+          label(x,130,'Gravity ↓ '+format(mass*9.8)+' N');
+          label(x,153,height ? (friction ? 'Pad '+(up?'↓ ':'↑ ')+friction+' N' : 'Pad 0 N') : 'No sliding');
+        }
+        label(195,185,'Travel per leg '+height+' m · schematic');
+        return desc;
+      }
+    },
     'work-stop-track':stoppingWork,
     reviewRampWorkGraph:rampModel,
     'motion-recoil-frames': {...worked('Recoil and relative velocity','unit3RecoilFrames',inputs=>{

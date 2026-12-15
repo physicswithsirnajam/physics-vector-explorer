@@ -20,3 +20,11 @@ formulaCatalog.unit5StoppingWork = {
     ['mfrac',{},[['mn',{},['1']],['mn',{},['2']]]],['mi',{},['m']],['msup',{},[['mi',{},['v']],['mn',{},['2']]]]]],
   slots:{}
 };
+
+formulaCatalog.unit5GuideCycle = {
+  revision:1, title:'Sliding friction over a round trip',
+  fallback:'Round-trip work by sliding friction equals minus two times its magnitude times the travel per leg.',
+  tree:['mrow',{},[['msub',{},[['mi',{},['W']],['mtext',{},['pad, cycle']]]],
+    ['mo',{},['=']],['mo',{},['−']],['mn',{},['2']],['mi',{},['f']],['mi',{},['h']]]],
+  slots:{}
+};
