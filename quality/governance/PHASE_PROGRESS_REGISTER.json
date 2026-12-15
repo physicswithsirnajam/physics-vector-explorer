@@ -377,16 +377,17 @@
       "nextMilestone": {
         "label": "Unit 5 — complete eligible Numerical Laboratory scope",
         "stageStatus": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
           "in_progress",
-          "pending",
-          "pending",
-          "pending",
-          "pending",
           "pending",
           "pending",
           "pending"
         ],
-        "next": "Complete Unit 5 first, including all 11 source-position dispositions and eligible practice, QC, reviewed merge, protected publication and live verification. Unit 6 inventory (19 positions) and full textbook recovery are preserved for the next unit. Proceed sequentially through Units 6–10, then reconcile all ten units including outstanding earlier-unit gaps. Retain separate academic/rights holds and MCQ Phase A Unit 7 priority."
+        "next": "Complete Unit 5 first, including all 11 source-position dispositions and eligible practice, QC, reviewed merge, protected publication and live verification. Unit 6 inventory (19 positions) and full textbook recovery are preserved for the next unit. Proceed sequentially through Units 6–10, then reconcile all ten units including outstanding earlier-unit gaps. Retain separate academic/rights holds and MCQ Phase A Unit 7 priority.",
+        "evidence": "Unit 5 development review package at 455bfa442138a11132cc604aec8f63124e6d12e6 passed combined review. Four of eight stages complete. Draft #576 integration awaits exact-head CI and owner code review. Production remains at 71 activities, including two Unit 5 originals."
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
@@ -511,23 +512,23 @@
           "integrate",
           "record"
         ],
-        "executionState": "operating_charter_recorded_dot_activation_owner_pending",
+        "executionState": "unit_5_review_package_in_integration",
         "pilotTasks": [
           {
             "id": "LAB-PILOT-ACADEMIC",
             "role": "academic",
             "scope": "Active Unit 5: reconcile all 11 already inventoried textbook positions (2 examples, 2 assignments, 7 exercises), reuse private solutions and exact audits, verify SLOs, assumptions, coverage and rights dispositions. Identify missing same-skill practice without republishing held source.",
             "dependencies": [],
-            "status": "ready",
-            "evidence": "Unit 5 print inventory and earlier private model QC recorded; two independent originals deployed."
+            "status": "complete",
+            "evidence": "All 11 private positions reconciled: two examples, two assignments and seven exercises. Independent calculations matched 28/28 baseline results. The amended NP01 graph passed archived Chromium review. All 11 remain held for separate exact academic and rights decisions."
           },
           {
             "id": "LAB-PILOT-ENGINEERING",
             "role": "engineering",
             "scope": "Active Unit 5 only: reconcile existing private Model Setups and two deployed originals; implement needed independent original alternatives and reusable model improvements, preserve shared contracts and held exact content.",
             "dependencies": [],
-            "status": "ready",
-            "evidence": "Earlier 11 private setups reviewed; two originals deployed."
+            "status": "complete",
+            "evidence": "Three core original candidates: ALT03 closed-path work (P-11-B-31), ALT04 tow through a resistive medium (P-11-B-32) and ALT06 kinetic-energy derivation (P-11-B-29). Supplementary ALT05 is outside the core selection. Existing deployed ALT01 and ALT02 are preserved."
           },
           {
             "id": "LAB-PILOT-QC",
@@ -537,8 +538,8 @@
               "LAB-PILOT-ACADEMIC",
               "LAB-PILOT-ENGINEERING"
             ],
-            "status": "queued",
-            "evidence": null
+            "status": "complete",
+            "evidence": "Independent academic review identified no physics or SLO blocker for the three core candidates. The coordinator pin-validated both deployed originals and tested the six-record review desk at 320, 390, 1280 and 1440 px, including numerical and graph checks, keyboard controls, invalid inputs, reset and print."
           },
           {
             "id": "LAB-PILOT-INTEGRATE",
@@ -547,8 +548,8 @@
             "dependencies": [
               "LAB-PILOT-QC"
             ],
-            "status": "queued",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Consolidated development and governance review in draft PR #576. Exact-head CI and owner code review pending. A merge decision covers code only. Selection and protected release require separate decisions."
           },
           {
             "id": "LAB-PILOT-RELEASE",
@@ -558,7 +559,7 @@
               "LAB-PILOT-INTEGRATE"
             ],
             "status": "queued",
-            "evidence": null
+            "evidence": "Deployed baseline: 71 activities. Selection and authorization of all three core originals would yield five Unit 5 originals and 74 cumulative activities. Release preparation, publication and live verification remain pending."
           }
         ],
         "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles.",
