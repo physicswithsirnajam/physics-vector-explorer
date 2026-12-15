@@ -457,6 +457,111 @@
           "scope": "Direct print numbering inventory only; exact private model/solution reconciliation, SLO mapping, assumptions and rights decisions pending. No publisher wording, givens, answers or figures reproduced."
         },
         "rights": "Imprint reserves reproduction rights; source access does not establish publication rights."
+      },
+      "supervisedOperations": {
+        "authorizedOn": "2026-12-15",
+        "supervisor": "Head of Project Operations and Academic Development (coordinating AI)",
+        "ownerAuthorityRetained": [
+          "qualified exact-version academic decisions where required",
+          "publication rights",
+          "security trust-policy changes",
+          "reviewed merge",
+          "protected production approvals",
+          "additional paid services"
+        ],
+        "ownerMilestones": [
+          "Objective accepted",
+          "Complete reviewed package ready",
+          "Deployed and externally verified"
+        ],
+        "maximumInitialConcurrentSpecialists": 2,
+        "roles": [
+          {
+            "id": "head",
+            "role": "Coordinator",
+            "responsibility": "Plan, assign, review, integrate, resolve routine issues and consolidate owner decisions."
+          },
+          {
+            "id": "academic",
+            "role": "Source and Physics specialist",
+            "responsibility": "Exact textbook coverage, independent solutions, assumptions, SLOs and source reconciliation in authorized private workspace."
+          },
+          {
+            "id": "engineering",
+            "role": "Development specialist",
+            "responsibility": "Reusable models, interface and tests in isolated scope; no changes to shared contracts without coordinator review."
+          },
+          {
+            "id": "qc",
+            "role": "Independent QC reviewer",
+            "responsibility": "Challenge exact outputs, independent calculations, visual/source/assessment checks, regressions and holds; no fabricated human signoff."
+          },
+          {
+            "id": "release",
+            "role": "Release coordinator and deterministic automation",
+            "responsibility": "Exact eligibility, reviewed merge preparation, signed staging, independent recovery, protected publication and external live evidence."
+          }
+        ],
+        "taskLoop": [
+          "assign",
+          "execute",
+          "review",
+          "correct",
+          "retest",
+          "integrate",
+          "record"
+        ],
+        "executionState": "operating_charter_recorded_hosted_supervisor_not_started",
+        "pilotTasks": [
+          {
+            "id": "LAB-PILOT-ACADEMIC",
+            "role": "academic",
+            "scope": "Unit 6 nineteen numbered source positions and Unit 7–10 printed inventories; reuse recovered source; return exact private reconciliation, solutions, assumptions, SLOs, exceptions and fingerprints.",
+            "dependencies": [],
+            "status": "ready",
+            "evidence": "Unit 6 print-position inventory recorded; actual model and solution comparison pending."
+          },
+          {
+            "id": "LAB-PILOT-ENGINEERING",
+            "role": "engineering",
+            "scope": "Unit 5 eleven private source-derived setups and two deployed originals; identify and implement remaining meaningful original skill gaps, retaining held exact content and shared contracts.",
+            "dependencies": [],
+            "status": "ready",
+            "evidence": "Eleven private models reviewed in earlier checkpoint; two originals deployed; additional eligible coverage not yet selected."
+          },
+          {
+            "id": "LAB-PILOT-QC",
+            "role": "qc",
+            "scope": "Independent scientific, source, accessibility and route acceptance of both outputs; check all changed and retained identities and documented holds.",
+            "dependencies": [
+              "LAB-PILOT-ACADEMIC",
+              "LAB-PILOT-ENGINEERING"
+            ],
+            "status": "queued",
+            "evidence": null
+          },
+          {
+            "id": "LAB-PILOT-INTEGRATE",
+            "role": "head",
+            "scope": "Integrate accepted outputs, preserve previous baseline, prepare coherent cumulative PR, verify required CI and present one review packet.",
+            "dependencies": [
+              "LAB-PILOT-QC"
+            ],
+            "status": "queued",
+            "evidence": null
+          },
+          {
+            "id": "LAB-PILOT-RELEASE",
+            "role": "release",
+            "scope": "After reviewed merge, prepare exact authorized release, recovery, both protected gates and live verification.",
+            "dependencies": [
+              "LAB-PILOT-INTEGRATE"
+            ],
+            "status": "queued",
+            "evidence": null
+          }
+        ],
+        "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles."
       }
     }
   },
