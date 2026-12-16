@@ -1,0 +1,69 @@
+{
+  "id": "lab-phys11-u05-original-alt09",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Supplementary teaching · Raise a sample at constant speed",
+  "kind": "assignment",
+  "title": "Raise a sample at constant speed",
+  "model": "work-incline",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt09",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [],
+    "assessment": "Textbook enrichment",
+    "frameworkCognitiveLevels": {},
+    "cognitiveDemand": "Find height gain, cable work, gravitational work and net work.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A cable draws a 2 kg sample carriage 6 m along a smooth rail at 30° to horizontal. Determine the work of the cable and gravity during uniform motion.",
+  "required": "Find height gain, cable work, gravitational work and net work.",
+  "objective": "Find height gain, cable work, gravitational work and net work.",
+  "concept": "Constant speed gives zero change in kinetic energy. Cable work supplies the gravitational potential-energy gain.",
+  "assumptions": "Straight frictionless rail, cable parallel to the rail, uniform gravity of 9.8 m/s². Consider only an interval of constant speed.",
+  "interpretation": "The cable and gravity do equal and opposite work. The normal force does zero work.",
+  "misconception": "Zero net work can accompany positive work by an individual force.",
+  "hints": [
+    "Convert rail length to height gain.",
+    "Balance parallel forces to find tension.",
+    "Check cable work against mgh."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Carriage mass",
+      "unit": "kg",
+      "min": 0.5,
+      "max": 8,
+      "step": 0.5,
+      "original": 2
+    },
+    {
+      "id": "distance",
+      "label": "Rail travel",
+      "unit": "m",
+      "min": 0,
+      "max": 12,
+      "step": 0.5,
+      "original": 6
+    },
+    {
+      "id": "angle",
+      "label": "Rail inclination",
+      "unit": "°",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "original": 30
+    }
+  ]
+}

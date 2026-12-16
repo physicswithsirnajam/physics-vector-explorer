@@ -1,0 +1,73 @@
+{
+  "id": "lab-phys11-u05-original-alt11",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Work and energy · P-11-B-32",
+  "kind": "assignment",
+  "title": "Infer average stopping force from travel",
+  "model": "work-catch",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt11",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-32"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-32": "Application"
+    },
+    "cognitiveDemand": "Infer signed average net force from the measured stopping displacement.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A 0.8 kg instrument shuttle enters a padded catch at 5 m/s and stops after 0.25 m. Find the average net force component along the direction of entry.",
+  "required": "Infer signed average net force from the measured stopping displacement.",
+  "objective": "Infer signed average net force from the measured stopping displacement.",
+  "concept": "Average force here is a distance average: its work equals the change in kinetic energy.",
+  "assumptions": "Horizontal straight travel, fixed mass and no rebound in the measured interval. Only if other forces do zero net work can this result be attributed to the catch alone.",
+  "interpretation": "A shorter stopping travel increases the required average force magnitude at the same entry speed.",
+  "misconception": "This energy measurement does not determine the peak force, contact time or actual force history.",
+  "hints": [
+    "Find the kinetic-energy change.",
+    "Divide signed work by positive travel.",
+    "State the force direction and attribution assumption."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Shuttle mass",
+      "unit": "kg",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.2,
+      "original": 0.8
+    },
+    {
+      "id": "speed",
+      "label": "Entry speed",
+      "unit": "m/s",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "original": 5
+    },
+    {
+      "id": "distance",
+      "label": "Stopping travel",
+      "unit": "m",
+      "min": 0.05,
+      "max": 2,
+      "step": 0.05,
+      "original": 0.25
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "lab-phys11-u05-original-alt07",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Textbook enrichment · conservation of mechanical energy",
+  "kind": "assignment",
+  "title": "Compare free and guided energy snapshots",
+  "model": "work-coast",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt07",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [],
+    "assessment": "Textbook enrichment",
+    "frameworkCognitiveLevels": {},
+    "cognitiveDemand": "Find kinetic, gravitational and total mechanical energy, speed at the sensor and turning height.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "Two 1.6 kg test capsules start from rest 4 m above a catch pad. One drops freely. The other slides without friction in a fixed curved guide. Compare their energies and speeds at a sensor 1.5 m above the pad. In Explore, launch each uphill at the same speed and find the turning height.",
+  "required": "Find kinetic, gravitational and total mechanical energy, speed at the sensor and turning height.",
+  "objective": "Find kinetic, gravitational and total mechanical energy, speed at the sensor and turning height.",
+  "concept": "With the pad as the zero of gravitational potential energy, K + mgh is constant. The capsule can reach only heights for which K is nonnegative.",
+  "assumptions": "Point capsules of fixed mass with uniform gravity of 9.8 m/s². Ignore drag, spin and propulsion. The stationary smooth guide has an uphill tangent at launch and extends through the turning height in an uphill trial. Its normal force does zero work. The calculation tests energetic reachability at a given height, not travel time or contact on an arbitrary track. The pad is the zero of Ug. End each trial at first arrival at the pad.",
+  "interpretation": "Both capsules have the same speed at the same height. Their velocity directions and travel times can differ. A returning capsule has the same speed magnitude as on its outward passage at that height.",
+  "misconception": "Equal speed magnitudes do not establish equal directions.",
+  "hints": [
+    "Calculate K and Ug at release.",
+    "Subtract sensor potential energy from total energy before taking a square root.",
+    "At the turn, speed is zero."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Capsule mass",
+      "unit": "kg",
+      "min": 0.2,
+      "max": 6,
+      "step": 0.2,
+      "original": 1.6
+    },
+    {
+      "id": "start",
+      "label": "Release height",
+      "unit": "m",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "original": 4
+    },
+    {
+      "id": "speed",
+      "label": "Initial uphill speed",
+      "unit": "m/s",
+      "min": 0,
+      "max": 14,
+      "step": 0.5,
+      "original": 0
+    },
+    {
+      "id": "height",
+      "label": "Sensor height",
+      "unit": "m",
+      "min": 0,
+      "max": 20,
+      "step": 0.5,
+      "original": 1.5
+    }
+  ]
+}

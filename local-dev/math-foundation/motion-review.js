@@ -323,7 +323,199 @@ const LabMotionReview = (() => {
     }
   };
 
+  function towSurvey(inputs) {
+    const {mass,distance,speed,startDrag,endDrag} = inputs;
+    if (!Object.values(inputs).every(Number.isFinite) || !(mass > 0 && distance > 0 && speed > 0 && startDrag >= 0 && endDrag >= 0)) {
+      throw new RangeError('Use positive mass, distance and speed, and nonnegative resistance readings.');
+    }
+    const loss = (startDrag + endDrag) * distance / 2;
+    const gain = mass * speed ** 2 / 2;
+    const supplied = loss + gain;
+    return {inputs, results:[['Work by water',-loss,'J'],['Kinetic-energy gain',gain,'J'],
+      ['Cable work',supplied,'J'],['Equivalent tension',supplied/distance,'N']],
+      substitution:`Resistance work = −½(${startDrag} + ${endDrag}) × ${distance} J. ΔK = ½ × ${mass} × ${speed}² J.`,
+      intermediate:`Cable work = ${format(gain)} J + ${format(loss)} J. Equivalent tension = cable work ÷ ${distance} m.`,
+      series:[[[[0,startDrag],[distance,endDrag]],'current-line']],
+      bounds:[0,distance,Math.max(1,startDrag,endDrag)*1.12],axes:['Distance (m)','Resistance magnitude (N)'],
+      legend:'Line: measured resistance magnitude along the tow.',
+      observation:'The area under the line is the energy transferred to the water. Resistance points opposite travel, so its work on the float is negative.'};
+  }
+
+  function kineticDerivation(inputs) {
+    const {mass,initial,acceleration,distance} = inputs;
+    if (![mass,initial,acceleration,distance].every(Number.isFinite) || mass <= 0 || initial < 0 || acceleration <= 0 || distance < 0) {
+      throw new RangeError('Use positive mass and acceleration with nonnegative entry speed and displacement.');
+    }
+    const force = mass*acceleration, work = force*distance;
+    const speed = Math.sqrt(initial**2+2*acceleration*distance);
+    const start = mass*initial**2/2, end = mass*speed**2/2;
+    return {inputs,results:[['Net work',work,'J'],['Initial kinetic energy',start,'J'],['Final kinetic energy',end,'J'],
+      ['Kinetic-energy change',end-start,'J'],['Final speed',speed,'m/s'],['Net force',force,'N']],
+      substitution:`W = Fd = mad = ½m(v² − u²). Here W = ${mass} × ${acceleration} × ${distance} J.`,
+      intermediate:`From rest, W = ½mv², giving K = ½mv² for K(0) = 0. Here v² = ${initial}² + 2 × ${acceleration} × ${distance} (m/s)².`,
+      series:distance ? [[[[0,start],[distance,end]],'current-line'],[[[0,0],[distance,work]],'reference-line']] : [],
+      markers:[[distance,end,'nominal'],[distance,work,'reference-marker']],
+      bounds:[0,distance || 1,Math.max(1,end)*1.12],axes:['Displacement (m)','Energy (J)'],
+      legend:'Solid: kinetic energy. Dashed: work added. At zero entry speed the curves coincide.',
+      observation:'Both slopes equal the net force. Their vertical separation equals the glider’s entry kinetic energy.'};
+  }
+
+  function lampBudget(inputs) {
+    const {inputPower,lightPower,time} = inputs;
+    if (![inputPower,lightPower,time].every(Number.isFinite) || inputPower <= 0 || time <= 0 || lightPower < 0 || lightPower > inputPower) {
+      throw new RangeError('Use positive input power and duration. Light power must be between zero and the electrical input.');
+    }
+    const energy = inputPower*time, light = lightPower*time;
+    return {inputs, results:[['Input energy',energy,'J'],['Light energy',light,'J'],
+      ['Other energy transfers',energy-light,'J'],['Useful-light efficiency',100*lightPower/inputPower,'%']],
+      substitution:`Input = ${inputPower} W × ${time} s. Light = ${lightPower} W × ${time} s.`,
+      intermediate:`Other transfers = ${format(energy)} J − ${format(light)} J. Efficiency = 100 × ${lightPower} W / ${inputPower} W.`,
+      series:[[[[0,0],[time,energy]],'current-line'],[[[0,0],[time,light]],'reference-line']],
+      bounds:[0,time,energy*1.12],axes:['Elapsed time (s)','Cumulative energy (J)'],
+      legend:'Solid: electrical input. Dashed: useful light. At 100% the lines coincide.',
+      observation:'Each slope gives a power. The vertical gap gives the energy transferred through other pathways up to that time.'};
+  }
+
+  function energySetup(item,state,canvas) {
+    const p = state.inputs;
+    canvas.replaceChildren();
+    canvas.dataset.setupModel = item.model;
+    canvas.setAttribute('viewBox','0 0 390 190');
+    function add(tag,attrs,content) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+      if (content !== undefined) node.textContent = content;
+      canvas.append(node);
+    }
+    const text = (x,y,label) => add('text',{x,y,fill:'currentColor','font-size':13,'text-anchor':'middle'},label);
+    const line = d => add('path',{d,fill:'none',stroke:'#245984','stroke-width':2});
+    add('title',{id:'physical-setup-title'},item.title);
+    let description;
+    if (item.model === 'work-tow-survey') {
+      description = `A ${p.mass} kg float travels right over ${p.distance} m. Cable tension acts right. Water resistance opposes travel and varies from ${p.startDrag} to ${p.endDrag} N. Final speed ${p.speed} m/s.`;
+      text(195,22,'Tow direction → · horizontal water surface');
+      line('M20 104 H370');
+      add('path',{d:'M145 77 H238 L223 101 H160 Z',fill:'#d5a94d',stroke:'#172b45'});
+      text(192,94,p.mass+' kg');
+      line('M238 77 H316 l-8 -5 m8 5 l-8 5');
+      text(284,58,'Cable pull');
+      text(195,132,`Resistance: ${p.startDrag} N at start → ${p.endDrag} N at end`);
+      text(195,155,`From rest to ${p.speed} m/s over ${p.distance} m`);
+    } else if (item.model === 'work-derive-kinetic') {
+      description = `A glider moves on a level track from entry speed ${p.initial} m/s to ${format(state.results[4][1])} m/s across ${p.distance} m. Net force points right.`;
+      text(195,22,'Glider on a level air track · positive to the right');
+      line('M24 105 H366');
+      add('path',{d:'M67 101 L74 73 H141 L149 101 Z',fill:'#d5a94d',stroke:'#172b45'});
+      text(108,94,p.mass+' kg');
+      line('M153 81 H222 l-8 -5 m8 5 l-8 5');
+      text(270,64,'Net force '+format(state.results[5][1])+' N');
+      text(195,134,`Entry ${p.initial} m/s · final ${format(state.results[4][1])} m/s`);
+      text(195,156,'Track displacement '+p.distance+' m');
+    } else {
+      description = `Electrical supply delivers ${p.inputPower} W to a steady lamp. The collector measures ${p.lightPower} W of light. Other pathways carry ${p.inputPower-p.lightPower} W.`;
+      text(195,22,'Signal lamp and optical collector');
+      line('M27 80 H125 l-8 -5 m8 5 l-8 5');
+      text(71,62,p.inputPower+' W in');
+      add('circle',{cx:157,cy:80,r:23,fill:'#efdc99',stroke:'#172b45'});
+      line('M144 67 l26 26 m0 -26 l-26 26');
+      if (p.lightPower > 0) line('M187 80 H295 l-8 -5 m8 5 l-8 5');
+      line('M308 58 Q335 80 308 102');
+      text(260,56,p.lightPower+' W light');
+      text(195,135,`Other transfers: ${p.inputPower-p.lightPower} W`);
+      text(195,157,`Operating interval: ${p.time} s`);
+    }
+    text(195,180,'Schematic · lengths are illustrative');
+    add('desc',{id:'physical-setup-desc'},description);
+    return description;
+  }
+
+  function energyAccount(title,formula,calculate) {
+    return {title,formula,setup:energySetup,
+      calculate(raw) {
+        const values = {};
+        for (const [key,value] of Object.entries(raw)) {
+          if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) throw new RangeError('Enter a number for each quantity.');
+          values[key] = Number(value);
+        }
+        return calculate(values);
+      },
+      render(item,state,original,byId,views) {
+        byId('givens').textContent = item.inputs.map(i => i.label+' = '+state.inputs[i.id]+' '+i.unit).join(' · ');
+        for (const key of ['substitution','intermediate','legend','observation']) byId(key).textContent = state[key];
+        byId('result').textContent = state.results.map(([name,n,u]) => name+' '+format(n)+' '+u).join(' · ');
+        byId('plot-value').textContent = state.axes[1];
+        views.table('Quantity','Calculation',state.results.map(([name,n,u],i) =>
+          [name,format(n)+' '+u,format(original.results[i][1])+' '+u]),'Original');
+        views.plot(state.series,state.markers || [],state.bounds,...state.axes,state.legend+' '+state.observation,72,n => String(Number(n.toPrecision(3))));
+      }};
+  }
+
   const workedModels = {
+    'work-derive-kinetic':energyAccount('Kinetic energy and net work along the track','unit5KineticDerivation',kineticDerivation),
+    'work-tow-survey':energyAccount('Resistance along the tow','unit5TowSurvey',towSurvey),
+    'work-lamp-budget':energyAccount('Input and useful energy over time','unit5LampBudget',lampBudget),
+    'work-guide-cycle': {
+      ...worked('Cumulative work along the round trip','unit5GuideCycle',inputs => {
+        const {mass,height,friction} = inputs;
+        if (![mass,height,friction].every(Number.isFinite) || mass <= 0 || height < 0 || friction < 0) {
+          throw new RangeError('Use positive mass and nonnegative travel and friction.');
+        }
+        const gravityLeg = mass * 9.8 * height;
+        const padLeg = -friction * height;
+        return {inputs, substitution:`Gravity up/down = ∓(${mass} × 9.8 × ${height}) J. Pad per leg = −${friction} × ${height} J.`,
+          intermediate:'Sum the signed work for each force across both legs.',
+          results:[['Pad round trip',2*padLeg,'J'],['Gravity round trip',0,'J'],
+            ['Gravity upward',-gravityLeg,'J'],['Gravity downward',gravityLeg,'J'],
+            ['Pad upward',padLeg,'J'],['Pad downward',padLeg,'J']]};
+      }),
+      render(item,current,original,byId,views) {
+        const {height:h} = current.inputs;
+        const [padEnd,gravityEnd,gravityTurn,,padTurn] = current.results.map(row => row[1]);
+        const turn = 'At turnaround ('+format(h)+' m): gravity '+format(gravityTurn)+' J, pad '+format(padTurn)+' J.';
+        const finish = 'At return ('+format(2*h)+' m): gravity '+format(gravityEnd)+' J, pad '+format(padEnd)+' J.';
+        const summary = h ? 'Start: both 0 J. '+turn+' '+finish : 'Zero travel: both forces do zero work at the origin.';
+        byId('givens').textContent = item.inputs.map(i=>i.label+' = '+current.inputs[i.id]+' '+i.unit).join(' · ');
+        byId('substitution').textContent = current.substitution;
+        byId('intermediate').textContent = current.intermediate;
+        byId('result').textContent = current.results.map(([name,v,u])=>name+' '+format(v)+' '+u).join(' · ');
+        byId('legend').textContent = 'Solid: gravity. Dashed: pad. Circle: turnaround or zero-travel origin.';
+        byId('plot-value').textContent = format(2*h)+' m total';
+        byId('observation').textContent = summary+' Path distance increases on both legs. Gravity adds energy on the return leg. Sliding friction removes energy whenever it acts.';
+        views.table('Quantity','Calculation',current.results.map(([name,n,u],i)=>
+          [name,format(n)+' '+u,format(original.results[i][1])+' '+u]),'Original');
+        const series = h ? [[[[0,0],[h,gravityTurn],[2*h,gravityEnd]],'current-line'],
+          [[[0,0],[h,padTurn],[2*h,padEnd]],'reference-line']] : [];
+        views.plot(series,[[h,gravityTurn,'nominal']],[0,2*h || 1,0,Math.min(-1,gravityTurn,padEnd)*1.1],
+          'Total path distance (m)','Cumulative work (J)',summary,67,n => String(Number(n.toPrecision(3))));
+      },
+      setup(item,current,canvas) {
+        const {height,friction,mass} = current.inputs;
+        canvas.replaceChildren();
+        canvas.dataset.setupModel = item.model;
+        canvas.setAttribute('viewBox','0 0 390 200');
+        function add(tag,attrs,value) {
+          const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+          for (const [name,v] of Object.entries(attrs)) node.setAttribute(name,v);
+          if (value !== undefined) node.textContent = value;
+          canvas.append(node);
+        }
+        const label = (x,y,value) => add('text',{x,y,'text-anchor':'middle','font-size':13,fill:'currentColor'},value);
+        const desc = height === 0 ? 'No travel. Both forces do zero work.' :
+          'Two views of the same carriage. Gravity points down throughout. '+(friction ? 'Sliding friction reverses when the carriage reverses.' : 'The pad exerts zero friction.');
+        add('title',{id:'physical-setup-title'},'Instrument carriage on a vertical guide');
+        add('desc',{id:'physical-setup-desc'},desc+' Mass '+mass+' kg, travel per leg '+height+' m, pad '+friction+' N.');
+        for (const [x,up] of [[102,true],[288,false]]) {
+          label(x,21,height ? (up ? 'Upward leg ↑' : 'Downward leg ↓') : 'At starting height');
+          add('path',{d:`M ${x-14} 33 v75 M ${x+14} 33 v75`,stroke:'#245984','stroke-width':3});
+          add('rect',{x:x-24,y:60,width:48,height:27,rx:3,fill:'#f2d59e',stroke:'#172b45'});
+          label(x,79,mass+' kg');
+          label(x,130,'Gravity ↓ '+format(mass*9.8)+' N');
+          label(x,153,height ? (friction ? 'Pad '+(up?'↓ ':'↑ ')+friction+' N' : 'Pad 0 N') : 'No sliding');
+        }
+        label(195,185,'Travel per leg '+height+' m · schematic');
+        return desc;
+      }
+    },
     'work-stop-track':stoppingWork,
     reviewRampWorkGraph:rampModel,
     'motion-recoil-frames': {...worked('Recoil and relative velocity','unit3RecoilFrames',inputs=>{

@@ -1,0 +1,91 @@
+{
+  "id": "lab-phys11-u05-original-alt04",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Work–energy in a resistive medium",
+  "kind": "assignment",
+  "title": "Tow a survey float through changing resistance",
+  "model": "work-tow-survey",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt04",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-32"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-32": "Application"
+    },
+    "cognitiveDemand": "Infer the work supplied by a drive from measured resistance and a target final speed.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A cable pulls an 8 kg survey float from rest 5 m against a water current. Measured resistance rises linearly with distance from 2 N to 6 N. How much work must the cable deliver for the float to finish at 3 m/s? What is the distance-averaged cable tension?",
+  "required": "Resistance work, kinetic-energy gain, cable work and equivalent constant tension.",
+  "objective": "Infer the work supplied by a drive from measured resistance and a target final speed.",
+  "concept": "The signed area under the resistive force component gives its work. The cable and resistance together change kinetic energy.",
+  "assumptions": "Treat the float as a particle. The cable is horizontal, has negligible mass and stays taut. Weight and buoyancy do zero work. The current can exert a force before the float starts moving. Use the measured resistance profile for this trip only.",
+  "interpretation": "The cable supplies both the kinetic-energy gain and the energy transferred to the water. The equivalent tension is a distance average.",
+  "misconception": "The difference between the endpoint force readings is not the average resistance.",
+  "hints": [
+    "Sketch the two resistance readings against distance.",
+    "Split the area under the resistance magnitude into a rectangle and a triangle, or use the trapezoid area.",
+    "Add the dissipated energy to the kinetic-energy gain, then divide the cable work by the travel."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Float mass",
+      "unit": "kg",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "original": 8
+    },
+    {
+      "id": "distance",
+      "label": "Tow distance",
+      "unit": "m",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "original": 5
+    },
+    {
+      "id": "speed",
+      "label": "Final speed",
+      "unit": "m/s",
+      "min": 0.5,
+      "max": 6,
+      "step": 0.5,
+      "original": 3
+    },
+    {
+      "id": "startDrag",
+      "label": "Initial resistance",
+      "unit": "N",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "original": 2
+    },
+    {
+      "id": "endDrag",
+      "label": "Final resistance",
+      "unit": "N",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "original": 6
+    }
+  ]
+}

@@ -115,12 +115,29 @@ function validateRecords(records, unit, review = false, sourceType = 'original_n
   });
 }
 
+// Only the authenticated reader may associate an exact-owner proof with an expansion.
+const successorProofs = new WeakMap();
+
 function readApprovedExpansion(bytes, revision, digest, baseDigest, contracts = units) {
   if (!revisionPattern.test(revision) || !digestPattern.test(baseDigest) ||
       !digestPattern.test(digest) || createHash('sha256').update(bytes).digest('hex') !== digest) {
     throw Error('Expansion revision or digest does not match.');
   }
   const file = JSON.parse(bytes);
+  if (file?.schema === 'psn-lab-expansion-unit5-81-v1') {
+    if (contracts !== units || !fields(file,['schema','revision','baseProjectionSha256','units','additions','ownerProof']) ||
+        file.revision !== revision || file.baseProjectionSha256 !== baseDigest || !Array.isArray(file.additions)) {
+      throw Error('Invalid Unit 5 successor envelope.');
+    }
+    require('../unit5-successor/profile.cjs').checkProjections(file.additions);
+    require('../unit5-successor/owner-proof.cjs').requireProductionOwnerProof(file.ownerProof,revision);
+    // The outer authenticated envelope includes the exact predecessor content. Reuse its full validator.
+    const prior = Buffer.from(JSON.stringify({schema:'psn-lab-expansion-v1',revision,
+      baseProjectionSha256:baseDigest,units:file.units}));
+    const expansion = readApprovedExpansion(prior,revision,createHash('sha256').update(prior).digest('hex'),baseDigest);
+    successorProofs.set(expansion,{revision,projections:file.additions,statement:file.ownerProof.statement});
+    return expansion;
+  }
   if (!fields(file, ['schema', 'revision', 'baseProjectionSha256', 'units']) ||
       file.schema !== 'psn-lab-expansion-v1' || file.revision !== revision ||
       file.baseProjectionSha256 !== baseDigest || !Array.isArray(file.units) || !file.units.length) {
@@ -289,6 +306,13 @@ function assembleOverlay(records, read, expansion = [], {privateReview = false, 
     (privateReview ? 'globalThis.PSNLabReviewUnits = ' + JSON.stringify(reviewUnits) + ';' : '') +
     (expansion.length ? 'globalThis.PSNLabUnits = ' +
       JSON.stringify([units[1], ...expansion.map(({unit}) => ({number:unit.number,label:unit.label,desk:unit.desk}))]) + ';' : ''));
+  const successor=successorProofs.get(expansion);
+  if (successor) {
+    if (privateReview || reviewBase) throw Error('Successor requires the exact public predecessor profile.');
+    const output=require('../unit5-successor/render.cjs').composeOffline(files,successor.revision,successor.projections);
+    require('node:assert/strict').deepEqual(successor.statement,output.decision,'Owner decision differs from the assembled release.');
+    return output.files;
+  }
   return files;
 }
 

@@ -16,19 +16,19 @@ const LabModelViews = (() => {
     }
     function plot(series, markers, bounds, xUnit, yUnit, summary, left = 57, tickLabel = value => display(value,'1'), area = null) {
       const graph = byId('graph');
-      const [xmin, xmax, ymax] = bounds;
+      const [xmin, xmax, ymax, ymin = 0] = bounds;
       const X = x => left + (x - xmin) * (417 - left) / (xmax - xmin);
-      const Y = y => 175 - y * 150 / ymax;
+      const Y = y => 175 - (y - ymin) * 150 / (ymax - ymin);
       graph.replaceChildren(svg('title',{id:'chart-name'},byId('plot-title').textContent),
         svg('desc',{id:'chart-summary'}, summary));
       for (let i = 0; i <= 4; i++) {
-        const x = xmin + (xmax - xmin) * i / 4, y = ymax * i / 4;
+        const x = xmin + (xmax - xmin) * i / 4, y = ymin + (ymax - ymin) * i / 4;
         graph.append(svg('line',{x1:X(x),x2:X(x),y1:25,y2:175,stroke:'#476569'}),
           svg('line',{x1:left,x2:417,y1:Y(y),y2:Y(y),stroke:'#476569'}),
           svg('text',{x:X(x),y:197,'text-anchor':'middle'},tickLabel(x)),
           svg('text',{x:left-7,y:Y(y)+4,'text-anchor':'end'},tickLabel(y)));
       }
-      graph.append(svg('text',{x:left,y:15},yUnit),svg('text',{x:420,y:216,'text-anchor':'end'},xUnit));
+      graph.append(svg('text',{x:left,y:21},yUnit),svg('text',{x:420,y:213,'text-anchor':'end'},xUnit));
       if (area && area.end > area.start && area.height > 0) {
         graph.append(svg('rect',{x:X(area.start),y:Y(area.height),width:X(area.end)-X(area.start),
           height:Y(0)-Y(area.height),fill:'currentColor',opacity:.2,class:'work-area'}));

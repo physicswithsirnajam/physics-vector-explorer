@@ -6,7 +6,11 @@ const path = require('node:path');
 const {chromium, expect} = require('playwright/test');
 
 const root = fs.realpathSync(process.argv[2]);
-const candidate = process.argv.includes('--candidate');
+const coreMethods=process.argv.includes('--review-79');
+const methods = coreMethods || process.argv.includes('--review-81');
+const review = methods || process.argv.includes('--review-74');
+const candidate = review || process.argv.includes('--candidate');
+const unit5Review = (coreMethods ? ['03','04','06','07','08','09','10','11'] : methods ? ['03','04','06','05','07','08','09','10','11','12'] : ['03','04','06']).map(n=>'lab-phys11-u05-original-alt'+n);
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server = createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -29,8 +33,18 @@ async function main() {
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(lab);
-    const records=await page.evaluate(()=>PSNApprovedActivities.map(({id,title,unit})=>({id,title,unit})));
-    assert.equal(records.length,candidate?71:59);
+    const records=await page.evaluate(()=>LabCatalogue.records.map(({id,title,unit})=>({id,title,unit})));
+    assert.equal(records.length,coreMethods?79:methods?81:review?74:candidate?71:59);
+    if (review) {
+      const scope = await page.evaluate(()=>({
+        approvedLength:PSNApprovedActivities.length,
+        preview: LabCatalogue.records.slice(71).map(r=>[r.id,r.source.status,r.source.teacherReviewRequired,r.publication]),
+        retained: JSON.stringify(LabCatalogue.records.slice(0,71))===JSON.stringify(PSNApprovedActivities)
+      }));
+      assert.equal(scope.approvedLength,71);
+      assert.equal(scope.retained,true);
+      assert.deepEqual(scope.preview,unit5Review.map(id=>[id,'candidate',true,'Acceptance preview only; not published']));
+    }
     if (candidate) {
       check='candidate discovery';
       const pins=require('../local-dev/math-foundation/interface/original-expansion-pins.json');
@@ -41,6 +55,18 @@ async function main() {
           const direct=page.locator('nav[aria-label="Unit '+unit+' Laboratory activities"] a[href$="#lab-'+id+'"]');
           await expect(direct).toBeVisible();
           assert.equal(await direct.evaluate(link=>link.href),lab+'?unit='+unit+'#lab-'+id);
+        }
+      }
+      if (review) {
+        await page.goto(base+'portal/unit-05.html');
+        const reviewNav=page.getByRole('navigation',{name:'Unit 5 Laboratory review candidates'});
+        assert.equal(await reviewNav.getByRole('link').count(),unit5Review.length);
+        for (const id of unit5Review) {
+          const link=reviewNav.getByRole('link',{name:id});
+          await expect(link).toHaveAttribute('href','../numerical-laboratory/interface/?unit=5#'+id);
+        }
+        for (const file of ['unit-05-mcq-key.html','unit-05-descriptive-teacher.html']) {
+          assert.equal((await page.request.get(base+'portal/'+file)).status(),404,file);
         }
       }
       for(const file of ['portal/exam-quick-access.html','portal/simulations.html','portal/index.html']) {
@@ -64,6 +90,10 @@ async function main() {
       check='Model Setup and formula';
       await expect(page.locator('#diagram')).toBeVisible();
       await expect(page.locator('#symbol math')).toHaveCount(1);
+      if (review && unit5Review.includes(id)) {
+        await expect(page.locator('#graph')).toBeVisible();
+        assert.ok(await page.locator('#chart-summary').textContent(),id);
+      }
       check='Explore, invalid input and reset';
       await page.getByRole('button',{name:'Explore',exact:true}).click();
       const explorationBaseline=await result.innerText();
@@ -82,7 +112,7 @@ async function main() {
       await page.setViewportSize({width:390,height:850});
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS '+records.length+' exact activity routes, setup, math, Explore, invalid control, reset and presentation.');
+    console.log('PASS '+records.length+(review?' review-only':' exact')+' activity routes, setup, math, Explore, invalid control, reset and presentation.');
   } finally {
     await browser.close();
   }

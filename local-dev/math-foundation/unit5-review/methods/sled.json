@@ -1,0 +1,82 @@
+{
+  "id": "lab-phys11-u05-original-alt08",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Work and energy · P-11-B-30",
+  "kind": "assignment",
+  "title": "Separate the work of a pull and a rubbing pad",
+  "model": "work-sled",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt08",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-30"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-30": "Application"
+    },
+    "cognitiveDemand": "Deduce cable work, pad work and net work from the signed areas.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A measurement sled travels 3 m to the right. A 14 N cable pulls at 60° above the forward horizontal. A pad exerts 4 N opposite the motion. Read each signed area on the component–distance graph.",
+  "required": "Deduce cable work, pad work and net work from the signed areas.",
+  "objective": "Deduce cable work, pad work and net work from the signed areas.",
+  "concept": "Only the horizontal component of each force does work on this horizontal displacement.",
+  "assumptions": "The sled stays on a horizontal guide and moves right throughout the measured interval. A guide reaction balances any vertical force. Pad force is measured and constant. The angle is measured from forward.",
+  "interpretation": "A backward component gives negative cable work. Friction and the cable can both remove energy.",
+  "misconception": "A positive force magnitude does not guarantee positive work.",
+  "hints": [
+    "Resolve the cable along forward travel.",
+    "Give the pad a negative signed component.",
+    "Multiply each component by the interval and add the signed areas."
+  ],
+  "inputs": [
+    {
+      "id": "pull",
+      "label": "Cable tension",
+      "unit": "N",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "original": 14
+    },
+    {
+      "id": "angle",
+      "label": "Angle from forward",
+      "unit": "°",
+      "min": 0,
+      "max": 180,
+      "step": 5,
+      "original": 60
+    },
+    {
+      "id": "pad",
+      "label": "Pad resistance",
+      "unit": "N",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "original": 4
+    },
+    {
+      "id": "distance",
+      "label": "Forward travel",
+      "unit": "m",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "original": 3
+    }
+  ]
+}

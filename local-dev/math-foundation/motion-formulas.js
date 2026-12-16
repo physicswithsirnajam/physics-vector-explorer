@@ -20,3 +20,32 @@ formulaCatalog.unit5StoppingWork = {
     ['mfrac',{},[['mn',{},['1']],['mn',{},['2']]]],['mi',{},['m']],['msup',{},[['mi',{},['v']],['mn',{},['2']]]]]],
   slots:{}
 };
+
+formulaCatalog.unit5GuideCycle = {
+  revision:1, title:'Sliding friction over a round trip',
+  fallback:'Round-trip work by sliding friction equals minus two times its magnitude times the travel per leg.',
+  tree:['mrow',{},[['msub',{},[['mi',{},['W']],['mtext',{},['pad, cycle']]]],
+    ['mo',{},['=']],['mo',{},['−']],['mn',{},['2']],['mi',{},['f']],['mi',{},['h']]]],
+  slots:{}
+};
+
+formulaCatalog.unit5TowSurvey = {
+  revision:1, title:'Cable work in a resistive medium',
+  fallback:'Cable work equals the kinetic-energy gain plus mean resistance magnitude times distance.',
+  tree:['mrow',{},[['msub',{},[['mi',{},['W']],['mtext',{},['cable']]]],['mo',{},['=']],
+    ['mi',{},['ΔK']],['mo',{},['+']],['mover',{},[['mi',{},['R']],['mo',{},['¯']]]],['mi',{},['d']]]],slots:{}
+};
+formulaCatalog.unit5LampBudget = {
+  revision:1, title:'Energy transfer at constant power',
+  fallback:'Energy equals power times elapsed time. Efficiency equals useful output energy divided by input energy.',
+  tree:['mrow',{},[['mi',{},['E']],['mo',{},['=']],['mi',{},['P']],['mi',{},['t']],['mo',{},[',']],
+    ['mi',{},['η']],['mo',{},['=']],['mfrac',{},[['msub',{},[['mi',{},['E']],['mtext',{},['light']]]],
+    ['msub',{},[['mi',{},['E']],['mtext',{},['in']]]]]]]],slots:{}
+};
+formulaCatalog.unit5KineticDerivation = {
+  revision:1, title:'Kinetic energy from constant acceleration',
+  fallback:'Net work equals mass times acceleration times displacement, or one half mass times the difference of squared speeds.',
+  tree:['mrow',{},[['mi',{},['W']],['mo',{},['=']],['mi',{},['m']],['mi',{},['a']],['mi',{},['d']],
+    ['mo',{},['=']],['mfrac',{},[['mi',{},['m']],['mn',{},['2']]]],['mo',{},['(']],
+    ['msup',{},[['mi',{},['v']],['mn',{},['2']]]],['mo',{},['−']],['msup',{},[['mi',{},['u']],['mn',{},['2']]]],['mo',{},[')']]]],slots:{}
+};
