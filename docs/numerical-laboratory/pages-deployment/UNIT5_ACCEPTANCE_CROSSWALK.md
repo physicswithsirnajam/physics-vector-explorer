@@ -2,6 +2,8 @@
 
 Review scope: [PR #576](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/576). This is a method crosswalk, not a public textbook solution set. The verified chapter has **2 worked examples, 2 assignments and 7 end-of-unit numericals**. Exact student-facing textbook releases: **0 of 11**. Every exact record remains privately held pending its own academic and publication-rights evidence. The previous independent audit matched **28/28** outputs. The previously missing NP01 graph was implemented and verified privately; the old adapter status is historical, not an open request to rebuild or release it.
 
+**Current selection:** On 16 December 2026 the owner selected both ALT05 and ALT12 as ungraded supplementary activities in addition to the eight originally recommended candidates, so preparation targets **81**. This does not authorize release. The historical 79/81 comparison below remains evidence of the alternatives reviewed. See the [protected deployment guide](UNIT5_PROTECTED_DEPLOYMENT_GUIDE.md) for the current approval blocker.
+
 ## All 11 printed positions
 
 Equivalent means an independently authored activity that practices the main method, not the exact textbook problem. Partial means a specific learning demand remains unserved. “Core” below means proposed in the main ungraded review selection, **not** necessarily directly assessed by FBISE.

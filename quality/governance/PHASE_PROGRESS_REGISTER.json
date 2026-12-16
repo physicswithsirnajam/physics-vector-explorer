@@ -376,7 +376,25 @@
       },
       "nextMilestone": {
         "label": "Unit 5 — complete eligible Numerical Laboratory scope",
-        "evidence": "The final Unit 5 crosswalk covers 11 privately held positions. ALT07 closes the two original ideal-conservation method gaps. Recommended review selection: 79 (71 retained and 8 new originals); separate supplementary option: 81 with ALT05 and ALT12. Including optional practice, 9 equivalent methods and 2 partial. ALT03, ALT04 and ALT06 have progression approval only. Exact owner decision, protected release acceptance and publication are pending; 71 remain live.",
+        "evidence": "Owner selected the exact eight original core candidates plus ALT05 and ALT12 separately as ungraded supplementary practice, for an 81-record candidate. The 71 retained, 79 core-only and 81 extended reviews passed at dea111c37a59. Selection is not exact-version approval, merge, signing or publication. All 11 exact textbook records remain privately held; 9 method equivalents and 2 partial matches are documented. Live remains 71.",
+        "selectionReview": {
+          "reviewRevision": "dea111c37a59f791510d6a0d9448c3e7598d9469",
+          "readOnlyWorkflowRun": 49687127315,
+          "retainedActivities": 71,
+          "coreOnlyRehearsalActivities": 79,
+          "ownerSelectedActivities": 81,
+          "supplementaryIds": [
+            "ALT05",
+            "ALT12"
+          ],
+          "status": "owner_selected_exact_version_approval_pending",
+          "signedPublicationArtifact": false,
+          "unresolvedHolds": [
+            "EX02 elapsed-time coast",
+            "NP07 refrigerator cooling-rate and COP",
+            "11 exact textbook records held privately"
+          ]
+        },
         "stageStatus": [
           "complete",
           "complete",
@@ -529,7 +547,7 @@
             "scope": "Active Unit 5 only: reconcile existing private Model Setups and two deployed originals; implement needed independent original alternatives and reusable model improvements, preserve shared contracts and held exact content.",
             "dependencies": [],
             "status": "complete",
-            "evidence": "Three core original candidates: ALT03 closed-path work (P-11-B-31), ALT04 tow through a resistive medium (P-11-B-32) and ALT06 kinetic-energy derivation (P-11-B-29). Supplementary ALT05 is outside the core selection. Existing deployed ALT01 and ALT02 are preserved."
+            "evidence": "Eight core originals (ALT03/04/06/07/08/09/10/11) and two separately selected supplementary activities (ALT05/12) are ready for the exact successor review. Existing deployed ALT01/02 and all 71 retained records are unchanged."
           },
           {
             "id": "LAB-PILOT-QC",
@@ -540,7 +558,7 @@
               "LAB-PILOT-ENGINEERING"
             ],
             "status": "complete",
-            "evidence": "Independent academic review identified no physics or SLO blocker for the three core candidates. The coordinator pin-validated both deployed originals and tested the six-record review desk at 320, 390, 1280 and 1440 px, including numerical and graph checks, keyboard controls, invalid inputs, reset and print."
+            "evidence": "Independent scientific review of the expanded scope found no blocking error. The dea111c37a59 read-only run passed the retained 71, core-only 79 and extended 81 views. 11 exact textbook records remain held. EX02 elapsed-time coast and NP07 refrigeration remain partial; no unsupported assessed mapping."
           },
           {
             "id": "LAB-PILOT-INTEGRATE",
@@ -550,7 +568,7 @@
               "LAB-PILOT-QC"
             ],
             "status": "in_progress",
-            "evidence": "Consolidated development and governance review in draft PR #576. Exact-head CI and owner code review pending. A merge decision covers code only. Selection and protected release require separate decisions."
+            "evidence": "Draft PR #576 records the tested 79 and 81 review scopes. Owner selection is 81. The protected successor contract and exact owner approval are separate from code review; keep the PR unmerged until both the relevant decision and required checks are verified."
           },
           {
             "id": "LAB-PILOT-RELEASE",
@@ -560,7 +578,7 @@
               "LAB-PILOT-INTEGRATE"
             ],
             "status": "queued",
-            "evidence": "Deployed baseline: 71 activities. Selection and authorization of all three core originals would yield five Unit 5 originals and 74 cumulative activities. Release preparation, publication and live verification remain pending."
+            "evidence": "Deployed baseline: 71. Owner-selected release candidate: 81, including 8 new core originals and 2 separate ungraded supplements. Exact-version approval, signing, independent recovery, protected publication and live verification are pending."
           }
         ],
         "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles.",

@@ -26,3 +26,18 @@ Owner instruction, 15 December 2026: the coordinating AI acts as Head of Project
 - The coordinator alone owns shared loaders, schemas, architecture, integration, governance and release selections. Batch related changes into a reviewable PR. Complete applicable QC and CI before a single consolidated owner review packet: exact PR/head, counts and coverage, checks and evidence, unresolved holds, decisions, merge instruction and next authorized actions. If the owner needs to intervene, consolidate the request and explain why. Do not merge main or publish without required authorization.
 - Prefer the existing approved cloud environments, GitHub Actions and authorized private storage to reduce local machine dependence. Ordinary chat cannot launch an external Codex task unless an actual tool is available. A hosted supervisor, when available and explicitly configured, can delegate tasks and report their results; preserve account limits and permissions. No new paid service, key transfer, cloud signing activation, private-repository Actions enablement or production change without separate approval. The offline signing and independent recovery controls remain until the alternative is verified and authorized.
 - Owner refinement, 15 December 2026: complete one Numerical Laboratory unit at a time, starting with remaining Unit 5, followed sequentially by Units 6–10. Parallel specialists may work within the active unit. Close each unit's eligible live scope and live verification before advancing, with exact academic and rights holds separately recorded. Preserve and reconcile outstanding Units 1–4 source-position gaps before claiming ten-unit completeness. After this temporary execution exception, resume syllabus-wide Grade XI Phase A (Unit 7 next), then Grade IX nine-unit expansion and later portal engagement/UX enhancements. Preserve all 71 deployed records, the separate textbook rights and academic holds, and MCQ Phase A Unit 7 priority under the documented temporary Laboratory-first exception. The exact source-position completeness target includes all examples, assignments and end-of-unit numericals; independently authored practice is not exact textbook publication.
+
+
+## Permanent execution and usage-efficiency policy
+
+Owner standing instructions recorded 16 December 2026. Apply to all units, grades and project workstreams. These instructions do not change academic, rights, security, merge or production approvals.
+
+1. Handle routine coordination, supervision, academic review and communication directly wherever capabilities permit.
+2. Prefer ordinary ChatGPT or Instant for suitable routine work when available. Use deterministic programs and scripts for repetitive calculations and validation.
+3. Prefer existing authorized GitHub Actions for automated testing, regression and reproducible checks.
+4. Delegate to Codex or higher-resource execution only when genuinely required. Use no more than two concurrent specialists initially.
+5. Reuse verified sources, unchanged results and existing checkpoints. Avoid duplicate execution and excessive context transfer.
+6. When usage is limited, prioritize essential work, preserve checkpoints and defer nonessential high-resource execution rather than compromising QC.
+7. Do not purchase additional credits or incur additional costs.
+8. At meaningful milestones, briefly report the execution methods actually used and any known usage constraints. Do not estimate unavailable consumption or claim unverified delegation.
+9. Apply this policy across future units, grades and project workstreams, not only Unit 5.

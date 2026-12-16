@@ -47,3 +47,4 @@ if(require.main===module) {
     server.listen(0,'127.0.0.1',()=>console.log('Offline proposed successor: http://127.0.0.1:'+server.address().port+'/portal/unit-05.html'));
   }
 }
+module.exports={filesFrom};

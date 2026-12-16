@@ -367,3 +367,12 @@ The old cumulative job was scoped to the historical branch and 59-record artifac
 The previous 71/74 evidence is retained. The owner permitted ALT03, ALT04 and ALT06 to progress, without authorizing merge or publication. The [final crosswalk and instructions](../../docs/numerical-laboratory/pages-deployment/UNIT5_ACCEPTANCE_CROSSWALK.md) record 11 held textbook positions and the resulting method coverage. ALT07 teaches free and smooth guided conservation, closing AS02/NP05 at method level. The recommended 79 includes the exact eight originals in the [selection manifest](../../docs/numerical-laboratory/pages-deployment/UNIT5_FINAL_REVIEW_SELECTION.json), and the optional 81 includes ALT05 and ALT12 as separate supplementary-only practice.
 
 The owner-review report binds canonical record digests, normalized-held digests and browser-model bytes; the new cumulative check runs the retained 71, core review 79 and optional review 81. None is a signed new publication. Exact selection/owner approval, successor protected profile, signed artifact, independent recovery and live verification remain distinct gates. Keep #576 unmerged pending that review and do not begin Unit 6.
+
+
+### 16 December 2026 — Owner selects the full 81 scope
+
+The owner selected ALT03/04/06/07/08/09/10/11 plus separately classified ungraded supplements ALT05/12. This is selection for preparation, not exact-version academic approval, merge permission, signing or publication. [The retained 71, core-only 79 and full 81 rehearsal](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/49687127315/job/153051232233) passed on dea111c37a59. No SLO was invented for textbook-enrichment or supplementary activities. All eleven exact textbook records remain held; EX02 and NP07 have partial method matches. The live count remains 71, and Unit 6 has not started.
+
+The permanent owner usage-efficiency policy is recorded in [AGENTS.md](../../AGENTS.md#permanent-execution-and-usage-efficiency-policy). It applies to every future unit, grade and workstream without changing approval boundaries.
+
+The successor's owner-decision verifier stays fail-closed: the pre-existing transport signer may be a delegate and no independently authenticated owner approval identity has been authorized for the separate exact decision. The [protected deployment guide](../../docs/numerical-laboratory/pages-deployment/UNIT5_PROTECTED_DEPLOYMENT_GUIDE.md) records the blocker, separate future owner decision and unchanged signing/recovery/publication procedure.

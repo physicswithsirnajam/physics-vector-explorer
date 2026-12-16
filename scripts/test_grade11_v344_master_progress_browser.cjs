@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
  await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',err=>err?reject(err):resolve()));
  let browser;
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
   const base='http://127.0.0.1:'+server.address().port+'/';
   for(const width of [1280,390,320]){
    const page=await browser.newPage({viewport:{width,height:850}});
@@ -68,6 +68,22 @@ const server=http.createServer((req,res)=>{
     const csv=await page.request.get(base+'quality/master-progress/guidebook-crosswalk-v344.csv');
     assert.equal(csv.status(),200);
     assert.equal((await csv.text()).trimEnd().split('\n').length,319);
+    const selection=JSON.parse(fs.readFileSync(path.join(root,'quality/governance/PHASE_PROGRESS_REGISTER.json'),'utf8'))
+      .numericalLaboratory.productionWorkflow.nextMilestone.selectionReview;
+    if(selection?.status==='owner_selected_exact_version_approval_pending'){
+      await page.locator('#labTab').click();
+      await page.locator('#labSelection').waitFor({state:'visible'});
+      const shown=await page.locator('#labSelectionStatus').innerText();
+      assert.ok(shown.includes(selection.retainedActivities+' retained;'));
+      assert.ok(shown.includes(selection.coreOnlyRehearsalActivities+' core-only rehearsal;'));
+      assert.ok(shown.includes(selection.ownerSelectedActivities+' owner-selected'));
+      assert.ok(shown.includes('Ungraded supplements: '+(selection.supplementaryIds.join(', ')||'none')));
+      assert.match(shown,/Exact-version approval and protected publication are pending/);
+      assert.match(shown,/not the live count/);
+      assert.equal(await page.locator('#labSelectionEvidence').getAttribute('href'),
+        'https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/'+selection.readOnlyWorkflowRun);
+      await page.locator('#generalTab').click();
+    }
     assert.deepEqual(errors,[]);
     assert.deepEqual(unauthorized,[],'No third-party/account data requests are allowed');
     const horizontal=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);

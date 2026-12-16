@@ -1,5 +1,5 @@
 'use strict';
-// Pure offline composition. No deployment command imports this renderer.
+// Pure deterministic composition; authorized release callers enforce the owner-proof and signing gates.
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
