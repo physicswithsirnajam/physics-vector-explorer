@@ -30,6 +30,45 @@ The proposed expansion schema is `psn-lab-expansion-unit5-81-v1`. Its exact fiel
 
 The separate exact decision verifier accepts an Ed25519 detached signature over the ASCII prefix `PSN:exact-owner-decision:v1`, LF, the lowercase canonical SHA-256 of the complete expected statement, and LF. Canonicalization uses the existing recursive object-key ordering and preserves array order. The signature is standard base64. Approval intent, exact scope and both revisions are inside the statement. The verification identity must come from a separately authenticated owner binding. A key, identity, approval boolean or decision digest supplied by the packet cannot establish the owner.
 
-**Production activation remains closed.** The existing private transport standard permits the owner or a named delegate to hold the release-signing key. Its signature proves authorized transport and release provenance. It does not establish an independent personal exact-version decision. The current transport policy supplies no exclusive owner identity for this second proof; the production reader therefore rejects every successor packet. The disposable test key exercises only the verifier primitive on a fictional statement. No key or owner decision is installed here.
+**Without an enrolled owner public key, production remains closed.** Only the fixed, reviewed source file `owner-approval-trusted.pem` can anchor the owner signature. The verifier rejects the protected transport key for this role, even if its PEM line endings change. The transport key may belong to a named delegate; it continues to sign the existing manifest and never substitutes for exact owner approval. A public production source key is not itself a release decision. No private key belongs in this checkout. The test key is disposable and exercises a fictional decision.
 
-For activation, first establish which existing owner-authenticated evidence mechanism is authorized for this independent role. Verify its identity binding outside the packet and obtain exact approval of the final frozen request. Recheck the authentic content commit, three private input hashes, manifest signature, independent inventory, encrypted restore and both protected environment reviews through the existing release procedure. Retain the historical signed 71 inputs, source, independent ciphertext, inventory and TAR pins. Recover 71 through its original versioned reader and independently restored five files. Recover a future approved 81 only from its own matching source, owner decision, signed inputs and recovery evidence. No recovery mode substitutes for owner proof.
+### Prepare the real frozen release (authorized private operator only)
+
+Follow the [owner and publication handoff](../../../docs/numerical-laboratory/pages-deployment/UNIT5_PROTECTED_DEPLOYMENT_GUIDE.md). The 81 packet is not authorized by a rehearsal. After the reviewed owner public binding is merged, use a clean checkout at the actual frozen protected main. Below, `private` is a fresh authorized working directory outside Git, `restored71` is the authenticated five-file backup from the retained release, and the `prior_*` values come from the verified release/restore record, not from a new build. Run on the private Linux coordinator; Windows is needed only for the owner-local steps.
+
+```sh
+set -eu
+d=docs/numerical-laboratory/pages-deployment
+l=local-dev/math-foundation/unit5-successor
+source=$(git rev-parse HEAD)
+hash() { sha256sum "$1" | cut -d ' ' -f1; }
+python3 -B "$d/rebind_unit5_retained.py" "$restored71" "$prior_source" "$prior_content_commit" "$prior_inventory_sha256" "$private/retained-inputs"
+stage() {
+  inputs=$1
+  PAGES_UNIT5_FEEDBACK_SHA256=$(hash "$inputs/unit5.json") \
+  PAGES_UNIT1_PROJECTION_SHA256=$(hash "$inputs/unit1.json") \
+  PAGES_LAB_EXPANSION_SHA256=$(hash "$inputs/expansion.json") \
+    python3 -B "$d/stage.py" "$PWD" "$source" "$2" \
+      --unit5-feedback "$inputs/unit5.json" --unit1-projection "$inputs/unit1.json" --lab-expansion "$inputs/expansion.json"
+}
+stage "$private/retained-inputs" "$private/stage-71"
+node "$l/rehearse.cjs" "$private/stage-71/site" --request > "$private/decision.json"
+node "$l/rehearse.cjs" "$private/stage-71/site" --preimage > "$private/unit5-owner-decision.bin"
+```
+
+Send the owner the reviewed decision summary, exact request/preimage, and verified fingerprints. Once the owner returns the detached signature for that exact input:
+
+```sh
+mkdir -m 700 "$private/successor-inputs"
+cp "$private/retained-inputs/unit1.json" "$private/retained-inputs/unit5.json" "$private/successor-inputs/"
+node "$l/prepare.cjs" "$private/stage-71/site" "$private/retained-inputs/unit1.json" \
+  "$private/retained-inputs/expansion.json" "$private/unit5-owner-decision.sig" "$private/successor-inputs/expansion.json"
+stage "$private/successor-inputs" "$private/stage-81"
+stage "$private/successor-inputs" "$private/stage-81-repeat"
+cmp "$private/stage-81/inventory.json" "$private/stage-81-repeat/inventory.json"
+cmp "$private/stage-81/artifact.tar" "$private/stage-81-repeat/artifact.tar"
+python3 -B "$d/cumulative_release.py" prepare-manifest "$source" "$private/stage-81/inventory.json" \
+  "$private/successor-inputs" "$private/successor-inputs/release.json"
+```
+
+Then use the **existing separate offline transport signature**, independent recovery, protected dispatch and live verification. Retain the historical signed 71 inputs, source, independent ciphertext, inventory and TAR pins. Recover 71 through its original versioned reader and independently restored five files; recover the 81 only from its own matching source, owner decision, signed inputs and recovery evidence.

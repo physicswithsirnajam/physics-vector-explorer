@@ -1,18 +1,50 @@
-# Unit 5 protected handoff: owner-selected 81
+# Unit 5 protected handoff: 81 activities
 
-Scope: preserve the 71 published activities byte-for-byte at record level; add ALT03, ALT04, ALT06, ALT07, ALT08, ALT09, ALT10, ALT11 and the separately classified ungraded supplements ALT05 and ALT12. ALT07/09 are textbook enrichment; ALT05/12 are supplementary. None of those four acquires an assessed SLO. Keep all 11 exact textbook records private and preserve the distinct EX02 and NP07 partial matches in the [coverage crosswalk](UNIT5_ACCEPTANCE_CROSSWALK.md).
+Scope: retain the 71 released activities in order and unchanged at record level. Add ALT03, ALT04, ALT06, ALT07, ALT08, ALT09, ALT10 and ALT11, plus ALT05 and ALT12 in a separate ungraded supplementary group. ALT07/09 are textbook enrichment. These four have no direct assessed SLO. All 11 exact textbook positions remain private under separate academic and publication-rights gates. EX02 and NP07 remain partial method matches in the [coverage crosswalk](UNIT5_ACCEPTANCE_CROSSWALK.md).
 
-## What is still blocked
+## 1. One-time owner-only key setup on Windows (before merge)
 
-No independently authenticated exact owner approver identity is configured in the successor. The existing transport signature permits a delegate and is not independent proof of the owner's academic decision; therefore the production reader rejects the 81 until the approver identity is separately authorized and verified. The proposal tests order, record/rendered fingerprints and negative proof paths, but neither its disposable fixture key nor a chat/PR selection phrase activates production. Do not mark this draft merge-ready, sign, set release variables or dispatch. A verified approval mechanism using the existing GitHub owner account may be evaluated as a separate trust decision without altering or replacing the established signing or deployment approvals.
+Use the existing PowerShell 7.4 and OpenSSL tooling. Work in a locally controlled folder outside Git and cloud sync. Do not use the existing offline transport-signing key: it can be held by a delegate. Do not add another GitHub login, GitHub SSH credential, Actions secret or review environment.
 
-## Review, merge and release are three separate actions
+From the reviewed repository checkout in PowerShell, set `$ownerDir` to a local folder. The existing helper prompts directly for the key passphrase. Use a new passphrase and keep it local. Do not type a passphrase on a command line or send it anywhere.
 
-1. **Exact owner review, before merge.** Use the exact revision, successor fingerprint, ten normalized record fingerprints and ordered baseline/selection pinned in the PR #576 handoff and linked exact-head test results. The selection of 81 was not an exact-version decision. Confirm exact public **ungraded Learn and Explore** use only. No signatures, rights changes, release or approval of textbook-derived content is implied. If scope, payload, intended use or approval metadata changes, stop and reverify instead of carrying over the approval.
-2. **Merge only the validated code.** Leave #576 unmerged until the exact reviewed head and required checks are confirmed and the owner expressly authorizes readiness. At that point open [#576](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/576), verify the identified exact head and green required checks, then choose **Merge pull request → Confirm merge**. Do not bypass checks. Capture the actual protected **main merge SHA**; use it for all later release stages, not the pre-merge PR head. Keep the current 71 recovery point.
-3. **Freeze, prepare and restore privately.** From the frozen main commit and separately approved exact inputs, regenerate the source-bound Unit 1, Unit 5 feedback, cumulative expansion and release manifest. Preserve the 71-record canonical baseline and exact 81 selected scope. Build the staged inventory and TAR twice, check their SHA-256 digests and exclusion paths, and verify independent encrypted backup and restore byte-for-byte with the existing authorized private process. The [cloud-first release procedure](CLOUD_FIRST_RELEASE.md) specifies independent custody. No private record, token, plaintext, signing key or passphrase belongs in the public PR, public CI or Chat.
-4. **Sign and pin through the established process.** Once authorized and privately verified, use only the existing offline Ed25519 identity and independent recovery controls. Store only the exact authorized release transport inputs in the already authorized private repository. Capture its exact commit and independently verify the signed manifest, archive, approval binding, recovery and inventory. Do not create a new key or enable private Actions. Set `PAGES_CUMULATIVE_INVENTORY_SHA256` and `PAGES_CUMULATIVE_RECOVERY_INVENTORY_SHA256` only for the exact independently matched inventory. Cumulative enablement stays off unless the owner authorizes the verified publication window.
-5. **Protected dispatch only with separate permission.** Use **Publish approved cumulative Numerical Laboratory** on main with `expected_sha` equal to verified protected main and `private_content_commit` equal to the exact authorized private content commit. Both **pages-content** and **github-pages** require their existing independent approvals. Recheck protected-main identity, current revocation policy, private commit, independently recovered inventory and the staged artifact proof. A screenshot or a selection message is not an approval. If any input, signature, reviewer or artifact proof differs, stop instead of retrying or changing protection. After confirmed publication restore the temporary enablement state.
-6. **Verify live before closing Unit 5.** Independently verify deployed file hashes and all denied paths, 81 exact records and old-route continuity, the ten Unit 5 links and their ungraded classification. Keep the previous 71 recovery point. Do not begin Unit 6 until eligible Unit 5 publication is live and independently verified.
+```powershell
+$ownerDir = Join-Path $env:LOCALAPPDATA 'PSN-OwnerApproval'
+New-Item -ItemType Directory -Path $ownerDir -Force | Out-Null
+$ownerKey = Join-Path $ownerDir 'unit-approval-private.pem'
+$ownerPub = Join-Path $ownerDir 'unit-approval-public.pem'
+$signer = '.\docs\numerical-laboratory\pages-deployment\Sign-CumulativeRelease.ps1'
+& $signer -Initialize -KeyPath $ownerKey -PublicKeyPath $ownerPub
+```
 
-The earlier 71/79/81 test used read-only held input views, not a production signature, independently recovered 81 archive or deployment. This checklist is not authorization to perform any protected step.
+Return **only** `unit-approval-public.pem` and the printed public-key SHA-256 in the verified private owner conversation. Keep `unit-approval-private.pem` offline under your exclusive control. Do not upload or copy the private key into Chat, Drive, GitHub, a browser or a runner. The operator compares the public-key fingerprint with the owner's value and proposes only the public identity in the existing review. No packet, workflow variable, transport signer or test fixture can supply production approval authority. If the key is lost or compromised, stop new dispatches and separately review removal or replacement of its public binding; recovery never substitutes for exact approval.
+
+## 2. Review and merge the code only
+
+Keep [PR #576](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/576) draft and unmerged until the owner public pin, exact reviewed head, required green checks and owner authorization to merge are confirmed. Compare the public key fingerprint before merging. The content selection and 71/79/81 rehearsals do not themselves approve a production version. Only the owner merges through GitHub without bypass. Record and freeze the actual protected **main SHA** after merge; it is not the draft head. Retain the existing 71 recovery point. If anything relevant changes after freezing, prepare a fresh request for the new source.
+
+## 3. Owner approves the exact frozen student release
+
+In the authorized private workspace, reconstruct the retained stage from the authenticated 71 transport inputs, rebinding the envelopes to the frozen source without changing their reviewed contents. Compute the exact successor request from that stage, not from a review-only package. Confirm the ordered 81 record digests, the ten projection fingerprints and classifications, seven changed runtime assets, actual protected main, and scope **Public ungraded Learn and Explore only**.
+
+The owner receives the exact decision request, its digest, the short binary-safe signing input and its separate SHA-256, together with the frozen source. Sign the supplied input bytes, **not** the JSON review document, through the existing Windows helper with the dedicated owner key. Use the input hash and the enrolled public-key fingerprint from the verified handoff; do not calculate the expected values from an unreviewed file and treat that as approval.
+
+```powershell
+& $signer -KeyPath $ownerKey -PublicKeyPath $ownerPub `
+  -Manifest '.\unit5-owner-decision.bin' -ManifestSha256 '<verified input SHA-256>' `
+  -TrustedPublicKeySha256 '<reviewed owner public PEM SHA-256>' `
+  -Signature '.\unit5-owner-decision.sig'
+```
+
+Return only the detached approval signature through the verified owner channel. This exact academic/public-use approval is not the existing offline signature on `release.json` and does not authorize dispatch. The reader must verify the owner signature and independently recompute the complete decision from the actual assembled release; fail closed on any difference.
+
+## 4. Existing transport, recovery and publication gates
+
+1. Prepare the three revision-bound release inputs in authorized private storage. With the exact owner decision, build twice using the real stager, compare inventory and TAR fingerprints, validate the 81 records and exclusions, and have the existing offline transport signer sign the exact `release.json` manifest. Put only the five authorized transport files (`unit1.json`, `unit5.json`, `expansion.json`, `release.json`, `release.sig`) in the existing authorized private repository. Capture the exact content commit. The owner approval proof travels within `expansion.json`; it adds no transport file.
+2. Retain the verified old 71 recovery. For 81, obtain independent encrypted custody, fresh retrieval and real restore, then independently rebuild from the restored exact inputs and compare inventory/TAR fingerprints. Follow [cloud-first release and recovery](CLOUD_FIRST_RELEASE.md) and [transport details](PRIVATE_CONTENT_TRANSPORT.md). A synthetic rehearsal is not this evidence. Never put private content, keys, access tokens or recovery secrets in public CI, public issues, commits or chat.
+3. Only with separate authorization and the independently matching inventory, update `PAGES_CUMULATIVE_INVENTORY_SHA256` and `PAGES_CUMULATIVE_RECOVERY_INVENTORY_SHA256`, and enable cumulative publication for the authorized window. Do not change the existing offline trust policy, environments, independent custody requirements or private repository permissions.
+4. Dispatch **Publish approved cumulative Numerical Laboratory** on **main**, with `expected_sha` = protected main and `private_content_commit` = verified private content commit. Apply both existing separate approvals, **pages-content** then **github-pages**, only against those fingerprints and evidence. Stop on any mismatch, unexpected reviewer, or failed verification; do not bypass or auto-retry. Return temporary enablement to its prior state after the approved window.
+
+## 5. Independent closeout after publication
+
+Verify the actual Pages run, live asset hashes, all 81 exact records, unchanged 71 record order and routes, ten Unit 5 links and classifications, and all protected paths. Record evidence and keep the old 71 recovery point. Before Unit 6 starts, report elapsed time, owner interventions, rework, execution usage actually known, automated checks, what students received, and specific process improvements. Until that live verification Unit 5 remains open and Unit 6 remains held.

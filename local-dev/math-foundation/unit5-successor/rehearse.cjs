@@ -4,6 +4,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {execFileSync}=require('node:child_process');
+const {createHash}=require('node:crypto');
+const {decisionBytes}=require('./owner-proof.cjs');
 const {recordSha256}=require('../interface/release-overlay.cjs');
 const {selected}=require('./profile.cjs');
 const {composeOffline}=require('./render.cjs');
@@ -27,14 +29,21 @@ function filesFrom(root) {
   }
   return files;
 }
-if(require.main===module) {
-  if(execFileSync('git',['status','--porcelain'],{cwd:__dirname,encoding:'utf8'}).trim()) {
+function exactCheckout() {
+  const git=(...args)=>execFileSync('git',args,{cwd:__dirname,encoding:'utf8'}).trim();
+  if(git('status','--porcelain','--untracked-files=all')) {
     throw Error('Use a clean checkout of the exact source revision.');
   }
-  const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:__dirname,encoding:'utf8'}).trim();
+  return {revision:git('rev-parse','HEAD'),root:fs.realpathSync(git('rev-parse','--show-toplevel'))};
+}
+if(require.main===module) {
+  const {revision}=exactCheckout();
   const {files,decision}=composeOffline(filesFrom(process.argv[2]),revision,selected().map(r=>r.projection));
-  if(process.argv.includes('--request')) {
-    console.log(JSON.stringify({authorization:'pending',expectedDecision:decision,decisionSha256:recordSha256(decision)},null,2));
+  if(process.argv[3]==='--preimage') {
+    process.stdout.write(decisionBytes(decision));
+  } else if(process.argv[3]==='--request') {
+    console.log(JSON.stringify({authorization:'pending',expectedDecision:decision,decisionSha256:recordSha256(decision),
+      signingInputSha256:createHash('sha256').update(decisionBytes(decision)).digest('hex')},null,2));
   } else {
     const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
     const server=http.createServer((req,res)=>{
@@ -47,4 +56,4 @@ if(require.main===module) {
     server.listen(0,'127.0.0.1',()=>console.log('Offline proposed successor: http://127.0.0.1:'+server.address().port+'/portal/unit-05.html'));
   }
 }
-module.exports={filesFrom};
+module.exports={filesFrom,exactCheckout};
