@@ -23,7 +23,7 @@ const coverage=fs.readFileSync(path.join(inventoryRoot,'UNIT5_ACCEPTANCE_CROSSWA
 const rows=[...coverage.matchAll(/^\| ((?:EX|AS|NP)[0-9]{2}),.*$/gm)];
 assert.deepEqual(rows.map(r=>r[1]).sort(),registered.map(r=>r.position.split('-').at(-1)).sort());
 assert.deepEqual(['Equivalent method','Partial','Gap'].map(k=>rows.filter(r=>
-  r[0].includes('**'+k+'**')||r[0].includes('**'+k+',')).length),[2,7,2]);
+  r[0].includes('**'+k+'**')||r[0].includes('**'+k+',')).length),[9,2,0]);
 assert.ok(registered.every(r=>r.status==='held_rights_and_academic_review'));
 const ids=records=>records.map(r=>r.id);
 assert.equal(retained.length,71);
@@ -35,7 +35,8 @@ const selection=[
   ['tow-survey','04','7013b01a89fddc35beaf89ac2563f2505fb7dbc624c6d76662994991c9f79ceb'],
   ['kinetic-derivation','06','f2f6c92dd173ed7ea6bd1a547ed9d3ca56127f4d7a76cf2923ae52576aa360e5'],
 ];
-const methods=process.argv.includes('--methods');
+const coreMethods=process.argv.includes('--core-methods');
+const methods=coreMethods || process.argv.includes('--methods');
 const core=selection.map(([name,number,pin])=>{
   const r=JSON.parse(fs.readFileSync(path.join(root,lab,'unit5-review',name+'.json')));
   assert.equal(r.id,'lab-phys11-u05-original-alt'+number);
@@ -45,16 +46,20 @@ const core=selection.map(([name,number,pin])=>{
   assert.equal(r.source.strictSummativeEligible,false);
   return r;
 });
-const selected=methods ? [...core,require('../local-dev/math-foundation/unit5-review/lamp-budget.json'),
-  ...require('../local-dev/math-foundation/unit5-review/methods/selection.cjs').records()] : core;
+const extended=methods ? require('../local-dev/math-foundation/unit5-review/methods/selection.cjs').records() : [];
+const selected=coreMethods ? [...core,...extended.filter(r=>!r.id.endsWith('alt12'))] : methods ?
+  [...core,require('../local-dev/math-foundation/unit5-review/lamp-budget.json'),...extended] : core;
 const expectedCount=retained.length+selected.length;
 if (methods) {
-  assert.equal(expectedCount,81);
-  assert.equal(recordSha256(selected[3]),'59f6dd7c40f62682f7508263a7b30923896c362b7b92f4562b967095522826f8');
+  const spec=JSON.parse(fs.readFileSync(path.join(inventoryRoot,'UNIT5_FINAL_REVIEW_SELECTION.json')));
+  const manifest=coreMethods?spec.core:[...spec.core,...spec.supplementary];
+  assert.equal(expectedCount,coreMethods?79:81);
+  assert.deepEqual(selected.map(r=>r.id).sort(),manifest.map(r=>r.id).sort());
+  for (const r of selected) assert.equal(recordSha256(r),manifest.find(x=>x.id===r.id).canonicalSha256);
 }
 const make=(schema,extra)=>Buffer.from(JSON.stringify({schema,revision,...extra}));
 /* The signed system is not invoked. Recreate the existing issued selections only:
- * declarations here describe already-public 71, not the prospective three. */
+ * declarations here describe already-public 71, not any prospective candidates. */
 const foundation=make('psn-unit1-student-v1',{ownerReview:'approved_student_release',
   publicationRights:'cleared_for_publication',records:raw(1)});
 const prior=[2,3,4,5].map(n=>({unit:n,ownerReview:n===2?'approved_student_release':'standing_policy_ai_reviewed',
@@ -116,4 +121,4 @@ for(const [name,overlay] of [['retained71',staged71],['review'+expectedCount,rev
 }
 console.log(JSON.stringify({revision,retained:retained.length,review:expectedCount,retainedSourceSha256:livePin,
   retainedCanonicalSha256:recordSha256(retained),core:selection.map(([,id,sha256])=>({id,sha256})),
-  entitledNewRecords:0,signed:false,...(methods ? {productionGateRejects81:true,reviewPayloads:selected.map(r=>[r.source.id,recordSha256(r)])} : {productionGateRejects74:true})},null,2));
+  entitledNewRecords:0,signed:false,...(methods ? {productionGateRejectsExpandedScope:true,reviewPayloads:selected.map(r=>[r.source.id,recordSha256(r)])} : {productionGateRejects74:true})},null,2));

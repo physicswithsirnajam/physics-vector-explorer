@@ -6,10 +6,11 @@ const path = require('node:path');
 const {chromium, expect} = require('playwright/test');
 
 const root = fs.realpathSync(process.argv[2]);
-const methods = process.argv.includes('--review-81');
+const coreMethods=process.argv.includes('--review-79');
+const methods = coreMethods || process.argv.includes('--review-81');
 const review = methods || process.argv.includes('--review-74');
 const candidate = review || process.argv.includes('--candidate');
-const unit5Review = (methods ? ['03','04','06','05','07','08','09','10','11','12'] : ['03','04','06']).map(n=>'lab-phys11-u05-original-alt'+n);
+const unit5Review = (coreMethods ? ['03','04','06','07','08','09','10','11'] : methods ? ['03','04','06','05','07','08','09','10','11','12'] : ['03','04','06']).map(n=>'lab-phys11-u05-original-alt'+n);
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server = createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -33,7 +34,7 @@ async function main() {
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(lab);
     const records=await page.evaluate(()=>LabCatalogue.records.map(({id,title,unit})=>({id,title,unit})));
-    assert.equal(records.length,methods?81:review?74:candidate?71:59);
+    assert.equal(records.length,coreMethods?79:methods?81:review?74:candidate?71:59);
     if (review) {
       const scope = await page.evaluate(()=>({
         approvedLength:PSNApprovedActivities.length,

@@ -1,5 +1,7 @@
 # Unit 5 Laboratory review
 
+The [final owner-review crosswalk and selection](../../../docs/numerical-laboratory/pages-deployment/UNIT5_ACCEPTANCE_CROSSWALK.md) supersede the earlier 74-activity planning figures below. The current recommended scope is 79 in a held rehearsal (71 retained + 8 proposed); 81 is a separate review-only option including ALT05 and ALT12. Nothing below authorizes publication.
+
 Run `node local-dev/math-foundation/unit5-review/preview.cjs` and visit the loopback Unit 5 desk URL printed by the command. The desk opens the same Laboratory interface used by students, with four candidates admitted as development fixtures. It also links to the two deployed originals. To exercise all six locally, pass a port and a JSON array containing only the two approved Unit 5 originals from the approved projection or the public runtime. The server checks both IDs, models and canonical SHA-256 digests before rendering them. Keep the supplied file outside Git.
 
 Run `python local-dev/math-foundation/unit5-review/test_desk.py` with Python Playwright, Node and Chromium. Its optional argument is the same two-record JSON file. The test starts its own loopback server on a free port. ALT03 also has a focused test in this directory.
