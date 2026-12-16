@@ -1,0 +1,37 @@
+name: Unit 5 cumulative acceptance (read-only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-unit5-cumulative-acceptance.yml'
+      - 'local-dev/math-foundation/**'
+      - 'scripts/stage-unit5-acceptance.cjs'
+      - 'scripts/test-retained-laboratory-browser.cjs'
+      - 'docs/numerical-laboratory/pages-deployment/UNIT5_ACCEPTANCE_CROSSWALK.md'
+      - 'quality/governance/**'
+permissions:
+  contents: read
+jobs:
+  retained-71-and-review-74:
+    if: github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 576
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Pin retained student records and build offline-only acceptance trees
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 30 'https://physicswithsirnajam.github.io/physics-vector-explorer/numerical-laboratory/interface/approved-activities.js' -o "$RUNNER_TEMP/unit5-retained.js"
+          node scripts/stage-unit5-acceptance.cjs "$RUNNER_TEMP/unit5-retained.js" "$RUNNER_TEMP/unit5-acceptance"
+      - name: Install pinned Chromium automation
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Regress the retained 71
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/test-retained-laboratory-browser.cjs "$RUNNER_TEMP/unit5-acceptance/retained71" --candidate
+      - name: Exercise the exact review-only 74
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/test-retained-laboratory-browser.cjs "$RUNNER_TEMP/unit5-acceptance/review74" --review-74
