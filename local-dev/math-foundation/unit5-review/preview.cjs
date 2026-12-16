@@ -26,7 +26,7 @@ for (const name of ['unit-03-motion-engine.js','unit-03-collision-engine.js','as
   assets.set('/portal/'+name,'portal/'+name);
 }
 
-function createReview(approved) {
+function createReview(approved, methods = false) {
   // The public runtime adds exactly these two display strings after validating the pinned record.
   if (Array.isArray(approved)) approved = approved.map(record => {
     if (record.review !== 'Provisionally AI-reviewed' || record.publication !== 'Public, ungraded Learn and Explore') return record;
@@ -38,6 +38,7 @@ function createReview(approved) {
     throw Error('Expected both exact deployed Unit 5 original records.');
   }
   const candidates = ['guide-cycle','tow-survey','kinetic-derivation','lamp-budget'].map(name => require('./'+name+'.json'));
+  if (methods) candidates.push(...require('./methods/selection.cjs').records());
   const records = [...(approved || []),...candidates].map(r => ({
     ...r, source:{...r.source,type:'development_fixture'},review:r.review || 'Deployed original',publication:'Review preview'
   }));
@@ -53,6 +54,7 @@ function createReview(approved) {
     .replace('<script src="catalogue.js"', ['../../portal/unit-03-motion-engine.js','../../portal/unit-03-collision-engine.js','../motion-review.js']
       .map(src => '<script src="'+src+'" defer></script>').join('\n')+'\n  <script src="catalogue.js"')
     .replace('<main', '<p><a href="'+desk+'">Return to Unit 5 desk</a></p><main');
+  const methodsHtml = methods ? labHtml.replace('<script src="../math.js"', '<link rel="stylesheet" href="method-graphs.css"><script src="method-models.js" defer></script><script src="../math.js"') : labHtml;
   const fixtures = 'globalThis.PSNAcademicOnly=true;globalThis.PSNPrivateActivities='+JSON.stringify(records)+';';
   const mime = {'.js':'text/javascript','.css':'text/css','.png':'image/png','.html':'text/html'};
   return http.createServer((req,res) => {
@@ -60,8 +62,17 @@ function createReview(approved) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405).end();
     let body, type;
     if (pathname === desk || pathname === route) {
-      body = pathname === desk ? deskHtml : labHtml;
+      body = pathname === desk ? deskHtml : methodsHtml;
       type = mime['.html'];
+    } else if (methods && pathname === '/numerical-laboratory/motion-review.js') {
+      body = require('./methods/selection.cjs').attachAdapters(read(base+'motion-review.js'));
+      type = mime['.js'];
+    } else if (methods && pathname === route+'method-models.js') {
+      body = read(base+'unit5-review/methods/models.js');
+      type = mime['.js'];
+    } else if (methods && pathname === route+'method-graphs.css') {
+      body = read(base+'unit5-review/methods/graphs.css');
+      type = mime['.css'];
     } else if (pathname === route+'private-activity.js') {
       body = fixtures;
       type = mime['.js'];
@@ -74,8 +85,9 @@ function createReview(approved) {
   });
 }
 if (require.main === module) {
-  const approved = process.argv[3] && JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
-  const server = createReview(approved);
+  const file = process.argv.slice(3).find(arg => arg !== '--methods');
+  const approved = file && JSON.parse(fs.readFileSync(file,'utf8'));
+  const server = createReview(approved,process.argv.includes('--methods'));
   server.listen(Number(process.argv[2] || 3106),'127.0.0.1',() =>
     console.log('http://127.0.0.1:'+server.address().port+desk));
 }

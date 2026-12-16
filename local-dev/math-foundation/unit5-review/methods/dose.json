@@ -1,0 +1,69 @@
+{
+  "id": "lab-phys11-u05-original-alt12",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Supplementary teaching · Size an electrical energy budget",
+  "kind": "assignment",
+  "title": "Size an electrical energy budget",
+  "model": "work-dose",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt12",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [],
+    "assessment": "Textbook enrichment",
+    "frameworkCognitiveLevels": {},
+    "cognitiveDemand": "Recover the required input energy and mean power from a useful-energy target.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A calibration exposure requires 72 J of useful light over 12 s. A lamp converts 30% of its electrical input to collected light. What electrical energy and mean input power must the supply provide?",
+  "required": "Recover the required input energy and mean power from a useful-energy target.",
+  "objective": "Recover the required input energy and mean power from a useful-energy target.",
+  "concept": "Useful output equals efficiency times input. Duty duration converts energy to mean power.",
+  "assumptions": "Treat the conversion fraction as constant, with no stored-energy change. The optical collector defines the useful output.",
+  "interpretation": "At fixed target energy and efficiency, a shorter interval requires more power but the same input energy.",
+  "misconception": "Multiplying the target by the efficiency understates the required input.",
+  "hints": [
+    "Write efficiency as a fraction.",
+    "Divide target light energy by that fraction.",
+    "Divide input energy by the exposure time."
+  ],
+  "inputs": [
+    {
+      "id": "target",
+      "label": "Target useful energy",
+      "unit": "J",
+      "min": 0,
+      "max": 240,
+      "step": 1,
+      "original": 72
+    },
+    {
+      "id": "eff",
+      "label": "Conversion efficiency",
+      "unit": "%",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "original": 30
+    },
+    {
+      "id": "time",
+      "label": "Exposure duration",
+      "unit": "s",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "original": 12
+    }
+  ]
+}

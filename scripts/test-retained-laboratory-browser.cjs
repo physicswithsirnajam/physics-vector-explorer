@@ -6,9 +6,10 @@ const path = require('node:path');
 const {chromium, expect} = require('playwright/test');
 
 const root = fs.realpathSync(process.argv[2]);
-const review74 = process.argv.includes('--review-74');
-const candidate = review74 || process.argv.includes('--candidate');
-const unit5Review = ['03','04','06'].map(n=>'lab-phys11-u05-original-alt'+n);
+const methods = process.argv.includes('--review-81');
+const review = methods || process.argv.includes('--review-74');
+const candidate = review || process.argv.includes('--candidate');
+const unit5Review = (methods ? ['03','04','06','05','07','08','09','10','11','12'] : ['03','04','06']).map(n=>'lab-phys11-u05-original-alt'+n);
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server = createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -32,8 +33,8 @@ async function main() {
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(lab);
     const records=await page.evaluate(()=>LabCatalogue.records.map(({id,title,unit})=>({id,title,unit})));
-    assert.equal(records.length,review74?74:candidate?71:59);
-    if (review74) {
+    assert.equal(records.length,methods?81:review?74:candidate?71:59);
+    if (review) {
       const scope = await page.evaluate(()=>({
         approvedLength:PSNApprovedActivities.length,
         preview: LabCatalogue.records.slice(71).map(r=>[r.id,r.source.status,r.source.teacherReviewRequired,r.publication]),
@@ -55,10 +56,10 @@ async function main() {
           assert.equal(await direct.evaluate(link=>link.href),lab+'?unit='+unit+'#lab-'+id);
         }
       }
-      if (review74) {
+      if (review) {
         await page.goto(base+'portal/unit-05.html');
         const reviewNav=page.getByRole('navigation',{name:'Unit 5 Laboratory review candidates'});
-        assert.equal(await reviewNav.getByRole('link').count(),3);
+        assert.equal(await reviewNav.getByRole('link').count(),unit5Review.length);
         for (const id of unit5Review) {
           const link=reviewNav.getByRole('link',{name:id});
           await expect(link).toHaveAttribute('href','../numerical-laboratory/interface/?unit=5#'+id);
@@ -88,7 +89,7 @@ async function main() {
       check='Model Setup and formula';
       await expect(page.locator('#diagram')).toBeVisible();
       await expect(page.locator('#symbol math')).toHaveCount(1);
-      if (review74 && unit5Review.includes(id)) {
+      if (review && unit5Review.includes(id)) {
         await expect(page.locator('#graph')).toBeVisible();
         assert.ok(await page.locator('#chart-summary').textContent(),id);
       }
@@ -110,7 +111,7 @@ async function main() {
       await page.setViewportSize({width:390,height:850});
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS '+records.length+(review74?' review-only':' exact')+' activity routes, setup, math, Explore, invalid control, reset and presentation.');
+    console.log('PASS '+records.length+(review?' review-only':' exact')+' activity routes, setup, math, Explore, invalid control, reset and presentation.');
   } finally {
     await browser.close();
   }

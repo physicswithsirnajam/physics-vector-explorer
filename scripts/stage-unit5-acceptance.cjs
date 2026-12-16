@@ -35,6 +35,7 @@ const selection=[
   ['tow-survey','04','7013b01a89fddc35beaf89ac2563f2505fb7dbc624c6d76662994991c9f79ceb'],
   ['kinetic-derivation','06','f2f6c92dd173ed7ea6bd1a547ed9d3ca56127f4d7a76cf2923ae52576aa360e5'],
 ];
+const methods=process.argv.includes('--methods');
 const core=selection.map(([name,number,pin])=>{
   const r=JSON.parse(fs.readFileSync(path.join(root,lab,'unit5-review',name+'.json')));
   assert.equal(r.id,'lab-phys11-u05-original-alt'+number);
@@ -44,6 +45,13 @@ const core=selection.map(([name,number,pin])=>{
   assert.equal(r.source.strictSummativeEligible,false);
   return r;
 });
+const selected=methods ? [...core,require('../local-dev/math-foundation/unit5-review/lamp-budget.json'),
+  ...require('../local-dev/math-foundation/unit5-review/methods/selection.cjs').records()] : core;
+const expectedCount=retained.length+selected.length;
+if (methods) {
+  assert.equal(expectedCount,81);
+  assert.equal(recordSha256(selected[3]),'59f6dd7c40f62682f7508263a7b30923896c362b7b92f4562b967095522826f8');
+}
 const make=(schema,extra)=>Buffer.from(JSON.stringify({schema,revision,...extra}));
 /* The signed system is not invoked. Recreate the existing issued selections only:
  * declarations here describe already-public 71, not the prospective three. */
@@ -60,32 +68,43 @@ const bundle=staged71.get(pathname+'approved-activities.js');
 const reconstructed=JSON.parse(bundle.slice(bundle.indexOf(' = ')+3,bundle.indexOf(';globalThis.PSNAcademicOnly')));
 assert.deepEqual(reconstructed,retained,'All 71 canonical records and their order must match live.');
 const unapproved=make('psn-lab-expansion-v1',{baseProjectionSha256:sha(foundation),
-  units:prior.map(x=>x.unit===5?{...x,records:[...x.records,...core]}:x)});
+  units:prior.map(x=>x.unit===5?{...x,records:[...x.records,...selected]}:x)});
 assert.throws(()=>readApprovedExpansion(unapproved,revision,sha(unapproved),sha(foundation)),
-  /exact approved record set/,'Current publication gate must reject 74 while review is pending.');
-const staged74=new Map(staged71);
-const preview=core.map(r=>({...r,source:{...r.source,type:'development_fixture'},
+  /exact approved record set/,'Production must reject every expanded selection.');
+const reviewTree=new Map(staged71);
+const preview=selected.map(r=>({...r,source:{...r.source,type:'development_fixture'},
   review:'Owner review pending',publication:'Acceptance preview only; not published'}));
-assert.equal(new Set(ids([...retained,...preview])).size,74);
-staged74.set(pathname+'unit5-review-candidates.js','globalThis.PSNPrivateActivities = '+
+assert.equal(new Set(ids([...retained,...preview])).size,expectedCount);
+reviewTree.set(pathname+'unit5-review-candidates.js','globalThis.PSNPrivateActivities = '+
   JSON.stringify([...retained,...preview])+';');
-const index=staged74.get(pathname+'index.html');
-staged74.set(pathname+'index.html',index
+const index=reviewTree.get(pathname+'index.html');
+reviewTree.set(pathname+'index.html',index
   .replace('<head>','<head><meta name="robots" content="noindex,nofollow">')
   .replace('<body class="psn-student-lab">','<body class="psn-student-lab"><p role="note" class="frame">Offline Unit 5 acceptance preview only. Candidates await owner review.</p>')
   .replace('  <script src="catalogue.js" defer></script>',
     '  <script src="unit5-review-candidates.js" defer></script>\n  <script src="catalogue.js" defer></script>'));
+if (methods) {
+  const prefix=lab+'unit5-review/methods/';
+  const adapter='numerical-laboratory/motion-review.js';
+  reviewTree.set(adapter,require('../local-dev/math-foundation/unit5-review/methods/selection.cjs').attachAdapters(reviewTree.get(adapter)));
+  reviewTree.set(pathname+'method-models.js',fs.readFileSync(path.join(root,prefix,'models.js')));
+  reviewTree.set(pathname+'method-graphs.css',fs.readFileSync(path.join(root,prefix,'graphs.css')));
+  const html=reviewTree.get(pathname+'index.html');
+  const math='<script src="../math.js"';
+  assert.ok(html.includes(math));
+  reviewTree.set(pathname+'index.html',html.replace(math,'<link rel="stylesheet" href="method-graphs.css"><script src="method-models.js" defer></script>'+math));
+}
 const desk='portal/unit-05.html';
-const nav=staged74.get(desk);
+const nav=reviewTree.get(desk);
 assert.ok(nav.includes('</nav>'));
-staged74.set(desk,nav.replace('</h1>','</h1><nav aria-label="Unit 5 Laboratory review candidates"><ul>'+
+reviewTree.set(desk,nav.replace('</h1>','</h1><nav aria-label="Unit 5 Laboratory review candidates"><ul>'+
   preview.map(r=>'<li><a href="../'+pathname+'?unit=5#'+r.id+'">'+r.id+'</a></li>').join('')+
   '</ul></nav>'));
 const dependencies=['portal/unit-03-motion-engine.js','portal/unit-03-collision-engine.js',
   'portal/assets/physics-with-sir-najam-official-logo.png','shared/navigation.css','shared/navigation.js',
   'shared/sitewide-science-print-v112.css','shared/print-watermark-v70.css'];
 fs.mkdirSync(out);
-for(const [name,overlay] of [['retained71',staged71],['review74',staged74]]) {
+for(const [name,overlay] of [['retained71',staged71],['review'+expectedCount,reviewTree]]) {
   const entries=new Map(dependencies.map(f=>[f,fs.readFileSync(path.join(root,f))]));
   for (const [key,value] of overlay) entries.set(key,value);
   for (const [key,value] of entries) {
@@ -95,6 +114,6 @@ for(const [name,overlay] of [['retained71',staged71],['review74',staged74]]) {
     fs.writeFileSync(destination,value,{flag:'wx'});
   }
 }
-console.log(JSON.stringify({revision,retained:retained.length,review:74,retainedSourceSha256:livePin,
+console.log(JSON.stringify({revision,retained:retained.length,review:expectedCount,retainedSourceSha256:livePin,
   retainedCanonicalSha256:recordSha256(retained),core:selection.map(([,id,sha256])=>({id,sha256})),
-  entitledNewRecords:0,signed:false,productionGateRejects74:true},null,2));
+  entitledNewRecords:0,signed:false,...(methods ? {productionGateRejects81:true,reviewPayloads:selected.map(r=>[r.source.id,recordSha256(r)])} : {productionGateRejects74:true})},null,2));

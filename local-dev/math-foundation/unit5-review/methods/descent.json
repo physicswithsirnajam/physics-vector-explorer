@@ -1,0 +1,73 @@
+{
+  "id": "lab-phys11-u05-original-alt10",
+  "grade": "XI",
+  "subject": "Physics",
+  "unit": "Unit 5",
+  "topic": "Work and energy · P-11-B-32",
+  "kind": "assignment",
+  "title": "Test whether a lowering carriage can descend",
+  "model": "work-descent",
+  "review": "Original candidate for review",
+  "publication": "Development only",
+  "modes": [
+    "learn",
+    "explore"
+  ],
+  "source": {
+    "id": "phys11-u05-original-alt10",
+    "label": "Independent original practice candidate",
+    "type": "independent_original_practice",
+    "status": "candidate",
+    "slo": [
+      "P-11-B-32"
+    ],
+    "assessment": "Summative",
+    "frameworkCognitiveLevels": {
+      "P-11-B-32": "Application"
+    },
+    "cognitiveDemand": "Check force feasibility, then determine signed work, kinetic energy and descent speed.",
+    "strictSummativeEligible": false,
+    "teacherReviewRequired": true
+  },
+  "question": "A 3 kg carriage is released from rest on a vertical guide. A sliding brake resists motion with 12 N of friction over a 2 m descent. Its maximum static resistance is also 12 N. Can gravity start the descent, and what speed would the carriage reach?",
+  "required": "Check force feasibility, then determine signed work, kinetic energy and descent speed.",
+  "objective": "Check force feasibility, then determine signed work, kinetic energy and descent speed.",
+  "concept": "The downward net force is weight less brake resistance. A positive downward net force is needed to start a descent from rest.",
+  "assumptions": "Treat the carriage as a particle. Use an ideal dry brake with equal breakaway and sliding friction magnitudes. Before sliding, static friction balances weight up to that limit. Gravity is 9.8 m/s². Guide reactions do zero work.",
+  "interpretation": "Increasing the opposing load reduces the kinetic energy gained over the same descent.",
+  "misconception": "A square root of negative kinetic energy signals an impossible assumed path.",
+  "hints": [
+    "Compare weight with the brake limit first.",
+    "Use downward displacement as positive.",
+    "Compute net work and use K = ½mv²."
+  ],
+  "inputs": [
+    {
+      "id": "mass",
+      "label": "Carriage mass",
+      "unit": "kg",
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "original": 3
+    },
+    {
+      "id": "load",
+      "label": "Brake resistance",
+      "unit": "N",
+      "min": 0,
+      "max": 80,
+      "step": 0.1,
+      "original": 12
+    },
+    {
+      "id": "distance",
+      "label": "Requested descent",
+      "unit": "m",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "original": 2
+    }
+  ]
+}
