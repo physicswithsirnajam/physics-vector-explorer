@@ -1,0 +1,260 @@
+{
+  "schema": "psn-unit6-original-method-crosswalk-proposal-v1",
+  "scope": "Metadata-only coverage proposal for seven independent draft activities. No source wording, givens, answers, diagrams, approval, or publication.",
+  "sourceIndex": {
+    "edition": "NBF Grade XI Physics, May 2025 second edition; printed pp. 88–111",
+    "manifestId": "PHYS11-U06-NUMERICALS-EXAMPLES-ASSIGNMENTS-EOU-20261205",
+    "workedExamples": 4,
+    "assignments": 4,
+    "endOfUnitNumericals": 11
+  },
+  "candidateEvidence": {
+    "isolatedOverlaySha256": "b89fbdcb0bb32cf390b1caee6d62ec99d1f59221ed46faa6e8f81ee429898756",
+    "isolatedAdapterSha256": "92339b17b4e199a5115d7438e1c54de46e020a74a4d3974a303f404ecd07c1b7",
+    "retained81RuntimeSha256": "e8d4760f2bd31c5f9362760738c02a15489c10eb9f743c1066f69dd54112f13c",
+    "activityIds": {
+      "PR01": "lab-phys11-u06-pr01-v2",
+      "PR02": "lab-phys11-u06-pr02-v2",
+      "PR03": "lab-phys11-u06-pr03-d1",
+      "PR04": "lab-phys11-u06-pr04-d1",
+      "PR05": "lab-phys11-u06-pr05-d1",
+      "PR06": "lab-phys11-u06-pr06-d1",
+      "PR07": "lab-phys11-u06-pr07-d1"
+    },
+    "canonicalRecordSha256": {
+      "lab-phys11-u06-pr01-v2": "27901624ec54afff16bd7ee0609c8801364188b3c918a1d609e69b23d4dda602",
+      "lab-phys11-u06-pr02-v2": "e10d4a81bf8204a6a8ee1c3c44173a155710ed7ff4fbbfed48eb83963130c205",
+      "lab-phys11-u06-pr03-d1": "3e0337c93668480b58f9e3c1079eb6c71f388178c1c86970be2a7df12bd03a91",
+      "lab-phys11-u06-pr04-d1": "50c2a281f55ef8a7fa410eecb249750403657b3ed9b214f531c1ae69a8162bda",
+      "lab-phys11-u06-pr05-d1": "1f50c4aef3dfafbfa46712dcefcd03832eeecf0ec5f4c7e14e2e01fba9dd345e",
+      "lab-phys11-u06-pr06-d1": "51daf5565604e0e8a3ba283e717be585248730eb58fe2dbaad18846f9bd180d3",
+      "lab-phys11-u06-pr07-d1": "c356b5f6fb44dca5cac47858506b9f6eac6fa5fa9034087ea1329177af140a39"
+    },
+    "originalFiveRecordsUnchanged": true,
+    "priorFiveEvidence": {
+      "isolatedOverlaySha256": "7021bc8b3bcea846c963cd60e9ed87f20450173a59de47f74c3aa5ad8fc3c2cb",
+      "isolatedAdapterSha256": "eac87d9cec82fcb2ef648742842397bd4fd7fe2a2c6e174873fcb4658bcff6ed",
+      "retained81RuntimeSha256": "e8d4760f2bd31c5f9362760738c02a15489c10eb9f743c1066f69dd54112f13c",
+      "activityIds": {
+        "PR01": "lab-phys11-u06-pr01-v2",
+        "PR02": "lab-phys11-u06-pr02-v2",
+        "PR03": "lab-phys11-u06-pr03-d1",
+        "PR04": "lab-phys11-u06-pr04-d1",
+        "PR05": "lab-phys11-u06-pr05-d1"
+      }
+    },
+    "priorCrosswalkSha256": "f270f13ef0b43b242ef88c47035c426364dc6236da8e88630410ae43cd7d0332"
+  },
+  "meaning": {
+    "same_method": "The independent draft demonstrably practices the decisive reasoning/calculation; it is not an exact textbook solution or a claim of edition-wide coverage.",
+    "partial": "A meaningful subskill is practiced, but an identifiable operation, context or modeling assumption is missing.",
+    "unsupported": "No draft demonstrates the central transfer operation or physical boundary; related background is not counted."
+  },
+  "scopeControls": {
+    "all19ExactTextbookPositions": "Held privately; exact-version educator approval and separate publisher rights clearance are unresolved.",
+    "drafts": "All seven are independent ungraded Learn/Explore candidates; no SLO or release approval is conferred by this crosswalk.",
+    "conceptualAssignment": "AS03 is an in-chapter conceptual assignment, included in the 19 positions but excluded from numerical-item reporting.",
+    "pr02": "Supplementary static-pressure preparation only; no numbered source-position equivalence or credit claimed.",
+    "sourceProximity": "No publisher wording, artwork, values, or answers reproduced. Complete independently authenticated Unit 6 guidebook overlap has not been verified."
+  },
+  "coverage": [
+    {
+      "sourcePosition": "PHYS11-U06-EX01",
+      "kind": "worked_example",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr03-d1"
+      ],
+      "reason": "Displaced-fluid buoyancy is explicit; the draft does not start from a fully immersed object's geometry and calculate its upthrust independently."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-EX02",
+      "kind": "worked_example",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr04-d1"
+      ],
+      "reason": "The trial state directly evaluates viscous drag and adds a low-Reynolds applicability check."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-EX03",
+      "kind": "worked_example",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "PR06 practices allocating a known discharge among prescribed equal branches; PR01/05 show speed from area and flow. No single draft takes a given branch bore and solves its speed after the split."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-EX04",
+      "kind": "worked_example",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "The draft solves for an unknown static pressure from the speed and elevation terms along a single ideal stream."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-AS01",
+      "kind": "assignment",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr03-d1"
+      ],
+      "reason": "Displaced volume appears, but the float calculation does not infer volume from a specified upthrust and then calculate solid weight using a separate solid density."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-AS02",
+      "kind": "assignment",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr04-d1"
+      ],
+      "reason": "Both rely on a terminal vertical-force balance with linear drag; the original activity explicitly includes buoyancy and rejects states outside its creeping-flow approximation."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-AS03",
+      "kind": "conceptual_assignment",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr01-v2"
+      ],
+      "reason": "The fixed-throughput area–speed comparison supports the idea, but a full-pipe model does not establish open-channel flow; comparison needs stated width and discharge conditions."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-AS04",
+      "kind": "assignment",
+      "method": "unsupported",
+      "activityIds": [],
+      "reason": "No draft converts a pressure difference across distinct exposed surfaces into a resultant load or tests the assumptions necessary for that inference."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP01",
+      "kind": "end_of_unit_numerical",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr04-d1"
+      ],
+      "reason": "The draft inputs particle size to find a conditional terminal speed, rather than inferring particle size from a measured speed with the applicability rechecked."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP02",
+      "kind": "end_of_unit_numerical",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "The independent drafts show discharge and unit conversion, then explicitly solve circular bore from chosen discharge and target speed. PR06 starts from measured total throughput rather than finding it at an inlet."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP03",
+      "kind": "end_of_unit_numerical",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1",
+        "lab-phys11-u06-pr01-v2"
+      ],
+      "reason": "The model explicitly divides discharge by cross-sectional area for mean speed, with circular geometry in PR05, even though its discharge is derived upstream."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP04",
+      "kind": "end_of_unit_numerical",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "PR06 directly performs the inverse circular bore operation from flow and speed; PR01/05 supply the continuity relationship used to obtain flow from another section."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP05",
+      "kind": "end_of_unit_numerical",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr07-d1",
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "PR07 solves exit speed from gravity head at equal pressures with negligible surface speed. Neither draft solves the equal-pressure elevation change between two sections with appreciable incoming speed."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP06",
+      "kind": "end_of_unit_numerical",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "It couples flow and ideal pressure change, but supplies one section speed instead of deriving both section speeds from a specified total throughput."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP07",
+      "kind": "end_of_unit_numerical",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "Pressure is solved between two states; the draft includes the level case and explicit conversion to absolute pressure under a shared reference."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP08",
+      "kind": "end_of_unit_numerical",
+      "method": "same_method",
+      "activityIds": [
+        "lab-phys11-u06-pr07-d1"
+      ],
+      "reason": "PR07 implements the equal-ambient large-reservoir/free-outlet head-to-speed reasoning and explicitly screens the finite-opening approximation."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP09",
+      "kind": "end_of_unit_numerical",
+      "method": "unsupported",
+      "activityIds": [],
+      "reason": "No draft infers fluid density from a pressure-head-to-speed model, tests identifiability, or resolves the required pressure-reference interpretation."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP10",
+      "kind": "end_of_unit_numerical",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "The kinetic term gives a pressure-change analogue; it does not compare separate external streams with justified equal total head."
+    },
+    {
+      "sourcePosition": "PHYS11-U06-NP11",
+      "kind": "end_of_unit_numerical",
+      "method": "partial",
+      "activityIds": [
+        "lab-phys11-u06-pr03-d1"
+      ],
+      "reason": "The maximum supported load idea transfers, but the draft does not account for lifting-gas weight and structure weight to recover remaining gas-supported payload."
+    }
+  ],
+  "recommendation": {
+    "pilotDecision": "The seven independently authored drafts are a coherent eligible ungraded practice scope for exact human review; none of the residual method gaps requires adding more content as a prerequisite to that limited pilot. This is not textbook completeness, final rights clearance, or publication authorization.",
+    "unsupportedCentralDemands": [
+      "AS04 pressure difference across different faces to signed net pressure load",
+      "NP09 inverse density from separately justified pressure and specific-energy measurements, with reference and identifiability checks"
+    ],
+    "priorityResiduals": [
+      "EX03 direct branch speed from known bore after allocation",
+      "AS03 open-channel conceptual transfer with width and discharge conditions",
+      "NP05 two moving sections at equal pressure, including infeasible head gain",
+      "NP01 inverse particle size with applicability recheck",
+      "NP11 gas-supported payload with gas and structure weight separated"
+    ],
+    "beforePublication": "Preserve all 19 textbook records privately under separate exact academic and publication-rights holds. Document source-proximity/guidebook status and exact eligible selection in the owner packet; do not claim any gap is closed by a shared equation alone. Mandatory protected and live gates remain unchanged."
+  },
+  "totals": {
+    "same_method": 8,
+    "partial": 9,
+    "unsupported": 2,
+    "printedPositions": 19,
+    "conceptualAssignments": 1,
+    "numericalTrackPositions": 18
+  }
+}
