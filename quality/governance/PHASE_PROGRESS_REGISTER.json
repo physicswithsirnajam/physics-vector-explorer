@@ -176,7 +176,7 @@
     "temporaryExecutionSequence": {
       "ownerDirectedOn": "2026-12-12",
       "scope": "Finish eligible Numerical Laboratory releases for Units 4–10 while the owner prepares unit-wise MCQ scans; then prioritize batch MCQ import and remaining Phase A coverage. This is an explicit execution-order exception, not completion or replacement of Phase A; active MCQ unit remains 7.",
-      "ownerReportedPublicationSwitch": "false; owner confirmed, fresh settings readback unavailable",
+      "ownerReportedPublicationSwitch": "false after 81-activity publication; owner-confirmed, no direct settings readback",
       "mcqIntake": {
         "ownerEstimatedQuestionCount": "3000+",
         "verifiedImportedCount": 0,
@@ -252,7 +252,9 @@
         "unit5": 2
       },
       "retainedCatalogueProof": "Read-only PR runner verifies historical public TAR and catalogue digests before current-head smoke",
-      "sourceRightsAndAcademicDecisions": "Unit 5 source-derived records remain separately held"
+      "sourceRightsAndAcademicDecisions": "Unit 5 source-derived records remain separately held",
+      "historical": true,
+      "supersededByDeploymentRun": 50207244508
     },
     "directPrintAudit": {
       "date": "2026-12-13",
@@ -289,30 +291,51 @@
       }
     },
     "latestDeployedRelease": {
-      "sourceRevision": "e2d1f21a6e4c70752c9f656b92b292041f035a33",
-      "reviewedPR": 575,
-      "reviewedHead": "d85150b8946b2b69769e5e52b3906638879d4923",
-      "deploymentRun": 49131603046,
+      "sourceRevision": "9c71a7eed75f58af03a404a249e719e9b49582b3",
+      "reviewedPR": 576,
+      "deploymentRun": 50207244508,
       "workflowStatus": "success",
       "activitiesByUnit": {
         "1": 15,
         "2": 11,
         "3": 18,
         "4": 25,
-        "5": 2
+        "5": 12
       },
-      "approvedActivities": 71,
+      "approvedActivities": 81,
+      "retainedActivities": 71,
       "retainedNumberedActivities": 26,
-      "independentOriginalActivities": 45,
-      "retainedUnit5FeedbackRecords": 32,
-      "approvedInventorySha256": "6f164941b5f852cd0b316f84f08a2008e1091989d9015237cf694bb8127e534b",
-      "productionTarSha256": "172cdec9650327907aaff8d1423a447a66d294c520fd9d7dee502e992eca8337",
-      "archiveFileHashesVerifiedLocally": 416,
-      "restrictedUrlAuditTarget": 13,
-      "externalLiveAuditStatus": "owner_reported_command_completed_exact_pass_output_not_seen",
-      "publicationSwitch": "false_verified_owner_browser_readback",
+      "independentOriginalActivities": 55,
+      "newUnit5CoreOriginals": [
+        "ALT03",
+        "ALT04",
+        "ALT06",
+        "ALT07",
+        "ALT08",
+        "ALT09",
+        "ALT10",
+        "ALT11"
+      ],
+      "newUnit5UngradedSupplements": [
+        "ALT05",
+        "ALT12"
+      ],
+      "approvedInventorySha256": "a7446a98dc865f49255abb5c7b11cc7e8aeb1f2ec9c65813e1642a697b9dcad8",
+      "productionTarSha256": "a0011d4e7ac61250271e8cda3e2465097c7e78af714b6f9e2f7abe1448c084a9",
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsVerifiedAbsent": 13,
+      "unit5LiveBrowserRoutesVerified": 12,
+      "externalLiveAuditStatus": "independently_verified_live",
+      "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback",
       "previousIndependentBaselineRetained": true,
-      "approvalScope": "Retained 59 records unchanged and 12 independent provisional ungraded originals; textbook-derived rights and academic holds unchanged"
+      "academicRightsHolds": {
+        "unit5ExactTextbookRecords": 11,
+        "partialMethodMatches": [
+          "EX02",
+          "NP07"
+        ]
+      },
+      "approvalScope": "Exact signed 81-activity release, public ungraded Learn and Explore; no rights, scoring or assessment approval inherited by later work."
     },
     "productionWorkflow": {
       "version": 1,
@@ -361,7 +384,7 @@
         "Use ChatGPT for coordination/source/science/routine code; use Codex selectively for complex implementation and private browser/build tasks. Preserve existing release gates; no extra paid service without permission."
       ],
       "currentRelease": {
-        "label": "71-activity cumulative release",
+        "label": "81-activity cumulative release",
         "stageStatus": [
           "complete",
           "complete",
@@ -370,31 +393,12 @@
           "complete",
           "complete",
           "complete",
-          "evidence_pending"
+          "complete"
         ],
-        "evidence": "Completion applies only to selected 71-record release, not whole-unit textbook coverage. All deployment jobs succeeded; owner reports live verification command completed but exact PASS output not inspected."
+        "evidence": "Run 50207244508. All 416 live files and 81 ordered records verified; retained 71 unchanged, 13 restricted paths returned 404. Unit 5 eligible selected scope only."
       },
       "nextMilestone": {
-        "label": "Unit 5 — complete eligible Numerical Laboratory scope",
-        "evidence": "Owner selected the exact eight original core candidates plus ALT05 and ALT12 separately as ungraded supplementary practice, for an 81-record candidate. The 71 retained, 79 core-only and 81 extended reviews passed at dea111c37a59. Selection is not exact-version approval, merge, signing or publication. All 11 exact textbook records remain privately held; 9 method equivalents and 2 partial matches are documented. Live remains 71.",
-        "selectionReview": {
-          "reviewRevision": "dea111c37a59f791510d6a0d9448c3e7598d9469",
-          "readOnlyWorkflowRun": 49687127315,
-          "retainedActivities": 71,
-          "coreOnlyRehearsalActivities": 79,
-          "ownerSelectedActivities": 81,
-          "supplementaryIds": [
-            "ALT05",
-            "ALT12"
-          ],
-          "status": "owner_selected_exact_version_approval_pending",
-          "signedPublicationArtifact": false,
-          "unresolvedHolds": [
-            "EX02 elapsed-time coast",
-            "NP07 refrigerator cooling-rate and COP",
-            "11 exact textbook records held privately"
-          ]
-        },
+        "label": "Unit 6 — Fluid Dynamics delivery pilot",
         "stageStatus": [
           "complete",
           "complete",
@@ -405,8 +409,23 @@
           "pending",
           "pending"
         ],
-        "next": "Complete Unit 5 first, including all 11 source-position dispositions and eligible practice, QC, reviewed merge, protected publication and live verification. Unit 6 inventory (19 positions) and full textbook recovery are preserved for the next unit. Proceed sequentially through Units 6–10, then reconcile all ten units including outstanding earlier-unit gaps. Retain separate academic/rights holds and MCQ Phase A Unit 7 priority.",
-        "evidence": "Unit 5 development review package at 455bfa442138a11132cc604aec8f63124e6d12e6 passed combined review. Four of eight stages complete. Draft #576 integration awaits exact-head CI and owner code review. Production remains at 71 activities, including two Unit 5 originals."
+        "evidence": "Draft PR #578: the owner approved the exact revised seven originals and eleven variants academically and confirmed independent-original publication rights for protected preparation only. All 81 live records and all 19 private textbook holds are preserved.",
+        "next": "Validate the exact code-only review revision. Freeze the actual protected main only after a separately authorized owner merge, then obtain exact artifact signatures and independent recovery before protected publication.",
+        "reviewPullRequest": 578,
+        "pilotCoverage": {
+          "crosswalk": "docs/numerical-laboratory/pages-deployment/UNIT6_PILOT_METHOD_CROSSWALK.json",
+          "reviewedPrivateDrafts": 7,
+          "privateIndependentPractice": 5,
+          "privateUngradedSupplements": 2,
+          "practiceMethodVariants": 11,
+          "sameMethod": 12,
+          "qualifiedMethod": 7,
+          "partialMethod": 0,
+          "unsupportedMethod": 0,
+          "exactTextbookPositionsPrivate": 19,
+          "releaseSelected": 7,
+          "liveUnit6": 0
+        }
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
@@ -531,7 +550,7 @@
           "integrate",
           "record"
         ],
-        "executionState": "unit_5_review_package_in_integration",
+        "executionState": "unit_6_private_candidate_under_integrated_quality_review",
         "pilotTasks": [
           {
             "id": "LAB-PILOT-ACADEMIC",
@@ -567,8 +586,8 @@
             "dependencies": [
               "LAB-PILOT-QC"
             ],
-            "status": "in_progress",
-            "evidence": "Draft PR #576 records the tested 79 and 81 review scopes. Owner selection is 81. The protected successor contract and exact owner approval are separate from code review; keep the PR unmerged until both the relevant decision and required checks are verified."
+            "status": "complete",
+            "evidence": "PR #576 merged at exact protected main. All 22 post-merge checks passed."
           },
           {
             "id": "LAB-PILOT-RELEASE",
@@ -577,8 +596,8 @@
             "dependencies": [
               "LAB-PILOT-INTEGRATE"
             ],
-            "status": "queued",
-            "evidence": "Deployed baseline: 71. Owner-selected release candidate: 81, including 8 new core originals and 2 separate ungraded supplements. Exact-version approval, signing, independent recovery, protected publication and live verification are pending."
+            "status": "complete",
+            "evidence": "Run 50207244508 and independent live audit verified all 81; 71 predecessor retained. Temporary enablement reset was owner-confirmed."
           }
         ],
         "reporting": "Report only meaningful deliverables, genuine blockers and consolidated owner actions; no routine relays. Measure real manual owner interactions, rework and release cycles.",
@@ -588,7 +607,51 @@
           "subsequent": "Return to Grade XI Phase A, expand Build Your Test unit by unit with owner-supplied scans after provenance, rights, scientific, duplicate, scenario, SLO and integration QC. Follow the syllabus-wide Phase A register, with Unit 7 next. Then Grade IX nine-unit development using existing owner banks and additional scans; reconcile overlapping collections before counting. Later portal appearance, engagement, achievement celebrations and other enhancements remain in backlog; no security or scoring changes implied.",
           "counts": "Owner estimates only: Grade XI additional MCQ scans to be supplied unit-wise; Grade IX over 2500 previously prepared and a separate approximately 3000-item collection. Actual unique, eligible and imported counts unknown."
         }
+      },
+      "priorUnit5SelectionReview": {
+        "reviewRevision": "dea111c37a59f791510d6a0d9448c3e7598d9469",
+        "readOnlyWorkflowRun": 49687127315,
+        "retainedActivities": 71,
+        "coreOnlyRehearsalActivities": 79,
+        "ownerSelectedActivities": 81,
+        "supplementaryIds": [
+          "ALT05",
+          "ALT12"
+        ],
+        "status": "published_and_verified_live",
+        "signedPublicationArtifact": true,
+        "unresolvedHolds": [
+          "EX02 elapsed-time coast",
+          "NP07 refrigerator cooling-rate and COP",
+          "11 exact textbook records held privately"
+        ]
       }
+    },
+    "priorVerified71Release": {
+      "sourceRevision": "e2d1f21a6e4c70752c9f656b92b292041f035a33",
+      "reviewedPR": 575,
+      "reviewedHead": "d85150b8946b2b69769e5e52b3906638879d4923",
+      "deploymentRun": 49131603046,
+      "workflowStatus": "success",
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 18,
+        "4": 25,
+        "5": 2
+      },
+      "approvedActivities": 71,
+      "retainedNumberedActivities": 26,
+      "independentOriginalActivities": 45,
+      "retainedUnit5FeedbackRecords": 32,
+      "approvedInventorySha256": "6f164941b5f852cd0b316f84f08a2008e1091989d9015237cf694bb8127e534b",
+      "productionTarSha256": "172cdec9650327907aaff8d1423a447a66d294c520fd9d7dee502e992eca8337",
+      "archiveFileHashesVerifiedLocally": 416,
+      "restrictedUrlAuditTarget": 13,
+      "externalLiveAuditStatus": "owner_reported_command_completed_exact_pass_output_not_seen",
+      "publicationSwitch": "false_verified_owner_browser_readback",
+      "previousIndependentBaselineRetained": true,
+      "approvalScope": "Retained 59 records unchanged and 12 independent provisional ungraded originals; textbook-derived rights and academic holds unchanged"
     }
   },
   "phaseOrder": [

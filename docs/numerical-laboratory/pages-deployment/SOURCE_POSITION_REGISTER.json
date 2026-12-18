@@ -1,7 +1,7 @@
 {
   "schema": "psn-lab-source-position-register-v1",
-  "updated": "2026-12-13",
-  "verifiedLiveBaseline": "d6e1039b7c6ece3808dac098ed47fc2c0a151a14",
+  "updated": "2026-12-18",
+  "verifiedLiveBaseline": "9c71a7eed75f58af03a404a249e719e9b49582b3",
   "evidence": {
     "retainedLiveCatalogueSha256": "063249b67e1cf6fb0e86971514d4e4b8d8b47142e4e0dfb47e9dc190689774de",
     "privateReviewArchiveSha256": "508dae1b9a0bf026cd954a27ee57adb8a4aabbf24b6e23b8fbb82bf7d7dda07e",
@@ -76,7 +76,20 @@
       "independentAdditions": 12,
       "stagedTarget": 71,
       "status": "selected_pending_protected_release",
-      "textbookDerivedHolds": "unchanged"
+      "textbookDerivedHolds": "unchanged",
+      "historical": true,
+      "supersededByDeploymentRun": 50207244508
+    },
+    "historicalVerifiedLiveBaseline": "d6e1039b7c6ece3808dac098ed47fc2c0a151a14",
+    "latestUnit5Publication": {
+      "deploymentRun": 50207244508,
+      "activityCount": 81,
+      "retainedActivityCount": 71,
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsDenied": 13,
+      "unit5BrowserRoutesVerified": 12,
+      "unit5ExactTextbookRecordsHeld": 11,
+      "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback"
     }
   },
   "units": [
@@ -1026,16 +1039,15 @@
         "lab-phys11-u03-original-alt13",
         "lab-phys11-u03-original-alt14",
         "lab-phys11-u03-original-alt15",
-        "lab-phys11-u03-original-alt16"
+        "lab-phys11-u03-original-alt16",
+        "lab-phys11-u03-original-alt17",
+        "lab-phys11-u03-original-alt18"
       ],
-      "liveCount": 16,
+      "liveCount": 18,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
       "nextEvidence": "Retain exact academic approval and model QC; unresolved third-party reproduction authorization. Companion navigation may link original practice without reproducing numbered problems.",
-      "selectedIndependentOriginalIds": [
-        "lab-phys11-u03-original-alt17",
-        "lab-phys11-u03-original-alt18"
-      ]
+      "selectedIndependentOriginalIds": []
     },
     {
       "unit": 4,
@@ -1338,9 +1350,17 @@
         "lab-phys11-u04-original-alt14",
         "lab-phys11-u04-original-alt15",
         "lab-phys11-u04-original-alt16",
-        "lab-phys11-u04-original-alt17"
+        "lab-phys11-u04-original-alt17",
+        "lab-phys11-u04-original-alt18",
+        "lab-phys11-u04-original-alt19",
+        "lab-phys11-u04-original-alt20",
+        "lab-phys11-u04-original-alt21",
+        "lab-phys11-u04-original-alt22",
+        "lab-phys11-u04-original-alt23",
+        "lab-phys11-u04-original-alt24",
+        "lab-phys11-u04-original-alt25"
       ],
-      "liveCount": 17,
+      "liveCount": 25,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
       "nextEvidence": "Resolve explicit source conditions, review exact selected revisions academically and retain rights hold; continue independent original model gaps.",
@@ -1352,16 +1372,7 @@
         "printedChapterRange": "53–76",
         "status": "Superseded for page-image inventory by owner-supplied scans; publisher authorization not established."
       },
-      "selectedIndependentOriginalIds": [
-        "lab-phys11-u04-original-alt18",
-        "lab-phys11-u04-original-alt19",
-        "lab-phys11-u04-original-alt20",
-        "lab-phys11-u04-original-alt21",
-        "lab-phys11-u04-original-alt22",
-        "lab-phys11-u04-original-alt23",
-        "lab-phys11-u04-original-alt24",
-        "lab-phys11-u04-original-alt25"
-      ],
+      "selectedIndependentOriginalIds": [],
       "notesReview": {
         "sourceSha256": "122c522828639f9530780899ed6acd81c03490f98449f52e1e64eb080ef3c13b",
         "reviewPackageSha256": "48bd3d7840e582d36ef6485345c9fa7cb441d50659eb079b3337f299b6a396ee",
@@ -1580,20 +1591,7 @@
           "methodCoverage": "full_with_documented_standard_assumptions"
         }
       ],
-      "liveIndependentOriginalIds": [],
-      "liveCount": 0,
-      "otherPrivateOriginalIds": [],
-      "completion": "not_certified_full_unit",
-      "nextEvidence": "Reuse the privately implemented and tested NP01 graph amendment; the earlier adapter gap is historical. All 11 exact records still require separate academic and publication-rights evidence. Selected original IDs are inventory only, not exact owner approval. See UNIT5_ACCEPTANCE_CROSSWALK.md for alternative practice and remaining gaps.",
-      "indexedCandidateReconciliation": {
-        "examples": 2,
-        "assignments": 2,
-        "exerciseNumericals": 7,
-        "numberedCount": 11,
-        "printedChapterRange": "77–87",
-        "status": "Superseded for page-image inventory by owner-supplied scans; publisher authorization not established."
-      },
-      "selectedIndependentOriginalIds": [
+      "liveIndependentOriginalIds": [
         "lab-phys11-u05-original-alt01",
         "lab-phys11-u05-original-alt02",
         "lab-phys11-u05-original-alt03",
@@ -1607,6 +1605,19 @@
         "lab-phys11-u05-original-alt05",
         "lab-phys11-u05-original-alt12"
       ],
+      "liveCount": 12,
+      "otherPrivateOriginalIds": [],
+      "completion": "not_certified_full_unit",
+      "nextEvidence": "Eligible Unit 5 scope is live; all 11 exact textbook records remain private, with EX02 and NP07 partial original method matches. Retain the archived private NP01 graph amendment and the Unit 5 acceptance crosswalk.",
+      "indexedCandidateReconciliation": {
+        "examples": 2,
+        "assignments": 2,
+        "exerciseNumericals": 7,
+        "numberedCount": 11,
+        "printedChapterRange": "77–87",
+        "status": "Superseded for page-image inventory by owner-supplied scans; publisher authorization not established."
+      },
+      "selectedIndependentOriginalIds": [],
       "directPrintSource": {
         "sha256": "ffbd8ee27e05ffc968f285dbd88be92d9670ba9f44f03ad0fc6c80e51cdd17da",
         "pages": [
@@ -1629,8 +1640,113 @@
     },
     {
       "unit": 6,
-      "inventoryScope": "incomplete_print_reconciliation",
+      "inventoryScope": "direct_print_numbering_reconciled_models_and_eligibility_pending",
       "numberedPositions": [
+        {
+          "position": "PHYS11-U06-EX01",
+          "sourceId": "PHYS11-U06-EX01",
+          "kind": "example",
+          "textbookNumber": "6.1",
+          "printedPages": "91",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-EX02",
+          "sourceId": "PHYS11-U06-EX02",
+          "kind": "example",
+          "textbookNumber": "6.2",
+          "printedPages": "94–95",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-EX03",
+          "sourceId": "PHYS11-U06-EX03",
+          "kind": "example",
+          "textbookNumber": "6.3",
+          "printedPages": "98–99",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-EX04",
+          "sourceId": "PHYS11-U06-EX04",
+          "kind": "example",
+          "textbookNumber": "6.4",
+          "printedPages": "105",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-AS01",
+          "sourceId": "PHYS11-U06-AS01",
+          "kind": "assignment",
+          "textbookNumber": "6.1",
+          "printedPages": "91",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-AS02",
+          "sourceId": "PHYS11-U06-AS02",
+          "kind": "assignment",
+          "textbookNumber": "6.2",
+          "printedPages": "95",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
+        {
+          "position": "PHYS11-U06-AS03",
+          "sourceId": "PHYS11-U06-AS03",
+          "kind": "assignment",
+          "textbookNumber": "6.3",
+          "printedPages": "99",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "conceptual_review_only",
+          "disposition": "conceptual assignment; not counted as a numerical"
+        },
+        {
+          "position": "PHYS11-U06-AS04",
+          "sourceId": "PHYS11-U06-AS04",
+          "kind": "assignment",
+          "textbookNumber": "6.4",
+          "printedPages": "106",
+          "activityId": null,
+          "sourceEvidence": "printed_numbering_and_private_manifest_reconciled",
+          "status": "held_source_and_rights",
+          "academicStatus": "exact_teacher_review_required",
+          "rightsStatus": "publisher_clearance_not_established",
+          "modelSetup": "no_canonical_model_index_entry"
+        },
         {
           "position": "PHYS11-U06-NP02",
           "kind": "exercise",
@@ -1738,8 +1854,35 @@
         "lab-phys11-u06-pr02"
       ],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "reopen exact chapter and compare all positions",
-      "selectedIndependentOriginalIds": []
+      "nextEvidence": "19 exact textbook positions remain held. Seven independent originals and eleven linked variants selected for protected preparation only; 12 direct and seven qualified method analogues. No Unit 6 activity is live.",
+      "selectedIndependentOriginalIds": [
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr02-v2",
+        "lab-phys11-u06-pr03-d1",
+        "lab-phys11-u06-pr04-d1",
+        "lab-phys11-u06-pr05-d1",
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr07-d1"
+      ],
+      "methodCoveragePlanning": {
+        "basis": "Private print-position reconciliation; candidate demands, not assessed mappings or exact public solutions.",
+        "flotation": 3,
+        "viscosityAndTerminalSpeed": 3,
+        "continuityIncludingConceptual": 5,
+        "bernoulliApplications": 7,
+        "coupledContinuityAndBernoulli": 1,
+        "selectionStatus": "owner_selected_for_protected_preparation"
+      },
+      "originalPilotMethodCrosswalk": "docs/numerical-laboratory/pages-deployment/UNIT6_PILOT_METHOD_CROSSWALK.json",
+      "privatePilotDraftIds": [
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr02-v2",
+        "lab-phys11-u06-pr03-d1",
+        "lab-phys11-u06-pr04-d1",
+        "lab-phys11-u06-pr05-d1",
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr07-d1"
+      ]
     },
     {
       "unit": 7,
