@@ -36,10 +36,18 @@ def reject(action, fragment):
         raise AssertionError("Unexpected acceptance")
 
 
-def main(public_parent, legacy_overlay):
+def main(public_parent, legacy_overlay, whole_fixture=None):
     parent = public_parent.read_bytes()
     assert pin(parent) == "e8d4760f2bd31c5f9362760738c02a15489c10eb9f743c1066f69dd54112f13c"
-    prospective = "a"*40
+    prospective = ("e" if whole_fixture is not None else "a")*40
+    complete = None
+    if whole_fixture is not None:
+        complete = whole_fixture.read_bytes()
+        assert 1_000_000 < len(complete) <= INPUT_LIMITS["expansion.json"]
+        wrapper = json.loads(complete)
+        assert wrapper["schema"]=="psn-lab-expansion-unit6-with-retained-v1" and wrapper["revision"]==prospective
+        inner=json.loads(base64.b64decode(wrapper["successorInnerBase64"],validate=True))
+        assert inner["revision"]==prospective and inner["baseProjectionSha256"]==pin(wire({"revision":prospective,"synthetic":"unit1.json"}))
     other = "b"*40
     commit = "c"*40
     with TemporaryDirectory(prefix="psn-u6-inner-fixture-") as temp:
@@ -54,7 +62,7 @@ def main(public_parent, legacy_overlay):
             "unit6": {"schema": "psn-lab-unit6-successor-v1", "revision": prospective,
                       "scope": "fixture-only", "proof": "fictional, not exact-owner approval"},
         }
-        envelopes = {"expansion.json": wire(body), **{
+        envelopes = {"expansion.json": complete if complete is not None else wire(body), **{
             name: wire({"revision": prospective, "synthetic": name}) for name in ("unit1.json", "unit5.json")
         }}
         for filename, raw in envelopes.items():
@@ -116,7 +124,7 @@ assert.throws(()=>overlay.readApprovedExpansion(data,process.argv[3],
 """, str(legacy_overlay),str(expansion),prospective],check=True)
         assert execution.returncode==0
         print(f"PASS exact existing v1 three-file transport reaches unchanged pre-stager edge; "
-              f"illustrative inner expansion {len(original):,}/{INPUT_LIMITS['expansion.json']:,} bytes; "
+              f"{'whole fixture' if complete is not None else 'illustrative inner'} expansion {len(original):,}/{INPUT_LIMITS['expansion.json']:,} bytes; "
               "five transport holds and unchanged legacy compositor refusal.")
 
 
@@ -124,5 +132,6 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("public_parent",type=Path)
     cli.add_argument("legacy_overlay",type=Path)
+    cli.add_argument("--whole-fixture",type=Path)
     args=cli.parse_args()
-    main(args.public_parent.resolve(),args.legacy_overlay.resolve())
+    main(args.public_parent.resolve(),args.legacy_overlay.resolve(),args.whole_fixture)

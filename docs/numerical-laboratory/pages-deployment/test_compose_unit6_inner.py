@@ -39,7 +39,7 @@ def setup(stage_zip, workspace):
     (workspace/"candidate-assets.json").write_bytes(wire({p:v.hex() for p,v in staged.items()}))
 
 
-def test(workspace):
+def test(workspace,stage_zip=None):
     proof = workspace/"fixture.json"
     request = json.loads((workspace/"request.json").read_bytes())
     kept = {n:bytes.fromhex(b) for n,b in json.loads((workspace/"published-parent.json").read_bytes()).items()}
@@ -49,7 +49,8 @@ def test(workspace):
     # Synthetic facts are independently assigned by the test, not inferred from the candidate packet.
     expected_ids = ["pr01-v2","pr02-v2","pr03-d1","pr04-d1","pr05-d1","pr06-d1","pr07-d1"]
     evidence = {"lab-phys11-u06-"+short:("a"*64,"b"*64) for short in expected_ids}
-    anchor = ProtectedExpectations("e"*40,"f"*40,"c"*64,evidence,
+    synthetic_unit1=wire({"revision":"e"*40,"synthetic":"unit1.json"})
+    anchor = ProtectedExpectations("e"*40,"f"*40,digest(synthetic_unit1),evidence,
                                    {n:digest(b) for n,b in staged_six.items()})
     outer = {"schema":SCHEMA,"revision":anchor.release_source,"baseProjectionSha256":anchor.unit1_projection_sha256,
              "retainedRuntimeBase64":b64(parent),"successorBase64":b64(proof.read_bytes())}
@@ -88,6 +89,39 @@ def test(workspace):
         except ValueError:
             continue
         raise AssertionError("Synthetic negative unexpectedly admitted")
+    if stage_zip is not None:
+        from retained_unit6_parent import (INVENTORY, PORTAL_UNIT6, SOURCE, WRAPPER,
+                                          compose_with_retained_parent)
+        from test_retained_unit6_parent import ZIP
+        stage_bytes=stage_zip.read_bytes()
+        assert digest(stage_bytes)==ZIP
+        with zipfile.ZipFile(BytesIO(stage_bytes)) as archive:
+            inv=archive.read("inventory.json")
+            assert digest(inv)==INVENTORY
+            obj=json.loads(inv)
+            assert obj["commit"]==SOURCE
+            prior=json.loads(Path(__file__).with_name("UNIT6_RETAINED_PUBLIC_OVERLAY_PINS.json").read_bytes())["files"]
+            with tarfile.open(fileobj=BytesIO(archive.read("artifact.tar"))) as tar:
+                retained={p:tar.extractfile("./"+p).read() for p in prior}
+                portal=tar.extractfile("./"+PORTAL_UNIT6).read()
+        assert prior=={p:digest(b) for p,b in retained.items()}
+        capsule=wire({"schema":"psn-lab-retained-public-overlay-v1","publishedRevision":SOURCE,
+                      "files":{p:b64(b) for p,b in retained.items()}})
+        packet=wire({"schema":WRAPPER,"revision":anchor.release_source,
+                     "retainedPublicBase64":b64(capsule),"successorInnerBase64":b64(wire(outer))})
+        args=dict(source_tree=Path(__file__).resolve().parents[3], packet=packet, transport_pin=digest(packet),
+                  expectations=anchor,portal_unit6=portal,staged_six=staged_six)
+        whole, whole_receipt=compose_with_retained_parent(**args)
+        assert whole=={**retained,**generated} and len(whole)==42
+        assert whole_receipt["laboratoryExpansionSha256"]==digest(packet)
+        for changed in ({"expectations":None},{"portal_unit6":b"unknown"},{"transport_pin":"0"*64}):
+            try:
+                compose_with_retained_parent(**{**args,**changed})
+            except ValueError:
+                continue
+            raise AssertionError("Whole overlay accepted unsupported trust inputs")
+        (workspace/"whole-expansion-fixture.json").write_bytes(packet)
+        print(f"PASS all 42 scoped Lab overlay paths; {len(packet):,} byte frozen-parent + signed fictional successor fits the single expansion input.")
     assert not (workspace/"artifact.tar").exists()
     print("PASS versioned inner compositor: exact frozen 81 + 7 fictional rows; seven actual staged bytes prepack-verified, 14 refusal cases, no output promotion.")
 
@@ -96,8 +130,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("workspace",type=Path)
     cli.add_argument("--prepare-from-stage",type=Path)
+    cli.add_argument("--whole-with-parent",type=Path)
     args = cli.parse_args()
     if args.prepare_from_stage:
         setup(args.prepare_from_stage,args.workspace)
     else:
-        test(args.workspace)
+        test(args.workspace,args.whole_with_parent)

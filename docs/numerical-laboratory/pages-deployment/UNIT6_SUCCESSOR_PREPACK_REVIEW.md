@@ -1,9 +1,9 @@
-# Unit 6 successor: prepack review, not admission
+# Unit 6 successor: stage validation, not release approval
 
-This detached component has no connection to the current Pages publisher.
-The production and recovery paths for the approved 81 remain unchanged.
-No review manifest, private textbook record, credential or owner signature is
-in this branch. Nothing here confers release, academic, assessment or rights
+The existing stager recognizes one new bounded inner schema in this draft.
+The running Pages workflow and the recovery paths for the approved 81 remain
+unchanged. No authorized Unit 6 selection, committed review anchors, private
+textbook record, credential or owner signature is in this branch. Nothing here confers release, academic, assessment or rights
 authority.
 
 The validator compares a successor against the exact public 81 runtime and
@@ -14,17 +14,22 @@ revisions, and scoped educator/rights evidence. It reuses the existing
 independent owner signature verifier without enrolling a key or rewriting
 the prior decision. The transport signature remains separate.
 
-The detached compositor verifies an in-memory seven-file overlay on the pinned
-public 81 baseline. It requires exact revision and authenticated academic/rights
-inputs supplied independently of the transport packet. A production successor
-still needs those trusted inputs, the real student renderer/desk, and a reviewed
-connection to the existing staging path. Verify actual final staged bytes before packaging,
-preserve prior recovery, and retain signed offline transport, independent
-restore/rebuild, and both protected reviewer environments. Do not wire the
-private reviewer into the publisher or reinterpret a historic owner signature
-on a new main revision. A disposable test proved that a small versioned inner envelope fits the existing
-three-input signed transport; no outer schema or permission change is needed
-for that shape. The unchanged legacy compositor rejects it.
+The six student-form assets use exact retained templates and a reviewed model
+mechanism without embedding practice records. The stager requires committed
+independent academic and original-rights evidence, reviewed asset pins, exact
+source-position selection, and a separately valid owner signature. It compares
+the 19 raw existing pages that the retained overlay replaces and refuses any
+unrelated edit instead of silently restoring an older page. The existing
+revision-bound Unit 1 reader must confirm the retained authorized projection.
+
+The signed expansion contains a bounded capsule of 39 exact previously public
+paths. A disposable full packet used 2,056,060 bytes of the existing 4 MiB
+cap and crossed the unchanged signed three-file transport edge. Historical
+packet formats still use their existing compositor. No private reviewer is
+wired to the publisher and no historical signature is rebound. Keep the
+existing independent recovery, transport signature, and both protected
+environments. Only activate after a human verifies the provenance and actual
+approval of the corresponding evidence, not merely that a hash exists.
 
 `node local-dev/math-foundation/unit6-successor/test-verify.cjs` runs fictional
 tests. With the authenticated Unit 5 archive and frozen checkout, run:
@@ -38,5 +43,16 @@ These use fictional records and disposable keys only. They cover exact 81
 preservation, correct existing Unit 6 portal route
 (`portal/unit-06-learning-desk-v95a.html`), malformed proof, missing or stale
 independent inputs, changed or colliding assets, and the unchanged transport.
-No artifact was promoted. Neither tests hosted deployment, live publication,
-or actual owner consent.
+Use `node scripts/test-unit6-student-form-browser.cjs <local-site> <pinned-public-81-js> --candidate`
+(with Playwright and `PSN_CHROMIUM` if needed) for the 88-route candidate
+regression, or omit the flag for the 81-route parent regression. This checks
+exact retained records, direct student routes, outcomes/units in the browser,
+Learn/Explore and invalid/reset, the Unit 6 portal link and supplementary desk,
+and denied paths. Keep all held inputs and rehearsal site output out of Git.
+
+Replaying the parent with the existing deterministic TAR packer matched the
+original 416-file archive. The actual stager built a fictional successor twice
+identically with 418 files from a clean disposable Git commit (411 retained verbatim, five scoped replacements
+including the runtime, and two additions). This was not a protected publisher
+run or evidence of independent owner recovery for Unit 6. No output was
+promoted and no real sign-off occurred.

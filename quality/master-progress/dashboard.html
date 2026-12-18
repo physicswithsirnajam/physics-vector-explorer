@@ -36,7 +36,7 @@ section{background:white;border:1px solid var(--border);border-radius:14px;paddi
 <p class="note">Numbers are recorded source positions, not guaranteed chapter totals. Unknown positions are not zero. Original alternatives are not exact textbook publication. Unit 3 counts five assignment prompts across four assignment numbers.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-labelledby="coverageHeading"><table><thead><tr><th>Unit</th><th>Examples</th><th>Assignments</th><th>Exercise numericals</th><th>Source scope</th><th>Exact numbered live</th><th>Independent originals deployed</th><th>Total deployed</th><th>Next evidence</th></tr></thead><tbody id="labRows"></tbody></table></div>
 <p class="note">No complete textbook-unit certification is inferred from a published practice activity. No student records, credentials or held questions displayed.</p>
-<div class="actions"><a href="../governance/PHASE_PROGRESS_REGISTER.json">Phase register</a><a href="../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json">Source-position register</a><a href="https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/49131603046">71-activity deployment evidence</a></div>
+<div class="actions"><a href="../governance/PHASE_PROGRESS_REGISTER.json">Phase register</a><a href="../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json">Source-position register</a><a href="https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50207244508">81-activity deployment evidence</a></div>
 </section><div id="generalProgress"><div id="load" class="notice" role="status" aria-live="polite">Reading repository inventories…</div>
 <div class="metrics" aria-label="Current Grade XI inventory">
  <div class="metric"><b id="totalMcqs">—</b><span>Grade XI published browser-practice MCQs</span></div>
@@ -139,6 +139,22 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
    ' owner-selected for release preparation. Ungraded supplements: '+(selection.supplementaryIds.join(', ')||'none')+
    '. Exact-version approval and protected publication are pending. This is not the live count.';
   $('labSelectionEvidence').href='https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/'+selection.readOnlyWorkflowRun;
+  $('labSelection').hidden=false;
+ }
+ const pilot=w.nextMilestone.pilotCoverage, reviewPr=w.nextMilestone.reviewPullRequest;
+ if(pilot && Number.isSafeInteger(reviewPr) && reviewPr>0 &&
+    [pilot.reviewedPrivateDrafts,pilot.privateIndependentPractice,pilot.privateUngradedSupplements,
+     pilot.exactTextbookPositionsPrivate,pilot.sameMethod,pilot.partialMethod,pilot.unsupportedMethod,
+     pilot.releaseSelected,pilot.liveUnit6].every(n=>Number.isSafeInteger(n)&&n>=0) &&
+    pilot.privateIndependentPractice+pilot.privateUngradedSupplements===pilot.reviewedPrivateDrafts){
+  $('labSelectionHeading').textContent='Unit 6 pilot review evidence';
+  $('labSelectionStatus').textContent=pilot.reviewedPrivateDrafts+' privately tested originals ('+
+   pilot.privateIndependentPractice+' independent, '+pilot.privateUngradedSupplements+' supplementary). '+
+   pilot.exactTextbookPositionsPrivate+' exact textbook positions remain private; original-practice method matches: '+
+   pilot.sameMethod+' direct, '+pilot.partialMethod+' partial, '+pilot.unsupportedMethod+
+   ' unsupported. '+pilot.releaseSelected+' selected for release; '+pilot.liveUnit6+' live.';
+  $('labSelectionEvidence').textContent='Open the Unit 6 review PR';
+  $('labSelectionEvidence').href='https://github.com/physicswithsirnajam/physics-vector-explorer/pull/'+reviewPr;
   $('labSelection').hidden=false;
  }
  const ops=w.supervisedOperations;

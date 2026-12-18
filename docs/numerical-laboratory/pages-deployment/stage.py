@@ -238,12 +238,29 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 staged_expansion.write_bytes(expansion)
                 pins["laboratory_expansion_sha256"] = expansion_pin
                 additions |= LAB_EXPANSION_ADD
-            generated = laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin)
             # Compare actual selected records against the keyless source-position inventory.
             # This gate does not infer publisher rights or academic approval from an ID.
-            register = json.loads((repo / "docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json").read_text(encoding="utf-8"))
+            register = json.loads(git(repo, "show", commit + ":docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json"))
             if register.get("schema") != "psn-lab-source-position-register-v1":
                 raise ValueError("Missing or incompatible Numerical Laboratory source-position register")
+            # Preserve the legacy reader for every other packet. The successor
+            # needs separately reviewed anchors in this same committed source.
+            schema = None
+            if expansion is not None:
+                try:
+                    declared = json.loads(expansion)
+                    if isinstance(declared,dict):
+                        schema = declared.get("schema")
+                except (UnicodeError, ValueError):
+                    pass
+            if schema == "psn-lab-expansion-unit6-with-retained-v1":
+                from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
+                generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
+                    source=commit, packet=expansion, transport_pin=expansion_pin, staged_unit1=staged_input,
+                    unit1_pin=lab_pin, register=register)
+                additions = OVERLAY_ADDITIONS
+            else:
+                generated = laboratory(review, site, staged_input, commit, lab_pin, staged_expansion, expansion_pin)
             prefix = "globalThis.PSNApprovedActivities = "
             payload = generated["numerical-laboratory/interface/approved-activities.js"].decode("utf-8")
             if not payload.startswith(prefix):

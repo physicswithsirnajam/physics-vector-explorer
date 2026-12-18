@@ -68,8 +68,8 @@ const server=http.createServer((req,res)=>{
     const csv=await page.request.get(base+'quality/master-progress/guidebook-crosswalk-v344.csv');
     assert.equal(csv.status(),200);
     assert.equal((await csv.text()).trimEnd().split('\n').length,319);
-    const selection=JSON.parse(fs.readFileSync(path.join(root,'quality/governance/PHASE_PROGRESS_REGISTER.json'),'utf8'))
-      .numericalLaboratory.productionWorkflow.nextMilestone.selectionReview;
+    const laboratory=JSON.parse(fs.readFileSync(path.join(root,'quality/governance/PHASE_PROGRESS_REGISTER.json'),'utf8')).numericalLaboratory;
+    const milestone=laboratory.productionWorkflow.nextMilestone, selection=milestone.selectionReview;
     if(selection?.status==='owner_selected_exact_version_approval_pending'){
       await page.locator('#labTab').click();
       await page.locator('#labSelection').waitFor({state:'visible'});
@@ -82,6 +82,18 @@ const server=http.createServer((req,res)=>{
       assert.match(shown,/not the live count/);
       assert.equal(await page.locator('#labSelectionEvidence').getAttribute('href'),
         'https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/'+selection.readOnlyWorkflowRun);
+      await page.locator('#generalTab').click();
+    }
+    if(milestone.pilotCoverage && milestone.reviewPullRequest){
+      await page.locator('#labTab').click();
+      await page.locator('#labSelection').waitFor({state:'visible'});
+      const shown=await page.locator('#labSelectionStatus').innerText(), c=milestone.pilotCoverage;
+      assert.equal(await page.locator('#labSelectionHeading').innerText(),'Unit 6 pilot review evidence');
+      assert.ok(shown.includes(c.exactTextbookPositionsPrivate+' exact textbook positions remain private'));
+      assert.ok(shown.includes(c.releaseSelected+' selected for release; '+c.liveUnit6+' live.'));
+      assert.equal(await page.locator('#labMetrics b').first().innerText(),String(laboratory.latestDeployedRelease.approvedActivities));
+      assert.equal(await page.locator('#labSelectionEvidence').getAttribute('href'),
+        'https://github.com/physicswithsirnajam/physics-vector-explorer/pull/'+milestone.reviewPullRequest);
       await page.locator('#generalTab').click();
     }
     assert.deepEqual(errors,[]);

@@ -78,6 +78,14 @@ def compose_unit6_inner(*, source_tree: Path, expansion_path: Path, transport_pi
     protected caller must load them and the reviewed staged asset bytes independently
     from verified repository/academic evidence. Kept unregistered until that exists.
     """
+    raw = pinned_file(expansion_path, transport_pin, CUMULATIVE_EXPANSION_LIMIT)
+    return compose_unit6_inner_bytes(source_tree=source_tree, raw=raw, transport_pin=transport_pin,
+                                     expectations=expectations, published_parent=published_parent,
+                                     staged_six=staged_six)
+
+
+def compose_unit6_inner_bytes(*, source_tree, raw, transport_pin, expectations, published_parent, staged_six):
+    """Same guarded overlay, for bytes taken from a separately verified wrapper."""
     if not isinstance(expectations, ProtectedExpectations):
         raise ValueError("Independently authenticated Unit 6 expectations are required")
     if not (re.fullmatch(r"[0-9a-f]{40}", expectations.release_source)
@@ -87,7 +95,8 @@ def compose_unit6_inner(*, source_tree: Path, expansion_path: Path, transport_pi
             and all(type(pins) is tuple and len(pins) == 2 and all(map(is_pin, pins))
                     for pins in expectations.independent_evidence.values())):
         raise ValueError("Missing independently authenticated Unit 6 source and evidence anchors")
-    raw = pinned_file(expansion_path, transport_pin, CUMULATIVE_EXPANSION_LIMIT)
+    if type(raw) is not bytes or not 0 < len(raw) <= CUMULATIVE_EXPANSION_LIMIT or digest(raw) != transport_pin:
+        raise ValueError("Unit 6 inner transport pin differs from the exact bytes")
     inner = decode(raw)
     exact(inner, {"schema", "revision", "baseProjectionSha256", "retainedRuntimeBase64", "successorBase64"})
     if (inner["schema"], inner["revision"], inner["baseProjectionSha256"]) != (

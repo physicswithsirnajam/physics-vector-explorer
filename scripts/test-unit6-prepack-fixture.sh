@@ -8,7 +8,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 chmod 700 "$tmp"
 mkdir -p "$tmp/docs/numerical-laboratory/pages-deployment" "$tmp/local-dev/math-foundation/unit6-successor"
-for f in unit6_candidate.py test_unit6_candidate.py test_unit6_protected_fixture.py compose_unit6_inner.py test_compose_unit6_inner.py; do
+for f in unit6_candidate.py test_unit6_candidate.py test_unit6_protected_fixture.py compose_unit6_inner.py test_compose_unit6_inner.py render_unit6_assets.py test_render_unit6_assets.py inspect_render_unit6_fixture.py retained_unit6_parent.py test_retained_unit6_parent.py UNIT6_RETAINED_PUBLIC_OVERLAY_PINS.json test_unit6_inner_transport.py stage.py unit6_stage.py test_unit6_full_stage.py; do
   cp -- "$standalone/docs/numerical-laboratory/pages-deployment/$f" "$tmp/docs/numerical-laboratory/pages-deployment/"
 done
 cp -- "$standalone/local-dev/math-foundation/unit6-successor/"*.cjs "$tmp/local-dev/math-foundation/unit6-successor/"
@@ -20,13 +20,17 @@ tests="$tmp/docs/numerical-laboratory/pages-deployment"
 extras=()
 if [[ -n "${3:-}" ]]; then
   stage="$(realpath -- "$3")"
-  python3 -B "$tests/test_compose_unit6_inner.py" "$tmp/fixture" --prepare-from-stage "$stage"
+  python3 -B "$tests/test_render_unit6_assets.py" "$stage" "$standalone/local-dev/math-foundation/unit6-review/review-models.js" "$tmp/fixture"
   cmp -- "$parent" "$tmp/fixture/retained-public.js"
-  extras=("$tmp/fixture/candidate-assets.json")
+  extras=("$tmp/fixture/candidate-assets.json" --physical-demo)
 fi
 node "$tmp/local-dev/math-foundation/unit6-successor/test-verify.cjs" "$parent" "$tmp/fixture" "${extras[@]}"
 python3 -B "$tests/test_unit6_candidate.py"
 python3 -B "$tests/test_unit6_protected_fixture.py" "$tmp/fixture" "$parent"
 if [[ -n "${3:-}" ]]; then
-  python3 -B "$tests/test_compose_unit6_inner.py" "$tmp/fixture"
+  python3 -B "$tests/test_retained_unit6_parent.py" "$stage"
+  python3 -B "$tests/test_compose_unit6_inner.py" "$tmp/fixture" --whole-with-parent "$stage"
+  python3 -B "$tests/inspect_render_unit6_fixture.py" "$stage" "$tmp/fixture" "$tmp/student-form"
+  python3 -B "$tests/test_unit6_full_stage.py" "$standalone" "$stage" "$tmp/student-form"
+  python3 -B "$tests/test_unit6_inner_transport.py" "$parent" "$main/local-dev/math-foundation/interface/release-overlay.cjs" --whole-fixture "$tmp/fixture/whole-expansion-fixture.json"
 fi

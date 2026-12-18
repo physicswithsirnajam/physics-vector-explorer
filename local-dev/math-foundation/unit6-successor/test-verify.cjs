@@ -128,6 +128,24 @@ if (process.argv[3]){
   // Only run in the disposable test checkout. This never uses or replaces an existing key.
   const dir=process.argv[3];
   const trial=fresh();
+  if(process.argv[5]==='--physical-demo'){
+    // Independent fictional values chosen only to reach each student-form model.
+    const demo=[
+      [27,21,-.72], [1041,9.7,1.7,103], [4.4,986,.071,.24],
+      [.41,2045,923,.33,5.5], [53,47,.67,-.24,-3.8],
+      [1.42,1.6,0,4,.40], [.59,11,.064,1],
+    ];
+    for (const [i,entry] of trial.entries.entries()){
+      entry.record.title='Fictional renderer check '+(i+1);
+      for(const [j,input] of entry.record.inputs.entries()){
+        const v=demo[i][j];
+        input.original=v;
+        input.min=input.discrete?Math.min(0,v):v-.01;
+        input.max=input.discrete?Math.max(1,v+1):v+.01;
+        input.step=input.discrete?1:.01;
+      }
+    }
+  }
   const approved=fs.readFileSync(process.argv[2]);
   const trialContext=bind(trial,[...readApprovedRuntime(approved,false),...trial.entries.map(e=>e.record)]);
   trialContext.retainedAsset=approved;
