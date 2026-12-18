@@ -2,9 +2,11 @@
 
 The existing stager recognizes one new bounded inner schema in this draft.
 The running Pages workflow and the recovery paths for the approved 81 remain
-unchanged. No authorized Unit 6 selection, committed review anchors, private
-textbook record, credential or owner signature is in this branch. Nothing here confers release, academic, assessment or rights
-authority.
+unchanged. The initial rehearsal did not include a Unit 6 selection or review anchors.
+The owner subsequently approved the exact selected originals and variants for
+protected preparation only; see [the protected sequence](UNIT6_PROTECTED_RELEASE_SEQUENCE.md).
+No private textbook record, credential or exact-release owner signature is in
+this branch. Neither the rehearsal nor the selection authorizes publishing.
 
 The validator compares a successor against the exact public 81 runtime and
 its legacy desk/flag suffix, then verifies the seven exact ordered appended
