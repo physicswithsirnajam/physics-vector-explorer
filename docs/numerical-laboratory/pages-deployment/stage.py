@@ -253,7 +253,7 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                         schema = declared.get("schema")
                 except (UnicodeError, ValueError):
                     pass
-            if schema == "psn-lab-expansion-unit6-with-retained-v1":
+            if schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
                     source=commit, packet=expansion, transport_pin=expansion_pin, staged_unit1=staged_input,

@@ -8,6 +8,8 @@ const root=fs.realpathSync(process.argv[2]);
 const approvedParent=fs.readFileSync(process.argv[3]);
 const {readApprovedRuntime}=require('../local-dev/math-foundation/unit6-successor/retained-prefix.cjs');
 const candidate=process.argv.includes('--candidate');
+const variants=process.argv.includes('--variants');
+const methods=require('../local-dev/math-foundation/unit6-review/method-physics.js');
 const old=readApprovedRuntime(approvedParent,false);
 const expectedDirs=['/numerical-laboratory/','/portal/','/shared/'];
 const mime={'.json':'application/json','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'};
@@ -62,6 +64,44 @@ const server=createServer((req,res)=>{
    await expect(supplements).toHaveCount(1);
    assert.deepEqual(await supplements.getByRole('link').evaluateAll(a=>a.map(x=>new URL(x.href).hash.slice(1)).sort()),
      ['lab-phys11-u06-pr02-v2','lab-phys11-u06-pr04-d1']);
+   if(variants){
+    const panel=page.locator('[data-unit6-variants]');
+    await expect(panel.locator('option')).toHaveCount(11);
+    assert.deepEqual(await panel.locator('option').evaluateAll(o=>o.map(x=>x.value).sort()),Object.keys(methods.specs).sort());
+    for(const [key,model] of Object.entries(methods.specs)){
+     await page.goto(desk+'?method='+key+'#method-variants');
+     await expect(panel.locator('h3').first()).toHaveText(model.title);
+     const result=panel.locator('#unit6-method-output dl');
+     await expect(result).toBeVisible();
+     await expect(panel.getByRole('img')).toHaveCount(['panel-force','paired-streams','inverse-density'].includes(key)?2:1);
+     await expect(panel.locator('figcaption').last()).toContainText('Horizontal axis:');
+     await panel.getByText('Show graph values',{exact:true}).click();
+     await expect(panel.getByRole('table',{name:'Calculated graph values'})).toBeVisible();
+     const baseline=await result.innerText();
+     const input=panel.locator('input').first();
+     await expect(input).toHaveJSProperty('readOnly',true);
+     await panel.getByRole('button',{name:'Explore',exact:true}).click();
+     assert.equal(await panel.locator('input').evaluateAll(inputs=>inputs.every(i=>i.validity.valid)),true,key+' defaults are not on their numeric steps');
+     await expect(input).toHaveJSProperty('readOnly',false);
+     await input.fill('');
+     await expect(panel.getByRole('alert')).not.toBeEmpty();
+     await expect(result).toHaveCount(0);
+     await expect(panel.getByRole('img')).toHaveCount(0);
+     await input.fill(String(Number(await input.getAttribute('max'))+100));
+     await expect(result).toHaveCount(0);
+     await panel.getByRole('button',{name:'Reset to Learn values'}).click();
+     await expect(result).toHaveText(baseline,{useInnerText:true});
+     await panel.getByRole('button',{name:'Learn',exact:true}).click();
+     await expect(input).toHaveJSProperty('readOnly',true);
+     await page.setViewportSize({width:320,height:840});
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),key+' mobile overflow');
+     await page.emulateMedia({media:'print'});
+     await expect(panel.locator('h3').first()).toBeVisible();
+     await page.emulateMedia({media:null});
+     await page.setViewportSize({width:390,height:840});
+    }
+    console.log('PASS 11 linked Learn/Explore method routes, guarded edits, reset, accessible plots and values, 320px and print.');
+   }
   }
   for(const [index,item] of records.entries()){
    if(process.argv.includes('--new-only')&&index<81)continue;
@@ -83,6 +123,18 @@ const server=createServer((req,res)=>{
     await expect(back).toHaveAttribute('href',/unit-06-numerical-laboratory\.html$/);
     assert.deepEqual(item.modes,['learn','explore']); assert.deepEqual(item.source.slo,[]);
     assert.equal(item.source.strictSummativeEligible,false);
+    if(variants){
+     if(process.argv.includes('--reviewed-content')&&item.id.endsWith('pr02-v2')){
+      await expect(page.locator('#activity-title')).toHaveText('Pressure below a liquid surface');
+     }
+     const related=Object.entries(methods.specs).filter(([,m])=>item.id.split('-').at(-2)===m.model);
+     const links=await page.locator('#source-line a').evaluateAll(a=>a.map(x=>new URL(x.href).searchParams.get('method')));
+     assert.deepEqual(links,related.map(([key])=>key));
+     if(item.id.endsWith('pr07-d1')){
+      await expect(page.locator('#physical-setup desc')).toContainText('not the circular area');
+      await expect(page.locator('#physical-setup')).toContainText('Liquid free surface');
+     }
+    }
    }
    await page.getByRole('button',{name:'Explore',exact:true}).click();
    const before=await result.innerText();

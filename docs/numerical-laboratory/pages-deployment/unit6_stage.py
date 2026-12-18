@@ -11,7 +11,7 @@ from compose import (
 from compose_unit6_inner import (
     ADDITIONS, ProtectedExpectations, RUNTIME, clean_b64, digest, exact, is_pin,
 )
-from render_unit6_assets import render_six
+from render_unit6_assets import canonical_defaults, render_six
 from retained_unit6_parent import (
     PORTAL_UNIT6, WRAPPER, compose_with_retained_parent, require_unchanged_legacy_source, retained_public_overlay,
 )
@@ -34,7 +34,11 @@ def committed_anchors(repo, source, selected):
     if git.returncode or not hashlib.sha256(raw).digest()==hashlib.sha256(git.stdout).digest():
         raise ValueError("Unit 6 academic and rights anchors differ from the reviewed commit")
     data=decode(raw)
-    exact(data,{"schema","reviewSource","scope","evidence","assetSha256","modelWaterCondition"})
+    exact(data,{"schema","reviewSource","scope","evidence","assetSha256","modelWaterCondition","variantDefaultsSha256",
+                "variantAcademicApprovalSha256","variantRightsClearanceSha256"})
+    vd,va,vr=(data[k] for k in ("variantDefaultsSha256","variantAcademicApprovalSha256","variantRightsClearanceSha256"))
+    if not all(map(is_pin,(vd,va,vr))) or len({vd,va,vr})!=3:
+        raise ValueError("Separate independently reviewed method default, academic, and rights fingerprints are required")
     if (data["schema"]!=SCHEMA or data["scope"]!="approved_independent_ungraded_learn_explore_only"
         or not isinstance(data["reviewSource"],str) or not re.fullmatch(r"[a-f0-9]{40}",data["reviewSource"])):
         raise ValueError("Unit 6 evidence does not specify the exact independent release review")
@@ -79,14 +83,18 @@ def authorized_unit6_overlay(*, repo, source_tree, site, source, packet, transpo
     if type(packet) is not bytes or not 0 < len(packet) <= CUMULATIVE_EXPANSION_LIMIT or digest(packet)!=transport_pin:
         raise ValueError("Unit 6 expansion differs from the verified transport")
     outer=decode(packet)
-    exact(outer,{"schema","revision","retainedPublicBase64","successorInnerBase64"})
+    exact(outer,{"schema","revision","retainedPublicBase64","successorInnerBase64","methodDefaults"})
     if outer["schema"]!=WRAPPER or outer["revision"]!=source:
         raise ValueError("Exact Unit 6 expansion must match reviewed main")
     require_unchanged_legacy_source(repo,source)
     prior=retained_public_overlay(clean_b64(outer["retainedPublicBase64"]))
     portal=bounded_file(site / PORTAL_UNIT6, 256 * 1024)
     mechanism=bounded_file(source_tree / MECHANISM_PATH, 256 * 1024)
-    staged_six=render_six({**prior,PORTAL_UNIT6:portal},mechanism,anchor["modelWaterCondition"])
+    defaults=outer["methodDefaults"]
+    if digest(canonical_defaults(defaults))!=anchor["variantDefaultsSha256"]:
+        raise ValueError("Method variants differ from the independently reviewed exact defaults")
+    staged_six=render_six({**prior,PORTAL_UNIT6:portal},mechanism,anchor["modelWaterCondition"],
+                          variant_defaults=defaults,source_tree=source_tree)
     expectations=ProtectedExpectations(source,anchor["reviewSource"],unit1_pin,evidence,anchor["assetSha256"])
     overlay,receipt=compose_with_retained_parent(source_tree=source_tree,packet=packet,transport_pin=transport_pin,
        expectations=expectations,portal_unit6=portal,staged_six=staged_six)

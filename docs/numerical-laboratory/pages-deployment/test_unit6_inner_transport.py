@@ -45,7 +45,7 @@ def main(public_parent, legacy_overlay, whole_fixture=None):
         complete = whole_fixture.read_bytes()
         assert 1_000_000 < len(complete) <= INPUT_LIMITS["expansion.json"]
         wrapper = json.loads(complete)
-        assert wrapper["schema"]=="psn-lab-expansion-unit6-with-retained-v1" and wrapper["revision"]==prospective
+        assert wrapper["schema"]=="psn-lab-expansion-unit6-with-retained-v2" and wrapper["revision"]==prospective
         inner=json.loads(base64.b64decode(wrapper["successorInnerBase64"],validate=True))
         assert inner["revision"]==prospective and inner["baseProjectionSha256"]==pin(wire({"revision":prospective,"synthetic":"unit1.json"}))
     other = "b"*40

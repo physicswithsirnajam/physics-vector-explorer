@@ -90,6 +90,7 @@ def test(workspace,stage_zip=None):
             continue
         raise AssertionError("Synthetic negative unexpectedly admitted")
     if stage_zip is not None:
+        from test_unit6_variant_values import VARIANTS
         from retained_unit6_parent import (INVENTORY, PORTAL_UNIT6, SOURCE, WRAPPER,
                                           compose_with_retained_parent)
         from test_retained_unit6_parent import ZIP
@@ -108,7 +109,7 @@ def test(workspace,stage_zip=None):
         capsule=wire({"schema":"psn-lab-retained-public-overlay-v1","publishedRevision":SOURCE,
                       "files":{p:b64(b) for p,b in retained.items()}})
         packet=wire({"schema":WRAPPER,"revision":anchor.release_source,
-                     "retainedPublicBase64":b64(capsule),"successorInnerBase64":b64(wire(outer))})
+                     "retainedPublicBase64":b64(capsule),"successorInnerBase64":b64(wire(outer)),"methodDefaults":VARIANTS})
         args=dict(source_tree=Path(__file__).resolve().parents[3], packet=packet, transport_pin=digest(packet),
                   expectations=anchor,portal_unit6=portal,staged_six=staged_six)
         whole, whole_receipt=compose_with_retained_parent(**args)

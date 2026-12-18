@@ -69,7 +69,7 @@ def retained_public_overlay(raw):
 
 
 PORTAL_UNIT6 = "portal/unit-06-learning-desk-v95a.html"
-WRAPPER = "psn-lab-expansion-unit6-with-retained-v1"
+WRAPPER = "psn-lab-expansion-unit6-with-retained-v2"
 
 
 def compose_with_retained_parent(*, source_tree, packet, transport_pin, expectations, portal_unit6, staged_six):
@@ -78,11 +78,13 @@ def compose_with_retained_parent(*, source_tree, packet, transport_pin, expectat
     The existing outer transport can pin this single expansion input. The old
     approved bytes can never supply fresh authority: the new delta still runs
     the existing owner-key verifier and receives independent expectations.
+    This lower helper alone does not approve method defaults; the protected
+    stage authenticates them independently before producing the six assets.
     """
     if type(packet) is not bytes or not 0 < len(packet) <= CUMULATIVE_EXPANSION_LIMIT or digest(packet)!=transport_pin:
         raise ValueError("Whole expansion transport pin does not match")
     outer=decode(packet)
-    exact(outer, {"schema","revision","retainedPublicBase64","successorInnerBase64"})
+    exact(outer, {"schema","revision","retainedPublicBase64","successorInnerBase64","methodDefaults"})
     if (outer["schema"]!=WRAPPER or not isinstance(expectations, ProtectedExpectations)
         or outer["revision"]!=expectations.release_source or type(portal_unit6) is not bytes
         or digest(portal_unit6)!=REPLACEMENTS[PORTAL_UNIT6]):

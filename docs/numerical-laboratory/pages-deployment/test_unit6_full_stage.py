@@ -18,7 +18,8 @@ from stage import stage
 from test_retained_unit6_parent import ZIP
 from unit6_stage import ANCHOR_PATH, SCHEMA, authorized_unit6_overlay
 from compose_unit6_inner import REPLACEMENTS, ADDITIONS, RUNTIME, SCHEMA as INNER
-from render_unit6_assets import render_six
+from render_unit6_assets import canonical_defaults, render_six
+from test_unit6_variant_values import VARIANTS
 from retained_unit6_parent import WRAPPER,SOURCE,require_unchanged_legacy_source
 BANK="question-bank/grade-11/"
 
@@ -42,7 +43,8 @@ def exercise(repo, parent, student_form):
     assert len(new_fake)==7 and all(r["title"].startswith("Fictional renderer check ") for r in new_fake)
     water={"density":997.7,"roomAbsolute":102,"vaporAbsolute":2.12,"temperatureC":19}
     old_templates={name:(parent/name).read_bytes() for name in REPLACEMENTS}
-    assets=render_six(old_templates,(repo/"local-dev/math-foundation/unit6-review/review-models.js").read_bytes(),water)
+    assets=render_six(old_templates,(repo/"local-dev/math-foundation/unit6-review/review-models.js").read_bytes(),water,
+                      variant_defaults=VARIANTS,source_tree=repo)
     pins={path:h(raw) for path,raw in assets.items()}
     evidence={r["id"]:{"academicApprovalSha256":h(w(["fictional academic",r["id"]])),
         "independentOriginalRightsClearanceSha256":h(w(["fictional rights",r["id"]]))} for r in new_fake}
@@ -64,7 +66,10 @@ def exercise(repo, parent, student_form):
         run("openssl","genpkey","-algorithm","Ed25519","-out",key)
         (src/PROOF).write_bytes(run("openssl","pkey","-in",key,"-pubout"))
         data={"schema":SCHEMA,"reviewSource":review,"scope":"approved_independent_ungraded_learn_explore_only",
-              "evidence":evidence,"assetSha256":pins,"modelWaterCondition":water}
+              "evidence":evidence,"assetSha256":pins,"modelWaterCondition":water,
+              "variantDefaultsSha256":h(canonical_defaults(VARIANTS)),
+              "variantAcademicApprovalSha256":h(w(["fixture variant academic"])),
+              "variantRightsClearanceSha256":h(w(["fixture variant rights"]))}
         (src/ANCHOR_PATH).write_bytes(w(data))
         reg=src/P/"SOURCE_POSITION_REGISTER.json"
         r=json.loads(reg.read_bytes())
@@ -105,7 +110,7 @@ def exercise(repo, parent, student_form):
         signed=run("node","-e",js,src/V,key,input=envelope)
         whole_prefix=w({"schema":INNER,"revision":source,"baseProjectionSha256":h(unit1.read_bytes()),
             "retainedRuntimeBase64":b64(prior_path.read_bytes()),"successorBase64":b64(signed)})
-        packets={"schema":WRAPPER,"revision":source,"retainedPublicBase64":b64(cap),"successorInnerBase64":b64(whole_prefix)}
+        packets={"schema":WRAPPER,"revision":source,"retainedPublicBase64":b64(cap),"successorInnerBase64":b64(whole_prefix),"methodDefaults":VARIANTS}
         expansion.write_bytes(w(packets))
         def build(target,approved_inventory=None):
             return stage(src,source,src/P/"exclude.txt",T/target,approved_inventory,feedback,h(feedback.read_bytes()),
@@ -125,6 +130,10 @@ def exercise(repo, parent, student_form):
         expansion.write_bytes(w({**packets,"revision":"a"*40}))
         reject("Exact Unit 6 expansion",lambda:build("stale"))
         assert not (T/"stale").exists()
+        modified={**VARIANTS,"panel-force":{**VARIANTS["panel-force"],"area":.151}}
+        expansion.write_bytes(w({**packets,"methodDefaults":modified}))
+        reject("differ from the independently reviewed exact defaults",lambda:build("modified-variant"))
+        assert not (T/"modified-variant").exists()
         reject("No exact independent Unit 6 source-position selection",lambda:authorized_unit6_overlay(
             repo=src,source_tree=src,site=parent,source=source,packet=b"",transport_pin="",staged_unit1=unit1,
             unit1_pin=h(unit1.read_bytes()),register={"units":[{"unit":6,"selectedIndependentOriginalIds":[]}]}))

@@ -9,6 +9,7 @@ import zipfile
 
 from render_unit6_assets import REPLACEMENTS, ADDITIONS, F, render_six
 from compose_unit6_inner import RUNTIME
+from test_unit6_variant_values import VARIANTS
 
 def main(stage, mechanism, at):
     root = at.resolve()
@@ -18,14 +19,14 @@ def main(stage, mechanism, at):
     public = original.pop(RUNTIME)
     renderer = mechanism.read_bytes()
     water = {"density":997.7,"roomAbsolute":102,"vaporAbsolute":2.12,"temperatureC":19}
-    candidate = render_six(original, renderer, water)
-    assert candidate == render_six(original, renderer, water)
+    candidate = render_six(original, renderer, water,variant_defaults=VARIANTS,source_tree=mechanism.parents[3])
+    assert candidate == render_six(original, renderer, water,variant_defaults=VARIANTS,source_tree=mechanism.parents[3])
     assert set(candidate) == set(REPLACEMENTS) | ADDITIONS and len(candidate) == 6
     assert all(b"Fictional renderer" not in raw and b"PSNU6IsolatedPreview" not in raw
                and b"unit-06-private-review" not in raw for raw in candidate.values())
     desk = candidate["portal/unit-06-numerical-laboratory.html"]
     assert desk.count(b"?unit=6#lab-phys11-u06-") == 7
-    assert b"Supplementary ungraded practice" in desk
+    assert b"Supplementary ungraded practice" in desk and b"data-unit6-variants" in desk
     assert candidate[F+"index.html"].index(b"unit6-models.js") < candidate[F+"index.html"].index(b"../math.js")
     assert b'<a href="unit-06-numerical-laboratory.html"' in candidate["portal/unit-06-learning-desk-v95a.html"]
     for source, model, conditions in [

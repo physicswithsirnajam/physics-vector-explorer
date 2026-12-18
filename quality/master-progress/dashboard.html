@@ -150,8 +150,10 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
   $('labSelectionHeading').textContent='Unit 6 pilot review evidence';
   $('labSelectionStatus').textContent=pilot.reviewedPrivateDrafts+' privately tested originals ('+
    pilot.privateIndependentPractice+' independent, '+pilot.privateUngradedSupplements+' supplementary). '+
+   (Number.isSafeInteger(pilot.practiceMethodVariants)?pilot.practiceMethodVariants+' linked method variants. ':'')+
    pilot.exactTextbookPositionsPrivate+' exact textbook positions remain private; original-practice method matches: '+
-   pilot.sameMethod+' direct, '+pilot.partialMethod+' partial, '+pilot.unsupportedMethod+
+   pilot.sameMethod+' direct, '+(Number.isSafeInteger(pilot.qualifiedMethod)?pilot.qualifiedMethod+' qualified, ':'')+
+   pilot.partialMethod+' partial, '+pilot.unsupportedMethod+
    ' unsupported. '+pilot.releaseSelected+' selected for release; '+pilot.liveUnit6+' live.';
   $('labSelectionEvidence').textContent='Open the Unit 6 review PR';
   $('labSelectionEvidence').href='https://github.com/physicswithsirnajam/physics-vector-explorer/pull/'+reviewPr;

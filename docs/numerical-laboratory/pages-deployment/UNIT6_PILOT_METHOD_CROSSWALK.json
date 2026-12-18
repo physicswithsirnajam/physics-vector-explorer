@@ -1,6 +1,6 @@
 {
   "schema": "psn-unit6-original-method-crosswalk-proposal-v1",
-  "scope": "Metadata-only coverage proposal for seven independent draft activities. No source wording, givens, answers, diagrams, approval, or publication.",
+  "scope": "Metadata-only method coverage for the retained seven independently authored originals and eleven ungraded variants in PR #578; no textbook wording, givens, answers, approval, or publication.",
   "sourceIndex": {
     "edition": "NBF Grade XI Physics, May 2025 second edition; printed pp. 88–111",
     "manifestId": "PHYS11-U06-NUMERICALS-EXAMPLES-ASSIGNMENTS-EOU-20261205",
@@ -48,7 +48,8 @@
   "meaning": {
     "same_method": "The independent draft demonstrably practices the decisive reasoning/calculation; it is not an exact textbook solution or a claim of edition-wide coverage.",
     "partial": "A meaningful subskill is practiced, but an identifiable operation, context or modeling assumption is missing.",
-    "unsupported": "No draft demonstrates the central transfer operation or physical boundary; related background is not counted."
+    "unsupported": "No draft demonstrates the central transfer operation or physical boundary; related background is not counted.",
+    "qualified_method": "The target operation is explicitly practiced, but narrower applicability or source-to-practice transfer conditions must be stated; not counted as unconditional equivalence."
   },
   "scopeControls": {
     "all19ExactTextbookPositions": "Held privately; exact-version educator approval and separate publisher rights clearance are unresolved.",
@@ -61,31 +62,36 @@
     {
       "sourcePosition": "PHYS11-U06-EX01",
       "kind": "worked_example",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
         "lab-phys11-u06-pr03-d1"
       ],
-      "reason": "Displaced-fluid buoyancy is explicit; the draft does not start from a fully immersed object's geometry and calculate its upthrust independently."
+      "reason": "Geometry supplies the volume for a fully submerged cylinder; liquid density then gives the upward force. The specific textbook object is held.",
+      "methodVariantKeys": [
+        "immersed-cylinder"
+      ]
     },
     {
       "sourcePosition": "PHYS11-U06-EX02",
       "kind": "worked_example",
-      "method": "same_method",
+      "method": "qualified_method",
       "activityIds": [
         "lab-phys11-u06-pr04-d1"
       ],
-      "reason": "The trial state directly evaluates viscous drag and adds a low-Reynolds applicability check."
+      "reason": "The trial state directly evaluates viscous drag and adds a low-Reynolds applicability check.",
+      "qualification": "The direction and linear drag method match in creeping flow; the model is not an arbitrary-speed drag law."
     },
     {
       "sourcePosition": "PHYS11-U06-EX03",
       "kind": "worked_example",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
-        "lab-phys11-u06-pr06-d1",
-        "lab-phys11-u06-pr01-v2",
-        "lab-phys11-u06-pr05-d1"
+        "lab-phys11-u06-pr06-d1"
       ],
-      "reason": "PR06 practices allocating a known discharge among prescribed equal branches; PR01/05 show speed from area and flow. No single draft takes a given branch bore and solves its speed after the split."
+      "reason": "Use a measured flow split and known circular bore to calculate branch speed. Continuity does not determine the split by itself.",
+      "methodVariantKeys": [
+        "branch-speed"
+      ]
     },
     {
       "sourcePosition": "PHYS11-U06-EX04",
@@ -99,45 +105,64 @@
     {
       "sourcePosition": "PHYS11-U06-AS01",
       "kind": "assignment",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
         "lab-phys11-u06-pr03-d1"
       ],
-      "reason": "Displaced volume appears, but the float calculation does not infer volume from a specified upthrust and then calculate solid weight using a separate solid density."
+      "reason": "Infer the displaced volume from separately measured upthrust, then use independent solid density for the solid's actual weight.",
+      "methodVariantKeys": [
+        "weight-from-upthrust"
+      ]
     },
     {
       "sourcePosition": "PHYS11-U06-AS02",
       "kind": "assignment",
-      "method": "same_method",
+      "method": "qualified_method",
       "activityIds": [
         "lab-phys11-u06-pr04-d1"
       ],
-      "reason": "Both rely on a terminal vertical-force balance with linear drag; the original activity explicitly includes buoyancy and rejects states outside its creeping-flow approximation."
+      "reason": "Both rely on a terminal vertical-force balance with linear drag; the original activity explicitly includes buoyancy and rejects states outside its creeping-flow approximation.",
+      "qualification": "Use the explicit terminal force balance and low-Reynolds screen. The held textbook model conditions are not certified."
     },
     {
       "sourcePosition": "PHYS11-U06-AS03",
       "kind": "conceptual_assignment",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
         "lab-phys11-u06-pr01-v2"
       ],
-      "reason": "The fixed-throughput area–speed comparison supports the idea, but a full-pipe model does not establish open-channel flow; comparison needs stated width and discharge conditions."
+      "reason": "Adds an explicit constant-discharge, equal-width open-channel comparison. It supports the conceptual area–mean-speed argument, not unmeasured real-channel conditions, slope, or the local surface velocity.",
+      "methodVariantKeys": [
+        "channel-depth"
+      ],
+      "qualification": "Direct conceptual analogue only for fixed width and discharge; it does not describe all real channels or surface-current profiles."
     },
     {
       "sourcePosition": "PHYS11-U06-AS04",
       "kind": "assignment",
-      "method": "unsupported",
-      "activityIds": [],
-      "reason": "No draft converts a pressure difference across distinct exposed surfaces into a resultant load or tests the assumptions necessary for that inference."
+      "method": "qualified_method",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "Adds measured pressure-to-force and the predictive Bernoulli-to-pressure-to-force sequence. Prediction requires common upstream total pressure, equal height, and uniform pressures on equal exposed faces; no real aerodynamic load claim.",
+      "methodVariantKeys": [
+        "panel-force",
+        "paired-streams"
+      ],
+      "qualification": "The full two-step transfer is practiced only for a stationary panel with ideal shared-total-head paths and uniform face pressure, not arbitrary aerodynamic lift."
     },
     {
       "sourcePosition": "PHYS11-U06-NP01",
       "kind": "end_of_unit_numerical",
-      "method": "partial",
+      "method": "qualified_method",
       "activityIds": [
         "lab-phys11-u06-pr04-d1"
       ],
-      "reason": "The draft inputs particle size to find a conditional terminal speed, rather than inferring particle size from a measured speed with the applicability rechecked."
+      "reason": "Invert a measured terminal speed for sphere radius under linear drag and buoyancy; recompute Reynolds number and withhold the estimate outside the creeping-flow domain.",
+      "methodVariantKeys": [
+        "inverse-stokes"
+      ],
+      "qualification": "Inverse radius is a conditional terminal measurement model; the inferred state must pass the low-Reynolds screen."
     },
     {
       "sourcePosition": "PHYS11-U06-NP02",
@@ -174,21 +199,28 @@
     {
       "sourcePosition": "PHYS11-U06-NP05",
       "kind": "end_of_unit_numerical",
-      "method": "partial",
+      "method": "qualified_method",
       "activityIds": [
-        "lab-phys11-u06-pr07-d1",
-        "lab-phys11-u06-pr05-d1"
+        "lab-phys11-u06-pr05-d1",
+        "lab-phys11-u06-pr07-d1"
       ],
-      "reason": "PR07 solves exit speed from gravity head at equal pressures with negligible surface speed. Neither draft solves the equal-pressure elevation change between two sections with appreciable incoming speed."
+      "reason": "Use a nonzero upstream speed and signed elevation change between equal-pressure sections of the same ideal streamline to solve downstream speed; verify by reversing to the elevation and refuse impossible rises.",
+      "methodVariantKeys": [
+        "equal-pressure-head"
+      ],
+      "qualification": "Equal pressure and available head are prescribed on the same streamline; a zero-speed endpoint does not imply finite throughput."
     },
     {
       "sourcePosition": "PHYS11-U06-NP06",
       "kind": "end_of_unit_numerical",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
         "lab-phys11-u06-pr05-d1"
       ],
-      "reason": "It couples flow and ideal pressure change, but supplies one section speed instead of deriving both section speeds from a specified total throughput."
+      "reason": "Derive both velocities from a single measured discharge and two full circular bores, then compute the signed Bernoulli pressure difference.",
+      "methodVariantKeys": [
+        "two-bore-pressure"
+      ]
     },
     {
       "sourcePosition": "PHYS11-U06-NP07",
@@ -211,50 +243,80 @@
     {
       "sourcePosition": "PHYS11-U06-NP09",
       "kind": "end_of_unit_numerical",
-      "method": "unsupported",
-      "activityIds": [],
-      "reason": "No draft infers fluid density from a pressure-head-to-speed model, tests identifiability, or resolves the required pressure-reference interpretation."
+      "method": "qualified_method",
+      "activityIds": [
+        "lab-phys11-u06-pr05-d1"
+      ],
+      "reason": "Infer density from independently supplied pressure, speeds and elevation; reconcile common gauge or separate known pressure references before subtraction. Distinguish underdetermined, inconsistent, ill-conditioned and nonpositive cases.",
+      "methodVariantKeys": [
+        "inverse-density"
+      ],
+      "qualification": "Known independent observations and reconciled pressure references are necessary; no computed density outside the stated model or measurement limits."
     },
     {
       "sourcePosition": "PHYS11-U06-NP10",
       "kind": "end_of_unit_numerical",
-      "method": "partial",
+      "method": "qualified_method",
       "activityIds": [
         "lab-phys11-u06-pr05-d1"
       ],
-      "reason": "The kinetic term gives a pressure-change analogue; it does not compare separate external streams with justified equal total head."
+      "reason": "Strengthens the signed pressure comparison through two independent ideal paths with a prescribed common total pressure. It does not establish the external-flow/aerodynamic assumptions of the printed setting.",
+      "methodVariantKeys": [
+        "paired-streams"
+      ],
+      "qualification": "Two separate ideal paths must explicitly share one upstream total-pressure reference and elevation; no claim about external flow or actual lift."
     },
     {
       "sourcePosition": "PHYS11-U06-NP11",
       "kind": "end_of_unit_numerical",
-      "method": "partial",
+      "method": "same_method",
       "activityIds": [
         "lab-phys11-u06-pr03-d1"
       ],
-      "reason": "The maximum supported load idea transfers, but the draft does not account for lifting-gas weight and structure weight to recover remaining gas-supported payload."
+      "reason": "Subtract lifting-gas weight and dry-structure weight from gross air upthrust to find payload; report no payload if even the unloaded system lacks lift.",
+      "methodVariantKeys": [
+        "gas-payload"
+      ]
     }
   ],
   "recommendation": {
-    "pilotDecision": "The seven independently authored drafts are a coherent eligible ungraded practice scope for exact human review; none of the residual method gaps requires adding more content as a prerequisite to that limited pilot. This is not textbook completeness, final rights clearance, or publication authorization.",
-    "unsupportedCentralDemands": [
-      "AS04 pressure difference across different faces to signed net pressure load",
-      "NP09 inverse density from separately justified pressure and specific-energy measurements, with reference and identifiability checks"
+    "pilotDecision": "All seven retained originals with eleven meaningful, separately named method variations. Release selection remains held for exact academic and original-publication-rights decisions; no assessed mapping is introduced.",
+    "unsupportedCentralDemands": [],
+    "qualifiedMatches": [
+      "EX02: The direction and linear drag method match in creeping flow; the model is not an arbitrary-speed drag law.",
+      "AS02: Use the explicit terminal force balance and low-Reynolds screen. The held textbook model conditions are not certified.",
+      "AS04: The full two-step transfer is practiced only for a stationary panel with ideal shared-total-head paths and uniform face pressure, not arbitrary aerodynamic lift.",
+      "NP01: Inverse radius is a conditional terminal measurement model; the inferred state must pass the low-Reynolds screen.",
+      "NP05: Equal pressure and available head are prescribed on the same streamline; a zero-speed endpoint does not imply finite throughput.",
+      "NP09: Known independent observations and reconciled pressure references are necessary; no computed density outside the stated model or measurement limits.",
+      "NP10: Two separate ideal paths must explicitly share one upstream total-pressure reference and elevation; no claim about external flow or actual lift."
     ],
-    "priorityResiduals": [
-      "EX03 direct branch speed from known bore after allocation",
-      "AS03 open-channel conceptual transfer with width and discharge conditions",
-      "NP05 two moving sections at equal pressure, including infeasible head gain",
-      "NP01 inverse particle size with applicability recheck",
-      "NP11 gas-supported payload with gas and structure weight separated"
-    ],
-    "beforePublication": "Preserve all 19 textbook records privately under separate exact academic and publication-rights holds. Document source-proximity/guidebook status and exact eligible selection in the owner packet; do not claim any gap is closed by a shared equation alone. Mandatory protected and live gates remain unchanged."
+    "beforePublication": "Keep all 19 exact textbook records private. No original method match reproduces or clears the textbook or guidebook; independently authenticated academic and rights approvals, signatures, recovery and protected publication remain mandatory."
   },
   "totals": {
+    "same_method": 12,
+    "partial": 0,
+    "unsupported": 0,
+    "printedPositions": 19,
+    "conceptualAssignments": 1,
+    "numericalTrackPositions": 18,
+    "qualified_method": 7
+  },
+  "priorPilotTotals": {
     "same_method": 8,
     "partial": 9,
     "unsupported": 2,
-    "printedPositions": 19,
-    "conceptualAssignments": 1,
-    "numericalTrackPositions": 18
+    "printedPositions": 19
+  },
+  "variantEvidence": {
+    "count": 11,
+    "assessedSlos": [],
+    "previousCandidateEvidence": "The earlier record and isolated preview hashes above are historical evidence for the original seven. PR02 and PR07 wording and the scoped renderer/desk bytes were revised; use the exact private review packet for successor pins.",
+    "pr04Curriculum": {
+      "code": "P-11-B-42",
+      "classification": "Summative · Understanding",
+      "scope": "Qualitative viscous retardation only. Keep Stokes, terminal-speed and inverse-radius calculations supplementary and ungraded; the variant does not acquire an assessed SLO.",
+      "source": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/HSSC-I/Final%20Assessment%20Framework%20Model%20Question%20Paper%20Physics%20HSSC-I.pdf#page=11"
+    }
   }
 }

@@ -456,7 +456,7 @@ const LabUnit6PilotDrafts = (() => {
       return Array.from({length:32},(_,i)=>{const h=start(x)+(1.8-start(x))*i/31;return [h,Math.sqrt(2*G*h)];});
     };
     write(byId,{
-      givens:'h (above opening center) '+fmt(s.h)+' m · circular bore '+fmt(s.diameter)+' mm · free surface area '+fmt(s.area)+' m² · g = 9.81 m/s²',
+      givens:'h (surface relative to opening centre) '+fmt(s.h)+' m · circular bore '+fmt(s.diameter)+' mm · liquid free-surface area '+fmt(s.area)+' m² · g = 9.81 m/s²',
       substitution:s.status==='ideal'?'v = √[2 × 9.81 × '+fmt(s.h)+'] = '+speed(s)+'; Q = '+fmt(s.opening)+' × '+fmt(s.speed)+' m³/s.':outletNote[s.status],
       intermediate:'A_open = π('+fmt(s.d)+'/2)² = '+fmt(s.opening)+' m²; ratio = '+fmt(s.ratio)+'. Finite-hole teaching cutoff: h ≥ '+fmt(s.cutoff)+' m; dry for h ≤ '+fmt(-s.d/2)+' m.',
       result:s.status==='ideal'||s.status==='dry'?'Outlet speed '+speed(s)+' · ideal geometric flow '+flow(s):'Withheld · '+outletNote[s.status],
@@ -465,19 +465,19 @@ const LabUnit6PilotDrafts = (() => {
       observation:outletNote[s.status]+' The positive shallow band is shaded and not extrapolated. The result is instantaneous, not a drain-time prediction.',
     });
     views.table('Quantity','Current',[
-      ['Center head',fmt(s.h)+' m',fmt(ref.h)+' m'],['Opening/surface area ratio',fmt(s.ratio),fmt(ref.ratio)],
+      ['Signed surface height from opening centre',fmt(s.h)+' m',fmt(ref.h)+' m'],['Opening area / liquid free-surface area',fmt(s.ratio),fmt(ref.ratio)],
       ['Physical finite-hole speed',speed(s),speed(ref)],['Geometric outlet flow',flow(s),flow(ref)],
     ],'Learn reference');
     const max=Math.sqrt(2*G*1.8)*1.05;
     const lines=[[curve(s),'current-line'],[curve(ref),'reference-line']].filter(([points])=>points.length);
     const marks=s.free?[[0,0,'reference']]:[];
     if(s.status==='ideal')marks.push([s.h,s.speed,'nominal']);
-    views.plot(lines,marks,[0,1.8,max],'Head above opening center (m)','Ideal jet speed (m/s)',
+    views.plot(lines,marks,[0,1.8,max],'Liquid surface height from opening centre (m)','Ideal jet speed (m/s)',
       'The shaded positive shallow range is outside the finite-hole teaching domain. The origin is only a mathematical point-opening limit, never a finite-hole prediction.',
       undefined,undefined,{start:0,end:s.cutoff,height:max});
   }
   function outletSetup(item,s,root){
-    const desc='Wide tank with a side opening center used as the vertical datum. Signed surface elevation '+fmt(s.h)+' metres above that center. '+outletNote[s.status]+' Surface and free air exposure are at the same pressure only if the boundary check is satisfied. Schematic, not to scale.';
+    const desc='Wide tank with the side-opening centre as the vertical datum. The liquid free-surface area is the broad horizontal exposed liquid surface, not the circular area of the opening. Signed surface elevation '+fmt(s.h)+' metres above that center. '+outletNote[s.status]+' Surface and free air exposure are at the same pressure only if the boundary check is satisfied. Schematic, not to scale.';
     const {add,text,line,arrow}=drawing(item,root,desc);
     const y=122, surface=y-Math.sign(s.h)*Math.min(55,7+Math.abs(s.h)*27)*(s.h===0?0:1);
     add('rect',{x:54,y:surface,width:199,height:160-surface,fill:'#d4e9f3'});
@@ -485,8 +485,8 @@ const LabUnit6PilotDrafts = (() => {
     line(46,surface,262,surface,'#245b76','5 3');
     line(240,y,325,y,'#245b76','5 3');
     line(253,112,269,112);line(253,131,269,131);
-    text(18,20,'Vented free surface');text(204,20,s.free?'Same room air at free jet':'Free / same-air condition not verified');
-    text(18,40,'Wide surface area '+fmt(s.area)+' m²');text(269,147,'Opening center');
+    text(18,20,'Liquid free surface');text(204,20,s.free?'Same room air at free jet':'Free / same-air condition not verified');
+    text(18,40,'Free-surface area '+fmt(s.area)+' m²');text(269,147,'Opening centre');
     if(s.h!==0)arrow(29,y,29,surface);
     text(62,66,'h = '+fmt(s.h)+' m');
     if(s.status==='ideal')arrow(271,y,344,y);

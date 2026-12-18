@@ -14,8 +14,13 @@ revisions, and scoped educator/rights evidence. It reuses the existing
 independent owner signature verifier without enrolling a key or rewriting
 the prior decision. The transport signature remains separate.
 
-The six student-form assets use exact retained templates and a reviewed model
-mechanism without embedding practice records. The stager requires committed
+The six student-form assets use exact retained templates and reviewed model
+mechanics without embedding the seven catalogue records. Eleven ungraded
+method variants are linked from the existing models. The exact held variant
+defaults are supplied inside the signed expansion (not Git); the stager requires
+their independent committed digest plus distinct academic and publication-rights
+evidence pins before rendering. The separate owner signature covers the actual
+variant-bearing renderer and desk, not just the record list. The stager requires committed
 independent academic and original-rights evidence, reviewed asset pins, exact
 source-position selection, and a separately valid owner signature. It compares
 the 19 raw existing pages that the retained overlay replaces and refuses any
@@ -23,7 +28,7 @@ unrelated edit instead of silently restoring an older page. The existing
 revision-bound Unit 1 reader must confirm the retained authorized projection.
 
 The signed expansion contains a bounded capsule of 39 exact previously public
-paths. A disposable full packet used 2,056,060 bytes of the existing 4 MiB
+paths. A disposable full packet used about 2.06 MB of the existing 4 MiB
 cap and crossed the unchanged signed three-file transport edge. Historical
 packet formats still use their existing compositor. No private reviewer is
 wired to the publisher and no historical signature is rebound. Keep the
@@ -43,7 +48,7 @@ These use fictional records and disposable keys only. They cover exact 81
 preservation, correct existing Unit 6 portal route
 (`portal/unit-06-learning-desk-v95a.html`), malformed proof, missing or stale
 independent inputs, changed or colliding assets, and the unchanged transport.
-Use `node scripts/test-unit6-student-form-browser.cjs <local-site> <pinned-public-81-js> --candidate`
+Use `node scripts/test-unit6-student-form-browser.cjs <local-site> <pinned-public-81-js> --candidate --variants`
 (with Playwright and `PSN_CHROMIUM` if needed) for the 88-route candidate
 regression, or omit the flag for the 81-route parent regression. This checks
 exact retained records, direct student routes, outcomes/units in the browser,
