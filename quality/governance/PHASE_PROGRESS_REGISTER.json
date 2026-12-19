@@ -291,51 +291,39 @@
       }
     },
     "latestDeployedRelease": {
-      "sourceRevision": "9c71a7eed75f58af03a404a249e719e9b49582b3",
-      "reviewedPR": 576,
-      "deploymentRun": 50207244508,
+      "sourceRevision": "3d0c46ce12df68e8ec635101fa31761e2cc45d55",
+      "reviewedPR": 578,
+      "deploymentRun": 50310460298,
       "workflowStatus": "success",
       "activitiesByUnit": {
         "1": 15,
         "2": 11,
         "3": 18,
         "4": 25,
-        "5": 12
+        "5": 12,
+        "6": 7
       },
-      "approvedActivities": 81,
-      "retainedActivities": 71,
+      "approvedActivities": 88,
+      "retainedActivities": 81,
       "retainedNumberedActivities": 26,
-      "independentOriginalActivities": 55,
-      "newUnit5CoreOriginals": [
-        "ALT03",
-        "ALT04",
-        "ALT06",
-        "ALT07",
-        "ALT08",
-        "ALT09",
-        "ALT10",
-        "ALT11"
-      ],
-      "newUnit5UngradedSupplements": [
-        "ALT05",
-        "ALT12"
-      ],
-      "approvedInventorySha256": "a7446a98dc865f49255abb5c7b11cc7e8aeb1f2ec9c65813e1642a697b9dcad8",
-      "productionTarSha256": "a0011d4e7ac61250271e8cda3e2465097c7e78af714b6f9e2f7abe1448c084a9",
-      "publicFileHashesVerified": 416,
-      "restrictedUrlsVerifiedAbsent": 13,
-      "unit5LiveBrowserRoutesVerified": 12,
+      "independentOriginalActivities": 62,
+      "newUnit6CoreOriginals": 5,
+      "newUnit6UngradedSupplements": 2,
+      "unit6LinkedMethodVariants": 11,
+      "approvedInventorySha256": "47a991f2f58c62be9e5f182ab03dd766b95d6451a33f54e5f7cd126dca426b2b",
+      "productionTarSha256": "4df71811e597341afd89ed994245712889b3184d006f634965e7ba04580cee84",
+      "publicFileHashesVerified": 418,
+      "restrictedUrlsVerifiedAbsent": 15,
+      "unit6LiveBrowserRoutesVerified": 7,
       "externalLiveAuditStatus": "independently_verified_live",
       "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback",
       "previousIndependentBaselineRetained": true,
       "academicRightsHolds": {
         "unit5ExactTextbookRecords": 11,
-        "partialMethodMatches": [
-          "EX02",
-          "NP07"
-        ]
+        "unit6ExactTextbookRecords": 19,
+        "unit6ExactTextbookPublication": false
       },
-      "approvalScope": "Exact signed 81-activity release, public ungraded Learn and Explore; no rights, scoring or assessment approval inherited by later work."
+      "approvalScope": "Exact signed 88-activity cumulative release; Unit 7 review approval is preparation only."
     },
     "productionWorkflow": {
       "version": 1,
@@ -384,7 +372,7 @@
         "Use ChatGPT for coordination/source/science/routine code; use Codex selectively for complex implementation and private browser/build tasks. Preserve existing release gates; no extra paid service without permission."
       ],
       "currentRelease": {
-        "label": "81-activity cumulative release",
+        "label": "88-activity cumulative release",
         "stageStatus": [
           "complete",
           "complete",
@@ -395,10 +383,10 @@
           "complete",
           "complete"
         ],
-        "evidence": "Run 50207244508. All 416 live files and 81 ordered records verified; retained 71 unchanged, 13 restricted paths returned 404. Unit 5 eligible selected scope only."
+        "evidence": "Unit 6: protected run 50310460298; all 418 live bytes matched and 15 restricted routes denied, all 81 ordered predecessors retained. The owner confirmed temporary enablement reset."
       },
       "nextMilestone": {
-        "label": "Unit 6 — Fluid Dynamics delivery pilot",
+        "label": "Unit 7 — Physics of Solids protected preparation",
         "stageStatus": [
           "complete",
           "complete",
@@ -409,23 +397,8 @@
           "pending",
           "pending"
         ],
-        "evidence": "Draft PR #578: the owner approved the exact revised seven originals and eleven variants academically and confirmed independent-original publication rights for protected preparation only. All 81 live records and all 19 private textbook holds are preserved.",
-        "next": "Validate the exact code-only review revision. Freeze the actual protected main only after a separately authorized owner merge, then obtain exact artifact signatures and independent recovery before protected publication.",
-        "reviewPullRequest": 578,
-        "pilotCoverage": {
-          "crosswalk": "docs/numerical-laboratory/pages-deployment/UNIT6_PILOT_METHOD_CROSSWALK.json",
-          "reviewedPrivateDrafts": 7,
-          "privateIndependentPractice": 5,
-          "privateUngradedSupplements": 2,
-          "practiceMethodVariants": 11,
-          "sameMethod": 12,
-          "qualifiedMethod": 7,
-          "partialMethod": 0,
-          "unsupportedMethod": 0,
-          "exactTextbookPositionsPrivate": 19,
-          "releaseSelected": 7,
-          "liveUnit6": 0
-        }
+        "evidence": "Seven approved originals for preparation only: six core and one ungraded supplementary. Candidate target 95, preserve prior 88 and ten fully private textbook positions. Linked methods add no catalogue entries.",
+        "next": "Owner-reviewed code merge only after the exact PR and checks. Existing signatures, independent encrypted recovery and both protected approvals remain required. No change to MCQ Phase A priority."
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
@@ -625,6 +598,52 @@
           "NP07 refrigerator cooling-rate and COP",
           "11 exact textbook records held privately"
         ]
+      },
+      "previousProductionWorkflowMilestones": {
+        "unit5": {
+          "label": "81-activity cumulative release",
+          "stageStatus": [
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "complete"
+          ],
+          "evidence": "Run 50207244508. All 416 live files and 81 ordered records verified; retained 71 unchanged, 13 restricted paths returned 404. Unit 5 eligible selected scope only."
+        },
+        "unit6ReviewedPreparation": {
+          "label": "Unit 6 — Fluid Dynamics delivery pilot",
+          "stageStatus": [
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "in_progress",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "evidence": "Draft PR #578: the owner approved the exact revised seven originals and eleven variants academically and confirmed independent-original publication rights for protected preparation only. All 81 live records and all 19 private textbook holds are preserved.",
+          "next": "Validate the exact code-only review revision. Freeze the actual protected main only after a separately authorized owner merge, then obtain exact artifact signatures and independent recovery before protected publication.",
+          "reviewPullRequest": 578,
+          "pilotCoverage": {
+            "crosswalk": "docs/numerical-laboratory/pages-deployment/UNIT6_PILOT_METHOD_CROSSWALK.json",
+            "reviewedPrivateDrafts": 7,
+            "privateIndependentPractice": 5,
+            "privateUngradedSupplements": 2,
+            "practiceMethodVariants": 11,
+            "sameMethod": 12,
+            "qualifiedMethod": 7,
+            "partialMethod": 0,
+            "unsupportedMethod": 0,
+            "exactTextbookPositionsPrivate": 19,
+            "releaseSelected": 7,
+            "liveUnit6": 0
+          }
+        }
       }
     },
     "priorVerified71Release": {
@@ -652,6 +671,53 @@
       "publicationSwitch": "false_verified_owner_browser_readback",
       "previousIndependentBaselineRetained": true,
       "approvalScope": "Retained 59 records unchanged and 12 independent provisional ungraded originals; textbook-derived rights and academic holds unchanged"
+    },
+    "previousVerifiedUnit5Deploy": {
+      "sourceRevision": "9c71a7eed75f58af03a404a249e719e9b49582b3",
+      "reviewedPR": 576,
+      "deploymentRun": 50207244508,
+      "workflowStatus": "success",
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 18,
+        "4": 25,
+        "5": 12
+      },
+      "approvedActivities": 81,
+      "retainedActivities": 71,
+      "retainedNumberedActivities": 26,
+      "independentOriginalActivities": 55,
+      "newUnit5CoreOriginals": [
+        "ALT03",
+        "ALT04",
+        "ALT06",
+        "ALT07",
+        "ALT08",
+        "ALT09",
+        "ALT10",
+        "ALT11"
+      ],
+      "newUnit5UngradedSupplements": [
+        "ALT05",
+        "ALT12"
+      ],
+      "approvedInventorySha256": "a7446a98dc865f49255abb5c7b11cc7e8aeb1f2ec9c65813e1642a697b9dcad8",
+      "productionTarSha256": "a0011d4e7ac61250271e8cda3e2465097c7e78af714b6f9e2f7abe1448c084a9",
+      "publicFileHashesVerified": 416,
+      "restrictedUrlsVerifiedAbsent": 13,
+      "unit5LiveBrowserRoutesVerified": 12,
+      "externalLiveAuditStatus": "independently_verified_live",
+      "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback",
+      "previousIndependentBaselineRetained": true,
+      "academicRightsHolds": {
+        "unit5ExactTextbookRecords": 11,
+        "partialMethodMatches": [
+          "EX02",
+          "NP07"
+        ]
+      },
+      "approvalScope": "Exact signed 81-activity release, public ungraded Learn and Explore; no rights, scoring or assessment approval inherited by later work."
     }
   },
   "phaseOrder": [
