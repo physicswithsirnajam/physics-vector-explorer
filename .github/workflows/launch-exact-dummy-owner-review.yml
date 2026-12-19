@@ -1,0 +1,42 @@
+name: Launch exact dummy owner review (no publish)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/*exact-dummy-owner-review.yml'
+      - 'docs/numerical-laboratory/pages-deployment/*exact_dummy_review.py'
+      - 'docs/numerical-laboratory/pages-deployment/EXACT_DUMMY_APPROVAL_TRIGGER.txt'
+  push:
+    branches: [main]
+    paths: ['docs/numerical-laboratory/pages-deployment/EXACT_DUMMY_APPROVAL_TRIGGER.txt']
+permissions: {}
+concurrency:
+  group: launch-exact-dummy-owner-review
+  cancel-in-progress: false
+jobs:
+  fixture:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B docs/numerical-laboratory/pages-deployment/test_exact_dummy_review.py
+  dispatch:
+    if: github.event_name == 'push' && github.repository == 'physicswithsirnajam/physics-vector-explorer' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    permissions:
+      actions: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch only the fixed synthetic receiver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          printf '{"ref":"main","inputs":{"synthetic_only":"exact-dummy-owner-gate-v1","launcher_source":"%s"}}\n' "$GITHUB_SHA" |
+            gh api --hostname github.com --method POST --input - \
+              /repos/physicswithsirnajam/physics-vector-explorer/actions/workflows/exact-dummy-owner-review.yml/dispatches
