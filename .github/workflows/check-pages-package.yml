@@ -7,6 +7,10 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/package_pages.py'
       - 'docs/numerical-laboratory/pages-deployment/stage.py'
       - 'docs/numerical-laboratory/pages-deployment/unit7_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/unit8_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/UNIT8_REVIEW_ANCHORS.json'
+      - 'docs/numerical-laboratory/pages-deployment/prepare_unit8_review.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_unit8_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/UNIT7_REVIEW_ANCHORS.json'
       - 'docs/numerical-laboratory/pages-deployment/prepare_unit7_review.py'
       - 'docs/numerical-laboratory/pages-deployment/test_unit7_stage.py'
@@ -46,6 +50,7 @@ jobs:
         run: |
           python3 -B docs/numerical-laboratory/pages-deployment/test_package_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_prepare_dispatch_receipt.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_verify_published_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_content_repository.py

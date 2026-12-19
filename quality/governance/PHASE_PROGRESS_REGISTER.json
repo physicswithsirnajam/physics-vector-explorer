@@ -291,9 +291,9 @@
       }
     },
     "latestDeployedRelease": {
-      "sourceRevision": "3d0c46ce12df68e8ec635101fa31761e2cc45d55",
-      "reviewedPR": 578,
-      "deploymentRun": 50310460298,
+      "sourceRevision": "509c447b1a56a8bad758a3e71144cdf714ac5b86",
+      "reviewedPR": 581,
+      "deploymentRun": 50439434525,
       "workflowStatus": "success",
       "activitiesByUnit": {
         "1": 15,
@@ -301,29 +301,32 @@
         "3": 18,
         "4": 25,
         "5": 12,
-        "6": 7
+        "6": 7,
+        "7": 7
       },
-      "approvedActivities": 88,
-      "retainedActivities": 81,
+      "approvedActivities": 95,
+      "retainedActivities": 88,
       "retainedNumberedActivities": 26,
-      "independentOriginalActivities": 62,
-      "newUnit6CoreOriginals": 5,
-      "newUnit6UngradedSupplements": 2,
-      "unit6LinkedMethodVariants": 11,
-      "approvedInventorySha256": "47a991f2f58c62be9e5f182ab03dd766b95d6451a33f54e5f7cd126dca426b2b",
-      "productionTarSha256": "4df71811e597341afd89ed994245712889b3184d006f634965e7ba04580cee84",
-      "publicFileHashesVerified": 418,
-      "restrictedUrlsVerifiedAbsent": 15,
-      "unit6LiveBrowserRoutesVerified": 7,
+      "independentOriginalActivities": 69,
+      "newUnit7CoreOriginals": 6,
+      "newUnit7UngradedSupplements": 1,
+      "approvedInventorySha256": "39c33598134639f720181d82ee69096d9e66dd94667504490c657eeeffcfa2fe",
+      "productionTarSha256": "2157680a437475804c5f5420deb90b30eb89e2f18ed613d18c55ff92d913cdc8",
+      "publicFileHashesVerified": 429,
+      "restrictedUrlsVerifiedAbsent": 14,
+      "unit7LiveBrowserRoutesVerified": 7,
       "externalLiveAuditStatus": "independently_verified_live",
-      "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback",
+      "publicationSwitch": "false_direct_signed_in_settings_readback",
       "previousIndependentBaselineRetained": true,
       "academicRightsHolds": {
         "unit5ExactTextbookRecords": 11,
         "unit6ExactTextbookRecords": 19,
-        "unit6ExactTextbookPublication": false
+        "unit6ExactTextbookPublication": false,
+        "unit7ExactTextbookRecords": 10,
+        "unit7ExactTextbookPublication": false
       },
-      "approvalScope": "Exact signed 88-activity cumulative release; Unit 7 review approval is preparation only."
+      "approvalScope": "Exact signed cumulative release, ungraded Learn and Explore only; no new assessment authority.",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7868290574"
     },
     "productionWorkflow": {
       "version": 1,
@@ -372,7 +375,7 @@
         "Use ChatGPT for coordination/source/science/routine code; use Codex selectively for complex implementation and private browser/build tasks. Preserve existing release gates; no extra paid service without permission."
       ],
       "currentRelease": {
-        "label": "88-activity cumulative release",
+        "label": "95-activity cumulative release",
         "stageStatus": [
           "complete",
           "complete",
@@ -383,10 +386,10 @@
           "complete",
           "complete"
         ],
-        "evidence": "Unit 6: protected run 50310460298; all 418 live bytes matched and 15 restricted routes denied, all 81 ordered predecessors retained. The owner confirmed temporary enablement reset."
+        "evidence": "Unit 7: protected run 50439434525; 429 exact live bytes, 14 restricted routes denied, 88 preserved, seven live routes passed, switch independently read back false."
       },
       "nextMilestone": {
-        "label": "Unit 7 — Physics of Solids protected preparation",
+        "label": "Unit 8 — Heat and Thermodynamics protected preparation",
         "stageStatus": [
           "complete",
           "complete",
@@ -397,14 +400,16 @@
           "pending",
           "pending"
         ],
-        "evidence": "Seven approved originals for preparation only: six core and one ungraded supplementary. Candidate target 95, preserve prior 88 and ten fully private textbook positions. Linked methods add no catalogue entries.",
-        "next": "Owner-reviewed code merge only after the exact PR and checks. Existing signatures, independent encrypted recovery and both protected approvals remain required. No change to MCQ Phase A priority."
+        "evidence": "Owner approved the exact refinement-2 selection for preparation only: six independently authored core groups, one separately classified supplementary group, and two linked engine variants (not new catalogue records). Private source comparison: 13 direct and eight qualified method analogues, all 21 exact records still held.",
+        "next": "Verify exact source and candidate. Owner review/merge, signature, recovery and publication remain separate. The public verified count stays 95."
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
         "historicalOwnerInteractionCount": null,
         "elapsedActiveWorkMinutes": null,
-        "avoidableReworkCount": null
+        "avoidableReworkCount": null,
+        "unit7MergeToLiveSeconds": 3400,
+        "unit7TerminalCleanupEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7868290574"
       },
       "sourceRecovery": {
         "status": "recovered_full_scan_and_unit6_print_position_inventory",
@@ -523,7 +528,7 @@
           "integrate",
           "record"
         ],
-        "executionState": "unit_6_private_candidate_under_integrated_quality_review",
+        "executionState": "unit_8_protected_preparation_owner_review_pending",
         "pilotTasks": [
           {
             "id": "LAB-PILOT-ACADEMIC",
@@ -643,6 +648,21 @@
             "releaseSelected": 7,
             "liveUnit6": 0
           }
+        },
+        "unit7ReviewedPreparation": {
+          "label": "Unit 7 — Physics of Solids protected preparation",
+          "stageStatus": [
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "in_progress",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "evidence": "Seven approved originals for preparation only: six core and one ungraded supplementary. Candidate target 95, preserve prior 88 and ten fully private textbook positions. Linked methods add no catalogue entries.",
+          "next": "Owner-reviewed code merge only after the exact PR and checks. Existing signatures, independent encrypted recovery and both protected approvals remain required. No change to MCQ Phase A priority."
         }
       }
     },
@@ -718,6 +738,41 @@
         ]
       },
       "approvalScope": "Exact signed 81-activity release, public ungraded Learn and Explore; no rights, scoring or assessment approval inherited by later work."
+    },
+    "previousVerifiedUnit6Deploy": {
+      "sourceRevision": "3d0c46ce12df68e8ec635101fa31761e2cc45d55",
+      "reviewedPR": 578,
+      "deploymentRun": 50310460298,
+      "workflowStatus": "success",
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 18,
+        "4": 25,
+        "5": 12,
+        "6": 7
+      },
+      "approvedActivities": 88,
+      "retainedActivities": 81,
+      "retainedNumberedActivities": 26,
+      "independentOriginalActivities": 62,
+      "newUnit6CoreOriginals": 5,
+      "newUnit6UngradedSupplements": 2,
+      "unit6LinkedMethodVariants": 11,
+      "approvedInventorySha256": "47a991f2f58c62be9e5f182ab03dd766b95d6451a33f54e5f7cd126dca426b2b",
+      "productionTarSha256": "4df71811e597341afd89ed994245712889b3184d006f634965e7ba04580cee84",
+      "publicFileHashesVerified": 418,
+      "restrictedUrlsVerifiedAbsent": 15,
+      "unit6LiveBrowserRoutesVerified": 7,
+      "externalLiveAuditStatus": "independently_verified_live",
+      "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback",
+      "previousIndependentBaselineRetained": true,
+      "academicRightsHolds": {
+        "unit5ExactTextbookRecords": 11,
+        "unit6ExactTextbookRecords": 19,
+        "unit6ExactTextbookPublication": false
+      },
+      "approvalScope": "Exact signed 88-activity cumulative release; Unit 7 review approval is preparation only."
     }
   },
   "phaseOrder": [
