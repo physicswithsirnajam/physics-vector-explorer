@@ -1,7 +1,7 @@
 {
   "schema": "psn-lab-source-position-register-v1",
-  "updated": "2026-12-18",
-  "verifiedLiveBaseline": "9c71a7eed75f58af03a404a249e719e9b49582b3",
+  "updated": "2026-12-19",
+  "verifiedLiveBaseline": "509c447b1a56a8bad758a3e71144cdf714ac5b86",
   "evidence": {
     "retainedLiveCatalogueSha256": "063249b67e1cf6fb0e86971514d4e4b8d8b47142e4e0dfb47e9dc190689774de",
     "privateReviewArchiveSha256": "508dae1b9a0bf026cd954a27ee57adb8a4aabbf24b6e23b8fbb82bf7d7dda07e",
@@ -90,6 +90,15 @@
       "unit5BrowserRoutesVerified": 12,
       "unit5ExactTextbookRecordsHeld": 11,
       "publicationSwitch": "false_owner_confirmed_no_direct_settings_readback"
+    },
+    "latestUnit7Publication": {
+      "sourceRevision": "509c447b1a56a8bad758a3e71144cdf714ac5b86",
+      "deploymentRun": 50439434525,
+      "activityCount": 95,
+      "publicFileHashesVerified": 429,
+      "restrictedUrlsDenied": 14,
+      "publicationSwitch": "false_direct_signed_in_settings_readback",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7868290574"
     }
   },
   "units": [
@@ -1847,14 +1856,22 @@
           "modelSetup": "private_review_required"
         }
       ],
-      "liveIndependentOriginalIds": [],
-      "liveCount": 0,
+      "liveIndependentOriginalIds": [
+        "lab-phys11-u06-pr01-v2",
+        "lab-phys11-u06-pr02-v2",
+        "lab-phys11-u06-pr03-d1",
+        "lab-phys11-u06-pr04-d1",
+        "lab-phys11-u06-pr05-d1",
+        "lab-phys11-u06-pr06-d1",
+        "lab-phys11-u06-pr07-d1"
+      ],
+      "liveCount": 7,
       "otherPrivateOriginalIds": [
         "lab-phys11-u06-pr01",
         "lab-phys11-u06-pr02"
       ],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "19 exact textbook positions remain held. Seven independent originals and eleven linked variants selected for protected preparation only; 12 direct and seven qualified method analogues. No Unit 6 activity is live.",
+      "nextEvidence": "Seven independent originals are live; 19 exact textbook positions remain held. Linked method variants are not separately counted.",
       "selectedIndependentOriginalIds": [
         "lab-phys11-u06-pr01-v2",
         "lab-phys11-u06-pr02-v2",
@@ -1888,11 +1905,19 @@
       "unit": 7,
       "inventoryScope": "exact_print_reconciled_private",
       "numberedPositions": [],
-      "liveIndependentOriginalIds": [],
-      "liveCount": 0,
+      "liveIndependentOriginalIds": [
+        "lab-phys11-u07-pedestal",
+        "lab-phys11-u07-pr01",
+        "lab-phys11-u07-pr02",
+        "lab-phys11-u07-stress-energy",
+        "lab-phys11-u07-two-wires",
+        "lab-phys11-u07-axial-stress",
+        "lab-phys11-u07-simple-shear"
+      ],
+      "liveCount": 7,
       "otherPrivateOriginalIds": [],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "Exact 95-activity protected candidate, independent encrypted recovery, protected publication and live verification; ten exact positions held.",
+      "nextEvidence": "Seven independent originals are independently verified live. Ten exact textbook positions remain held; original method analogues do not clear exact textbook coverage.",
       "selectedIndependentOriginalIds": [
         "lab-phys11-u07-pedestal",
         "lab-phys11-u07-pr01",
@@ -1997,7 +2022,7 @@
         "lab-phys11-u08-pr02"
       ],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "reopen exact chapter and compare all positions",
+      "nextEvidence": "Private intake found 21 print-indexed positions (6 examples, 6 assignments, 9 exercises). The nine rows here are the historical indexed models, not the chapter denominator. Reconcile exact print and review privately; no public selection.",
       "selectedIndependentOriginalIds": []
     },
     {
