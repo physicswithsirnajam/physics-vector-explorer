@@ -1,5 +1,13 @@
 # Physics with Sir Najam | Renovation roadmap (review draft)
 
+## Access prerequisite for every renovation cohort · 20 December 2026
+
+Keep the login/authentication surface free of direct learning discovery. Dashboard, Hub, Desk, simulations, practice, revision and Student Journey must follow the [enrolled-grade access standard and rollout gates](PORTAL_ACCESS_ARCHITECTURE.md). Scope historical public exceptions explicitly; a hidden or unlinked Pages asset is still public. Preserve authorized free Grade XI use and do not activate new data, role, billing or security mechanisms.
+
+### Carry forward the existing work, behind the right entry
+
+Draft [#589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) remains separate: retain the Unit 7/9 catalogue indexes, supplementary shear, Waves transfer challenge, 112-activity and surface registers, and Issue #577 observer. When integrating real student surfaces, mount those views inside the student's authorized workspace. The private previews use synthetic session state; neither their direct links nor their simulated learning evidence should appear at login or enable persistent tracking. The five deferred Unit 6 graph placements and remaining modernization cohorts stay in the existing backlog. Unit 11 stays on hold.
+
 ## What we're restoring
 Rebuild the experience around a student task: find the right skill, predict what happens, follow a worked solution, vary one input, explain the change, and find the way back. Use the original Unit 1 experience as a benchmark, not a layout to copy mechanically. Preserve the already approved Learn/Explore scope, stable routes, identifiers, formulas, assumptions, variants, ungraded classifications and academic/rights boundaries.
 

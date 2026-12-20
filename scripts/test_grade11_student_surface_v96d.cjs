@@ -108,7 +108,7 @@ async function browserAudit(){
  assert.equal(await page.locator('a[href="./legacy-hssc-resources.html"]').count(),1);
  await page.goto(base+'portal/index.html',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('a[href*="sites.google.com"]').count(),0);
-  assert.equal(await page.locator('.public-demo a[href="./legacy-hssc-resources.html"]').count(),1);
+  assert.equal(await page.locator('#auth-screen a[href="./legacy-hssc-resources.html"]').count(),0,'no educational entry on signed-out portal');
   await page.goto(base+'portal/simulations.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('a[href*="sites.google.com"]').count(),0);
   assert.equal(await page.locator('header a[href="./unit-06-learning-desk-v95a.html"]').count(),1);

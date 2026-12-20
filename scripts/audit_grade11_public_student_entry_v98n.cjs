@@ -62,17 +62,13 @@ async function functionality(page,item,origin){
   assert.equal(await banner.evaluate(e=>e.complete&&e.naturalWidth>0),true,'official portal banner loads');
   assert.equal(await page.locator('#auth-screen').count(),1,'public sign-in entry exists');
   // No auth form is submitted, no account is created and no authenticated hub is opened.
-  const link=page.locator('header a.header-link[href="./simulations.html"]').first();
-  assert.equal(await link.count(),1,'signed-in-only header shortcut is present in source');
-  // The existing V69 sign-in-first CSS deliberately hides .topbar .header-link
-  // and .public-demo for signed-out visitors. Do NOT remove the auth-gated
-  // CSS, fake a sign-in, or describe this hidden link as clickable.
-  const visible=await link.isVisible();
-  assert.equal(visible,false,'signed-out public shortcut is intentionally hidden by current portal visual routing');
+  assert.equal(await page.locator('header a.header-link[href="./simulations.html"]').count(),0,
+    'signed-out portal has no Simulation Directory shortcut in its markup');
+  const visible=false;
   const publicUrl=origin+'/portal/simulations.html';
   const linked=await page.request.get(publicUrl);
   assert.equal(linked.status(),200,'public Simulation Directory URL is accessible without authentication');
-  return {result:'original public logo/banner load; sign-in-first hides the shortcut, but direct public Simulation Directory URL resolves',publicShortcutVisible:visible};
+  return {result:'original public logo/banner load; sign-in-first omits the shortcut, but direct public Simulation Directory URL resolves',publicShortcutVisible:visible};
  }
  case 'simulations':{
   await page.waitForFunction(()=>{

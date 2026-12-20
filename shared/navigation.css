@@ -236,3 +236,12 @@ body.psn-portal-auth-gated:not(.psn-portal-access-approved) .public-demo{
 }
 #psn-global-nav[hidden]{display:none!important;}
 @media print{body.psn-portal-auth-gated #psn-global-nav{display:none!important}}
+
+/* Portal learning navigation is shown only in a verified, enrolled learner view.
+ * This presentation guard does not protect static URLs or grant access. */
+body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) #psn-global-nav,
+body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) #psn-resource-drawer,
+body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) #psn-nav-backdrop,
+body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) [data-enrolled-navigation] {
+ display:none!important;
+}

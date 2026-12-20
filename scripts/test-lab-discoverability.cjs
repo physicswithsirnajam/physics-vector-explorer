@@ -28,6 +28,7 @@ const server=http.createServer((req,res)=>{
 const fixture=`
 import {initLearningHub,setHubEnrollment} from './learning-hub.js';
 if(location.search==='?fixture=student'){
+ document.body.classList.add('psn-portal-access-approved','psn-portal-enrollment-approved');
  document.querySelector('#auth-screen').hidden=true;
  document.querySelector('#dashboard-screen').hidden=false;
  document.querySelector('#enrolled-learner-content').hidden=false;
@@ -73,14 +74,12 @@ if(location.search==='?fixture=student'){
     assert.ok(await panel.evaluate(x=>x.scrollWidth<=x.clientWidth+1),scope+' horizontal overflow');
     return panel;
    }
-   const publicPanel=await grid('portal/index.html','public-dashboard');
+   await p.goto(base+'portal/index.html');
+   assert.equal(await p.locator('[data-psn-lab-discovery="public-dashboard"]').count(),0,
+    'guest shell must not contain Laboratory entries');
+   assert.deepEqual(await p.locator('#auth-screen a[href]').evaluateAll(xs=>[...new Set(xs.map(x=>x.getAttribute('href')))]),
+    ['./privacy.html'],'guest shell contains account/privacy destinations only');
    assert.equal(await p.locator('[data-psn-lab-discovery="student-dashboard"]').isVisible(),false,'no student dashboard while signed out');
-   const first=publicPanel.getByRole('link',{name:'Unit 1 Numerical Laboratory',exact:true});
-   await first.focus();
-   assert.ok(await first.evaluate(x=>{const c=getComputedStyle(x);return document.activeElement===x&&x.matches(':focus-visible')&&c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0}),'keyboard focus indicator');
-   await first.press('Enter');await p.waitForURL(href(1));
-   assert.equal(ctx.pages().length,1,'keyboard link opened another tab');
-   await p.locator('#activities').waitFor({state:'attached'});
    await p.goto(base+desk(1));
    const toggle=p.getByRole('button',{name:'Open unit resources menu'});
    await toggle.press('Enter');
@@ -98,7 +97,14 @@ if(location.search==='?fixture=student'){
    assert.equal(await p.locator('#psn-resource-drawer [data-psn-unit="10"]').getByRole('link',{name:/Numerical Laboratory/i}).count(),0);
    await p.locator(".psn-drawer-close").press("Enter");
    await p.goto(base+'portal/index.html?fixture=student');
-   await grid(null,'student-dashboard');
+   const studentPanel=await grid(null,'student-dashboard');
+   const first=studentPanel.getByRole('link',{name:'Unit 1 Numerical Laboratory',exact:true});
+   await first.focus();
+   assert.ok(await first.evaluate(x=>{const c=getComputedStyle(x);return document.activeElement===x&&x.matches(':focus-visible')&&c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0}),'keyboard focus indicator');
+   await first.press('Enter');await p.waitForURL(href(1));
+   assert.equal(ctx.pages().length,1,'keyboard link opened another tab');
+   await p.locator('#activities').waitFor({state:'attached'});
+   await p.goto(base+'portal/index.html?fixture=student');
    assert.equal(await p.locator('[data-psn-lab-discovery="public-dashboard"]').isVisible(),false,'fixture shows enrolled view only');
    await p.locator('[data-workspace-tab="learn"]').click();
    await p.locator('#hub-units .hub-unit').first().waitFor({state:'visible'});

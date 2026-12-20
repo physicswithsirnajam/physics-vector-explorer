@@ -78,7 +78,7 @@ function audit(){
  assert.ok(!html.includes('<iframe src="https://www.youtube'), 'no automatic third-party embeds during page load');
  assert.ok(read('portal/learning-hub.js').includes('learning-catalog.json?v=74'));
  assert.ok(read('portal/app.js').includes('learning-hub.js?v=74'));
- assert.ok(read('portal/index.html').includes('app.js?v=74'));
+ assert.ok(read('portal/index.html').includes('app.js?v=20261220-signin'));
  console.log('PASS V74 static: 27 teacher-supplied entries / 26 IDs / 14 units, Unit10/11 duplicate safety, original 17+17 source links unchanged, 31+9 simulations, 1690 MCQs');
 }
 async function main(){

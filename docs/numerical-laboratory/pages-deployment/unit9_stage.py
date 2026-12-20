@@ -171,7 +171,7 @@ def derive_overlay(*, a, retained, assets, landing, discovery_inputs, release_so
                                                        for k,v in discovery_inputs.items()):
         raise ValueError("Discovery inputs do not match the signed predecessor")
     discovery=derive_discovery(discovery_inputs,verified_destinations=VERIFIED_LAB_DESTINATIONS,
-        final_paths=set(a["retainedFiles"])|ALLOWED_ROUTES,desk_pages=LAB_DESKS,discovery_units=LAB_DESKS.keys())
+        final_paths=set(a["retainedFiles"])|ALLOWED_ROUTES,desk_pages=LAB_DESKS,discovery_units=LAB_DESKS.keys(),historical_public_entry=True)
     payload,prior,new=render_records(retained[RUNTIME],a["cards"])
     route_map={card["id"]:[card["href"],"supplementary" if card["classification"]=="supplementary" else "independent"] for card in a["cards"]}
     cat=retained[CAT].decode()

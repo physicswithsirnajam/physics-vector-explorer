@@ -106,7 +106,7 @@ function selectActivity(item, focus = false) {
         published=set(self.public)|set(self.assets)
         updated={p:out[p] for p in nav.INPUT_PATHS}
         repeated=nav.derive_discovery(updated,verified_destinations=u.VERIFIED_LAB_DESTINATIONS,
-            final_paths=published,desk_pages=u.LAB_DESKS,discovery_units=u.LAB_DESKS.keys())
+            final_paths=published,desk_pages=u.LAB_DESKS,discovery_units=u.LAB_DESKS.keys(),historical_public_entry=True)
         self.assertEqual(updated,repeated)
         for name in nav.FINDERS:
             self.assertIn(b'<ol id="results"></ol>',out[name])
@@ -134,6 +134,7 @@ function selectActivity(item, focus = false) {
         nextpaths=set(self.public)|set(self.assets)|{"portal/unit-10.html","portal/unit-10-numerical-laboratory.html"}
         out=nav.derive_discovery(previous,verified_destinations={10:"./unit-10-numerical-laboratory.html"},
              final_paths=nextpaths,desk_pages=nextdesk,discovery_units=nextdesk)
+        self.assertNotIn(b"public-dashboard",out[nav.DASHBOARD])
         for p in (nav.DASHBOARD,nav.SIMULATION,nav.GUIDE,nav.EXAM,*nav.FINDERS):
             self.assertIn(b'data-psn-lab-unit="10"',out[p])
 

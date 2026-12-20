@@ -20,6 +20,7 @@ import {getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, o
 
 const $=id=>document.getElementById(id);
 const notice=$('notice');
+let hubInitialized=false;
 let auth=null, db=null, navigationToken=0, adminSessionUid=null, progressRequestToken=0, enrollmentToken=0;
 // Archived attempts are paged under the existing V3 25-document query limit.
 const PROGRESS_PAGE=25;
@@ -43,6 +44,9 @@ function screen(name){
  // Only verified learner and claim-checked administrator flows call
  // dashboard/admin; all login, signup, reset and verification states use auth.
  document.body.classList.toggle('psn-portal-access-approved',name==='dashboard'||name==='admin');
+ const wasEnrolled=document.body.classList.contains('psn-portal-enrollment-approved');
+ document.body.classList.remove('psn-portal-enrollment-approved');
+ if(wasEnrolled && name!=='auth')document.dispatchEvent(new Event('psn-portal-shell-closed'));
  $('auth-screen').hidden=name!=='auth';
  $('dashboard-screen').hidden=name!=='dashboard';
  $('admin-screen').hidden=name!=='admin';
@@ -88,7 +92,14 @@ async function showLearner(user,profile){
    $('enrolled-learner-content').hidden=false;
    $('current-enrollment-label').textContent='Grade XI · FBISE';
    $('profile-enrollment').textContent='Grade XI · HSSC-I · FBISE';
+   // Navigation visibility only: the existing server enrollment read above
+   // does not change the access rules for independently public files.
+   if(!hubInitialized){
+    initLearningHub();
+    hubInitialized=true;
+   }
    setHubEnrollment(record.grade);
+   document.body.classList.add('psn-portal-enrollment-approved');
    portalAnchorScroll();
   }else{
    $('profile-enrollment').textContent='Not enrolled yet';
@@ -145,7 +156,7 @@ function renderProgress(records){
   note.textContent=`${verdict} · ${x.unique} different questions · ${x.distinctAttempts} saved attempt(s)`;
   row.append(head,meter,note);
   const url=targetedPracticeUrl(x.code);
-  if(url){const link=document.createElement('a');link.className='slo-practice-link';link.href=url;link.textContent='Practise this SLO (4 MCQs) ↗';row.append(link);}
+  if(url){const link=document.createElement('a');link.className='slo-practice-link';link.dataset.enrolledNavigation='';link.href=url;link.textContent='Practise this SLO (4 MCQs) ↗';row.append(link);}
   sloContainer.append(row);
  }
 
@@ -160,7 +171,7 @@ function renderProgress(records){
   const title=document.createElement('strong');title.textContent=`${x.code} · ${x.topic}`;
   const why=document.createElement('p');why.textContent=x.status==='focus'?`${x.accuracy}% correct across ${x.answered} answered questions (${x.unique} unique). Review the concept and check your reasoning.`:`Only ${x.answered} answered questions across ${x.distinctAttempts} saved attempts. Try more questions before drawing a conclusion.`;
   card.append(kicker,title,why);
-  const url=targetedPracticeUrl(x.code);if(url){const link=document.createElement('a');link.className='btn btn-secondary btn-small';link.href=url;link.textContent='Start 4-question practice ↗';card.append(link);}
+  const url=targetedPracticeUrl(x.code);if(url){const link=document.createElement('a');link.className='btn btn-secondary btn-small';link.dataset.enrolledNavigation='';link.href=url;link.textContent='Start 4-question practice ↗';card.append(link);}
   plan.append(card);
  }
 
@@ -399,7 +410,6 @@ async function refreshView(user){
  }
 }
 
-initLearningHub();
 $('enrollment-form').addEventListener('submit',async event=>{
  event.preventDefault();
  const user=auth?.currentUser;

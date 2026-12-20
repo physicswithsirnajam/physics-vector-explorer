@@ -14,6 +14,9 @@ from content_repository import (
 )
 
 
+from signin_shell_gate import verify_archive
+
+
 def exact(value, width):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{%d}" % width, value)
 
@@ -79,6 +82,7 @@ def recheck(args):
     evidence = read_json(args.bundle / "stage-proof.json", 4096)
     expected = {"source": args.source, "content_commit": args.content_commit, "inventory_sha256": args.inventory_pin,
                 "archive_sha256": staged_digests(args.bundle, args.inventory_pin, args.source)}
+    verify_archive(args.bundle / "artifact.tar")
     if not isinstance(evidence, dict) or set(evidence) != {*expected, "manifest_sha256"}:
         raise ValueError("Invalid stage proof")
     manifest = evidence["manifest_sha256"]
@@ -102,6 +106,7 @@ def build(args, token):
         manifest = stage_release(reader, args.public_key, args.repository, args.source, candidate, revoked,
                                  approved_inventory=args.inventory_pin)
         archive = staged_digests(candidate, args.inventory_pin, args.source)
+        verify_archive(candidate / "artifact.tar")
         proof = {"source": args.source, "content_commit": args.content_commit, "manifest_sha256": manifest,
                  "inventory_sha256": args.inventory_pin, "archive_sha256": archive}
         (candidate / "stage-proof.json").write_text(json.dumps(proof, sort_keys=True) + "\n", encoding="utf-8")
