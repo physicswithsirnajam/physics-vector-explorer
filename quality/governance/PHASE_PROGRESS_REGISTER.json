@@ -66,9 +66,9 @@
       "productionActivation": "authorized_and_completed_for_unit2_exact_release"
     },
     "latestCumulativePublication": {
-      "sourceRevision": "c774dee6b039c82cb0957150d853e92ffcc2c500",
-      "reviewedPR": 584,
-      "deploymentRun": 50567841549,
+      "sourceRevision": "6eead64982e488863115c6a759fd3fe40051b2c0",
+      "reviewedPR": 585,
+      "deploymentRun": 50577393912,
       "workflowStatus": "success",
       "activitiesByUnit": {
         "1": 15,
@@ -79,24 +79,28 @@
         "6": 7,
         "7": 7,
         "8": 7,
-        "9": 6
+        "9": 6,
+        "10": 4
       },
-      "approvedActivities": 108,
-      "retainedActivities": 102,
+      "approvedActivities": 112,
+      "retainedActivities": 108,
       "retainedNumberedActivities": 26,
-      "independentOriginalActivities": 82,
-      "newUnit9IndependentOriginals": 6,
-      "unit9MethodCoverage": {
-        "direct": 15,
-        "qualified": 1,
-        "qualifiedPosition": "EX03",
-        "firstPolarizerSupplementary": true
+      "independentOriginalActivities": 86,
+      "newUnit10IndependentOriginals": 4,
+      "unit10LinkedModes": 9,
+      "unit10MethodCoverage": {
+        "direct": 11,
+        "qualified": 2,
+        "qualifiedPositions": [
+          "AS01",
+          "AS02"
+        ],
+        "chargePairSupplementary": true
       },
-      "approvedInventorySha256": "a2472799969496c79b34c752ea31a3e1efe61003ef1bcc509bb9ee5f3718828c",
-      "productionTarSha256": "f6378606be902d6fed53350afed4d6e1e3e591f2a758f60cb11a166862d9a0a2",
-      "publicFileHashesVerified": 439,
-      "restrictedUrlsVerifiedAbsent": 20,
-      "unit9LiveBrowserRoutesVerified": 6,
+      "approvedInventorySha256": "e2a53c6d9f3743c30ac29acd2eb65681addef0c465f2648f0d2e24841e343b32",
+      "productionTarSha256": "eb442b9dcf4f9fde3c8e63728648da3ca96fd7bee0b52441551f6381113bd93c",
+      "publicFileHashesVerified": 452,
+      "restrictedUrlsVerifiedAbsent": 13,
       "studentDiscoverabilityUnits": [
         1,
         2,
@@ -106,13 +110,14 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ],
       "navigationViewportsPx": [
         320,
         1280
       ],
-      "authenticatedHubVerificationScope": "local enrolled test fixture over exact signed live assets; no production Firebase login",
+      "authenticatedHubVerificationScope": "local enrolled fixture on exact signed rebuilt files; direct live checks signed-out only",
       "externalLiveAuditStatus": "independently_verified_live",
       "publicationSwitch": "false_direct_signed_in_settings_readback",
       "previousIndependentBaselineRetained": true,
@@ -125,10 +130,12 @@
         "unit8ExactTextbookRecords": 21,
         "unit8ExactTextbookPublication": false,
         "unit9ExactTextbookRecords": 16,
-        "unit9ExactTextbookPublication": false
+        "unit9ExactTextbookPublication": false,
+        "unit10ExactTextbookRecords": 13,
+        "unit10ExactTextbookPublication": false
       },
-      "approvalScope": "Exact signed cumulative release, ungraded Learn and Explore only; no new assessment authority.",
-      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7878819388",
+      "approvalScope": "Exact signed release, ungraded Learn and Explore only.",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50577393912",
       "studentAvailabilityStatus": "externally_verified_live"
     },
     "latestNavigationPublication": {
@@ -323,9 +330,9 @@
       }
     },
     "latestDeployedRelease": {
-      "sourceRevision": "c774dee6b039c82cb0957150d853e92ffcc2c500",
-      "reviewedPR": 584,
-      "deploymentRun": 50567841549,
+      "sourceRevision": "6eead64982e488863115c6a759fd3fe40051b2c0",
+      "reviewedPR": 585,
+      "deploymentRun": 50577393912,
       "workflowStatus": "success",
       "activitiesByUnit": {
         "1": 15,
@@ -336,24 +343,28 @@
         "6": 7,
         "7": 7,
         "8": 7,
-        "9": 6
+        "9": 6,
+        "10": 4
       },
-      "approvedActivities": 108,
-      "retainedActivities": 102,
+      "approvedActivities": 112,
+      "retainedActivities": 108,
       "retainedNumberedActivities": 26,
-      "independentOriginalActivities": 82,
-      "newUnit9IndependentOriginals": 6,
-      "unit9MethodCoverage": {
-        "direct": 15,
-        "qualified": 1,
-        "qualifiedPosition": "EX03",
-        "firstPolarizerSupplementary": true
+      "independentOriginalActivities": 86,
+      "newUnit10IndependentOriginals": 4,
+      "unit10LinkedModes": 9,
+      "unit10MethodCoverage": {
+        "direct": 11,
+        "qualified": 2,
+        "qualifiedPositions": [
+          "AS01",
+          "AS02"
+        ],
+        "chargePairSupplementary": true
       },
-      "approvedInventorySha256": "a2472799969496c79b34c752ea31a3e1efe61003ef1bcc509bb9ee5f3718828c",
-      "productionTarSha256": "f6378606be902d6fed53350afed4d6e1e3e591f2a758f60cb11a166862d9a0a2",
-      "publicFileHashesVerified": 439,
-      "restrictedUrlsVerifiedAbsent": 20,
-      "unit9LiveBrowserRoutesVerified": 6,
+      "approvedInventorySha256": "e2a53c6d9f3743c30ac29acd2eb65681addef0c465f2648f0d2e24841e343b32",
+      "productionTarSha256": "eb442b9dcf4f9fde3c8e63728648da3ca96fd7bee0b52441551f6381113bd93c",
+      "publicFileHashesVerified": 452,
+      "restrictedUrlsVerifiedAbsent": 13,
       "studentDiscoverabilityUnits": [
         1,
         2,
@@ -363,13 +374,14 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ],
       "navigationViewportsPx": [
         320,
         1280
       ],
-      "authenticatedHubVerificationScope": "local enrolled test fixture over exact signed live assets; no production Firebase login",
+      "authenticatedHubVerificationScope": "local enrolled fixture on exact signed rebuilt files; direct live checks signed-out only",
       "externalLiveAuditStatus": "independently_verified_live",
       "publicationSwitch": "false_direct_signed_in_settings_readback",
       "previousIndependentBaselineRetained": true,
@@ -382,10 +394,13 @@
         "unit8ExactTextbookRecords": 21,
         "unit8ExactTextbookPublication": false,
         "unit9ExactTextbookRecords": 16,
-        "unit9ExactTextbookPublication": false
+        "unit9ExactTextbookPublication": false,
+        "unit10ExactTextbookRecords": 13,
+        "unit10ExactTextbookPublication": false
       },
-      "approvalScope": "Exact signed cumulative release, ungraded Learn and Explore only; no new assessment authority.",
-      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7878819388"
+      "approvalScope": "Exact signed release, ungraded Learn and Explore only.",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50577393912",
+      "studentAvailabilityStatus": "externally_verified_live"
     },
     "productionWorkflow": {
       "version": 1,
@@ -435,7 +450,7 @@
         "Mandatory across grades, subjects and resource types: verify exact-stage catalogue discoverability, desktop/mobile, keyboard, unit/activity/variant links and return paths, prior scope and denied routes; record applicable exclusions without implying assessed or textbook equivalence."
       ],
       "currentRelease": {
-        "label": "108-activity cumulative release",
+        "label": "112-activity cumulative release",
         "stageStatus": [
           "complete",
           "complete",
@@ -446,27 +461,21 @@
           "complete",
           "complete"
         ],
-        "evidence": "Unit 9: protected run 50567841549; 439/439 live files matched, 20 restricted URLs denied, 102 activities retained, six originals and Units 1–9 discovery verified; switch read back false."
+        "evidence": "Unit 10: protected run 50577393912; 452/452 HTTPS file fingerprints, 13 denied restricted paths, 108 activities retained, nine linked modes and Units 1–10 discovery verified; switch read back false."
       },
       "nextMilestone": {
-        "label": "Unit 10 — Electrostatics protected preparation (112 candidate)",
+        "label": "Student experience audit and private Units 7/9 pilot",
         "stageStatus": [
-          "complete",
-          "complete",
-          "complete",
-          "complete",
           "in_progress",
+          "pending",
+          "pending",
+          "pending",
+          "pending",
           "pending",
           "pending",
           "pending"
         ],
-        "evidence": "Owner approved the exact Unit 10 R3 four original groups and nine modes for protected preparation only. Unit 9 remains the verified live baseline at 108. Thirteen exact textbook records remain private; 11 direct and two qualified original-method matches.",
-        "next": "Verify the exact guarded candidate and all ten units of discoverability before owner review. Merge, signing, independent recovery and both publication approvals remain separate. Retain earlier Units 1–4 reconciliation and MCQ Phase A priorities.",
-        "reviewPullRequest": 585,
-        "reviewSelectionSha256": "1bcca5f007102fe5ade27c0a1730475ac16116afa8efebeedd9cfe7d8e624289",
-        "candidateActivities": 112,
-        "retainedActivities": 108,
-        "linkedModes": 9
+        "evidence": "Owner-directed audit, and private prototype against Unit 1 benchmark. No Unit 11, deployment, graded scoring, or security policy change authorized."
       },
       "metrics": {
         "ownerInteractionsPerReleaseTarget": "Reduce to essential reviewed merge, consolidated owner security authorization and both protected approvals, plus necessary exceptions. Count actual interactions before claiming savings.",
@@ -482,7 +491,12 @@
         "unit9DispatchToLiveSeconds": 156,
         "unit9MergeToDispatchSeconds": 1837,
         "unit9MaterialOwnerActions": 6,
-        "unit9TerminalCleanupEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7878819388"
+        "unit9TerminalCleanupEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7878819388",
+        "unit10MergeToLiveSeconds": 3283,
+        "unit10DispatchToLiveSeconds": 366,
+        "unit10MergeToDispatchSeconds": 2917,
+        "unit10MaterialOwnerActions": 6,
+        "unit10TerminalCleanupEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50577393912"
       },
       "sourceRecovery": {
         "status": "recovered_full_scan_and_unit6_print_position_inventory",
@@ -780,6 +794,26 @@
             "unchangedRetainedActivities": 102,
             "ownerExactReviewAfterNavigationRefinement": true
           }
+        },
+        "unit10ReviewedPreparation": {
+          "label": "Unit 10 — Electrostatics protected preparation (112 candidate)",
+          "stageStatus": [
+            "complete",
+            "complete",
+            "complete",
+            "complete",
+            "in_progress",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "evidence": "Owner approved the exact Unit 10 R3 four original groups and nine modes for protected preparation only. Unit 9 remains the verified live baseline at 108. Thirteen exact textbook records remain private; 11 direct and two qualified original-method matches.",
+          "next": "Verify the exact guarded candidate and all ten units of discoverability before owner review. Merge, signing, independent recovery and both publication approvals remain separate. Retain earlier Units 1–4 reconciliation and MCQ Phase A priorities.",
+          "reviewPullRequest": 585,
+          "reviewSelectionSha256": "1bcca5f007102fe5ade27c0a1730475ac16116afa8efebeedd9cfe7d8e624289",
+          "candidateActivities": 112,
+          "retainedActivities": 108,
+          "linkedModes": 9
         }
       }
     },
@@ -1005,7 +1039,7 @@
       "modelSetupActivities": 59,
       "scope": "Model Setup repair only; all 59 prior activity records unchanged"
     },
-    "latestVerifiedAt": "2026-12-20T02:02:16Z",
+    "latestVerifiedAt": "2026-12-20T04:03:59Z",
     "latestUnit9NavigationPublication": {
       "publishedRevision": "c774dee6b039c82cb0957150d853e92ffcc2c500",
       "deploymentRun": 50567841549,
@@ -1044,7 +1078,89 @@
         196
       ],
       "scope": "source reconciliation complete; all exact records private; owner-approved originals for protected preparation only",
-      "livePredecessor": 108
+      "livePredecessor": 108,
+      "status": "Unit 10 complete as approved; further Laboratory expansion paused for renovation"
+    },
+    "previousVerifiedUnit9Deploy": {
+      "sourceRevision": "c774dee6b039c82cb0957150d853e92ffcc2c500",
+      "reviewedPR": 584,
+      "deploymentRun": 50567841549,
+      "workflowStatus": "success",
+      "activitiesByUnit": {
+        "1": 15,
+        "2": 11,
+        "3": 18,
+        "4": 25,
+        "5": 12,
+        "6": 7,
+        "7": 7,
+        "8": 7,
+        "9": 6
+      },
+      "approvedActivities": 108,
+      "retainedActivities": 102,
+      "retainedNumberedActivities": 26,
+      "independentOriginalActivities": 82,
+      "newUnit9IndependentOriginals": 6,
+      "unit9MethodCoverage": {
+        "direct": 15,
+        "qualified": 1,
+        "qualifiedPosition": "EX03",
+        "firstPolarizerSupplementary": true
+      },
+      "approvedInventorySha256": "a2472799969496c79b34c752ea31a3e1efe61003ef1bcc509bb9ee5f3718828c",
+      "productionTarSha256": "f6378606be902d6fed53350afed4d6e1e3e591f2a758f60cb11a166862d9a0a2",
+      "publicFileHashesVerified": 439,
+      "restrictedUrlsVerifiedAbsent": 20,
+      "unit9LiveBrowserRoutesVerified": 6,
+      "studentDiscoverabilityUnits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "navigationViewportsPx": [
+        320,
+        1280
+      ],
+      "authenticatedHubVerificationScope": "local enrolled test fixture over exact signed live assets; no production Firebase login",
+      "externalLiveAuditStatus": "independently_verified_live",
+      "publicationSwitch": "false_direct_signed_in_settings_readback",
+      "previousIndependentBaselineRetained": true,
+      "academicRightsHolds": {
+        "unit5ExactTextbookRecords": 11,
+        "unit6ExactTextbookRecords": 19,
+        "unit6ExactTextbookPublication": false,
+        "unit7ExactTextbookRecords": 10,
+        "unit7ExactTextbookPublication": false,
+        "unit8ExactTextbookRecords": 21,
+        "unit8ExactTextbookPublication": false,
+        "unit9ExactTextbookRecords": 16,
+        "unit9ExactTextbookPublication": false
+      },
+      "approvalScope": "Exact signed cumulative release, ungraded Learn and Explore only; no new assessment authority.",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7878819388",
+      "studentAvailabilityStatus": "externally_verified_live"
+    },
+    "renovationPriority": {
+      "ownerDirectedOn": "2026-12-20",
+      "status": "owner_directed_audit_and_private_pilot",
+      "pilotUnits": [
+        7,
+        9
+      ],
+      "benchmarkUnit": 1,
+      "unit11Authorized": false,
+      "retainedAcademicFollowups": [
+        "Units 1–4 coverage reconciliation",
+        "Grade XI MCQ Phase A Unit 7"
+      ],
+      "studentFacingSummary": "Portal renovation is next; existing coverage and Phase A commitments remain open."
     }
   },
   "phaseOrder": [
