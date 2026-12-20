@@ -141,7 +141,8 @@ async function browserAudit(){
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   await page.waitForFunction(n=>Number(document.getElementById('question-total')?.textContent.replace(/,/g,''))===n,
     require('../question-bank/manifest.json').grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
-  assert.match(await page.locator('[data-unit="3"] .count').textContent(),/220 MCQs/);
+  assert.equal(await page.locator('[data-unit="3"] .count').textContent(),
+    require('../question-bank/manifest.json').grades.find(g=>g.grade===11).units.find(u=>u.unit===3).liveMcqCount+' provisional MCQs');
   await page.setViewportSize({width:390,height:844});
   const width=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
   assert.ok(width[1]<=width[0]+2,'student guide horizontal overflow '+width);
