@@ -1,7 +1,7 @@
 {
   "schema": "psn-lab-source-position-register-v1",
   "updated": "2026-12-20",
-  "verifiedLiveBaseline": "509c447b1a56a8bad758a3e71144cdf714ac5b86",
+  "verifiedLiveBaseline": "c3c52b468ca1114083050066c4a61c76217c645b",
   "evidence": {
     "retainedLiveCatalogueSha256": "063249b67e1cf6fb0e86971514d4e4b8d8b47142e4e0dfb47e9dc190689774de",
     "privateReviewArchiveSha256": "508dae1b9a0bf026cd954a27ee57adb8a4aabbf24b6e23b8fbb82bf7d7dda07e",
@@ -99,6 +99,32 @@
       "restrictedUrlsDenied": 14,
       "publicationSwitch": "false_direct_signed_in_settings_readback",
       "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7868290574"
+    },
+    "latestUnit8Publication": {
+      "sourceRevision": "c3c52b468ca1114083050066c4a61c76217c645b",
+      "deploymentRun": 50558870751,
+      "activityCount": 102,
+      "publicFileHashesVerified": 433,
+      "restrictedUrlsDenied": 19,
+      "publicationSwitch": "false_direct_signed_in_settings_readback",
+      "closeoutEvidence": "https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7877628458"
+    },
+    "unit9PrivateReview": {
+      "printedPages": [
+        154,
+        183
+      ],
+      "workedExamples": 5,
+      "assignments": 4,
+      "exerciseNumericals": 7,
+      "directMethodAnalogues": 15,
+      "qualifiedMethodAnalogues": 1,
+      "qualifiedPosition": "EX03",
+      "independentOriginalGroupsSelected": 6,
+      "reviewSelectionSha256": "4eceeb95eb23fe41a3696a2ea7e3badc1165c76fd80b614ab22c5eac927a85cf",
+      "approvalStatus": "owner_selected_for_protected_preparation_only",
+      "assessmentAuthority": false,
+      "exactTextbookPublication": false
     }
   },
   "units": [
@@ -1999,15 +2025,7 @@
           "modelSetup": "private_review_required"
         }
       ],
-      "liveIndependentOriginalIds": [],
-      "liveCount": 0,
-      "otherPrivateOriginalIds": [
-        "lab-phys11-u08-pr01",
-        "lab-phys11-u08-pr02"
-      ],
-      "completion": "not_certified_full_unit",
-      "nextEvidence": "21 exact printed positions compared and held; nine historical numbered model links retained privately. Seven original learning groups selected for protected preparation only; no Unit 8 activity is live.",
-      "selectedIndependentOriginalIds": [
+      "liveIndependentOriginalIds": [
         "lab-phys11-u08-pv",
         "lab-phys11-u08-gas",
         "lab-phys11-u08-transfer",
@@ -2016,11 +2034,19 @@
         "lab-phys11-u08-entropy",
         "lab-phys11-u08-extra"
       ],
+      "liveCount": 7,
+      "otherPrivateOriginalIds": [
+        "lab-phys11-u08-pr01",
+        "lab-phys11-u08-pr02"
+      ],
+      "completion": "not_certified_full_unit",
+      "nextEvidence": "Seven independent original groups verified live. All 21 exact textbook records are held; nine historical models remain private. 13 direct and eight qualified original method matches are not exact publication.",
+      "selectedIndependentOriginalIds": [],
       "heldPrintPositionCount": 21
     },
     {
       "unit": 9,
-      "inventoryScope": "incomplete_print_reconciliation",
+      "inventoryScope": "direct_print_reconciled_private",
       "numberedPositions": [],
       "liveIndependentOriginalIds": [],
       "liveCount": 0,
@@ -2029,8 +2055,16 @@
         "lab-phys11-u09-pr02"
       ],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "reopen exact chapter and compare all positions",
-      "selectedIndependentOriginalIds": []
+      "nextEvidence": "Six independently authored learning groups selected by owner for protected preparation only; no Unit 9 Numerical Laboratory activity is live. All 16 exact printed records remain held. 15 direct method analogues and the qualified EX03 do not grant exact textbook coverage.",
+      "selectedIndependentOriginalIds": [
+        "lab-phys11-u09-original-wave-receiver",
+        "lab-phys11-u09-original-doppler-radial",
+        "lab-phys11-u09-original-beat-window",
+        "lab-phys11-u09-original-fixed-string",
+        "lab-phys11-u09-original-air-resonance",
+        "lab-phys11-u09-original-ideal-analyzer"
+      ],
+      "heldPrintPositionCount": 16
     },
     {
       "unit": 10,

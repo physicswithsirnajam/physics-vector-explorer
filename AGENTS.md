@@ -41,3 +41,7 @@ Owner standing instructions recorded 16 December 2026. Apply to all units, grade
 7. Do not purchase additional credits or incur additional costs.
 8. At meaningful milestones, briefly report the execution methods actually used and any known usage constraints. Do not estimate unavailable consumption or claim unverified delegation.
 9. Apply this policy across future units, grades and project workstreams, not only Unit 5.
+
+## Student discoverability is a release gate
+
+For every new or updated learning resource, document which student entry points are applicable. Derive links from the approved public catalogue wherever possible. Before asking for release approval, verify the precise staged routes, unit selection, accessible link names, keyboard and focus behavior, desktop and mobile reflow, correct activity/variant destinations, and return links. Verify prior resources still resolve and held content is not linked or exposed. A valid destination without a discoverable route is not a completed release. Record justified exclusions and avoid adding unapproved textbook/assessed mappings to unrelated surfaces. This gate applies across grades, subjects and resource types. See Rule 30 of the interactive standard.

@@ -31,3 +31,7 @@ Unit 1's publication does not close Grade XI MCQ Phase A. Consult the register f
 ## Cloud-first operation
 
 Use the [cloud-first release procedure](CLOUD_FIRST_RELEASE.md) for automated verification and independently encrypted recovery. Keep the source revision frozen through signing and publication. Apply later procedure edits after the frozen release, or rebind and reverify the exact revision if a change is required for release.
+
+## Mandatory discovery acceptance for each subsequent unit
+
+Use the catalogue-driven discovery projection for the scope of the current protected release. It derives public shortcuts from the same approved unit entries used by the sidebar and Learning Hub. Keep separate ungraded discovery panels out of textbook or SLO search-result data. Verify the complete published-unit catalogue on mobile and desktop, its unit and activity/variant destinations, same-tab links, keyboard and focus, and reciprocal returns. Include the resulting matrix and exact output fingerprints; a material navigation change reopens the exact owner review. Do not treat passing a synthetic CI fixture as approval for the exact candidate. Never change the authorized workflow settings to run browser validation.
