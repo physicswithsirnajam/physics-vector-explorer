@@ -4,6 +4,7 @@
    Public GitHub Pages files are not made private by navigation alone.
    Never infer paid access, board verification, or teacher permissions from this data. */
 import {SLO_TOPICS,targetedPracticeUrl} from './learning-analytics.js';
+import {countLabel,describeGradePractice,practiceCount} from './practice-availability.js';
 
 const byId=id=>document.getElementById(id);
 const catalogUrl=new URL('./learning-catalog.json?v=74',import.meta.url);
@@ -48,20 +49,20 @@ function renderResourceList(grade,active){
    ...visibleUnits.filter(u=>u.practicePreviewStatus==='public-provisional').flatMap(u=>Array.isArray(u.previewResources)?u.previewResources:[]),
    ...visibleUnits.filter(isPublicStudyOnly).flatMap(studyOnlyTopicLinks),
    ...visibleUnits.filter(u=>u.unit===7&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=54)
-     .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise 102 provisional MCQs · Unscored',
-       description:'Original-source-linked, provisional browser self-practice with four enrichment questions; no school score, cloud saving or certified per-question SLO.',
+     .map(u=>({id:'v320-unit7-provisional-practice',title:'Unit 7 · Practise '+countLabel(practiceCount(u))+' provisional MCQs · Unscored',
+       description:'Original-source-linked, provisional browser self-practice with labelled enrichment questions; no school score, cloud saving or certified per-question SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=7',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
-     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build 465 provisional MCQs · 184 scenario questions (46 complete sets) · Ungraded',
+     .map(u=>({id:'v326-unit8-provisional-scenario-practice',title:'Unit 8 · Build '+countLabel(practiceCount(u))+' provisional MCQs · Ungraded',
        description:'Independent authored browser practice from NBF and supplied guidebook; original NBF 50 end exercises remain held; no school scores or individually certified FBISE SLO.',
        category:'PRACTISE',href:u.practiceHref||'../build-your-physics-test.html?unit=8',access:'public-link'})),
    ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
      .map(u=>({id:'v332-unit8-guidebook-set3-ungraded',title:'Unit 8 · Set 3 · 12 original guidebook MCQs · Worked solutions',
-       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central 465 ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
+       description:'Additional original source-anchored ungraded practice using NBF pp.128–131 and guidebook pp.254–259. Two explanation steps each; also among the central ungraded Test Builder MCQs (not additional unique questions); not original publisher exercises.',
        category:'PRACTISE',href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'})),
     ...visibleUnits.filter(u=>u.unit===8&&u.practicePreviewStatus==='public-provisional'&&u.partialTestBuilderMcqCount>=60)
       .map(u=>({id:'v337-unit8-original-set4-gas-work-and-laws',title:'Unit 8 · Set 4 · 12 original gas work and gas-law checks · Ungraded',
-        description:'Standalone original NBF-based Topics 8.2–8.3 self-checks (including four linked scenario questions) with reviewed stepwise explanations. These same 12 are now also in the 60-question ungraded central Test Builder (not additional unique questions). No scores, cloud results or official per-item SLO certification.',
+        description:'Standalone original NBF-based Topics 8.2–8.3 self-checks (including four linked scenario questions) with reviewed stepwise explanations. These same 12 are now also in the ungraded central Test Builder (not additional unique questions). No scores, cloud results or official per-item SLO certification.',
         category:'PRACTISE',href:'./unit-08-v337-topic82-83-set4-selfcheck.html',access:'public-link'}))];
  // New publicly provisional units automatically gain a direct, live-count builder route.
  const seenHref=new Set(records.map(x=>x?.href));
@@ -148,7 +149,9 @@ function renderGrade(){
  byId('hub-linked-units').textContent=String(active.length);
  byId('hub-awaiting-units').textContent=String(planned.length);
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
- line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · Unit 7 has 102 provisional ungraded MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (184 grouped scenario questions); Unit 9 Waves has 311 original ungraded MCQs; Unit 10 Electrostatics has 78 original ungraded MCQs across Topics 10.1–10.4 and Faraday cage. Grade XI live total 3,206 MCQs; school-scored banks remain held.`;
+ const availability=describeGradePractice(catalogue);
+ line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · ${availability.plain}. School-scored banks remain held.`;
+ const summary=byId('dashboard-practice-availability');if(summary)summary.textContent=availability.plain;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=active.find(u=>String(u.unit)===selectedUnit);
@@ -163,7 +166,7 @@ function renderGrade(){
   const card=document.createElement('article');card.className='hub-unit';
   const top=document.createElement('div');top.className='hub-unit-top';
   const title=document.createElement('strong');title.textContent=`Unit ${u.unit} — ${u.title}`;
-  const bankCount=Number(u.questionBankCount)>0?Number(u.questionBankCount):u.practicePreviewStatus==='public-provisional'?Number(u.partialTestBuilderMcqCount)||0:0;
+  const bankCount=practiceCount(u);
   const hasBank=bankCount>0;
   top.append(title,chip(isPublicStudyOnly(u)?'Public topic lessons · Study now':u.practicePreviewStatus==='public-provisional'?'Provisional practice · Teacher approval pending':hasBank?'Pilot MCQ practice':'Enrolled study lessons','true'));
   const desc=document.createElement('p');desc.textContent=u.summary||'';
@@ -260,7 +263,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
  const needs=analytics?.needsEvidence?.[0];
  const target=focus||needs;
  if(!analytics?.attempts){
-  message.textContent='Practise provisional MCQs from Grade XI Units 1–8, including 102 ungraded Unit 7 and 465 ungraded Unit 8 questions. Only eligible Unit 1 or Unit 2 tests support private saved history; Unit 7–8 results are not school-scored or saved to cloud.';
+  message.textContent='Practise from units currently available in Test Builder. Only eligible Unit 1 or Unit 2 tests support private saved history. Provisional practice is not a school-scored examination.';
   note.textContent='No saved practice results have been loaded yet.';
   link.href=fallbackBuilder;link.textContent='Build my first test ↗';return;
  }
@@ -271,7 +274,7 @@ export function updateLearningHubInsight(analytics,hasOlder){
   link.href=targetedPracticeUrl(target.code)||fallbackBuilder;
   link.textContent=focus?'Practise suggested SLO ↗':'Collect more SLO practice ↗';
  }else{
-  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. You can practise across available Units 1–8; combined-unit results can be printed but are not saved automatically as school scores. Units 7–8 remain ungraded.';
+  message.textContent='No specific revision priority is established from your currently saved Unit 1/2 attempts. Use Test Builder to practise from currently available units. For eligible practice, combined-unit results can be printed but are not saved automatically as school scores.';
   link.href=fallbackBuilder;link.textContent='Choose another practice test ↗';
  }
  note.textContent=hasOlder

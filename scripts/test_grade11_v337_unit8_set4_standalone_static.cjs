@@ -85,5 +85,5 @@ for(const s of [page,app])for(const bad of [/localStorage/i,/sessionStorage/i,/i
 for(const p of ['build-your-physics-test.html','practice-engine/index.html'])assert.ok(!read(p).includes(pub.bankId)&&!read(p).includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Source must load only via guarded V342 adapter, not direct HTML '+p);
 assert.ok(g.provisionalBrowserPracticeAdditions.find(x=>x.unit===8).sourceFiles.includes('grade-11/unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'New V342 source registration missing');
 assert.ok(read('shared/practice-bank-unit8-v342-live60.js').includes('unit-08-v337-original-topic82-83-set4-12-ungraded.json'),'Standalone Set4 must be reused by V342 guarded live adapter');
-assert.match(read('student-guide.html'),new RegExp('Build a Unit 8 MCQ Test · '+u8Live.count+' provisional questions'));
+assert.ok(read('student-guide.html').includes('href="build-your-physics-test.html?unit=8">Build a Unit 8 MCQ Test'));
 console.log('V337 PASS: 12 new exact source-anchored standalone items; V336 keys+steps, 4-item scenario, zero scores or storage, all student links, original 50+14 still held, central 48/2352 unchanged.');

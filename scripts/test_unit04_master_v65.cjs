@@ -149,8 +149,10 @@ async function browserTests(){
   assert.equal(await page.locator('#save-result').isDisabled(),true);
   await page.screenshot({path:path.join(qa,'unit3-unit4-v65-855-pool.png')});
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(n=>document.getElementById('question-total')?.textContent===String(n),u8Live.subtotal);
-  assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
+  await page.waitForFunction(n=>Number(document.getElementById('question-total')?.textContent.replace(/,/g,''))===n,
+    require('../question-bank/manifest.json').grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
+  assert.equal(await page.locator('[data-unit="4"] .count').textContent(),
+     require('../question-bank/manifest.json').grades.find(g=>g.grade===11).units.find(u=>u.unit===4).liveMcqCount+' provisional MCQs');
   await page.setViewportSize({width:390,height:844});
   const width=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
   assert.ok(width[1]<=width[0]+2,'390px guide horizontal overflow');

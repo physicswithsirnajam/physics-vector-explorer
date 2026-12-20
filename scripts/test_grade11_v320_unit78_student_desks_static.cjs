@@ -96,7 +96,7 @@ for(const [number,file] of pairs){
 }
 assert.equal((page8.match(/class="topic-card"/g)||[]).length,10);
 assert.ok(hub.includes("id:'v320-unit7-provisional-practice'"),'Unit7 MCQs not indexed in learning-hub practice list');
-assert.match(hub,new RegExp('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs'));
+assert.match(hub,/countLabel\(practiceCount\(u\)\)/);
 assert.match(hub,/u\.unit===7&&u\.practicePreviewStatus==='public-provisional'&&bankCount>=54/);
 assert.match(nav,/unit\.landingHref\|\|unit\.learningPreviewHref/);
 assert.match(quick,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' (original-source|source-linked)'));
