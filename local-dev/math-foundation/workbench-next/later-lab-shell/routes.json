@@ -135,5 +135,254 @@
       ]
     },
     "modeSource": "#variant"
+  },
+  "unit-08-lab-gas-energy.html": {
+    "id": "lab-phys11-u08-gas",
+    "additionalIds": [
+      "lab-phys11-u08-transfer"
+    ],
+    "pageSHA256": "805262b69e30d9be745c83fe1ccf08d5b3fd576df80a9384c71fea7edb153b77",
+    "engine": "classic-u8-gas-energy",
+    "implicitMain": true,
+    "modeSource": "#track",
+    "worked": "#valid > section",
+    "model": "#valid .panels",
+    "coach": {
+      "gas": [
+        "Fix the amount and volume; absolute temperature measures the scale of molecular motion.",
+        "Convert 3.8 L to 0.0038 m³ before using Pa and SI R.",
+        "P = (0.22 mol)R(310 K)/0.0038 m³ ≈ 149.22 kPa.",
+        "A mean energy per molecule is not the total internal energy."
+      ],
+      "particles": [
+        "Treat the gauge reading as given absolute pressure.",
+        "Use n = PV/(RT) after pairing kPa with L or converting to Pa and m³.",
+        "112 kPa × 6.4 L / [R(303 K)] ≈ 0.2845 mol. Multiply by Avogadro’s constant for particles.",
+        "Kelvin, not Celsius, belongs in the gas equation."
+      ],
+      "cylinder": [
+        "Read the internal radius and length, not the outside dimensions.",
+        "V = π(0.080 m)²(0.240 m).",
+        "Use P = nRT/V. Doubling radius at fixed length makes the volume four times larger and the pressure one-quarter.",
+        "If a length was supplied as a diameter, halve it before squaring."
+      ],
+      "compression": [
+        "Take work by the gas and heat into it as positive. The path is reversible and isothermal.",
+        "105 × 4.2 ÷ 175 gives a final volume of 2.52 L.",
+        "Use W = P₁V₁ ln(V₂/V₁) ≈ −225.3 J; Q = W because ΔU = 0.",
+        "Use the logarithmic curved-path work, not one endpoint pressure times ΔV."
+      ],
+      "isobaric": [
+        "The selected pressure stays fixed and the supplied work is on the gas.",
+        "145 J = 167 kPa × V₁(1 − 0.45).",
+        "V₁ ≈ 1.579 L; V₂ = 0.45 V₁ ≈ 0.710 L. Work by the gas is −145 J.",
+        "The final volume is not the lost volume."
+      ],
+      "volume": [
+        "At constant pressure and amount, V/T stays fixed in this ideal model.",
+        "Write ΔV = V₁ΔT/T₁ to keep the change signed.",
+        "At 295 K and 3.6 L a rise of 18 K gives ΔV ≈ 0.220 L. Cooling reverses the sign.",
+        "Use absolute initial temperature, not ΔT in the denominator."
+      ],
+      "stir": [
+        "Define the liquid as the system. Heat leaves it while shaft work enters.",
+        "Q = −980 J; work by the liquid W = −300 J.",
+        "ΔU = Q − W = −680 J. A larger shaft input could instead warm the liquid.",
+        "Cooling is determined by the net transfer, not a heat arrow alone."
+      ],
+      "heater": [
+        "Only the stated fraction of electrical power reaches the water.",
+        "Useful heat = (1.1 kg)(4180 J/kg/K)(12 K) = 55,176 J.",
+        "Useful power = 0.84 × 310 W = 260.4 W; time ≈ 211.9 s.",
+        "Do not divide by the electrical power without accounting for efficiency."
+      ]
+    }
+  },
+  "unit-08-lab-thermal-cycles.html": {
+    "id": "lab-phys11-u08-engine",
+    "additionalIds": [
+      "lab-phys11-u08-cop",
+      "lab-phys11-u08-entropy",
+      "lab-phys11-u08-extra"
+    ],
+    "pageSHA256": "fd743fb5135dd8c7284fdb3d4c9dc54eae77197716a8d9b198727784eff9c51d",
+    "engine": "classic-u8-cycles",
+    "worked": "#answers section",
+    "model": "#answers .panels",
+    "coach": {
+      "engine": [
+        "Use reservoirs at fixed absolute temperatures. The model is reversible.",
+        "η = 1 − 306/510 = 0.40.",
+        "Of 875 J in, 350 J becomes work and 525 J is rejected.",
+        "The reversible upper limit is not the efficiency of every real engine."
+      ],
+      "engine/actual": [
+        "Use the stated actual efficiency or the observed work, not the reversible limit.",
+        "At 30% and 920 J, useful work is 276 J.",
+        "The energy balance gives rejected heat 644 J; Carnot limit for 560/308 K is 45%.",
+        "Do not accept apparent efficiency above the reversible limit under the same two-reservoir assumptions."
+      ],
+      "engine/target": [
+        "Hold the cold reservoir at 308 K and assume the target is reversible.",
+        "Invert η = 1 − T꜀/Tₕ to get Tₕ = 308/(1 − 0.60) = 770 K.",
+        "Relative to 560 K this is an increase of 210 K, not an actual-device requirement.",
+        "Treat η as a fraction and use kelvin."
+      ],
+      "refrigerator": [
+        "Keep the two energy benefits distinct: heat removed from cold, or heat delivered to hot.",
+        "COPcool = 256/(320 − 256) = 4. COPheat = 5.",
+        "92 J of work moves 368 J from cold and delivers 460 J to hot.",
+        "A coefficient of performance is not thermal efficiency and may exceed one."
+      ],
+      "isothermal": [
+        "The sample is held at one equilibrium temperature.",
+        "Use ΔS = Qrev/T and retain the sign of Q.",
+        "−480 J / 320 K = −1.50 J/K for the sample.",
+        "This is not the entropy change of the surroundings."
+      ],
+      "phase": [
+        "Take latent heat positive for melting and negative for freezing.",
+        "At fixed phase temperature, Q = mL = 0.24 × 142,500 = 34,200 J for melting.",
+        "ΔS = 34,200/285 = 120 J/K. For freezing its sign reverses.",
+        "Do not use a sensible heat-capacity law through this phase change."
+      ],
+      "sensible": [
+        "Supplementary only. The sample cools through an interval at constant heat capacity.",
+        "Q = C(T₂ − T₁) gives −4,500 J at 75 J/K.",
+        "ΔS = 75 ln(300/360) ≈ −13.67 J/K.",
+        "Do not divide the whole heat transfer by a single endpoint temperature."
+      ]
+    }
+  },
+  "unit-09-lab-radial-doppler.html": {
+    "id": "lab-phys11-u09-original-doppler-radial",
+    "pageSHA256": "f0a2bb0a353c3054f02b74880c548b1615b0a1c77d83acf9ff35e97203971342",
+    "engine": "retained-original",
+    "model": "#results",
+    "worked": "#results section[aria-label=\"Worked solution\"]",
+    "coach": {
+      "fixed": [
+        "Sound moves right through still air. Assign rightward velocity a positive sign.",
+        "The source sets the wavefront spacing: (344 − 16)/640 = 0.5125 m.",
+        "The listener meets the fronts at 344 − (−12) = 356 m/s. Divide by spacing for about 694.63 Hz.",
+        "Equal same-direction motion gives zero shift because spacing and crossing speed change together. That does not make the source stationary."
+      ]
+    },
+    "toolsBefore": "#controls"
+  },
+  "unit-09-lab-string-and-timing.html": {
+    "id": "lab-phys11-u09-original-fixed-string",
+    "pageSHA256": "d6f5a967a61eed30fbe5c81b426e53a90a0649fcf591b70df8dfabfb6651bea4",
+    "engine": "retained-original",
+    "model": "#result > section:nth-child(2)",
+    "worked": "#result > section:first-child",
+    "coach": {
+      "frequency": [
+        "An ideal fixed string fits one half-wavelength per loop. The original fifth mode has five loops.",
+        "With 54 m/s at 150 Hz, divide speed by frequency for λ = 0.360 m.",
+        "Five loops occupy 5λ/2 = 0.900 m. The antinode period is the separate quantity 1/150 s ≈ 6.667 ms.",
+        "The spatial graph compares positions at an instant; the timing graph compares times at a place."
+      ],
+      "period": [
+        "Convert seconds if necessary. Frequency is the reciprocal of the measured period.",
+        "Use f = 1/T and λ = v/f.",
+        "Use L = nλ/2 between the clamps. Count the loops, not the number of nodes.",
+        "Adjacent peaks in time are separated by T, not by λ."
+      ],
+      "count": [
+        "Measure clamp spacing and identify the harmonic; count only complete cycles.",
+        "Find f from cycles per elapsed second. Find λ from twice the measured length divided by the harmonic order.",
+        "Multiply fλ for the speed on the string.",
+        "Count divided by interval gives frequency, not period."
+      ]
+    },
+    "modeSource": "#given",
+    "learnCoach": "frequency",
+    "toolsBefore": "#form"
+  },
+  "unit-09-lab-wave-receiver.html": {
+    "id": "lab-phys11-u09-original-wave-receiver",
+    "pageSHA256": "4ce49ab1877d73173997f66b681ec3c4a3a3b90a1698b3ca449d5b9895e7fc69",
+    "engine": "retained-original",
+    "model": "#results",
+    "worked": "#lesson",
+    "coach": {
+      "fixed": [
+        "Use the receiver’s area normal to the beam, not the shape suggested by the perspective sketch.",
+        "Divide intercepted power by area for local intensity, or multiply intensity by area for inverse power. Energy is power times time; collected energy uses the efficiency as a fraction.",
+        "At fixed medium/frequency, intensity ratio is amplitude factor squared. Take the nonnegative square root to find a target amplitude factor.",
+        "Zero collection gives zero energy, but dividing two zero collected energies does not define a ratio."
+      ]
+    },
+    "implicitHead": true
+  },
+  "unit-10-lab-voltage.html": {
+    "id": "lab-phys11-u10-original-voltage",
+    "pageSHA256": "1b35e93c533ff22c9ec974985e50a6da5746130f433355ef01e5bf7b3480e154",
+    "engine": "retained-original",
+    "model": "#output",
+    "worked": "#worked",
+    "coach": {
+      "axis": [
+        "Convert the probe position and source separation to metres and both source charges to coulombs.",
+        "Add signed scalar voltages kQ/r. For Eₓ also retain the direction from each source to the probe.",
+        "Try x = 5.6 cm in Explore. The two voltage contributions cancel for +7 and −3 nC, but both fields point right.",
+        "A finite probe voltage and a zero-voltage reading do not mean zero field. The graph breaks at a nonzero point source."
+      ],
+      "inverse": [
+        "Use the single-source assumption with zero voltage at infinity.",
+        "Divide |V| by the field magnitude E to obtain distance in metres.",
+        "Then use Q = Vr/k to retain the sign. A negative V means a negative inferred charge.",
+        "Do not divide signed V by the magnitude and report a negative distance."
+      ]
+    }
+  },
+  "unit-10-lab-radial.html": {
+    "id": "lab-phys11-u10-original-radial",
+    "pageSHA256": "48ed782018c73758272a75f14ef2d292db382686ad64099745f0e6efedaa464d",
+    "engine": "retained-original",
+    "model": "#output",
+    "worked": "#worked",
+    "coach": {
+      "sphere": [
+        "Locate the probe relative to the conducting sphere radius R.",
+        "In electrostatic equilibrium, E = 0 inside, but V is constant at kQ/R.",
+        "Immediately outside, use E = kQ/R²; compare this to the just-inside field, while the potential on both sides matches.",
+        "A centre point can represent the same exterior field. The conductor’s net charge is distributed on the surface, not at its centre."
+      ],
+      "point": [
+        "A point source uses radial distance in metres; r = 0 is excluded.",
+        "Use signed Eᵣ = kQ/r² and V = kQ/r.",
+        "Reverse the charge to reverse Eᵣ and V. The field magnitude stays positive unless the field is zero.",
+        "Distinguish inward (negative radial component) from negative magnitude."
+      ],
+      "fit": [
+        "A field magnitude alone does not determine charge sign.",
+        "Use the selected radial direction and Q = Eᵣr²/k.",
+        "At the same point, V = Eᵣr follows from the point-source relations. Both signs are possible before polarity is known.",
+        "This is not the uniform-field voltage-change rule."
+      ]
+    }
+  },
+  "unit-10-lab-uniform.html": {
+    "id": "lab-phys11-u10-original-uniform",
+    "pageSHA256": "d0ab4889ef94be028150090334e16b17789d888e958bfd30365029e9668d070d",
+    "engine": "retained-original",
+    "model": "#output",
+    "worked": "#worked",
+    "coach": {
+      "balance": [
+        "Choose upward as positive, neglect fringing, and convert μg to kg, pC to C and gap to m.",
+        "Use Eᵧ = −(Vtop − Vbottom)/gap. Write signed Fnet = qEᵧ − mg.",
+        "Balance needs qEᵧ = mg with qEᵧ upward. A zero field cannot support finite positive mass.",
+        "Zero instantaneous acceleration is not stability."
+      ],
+      "work": [
+        "Use signed height change Δz = zfinal − zinitial in metres.",
+        "ΔV = −EᵧΔz. Electric work −qΔV and gravity work −mgΔz represent distinct forces.",
+        "Move the two heights together in Explore: both work terms and ΔV then vanish.",
+        "Do not call electric work the work of every force, or discard the sign of displacement."
+      ]
+    }
   }
 }

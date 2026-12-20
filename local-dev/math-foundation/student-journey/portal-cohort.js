@@ -35,6 +35,10 @@ globalThis.PsnPortalCohort = (() => {
   }
   if(page==='labs'){
    const current=safeLab(u);
+   if(Array.isArray(globalThis.PsnV1LabIndex))
+    return {title:'Numerical Laboratory',body:breadcrumbs(link,u)+note('Ungraded Learn and Explore. Existing activities, release classifications and canonical links are unchanged.')+
+      '<p class="actions">'+portalLink('/numerical-laboratory/interface/?v1fixture=unit6#lab-phys11-u06-pr03-d1','Review Unit 6 graph placement')+' '+portalLink('/portal/unit-08-lab-pv-paths.html','Unit 8 P–V companion')+' '+link('hub','Back to the Learning Hub')+'</p>'};
+
    return {title:'Numerical Laboratory',body:breadcrumbs(link,u)+note('Ungraded Learn and Explore. Existing activities, release classifications and canonical links are unchanged.')+
     (current?'<p>'+portalLink(current,'Open Unit '+data.num+' Numerical Laboratory')+'</p>':'')+'<p>'+portalLink('/numerical-laboratory/interface/?v1fixture=unit6#lab-phys11-u06-pr03-d1','Review Unit 6 graph placement')+'</p>'+
     '<section class="card"><p class="label">Unit 8 · Thermodynamics</p><h2>Search the activity catalogue</h2><p>Choose a model, study its worked example, then change one quantity in Explore. The original model and variant controls open at the same address.</p>'+
@@ -64,7 +68,7 @@ globalThis.PsnPortalCohort = (() => {
   }
   if(page==='labs'){
    const field=document.querySelector('#cohort-lab-search'),status=document.querySelector('#cohort-lab-status');
-   field.oninput=()=>{
+   if(field)field.oninput=()=>{
     const tokens=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let matching=0;
     document.querySelectorAll('[data-lab-card]').forEach(li=>{

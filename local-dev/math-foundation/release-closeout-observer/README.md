@@ -16,3 +16,20 @@ GitHub's workflow concurrency group does not lock REST repository-variable opera
 
 Test only the nine new focused cases:
   python -B -m unittest -v test_closeout_observer.py
+
+## Interrupted audit journal (isolated extension)
+
+The existing read-only audit wrapper emits a final checkpoint only when the batch
+returns. This private prototype durably commits each observed exact success
+before declaring a batch complete. It uses a fresh user-controlled output
+directory and existing same-release, current-inventory and freshness checks.
+An incomplete temporary file is not reusable. A fresh invocation resumes only
+the remaining public files and restricted-route denials; stale rows are fetched
+again. (Run IDs, times, scope, and signed inventory must still be checked by
+the reviewed caller.) Valid journal rows do not establish owner identity,
+replace independent recovery or authorize mutation. No live workflow imports
+the module. On platforms/filesystems without same-volume hard link support,
+keep the established audit or explicitly validate an alternative; do not skip
+the check. Revert by using the original full read-only verifier as before.
+
+Run `python -B -m unittest -v test_audit_journal.py` for the disposable tests.

@@ -3,6 +3,7 @@ import argparse,csv,hashlib,json,re
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for key in ('site','prior_register','evidence','output'): p.add_argument(key,type=Path)
+p.add_argument('--benchmark',type=Path,help='Exact shared-workbench targeted two-width report')
 a=p.parse_args()
 catalogue=a.site/'numerical-laboratory/interface/approved-activities.js'
 raw=catalogue.read_bytes()
@@ -12,6 +13,14 @@ prior={r['id']:r for r in csv.DictReader(a.prior_register.open(encoding='utf-8')
 assert len(active)==len(prior)==112 and {r['id'] for r in active}==prior.keys()
 tested=json.loads(a.evidence.read_text())
 assert set(tested)<=prior.keys()
+benchmark=set()
+if a.benchmark:
+    report=json.loads(a.benchmark.read_text())
+    attempts=report['results']
+    pairs={(r['id'],r['width']) for r in attempts if not r['issues']}
+    assert len(pairs)==len(attempts) and report['widths']==[320,1280]
+    benchmark={key for key,width in pairs if (key,320) in pairs and (key,1280) in pairs}
+    assert len(benchmark)*2==len(pairs) and benchmark.isdisjoint(tested) and benchmark <= prior.keys()
 rows=[]
 for r in active:
     aid=r['id'];route=r.get('route') or 'numerical-laboratory/interface/#'+aid
@@ -32,12 +41,21 @@ for r in active:
     rights=('Published classification retained')
     variant=lane.get('variants','Exact Run14 record unchanged; interactive variant QC pending')
     scope=lane.get('scope',hand['renovation_state'])
+    interactions=lane.get('interaction','Pending per-activity desktop/mobile/keyboard and print check')
+    if aid in benchmark:
+        scope='Retained shared shell benchmark, targeted regression only; no migration'
+        academic='Retained 26/26 independent per-ID numerical or dimensional baseline checks; no new academic approvals'
+        interactions='320/1280 exact route, worked result, variant entry, invalid input, reset, hint, model, classroom and print-mode regression; separate full visual and assistive-technology review pending'
+        variant='Exploration sample rechecked; exhaustive mode/input boundaries pending'
+    level='targeted_private_change' if aid in tested else 'targeted_retained_benchmark' if aid in benchmark else 'baseline_route_inventory_only'
     rows.append(dict(id=aid,unit=r['unit'],title=r['title'],canonical_route=route,source_type=source.get('type'),
         academic_alignment=source.get('alignment') or source.get('assessment') or 'Not specified in public record',
         baseline='Run14 pinned catalogue and canonical file present',baseline_file_sha256=hashlib.sha256(payload).hexdigest(),
         implementation_status=state,review_scope=scope,academic_scientific_QC=academic,
-        interaction_accessibility_QC=lane.get('interaction','Pending per-activity desktop/mobile/keyboard and print check'),
-        variant_QC=variant,publication_gate='Hold: V1 cohort validation and approval not complete',rights=rights))
+        interaction_accessibility_QC=interactions,
+        variant_QC=variant,publication_gate='Hold: V1 cohort validation and approval not complete',rights=rights,
+        v1_evidence_level=level,v1_full_review='pending',v1_integration='private_review_only',
+        v1_deployment='none; protected Run14 preserved'))
 assert len(rows)==112
 with a.output.open('x',encoding='utf-8',newline='') as f:
     writer=csv.DictWriter(f,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)

@@ -85,3 +85,15 @@ cannot grant access, and leaving the mock workspace reloads to neutral entry. Pr
 regression helpers can explicitly opt into the synthetic grade fixture. This offline
 prototype does not authenticate, authorize or serve any restricted learner payload. Its
 demo markers must not be reused as real access controls. See the [binding access policy](../../../quality/governance/PORTAL_ACCESS_ARCHITECTURE.md).
+
+### Whole Laboratory catalogue in the enrolled review
+
+The loopback runner derives the unit list and the 112 canonical activity paths
+from the exact Run14 public files. It refuses missing destinations or a count
+other than the pinned baseline. The enrolled synthetic Dashboard, Hub and sample
+Unit Desks link to all ten published units, while the Lab surface searches by
+title, topic or ID and preserves the supplementary label. The mounted catalogue
+is not a grant and is absent on the signed-out screen. An offline single HTML
+demo still uses its established reduced data; the consolidated ZIP runs the real
+loopback reviewer. At 320 and 1280 pixels test the latter with
+`PSN_V1_ORIGIN=http://127.0.0.1:PORT node verify-v1-lab-index.cjs`.

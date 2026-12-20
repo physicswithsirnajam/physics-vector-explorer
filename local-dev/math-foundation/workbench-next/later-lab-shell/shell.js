@@ -29,12 +29,16 @@
  const details=e('details','');details.append(e('summary','Show step-by-step hints'));
  const context=e('p',''),list=e('ol',''),mistake=e('p',''); details.append(context,list,mistake);
  function coach(){
-  const mode=entry.modeSource?document.querySelector(entry.modeSource).value:(location.hash.slice(1)||'planar');
+  const mode=entry.modeSource?(entry.learnCoach&&explore.getAttribute('aria-pressed')!=='true'?entry.learnCoach:document.querySelector(entry.modeSource).value):(location.hash.slice(1)||'planar');
   const data=entry.coach[mode]||entry.coach[Object.keys(entry.coach)[0]];
   details.open=false;context.textContent=data[0];list.replaceChildren(...data.slice(1,3).map(t=>e('li',t)));mistake.textContent='Common mistake: '+data[3];
  }
  if(entry.modeSource)document.querySelector(entry.modeSource).addEventListener('change',coach);
+ if(entry.learnCoach){
+  new MutationObserver(coach).observe(explore,{attributes:true,attributeFilter:['aria-pressed']});
+  document.querySelector('#reset')?.addEventListener('click',()=>queueMicrotask(coach));
+ }
  addEventListener('hashchange',coach);coach();
  const stamp=e('p','Physics with Sir Najam · Private ungraded review');stamp.className='psn-private-print';
- strip.append(heading,controls,details);worked.before(strip);model.before(stamp);model.classList.add('psn-private-model');
+ strip.append(heading,controls,details);(entry.toolsBefore?document.querySelector(entry.toolsBefore)||worked:worked).before(strip);model.before(stamp);model.classList.add('psn-private-model');
 })();

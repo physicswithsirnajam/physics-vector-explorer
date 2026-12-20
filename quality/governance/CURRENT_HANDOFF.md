@@ -2,7 +2,7 @@
 
 ## Current gate · 20 December 2026
 
-Keep [protected Run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709) unchanged: 459 signed public files, 112 retained activities and 3,206 provisional MCQs. Sign-in-first and enrolled-grade discovery remain mandatory; old static URLs are transitional, not authenticated. [Draft PR #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) is the private V1 modernization review. Use the V1 acceptance checklist and exact activity register. Hosted enforcing-origin validation and remaining per-activity checks are not deployment approval.
+Keep [protected Run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709) unchanged: 459 signed public files, 112 retained activities and 3,206 provisional MCQs. Sign-in-first and enrolled-grade discovery remain mandatory; old static URLs are transitional, not authenticated. [Draft PR #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) is the private V1 modernization review. Use the V1 acceptance checklist and exact activity register. The local Firebase emulator remains the authorized development environment. Hosted enforcement and production migration require separate future approval. Targeted V1 evidence covers 27 private changes and 26 retained benchmark activities, not full release acceptance.
 
 ## Historical repository snapshot
 

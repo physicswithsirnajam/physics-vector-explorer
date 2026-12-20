@@ -26,6 +26,7 @@ try{
   const button=n=>p.getByRole('button',{name:n,exact:true});
   const link=n=>p.getByRole('link',{name:n,exact:true});
   const press=async e=>{await e.focus();await p.keyboard.press('Enter');};
+  const go=async n=>{if(await p.locator('#menu').isHidden())await press(p.locator('#v1-mobile-menu'));await press(p.locator('#menu').getByRole('link',{name:n,exact:true}));};
   const title=async n=>{await p.getByRole('heading',{name:n,exact:true}).waitFor();assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));};
   await p.goto(target.url()+'#labs/waves');await title('Account entry');
   assert.equal(await p.locator('a:visible').count(),0);
@@ -44,10 +45,10 @@ try{
   await p.getByLabel('Grade XI unit').selectOption('energy');
   await press(button('Preview practice plan'));assert.match(await p.locator('#cohort-builder-result').innerText(),/Work and Energy/);
   await press(link('Try an ungraded example'));await title('Practice · Work and Energy');
-  await press(link('My Progress'));await title('My Progress');assert.match(await p.locator('main').innerText(),/Unit 05.*Work and Energy/s);
+  await go('My Progress');await title('My Progress');assert.match(await p.locator('main').innerText(),/Unit 05.*Work and Energy/s);
   if(process.env.PSN_COHORT_EVIDENCE) await p.screenshot({path:path.join(process.env.PSN_COHORT_EVIDENCE,'progress-'+width+'.png'),fullPage:true});
   await press(link('Explain my revision suggestion'));await title('Choose what to revise');
-  await press(link('Guide'));await title('Student guide');await assertLinks(p,'a[href="/student-guide.html"]');
+  await go('Guide');await title('Student guide');await assertLinks(p,'a[href="/student-guide.html"]');
   await press(link('See the ungraded practice planner'));await title('Test Builder preview');await assertLinks(p,'a[href="/build-your-physics-test.html"]');
   assert.equal(await p.locator('#cohort-builder-actions a').count(),0);
   await press(button('Leave the synthetic workspace'));await title('Account entry');assert.equal(await p.locator('a:visible').count(),0);

@@ -33,3 +33,35 @@ writes graph screenshots at both sizes and desktop A4 PDF checks (requires
 `pdftotext`); it does not certify physical devices. The 24-row cross-unit
 inventory still marks untouched files, and these browser replays only cover
 the IDs listed in the evidence logs.
+
+## Unit 8 complete private cohort
+
+Two exact shared Run 14 pages add tools for six catalogue activities: gas,
+thermal energy transfer, heat engines, heat pumps, entropy, and supplementary
+finite-temperature cooling. All 15 underlying modes retain their original
+formulas, controls, axes, signed result meaning and fragment links. The seventh
+catalogue activity (pressure–volume paths) uses the separately reviewed
+`unit8-pv` companion. The signed Unit 8 index and desk remain unchanged. The
+loopback preview accepts only pinned additions; the test fixture carries no
+student state and does not authorize production release or private data.
+
+Run `node verify-unit8.cjs` with the same site, overlay and Chromium settings.
+Independent SI baseline and changed-parameter checks run at 320/1280 px for
+every mode. Before/after engine result and graph bytes must match in Learn,
+including after returning from Explore. The actual-engine upper-limit guard,
+finite-temperature zero cases, signed cooling, and canonical return links all
+remain enforced. With `PSN_EVIDENCE`, representative private browser worksheets
+and model/graph screenshots are generated. This is targeted V1 evidence, not
+formal screen-reader, physical classroom, or publication certification.
+
+## Combined late-unit checkpoint
+
+Two pinned Unit 8 engine pages cover six activity identities and 15 scenarios;
+the separate existing P–V companion provides the seventh Unit 8 replay. Six
+additional Unit 9–10 pages retain the exact public numerical engines. Optional
+adapter selectors place the String classroom jump on its actual model and keep
+variant-sensitive guidance in the relevant mode. The union contains 15 HTML
+mounts, three already modernized late-unit activities remain unpatched, and
+the original 112 activity records are immutable. See the V1 register for the
+difference between targeted checks and full acceptance. The narrow classic SVG
+annotations still need an independent legibility decision before release.

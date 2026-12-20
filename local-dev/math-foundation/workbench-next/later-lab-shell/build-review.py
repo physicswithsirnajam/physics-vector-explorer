@@ -1,4 +1,4 @@
-"""Generate two private overlay files and a 24-record later-unit audit from exact public input."""
+"""Generate strictly pinned private overlay files and a 24-record later-unit audit from exact public input."""
 import argparse, csv, hashlib, json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -12,7 +12,7 @@ for n,r in routes.items():
  raw=(base/n).read_bytes()
  assert hashlib.sha256(raw).hexdigest()==r['pageSHA256'],f'Wrong source bytes: {n}'
  s=raw.decode('utf8')
- marker='</style>' if r.get('implicitHead') is True else '</head>'
+ marker='<main>' if r.get('implicitMain') is True else '</style>' if r.get('implicitHead') is True else '</head>'
  assert s.count(marker)==1,f'Invalid expected HTML entry structure: {n}'
  end=s.index(marker)+(len(marker) if r.get('implicitHead') is True else 0)
  include='<link rel="stylesheet" href="psn-private-later-shell.css"><script src="psn-private-later-shell.js" defer></script>'
@@ -25,7 +25,8 @@ register=here.parents[3]/'quality/governance/LAB_RENOVATION_ACTIVITY_REGISTER.cs
 rows=list(csv.DictReader(register.open(encoding='utf8')))
 rows=[r for r in rows if int(r['unit']) in range(7,11)]
 assert len(rows)==24 and len({r['id'] for r in rows})==24
-targets={r['id'] for r in routes.values()}
+targets={i for r in routes.values() for i in [r['id'],*r.get('additionalIds',[])]}
+assert targets <= {r['id'] for r in rows}
 a.fresh_overlay.mkdir(parents=False,exist_ok=False)
 destination=a.fresh_overlay/'portal';destination.mkdir()
 for name,body in proof: (destination/name).write_text(body,encoding='utf8',newline='')
@@ -37,4 +38,4 @@ with (a.fresh_overlay/'PRIVATE_ROUTE_AUDIT.csv').open('x',encoding='utf8') as f:
   path=urlsplit(r['canonical_path']).path
   assert path.startswith('portal/') and (a.signed_public_site/path).is_file()
   w.writerow((r['id'],r['unit'],r['canonical_path'],True,r['renovation_state'],'mounted_private' if r['id'] in targets else 'retained_unchanged_not_retested'))
-print(f'24 later activity paths audited; {len(proof)} private adapter pages generated, {24-len(proof)} untouched.')
+print(f'24 later activity paths audited; {len(proof)} private adapter pages for {len(targets)} activity IDs; {24-len(targets)} unchanged IDs.')
