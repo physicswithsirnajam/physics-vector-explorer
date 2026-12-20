@@ -17,15 +17,15 @@ const {chromium}=require('playwright'),a=require('node:assert/strict'),target=re
   const plan=p.getByRole("region",{name:"This tab’s revision plan"});
   await key(plan.getByRole("button",{name:"Use this as my next step"}));
   await plan.getByRole("heading",{name:"Unit 09 · Waves"}).waitFor();
-  await key(compare);a.match(await section.locator('output').innerText(),/Choose a prediction/);
+  await key(compare);a.match(await section.locator('#transfer-feedback').innerText(),/Choose a prediction/);
   a.equal(await section.getByText(/A: λ =/).isVisible(),false);
   await key(section.getByRole('radio',{name:'The wavelength shrinks'}),'Space');
   await key(compare);
   a.equal(await section.getByText(/A: λ = .*B: λ = .*3 m\./).isVisible(),true);
   await key(section.getByRole('radio',{name:'Increasing frequency always decreases wavelength.'}),'Space');
-  a.match(await section.locator('output').innerText(),/Then try again/);
+  a.match(await section.locator('#transfer-feedback').innerText(),/Then try again/);
   await key(section.getByRole('radio',{name:'Speed and frequency increased by the same factor, so v ÷ f did not change.'}),'Space');
-  a.match(await section.locator('output').innerText(),/Both ratios are 3 m/);
+  a.match(await section.locator('#transfer-feedback').innerText(),/Both ratios are 3 m/);
   a.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   await section.screenshot({path:'transfer-'+width+'.png'});
   await key(p.getByRole('link',{name:'Learning Hub',exact:true}));

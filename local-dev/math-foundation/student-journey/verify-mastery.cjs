@@ -1,0 +1,41 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),target=require('./browser-target.cjs');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.PSN_CHROME,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+ try{for(const width of [320,1280]){
+  const c=await b.newContext({viewport:{width,height:900},offline:true,reducedMotion:'reduce'}),p=await c.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  const clean=await target.setup(c,p,{syntheticEnrollment:false});
+  const key=async(el,k='Enter')=>{await el.focus();await p.keyboard.press(k)};
+  await p.goto(target.url()+'#desk/waves');
+  const task=p.getByRole('region',{name:'Waves: when two quantities change'});
+  a.equal(await task.count(),0);
+  await key(p.getByRole('button',{name:'Open the synthetic enrolled workspace'}));
+  const next=p.getByRole('region',{name:'Try a new wave situation'});
+  const badge=p.getByText('Show the optional learning badge',{exact:true});
+  await key(task.getByRole('radio',{name:'The wavelength stays the same'}),'Space');
+  await key(task.getByRole('button',{name:'Compare predictions with the model'}));a.equal(await next.count(),0);
+  await key(task.getByRole('radio',{name:'Speed and frequency increased by the same factor, so v ÷ f did not change.'}),'Space');
+  await next.waitFor();
+  const check=next.getByRole('button',{name:'Check this new situation'});
+  await key(check);a.match(await next.locator('output').innerText(),/Choose a value and a reason/);
+  await key(next.getByRole('radio',{name:'3 m',exact:true}),'Space');
+  await key(next.getByRole('radio',{name:'Wavelength always stays the same.'}),'Space');
+  await key(check);a.match(await next.locator('output').innerText(),/then retry/);a.equal(await badge.isVisible(),false);
+  await key(next.getByRole('radio',{name:'1.5 m',exact:true}),'Space');
+  await key(next.getByRole('radio',{name:'The speed stays fixed while frequency doubles.'}),'Space');
+  await key(check);a.match(await next.locator('output').innerText(),/15 m\/s.*10 Hz.*1\.5 m/);
+  a.equal(await badge.locator('..').evaluate(e=>e.open),false);
+  await key(badge,'Space');a.match(await next.innerText(),/not a grade, certificate, or proof of course mastery/);
+  a.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+  await next.screenshot({path:process.env.PSN_EVIDENCE+'/mastery-'+width+'.png'});
+  await key(p.getByRole('link',{name:'Revision',exact:true}));
+  await p.getByText(/compared changing speed and fixed speed in two different situations/).waitFor();
+  await key(task.getByRole('link',{name:'Return to the comparison'}));
+  await badge.waitFor();a.equal(await badge.locator('..').evaluate(e=>e.open),false);
+  await Promise.all([p.waitForNavigation(),p.getByRole('button',{name:'Leave the synthetic workspace'}).click()]);
+  await p.getByRole('heading',{name:'Account entry'}).waitFor();a.equal(await task.count(),0);
+  a.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  clean();a.deepEqual(errors,[]);await c.close();
+  console.log(width+'px PASS: anonymous denies; synthetic enrolls; incorrect transfer cannot earn badge; correct calculation and assumption unlock optional recognition; Revision resume; leave clears; no network or storage');
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

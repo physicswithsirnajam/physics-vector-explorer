@@ -1,5 +1,13 @@
 # Physics with Sir Najam | Renovation roadmap (review draft)
 
+## Access prerequisite for every renovation cohort · 20 December 2026
+
+Keep the login/authentication surface free of direct learning discovery. Dashboard, Hub, Desk, simulations, practice, revision and Student Journey must follow the [enrolled-grade access standard and rollout gates](PORTAL_ACCESS_ARCHITECTURE.md). Scope historical public exceptions explicitly; a hidden or unlinked Pages asset is still public. Preserve authorized free Grade XI use and do not activate new data, role, billing or security mechanisms.
+
+### Carry forward the existing work, behind the right entry
+
+Draft [#589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) remains separate: retain the Unit 7/9 catalogue indexes, supplementary shear, Waves transfer challenge, 112-activity and surface registers, and Issue #577 observer. When integrating real student surfaces, mount those views inside the student's authorized workspace. The private previews use synthetic session state; neither their direct links nor their simulated learning evidence should appear at login or enable persistent tracking. The five deferred Unit 6 graph placements and remaining modernization cohorts stay in the existing backlog. Unit 11 stays on hold.
+
 ## What we're restoring
 Rebuild the experience around a student task: find the right skill, predict what happens, follow a worked solution, vary one input, explain the change, and find the way back. Use the original Unit 1 experience as a benchmark, not a layout to copy mechanically. Preserve the already approved Learn/Explore scope, stable routes, identifiers, formulas, assumptions, variants, ungraded classifications and academic/rights boundaries.
 
@@ -46,8 +54,10 @@ Use a catalogue-driven shell with shared tokens for type, spacing, color contras
 
 First demonstrate value without identity or durable records: a voluntary predict–test–explain challenge with a low-distraction completion acknowledgment. Later, distinguish habit, completion, independent practice and mastery; normalize for accessibility and avoid streak punishment. Only after explicit approval and measured learning benefit consider an opt-in learner dashboard, points, badges, spaced recommendations, limited-duration challenges, and nonofficial completion recognition. Never make clicks or screen time the success measure. Measure task completion, explanations and voluntary return at appropriate intervals, without adding tracking unless independently authorized.
 
-## Current status after verified protected Run #13
+## Historical Run #13 renovation evidence
 
-P0 catalogue correction and P1 four-activity pilot are live in the exact 459-file baseline. The former eight-unit/2,817 Guide finding above is historical, not a current status claim. The Guide, Dashboard and Hub derive current counts from the same catalogue; verification of enrolled view used only a local test fixture. See the [surface register](PORTAL_RENOVATION_SURFACE_REGISTER.md) and [activity register](LAB_RENOVATION_ACTIVITY_REGISTER.csv) for explicit statuses and what remains gated.
+P0 catalogue correction and P1 four-activity pilot were verified in the exact 459-file baseline. The former eight-unit/2,817 Guide finding above is historical, not a current status claim. The Guide, Dashboard and Hub derive current counts from the same catalogue; verification of enrolled view used only a local test fixture. See the [surface register](PORTAL_RENOVATION_SURFACE_REGISTER.md) and [activity register](LAB_RENOVATION_ACTIVITY_REGISTER.csv) for explicit statuses and what remains gated.
 
 The next Units 7 and 9 cohort keeps stable landing and activity routes, all existing models and variants, and the ungraded optional shear classification. A good landing page is not sufficient to declare nine activity workbenches modernized. Record each route's Learn/Explore, accessibility, print, projector and scientific edge-case evidence independently; record what stays classic. Treat student preferences and session plans as temporary and visibly disclose what reload clears. No production checkout/approval, credit, scoring, credential or persistent profile is unlocked by private UI work.
+
+[Run #14 closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7885084843) has independently verified 459 signed files and the release switch reset. The [binding enrolled-grade access decision](PORTAL_ACCESS_ARCHITECTURE.md) takes precedence over Run #13 discovery assumptions: signed-out starts at the account entry, the learner workspace is enrolled-grade scoped, and existing direct public resources remain transitional rather than access-enforced. Private Student Journey or Lab review is not production authorization. Unit 11 remains on hold.

@@ -38,7 +38,13 @@ assert.match(html,/136 real-life situation questions are independent/i);
 assert.match(html,/No textbook scans/i);
 assert.ok(!html.includes('Figure6.17.svg'),'Do not include original NBF phase-diagram artwork');
 assert.match(dashboard,/href="\.\/unit-06-learning-desk-v95a\.html"/);
-assert.equal((dashboard.match(/href="\.\/unit-06-learning-desk-v95a\.html"/g)||[]).length,2,'Public and signed-in hub both need a discoverable link');
+assert.equal((dashboard.match(/href="\.\/unit-06-learning-desk-v95a\.html"/g)||[]).length,1,
+ 'Keep the Unit 6 desk linked from the enrolled workspace only');
+const enrollmentOpen=dashboard.indexOf('id="enrolled-learner-content"');
+const enrollmentEnd=dashboard.indexOf('<!-- end enrolled-learner-content -->');
+assert.ok(enrollmentOpen>=0 && enrollmentEnd>enrollmentOpen &&
+ dashboard.slice(enrollmentOpen,enrollmentEnd).includes('href="./unit-06-learning-desk-v95a.html"'),
+ 'Unit 6 link belongs inside enrolled learning content');
 assert.ok(!fs.existsSync(path.join(root,'portal/unit-06.html')),'Reserved full Unit 6 route cannot be published by V95-A');
 assert.match(css,/@media\(max-width:490px\)/);
 assert.match(css,/@media print/);
@@ -71,7 +77,7 @@ for(const href of allHrefs){
  assert.ok(fs.existsSync(path.resolve(root,'portal',file)),'Broken local Unit6 desk resource: '+href);
 }
 assert.equal((html.match(/class="stage-action"/g)||[]).length>=14,true);
-console.log('V95-A STATIC PASS: 7 topics, 28 stages, 7 revealable revisions, 7/7 live 80-MCQ practice links, 5 mapped live sims, two portal links, source/board/privacy and 560/2250 gates.');
+console.log('V95-A STATIC PASS: 7 topics, 28 stages, 7 revealable revisions, 7/7 live 80-MCQ practice links, 5 mapped live sims, one enrolled portal link, source/board/privacy and 560/2250 gates.');
 
 async function browser(){
  const {chromium}=require('playwright');

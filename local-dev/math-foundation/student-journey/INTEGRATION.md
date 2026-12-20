@@ -76,3 +76,12 @@ exercise, preference and other in-tab demo state; it touches no real portal
 account. Run `node verify-transfer.cjs` using the existing local offline Chromium
 fixture. No live release, formal accessibility certification or real account
 integration is implied. The optional standalone export excludes this module.
+
+### Enrolled-grade review boundary after Run #14
+
+Default entry is a neutral, clearly labelled account mock. Unit content and catalogue links
+appear only after an explicit fictional Grade XI enrollment choice. A workspace fragment alone
+cannot grant access, and leaving the mock workspace reloads to neutral entry. Prior browser
+regression helpers can explicitly opt into the synthetic grade fixture. This offline
+prototype does not authenticate, authorize or serve any restricted learner payload. Its
+demo markers must not be reused as real access controls. See the [binding access policy](../../../quality/governance/PORTAL_ACCESS_ARCHITECTURE.md).

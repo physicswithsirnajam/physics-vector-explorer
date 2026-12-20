@@ -10,6 +10,7 @@
  const el=(tag,content)=>{const e=document.createElement(tag);e.textContent=content;return e};
  const button=(label,change)=>{const b=el('button',label);b.type='button';b.className='secondary';b.onclick=change;return b};
  function paint(announce){
+  if(document.querySelector('#fixture-workspace').hidden)return;
   document.querySelector('#session-plan')?.remove();
   const [page='dashboard',unit]=location.hash.slice(1).split('/');
   const route=page||'dashboard';

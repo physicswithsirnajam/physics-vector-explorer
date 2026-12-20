@@ -43,7 +43,16 @@ function revisionContent(u){
 }
 const stage=(u)=>'<p class="actions">'+link('hub','All sample units')+' '+link('desk','Unit '+units[u].num+' desk',u)+'</p>';
 function item(u){if(!practicePick[u])practicePick[u]=rules.nextPrompt(qs[u],history);return practicePick[u]}
+const workspace=document.querySelector('#fixture-workspace');
+const entry=document.querySelector('#fixture-entry');
+function openSyntheticWorkspace(moveFocus=false) {
+ entry.hidden=true; workspace.hidden=false; render();
+ if(moveFocus)document.querySelector('#heading')?.focus();
+}
+document.querySelector('#fixture-grant').onclick=()=>openSyntheticWorkspace(true);
+document.querySelector('#fixture-signout').onclick=()=>location.reload();
 function render(){
+ if(workspace.hidden)return;
  let [page,unit,extra]=location.hash.slice(1).split('/');if(page==='content'){main.querySelector('h1')?.focus();return}let invalid=!Object.hasOwn(nav,page)&&!['challenge','recognition'].includes(page)||Boolean(unit&&!Object.hasOwn(units,unit))||Boolean(extra);if(invalid&&page){page='guide';unit='';}page=page||'dashboard';if(Object.hasOwn(units,unit))lastCtx=unit;const u=lastCtx, t=units[u];routeName=page;
  menu.innerHTML=Object.entries(nav).map(([key,label])=>'<a '+(key===page?'aria-current="page" ':'')+'href="#'+key+(['desk','simulations','practice'].includes(key)?'/'+u:'')+'">'+label+'</a>').join('');
  let title=nav[page],body='';
@@ -104,4 +113,4 @@ function bind(u){
  }
  if(find('#recognize')){find('#recognize').onchange=e=>{recognize[u]=e.target.checked;find('#receipt').hidden=!recognize[u];};find('#print').onclick=()=>window.print();}
 }
-addEventListener('hashchange',render);render();
+addEventListener('hashchange',render);if(globalThis.PsnTestSyntheticGradeXI===true)openSyntheticWorkspace();

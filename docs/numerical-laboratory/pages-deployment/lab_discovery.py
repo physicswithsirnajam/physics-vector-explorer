@@ -123,7 +123,7 @@ def update_block(text,scope,rendered):
 
 
 def derive_discovery(files, *, verified_destinations, final_paths, desk_pages,
-                     discovery_units):
+                     discovery_units, historical_public_entry=False):
     """Output authenticated-path replacements only; no new publication paths."""
     if set(files)!=INPUT_PATHS:
         raise ValueError("Wrong protected discovery input paths")
@@ -141,11 +141,18 @@ def derive_discovery(files, *, verified_destinations, final_paths, desk_pages,
     out={CATALOGUE:catalogue}
     text=lambda p: files[p].decode("utf-8")
     signedout='<p class="privacy-inline-note"><a data-unit1-lab href="../numerical-laboratory/interface/">Unit 1 Numerical Laboratory</a> · Public Learn and Explore activities</p>'
-    public=grid(DASHBOARD,labs,"Grade XI Numerical Laboratories",scope="public-dashboard")
     d0=text(DASHBOARD)
-    d=update_block(d0,"public-dashboard",public)
-    if d is None:
-        d=once(d0,signedout,public)
+    if historical_public_entry:
+        # Unit 9/10 signed predecessors remain reproducible. Final deployment
+        # rejects this frozen historical layout; new navigation is enrolled-only.
+        public=grid(DASHBOARD,labs,"Grade XI Numerical Laboratories",scope="public-dashboard")
+        d=update_block(d0,"public-dashboard",public)
+        if d is None:
+            d=once(d0,signedout,public)
+    else:
+        d=update_block(d0,"public-dashboard","")
+        if d is None:
+            d=d0.replace(signedout,"")
     old=r'(?:<p class="hub-explanation" data-workspace-panel="overview"><a data-lab-unit="[2-5]" href="\.\./numerical-laboratory/interface/\?unit=[2-5]">Unit [2-5] Numerical Laboratory</a></p>){4}'
     student=grid(DASHBOARD,labs,"Numerical Laboratories by unit",scope="student-dashboard",
                    attrs=' data-workspace-panel="overview"')

@@ -1,5 +1,5 @@
 # Portal renovation surface register
-Baseline: [verified protected run #13](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50596095131). All 459 public file hashes and 13 configured restriction probes were verified; that alone is not proof of improved learner outcomes. No row below changes access, content clearance, security or scoring.
+Historical baseline: [verified protected run #13](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50596095131). All 459 public file hashes and 13 configured restriction probes were verified; that alone is not proof of improved learner outcomes. No row below changes access, content clearance, security or scoring.
 
 | Surface | Live evidence and current boundary | Next authorized scope (private unless separately approved) |
 | --- | --- | --- |
@@ -14,3 +14,5 @@ Baseline: [verified protected run #13](https://github.com/physicswithsirnajam/ph
 | Sidebar, global navigation and resource finders | Ten public Lab shortcuts and stable destinations preserved; all signed bytes verified. | Continued device-sensitive audit of search, filter, task location and keyboard return. |
 | Print and classroom projector | Representative protected Unit 7/9 pages inspected; original Unit 1 classroom controls retained. | Per-cohort visual print/projector proof, not merely a route pass; include font, equations, diagrams, controls and graph. |
 | Release controls / Issue #577 | Existing two owner approvals were recorded; temporary switch reset/read back, both fingerprints retained. | Read-only provider checks and guarded cleanup tests; confirm real authority separation before any replacement. |
+
+[Run #14 closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7885084843) has independently verified 459 signed files and the release switch reset. The [binding enrolled-grade access decision](PORTAL_ACCESS_ARCHITECTURE.md) takes precedence over Run #13 discovery assumptions: signed-out starts at the account entry, the learner workspace is enrolled-grade scoped, and existing direct public resources remain transitional rather than access-enforced. Private Student Journey or Lab review is not production authorization. Unit 11 remains on hold.

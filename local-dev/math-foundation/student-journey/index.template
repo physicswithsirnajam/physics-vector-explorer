@@ -3,10 +3,19 @@
 <title>Physics with Sir Najam · Revision and achievements preview</title>
 <link rel="stylesheet" href="./journey.css">
 
+<section id="fixture-entry" class="wrap" aria-labelledby="fixture-heading">
+<div class="brand"><img src="../../../assets/branding/physics-with-sir-najam-logo.png" alt="" width="48" height="48">Physics with Sir Najam</div>
+<h1 id="fixture-heading">Account entry</h1>
+<p>Private prototype only. No real identity is used or requested.</p>
+<button id="fixture-grant" type="button">Open the synthetic enrolled workspace</button>
+</section>
+<div id="fixture-workspace" hidden>
+<button id="fixture-signout" type="button">Leave the synthetic workspace</button>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap"><div class="brand"><img src="../../../assets/branding/physics-with-sir-najam-logo.png" alt="" width="48" height="48">Physics with Sir Najam</div><nav aria-label="Main navigation" id="menu"></nav></div></header>
 <main class="wrap" id="content"></main>
 <footer><div class="wrap">Private prototype · Grade XI sample · Fictional learner · This tab stores nothing after reload.</div></footer>
+</div>
 <script src="./learning-rules.js"></script>
 <script src="./catalogue-fixture.js"></script>
 <script src="./journey-ui.js"></script>

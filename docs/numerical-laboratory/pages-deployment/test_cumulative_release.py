@@ -1,7 +1,9 @@
 """Credential-free approval and publication-recheck tests."""
 
 from argparse import Namespace
+import io
 import json
+import tarfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -39,7 +41,12 @@ class CumulativeReleaseTest(unittest.TestCase):
 
     def create_bundle(self, bundle):
         archive = bundle / "artifact.tar"
-        archive.write_bytes(b"synthetic archive")
+        entry = Path(__file__).resolve().parents[3] / "portal/index.html"
+        raw = entry.read_bytes()
+        with tarfile.open(archive, "w") as tar:
+            member = tarfile.TarInfo("./portal/index.html")
+            member.size = len(raw)
+            tar.addfile(member, io.BytesIO(raw))
         inventory = bundle / "inventory.json"
         inventory.write_text(json.dumps({"commit": self.source, "archive": {"sha256": release.digest(archive)}}))
         proof = {"source": self.source, "content_commit": self.commit, "manifest_sha256": self.manifest,
@@ -68,7 +75,12 @@ class CumulativeReleaseTest(unittest.TestCase):
         archive.write_bytes(b"corrupt")
         with self.assertRaisesRegex(ValueError, "Archive bytes"):
             release.recheck(self.args)
-        archive.write_bytes(b"synthetic archive")
+        entry = Path(__file__).resolve().parents[3] / "portal/index.html"
+        raw = entry.read_bytes()
+        with tarfile.open(archive, "w") as tar:
+            member = tarfile.TarInfo("./portal/index.html")
+            member.size = len(raw)
+            tar.addfile(member, io.BytesIO(raw))
         (self.bundle / "stage-proof.json").write_text(json.dumps({**self.proof, "manifest_sha256": "d" * 64}))
         with self.assertRaisesRegex(ValueError, "pinned staging job output"):
             release.recheck(self.args)

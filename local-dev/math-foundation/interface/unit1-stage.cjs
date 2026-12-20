@@ -102,8 +102,17 @@ function addDiscovery(paths, read, route) {
   const title = 'Unit 1 Numerical Laboratory';
   const lab = (href = route) => '<a data-unit1-lab href="' + href + '">' + title + '</a>';
   const [dashboard, exam, descriptive, simulations, guide] = discoveryPages;
-  let portal = replaceOnce(read(dashboard), '<div class="public-demo">',
-    '<p class="privacy-inline-note">' + lab() + ' · Public Learn and Explore activities</p><div class="public-demo">');
+  let portal = read(dashboard);
+  const historicalGuestAnchor = '<div class="public-demo">';
+  const signInFirst = '<a class="psn-workspace-tab" data-enrolled-navigation data-workspace-tab="learn"';
+  if (!portal.includes(signInFirst)) {
+    // Frozen historical authoring inputs must reproduce their original bytes.
+    // A new release cannot ship this layout: the final archive is gated separately.
+    portal = replaceOnce(portal, historicalGuestAnchor,
+      '<p class="privacy-inline-note">' + lab() + ' · Public Learn and Explore activities</p>' + historicalGuestAnchor);
+  } else if (portal.includes(historicalGuestAnchor)) {
+    throw Error('Sign-in-first portal contains a stale guest learning anchor.');
+  }
   portal = appendAfter(portal, '<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>',
     '<p class="hub-explanation" data-workspace-panel="overview">' + lab() + ' · Explore interactive worked solutions</p>');
   paths.set(dashboard, portal);

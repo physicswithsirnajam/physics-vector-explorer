@@ -19,6 +19,7 @@ from compose import (
     laboratory, unit5, verified_input,
 )
 from package_pages import pack
+from signin_shell_gate import verify_html
 
 REQUIRED = {
     ".nojekyll", "index.html", "vector-explorer.html", "portal/index.html",
@@ -149,7 +150,7 @@ def validate_source_positions(register, records):
 
 
 def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin, lab_path, lab_pin,
-          expansion_path=None, expansion_pin=None):
+          expansion_path=None, expansion_pin=None, *, require_clean_signin=False):
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     head = git(repo, "rev-parse", "HEAD").decode().strip()
     if revision != commit or commit != head or git(repo, "status", "--porcelain", "--untracked-files=all"):
@@ -253,7 +254,12 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                         schema = declared.get("schema")
                 except (UnicodeError, ValueError):
                     pass
-            if schema == "psn-lab-expansion-unit6-with-retained-v2":
+            if schema == "psn-lab-signin-shell-retained-v1":
+                from signin_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
                     source=commit, packet=expansion, transport_pin=expansion_pin, staged_unit1=staged_input,
@@ -302,7 +308,15 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             staged_input.unlink()
             shutil.rmtree(review)
 
+        # Offline historical reconstruction uses its original checkout. This
+        # entry point gates the final bytes of the legacy deployment path.
+        if approved is not None and require_clean_signin:
+            verify_html((site / "portal/index.html").read_bytes())
         files, archive = pack(site, artifact, final_paths)
+        if lab and schema == "psn-lab-signin-shell-retained-v1":
+            from signin_successor_stage import CANDIDATE
+            if archive["sha256"] != CANDIDATE:
+                raise ValueError("Portal successor archive differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
@@ -349,7 +363,7 @@ def main():
         stage(repo, args.revision, policy, args.output.resolve(), approved, args.unit5_feedback,
               os.environ.get("PAGES_UNIT5_FEEDBACK_SHA256"), args.unit1_projection,
               os.environ.get("PAGES_UNIT1_PROJECTION_SHA256"), args.lab_expansion,
-              os.environ.get("PAGES_LAB_EXPANSION_SHA256"))
+              os.environ.get("PAGES_LAB_EXPANSION_SHA256"), require_clean_signin=args.require_approval)
     except (ValueError, OSError, subprocess.CalledProcessError, tarfile.TarError) as error:
         parser.exit(1, f"Pages staging failed: {error}\n")
 

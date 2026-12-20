@@ -4,6 +4,7 @@
  if(record?.schema!==1) return;
  const destinations=[['desk','Open the published Unit Desk'],['laboratory','Open the published Numerical Laboratory'],['simulations','Browse the published simulations']];
  function show(){
+  if(document.querySelector('#fixture-workspace').hidden)return;
   const [kind,unit,...rest]=location.hash.slice(1).split('/');
   if(kind!=='desk'||rest.length||!Object.hasOwn(record.routes,unit)) return;
   const paths=record.routes[unit];
@@ -25,6 +26,6 @@
   nav.append(intro,list);
   document.querySelector('main').append(nav);
  }
- addEventListener('hashchange',show);
+ document.addEventListener('psn:journey-render',show);
  show();
 })();

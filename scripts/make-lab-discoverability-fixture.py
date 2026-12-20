@@ -51,8 +51,6 @@ labs={u["unit"]:records[f'numerical-lab-unit{u["unit"]}']["href"]
 # Reuse real portal shell, navigation and Hub scripts; only the browser runner
 # supplies an isolated local enrollment mock. No authentication call is made.
 index=(ROOT/nav.DASHBOARD).read_text()
-index=nav.once(index,'<div class="welcome-panel">','<div class="welcome-panel">'+
-  nav.grid(nav.DASHBOARD,labs,"Grade XI Numerical Laboratories",scope="public-dashboard"))
 anchor='<h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>'
 index=nav.once(index,anchor,anchor+nav.grid(nav.DASHBOARD,labs,"Grade XI Numerical Laboratories",
   scope="student-dashboard",attrs=' data-workspace-panel="overview"'))

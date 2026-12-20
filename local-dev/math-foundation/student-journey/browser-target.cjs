@@ -17,7 +17,8 @@ const source={
 };
 const url=()=>process.env.PSN_PREVIEW
  ?pathToFileURL(p.resolve(process.env.PSN_PREVIEW)).href:origin+sourcePath+'index.html';
-async function setup(context,page){
+async function setup(context,page,{syntheticEnrollment=true}={}){
+ if(syntheticEnrollment)await context.addInitScript(()=>{globalThis.PsnTestSyntheticGradeXI=true});
  const seen=new Set(), unauthorized=[], issues=[];
  await context.route('**/*',async route=>{
   const target=new URL(route.request().url());
