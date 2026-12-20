@@ -8,7 +8,9 @@
  });
  projector.setAttribute('aria-pressed','false');
  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cohort-projector')){document.body.classList.remove('cohort-projector');projector.setAttribute('aria-pressed','false');projector.focus();}});
- button('Print worked example',()=>{if(explore.getAttribute('aria-pressed')==='true'){learn.click();window.print();explore.click();}else window.print();});
+ button('Print worked example',()=>{const exploring=explore.getAttribute('aria-pressed')==='true';
+  if(exploring){learn.click();update();}
+  try{window.print();}finally{if(exploring){explore.click();update();}}});
  document.body.classList.add('cohort-u8');
  document.querySelector('header').classList.add('cohort-band');
  learn.closest('nav').after(toolbar);
