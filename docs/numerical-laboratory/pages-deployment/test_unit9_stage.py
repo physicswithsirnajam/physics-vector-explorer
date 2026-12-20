@@ -21,7 +21,11 @@ def discovery_fixture():
     return {nav.CATALOGUE:json.dumps(catalogue).encode(),
             nav.DASHBOARD:(public+dashboard).encode(),
             nav.SIMULATION:('<h1>Interactive Physics Simulations</h1>'+sim).encode(),
-            nav.EXAM:''.join(f'<details class="unit" data-unit="{i}"><div class="unit-body"></div></details>' for i in range(1,11)).encode(),
+            nav.EXAM:('<option value="labs">Simulations</option>'+''.join(
+                f'<details class="unit" data-unit="{i}"><div class="unit-body">'+(
+                    '<ul><li><a '+('data-unit1-lab' if i==1 else f'data-lab-unit="{i}"')+
+                    ' href="../numerical-laboratory/interface/">Lab</a></li></ul>' if i<=5 else ''
+                )+'</div></details>' for i in range(1,11))).encode(),
             nav.GUIDE:(''.join(f'<article class="unit" data-unit="{i}">Unit {i}</article>' for i in range(1,9))+
                        '<section class="section" aria-labelledby="common-title">FAQ</section>').encode(),
             nav.UNIT7_HUB:b"<main>Hub</main>",

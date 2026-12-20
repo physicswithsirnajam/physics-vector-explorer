@@ -13,6 +13,16 @@ if out.exists():
     raise SystemExit("Use a fresh fixture directory")
 out.mkdir()
 fixtures=discovery_fixture()
+# Use the real Exam Quick Access filter; add synthetic legacy overlay links
+# that the generator relocates into the common Lab filter.
+exam=(ROOT/nav.EXAM).read_text()
+for n in range(1,6):
+    mark="data-unit1-lab" if n==1 else f'data-lab-unit="{n}"'
+    href="../numerical-laboratory/interface/"+(f"?unit={n}" if n>1 else "")
+    link=f'<ul><li><a {mark} href="{href}">Unit {n} Numerical Laboratory</a></li></ul>'
+    before=fr'(<details class="unit" data-unit="{n}"[^>]*>(?:(?!</details>).)*?<div class="unit-body">)'
+    exam=nav.replace_match(exam,before,lambda m:m.group(1)+link,1)
+fixtures[nav.EXAM]=exam.encode()
 catalogue=json.loads(fixtures[nav.CATALOGUE])
 for u in catalogue["grades"][0]["units"]:
     u.update(title="Synthetic Unit "+str(u["unit"]),status="available",summary="Local no-content navigation fixture",
@@ -47,12 +57,6 @@ anchor='<h2 class="section-title" id="student-top" data-workspace-panel="overvie
 index=nav.once(index,anchor,anchor+nav.grid(nav.DASHBOARD,labs,"Grade XI Numerical Laboratories",
   scope="student-dashboard",attrs=' data-workspace-panel="overview"'))
 patch[nav.DASHBOARD]=index.encode()
-exam=patch[nav.EXAM].decode()
-for n in range(1,6):
-    origin=f'<details class="unit" data-unit="{n}"><div class="unit-body">'
-    mark="data-unit1-lab" if n==1 else f'data-lab-unit="{n}"'
-    exam=nav.once(exam,origin,origin+f'<a {mark} href="{labs[n]}">Unit {n} Numerical Laboratory</a>')
-patch[nav.EXAM]=page('<section id="unit-list">'+exam+'</section>')
 for rel in [nav.GUIDE,nav.SIMULATION,*nav.FINDERS,nav.UNIT7_HUB,nav.UNIT8_HUB]:
     data=patch[rel].decode()
     if rel in (nav.UNIT7_HUB,nav.UNIT8_HUB):

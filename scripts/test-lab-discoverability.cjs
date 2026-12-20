@@ -111,10 +111,15 @@ if(location.search==='?fixture=student'){
     assert.match(await panel.innerText(),/ungraded/i,scope+' no implied graded/held material');
    }
    await p.goto(base+'portal/exam-quick-access.html');
+   await p.locator('#kind-filter').selectOption('labs');
    for(const n of nine){
+    await p.locator('#unit-filter').selectOption(String(n));
     const unit=p.locator('#unit-list [data-unit="'+n+'"]');
-    await checkLink(unit.locator(n===1?'a[data-unit1-lab]':'a[data-lab-unit="'+n+'"],a[data-psn-lab-unit="'+n+'"]'),n,'exam',false);
+    assert.equal(await unit.isVisible(),true,'exam filter opens the chosen unit');
+    if(!(await unit.evaluate(x=>x.open)))await unit.locator('summary').press('Enter');
+    await checkLink(unit.locator('a[data-psn-lab-unit="'+n+'"]'),n,'exam filtered labs');
    }
+   await p.locator('#unit-filter').selectOption('10');
    assert.equal(await p.locator('#unit-list [data-unit="10"] a[data-psn-lab-unit],#unit-list [data-unit="10"] a[data-lab-unit]').count(),0);
    for(const n of nine){
     assert.equal((await p.goto(base+desk(n))).status(),200);

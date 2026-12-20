@@ -167,19 +167,24 @@ def derive_discovery(files, *, verified_destinations, final_paths, desk_pages,
         if u not in labs:
             continue
         seen.add(u)
-        # Leave existing first-five interactive links alone. An explicit ungraded
-        # group appears through the existing Labs resource-type filter for later units.
-        if u>5:
-            block='<section class="resource-group" data-kind="labs" data-psn-lab-discovery="exam-unit"><h3>Ungraded Numerical Laboratory</h3><ul><li>'+anchor(EXAM,u,labs[u])+'</li></ul></section>'
-            # The generated marker may follow pre-existing class attributes.
-            marker=r'<section class="resource-group" data-kind="labs" data-psn-lab-discovery="exam-unit">.*?</section>'
-            if 'data-psn-lab-discovery="exam-unit"' in parts[i+2]:
-                parts[i+2]=replace_match(parts[i+2],marker,block,1)
-            else:
-                parts[i+2]=once(parts[i+2],'<div class="unit-body">','<div class="unit-body">'+block)
+        # Present a Lab destination exactly once per unit under the same
+        # Labs filter, retaining the target of every earlier shortcut.
+        if u<=5:
+            attr="data-unit1-lab" if u==1 else f'data-lab-unit="{u}"'
+            legacy=fr"<li><a {attr} [^<]+</a></li>"
+            if 'data-psn-lab-discovery="exam-unit"' not in parts[i+2]:
+                parts[i+2]=replace_match(parts[i+2],legacy,"",1)
+        block='<section class="resource-group" data-kind="labs" data-psn-lab-discovery="exam-unit"><h3>Ungraded Numerical Laboratory</h3><ul><li>'+anchor(EXAM,u,labs[u])+'</li></ul></section>'
+        marker=r'<section class="resource-group" data-kind="labs" data-psn-lab-discovery="exam-unit">.*?</section>'
+        if 'data-psn-lab-discovery="exam-unit"' in parts[i+2]:
+            parts[i+2]=replace_match(parts[i+2],marker,block,1)
+        else:
+            parts[i+2]=once(parts[i+2],'<div class="unit-body">','<div class="unit-body">'+block)
     if seen!=set(labs):
         raise ValueError("Exam unit structure does not cover released laboratories")
-    out[EXAM]="".join(v for i,v in enumerate(parts) if i%3!=2).encode()
+    exam="".join(v for i,v in enumerate(parts) if i%3!=2)
+    label='<option value="labs">Simulations and Numerical Laboratories</option>'
+    out[EXAM]=(exam if label in exam else once(exam,'<option value="labs">Simulations</option>',label)).encode()
     guide0=text(GUIDE)
     guide_block=grid(GUIDE,labs,"Explore Grade XI Numerical Laboratories",scope="student-guide",
              note="Open your unit’s public Learn and Explore activities. These are not graded test-builder results.")
