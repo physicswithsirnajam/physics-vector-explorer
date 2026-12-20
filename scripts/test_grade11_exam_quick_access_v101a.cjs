@@ -74,7 +74,10 @@ function audit(){
   pass('all 77 source-backed public links resolve locally, including Unit10 early access');
  assert.ok(nav.includes("link('portal/exam-quick-access.html','Exam Quick Access','revision')"));
  assert.ok(nav.includes('permitNavigation(event)')||nav.includes('permitNavigation'));
- assert.ok(html.includes('shared/navigation.js?v=68')&&html.includes('shared/navigation.css?v=58'));
+ assert.match(html,/<script\b(?=[^>]*\bsrc="\.\.\/shared\/navigation\.js\?v=\d+")(?=[^>]*\sdata-psn-study-navigation(?:\s|>))[^>]*>/,
+  'Exam Quick Access uses the versioned shared study-navigation component');
+ assert.match(html,/<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="\.\.\/shared\/navigation\.css\?v=[A-Za-z0-9-]+")[^>]*>/,
+  'Exam Quick Access loads the matching shared navigation presentation');
  assert.ok(html.includes('physics-with-sir-najam-official-logo.png'));
  pass('shared navigation links revision hub; existing unfinished-quiz protection and original logo preserved');
  assert.ok(!/initializeApp|firebaseConfig|serviceAccount|sendReport|appCheckDebug|FIREBASE_APPCHECK_DEBUG_TOKEN/.test(html));

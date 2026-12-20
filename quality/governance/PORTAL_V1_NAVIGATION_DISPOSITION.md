@@ -83,3 +83,12 @@ responsive behavior. Existing legacy-width regression still applies on
 unmigrated surfaces. No grade expansion, new account policy, or quiz
 editing/unsaved-work behavior changed. Six staged browser journeys verify
 the new surfaces and their canonical Laboratory/Back routes.
+
+The first finder integration hosted run exposed stale V101-A/V104 loaders
+and a dormant V121 figure worksheet pin. The corrected tests exercise the
+current compact finder rather than accepting arbitrary asset markup. V121
+checks both the original review blob and the exact signed Run #14 successor
+blob and SHA-256, and proves that reversing only its two loader-tag changes
+recovers the historical pin. No figure worksheet, question, reviewed
+audience classification, signed content or provider setting changes in this
+follow-up. Verify the new hosted head before considering any later merge.

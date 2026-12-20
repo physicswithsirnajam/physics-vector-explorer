@@ -48,7 +48,7 @@ function sourceAudit(){
  assert.ok(pageSrc.includes('verified-slo-study-index-v106.json'));
  assert.ok(pageSrc.includes('aria-live="polite"'));
  assert.ok(pageSrc.includes('official-logo.png'));
- assert.ok(pageSrc.includes('shared/navigation.js'));
+ assert.match(pageSrc,/<script\b(?=[^>]*\bsrc="\.\.\/shared\/navigation\.js\?v=\d+")(?=[^>]*\sdata-psn-study-navigation(?:\s|>))[^>]*>/, 'Finder must use the versioned shared study-navigation component');
  for(const bad of ['firebaseConfig','initializeAppCheck','localStorage','sessionStorage','indexedDB','sendReport','sendBeacon','FIREBASE_APPCHECK_DEBUG_TOKEN'])assert.ok(!pageSrc.includes(bad),'Unauthorized backend/data addition '+bad);
  pass('Exam Quick Access preserves previous answer/numerical finders; new page carries branding, accessible controls and no user-data writes');
 }
@@ -75,6 +75,21 @@ async function browserAudit(){
    try{
     const r=await page.goto(url+'slo-study-finder.html?unit=6&kind=derivation',{waitUntil:'load'});
     assert.equal(r.status(),200);
+    const trigger=page.getByRole('button',{name:'Open unit resources menu'});
+    const drawer=page.locator('#psn-resource-drawer');
+    await trigger.press('Enter');
+    const unitBrowser=drawer.locator('.psn-workspace-unit-browser');
+    assert.equal(await unitBrowser.getAttribute('open'),null,'Context finder opens a compact menu');
+    await unitBrowser.locator(':scope > summary').press('Enter');
+    const active=unitBrowser.locator('details.psn-drawer-unit[open]');
+    await active.waitFor({state:'visible'});
+    assert.equal(await active.count(),1,'Exactly the query-filtered unit opens');
+    assert.equal(await active.getAttribute('data-psn-unit'),'6');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    assert.equal(await drawer.isVisible(),false);
+    assert.ok(await trigger.evaluate(el=>el===document.activeElement));
+
     await page.waitForFunction(()=>document.getElementById('status').textContent.includes('3 source-checked'));
     assert.equal(await page.locator('#unit').inputValue(),'6');
     assert.equal(await page.locator('#kind').inputValue(),'derivation');
