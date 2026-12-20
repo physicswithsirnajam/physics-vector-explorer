@@ -35,3 +35,9 @@ Use the [cloud-first release procedure](CLOUD_FIRST_RELEASE.md) for automated ve
 ## Mandatory discovery acceptance for each subsequent unit
 
 Use the catalogue-driven discovery projection for the scope of the current protected release. It derives public shortcuts from the same approved unit entries used by the sidebar and Learning Hub. Keep separate ungraded discovery panels out of textbook or SLO search-result data. Verify the complete published-unit catalogue on mobile and desktop, its unit and activity/variant destinations, same-tab links, keyboard and focus, and reciprocal returns. Include the resulting matrix and exact output fingerprints; a material navigation change reopens the exact owner review. Do not treat passing a synthetic CI fixture as approval for the exact candidate. Never change the authorized workflow settings to run browser validation.
+
+## Stable owner handoff
+Follow the [protected owner launcher standard](OWNER_RELEASE_LAUNCHER_STANDARD.md). Unit 9 demonstrated exact package verification and local build/restore preflights on the owner machine, coordinator-operated ciphertext transfer and an independently rebuilt fresh restore. The existing exact approval, offline transport signature, independent recovery and two protected deployment gates remain mandatory.
+
+## Worked Learn and scientifically accurate visuals
+Apply the [worked-solution and visual acceptance standard](NUMERICAL_LAB_PEDAGOGY_QC.md) to every new or materially revised numerical activity and linked Learn variant. This is a mandatory pedagogical and technical acceptance requirement; it does not change signing, rights, independent recovery, or the two protected publication approvals.

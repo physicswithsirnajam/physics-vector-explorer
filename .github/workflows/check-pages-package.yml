@@ -13,6 +13,10 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/UNIT9_REVIEW_ANCHORS.json'
       - 'docs/numerical-laboratory/pages-deployment/prepare_unit9_review.py'
       - 'docs/numerical-laboratory/pages-deployment/test_unit9_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_unit10_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/unit10_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/UNIT10_REVIEW_ANCHORS.json'
+      - 'docs/numerical-laboratory/pages-deployment/prepare_unit10_review.py'
       - 'docs/numerical-laboratory/pages-deployment/UNIT8_REVIEW_ANCHORS.json'
       - 'docs/numerical-laboratory/pages-deployment/prepare_unit8_review.py'
       - 'docs/numerical-laboratory/pages-deployment/test_unit8_stage.py'
@@ -57,6 +61,7 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit9_stage.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_unit10_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_prepare_dispatch_receipt.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_verify_published_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_content_repository.py
