@@ -136,7 +136,7 @@ assert.match(loader,/originalGuidebookSourceSlotsHeld===202/);
 assert.match(navigation,/v387-practise-u9/);
 assert.match(navigation,/unit-09-learning-desk-v387/);
 assert.match(hub,/u.unit===8&&u.practicePreviewStatus/); assert.match(hub,/u.unit>=9&&u.practicePreviewStatus/);
-assert.match(portal,/Grade XI Units 1–10/);
+assert.match(portal,/id="dashboard-practice-availability"/);
 assert.match(quick,/data-unit="9"/);
 assert.match(quick,/value="9"/);
 assert.match(quick,/unit-09-learning-desk-v387/);

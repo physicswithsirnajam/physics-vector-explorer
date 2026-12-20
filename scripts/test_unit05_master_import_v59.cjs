@@ -135,7 +135,7 @@ async function browserTest(){
   assert.equal(await page.locator('#quickStartLink').isVisible(),true);
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('#question-total').innerText(),
-   String(manifest.grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount),
+   new Intl.NumberFormat('en').format(manifest.grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount),
    'Unit 5 source regression must verify student-guide live totals, not a frozen older release');
   await page.setViewportSize({width:390,height:844});
   const dim=await page.evaluate(()=>({view:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));

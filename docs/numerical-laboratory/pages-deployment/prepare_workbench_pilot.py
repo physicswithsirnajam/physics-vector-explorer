@@ -6,6 +6,8 @@ from pathlib import Path
 
 from compose import CUMULATIVE_EXPANSION_LIMIT
 from unit10_stage import dump, enc, sha
+from combined_catalogue_pilot import SCOPE as COMBINED, PINS, EXISTING, HISTORICAL, CATALOGUE_MERGE, verify_catalogue_ancestry
+from workbench_pilot_anchors import BASE
 from workbench_pilot_stage import SCHEMA, PREDECESSOR_OVERLAYS, PARENT_INVENTORY, derive
 
 def prepare(repo, source, prior, projection_pin, output, scope="workbench-only"):
@@ -20,9 +22,19 @@ def prepare(repo, source, prior, projection_pin, output, scope="workbench-only")
         raise ValueError("Expected independently verified signed predecessor inventory")
     pins = json.loads(raw_inventory)["files"]
     baseline = {p:(prior/"site"/p).read_bytes() for p in pins}
-    changed, _, statement = derive(repo,source,projection_pin,baseline,scope)
-    packet = dump({"schema":SCHEMA,"revision":source,"baseFiles":pins,"reviewScope":scope,
-                   "retained":{p:enc(baseline[p]) for p in PREDECESSOR_OVERLAYS},"proof":None}) + b"\n"
+    combined = scope == COMBINED
+    if combined:
+        verify_catalogue_ancestry(repo,source)
+    historical = {p:git("show",BASE+":"+p) for p in HISTORICAL} if combined else None
+    current = {p:git("show",source+":"+p) for p in PINS} if combined else None
+    changed, _, statement = derive(repo,source,projection_pin,baseline,scope,current=current,historical=historical)
+    old_overlays = set(PREDECESSOR_OVERLAYS) | (EXISTING if combined else set())
+    envelope={"schema":SCHEMA,"revision":source,"baseFiles":pins,"reviewScope":scope,
+              "retained":{p:enc(baseline[p]) for p in old_overlays},"proof":None}
+    if combined:
+        envelope["catalogueMergeRevision"] = CATALOGUE_MERGE
+        envelope["catalogueHistorical"] = {p:enc(b) for p,b in historical.items()}
+    packet = dump(envelope) + b"\n"
     if len(packet) > CUMULATIVE_EXPANSION_LIMIT - 131072:
         raise ValueError("Need room in existing protected transport for actual exact proof")
     output.mkdir()
@@ -43,5 +55,5 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("repo","prior","output"):p.add_argument("--"+k,type=Path,required=True)
     for k in ("source","projection-pin"):p.add_argument("--"+k,required=True)
-    p.add_argument("--scope",choices=("workbench-only","r1-and-workbench"),default="workbench-only")
+    p.add_argument("--scope",choices=("workbench-only","r1-and-workbench",COMBINED),default="workbench-only")
     print(json.dumps(prepare(**vars(p.parse_args())), sort_keys=True))

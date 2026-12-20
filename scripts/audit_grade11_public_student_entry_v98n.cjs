@@ -97,7 +97,7 @@ async function functionality(page,item,origin){
   return {result:'Unit 6 URL filter lists five original simulations, search narrows/restores results, first simulation link resolves',cards:n};
  }
  case 'guide':{
-  await page.waitForFunction(()=>{const x=document.querySelector('#question-total');return x&&Number(x.textContent)>0;},null,{timeout:10000});
+  await page.waitForFunction(()=>{const x=document.querySelector('#question-total');return x&&Number(x.textContent.replace(/,/g,''))>0;},null,{timeout:10000});
   assert.ok(await page.locator('a[href="build-your-physics-test.html"]').count()>0,'test builder link from student start');
   assert.ok(await page.locator('a[href="portal/unit-01.html"]').count()>0,'Unit 1 Learning Desk in start guide');
   await page.locator('a[href="portal/unit-01.html"]').first().click();

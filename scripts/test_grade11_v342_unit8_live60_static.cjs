@@ -94,7 +94,7 @@ assert.equal(ctx.PSNPracticeBankV55.expected[8],60);
  }
  assert.ok(builder.includes(u8Live.pretty)&&builder.includes("n===8?'"+u8Live.count+" provisional MCQs"));
  assert.ok(hub.includes('bankCount>=60')&&nav.includes('unit.partialTestBuilderMcqCount>=60'));
- assert.ok(read('student-guide.html').includes('question-total">'+u8Live.subtotal));
+ assert.ok(read('student-guide.html').includes("from './portal/practice-availability.js'"));
  assert.ok(read('portal/exam-quick-access.html').includes(u8Live.count+' original provisional MCQs'));
  assert.ok(read('portal/unit-08-learning-desk-v320.html').includes(u8Live.count+' ungraded Unit 8 Test Builder MCQs'));
  assert.ok(engine.includes('cfg.units.some(u=>u>=7)'),'No provisional Unit7–10 grade-save events');

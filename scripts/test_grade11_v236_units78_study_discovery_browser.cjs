@@ -30,9 +30,10 @@ function staticReview(){
  assert.ok(nav.includes("group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');"),'Original unit-group data attribute must be preserved');
  assert.match(nav,/Future units · 11–14/); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
- assert.match(guide,/Explore Grade XI Units 1–8/);
- assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
+ assert.match(guide,/Explore Grade XI study and practice/);
+ assert.ok(guide.includes("from './portal/practice-availability.js'"));
+ assert.equal(require('../portal/practice-availability.js').describeGradePractice(catalog).total,
+  manifest.grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);
@@ -86,13 +87,15 @@ async function runPage(browser,base,width,kind){
    assert.equal(await page.locator('#unit8-unscored-study-preview a[href*="unit-08-topic8"]').count(),10);
   }else if(kind==='guide'){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
-   for(const n of [6,7,8])assert.equal(await page.locator('[data-unit="'+n+'"]').count(),1);
-   assert.equal(await page.locator('[data-unit="6"] .count').innerText(),'560 provisional MCQs');
-   assert.match(await page.locator('[data-unit="7"]').innerText(),new RegExp('3 unscored lessons.*'+require('./lib/unit7-live-inventory.cjs').count+' provisional MCQs'));
-   assert.match(await page.locator('[data-unit="8"]').innerText(),new RegExp('10 topic lessons.*'+u8Live.count+' provisional MCQs'));
+   await page.waitForFunction(()=>/^[0-9,]+$/.test(document.querySelector('#question-total')?.textContent||''));
+   for(const [unit,count] of [[6,560],[7,require('./lib/unit7-live-inventory.cjs').count],[8,u8Live.count]]){
+    const card=page.locator('[data-unit="'+unit+'"]');
+    assert.equal(await card.count(),1);
+    assert.equal(await card.locator('.count').innerText(),count+' provisional MCQs');
+   }
    assert.equal(await page.locator('[data-unit="7"] a[href*="build-your-physics-test"]').count(),1,'Unit7 first30 pilot linked');
    assert.equal(await page.locator('[data-unit="8"] a[href*="build-your-physics-test"]').count(),1);
-   assert.equal(await page.locator('#question-total').innerText(),String(u8Live.subtotal));
+   assert.equal(await page.locator('#question-total').innerText(),new Intl.NumberFormat('en').format(manifest.grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount));
   }else{
    const unit=kind==='builder7'?7:8;
    assert.equal((await page.goto(base+'build-your-physics-test.html?unit='+unit,{waitUntil:'domcontentloaded'})).status(),200);

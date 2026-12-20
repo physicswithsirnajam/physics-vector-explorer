@@ -86,7 +86,7 @@ write("numerical-laboratory/interface/index.html",page("""
     const o=document.createElement('option');o.textContent='Unit '+no;document.getElementById('unit').append(o);
     document.querySelector('.lab-desk-return').href='../../portal/unit-0'+no+'.html';
   </script><script defer src="../../shared/navigation.js"></script>"""))
-for rel in ('portal/styles.css','portal/workspace-tabs.css','portal/workspace-tabs.js','portal/learning-hub.js',
+for rel in ('portal/styles.css','portal/workspace-tabs.css','portal/workspace-tabs.js','portal/learning-hub.js','portal/practice-availability.js',
             'portal/learning-analytics.js','shared/navigation.js','shared/navigation.css',
             'shared/sitewide-science-print-v112.js','shared/sitewide-science-print-v112.css'):
     cp(rel)
