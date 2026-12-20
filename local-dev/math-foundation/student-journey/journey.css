@@ -108,3 +108,31 @@ main h1:focus{outline:2px solid var(--blue);outline-offset:4px;border-radius:.2r
  }
  body.progress-printing .progress-sheet{border:1px solid #111;margin:0;break-inside:avoid}
 }
+
+/* A compact home for the synthetic workspace, shared by both sample units. */
+.workspace-home {margin-top:.9rem}
+.workspace-feature {display:grid;grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);gap:1rem;margin-bottom:1.25rem}
+.workspace-resume,.workspace-evidence {padding:clamp(.85rem,3vw,1.35rem);border-radius:.75rem;min-width:0}
+.workspace-resume {color:#fff;background:#122640;border-top:4px solid var(--gold)}
+.workspace-resume .act {background:#f3ce7e;color:#122640;border-color:#f3ce7e}
+.workspace-resume .act:focus-visible {outline-color:#f3ce7e}
+.workspace-kicker {font-size:.85rem;font-weight:750;letter-spacing:.035em;margin:0 0 .35rem}
+.workspace-resume .workspace-kicker {color:#ffe1a0}
+.workspace-evidence {background:#fff;border:1px solid #8ca4b7;border-top:4px solid #277272}
+.workspace-evidence p {margin-block:.5rem}
+.workspace-evidence-ticks {display:grid;grid-template-columns:repeat(3,1.8rem);gap:.3rem;margin-bottom:.3rem}
+.workspace-evidence-ticks span {block-size:.45rem;border-radius:2px;background:#e3ecf2;border:1px solid #63788d}
+.workspace-evidence-ticks [data-done] {background:#1b6355;border-color:#1b6355}
+.workspace-links {display:flex;flex-wrap:wrap;gap:0 1rem}
+.workspace-links a,.workspace-lanes a {display:inline-flex;align-items:center;min-block-size:44px;font-weight:650;text-underline-offset:.18em}
+.workspace-lanes {list-style:none;padding:0;margin:.75rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.workspace-lanes li {background:white;border:1px solid #9fb0bd;border-radius:.7rem;padding:.8rem 1rem}
+.workspace-lanes h3,.workspace-lanes p {margin:.25rem 0}
+.workspace-number {color:#335677;font-size:.85rem;font-weight:800;background:#eef2f7;border-radius:4px;padding:.1rem .3rem}
+@media(max-width:650px) {
+ .workspace-feature,.workspace-lanes {grid-template-columns:minmax(0,1fr);gap:.55rem}
+ .workspace-lanes li {display:grid;grid-template-columns:auto 1fr;column-gap:.55rem}
+ .workspace-lanes :is(p,a) {grid-column:2}
+ .workspace-lanes h3 {margin:0}
+ .workspace-number {align-self:start}
+}

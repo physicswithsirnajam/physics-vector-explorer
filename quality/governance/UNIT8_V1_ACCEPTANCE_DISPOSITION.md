@@ -1,0 +1,30 @@
+# Unit 8 independent V1 acceptance review
+
+Exact original reviewed package: PR #589 draft `6e864295573dc902338ce934d3f0a3dbaa8cae4a`, tree
+`20f3cee34e4539e19d10bd27e590adce52018fa0`; Run 14 public archive retained unchanged.
+The owner package's verifier passed all 131 files. The owner-equivalent Python
+entry and localhost server were run without real account or external browser
+requests. The Windows .cmd shell itself was not run on this Linux reviewer host.
+
+**Both original package and isolated correction**: actual account → synthetic
+Grade XI → filtered list → each stable Unit 8 activity → exact companion →
+keyboard Explore → Learn baseline → Unit 8 return, 320 and 1280 px. Reports
+separate original behavior from corrected behavior. The secondary variant
+replay covers the 15 gas/thermal modes twice; the dedicated P–V replay covers
+both widths. Original engines and signed scientific graphical markup are not
+rewritten. The fixture does not prove backend authorization or deployability.
+
+| Stable ID suffix | Checked science and interpretation | UI, visualization and variant disposition | Remaining worked/presentation boundary |
+|---|---|---|---|
+| `u08-pv` | W = P ΔV on constant-pressure legs; zero work on vertical legs; default paths 2,325 J and 1,875 J. At changed P₂, first path 1,800 J; out-of-range value rejected. Axes pressure and volume; same endpoints do not mean same work. | Exact native diagram, graph and path result restored after keyboard Learn. Existing worked decomposition, projector, printable worked-view replay 2/2. | Full physical classroom projection and screen-reader reading order not independently measured. New standardized print acceptance is separate. |
+| `u08-gas` | P = nRT/V gives 149.223 kPa → 192.545 kPa for 310 → 400 K. Replays amount, particles, gas-cylinder radius squared, and negative cooling volume; Kelvin, litre and Pa/kPa distinctions. | Published outputs and graph unchanged on Learn; invalid absolute temperature reproduced missing hints in exact package; fixed hints remain visible and unavailable jump/projector/print controls disable. Mobile graph pan/return tested. | Original engine does not expand every displayed derivative/readout into a separate fully substituted numeric line (e.g. mean translational energy per particle, particle-count conversion, optional cylinder volume). Review all printed variants separately. |
+| `u08-transfer` | Stirred system Q − W gives −680 J → +220 J when shaft input rises; baseline ΔT = −680/[(0.55)(3850)] ≈ −0.321 K. Heater replay 211.889 → 105.945 s at doubled power. Related compression work goes from negative to zero at matching pressures. | Exact arrow/bar result behavior and numeric data; keyboard reset, focus and mobile graph axes. Fixed baseline hint explicitly shows heat capacity and numerical ΔT. | Original live worked result prints ΔU substitution but only symbolic ΔT = ΔU/(mc); correction adds an on-screen Learn baseline hint, **not** an explicit numerical live recalculation for changed inputs or a repaired printed worksheet. Heater/related path intermediates and each print state still need line-by-line review. |
+| `u08-engine` | Baseline 875 J in, 350 J work and 525 J rejected with 40% Carnot limit; 1,000 J input gives 400 J work. Actual variant 644→552 J rejected and above-Carnot rejected. Target reversible hot reservoir 770→616 K at fixed cold temperature. | Setup arrows distinguished from magnitude-only common-scale bars. Actual/target link states played; retained assumptions, units and energy signs. Mobile graph zoom/keyboard return. | Linked real-engine assumptions and conversions are shown, but variant print substitution/legibility needs separate proof. No real-device or scope expansion claim. |
+| `u08-cop` | Kelvin temperatures, COPcool 4 and COPheat 5; 92 J gives Qhot 460 J, 100 J gives 500 J. Heating COP is not thermal efficiency. | Original setup/graph direction, row labels, Learn restore and exact return. | Original text gives final hot heat but not separate explicit intermediate numerical cooling and heating energy substitutions on every output; dedicated print specimen and physical screen reader pending. |
+| `u08-entropy` | Isothermal Q/T is signed: −480/320 = −1.5 J/K and +480/320 = +1.5 J/K. Phase replay +120 ↔ −120 J/K when melting flips to freezing. | Visually inspected native sample→reservoir diagram and negative-point graph below zero on 320. Explicitly sample entropy, not total universe. | Check phase print line-by-line for numerical mL intermediate and rounding, and alternate worked flow on physical reader. |
+| `u08-extra` | Ungraded supplementary finite cooling. At 75 J/K, C ln(300/360) ≈ −13.674 J/K; equal temperatures give zero. Not endpoint Q/T, and not an actual time trajectory. | Supplementary label present at catalogue and coach; signed graph, keyboard/zoom and return exercised. | Expanded print baseline and zero-change specimen at standardized format still pending; no assessed SLO or official credit. |
+
+Status is **stronger per-ID V1 evidence, with explicit holds**, not complete V1
+acceptance. Shared print specialist owns layout/branding/page-break/PDF correction;
+this patch changes no print CSS. Exact teacher or rights decisions, live release,
+real device and assistive-technology acceptance remain separate.

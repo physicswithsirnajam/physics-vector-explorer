@@ -156,3 +156,19 @@ Applies across units, grades, subjects, languages, desktop, narrow mobile, proje
 3. Preserve one accessible equivalent spoken/text representation rather than announcing both a visual duplicate and native math. Confirm order with an accessibility tree, keyboard navigation and, as applicable, a real assistive-technology pass. Ensure default and live parameter substitutions remain mathematically equivalent.
 4. Record exact revision/artifact SHA-256, browser/OS, viewport/print format, equation or activity ID, checked elements, screenshots/PDF crops, reviewer, date and pass/fail/hold. Browser geometry and image regression can flag defects; they are not substitutes for independent visual reading. For a shared renderer change, cover all supported constructs, representative pages in every affected template, then run affected activity and navigation regressions.
 5. Projector and screen QC separately: model, main graph, central formula and primary controls/results should fit together at the target resolution where practical. Label any additional graph below the fold, maintain a deliberate reading order, and do not shrink plots/equations below legibility to claim a one-screen view.
+
+### Printable worked-solution layout is a release gate
+
+For every applicable grade, subject and template, render the exact A4 PDF using
+the intended Print action. Use a shared treatment of the official brand and
+watermark, and label original versus exploratory cases. Preserve worked givens,
+conversions, equations, substitutions, results, interpretation, necessary
+assumptions/limits and relevant diagram/graph/table. Reveal needed instructional
+text even if collapsed on screen, without exposing held or assessment-only
+material. Prefer one readable page when appropriate; do not reduce legibility or
+remove science to meet a page target. On valid multi-page outputs, keep headings
+with their content and equations/labels with the relevant step or figure. Reject
+blank or heading-only pages and avoidable page breaks or whitespace. Preserve
+automated A4 page/structure regression cases and independently inspect the
+rendered PDF at normal scale, including grayscale; text extraction alone does
+not establish visual or mathematical correctness.

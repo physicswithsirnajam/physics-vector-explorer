@@ -11,12 +11,17 @@
  const strip=e('aside','');strip.className='psn-private-tools';strip.setAttribute('aria-label','Laboratory review tools');
  const heading=e('h2','Model and solution tools');
  const controls=e('div','');controls.className='psn-private-buttons';
+ const hiddenTarget=node=>Boolean(node.closest('[hidden]'));
+ const jumps=new Map();
  for(const [label,target] of [['Jump to model and graph',model],['Jump to worked solution',worked]]){
-  const b=button(label,()=>{target.tabIndex=-1;target.focus();target.scrollIntoView({block:'start'});});
-  if(target===worked){new MutationObserver(()=>{b.hidden=worked.hidden}).observe(worked,{attributes:true,attributeFilter:['hidden']});b.hidden=worked.hidden;}
-  controls.append(b);
+  const b=button(label,()=>{
+   if(hiddenTarget(target))return;
+   target.tabIndex=-1;target.focus();target.scrollIntoView({block:'start'});
+  });
+  jumps.set(target,b);controls.append(b);
  }
  const projection=button('Classroom view',()=>{
+  if(hiddenTarget(model))return;
   const on=document.body.classList.toggle('psn-private-projection');projection.setAttribute('aria-pressed',String(on));
   if(on){model.tabIndex=-1;model.focus();model.scrollIntoView({block:'start'});}
  });
@@ -25,7 +30,18 @@
   document.body.classList.remove('psn-private-projection');projection.setAttribute('aria-pressed','false');projection.focus();
  }};
  document.addEventListener('keydown',leave);
- controls.append(projection,button('Print model and solution',()=>window.print()));
+ const print=button('Print model and solution',()=>{if(!hiddenTarget(model))window.print();});
+ controls.append(projection,print);
+ const exposure=()=>{
+  for(const [target,control] of jumps)control.disabled=hiddenTarget(target);
+  projection.disabled=print.disabled=hiddenTarget(model);
+  if(projection.disabled){
+   document.body.classList.remove('psn-private-projection');
+   projection.setAttribute('aria-pressed','false');
+  }
+ };
+ new MutationObserver(exposure).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ exposure();
  const details=e('details','');details.append(e('summary','Show step-by-step hints'));
  const context=e('p',''),list=e('ol',''),mistake=e('p',''); details.append(context,list,mistake);
  function coach(){

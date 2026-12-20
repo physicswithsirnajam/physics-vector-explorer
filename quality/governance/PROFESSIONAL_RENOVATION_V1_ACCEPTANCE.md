@@ -29,3 +29,45 @@ Do not request merge or publication while any in-scope activity lacks academic a
 - The exact same numerical and dimensional baselines are retained for the earlier cohorts. Shared browser tests checked all 88 existing shared records at 320/1280 (five overlaps with graph-placement work), with a linked model or an explained dimensional table, and captured representative rendered print and projector specimens. This benchmark does not certify the other activities or every variant of an individual exercise.
 - Access-control experimentation remains on the isolated local Firebase emulator by owner decision. The successful local expiry/revocation/maintenance rollback is not proof of an enforcing hosted origin. Hosted provider enforcement and production migration are separate future gates; production Firebase, billing and URLs are unchanged.
 - Issue #577's durable read-only audit journal passed isolated interrupted-resume and fail-closed cases. No automatic release switch edit, signing, owner consent substitute or recovery policy change was introduced.
+
+## Full activity acceptance (not targeted coverage)
+
+Record the exact activity ID, canonical route, variant/state, source and public
+scope, tested revision, mathematical oracle, browser/viewport, reviewer and
+evidence for each decision. Review the original and individual linked variants;
+sample both ends of usable ranges, meaningful zero/sign changes, invalid or
+singular states, reset and mode transitions. Check dimensions, SI conversions,
+substitutions, rounding/significant figures, diagram meaning, graph quantity and
+units, assumptions, interpretation, progressive hints and corrective feedback.
+A shared engine check can be reused for unchanged code, not as proof of another
+activity's inputs, science, exposition, diagram, graph or rendering.
+
+Record physics/instruction, interaction/accessibility, rendered math/visual and
+PDF as separate dispositions. Keep full acceptance pending if an applicable
+check or qualified review is missing. Local browser, physical device,
+assistive-technology and qualified-human academic decisions must be reported
+separately. Distinguish private integration from student-visible deployment.
+
+## A4 release acceptance
+
+Apply the existing interactive standard's printing and rendered-mathematics
+rules to every affected template and applicable activity variant.
+
+- Print the actual worked solution and scientifically relevant diagram, graph
+  or dimensional table at A4. Include required givens, SI conversions,
+  substitutions, interpretation, relevant assumptions and limits. Print the
+  contents of collapsed instructional sections, not empty headings; do not
+  expose assessment answers or unpublished content.
+- Make the exact approved logo and readable watermark consistent. The watermark
+  must not obscure figures or mathematics. Label the worked case as original,
+  supplementary or an exploratory variant as appropriate; no new assessment
+  or certificate claims.
+- Default to one page if the complete solution is readable at normal print
+  size. If a second page is justified, keep discussions, solution steps,
+  diagrams, equations and their labels together where practical. No blank or
+  heading-only page, clipping, tiny fonts or large avoidable whitespace.
+- Generate and inspect the exact PDFs at normal scale, including grayscale
+  and a longer legitimate case. Page-count, text-presence and semantic tests
+  flag regressions, but cannot certify diagram use, mathematical appearance,
+  contrast or watermark placement. Record page count/exception, checksums,
+  screenshot or PDF, independent reviewer and any physical-device limitation.

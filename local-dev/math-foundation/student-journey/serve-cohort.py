@@ -111,13 +111,23 @@ def main():
     catalogue=catalogue_script(exact)
     if a.mounted_review: mount_later_review(exact,a.mounted_review)
     u6=HERE.parent/'workbench-next/unit6-pr03'
+    worksheet=HERE.parent/'workbench-next/a4-print'
+    late_a4={'/portal/unit-08-lab-gas-energy.html','/portal/unit-08-lab-thermal-cycles.html'}
+    worksheet_tags=(b'<link rel="stylesheet" href="/_psn-v1-a4.css">'
+                    b'<script src="/_psn-v1-a4.js" defer></script>')
+    late_tags=(b'<script src="/shared/sitewide-science-print-v112.js?v=112" defer></script>'
+               +worksheet_tags)
     class Review(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def do_GET(self):
             parsed=urlsplit(self.path)
             target=unquote(parsed.path)
             if target=='/':self.send_response(302);self.send_header('Location',PREFIX+'index.html');self.end_headers();return
-            if target=='/_psn-v1-unit6.js':
+            if target=='/_psn-v1-a4.css':
+                data=(worksheet/'worksheet.css').read_bytes()
+            elif target=='/_psn-v1-a4.js':
+                data=(worksheet/'worksheet.js').read_bytes()
+            elif target=='/_psn-v1-unit6.js':
                 data=b'document.documentElement.dataset.psnPrivateEnrolledGrade="11";\n'+(u6/'placement.js').read_bytes()
             elif target=='/_psn-v1-unit6.css':
                 data=(u6/'placement.css').read_bytes()
@@ -132,6 +142,12 @@ def main():
                 if data is not None and target=='/numerical-laboratory/interface/' and parsed.query=='v1fixture=unit6':
                     # Public Run14 exercise, mounted as presentation-only inside a local synthetic reviewer.
                     data=data.replace(b'</head>',b'<link rel="stylesheet" href="/_psn-v1-unit6.css"><script src="/_psn-v1-unit6.js" defer></script></head>',1)
+                if data is not None and a.mounted_review:
+                    if target=='/numerical-laboratory/interface/':
+                        data=data.replace(b'</head>',worksheet_tags+b'</head>',1)
+                    elif target in late_a4:
+                        anchor=b'</head>' if b'</head>' in data else b'<main>'
+                        data=data.replace(anchor,late_tags+anchor,1)
             if data is None:self.send_error(404);return
             self.send_response(200)
             self.send_header('Content-Type',mimetypes.guess_type(target+'index.html' if target.endswith('/') else target)[0] or 'application/octet-stream')

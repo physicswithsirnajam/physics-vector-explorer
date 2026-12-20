@@ -94,7 +94,28 @@ globalThis.PsnPortalCohort = (() => {
   }
   return null;
  }
- const dashboard=(link,u)=>'<section class="card"><h2>Your study tools</h2><p>Return to the same unit from progress, practice planning and the lab.</p><p class="actions">'+link('progress','See this tab’s practice evidence',u)+link('builder','Plan ungraded practice',u)+link('labs','Browse Numerical Laboratories',u)+link('v1challenge','Try the V1 learning challenge',u)+'</p></section>';
+ const dashboard=(u,{units,link,status,suggested})=>{
+  const unit=units[u], steps=progressSnapshot(u);
+  const demonstrated=steps?progressStages.filter(([id])=>steps[id]).length:0;
+  const choice=suggested?units[suggested]:null;
+  const fictional=Boolean(suggested&&status(suggested).rows.some(row=>row.seed));
+  const lanes=[
+   ['01','Find a unit','Choose a topic and open its learning desk.','hub','Open Learning Hub',''],
+   ['02','Test an idea','Use a worked example, then change one quantity.','labs','Browse Numerical Laboratories',u],
+   ['03','Practise the method','Plan ungraded practice without submitting a test.','builder','Plan ungraded practice',u]
+  ];
+  return '<div class="workspace-home">'+
+   '<div class="workspace-feature"><section class="workspace-resume" aria-labelledby="workspace-next">'+
+   '<p class="workspace-kicker">Suggested next step</p><h2 id="workspace-next">'+(choice?choice.skill:'Choose a skill to revisit')+'</h2>'+
+   '<p>'+(choice?'Unit '+choice.num+' · '+choice.title+'. '+(fictional?'Uses fictional starter answers and any practice from this tab.':'Uses distinct practice answers from this tab.'):'No active suggestion. Choose what to revise or open any unit.')+'</p>'+
+   link('revision','See why and choose revision',suggested||u,true)+'</section>'+
+   '<section class="workspace-evidence" aria-labelledby="workspace-evidence-title">'+
+   '<p class="workspace-kicker">Unit '+unit.num+' · '+unit.title+'</p><h2 id="workspace-evidence-title">Challenge evidence</h2>'+
+   '<p>'+(steps?'<span class="workspace-evidence-ticks" aria-hidden="true">'+progressStages.map(([id])=>'<span '+(steps[id]?'data-done':'')+'></span>').join('')+'</span><strong>'+demonstrated+' of 3 steps demonstrated</strong>':'No challenge evidence available.')+'</p>'+
+   '<div class="workspace-links">'+link('v1challenge','Try a challenge',u)+link('progress','See this tab’s practice evidence',u)+'</div></section></div>'+
+   '<section aria-labelledby="workspace-students"><h2 id="workspace-students">Choose how to study</h2><ol class="workspace-lanes">'+
+   lanes.map(([number,title,copy,page,label,target])=>'<li><span aria-hidden="true" class="workspace-number">'+number+'</span><h3>'+title+'</h3><p>'+copy+'</p>'+link(page,label,target)+'</li>').join('')+'</ol></section></div>';
+ };
  const desk=(link,u)=>'<p class="actions">'+link('labs','Open Numerical Laboratory catalogue',u)+link('builder','Plan practice for this unit',u)+'</p>';
  const guide=(link,u)=>'<section class="card"><h2>Finding the right kind of practice</h2><p>Use the Unit Desk for worked examples, the Laboratory for experimenting and Test Builder when you want a practice plan.</p><p class="actions">'+link('labs','See the Laboratory catalogue',u)+link('builder','See the ungraded practice planner',u)+portalLink('/student-guide.html','Read the current portal Student Guide')+'</p></section>';
  function bind(page,u){

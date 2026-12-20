@@ -69,7 +69,7 @@ function render(){
  if(page==='guide'){title='Student guide';body=(invalid?'<p role="status" class="notice">That route is not available in this preview. Choose a link below.</p>':'')+'<div class="grid">'+card('Find your lesson','Open Learning Hub. Choose your unit before selecting a desk activity.',link('hub','Go to Learning Hub','',true))+card('Stay oriented','Unit Desk links return to the same unit from Explore and Practice.',link('desk','Return to current unit',u))+card('Know what is measured','Ungraded prompts suggest what to revisit. A completion note does not certify mastery.',link('revision','View evidence examples'))+'</div><details><summary>What this preview does not do</summary><p>No Firebase, student names, sign-in, persistence, actual points, rankings, certificate issuance or official curriculum grading.</p></details>';}
  if(page==='guide'&&cohort)body+=cohort.guide(link,u);
  if(page==='desk'&&cohort)body+=cohort.desk(link,u);
- if(page==='dashboard'&&cohort)body+=cohort.dashboard(link,u);
+ if(page==='dashboard'&&cohort)body=cohort.dashboard(u,{units,link,status,suggested:suggestion()});
  if(page==='revision'){title='Choose what to revise';body=revisionContent(u);}
  if(page==='challenge'){
   title='Predict, explore, explain';const p=predictions[u],done=evidence[u].has('explain'),tr=transfer[u];

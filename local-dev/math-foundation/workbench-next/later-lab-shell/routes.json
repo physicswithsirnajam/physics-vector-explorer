@@ -187,7 +187,7 @@
       "stir": [
         "Define the liquid as the system. Heat leaves it while shaft work enters.",
         "Q = −980 J; work by the liquid W = −300 J.",
-        "ΔU = Q − W = −680 J. A larger shaft input could instead warm the liquid.",
+        "Learn baseline: ΔU = Q − W = −680 J. With heat capacity mc = (0.55 kg)(3,850 J/kg/K) = 2,117.5 J/K, ΔT = (−680 J)/(2,117.5 J/K) ≈ −0.321 K. A larger shaft input could instead warm the liquid.",
         "Cooling is determined by the net transfer, not a heat arrow alone."
       ],
       "heater": [
@@ -196,7 +196,9 @@
         "Useful power = 0.84 × 310 W = 260.4 W; time ≈ 211.9 s.",
         "Do not divide by the electrical power without accounting for efficiency."
       ]
-    }
+    },
+    "readableGraph": "#graph",
+    "toolsBefore": "#error"
   },
   "unit-08-lab-thermal-cycles.html": {
     "id": "lab-phys11-u08-engine",
@@ -252,7 +254,9 @@
         "ΔS = 75 ln(300/360) ≈ −13.67 J/K.",
         "Do not divide the whole heat transfer by a single endpoint temperature."
       ]
-    }
+    },
+    "readableGraph": "#graph",
+    "toolsBefore": "#error"
   },
   "unit-09-lab-radial-doppler.html": {
     "id": "lab-phys11-u09-original-doppler-radial",
