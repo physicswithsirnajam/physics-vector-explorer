@@ -171,7 +171,8 @@ async function testBrowser(){
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   await page.waitForFunction(n=>Number(document.getElementById('question-total')?.textContent.replace(/,/g,''))===n,
     require('../question-bank/manifest.json').grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
-  assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
+  assert.equal(await page.locator('[data-unit="4"] .count').textContent(),
+     require('../question-bank/manifest.json').grades.find(g=>g.grade===11).units.find(u=>u.unit===4).liveMcqCount+' provisional MCQs');
   await page.setViewportSize({width:390,height:844});
   const size=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
   assert.ok(size[1]<=size[0]+2,'390px mobile page overflow '+JSON.stringify(size));
