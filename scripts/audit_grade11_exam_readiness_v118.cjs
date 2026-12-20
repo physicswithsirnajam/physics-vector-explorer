@@ -160,7 +160,13 @@ function publicContentExposureAudit(){
  const directlyLinked=visible.filter(x=>quick.includes('href="./'+path.basename(x.route)+'"')).map(x=>x.route);
  assert.ok(directlyLinked.includes('portal/unit-05-descriptive-teacher.html'),'Previously public Unit5 worked-solution link changed, reclassify before publishing a new claim');
  const signIn=read('portal/index.html');
- assert.ok(signIn.includes('Public simulations and practice files remain separately accessible'));
+ assert.ok(signIn.includes('Your course and enrollment determine what appears there.'),
+  'Sign in must direct learners toward enrollment without advertising public resource entry');
+ assert.ok(!signIn.includes('Public simulations and practice files remain separately accessible'),
+  'Public-resource exceptions belong in the access register, not the sign-in screen');
+ for(const route of ['portal/simulations.html','build-your-physics-test.html']){
+  assert.ok(fs.existsSync(path.join(root,route)),'Previously public resource route must still exist: '+route);
+ }
  assert.ok(read('portal/app.js').includes('Teacher/class/payments management remains DISABLED'));
  check('teacher-labelled publicly retrievable paths enumerated for owner decision; no false login-protection or teacher-account claim');
  return {candidatePublicRoutes:visible,linkedFromExamQuickAccess:directlyLinked,reviewRequired:true};

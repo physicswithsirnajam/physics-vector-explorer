@@ -33,7 +33,8 @@ function staticAudit(){
   assert.equal(/https?:\/\/sites\.google\.com/.test(read(name)),false,'No direct URL may appear '+name);
  }
  assert.ok(read('shared/navigation.js').includes("link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')"));
- assert.ok(read('portal/index.html').includes('href="./legacy-hssc-resources.html"'));
+ assert.ok(!read('portal/index.html').includes('href="./legacy-hssc-resources.html"'),
+  'the sign-in shell must not reintroduce the historical notes shortcut');
  assert.ok(read('portal/simulations.html').includes('href="./unit-06-learning-desk-v95a.html"'));
  assert.ok(!read('portal/learning-hub.js').includes('officialSite'));
  assert.ok(!read('shared/navigation.js').includes('verifiedSite'));

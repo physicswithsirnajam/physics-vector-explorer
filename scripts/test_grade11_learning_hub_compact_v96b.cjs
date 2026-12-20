@@ -25,7 +25,12 @@ function staticChecks(){
  assert.ok(html.includes('class="hub-unit6-topic-contents"'));
  assert.ok(html.includes('href="./unit-06-figure-study-v90.html"'));
  assert.ok(html.includes('href="./unit-06-figure-verification-v91.html"'));
- assert.equal((html.match(/href="\.\/unit-06-learning-desk-v95a\.html"/g)||[]).length,2);
+ const desk = 'href="./unit-06-learning-desk-v95a.html"';
+ const enrolled = html.indexOf('id="enrolled-learner-content"');
+ const enrolledEnd = html.indexOf('<!-- end enrolled-learner-content -->');
+ assert.equal((html.match(/href="\.\/unit-06-learning-desk-v95a\.html"/g)||[]).length,1);
+ assert.ok(enrolled>=0 && enrolledEnd>enrolled && html.slice(enrolled,enrolledEnd).includes(desk),
+  'The retained Unit 6 desk shortcut appears once, in enrolled learning content');
  for(const n of expectedTopics){
   assert.equal((html.match(new RegExp('href="./unit-06-topic-'+n+'-preview.html"','g'))||[]).length,1,'Missing or duplicate individual topic '+n);
  }
