@@ -70,3 +70,22 @@ the fixed baseline and restores the live state. Visually inspected the
 This is bounded browser/print QC; worksheet readability on physical printers,
 screen-reader speech, live projector and unsampled extremes remain open.
 No new qualified-teacher, rights, provider or publication decision.
+
+## Risk-based technical closeout
+
+All seven private Unit 8 records now have complete independently executable
+technical dispositions for the sampled model domains. In addition to the
+previous verified named modes and rendered graph/print variants, fourteen
+two-width boundary cases addressed reverse P–V paths, absolute zero,
+signed/zero energy balances, actual/Carnot feasibility, zero-work COP,
+signed freezing entropy and cooling-only validity. The exact signed index
+was rechecked for the seven originals and supplementary restrictions.
+
+The refrigerator distinguishes theoretical reversible cooling/heating COPs
+from realized heat-transfer/work ratios. At zero work the modeled transfers
+are zero and both realized ratios are undefined; the graph and schematic
+agree. Four affected A4 cases were regenerated; the other sixty reviewed
+render states are unchanged and carried forward. Browser-level technical
+completion does not grant qualified-teacher approval, physical assistive
+technology or projector/print clearance, rights, hosted enforcement, or
+release authority. The 21 exact restricted source records were not modified.

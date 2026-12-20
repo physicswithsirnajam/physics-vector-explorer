@@ -53,3 +53,21 @@ focus, Lab and Unit 6 Desk with Back, and sign-out. No real account or Firestore
 write was used. The runnable synthetic review package mirrors the hierarchy
 and stays an explicitly separate reference experience. Provider enforcement
 and existing direct-static-URL exposure remain separate.
+
+## Standalone rollout: three transitional public pages
+
+The Simulation Library, Unit 6 Learning Desk and Textbook Resource Finder
+opt into the common seven-primary, Browse Units, then grouped secondary
+hierarchy. Their catalogue and separate context/return links remain intact.
+Previously surfaced study links are kept in a collapsed secondary group;
+per-unit Laboratories remain under their own unit. Sign-in, enrollment,
+account controls and the active quiz are unchanged. Compact navigation
+on a previously public route is not a learner grant. My Progress and
+account links return to the existing authenticated portal.
+
+The verified local Run #14 fixture changes only the asset references on
+these pages, preserving inherited protected-release compositions. The
+320/1280px test covered all three pages, the canonical Lab link, return
+route and Escape focus. Remaining Labs, assessment/practice and other
+standalone pages retain existing navigation. They require subsequent
+contextual and unsaved-work review; no global opt-in was applied.

@@ -145,3 +145,23 @@ these separate decisions, including the exact activity and authorized use
 recorded by a qualified reviewer. Escalate them together at the end of an
 independently executable cohort, not as a prerequisite to doing browser and
 science work.
+
+### Technical gate scope: meaningful boundaries, not exhaustive enumeration
+
+A technical disposition is a scoped, repeatable browser and science decision.
+Check every named mode and distinct change of scientific interpretation, then
+risk-select lower/upper bounds, zero, sign changes, singular or invalid states,
+and interacting controls where those change the explanation or outcome. Do not
+enumerate a continuum or infer that a tested mode is physical outside the
+disclosed domain. Retain signed classifications, baseline, changed-input
+oracles, and the exact rendering evidence. Equivalent variants can share
+unchanged renderer and formula evidence if the remaining case-specific
+physics, setup, worked explanation, accessibility and layout have been
+checked. Report residual cases and representative hardware limitations.
+
+The Unit 8 cohort and one Unit 1 benchmark now have all six independently
+executable technical dispositions for the private candidate (8 of 112).
+They are ready for subsequent human review, not formally V1-approved. A
+qualified teacher, actual classroom/projector and printer, assistive
+technology, rights, hosted enforcement and protected publication decisions
+remain separate. The other 104 retain their previous targeted statuses.

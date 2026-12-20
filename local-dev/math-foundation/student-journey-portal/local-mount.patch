@@ -1,0 +1,21 @@
+--- a/portal/index.html
++++ b/portal/index.html
+@@ -287,8 +287,9 @@
+         <div class="progress-section-head"><div><span class="eyebrow">YOUR PRIVATE RECORDS</span><h2 id="progress-heading">My Physics Progress</h2><p>Only practice attempts you explicitly save are recorded. Each test is linked to your current account.</p></div><button id="reload-progress" class="btn btn-secondary btn-small" type="button">Refresh my progress</button></div>
+         <section id="revision-and-challenges" class="psn-profile-section" tabindex="-1" aria-labelledby="workspace-revision-title">
+           <h3 id="workspace-revision-title">Revision and Challenges</h3>
+-          <p>Review the suggestions from your saved ungraded practice below, or use the Learning Hub to choose a topic to revisit. New interactive challenge and recognition features are not active in this workspace.</p>
++          <p>Review the suggestions from your saved ungraded practice below, or use the Learning Hub to choose a topic to revisit.</p>
+           <a href="#learning-hub">Find a topic to revise</a>
++          <div id="psn-journey-session" hidden></div>
+         </section>
+         <div id="progress-status" class="progress-status" role="status" aria-live="polite">Loading your saved practice history…</div>
+         <div id="progress-content" hidden>
+@@ -392,5 +393,7 @@
+   <script src="./workspace-tabs.js?v=68" defer></script>
+   <script type="module" src="./app.js?v=20261220-signin"></script>
+   <script src="../shared/navigation.js?v=70" data-psn-workspace-navigation defer></script>
++  <link rel="stylesheet" href="../local-dev/math-foundation/student-journey-portal/session.css">
++  <script src="../local-dev/math-foundation/student-journey-portal/session.js" defer></script>
+ </body>
+ </html>

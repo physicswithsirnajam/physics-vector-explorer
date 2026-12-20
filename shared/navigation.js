@@ -9,7 +9,10 @@
   if(!script || document.getElementById('psn-global-nav'))return;
   const root=new URL('../',script.src);
   const here=location.pathname;
-  const workspace=script.hasAttribute('data-psn-workspace-navigation');
+  const enrolledShell=script.hasAttribute('data-psn-workspace-navigation');
+  // Context mode only rearranges existing public study links. Never grants enrollment.
+  const studyContext=script.hasAttribute('data-psn-study-navigation');
+  const workspace=enrolledShell||studyContext;
   // V140: unit awareness from explicit unit filters, then physical learning pages.
   // Do not guess a unit for mixed-unit tests or unfiltered libraries.
   function activeUnitNumber(){
@@ -108,7 +111,8 @@
     return true;
   }
   const nav=e('nav');nav.id='psn-global-nav';
-  if(workspace){nav.classList.add('psn-workspace-global');document.body.classList.add('psn-unified-workspace');}
+  if(workspace)nav.classList.add('psn-workspace-global');
+  if(enrolledShell)document.body.classList.add('psn-unified-workspace');
   nav.setAttribute('aria-label','Physics with Sir Najam main navigation');
   const inner=e('div','psn-nav-inner');
   const trigger=e('button','psn-nav-menu-button');
@@ -172,6 +176,17 @@
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
+  // Keep legacy standalone destinations available without competing with the seven
+  // primary entries. Per-unit Laboratory routes still come from Browse Units.
+  if(studyContext){
+    const seen=new Set(links.map(item=>item.url));
+    const related=quickLinks.filter(item=>{
+      if(seen.has(item.url))return false;
+      seen.add(item.url);return true;
+    });
+    secondary.push(['Additional study links',related]);
+    links.push(...related);
+  }
   const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 14 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
   const unitsHeading=e('h3','psn-drawer-units-heading','Grade XI unit resources');
   unitsHeading.tabIndex=-1;
@@ -212,7 +227,7 @@
       if(!permitNavigation(event))return;
       const target=new URL(a.href);
       const normalized=path=>path.replace(/\/(?:index\.html)?$/,'');
-      const samePage=workspace&&target.hash&&normalized(target.pathname)===normalized(location.pathname);
+      const samePage=enrolledShell&&target.hash&&normalized(target.pathname)===normalized(location.pathname);
       closeDrawer(!samePage);
       if(samePage&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
         event.preventDefault();
@@ -762,7 +777,7 @@
         quick.prepend(setCurrent(shortcut));
       }
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
+      live.textContent=workspace?active.length+' available Grade XI unit menus. Select a unit to find its resources.':active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.

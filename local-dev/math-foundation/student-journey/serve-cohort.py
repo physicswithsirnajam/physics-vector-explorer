@@ -154,12 +154,32 @@ def mount_later_review(exact, root):
         if (root/'portal'/name).read_bytes()!=verified['/portal/'+name]: raise ValueError('Private overlay tool bytes did not match reviewed source.')
     exact.update(verified)
 
+def mount_context_navigation(exact, source):
+    # The signed Run 14 predecessor is checked before the local candidate is
+    # applied. Preserve each composed page's existing discoveries and content.
+    for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html'):
+        url='/portal/'+file
+        original=exact[url]
+        old=b'navigation.js?v=68" defer'
+        if original.count(old)!=1:
+            raise ValueError('Context navigation version anchor mismatch: '+url)
+        old_css=[x for x in (b'navigation.css?v=58"',b'navigation.css?v=69"') if x in original]
+        if len(old_css)!=1 or original.count(old_css[0])!=1:
+            raise ValueError('Context stylesheet anchor mismatch: '+url)
+        exact[url]=original.replace(old,b'navigation.js?v=71" data-psn-study-navigation defer',1).replace(
+            old_css[0],b'navigation.css?v=20261220-workspace"',1)
+    # Only these two shared assets are eligible for this optional preview.
+    for asset in ('navigation.js','navigation.css'):
+        exact['/shared/'+asset]=(source/'shared'/asset).read_bytes()
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
+    p.add_argument('--context-navigation',type=Path)
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
+    if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review: mount_later_review(exact,a.mounted_review)
     u6=HERE.parent/'workbench-next/unit6-pr03'
     worksheet=HERE.parent/'workbench-next/a4-print'

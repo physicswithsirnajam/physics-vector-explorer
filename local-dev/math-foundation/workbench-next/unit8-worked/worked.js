@@ -57,9 +57,9 @@
    ],
    refrigerator:(s,r)=>[
     'Temperature lift = Tₕ − T꜀ = '+p(s.hotK,'K')+' − '+p(s.coldK,'K')+' = '+f(r.temperatureLiftK,'K')+'.',
-    'COPcool = T꜀/(Tₕ − T꜀) = '+p(s.coldK,'K')+' ÷ '+p(r.temperatureLiftK,'K')+' = '+N(r.coolingCOP)+'. COPheat = COPcool + 1 = '+N(r.heatingCOP)+'.',
+    'Theoretical reversible COPcool = T꜀/(Tₕ − T꜀) = '+p(s.coldK,'K')+' ÷ '+p(r.temperatureLiftK,'K')+' = '+N(r.coolingCOP)+'. Theoretical reversible COPheat = COPcool + 1 = '+N(r.heatingCOP)+'.',
     'Q꜀ = COPcool × W = '+N(r.coolingCOP)+' × '+p(s.workInJ,'J')+' ≈ '+f(r.coldHeatJ,'J')+'. Qₕ = Q꜀ + W ≈ '+p(r.coldHeatJ,'J')+' + '+p(s.workInJ,'J')+' ≈ '+f(r.hotHeatJ,'J')+'.',
-    s.workInJ===0?'With zero work input, both actual transfers are zero and realized Q꜀/W is undefined.':'The COP values are ratios, not thermal efficiencies.'
+    s.workInJ===0?'With zero work input both heat transfers are zero. The realized cooling and heating ratios Q꜀/W and Qₕ/W are both undefined (0/0); the theoretical reversible COPs depend only on the reservoir temperatures.':'For positive work the ideal model realizes these ratios. An actual machine need not attain the reversible COPs; COP is not a thermal efficiency.'
    ],
    phase:(s,r)=>[
     'Qrev = '+(s.direction==='freeze'?'−mL':'mL')+' = '+(s.direction==='freeze'?'−[':'[')+p(s.massKg,'kg')+' × '+p(s.latentHeatJPerKg,'J/kg')+'] = '+f(r.heatIntoSystemJ,'J')+'.',
@@ -113,6 +113,8 @@
  }
  const root=document.documentElement;
  const original=document.getElementById('relation')||document.getElementById('steps');
+ const caption=document.querySelector('#rows')?.closest('table')?.caption;
+ const normalCaption=caption?.textContent;
  if(!original)return;
  root.classList.add('psn-u8-worksheet');
  const explore=document.getElementById('explore');
@@ -132,6 +134,11 @@
    if(!root.dataset.psnWorked)return;
    const {mode,s,r}=JSON.parse(root.dataset.psnWorked);
    if(!Object.hasOwn(lines,mode))return;
+   const setupCaption=document.getElementById('setup-caption');
+   if(mode==='refrigerator'&&s.workInJ===0&&setupCaption){
+     setupCaption.textContent='No work enters and no heat is transferred between either reservoir and the pump. The × marks show zero transfers; the reservoir temperatures still define the reversible COPs.';
+   }
+   if(caption)caption.textContent=mode==='refrigerator'?'Theoretical reversible COPs and heat transfers for the present inputs':normalCaption;
    if(graphCaption&&plot)equivalent.textContent=(graphText[mode]||engineGraph)(s,r);
    list.replaceChildren(...lines[mode](s,r).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
  }

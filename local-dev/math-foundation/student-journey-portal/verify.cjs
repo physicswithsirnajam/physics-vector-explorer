@@ -1,0 +1,89 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const ROOT=path.resolve(process.env.PSN_REVIEW_ROOT), out=path.resolve(process.env.PSN_REVIEW_OVERLAY);
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost');let file=u.pathname;if(file.endsWith('/'))file+='index.html';
+ const tree=file==='/portal/index.html'||file.startsWith('/local-dev/math-foundation/student-journey-portal/')?out:['/shared/navigation.js','/shared/navigation.css','/portal/app.js','/portal/workspace-tabs.js','/portal/workspace-tabs.css'].includes(file)?path.join(ROOT,'psn-v1-next'):path.join(ROOT,'run14-fixture');
+ try{const data=fs.readFileSync(path.join(tree,file));const type={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',png:'image/png',svg:'image/svg+xml'}[file.split('.').at(-1)];if(type)res.setHeader('Content-Type',type);res.end(data);}catch{res.writeHead(404);res.end();}
+});
+const stub=(name,mode)=>{
+ if(name==='app')return 'export const initializeApp=()=>({});';
+ if(name==='auth')return `let cb;const user={uid:'local-fixture',displayName:'Local fixture',email:'local@example.invalid',emailVerified:true,getIdTokenResult:async()=>({claims:{}})};
+ const a={currentUser:${mode==='signedOut'?'null':'user'}};export const getAuth=()=>a,onAuthStateChanged=(a,notify)=>{cb=notify;queueMicrotask(()=>notify(a.currentUser));};
+ export const signOut=async()=>{a.currentUser=null;cb(null);},GoogleAuthProvider=class{},signInWithPopup=()=>{},createUserWithEmailAndPassword=()=>{},signInWithEmailAndPassword=()=>{},sendEmailVerification=()=>{},sendPasswordResetEmail=()=>{},updateProfile=()=>{},reload=()=>{};`;
+ if(name==='firestore')return `export const getFirestore=()=>({}),doc=(...p)=>p,getDoc=async()=>({exists:()=>true,data:()=>({displayName:'Local fixture'})});
+ export const getDocFromServer=async()=>({exists:()=>${mode==='enrolled'},data:()=>({uid:'local-fixture',grade:11,board:'fbise',status:'active',type:'independent'})});
+ export const setDoc=()=>{throw Error('Writes are not permitted')},getDocs=async()=>({docs:[],empty:true}),serverTimestamp=()=>null,collection=()=>null,query=()=>null,orderBy=()=>null,limit=()=>null,startAfter=()=>null;`;
+ return 'export const initializeAppCheck=()=>({}),ReCaptchaEnterpriseProvider=class{};';
+};
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
+ try{for(const [mode,width] of [['signedOut',320],['unenrolled',320],['enrolled',320],['enrolled',1280]]){
+  const page=await browser.newPage({viewport:{width,height:840}});page.setDefaultTimeout(4500);
+  const errors=[],writes=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/*',route=>{
+   const u=new URL(route.request().url());if(route.request().method()!=='GET')writes.push(u.href);
+   if(u.origin===base)return route.continue();
+   const hit=/^\/firebasejs\/13\.1\.0\/firebase-([a-z-]+)\.js$/.exec(u.pathname);
+   if(u.hostname==='www.gstatic.com'&&hit)return route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:stub(hit[1],mode)});
+   return route.abort();
+  });
+  await page.goto(base+'/portal/'+(mode==='enrolled'?'':'#revision-and-challenges'));
+  const mount=page.locator('#psn-journey-session');
+  if(mode!=='enrolled'){
+   await page.locator(mode==='signedOut'?'#login-form':'#enrollment-gate').waitFor({state:'visible'});
+   assert.equal(await mount.isVisible(),false);assert.equal(await mount.locator('button').count(),0);
+  }else{
+   const click=async locator=>{await locator.waitFor({state:'visible'});await locator.press('Enter');};
+   const step=n=>mount.locator(`[data-v1-stage-index="${n}"]`);
+   await click(page.getByRole("button",{name:"Open unit resources menu"}));
+   await click(page.locator("#psn-resource-drawer").getByRole("link",{name:"Revision and Challenges",exact:true}));
+   await page.waitForURL("**/#revision-and-challenges");
+   await mount.waitFor({state:'visible'});
+   const storage=()=>page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]);
+   const before=await storage();
+   await click(step(2));await mount.locator('#v1-solve-value').fill('2.4');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/before solving/);
+   await click(step(0));await click(mount.locator('[data-v1-predict=right]'));await click(step(1));
+   const slider=mount.locator('#psn-session-frequency');
+   await slider.press('ArrowRight');await slider.press('ArrowRight');await slider.press('ArrowRight');
+   assert.match(await mount.locator('#v1-observation').innerText(),/6 and 3 m/);
+   await click(step(2));await click(mount.getByRole('button',{name:'Check this calculation'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/Correct/);
+   await click(step(3));await mount.locator('input[name=why][value=correct]').check();
+   await click(mount.getByRole('button',{name:'Check my explanation'}));await click(step(4));
+   await mount.locator('#v1-transfer-value').fill('2');
+   await mount.locator('input[name=v1-condition][value=wrong]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/number is not enough/);
+   assert.equal(await mount.locator('#v1-note').isEnabled(),false);
+   await mount.locator('input[name=v1-condition][value=right]').check();
+   await mount.locator('#v1-celebrate-opt').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.equal(await mount.locator('#v1-celebration').isVisible(),true);
+   await click(mount.locator('#v1-note'));
+   assert.match(await mount.locator('#psn-session-note').innerText(),/not a grade, certificate or saved achievement/);
+   assert.match(await mount.locator('#psn-session-revision').innerText(),/stationary boundary/);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   assert.deepEqual(await storage(),before);
+   await page.screenshot({path:path.join(out,`journey-${width}.png`)});
+   await page.evaluate(()=>{
+    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+   });
+   assert.equal(await mount.locator('button').count(),0);
+   await page.evaluate(()=>{
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+   });
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   assert.equal(await mount.locator('#v1-note').isEnabled(),false);
+   await click(mount.getByRole('button',{name:'Clear this tab’s challenge'}));assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   await page.locator('#signout').click();await page.locator('#login-form').waitFor({state:'visible'});
+   assert.equal(await mount.locator('button').count(),0);
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+  console.log(mode,width,'passed (exact actual markup and account scripts, synthetic SDK)');
+  await page.close();
+ }} finally{await browser.close();server.close();}
+})().catch(err=>{console.error(err);server.close();process.exitCode=1;});

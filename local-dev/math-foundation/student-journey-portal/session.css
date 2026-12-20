@@ -1,0 +1,11 @@
+#psn-journey-session [hidden]{display:none!important}
+#psn-journey-session{border-top:1px solid #9cb4cb;margin-top:1rem;padding-top:1rem;overflow-wrap:anywhere}
+#psn-journey-session .v1-step-nav,#psn-journey-session .v1-step-actions,#psn-journey-session .v1-choice-row{display:flex;flex-wrap:wrap;gap:.45rem}
+#psn-journey-session button{min-height:44px;max-width:100%;white-space:normal;cursor:pointer}
+#psn-journey-session :is(button,input,summary,a):focus-visible{outline:3px solid #134a7b;outline-offset:2px}
+#psn-journey-session [aria-current="step"],#psn-journey-session [aria-pressed="true"]{background:#123659;color:#fff}
+#psn-journey-session .v1-step-panel,#psn-session-note{background:#eef5fc;border:1px solid #9cb4cb;padding:.75rem;margin-block:.75rem}
+#psn-journey-session fieldset,#psn-journey-session input:not([type=radio]):not([type=checkbox]){min-width:0;max-width:100%}
+#psn-journey-session fieldset label{display:block;padding:.25rem 0}
+#psn-session-frequency{display:block;width:min(22rem,100%);min-height:44px}
+#psn-journey-session .v1-step-feedback{min-height:1.5em}

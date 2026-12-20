@@ -122,9 +122,13 @@ async function main(){
    await page.goto(base+file,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('psn-global-nav')!==null);
    await page.locator('#psn-global-nav .psn-nav-menu-button').click();
+   const isContext=file==='portal/simulations.html';
+   if(isContext)await page.locator('.psn-workspace-unit-browser > summary').press('Enter');
    await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===10);
    assert.equal(await page.locator('[data-psn-unit="1"]').count(),1,'drawer missing '+file);
+   if(isContext)await page.keyboard.press('Escape');
    await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#psn-resource-drawer').isHidden(),true);
    console.log('PASS previously missing nav: '+file);
   }
 
