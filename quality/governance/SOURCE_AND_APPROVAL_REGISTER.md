@@ -72,3 +72,7 @@ Owner academic approval and publication rights cover the exact **15 Unit 1** Lea
 ### Unit 3 Laboratory academic approval · 12 December 2026 PKT
 
 The owner, acting as a qualified Physics teacher, approved all 16 exact Translatory Motion activities for public, ungraded Learn and Explore. The private decision register pins each record to the reviewed manifest. Fifteen summative activities, one formative activity and three study-only exclusions retain their dispositions. The supplied edition and chapter substantiate provenance. The available documentation does not establish a Unit 3 publication permission grant. Rights and protected release authorization remain pending, and the active production selection is empty. A separate sixteen-item original practice batch is held for exact-version review.
+
+### Unit 9 Waves Numerical Laboratory · 20 December 2026 PKT
+
+The exact private Unit 9 Waves R1 selection (`4eceeb95eb23fe41a3696a2ea7e3badc1165c76fd80b614ab22c5eac927a85cf`) is authorized by the owner for protected preparation only. Six independent original groups with linked variants are ungraded Learn and Explore. The optional first polarizer is supplementary; no assessed SLO mapping was assigned. All 16 exact textbook records (5 examples, 4 assignments, 7 exercises on printed pp. 154–183) remain private. EX03 remains a qualified original method match; a scoped practice analogue is not an exact textbook solution or source-rights clearance. No merge, production signing, publication or replacement of release controls is authorized by this decision.
