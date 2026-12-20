@@ -28,3 +28,29 @@ Status is **stronger per-ID V1 evidence, with explicit holds**, not complete V1
 acceptance. Shared print specialist owns layout/branding/page-break/PDF correction;
 this patch changes no print CSS. Exact teacher or rights decisions, live release,
 real device and assistive-technology acceptance remain separate.
+
+## Follow-up: worked-solution implementation and technical disposition
+
+Two mounted private pages now format snapshots from the existing solved
+model at its validated render boundary. Neither the signed archive nor the
+model equations or ranges change. The printed Explore worksheet uses the
+current solved values rather than the original givens, with non-printable
+editing controls omitted. The P–V companion retains its separate prior
+verification; it was not rewritten. All fifteen gas/thermal cases were
+checked in both fixed Learn and changed Explore at 320 and 1280 px.
+No new qualified-teacher, provider, or release approval is conveyed.
+
+| Activity | Independently runnable evidence | Still needed for full V1 acceptance |
+| --- | --- | --- |
+| P–V paths | Existing two-path signed work and independent prior browser evidence retained. | Physical projection and assistive technology; standardized print variant review. |
+| Gas | Moles, molecular count/energy, geometry and ideal-law outputs carry units and live substitutions; pressure, inverse and volume cases rerun. | Visually review remaining printed variants and scientific layout on a physical device. |
+| Thermal transfer | Signed stirring, heating, compression/expansion and isobaric derivations are rendered from solved outputs. Stir shows ΔT = (−680 J) ÷ [(0.55 kg) × (3850 J·kg⁻¹·K⁻¹)] ≈ −0.321 K in Learn; positive, zero and invalid Explore states checked. Learn and changed Explore A4 re-rendered from both widths. | Review remaining printed energy/path variants and physical projection. |
+| Engine | Reversible, stated/observed actual and fixed-cold target derivations separated; all three modes exercised with changed inputs. Target A4 sampled at both widths. | Actual/measured and simple engine print samples and fine-grained alternate input boundary review. |
+| COP | Absolute reservoir temperatures, lift, both COPs and intermediate Q-cold/Q-hot displayed; zero-work undefined ratio explained. | Dedicated A4, projector and assistive-technology evidence. |
+| Entropy | Signed isothermal and phase examples use intermediate Q = ±mL at positive mass and absolute temperature; melt/freeze checked. | Dedicated A4 for both modes and physical/assisted interpretation. |
+| Supplementary cooling | Signed heat and logarithmic entropy substitution; equal-temperature case yields zero. Baseline A4 sampled at both widths. | Changed-state A4 and physical/assisted interpretation; remains ungraded supplementary. |
+
+AI technical status: the worked-substitution hold is closed for the checked
+cases; whole-activity full acceptance remains pending for each named item.
+Qualified-teacher approval, rights, actual assistive technology/classroom
+hardware, provider entitlement and production publication are separate gates.

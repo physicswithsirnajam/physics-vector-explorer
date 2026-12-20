@@ -42,7 +42,7 @@ def catalogue_script(exact):
     units={}
     def known_url(base,raw):
         u=urlsplit(urljoin(base,raw))
-        if u.scheme or u.netloc or not u.path.startswith(('/portal/','/numerical-laboratory/')):
+        if u.scheme or u.netloc or not (u.path.startswith(('/portal/','/numerical-laboratory/')) or u.path in ('/build-your-physics-test.html','/assessment-blueprint/','/student-guide.html')):
             raise ValueError('Unexpected laboratory destination.')
         lookup=u.path+'index.html' if u.path.endswith('/') else u.path
         if lookup not in exact:
@@ -55,7 +55,49 @@ def catalogue_script(exact):
         r=entries[key]
         if r['public'] is not True or r['external'] is not False:
             raise ValueError('Unexpected laboratory visibility.')
-        units[f'Unit {n}']={'n':n,'title':u['title'],'href':known_url('/portal/',r['href']),'items':[]}
+        desk=known_url('/portal/',u['landingHref'])
+        lab=known_url('/portal/',r['href'])
+        resources=[{'label':'Learning Desk','href':desk},{'label':'Numerical Laboratory','href':lab}]
+        seen={desk,lab}
+        if u.get('simulationCount',0)>0 and u.get('simulationHref'):
+            sim=known_url('/portal/',u['simulationHref'])
+            resources.append({'label':'Unit simulations','href':sim})
+            seen.add(sim)
+        if max(u.get('questionBankCount') or 0,u.get('partialTestBuilderMcqCount') or 0)>0:
+            practice=known_url('/portal/',u.get('practiceHref') or u.get('partialTestBuilderHref') or f'../build-your-physics-test.html?unit={n}')
+            resources.append({'label':'Provisional MCQ practice (ungraded)','href':practice})
+            seen.add(practice)
+        for rid in u['resourceIds']:
+            item=entries.get(rid,{})
+            if (item.get('public') is not True or item.get('external') is not False
+                or not rid.startswith(f'unit{n}-')
+                or any(part in rid for part in ('audit','worked-key','teacher','-key'))):
+                continue
+            try:
+                href=known_url('/portal/',item['href'])
+            except ValueError:
+                continue  # Catalogue metadata alone does not prove availability in this preview.
+            if href not in seen:
+                seen.add(href)
+                resources.append({'label':item['title'],'href':href})
+        extra=[(u.get('learningPreviewHref'),'Ungraded study preview')]
+        if u.get('directYouTubeCount',0) or u.get('legacyVideoPageCount',0):
+            extra.append((u.get('originalReferenceHref'),'Source references and concept videos'))
+        extra.extend((item.get('href'),item['title']) for item in u.get('additionalLearningPreviews',[])
+                     if item.get('access')=='public-unscored-study-teacher-review')
+        extra.extend((item.get('href'),item['title']) for item in u.get('previewResources',[])
+                     if item.get('access')=='public-link' and item.get('external') is not True
+                     and item.get('public') is not False)
+        if n==8:
+            extra.append(('./exam-quick-access.html#unit8-unscored-study-preview','Four independent ungraded self-check sets'))
+        for raw,label in extra:
+            if not raw: continue
+            try: href=known_url('/portal/',raw)
+            except ValueError: continue
+            if href not in seen:
+                seen.add(href)
+                resources.append({'label':label,'href':href})
+        units[f'Unit {n}']={'n':n,'title':u['title'],'href':lab,'resources':resources,'items':[]}
     if len(records)!=112 or len({r['id'] for r in records})!=112 or len(units)!=10:
         raise ValueError('Unexpected catalogue scope for Run14.')
     for r in records:
@@ -64,7 +106,16 @@ def catalogue_script(exact):
             'href':known_url('/',r.get('route') or f'numerical-laboratory/interface/#{r["id"]}'),
             'supplementary': 'supplement' in str(r['source'].get('alignment','') or r['source'].get('assessment','')).lower() or 'supplement' in str(r.get('practiceScope','')).lower()
         })
-    return ('globalThis.PsnV1LabIndex='+json.dumps(list(units.values()),ensure_ascii=True)+';\n').encode()
+    planned=[u['unit'] for u in grade['units'] if f"Unit {u['unit']}" not in units]
+    overview=[{'label':label,'href':known_url('/',raw)} for label,raw in (
+        ('Exam Quick Access','/portal/exam-quick-access.html'),
+        ('FBISE assessment blueprint','/assessment-blueprint/'),
+        ('Textbook resource finder','/portal/textbook-resource-finder.html'),
+        ('Current portal Student Guide','/student-guide.html'),
+    ) if raw in exact or (raw.endswith('/') and raw+'index.html' in exact)]
+    return ('globalThis.PsnV1LabIndex='+json.dumps(list(units.values()),ensure_ascii=True)+';\n'
+            +'globalThis.PsnV1PlannedUnits='+json.dumps(planned)+';\n'
+            +'globalThis.PsnV1NavOverview='+json.dumps(overview,ensure_ascii=True)+';\n').encode()
 def mount_later_review(exact, root):
     adapter=HERE.parent/'workbench-next/later-lab-shell'
     routes=json.loads((adapter/'routes.json').read_text())
@@ -117,6 +168,18 @@ def main():
                     b'<script src="/_psn-v1-a4.js" defer></script>')
     late_tags=(b'<script src="/shared/sitewide-science-print-v112.js?v=112" defer></script>'
                +worksheet_tags)
+    worked=HERE.parent/'workbench-next/unit8-worked'
+    if a.mounted_review:
+        # Add a presentation snapshot at an exact checked output boundary only.
+        # mount_later_review verified original bytes and adapter includes above.
+        for route in late_a4:
+            gas=route.endswith('gas-energy.html')
+            anchor=(b"$('results').innerHTML=c.outputs(s,r);$('relation').textContent=c.relation(s);" if gas
+                    else b'renderSetup(a,r);renderGraph(a,r);worked(a,r);')
+            payload=(b'JSON.stringify({mode:active,s,r})' if gas else b'JSON.stringify({mode:variant||mode,s:a,r})')
+            raw=exact[route]
+            if raw.count(anchor)!=1: raise ValueError('Unexpected Unit 8 worked-solution output boundary.')
+            exact[route]=raw.replace(anchor,anchor+b'document.documentElement.dataset.psnWorked='+payload+b';',1)
     class Review(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def do_GET(self):
@@ -127,6 +190,10 @@ def main():
                 data=(worksheet/'worksheet.css').read_bytes()
             elif target=='/_psn-v1-a4.js':
                 data=(worksheet/'worksheet.js').read_bytes()
+            elif target=='/_psn-v1-unit8-worked.js' and a.mounted_review:
+                data=(worked/'worked.js').read_bytes()
+            elif target=='/_psn-v1-unit8-worked.css' and a.mounted_review:
+                data=(worked/'worked.css').read_bytes()
             elif target=='/_psn-v1-unit6.js':
                 data=b'document.documentElement.dataset.psnPrivateEnrolledGrade="11";\n'+(u6/'placement.js').read_bytes()
             elif target=='/_psn-v1-unit6.css':
@@ -147,7 +214,7 @@ def main():
                         data=data.replace(b'</head>',worksheet_tags+b'</head>',1)
                     elif target in late_a4:
                         anchor=b'</head>' if b'</head>' in data else b'<main>'
-                        data=data.replace(anchor,late_tags+anchor,1)
+                        data=data.replace(anchor,late_tags+b'<link rel="stylesheet" href="/_psn-v1-unit8-worked.css"><script src="/_psn-v1-unit8-worked.js" defer></script>'+anchor,1)
             if data is None:self.send_error(404);return
             self.send_response(200)
             self.send_header('Content-Type',mimetypes.guess_type(target+'index.html' if target.endswith('/') else target)[0] or 'application/octet-stream')

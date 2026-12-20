@@ -17,14 +17,15 @@ const path=require('node:path');
   await press(b('Open the synthetic enrolled workspace'));await wait('Unit 09 · Waves');
   await press(p.getByRole('link',{name:'Try the optional challenge'}));await wait('Predict, Explore, Solve, Explain');
   const mobile=p.locator('#v1-mobile-menu'),nav=p.locator('#menu'),score=()=>p.locator('#v1-points').innerText();
-  if(width===320){
+  {
    assert.equal(await nav.isHidden(),true);
-   if(process.env.PSN_V1_EVIDENCE)await p.screenshot({path:path.join(process.env.PSN_V1_EVIDENCE,'compact-mobile.png'),fullPage:false});
+   assert.equal(await mobile.isVisible(),true);
+   if(width===320&&process.env.PSN_V1_EVIDENCE)await p.screenshot({path:path.join(process.env.PSN_V1_EVIDENCE,'compact-mobile.png'),fullPage:false});
    await press(mobile);assert.equal(await mobile.getAttribute('aria-expanded'),'true');
    await nav.getByRole('link',{name:'Learning Challenge'}).focus();await p.keyboard.press('Escape');
    assert.equal(await mobile.getAttribute('aria-expanded'),'false');
    assert.equal(await p.evaluate(()=>document.activeElement.id),'v1-mobile-menu');
-  }else{assert.equal(await mobile.isHidden(),true);assert.equal(await nav.isVisible(),true);}
+  }
   const step=n=>p.getByRole('navigation',{name:'Challenge steps'}).getByRole('button',{name:n,exact:true});
   const active=async n=>{assert.equal(await step(n).getAttribute('aria-current'),'step');assert.equal(await p.locator('[data-v1-panel]:visible').count(),1);};
   await active('Predict');

@@ -24,7 +24,7 @@ assert.equal(o.hostname,'127.0.0.1','Review must stay on the synthetic loopback 
    await p.goBack();await p.locator('.workspace-feature').waitFor();
    await p.getByRole('link',{name:'See why and choose revision'}).press('Enter');
    await p.getByRole('heading',{name:'Choose what to revise'}).waitFor();
-   if(w===320)await p.getByRole('button',{name:'Workspace menu'}).press('Enter');
+   if(await p.locator('#menu').isHidden())await p.getByRole('button',{name:'Workspace menu'}).press('Enter');
    await p.getByRole('link',{name:'Dashboard',exact:true}).press('Enter');
    await p.getByRole('link',{name:'Try a challenge',exact:true}).press('Enter');
    await p.getByRole('heading',{name:/Predict/}).first().waitFor();

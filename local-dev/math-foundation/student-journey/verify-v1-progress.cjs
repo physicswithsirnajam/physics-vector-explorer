@@ -25,7 +25,7 @@ if(!/^http:\/\/127\.0\.0\.1:\d+\/local-dev\//.test(url))throw new Error('Exact l
    const headline=n=>named('heading',n).waitFor();
    const step=n=>press(named('navigation','Challenge steps').getByRole('button',{name:n,exact:true}));
    const showProgress=async()=>{
-    if(width===320&&await p.locator('#menu').isHidden())await press(button('Workspace menu'));
+    if(await p.locator('#menu').isHidden())await press(button('Workspace menu'));
     await press(p.locator('#menu').getByRole('link',{name:'My Progress',exact:true}));
     await headline('My Progress');
    };

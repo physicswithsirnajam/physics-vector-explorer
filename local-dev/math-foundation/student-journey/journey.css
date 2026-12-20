@@ -136,3 +136,29 @@ main h1:focus{outline:2px solid var(--blue);outline-offset:4px;border-radius:.2r
  .workspace-lanes h3 {margin:0}
  .workspace-number {align-self:start}
 }
+
+/* A single responsive workspace menu: unit links expand in place, never as a second navigation. */
+.v1-grade-scope{display:block;color:#e3ebf5;font-size:.875rem;margin-block:.25rem}
+#menu .v1-unit-menu{grid-column:1/-1;margin-block:.25rem;color:#fff;inline-size:100%}
+#menu .v1-unit-menu summary{cursor:pointer;line-height:1.4;min-height:44px;padding:.55rem .65rem;box-sizing:border-box;overflow-wrap:anywhere}
+#menu .v1-unit-menu ul{list-style:none;margin:.15rem 0;padding-inline-start:.5rem}
+#menu .v1-unit-menu>ul{border-inline-start:2px solid #afbed0}
+#menu .v1-unit-menu a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+#menu .v1-unit-menu summary:focus-visible,#menu .v1-unit-menu a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(min-width:681px){#menu .v1-unit-menu>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 1rem}}
+#menu:not([hidden]){display:block;max-inline-size:60rem;padding-block:.5rem}
+#menu .v1-menu-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+#menu .v1-menu-groups ul{list-style:none;margin:.3rem 0;padding:0}
+#menu .v1-menu-groups a{display:inline-flex;align-items:center;min-height:44px}
+#menu .v1-unit-menu,#menu .v1-unit-menu details{background:#1c3654;color:#fff;border-color:#6683a0;margin-block:.25rem}
+#menu .v1-unit-menu details{background:#132840}
+#menu .v1-unit-menu summary,#menu .v1-unit-menu a,#menu .v1-unit-menu p{color:#fff}
+#menu .v1-unit-menu p{padding-inline:.65rem}
+/* Keep open disclosures dense without shrinking touch targets or link text. */
+#menu .v1-unit-menu,#menu .v1-unit-menu details{padding:.25rem .4rem;border-radius:.5rem}
+#menu .v1-menu-groups li{min-inline-size:0}
+#menu .v1-menu-groups a{overflow-wrap:anywhere}
+@media(max-width:680px){
+ #menu .v1-menu-groups ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem}
+ #menu .v1-menu-groups a{padding-inline:.42rem}
+}

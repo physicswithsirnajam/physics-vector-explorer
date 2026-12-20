@@ -71,3 +71,47 @@ rules to every affected template and applicable activity variant.
   flag regressions, but cannot certify diagram use, mathematical appearance,
   contrast or watermark placement. Record page count/exception, checksums,
   screenshot or PDF, independent reviewer and any physical-device limitation.
+
+## Navigation and information architecture acceptance
+
+- Preserve the brand and neutral account-only sign-in. After enrollment, show
+  the selected grade and subject and one shared primary navigation. Use a
+  compact responsive menu rather than a second full row of destinations; keep
+  only nearby context, the current page and useful return links in page chrome.
+- Place Laboratory, simulations, revision and assessment destinations at the
+  category level. Find the ten Laboratory units through one searchable entry
+  and the relevant expandable unit; never put ten shortcuts in the primary menu.
+  Unavailable units and unfinished features are not links. Keep lengthy
+  availability statements and MCQ counts on the relevant resource/workspace
+  pages and retain concise ungraded/provisional/access labels.
+- Generate unit resources from the applicable catalogue and exact staged
+  routes, deduplicated by destination. Reconcile legacy surface-only links
+  against the new paths; preserve access via an equivalent appropriate route
+  and document any held, restricted, broken or intentionally indirect link.
+  Verify the ten published Labs, 112 records and 3,206 provisional MCQs
+  separately; those counts alone do not establish discoverability of all
+  learning material. A future grade, subject or access tier should be a data
+  change, not a second independently maintained menu.
+- Require keyboard open/close, nested disclosure state, active-page
+  announcement, Escape/focus return, touch targets, desktop / 320 px / classroom
+  reflow and meaningful return journeys. Inspect actual rendered before/after
+  screens and test entry, discovery, resource visit, back and sign-out in one
+  journey. Test with no enrollment, wrong scope and an enrolled fixture; verify
+  real provider-enforced access separately. Local links to public Run #14 files
+  are public transitional resources, not proof of protected delivery.
+- Build a separate release candidate after independent review. Leave draft
+  when provider evidence, rights, physical accessibility, route reconciliation
+  or qualified-teacher review is incomplete; no scope is activated by a mock UI.
+
+## Worked-substitution disposition
+
+A formula followed only by a final value does not pass. For every applicable
+variant, show givens and SI conversions, the symbolic relation, intermediate
+signed values, numeric substitution with units and final interpreted result.
+Learn shows the canonical baseline. Valid Explore inputs update both the
+calculation and its explanation; invalid inputs cannot leave stale worked
+values. Inspect the same solution in the actual printable output. Reuse the
+accepted page geometry and watermark evidence for unchanged content, but
+inspect affected new print states; do not force a denser page by reducing
+legibility. Record AI technical readiness, qualified-teacher review, and
+provider/release decisions independently.
