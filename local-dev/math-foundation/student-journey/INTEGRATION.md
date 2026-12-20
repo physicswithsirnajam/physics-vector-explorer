@@ -4,7 +4,7 @@
 
 ## Files and boundary
 
-- `index.html` and `journey.css`: the R3 layout, same-session tabs and branchable unit-aware navigation. External local assets with a deny-by-default CSP; no network connections or form submissions.
+- `index.template` (served as HTML by the private browser harness or exported to an offline review file) and `journey.css`: the R3 layout, same-session tabs and branchable unit-aware navigation. External local assets with a deny-by-default CSP; no network connections or form submissions.
 - `journey-ui.js`: R3 synthetic seeds, prompts, physical input states, graphs, feedback, accessibility and optional print. It handles only this tab and does not write any browser storage.
 - `learning-rules.js`: deterministic rules with no DOM, storage, clock or networking. Stable prompt IDs deduplicate latest responses; recommendations require two distinct prompts. Dismissal changes only what is suggested. Low-repeat favors unseen, then least recent. Predict → settings 2 & 4 → explanation → new case controls evidence points and badges once per evidence type.
 - `check-rules.cjs`, browser testers and `export-preview.py`: repeatable review and optional standalone export. The original PSN brand PNG is read but not copied into Git or modified.
