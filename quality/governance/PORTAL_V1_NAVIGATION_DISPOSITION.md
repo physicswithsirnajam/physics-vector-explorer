@@ -71,3 +71,15 @@ these pages, preserving inherited protected-release compositions. The
 route and Escape focus. Remaining Labs, assessment/practice and other
 standalone pages retain existing navigation. They require subsequent
 contextual and unsaved-work review; no global opt-in was applied.
+
+## Finder and assessment integration increment
+
+SLO Study Finder, Descriptive Answer Finder and Exam Quick Access now opt
+into the same seven-primary-destination layout in the repository draft.
+They retain their native filtering and contextual return links. Exam Quick
+Access's own compact regression exercises every primary link, grades and
+planned entries, keyboard sequence, visible focus, nested closure and
+responsive behavior. Existing legacy-width regression still applies on
+unmigrated surfaces. No grade expansion, new account policy, or quiz
+editing/unsaved-work behavior changed. Six staged browser journeys verify
+the new surfaces and their canonical Laboratory/Back routes.

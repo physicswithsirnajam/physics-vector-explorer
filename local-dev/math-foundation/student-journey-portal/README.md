@@ -1,22 +1,25 @@
-# Local actual-portal Student Journey mount
+# Local actual-enrolled Student Journey preview
 
-The Waves vertical slice mounts within the real Grade XI Revision and
-Challenges panel using the existing enrollment render state. That flag is
-presentation only, not a server authorization. Serve this candidate only
-in the isolated review harness. The real repository portal does **not**
-load these excluded assets in production.
+Apply `local-mount.patch` to the actual Grade XI portal index only in a
+disposable review checkout. Production and this repository's enrolled
+portal do not load the excluded challenge package. The eligible local
+view is tied to the existing Grade XI enrollment presentation. That UI
+state is not a backend resource grant.
 
-Apply `local-mount.patch` to a disposable exact portal/index.html, and
-serve it as the review override with these JS and CSS assets. Use
-`PSN_REVIEW_ROOT` (contains `psn-v1-next` and the independently verified
-`run14-fixture`), `PSN_REVIEW_OVERLAY` (holds disposable portal file and
-assets at their relative paths), and the existing local Playwright
-Chromium. `verify.cjs` intercepts Firebase SDK responses with synthetic
-accounts and refuses writes; it does not prove hosted entitlement.
+Two original ungraded challenges reuse one five-step component. Evidence
+records an observed relationship, a calculation, an explanation and a
+different transfer case; it is not a grade or mastery claim. The local
+evidence meter suggests a specific revision task. Completion recognition
+is optional and nonofficial. No score, data submission or browser storage
+is added. Reset, sign-out, loss of enrollment presentation and pagehide
+clear both in-memory challenges. The optional classroom view uses an
+accessible keyboard exit and restores focus to its toggle.
 
-Evidence is in-memory only: prediction/observation, valid numerical
-solve, explanation and transfer. It unlocks nonofficial recognition and
-targeted revision, not grades, credential issuance or data collection.
-Clear on reset, sign-out, loss of the enrollment view and pagehide; test
-back/forward-cache event semantics. Exercise owner-approved student data,
-provider auth, or production launch only under separate authorizations.
+Run `verify.cjs` using existing local Playwright/Chromium. Set absolute
+`PSN_BASELINE_SITE` (verified Run #14 extraction), `PSN_CANDIDATE` (exact
+source checkout), and `PSN_REVIEW_OVERLAY` (disposable tree containing
+the locally patched portal index and these assets in their relative
+directories). Set `PSN_CHROMIUM` to the installed browser. This test
+intercepts Firebase SDK calls with disposable synthetic responses; it
+does not prove hosted enforcement. Browser 320/1280 and classroom
+1024×768 do not substitute for physical-device or screen-reader review.

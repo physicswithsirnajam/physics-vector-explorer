@@ -9,3 +9,42 @@
 #psn-journey-session fieldset label{display:block;padding:.25rem 0}
 #psn-session-frequency{display:block;width:min(22rem,100%);min-height:44px}
 #psn-journey-session .v1-step-feedback{min-height:1.5em}
+#psn-journey-session #psn-session-unit{display:block;min-height:44px;max-width:100%;margin-block:.35rem .65rem;background:#fff;color:#123659}
+#psn-journey-session #psn-session-unit:focus-visible{outline:3px solid #134a7b;outline-offset:2px}
+
+/* Session-only learning panel: readable without colour or motion. */
+#psn-journey-session{--sj-ink:#142e50;--sj-accent:#245785;--sj-surface:#f4f8fc;--sj-gold:#edc65f;color:var(--sj-ink);scroll-margin-top:4rem}
+#psn-journey-session .psn-session-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.2rem .65rem;margin-bottom:.85rem}
+#psn-journey-session .psn-session-toolbar label{grid-column:1/-1;font-size:.9rem;font-weight:700}
+#psn-journey-session #psn-session-unit{margin:0;width:100%;border:1px solid #8aa2bb;border-radius:.5rem;padding:.3rem}
+#psn-journey-session button{border-radius:.5rem;border:1px solid #8aa2bb;background:#fff;color:var(--sj-ink);padding:.38rem .62rem;font:inherit;font-weight:700}
+#psn-journey-session button:is([aria-current=step],[aria-pressed=true]){background:var(--sj-ink);color:#fff}
+#psn-journey-session button:disabled{opacity:.62;cursor:not-allowed}
+#psn-journey-session .v1-step-nav button{flex:1 0 auto}
+#psn-journey-session #psn-session-title{font-size:clamp(1.22rem,3vw,1.8rem);line-height:1.23;margin:.65rem 0}
+#psn-journey-session :is(.notice,.v1-step-meta){margin:.4rem 0}
+#psn-journey-session .v1-step-evidence{margin:.5rem 0}
+#psn-journey-session #psn-session-progress{width:100%;height:.55rem;accent-color:#237062;display:block;margin:.35rem 0 .6rem}
+#psn-journey-session :is(.v1-step-panel,.psn-session-recognition,.psn-session-revision-card){border:1px solid #a8bacb;border-radius:.7rem;padding:clamp(.65rem,2.6vw,1.1rem);background:var(--sj-surface);margin:.65rem 0}
+#psn-journey-session :is(.v1-step-panel,.psn-session-recognition,.psn-session-revision-card)>h4{font-size:1.08em;margin:0 0 .45rem}
+#psn-journey-session .psn-session-earned{border-inline-start:4px solid #267065;background:#eff8f4}
+#psn-journey-session .psn-session-revision-card{border-inline-start:4px solid #285c89}
+#psn-journey-session .psn-session-revision-card p{margin:0}
+#psn-journey-session .v1-step-feedback:not(:empty){border-inline-start:3px solid #285c89;background:#eaf4ff;padding:.55rem .75rem;margin:.55rem 0}
+#psn-journey-session .v1-step-feedback:empty{min-height:0;margin:0}
+#psn-journey-session .v1-step-panel fieldset{border:1px solid #8aa2bb;border-radius:.55rem;padding:.5rem .65rem}
+#psn-journey-session .v1-step-panel fieldset label{padding:.4rem 0}
+#psn-journey-session #psn-session-model{font-weight:750}
+#psn-journey-session :is(.v1-solve,.v1-transfer) button,#psn-journey-session .v1-step-actions button:last-child{background:var(--sj-ink);color:#fff}
+#psn-journey-session .milestone{border-inline-start:3px solid #377a68;padding-inline-start:.55rem}
+#psn-journey-session.psn-session-classroom{font-size:clamp(1.15rem,2.4vw,1.65rem);background:#fff;border:2px solid var(--sj-accent);border-radius:1rem;padding:clamp(.55rem,2vw,1.25rem)}
+#psn-journey-session.psn-session-classroom :is(.v1-step-panel,.v1-step-nav){font-size:1em}
+#psn-journey-session.psn-session-classroom #psn-session-title{font-size:clamp(1.35rem,3vw,2.2rem)}
+#psn-journey-session.psn-session-classroom :is(.v1-step-evidence,.psn-session-recognition,.psn-session-revision-card,.v1-stage>.actions:not(.v1-step-actions),#psn-session-note){display:none}
+@media(max-width:440px){
+ #psn-journey-session .psn-session-toolbar{grid-template-columns:1fr}
+ #psn-journey-session .v1-step-nav button{flex-basis:29%}
+}
+@media(prefers-reduced-motion:reduce){#psn-journey-session *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+#psn-journey-session.psn-session-classroom .v1-step-panel{scroll-margin-top:7rem}
+#psn-journey-session.psn-session-classroom .v1-step-panel :is(p,fieldset){margin-block:.45rem}

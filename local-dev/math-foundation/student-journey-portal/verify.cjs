@@ -1,9 +1,9 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const ROOT=path.resolve(process.env.PSN_REVIEW_ROOT), out=path.resolve(process.env.PSN_REVIEW_OVERLAY);
+const site=path.resolve(process.env.PSN_BASELINE_SITE), candidate=path.resolve(process.env.PSN_CANDIDATE), out=path.resolve(process.env.PSN_REVIEW_OVERLAY);
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');let file=u.pathname;if(file.endsWith('/'))file+='index.html';
- const tree=file==='/portal/index.html'||file.startsWith('/local-dev/math-foundation/student-journey-portal/')?out:['/shared/navigation.js','/shared/navigation.css','/portal/app.js','/portal/workspace-tabs.js','/portal/workspace-tabs.css'].includes(file)?path.join(ROOT,'psn-v1-next'):path.join(ROOT,'run14-fixture');
+ const tree=file==='/portal/index.html'||file.startsWith('/local-dev/math-foundation/student-journey-portal/')?out:['/shared/navigation.js','/shared/navigation.css','/portal/app.js','/portal/workspace-tabs.js','/portal/workspace-tabs.css'].includes(file)?candidate:site;
  try{const data=fs.readFileSync(path.join(tree,file));const type={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',png:'image/png',svg:'image/svg+xml'}[file.split('.').at(-1)];if(type)res.setHeader('Content-Type',type);res.end(data);}catch{res.writeHead(404);res.end();}
 });
 const stub=(name,mode)=>{
@@ -19,8 +19,8 @@ const stub=(name,mode)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
- try{for(const [mode,width] of [['signedOut',320],['unenrolled',320],['enrolled',320],['enrolled',1280]]){
-  const page=await browser.newPage({viewport:{width,height:840}});page.setDefaultTimeout(4500);
+ try{for(const [mode,width] of [['signedOut',320],['unenrolled',320],['enrolled',320],['enrolled',1280],['enrolled',1024]]){
+  const page=await browser.newPage({viewport:{width,height:width===1024?768:840}});page.setDefaultTimeout(4500);
   const errors=[],writes=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.route('**/*',route=>{
    const u=new URL(route.request().url());if(route.request().method()!=='GET')writes.push(u.href);
@@ -50,6 +50,14 @@ const stub=(name,mode)=>{
    const slider=mount.locator('#psn-session-frequency');
    await slider.press('ArrowRight');await slider.press('ArrowRight');await slider.press('ArrowRight');
    assert.match(await mount.locator('#v1-observation').innerText(),/6 and 3 m/);
+   if(width===1024){
+    const mode=mount.getByRole('button',{name:'Classroom view'});await click(mode);
+    const bounds=await mount.locator('#psn-session-model').boundingBox();
+    assert.ok(bounds.y>=0&&bounds.y+bounds.height<=768,'Waves formula and result visible at 1024x768: '+JSON.stringify(bounds));
+    await page.screenshot({path:path.join(out,'journey-waves-classroom-1024.png')});
+    await mode.press('Escape');assert.equal(await mode.getAttribute('aria-pressed'),'false');
+   }
+
    await click(step(2));await click(mount.getByRole('button',{name:'Check this calculation'}));
    assert.match(await mount.locator('#v1-feedback').innerText(),/Correct/);
    await click(step(3));await mount.locator('input[name=why][value=correct]').check();
@@ -69,16 +77,70 @@ const stub=(name,mode)=>{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    assert.deepEqual(await storage(),before);
    await page.screenshot({path:path.join(out,`journey-${width}.png`)});
-   await page.evaluate(()=>{
-    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
-   });
-   assert.equal(await mount.locator('button').count(),0);
-   await page.evaluate(()=>{
-    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
-   });
+   const picker=mount.getByLabel('Choose an ungraded challenge');
+   await picker.press('End');
+   assert.equal(await picker.inputValue(),'energy');
+   assert.match(await mount.locator('#psn-session-title').innerText(),/Kinetic energy/);
    assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
+   await click(step(1));await slider.press('ArrowRight');
+   assert.match(await mount.locator('#psn-session-model').innerText(),/\b4 J\./);
+   await slider.press('ArrowRight');await slider.press('ArrowRight');
+   assert.match(await mount.locator('#psn-session-model').innerText(),/\b16 J\./);
+   assert.match(await mount.locator('#v1-observation').innerText(),/4 and 16 J/);
+   await page.screenshot({path:path.join(out,`journey-energy-explore-${width}.png`)});
+   if(width===1024){
+    const mode=mount.getByRole('button',{name:'Classroom view'});
+    const baseSize=await mount.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    await click(mode);
+    assert.equal(await mode.getAttribute('aria-pressed'),'true');
+    assert.equal(await mount.locator('.psn-session-recognition').isVisible(),false);
+    assert.ok(await mount.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))>baseSize);
+    const bounds=await mount.locator('#psn-session-model').boundingBox();
+    assert.ok(bounds.y>=0&&bounds.y+bounds.height<=768,'formula and result visible at 1024x768: '+JSON.stringify(bounds));
+    await page.screenshot({path:path.join(out,'journey-energy-classroom-1024.png')});
+    await slider.press('Escape');assert.equal(await mode.getAttribute('aria-pressed'),'false');
+    assert.equal(await mode.evaluate(el=>el===document.activeElement),true);
+   }
+
+   await click(step(2));await mount.locator('#v1-solve-value').fill('6');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/Try again/);
+   await mount.locator('#v1-solve-value').fill('9');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/Correct/);
+   await click(step(3));await mount.locator('input[name=why][value=correct]').check();
+   await click(mount.getByRole('button',{name:'Check my explanation'}));await click(step(4));
+   await mount.locator('#v1-transfer-value').fill('18');
+   await mount.locator('input[name=v1-condition][value=wrong]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/number is not enough/);
    assert.equal(await mount.locator('#v1-note').isEnabled(),false);
-   await click(mount.getByRole('button',{name:'Clear this tab’s challenge'}));assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   await mount.locator('input[name=v1-condition][value=right]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.equal(await mount.locator('#v1-celebration').isVisible(),false);
+   assert.equal(await mount.getByRole('progressbar').getAttribute('value'),'3');
+   assert.equal(await mount.locator('.psn-session-earned').count(),1);
+   await click(mount.locator('#v1-note'));
+   assert.match(await mount.locator('#psn-session-note').innerText(),/new mass at fixed speed/);
+   assert.match(await mount.locator('#psn-session-revision').innerText(),/doubling mass at fixed speed/);
+   await page.screenshot({path:path.join(out,`journey-energy-note-${width}.png`)});
+   await picker.press('Home');
+   assert.equal(await picker.inputValue(),'waves');
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
+   await picker.press('End');
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
+   await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   await picker.press('End');assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
+   await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
+   await picker.press('Home');await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
+   await click(mount.getByRole('button',{name:'Clear both challenges'}));
+   for(const key of ['Home','End']){
+    await picker.press(key);
+    assert.match(await mount.locator('#v1-step-status').textContent(),/Predict: not yet/);
+   }
+   assert.deepEqual(await storage(),before);
    await page.locator('#signout').click();await page.locator('#login-form').waitFor({state:'visible'});
    assert.equal(await mount.locator('button').count(),0);
   }

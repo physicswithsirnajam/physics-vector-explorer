@@ -157,7 +157,8 @@ def mount_later_review(exact, root):
 def mount_context_navigation(exact, source):
     # The signed Run 14 predecessor is checked before the local candidate is
     # applied. Preserve each composed page's existing discoveries and content.
-    for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html'):
+    for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html',
+                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html'):
         url='/portal/'+file
         original=exact[url]
         old=b'navigation.js?v=68" defer'
@@ -183,6 +184,13 @@ def main():
     if a.mounted_review: mount_later_review(exact,a.mounted_review)
     u6=HERE.parent/'workbench-next/unit6-pr03'
     worksheet=HERE.parent/'workbench-next/a4-print'
+    u7=HERE.parent/'workbench-next/unit7-native-layout'
+    u7_native={
+        '/portal/unit-07-lab-stress-energy.html':'d6856058df1172f083bbd0eb622bf2a22caaee7a38dd26d050714c517460c150',
+        '/portal/unit-07-lab-two-wires.html':'230ac99b81c8795890bd33fd55f45187d84186f491fdae3d70619c0603292679',
+    }
+    if a.mounted_review and any(sha256(exact[route]).hexdigest()!=pin for route,pin in u7_native.items()):
+        raise ValueError('Native Unit 7 presentation requires the pinned Run 14 activities.')
     late_a4={'/portal/unit-08-lab-gas-energy.html','/portal/unit-08-lab-thermal-cycles.html'}
     worksheet_tags=(b'<link rel="stylesheet" href="/_psn-v1-a4.css">'
                     b'<script src="/_psn-v1-a4.js" defer></script>')
@@ -214,6 +222,10 @@ def main():
                 data=(worked/'worked.js').read_bytes()
             elif target=='/_psn-v1-unit8-worked.css' and a.mounted_review:
                 data=(worked/'worked.css').read_bytes()
+            elif target=='/_psn-v1-unit7-native.css' and a.mounted_review:
+                data=(u7/'layout.css').read_bytes()
+            elif target=='/_psn-v1-unit7-native.js' and a.mounted_review:
+                data=(u7/'layout.js').read_bytes()
             elif target=='/_psn-v1-unit6.js':
                 data=b'document.documentElement.dataset.psnPrivateEnrolledGrade="11";\n'+(u6/'placement.js').read_bytes()
             elif target=='/_psn-v1-unit6.css':
@@ -232,6 +244,8 @@ def main():
                 if data is not None and a.mounted_review:
                     if target=='/numerical-laboratory/interface/':
                         data=data.replace(b'</head>',worksheet_tags+b'</head>',1)
+                    elif target in u7_native:
+                        data=data.replace(b'</head>',b'<link rel="stylesheet" href="/_psn-v1-unit7-native.css"><script src="/_psn-v1-unit7-native.js" defer></script></head>',1)
                     elif target in late_a4:
                         anchor=b'</head>' if b'</head>' in data else b'<main>'
                         data=data.replace(anchor,late_tags+b'<link rel="stylesheet" href="/_psn-v1-unit8-worked.css"><script src="/_psn-v1-unit8-worked.js" defer></script>'+anchor,1)

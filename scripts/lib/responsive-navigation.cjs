@@ -24,6 +24,43 @@ async function assertVisibleFocus(page) {
   assert.ok(focus.inNav && focus.inside && focus.visible, JSON.stringify(focus));
 }
 
+async function assertCompactStudyMenu(page,base,width){
+  const header=page.locator('#psn-global-nav');
+  const trigger=header.locator('.psn-nav-menu-button');
+  const drawer=page.locator('#psn-resource-drawer');
+  const primary=drawer.getByRole('navigation',{name:'Primary learning destinations'});
+  const expected=[
+    ['Dashboard','portal/'],['Learning Hub','portal/#learning-hub'],
+    ['My Progress','portal/#my-progress'],['Simulations','portal/simulations.html'],
+    ['Numerical Laboratory','numerical-laboratory/interface/'],
+    ['Build a Test','build-your-physics-test.html'],
+    ['Revision and Challenges','portal/#revision-and-challenges'],
+  ];
+  assert.equal(await header.locator('[data-psn-global-destination]').count(),0,'no second primary menu');
+  await trigger.press('Enter');
+  await assertVisibleFocus(page);
+  const links=primary.getByRole('link');
+  assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(e=>[e.textContent,e.href,e.target])),
+    expected.map(([label,route])=>[label,base+route,'']));
+  const browse=drawer.locator('.psn-workspace-unit-browser > summary');
+  assert.equal(await browse.evaluate(el=>el.parentElement.open),false);
+  for(let i=0;i<expected.length;i++){
+    await page.keyboard.press('Tab');
+    assert.equal(await links.nth(i).evaluate(el=>el===document.activeElement),true);
+    await assertVisibleFocus(page);
+  }
+  await page.keyboard.press('Tab');
+  assert.equal(await browse.evaluate(el=>el===document.activeElement),true);
+  await assertVisibleFocus(page);
+  await page.keyboard.press('Enter');
+  await drawer.locator('[data-psn-unit="10"]').waitFor({state:'visible'});
+  assert.equal(await drawer.locator('.psn-drawer-unit').count(),10);
+  assert.equal(await drawer.locator('.psn-drawer-future a').count(),0);
+  const exam=drawer.locator('[data-psn-global-destination="revision"]');
+  assert.equal(await exam.getAttribute('aria-current'),'page');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,width+'px page overflow');
+}
+
 async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()=>{}) {
   const header = page.locator('#psn-global-nav');
   const trigger = header.locator('.psn-nav-menu-button');
@@ -40,6 +77,19 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
       await page.goto(base + surface);
       await trigger.waitFor({state:'visible'});
       assert.equal(await header.locator('.psn-nav-menu-text').isVisible(),true);
+      // Only the explicitly migrated route uses the compact hierarchy. Do
+      // not fall back to legacy checks if its new component is missing.
+      if(surface==='portal/exam-quick-access.html'){
+        await assertCompactStudyMenu(page,base,width);
+        await snapshot(page,surface,width,'drawer');
+        await page.keyboard.press('Escape');
+        await page.keyboard.press('Escape');
+        await drawer.waitFor({state:'hidden'});
+        await assertVisibleFocus(page);
+        assert.equal(await trigger.evaluate(node=>document.activeElement===node),true);
+        console.log('Responsive compact study navigation passed '+width+'px '+surface);
+        continue;
+      }
       assert.deepEqual(await readLinks(drawerLinks),expected);
       assert.deepEqual(await readLinks(inline),expected);
       const current=surface==='portal/exam-quick-access.html'?'revision':surface==='student-guide.html'?'guide':null;

@@ -143,7 +143,7 @@ async function main(){
  const base=await listen(),results=[],screenshots=[];
  let browser;
  try{
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,headless:true});
   for(const width of [1280,390,320]){
    const page=await browser.newPage({viewport:{width,height:840},deviceScaleFactor:1});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));

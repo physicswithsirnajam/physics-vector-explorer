@@ -4,9 +4,13 @@
  if(!mount)return;
  const $=sel=>mount.querySelector(sel);
  const exercise={
-  waves:{prediction:'At fixed wave speed, predict what happens when frequency doubles.',pred:'Wavelength halves',solve:'A wave travels at 12 m/s at a frequency of 5 Hz. Enter its wavelength in metres.',answer:2.4,wrong:'Divide the speed by the frequency. The result is in metres.',reason:'At fixed speed, frequency times wavelength must stay constant.',transfer:'A fixed 3 Hz source sends a wave across a stationary boundary. The speed falls from 12 m/s to 6 m/s. Enter the wavelength in the second medium, in metres.',newAnswer:2,condition:'The source remains at 3 Hz. The boundary changes speed and wavelength, not frequency.',wrongCondition:'The frequency halves at the boundary because wave speed halves.',newWrong:'Use the speed in the second medium and the frequency fixed by the source.'},
+  energy:{label:'Unit 5 · Work and Energy',heading:'Kinetic energy: What changes when speed or mass changes?',prediction:'A 2 kg cart doubles its speed from 2 to 4 m/s. Predict how its kinetic energy changes.',pred:'It quadruples',solve:'The same 2 kg cart moves at 3 m/s. Enter its kinetic energy in joules.',answer:9,wrong:'Use Eₖ = ½mv²: multiply half the mass by the square of 3 m/s.',reason:'The mass is unchanged, so doubling speed multiplies energy by 2² = 4.',transfer:'At the same 3 m/s, replace the 2 kg cart with a 4 kg cart. Enter its kinetic energy in joules.',newAnswer:18,condition:'Speed is fixed. At fixed speed, kinetic energy is proportional to mass.',wrongCondition:'Doubling mass has the same squared effect as doubling speed.',newWrong:'Keep 3 m/s fixed: ½ × 4 kg × (3 m/s)².',inputLabel:'Cart speed (m/s)',legend:'Cart speed at fixed mass 2 kg',instruction:'Move the slider to 2 m/s and 4 m/s. Compare kinetic energy with the mass unchanged.',calculate:v=>'Kinetic energy = ½ × 2 kg × ('+v+' m/s)² = '+(v*v)+' J.',simulation:'../portal/simulations.html?unit=5',simulationLabel:'Explore more Work and Energy simulations',next:['Compare 2 m/s and 4 m/s at the same 2 kg mass.','Use Eₖ = ½mv² to solve for 3 m/s.','Explain why the speed ratio is squared and then change the mass instead.','Contrast doubling mass at fixed speed with doubling speed at fixed mass.'],recognition:'You used the squared speed relationship and transferred it to a new mass at fixed speed.'},
+
+  waves:{label:'Unit 9 · Waves',heading:'Waves: What changes at a boundary?',inputLabel:'Frequency (Hz)',legend:'Wave frequency at fixed 12 m/s',instruction:'Move the slider to 2 Hz and 4 Hz. Compare wavelength while wave speed stays fixed.',calculate:f=>'Wavelength = 12 m/s ÷ '+f+' Hz = '+(12/f).toLocaleString('en',{maximumFractionDigits:3})+' m.',simulation:'../portal/simulations.html?unit=9',simulationLabel:'Explore more Waves simulations',next:['Compare 2 Hz and 4 Hz at the same 12 m/s wave speed.','Use wavelength = speed ÷ frequency to solve the 5 Hz case.','Justify which quantity is held fixed, then try the new medium.','Explain why frequency stays fixed at a stationary boundary, then vary the frequency in the Waves simulations.'],recognition:'You calculated a wavelength, explained the inverse relationship and applied it in a second medium.',prediction:'At fixed wave speed, predict what happens when frequency doubles.',pred:'Wavelength halves',solve:'A wave travels at 12 m/s at a frequency of 5 Hz. Enter its wavelength in metres.',answer:2.4,wrong:'Divide the speed by the frequency. The result is in metres.',reason:'At fixed speed, frequency times wavelength must stay constant.',transfer:'A fixed 3 Hz source sends a wave across a stationary boundary. The speed falls from 12 m/s to 6 m/s. Enter the wavelength in the second medium, in metres.',newAnswer:2,condition:'The source remains at 3 Hz. The boundary changes speed and wavelength, not frequency.',wrongCondition:'The frequency halves at the boundary because wave speed halves.',newWrong:'Use the speed in the second medium and the frequency fixed by the source.'},
  };
- const states={waves:{seen:new Set()}};
+ const fresh=()=>({seen:new Set()});
+ const states={waves:fresh(),energy:fresh()};
+ let selected='waves';
  const reasonable=(input,expected)=>input.value.trim()!==''&&Number.isFinite(input.valueAsNumber)&&Math.abs(input.valueAsNumber-expected)<1e-8;
  const field=(id,label)=>'<label for="'+id+'">'+label+'</label><p><input id="'+id+'" type="number" step="any" inputmode="decimal" required></p>';
  const completed=s=>Number(Boolean(s.solve))+Number(Boolean(s.explain))+Number(Boolean(s.transfer));
@@ -28,16 +32,16 @@
   const hint=t=>'<details class="v1-step-hint"><summary>Show a hint</summary><p>'+t+'</p></details>';
   return {title:'Predict, Explore, Solve, Explain',body:'<section class="v1-stage">'+
   '<p class="label">'+title+' · Optional ungraded challenge</p><p class="notice">Ungraded practice for this tab. No answers or recognition are saved.</p><details class="v1-step-evidence"><summary>How evidence works</summary><p>Three application checks: calculation, explanation and transfer. Predictions and model comparisons guide your reasoning; they are not scores. Evidence clears when you leave the workspace or reload.</p></details>'+
-  '<p class="v1-step-meta"><strong id="v1-check-count">'+completed(s)+' of 3</strong> checks demonstrated <span id="v1-step-index"> · Step '+(step+1)+' of 5</span></p>'+nav+
+  '<p class="v1-step-meta"><strong id="v1-check-count">'+completed(s)+' of 3</strong> checks demonstrated <span id="v1-step-index"> · Step '+(step+1)+' of 5</span></p>'+'<progress id="psn-session-progress" max="3" value="'+completed(s)+'" aria-label="Evidence checks demonstrated"></progress>'+nav+
   '<details class="v1-step-evidence"><summary>Review evidence so far</summary><ul id="v1-step-status">'+renderSteps(s)+'</ul></details>'+
   panel('section',0)+'<h4 tabindex="-1">1 · Predict</h4><p>'+q.prediction+'</p><div class="v1-choice-row" role="group" aria-label="Choose a prediction"><button type="button" data-v1-predict="right" aria-pressed="'+(s.prediction==='right')+'">Record my prediction: '+q.pred+'</button><button type="button" class="secondary" data-v1-predict="retry" aria-pressed="'+(s.prediction==='retry')+'">Record my prediction: It doubles</button></div>'+hint(unit==='waves'?'Which quantity stays fixed when frequency doubles?':'Keep the cart mass fixed and compare the role of speed.')+'</section>'+
-  panel('section',1)+'<h4 tabindex="-1">2 · Explore</h4><p>Move the slider to 2 Hz and 4 Hz. Compare wavelength while wave speed stays fixed.</p><p id="v1-observation">'+observation(s,unit)+'</p>'+'<fieldset><legend>Wave frequency (at fixed 12 m/s)</legend><label for="psn-session-frequency">Frequency, in hertz: <output id="psn-session-frequency-value">1</output></label><input id="psn-session-frequency" type="range" min="1" max="6" step="1" value="1"><p id="psn-session-model" role="status">Wavelength = 12 m at 1 Hz.</p></fieldset>'+hint('On a keyboard, focus the slider and use the arrow keys to reach both settings.')+'</section>'+
+  panel('section',1)+'<h4 tabindex="-1">2 · Explore</h4><p>'+q.instruction+'</p><p id="v1-observation">'+observation(s,unit)+'</p><fieldset><legend>'+q.legend+'</legend><label for="psn-session-frequency">'+q.inputLabel+': <output id="psn-session-frequency-value">1</output></label><input id="psn-session-frequency" type="range" min="1" max="6" step="1" value="1"><p id="psn-session-model" role="status"></p></fieldset>'+hint('On a keyboard, focus the slider and use the arrow keys to reach both settings.')+'</section>'+
   panel('form',2,'v1-solve')+'<h4 tabindex="-1">3 · Solve</h4>'+field('v1-solve-value',q.solve)+hint(unit==='waves'?'Wavelength equals speed divided by frequency.':'Use half the mass times the square of the speed.')+'<button>Check this calculation</button></form>'+
   panel('form',3,'v1-explain')+'<h4 tabindex="-1">4 · Explain</h4><fieldset><legend>Why does your result make sense?</legend><label class="option"><input type="radio" name="why" value="correct"> '+q.reason+'</label><label class="option"><input type="radio" name="why" value="wrong"> The result always changes by the same additive amount.</label></fieldset>'+hint('Name the quantity that stays fixed, then connect the two quantities that change.')+'<button>Check my explanation</button></form>'+
   panel('form',4,'v1-transfer')+'<h4 tabindex="-1">5 · Apply</h4>'+field('v1-transfer-value',q.transfer)+'<fieldset><legend>Which physical condition justifies your calculation?</legend><label class="option"><input type="radio" name="v1-condition" value="right"> '+q.condition+'</label><label class="option"><input type="radio" name="v1-condition" value="wrong"> '+q.wrongCondition+'</label></fieldset>'+hint(q.newWrong)+'<button>Check the new case</button></form>'+
   '<p id="v1-feedback" class="status-line v1-step-feedback" role="status" aria-live="polite"></p><p class="actions v1-step-actions"><button type="button" class="secondary" id="v1-back">Previous step</button><button type="button" id="v1-next">Next step</button></p>'+
-  '<div class="card"><h4>Recognition</h4><p id="v1-badge">'+(s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.')+'</p><label class="option"><input id="v1-celebrate-opt" type="checkbox" '+(s.celebrate?'checked':'')+'> Show an optional milestone highlight</label><p class="milestone" id="v1-celebration" hidden>New case completed. Take a moment to notice what you understood.</p><button class="secondary" type="button" id="v1-note" '+(s.transfer?'':'disabled')+'>Show my session completion note</button></div>'+
-  '<p class="actions">'+'<a href="../portal/simulations.html?unit=9">Explore more Waves simulations</a> · <a href="#learning-hub">Browse revision topics</a><button type="button" id="psn-session-reset" class="secondary">Clear this tab’s challenge</button>'+'</p></section>'};
+  '<div class="card psn-session-recognition"><h4>Recognition</h4><p id="v1-badge">'+(s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.')+'</p><label class="option"><input id="v1-celebrate-opt" type="checkbox" '+(s.celebrate?'checked':'')+'> Show an optional milestone highlight</label><p class="milestone" id="v1-celebration" hidden>New case completed. Take a moment to notice what you understood.</p><button class="secondary" type="button" id="v1-note" '+(s.transfer?'':'disabled')+'>Show my session completion note</button></div>'+
+  '<p class="actions">'+'<a href="'+q.simulation+'">'+q.simulationLabel+'</a> · <a href="#learning-hub">Browse revision topics</a><button type="button" id="psn-session-reset" class="secondary">Clear both challenges</button>'+'</p></section>'};
  }
  function bind(page,unit){
   const q=exercise[unit],s=states[unit];if(!q)return;
@@ -47,7 +51,7 @@
    const frequency=Number(slider.value);s.frequency=frequency;
    if(record&&s.predicted&&[2,4].includes(frequency))s.seen.add(frequency);
    $('#psn-session-frequency-value').value=String(frequency);
-   $('#psn-session-model').textContent='Wavelength = 12 m/s ÷ '+frequency+' Hz = '+(12/frequency).toLocaleString('en',{maximumFractionDigits:3})+' m.';
+   $('#psn-session-model').textContent=q.calculate(frequency);
    $('#v1-observation').textContent=observation(s,unit);
    if(record)refresh();
   };
@@ -77,9 +81,11 @@
   $('#v1-next').onclick=()=>activate(s.active+1,true);
   activate(s.active??0);
   const refresh=()=>{
-   $('#v1-check-count').textContent=completed(s)+' of 3';$('#v1-step-status').innerHTML=renderSteps(s);
+   $('#v1-check-count').textContent=completed(s)+' of 3';
+   $('#psn-session-progress').value=completed(s);
+   $('.psn-session-recognition').classList.toggle('psn-session-earned',s.transfer===true);$('#v1-step-status').innerHTML=renderSteps(s);
    const evidence=Object.values(progress(unit).milestones);
-   $('#psn-session-revision').textContent=s.transfer?'Next revision: explain why frequency stays fixed at a stationary boundary, then vary the frequency in the Waves simulations.':s.solve?'Next revision: justify which quantity is held fixed, then try the new medium.':s.seen.has(2)&&s.seen.has(4)?'Next revision: use wavelength = speed ÷ frequency to solve the 5 Hz case.':'Next revision: compare 2 Hz and 4 Hz at the same 12 m/s wave speed.';
+   $('#psn-session-revision').textContent='Next revision: '+q.next[s.transfer?3:s.solve?2:s.seen.has(2)&&s.seen.has(4)?1:0];
    mount.querySelectorAll('[data-step-check]').forEach((mark,i)=>{mark.textContent=evidence[i]?' ✓':'';});
    $('#v1-note').disabled=!s.transfer;$('#v1-badge').textContent=s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.';
   };
@@ -108,11 +114,11 @@
    $('#v1-note').setAttribute('aria-expanded',String(!note.hidden));
    if(!note.hidden)note.focus();
   };
-  $('#psn-session-reset').onclick=()=>{clear();sync();$('#psn-session-title')?.focus();};
+  $('#psn-session-reset').onclick=()=>{const unit=selected;clear();selected=unit;sync();$('#psn-session-title')?.focus();};
   refresh();
  }
  let mounted=false;
- function clear(){states.waves={seen:new Set()};mount.replaceChildren();mount.hidden=true;mounted=false;}
+ function clear(){mount.classList.remove('psn-session-classroom');states.waves=fresh();states.energy=fresh();selected='waves';mount.replaceChildren();mount.hidden=true;mounted=false;}
  function sync(){
   const dashboard=document.querySelector('#dashboard-screen');
   const learner=document.querySelector('#enrolled-learner-content');
@@ -120,14 +126,35 @@
   if(!allowed){if(mounted)clear();return;}
   if(mounted)return;
   mount.hidden=false;mounted=true;
-  const rendered=view('waves',{title:'Unit 9 · Waves'});
-  mount.innerHTML='<h3 id="psn-session-title" tabindex="-1">Waves: What changes at a boundary?</h3>'+rendered.body+
-    '<p id="psn-session-revision" aria-live="polite"></p><p id="psn-session-note" role="note" tabindex="-1" hidden>'+
-    'Session recognition: You calculated a wavelength, explained the inverse relationship and applied it in a second medium. This is not a grade, certificate or saved achievement.</p>';
+  mount.innerHTML='<div class="psn-session-toolbar"><label for="psn-session-unit">Choose an ungraded challenge</label><select id="psn-session-unit"><option value="waves">Unit 9 · Waves</option><option value="energy">Unit 5 · Work and Energy</option></select><button id="psn-session-projector" type="button" aria-pressed="false">Classroom view</button></div><div id="psn-session-body"></div>';
+  const mode=$('#psn-session-projector');
+  const projector=enabled=>{
+   mount.classList.toggle('psn-session-classroom',enabled);
+   mode.setAttribute('aria-pressed',String(enabled));
+   if(enabled)($(".v1-step-panel:not([hidden])")||mount).scrollIntoView({block:'start',behavior:'instant'});
+  };
+  mode.addEventListener('click',()=>projector(mode.getAttribute('aria-pressed')!=='true'));
+  mount.onkeydown=event=>{
+   if(event.key==='Escape'&&mode.getAttribute('aria-pressed')==='true'){
+    event.preventDefault();projector(false);mode.focus();
+   }
+  };
+  const picker=$('#psn-session-unit');
+  picker.value=selected;
+  picker.addEventListener('change',()=>{if(!Object.hasOwn(exercise,picker.value))return;selected=picker.value;render();});
+  render();
+ }
+ function render(){
+  const unit=selected,q=exercise[unit];
+  const rendered=view(unit,{title:q.label});
+  $('#psn-session-body').innerHTML='<h3 id="psn-session-title" tabindex="-1">'+q.heading+'</h3>'+rendered.body+
+    '<aside class="psn-session-revision-card" aria-labelledby="psn-session-revision-heading"><h4 id="psn-session-revision-heading">What to revise next</h4><p id="psn-session-revision" aria-live="polite"></p></aside><p id="psn-session-note" role="note" tabindex="-1" hidden>'+
+    'Session recognition: '+q.recognition+' This is not a grade, certificate or saved achievement.</p>';
   $('#v1-note').setAttribute('aria-controls','psn-session-note');
   $('#v1-note').setAttribute('aria-expanded','false');
-  bind('v1challenge','waves');
+  bind('v1challenge',unit);
  }
+
  document.addEventListener('psn-portal-shell-closed',clear);
  // A back/forward cache entry can keep a document alive after navigation.
  // Clear the in-memory learner state before the document is cached.

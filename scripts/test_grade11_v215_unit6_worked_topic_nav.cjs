@@ -134,7 +134,7 @@ async function journey(browser,base,width,fromSidebar){
  checkSource();fs.mkdirSync(out,{recursive:true});
  const base=await serve();let browser;
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,headless:true,args:['--no-sandbox']});
   const results=[];
   results.push(await journey(browser,base,1280,true));
   results.push(await journey(browser,base,390,true));

@@ -178,3 +178,15 @@ closeout reconciliation illustrates why: the ZIP's top-level 240 paths
 verified, but its nested closeout inventory referenced four missing PDFs.
 The original PDFs are retained byte-for-byte in a companion archive; do not
 rerender and overwrite their established evidence.
+
+### Local cohort consolidation
+
+Private native Unit 7 overlays integrate two additional technical-ready
+activities (rod and two-wire). Their branded A4 and projector layout
+are distinct from signed live content. The technical queue now carries
+ten ready for subsequent human review. The excluded real-portal
+Student Journey mount incorporates both tested Waves and kinetic-energy
+challenges and the shared evidence/recognition and classroom UI. It is not
+loaded by the repository's public portal. The separate five-surface
+formula-sheet rehearsal extended the credential-free local emulator only;
+it does not prove hosted authorization or alter protected release policy.
