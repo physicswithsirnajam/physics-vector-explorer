@@ -36,7 +36,7 @@ section{background:white;border:1px solid var(--border);border-radius:14px;paddi
 <p class="note">Numbers are recorded source positions, not guaranteed chapter totals. Unknown positions are not zero. Original alternatives are not exact textbook publication. Unit 3 counts five assignment prompts across four assignment numbers.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-labelledby="coverageHeading"><table><thead><tr><th>Unit</th><th>Examples</th><th>Assignments</th><th>Exercise numericals</th><th>Source scope</th><th>Exact numbered live</th><th>Independent originals deployed</th><th>Total deployed</th><th>Next evidence</th></tr></thead><tbody id="labRows"></tbody></table></div>
 <p class="note">No complete textbook-unit certification is inferred from a published practice activity. No student records, credentials or held questions displayed.</p>
-<div class="actions"><a href="../governance/PHASE_PROGRESS_REGISTER.json">Phase register</a><a href="../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json">Source-position register</a><a href="https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50558870751">102-activity deployment evidence</a></div>
+<div class="actions"><a href="../governance/PHASE_PROGRESS_REGISTER.json">Phase register</a><a href="../../docs/numerical-laboratory/pages-deployment/SOURCE_POSITION_REGISTER.json">Source-position register</a><a id="labDeploymentEvidence" href="https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50567841549">108-activity deployment evidence</a></div>
 </section><div id="generalProgress"><div id="load" class="notice" role="status" aria-live="polite">Reading repository inventories…</div>
 <div class="metrics" aria-label="Current Grade XI inventory">
  <div class="metric"><b id="totalMcqs">—</b><span>Grade XI published browser-practice MCQs</span></div>
@@ -125,6 +125,9 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
  const lab=phase.numericalLaboratory,w=lab.productionWorkflow,d=lab.latestDeployedRelease;
  if(!w||!d||source.units.length!==10||w.stages.length!==8)throw Error('Incomplete production registers');
  const counts=Object.values(d.activitiesByUnit);
+ if(!Number.isSafeInteger(d.deploymentRun)||d.deploymentRun<=0)throw Error('No verified deployment run');
+ $('labDeploymentEvidence').href='https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/'+d.deploymentRun;
+ $('labDeploymentEvidence').textContent=d.approvedActivities+'-activity deployment evidence';
  if(counts.reduce((a,b)=>a+b,0)!==d.approvedActivities)throw Error('Deployment totals disagree');
  const direct=source.units.filter(u=>u.inventoryScope.startsWith('direct_print')).length;
  $('labMetrics').replaceChildren(labMetric(d.approvedActivities,'Activities deployed'),labMetric(counts.filter(n=>n>0).length+'/10','Units with deployed activities'),labMetric(source.units.reduce((n,u)=>n+u.numberedPositions.length,0),'Recorded textbook positions'),labMetric(direct+'/10','Direct printed-position reconciliations'));
