@@ -47,10 +47,10 @@ for(const [page,id] of links){
 }
 for(const page of ['portal/unit-07-learning-intro-v145.html','portal/unit-07-topic73-elastic-energy-v163.html','portal/unit-08-topic83-gas-laws-v227.html','portal/unit-08-topic85-heat-engine-v229.html','portal/unit-08-topic86-reversible-processes-v230.html','portal/unit-08-topic87-second-law-v231.html','portal/unit-08-learning-desk-v320.html','portal/textbook-exercise-status-v216.html'])assert.ok(fs.existsSync(path.join(root,page)));
 const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
-assert.ok(dashboard.includes('Explore Units 1–10 (Units 7–10 provisional, ungraded)'),'Units7–10 are discoverable as ungraded practice');
+assert.ok(dashboard.includes('Explore available Grade XI resources'),'Units7–10 are discoverable as ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
 assert.ok(dashboard.includes('./release-check-v338.html'));
-assert.ok(hub.includes('Unit 7 has '+ require('./lib/unit7-live-inventory.cjs').count +' provisional ungraded MCQs')&&hub.includes('Unit 8 has '+u8Live.count+' independently authored provisional ungraded MCQs')&&hub.includes('Unit 9 Waves has '+require('./lib/grade11-live-inventory.cjs').counts.get(9)+' original ungraded MCQs'),'Unit7/8 existing banks and Unit9 new bank independently described');
+assert.match(hub,/countLabel\(practiceCount\(u\)\)/);
 assert.ok(hub.includes('Number(u.partialTestBuilderMcqCount)>0'),'Public provisional resource access gate preserved');
 assert.equal(json('question-bank/manifest.json').grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);
 const grade=json('portal/learning-catalog.json').grades.find(g=>g.grade===11);

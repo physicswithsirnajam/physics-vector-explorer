@@ -92,17 +92,16 @@ async function verifyBrowser(){
   const base='http://127.0.0.1:'+server.address().port+'/';
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
   const current=load('question-bank/manifest.json').grades.find(g=>g.grade===11);
-  const expectedTotal=current.totalPublicBrowserPracticeMcqCount;
-  const expectedUnit7=current.provisionalBrowserPracticeAdditions.find(x=>x.unit===7).liveMcqCount;
-  assert.equal(await page.locator('#question-total').innerText(),String(expectedTotal),
-   'Student guide total must reflect the live Grade XI source manifest');
-  assert.equal(await page.locator('.unit').count(),8);
-  assert.equal(await page.locator('.unit .links a[href^="build-your-physics-test.html?unit="]').count(),8);
+  const expectedTotal=current.currentLiveBrowserPracticeMcqCount;
+  const {describeGradePractice}=require('../portal/practice-availability.js');
+  const expected=describeGradePractice(load('portal/learning-catalog.json'));
+  assert.equal(await page.locator('#question-total').innerText(),new Intl.NumberFormat('en').format(expectedTotal));
+  assert.equal(await page.locator('.unit').count(),expected.unitCount);
+  assert.equal(await page.locator('.unit .links a[href^="build-your-physics-test.html?unit="]').count(),expected.unitCount);
   assert.equal(await page.locator('#psn-global-nav').count(),1);
   assert.equal(await page.locator('.hero .brand img').evaluate(img=>img.complete&&img.naturalWidth>0),true,'unchanged official logo must load');
-  assert.equal(await page.locator('.unit .count').allTextContents().then(x=>x.join('|')),
-   '275 MCQs|206 MCQs|220 MCQs|640 MCQs|349 MCQs|560 provisional MCQs|3 unscored lessons · '+expectedUnit7+' provisional MCQs|10 topic lessons · '+u8Live.count+' provisional MCQs · '+u8Live.groups+' scenarios',
-   'Keep all eight learning desks and their correct live/study-only counts');
+  assert.deepEqual(await page.locator('.unit .count').allTextContents(),
+    expected.units.map(u=>new Intl.NumberFormat('en').format(u.count)+' provisional MCQs'));
   await page.screenshot({path:path.join(qa,'01-student-guide-desktop.png'),fullPage:true});
   const expectedLinks=[
    'portal/unit-01.html','portal/unit-02.html','portal/unit-03.html',
@@ -125,7 +124,7 @@ async function verifyBrowser(){
    scroll:document.documentElement.scrollWidth
   }));
   assert.ok(dimensions.scroll<=dimensions.viewport+2,'student guide 390px horizontal scroll '+JSON.stringify(dimensions));
-  assert.equal(await page.locator('.unit').count(),8);
+  assert.equal(await page.locator('.unit').count(),expected.unitCount);
   await page.screenshot({path:path.join(qa,'03-student-guide-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[],'new guide must not throw browser JS exceptions');
   assert.deepEqual(missing,[],'all local guide and Test Builder assets must load');

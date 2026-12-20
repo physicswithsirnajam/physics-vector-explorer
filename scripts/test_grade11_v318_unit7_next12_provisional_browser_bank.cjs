@@ -111,8 +111,7 @@ function checks(){
  assert.match(catalog.accessNote,new RegExp(u8Live.pretty));
  assert.match(builder,new RegExp(u8Live.pretty));
  assert.match(builder,new RegExp('all '+ require('./lib/unit7-live-inventory.cjs').count +' provisional source-matched MCQs'));
- assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
- assert.match(guide,new RegExp('String\\(total\\+'+(require('./lib/unit7-live-inventory.cjs').count+u8Live.count)+'\\)')); // U7 54 + U8 60 ungraded in public guide
+ assert.match(guide,/import \{updateGuide\} from '\.\/portal\/practice-availability\.js'/);
  assert.match(nav,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional ungraded Test Builder MCQs'));
  assert.match(framework,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' original-source'));
  assert.match(framework,/same fixed applied load/i);

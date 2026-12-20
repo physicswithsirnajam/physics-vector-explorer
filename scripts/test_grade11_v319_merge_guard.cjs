@@ -111,12 +111,13 @@ const runtimeName=path.basename(u7.publicRuntimeLoader);
 assert.ok(builder.includes(runtimeName)&&engine.includes(runtimeName),
  'Actual builder and engine must load the latest manifest-backed source adapter');
 assert.ok(builder.includes(pretty(total)),'Test Builder total missing/outdated');
-assert.ok(guide.includes('question-total">'+total),'Student guide numeric total missing/outdated');
-assert.ok(guide.includes('2,250 provisional MCQs across Units 1–6, '+expectedUnit+' ungraded Unit 7 MCQs ('+unit7Live.enrichment+' enrichment), plus '+u8Live.count+' independent provisional Unit 8 MCQs'),
- 'Student guide source inventory summary must match the current Unit7 count');
-assert.doesNotMatch(guide,/Unit 7 first\s*30 \+ 12 reviewed ungraded/i,
- 'Student guide metadata/footer incorrectly describes only the superseded 42-question release');
-assert.ok(guide.includes('String(total+'+(expectedUnit+u8Live.count)+')'),'Student guide JS aggregate must match current Unit7 and Unit8 provisional counts');
+assert.match(guide,/import \{updateGuide\} from '\.\/portal\/practice-availability\.js'/);
+const {describeGradePractice}=require('../portal/practice-availability.js');
+const practiceSummary=describeGradePractice(json('portal/learning-catalog.json'));
+assert.equal(practiceSummary.total,grade.currentLiveBrowserPracticeMcqCount);
+assert.equal(practiceSummary.units.find(u=>u.unit===7).count,expectedUnit);
+assert.equal(practiceSummary.units.find(u=>u.unit===8).count,u8Live.count);
+assert.doesNotMatch(guide,/id="question-total">[0-9]/,'Do not ship a duplicated fixed total');
 assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs'),
  'Builder provisional science/SLO notice stale');
 assert.ok(nav.includes('unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54'),
@@ -146,7 +147,7 @@ assert.ok(builder.indexOf('practice-bank-unit8-v326.js')<builder.indexOf('practi
 assert.ok(sync.includes("if(v326ContainsUnit8){updateButton();return;}")&&
    sync.includes("if(v326ContainsUnit8)return;"),'No Unit8 cloud grade writes or auth init');
 assert.ok(builder.indexOf('practice-bank-unit8-v334-live.js')<builder.indexOf('practice-bank-unit8-v342-live60.js')&&engine.indexOf('practice-bank-unit8-v334-live.js')<engine.indexOf('practice-bank-unit8-v342-live60.js'),'V342 source load order must follow V334');
-assert.ok(guide.includes('Unit 8 offers '+u8Live.count+' original provisional MCQs'),'Guide has stale Unit8 release message');
+assert.match(guide,/build-your-physics-test\.html\?unit=8/);
 assert.ok(nav.includes('unit.unit===8&&preview&&unit.partialTestBuilderMcqCount>=60'),'Unit8 Build Your Test missing from unit drawer');
 const receipt=json('question-bank/grade-11/unit-07-v318-additional12-provisional-browser-release.json');
 const sources=json('question-bank/grade-11/unit-07-v318-next12-original-source-staged.json');

@@ -87,8 +87,8 @@ async function run(){
  assert.equal(c7.assessmentStatus,'not-published');
  assert.equal(c7.practiceStatus,'provisional-browser-only-not-school-scored');
  for(const page of [builder,engine]){assert.match(page,/practice-bank-unit7-v306\.js\?v=306/);assert.match(page,/practice-bank-unit7-v312\.js\?v=312/);assert.match(page,/practice-bank-unit7-v318\.js\?v=318/);}
- assert.match(builder,new RegExp(u8Live.pretty));assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
- assert.match(guide,new RegExp('String\\(total\\+'+(require('./lib/unit7-live-inventory.cjs').count+u8Live.count)+'\\)'));assert.match(nav,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional ungraded Test Builder MCQs'));
+ assert.match(builder,new RegExp(u8Live.pretty));assert.match(guide,/import \{updateGuide\} from '\.\/portal\/practice-availability\.js'/);
+ assert.match(nav,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional ungraded Test Builder MCQs'));
  assert.match(engine,/figure714TeachingCaution/);
  assert.match(engine,/unit7SloAuditNote/);
  assert.match(af,/P-11-B-22/);assert.match(af,/P-11-B-28/);assert.match(af,/50% MCQ marks and 50% descriptive marks/);

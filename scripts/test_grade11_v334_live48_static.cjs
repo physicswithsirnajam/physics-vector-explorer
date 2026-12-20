@@ -103,7 +103,7 @@ assert.equal(ctx.PSNPracticeBankV55.expected[8],48);
   need(!p.includes('practice-bank-unit8-v333-staged.js'),'Archived V333 preview is not the live loader');
  }
  need(builder.includes(u8Live.pretty),'Builder count stale');
- need(read('student-guide.html').includes('question-total">'+u8Live.subtotal),'Guide count stale');
+ need(read('student-guide.html').includes("from './portal/practice-availability.js'"),'Guide must derive availability from the shared catalogue');
  need(read('portal/learning-hub.js').includes('bankCount>=60'),'Learning Hub still prevents Unit8 practice');
  need(read('shared/navigation.js').includes('unit.partialTestBuilderMcqCount>=60'),'Sidebar still hides Unit8 practice');
  need(read('portal/exam-quick-access.html').includes(u8Live.count+' original provisional MCQs'),'Exam Quick Access count stale');
