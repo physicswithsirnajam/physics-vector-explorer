@@ -184,7 +184,7 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
   if(numbered>total)throw Error('Numbered count exceeds deployed activities');
   [String(u.unit)+' — '+(phase.units.find(x=>x.unit===u.unit)?.title||''),display(count(['example'])),display(count(['assignment'])),display(count(['exercise','end_of_unit'])),u.inventoryScope.replaceAll('_',' '),String(numbered),String(total-numbered),String(total),u.nextEvidence].forEach(v=>addCell(tr,v));$('labRows').append(tr);
  }
- $('labStatus').textContent='Deployment confirmed by workflow '+d.deploymentRun+'. External live audit: '+d.externalLiveAuditStatus.replaceAll('_',' ')+'. MCQ Phase '+phase.activePhase+' remains open, Unit '+phase.activeUnit+' next.';
+ $('labStatus').textContent='Deployment confirmed by workflow '+d.deploymentRun+'. External live audit: '+d.externalLiveAuditStatus.replaceAll('_',' ')+'. '+(lab.renovationPriority?.studentFacingSummary || ('MCQ Phase '+phase.activePhase+' remains open, Unit '+phase.activeUnit+' next.'));
 }).catch(err=>{$('labStatus').textContent='Laboratory tracker unavailable: '+String(err.message||err)+'. Do not infer completion.'});
 
 let cached=[];

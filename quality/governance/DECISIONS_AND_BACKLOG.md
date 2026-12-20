@@ -89,3 +89,9 @@ V404 / [#503](https://github.com/physicswithsirnajam/physics-vector-explorer/pul
 - **Authenticated Firebase:** Test protected routes and authorized record access in a separately authorized test arrangement. Live verification covered the signed-out boundary and used emulated enrollment for the Learning Hub renderer.
 - **Node.js maintenance:** Audit pinned Actions that declare Node.js 20, including the checkout action reported by the external runner. Move to reviewed supported pins and repeat deterministic staging, read-only continuity and rollback checks in a separate maintenance change.
 - **Multi-unit Laboratory:** Obtain approval of the first unit, exact public content and implementation scope before starting. Keep this proposal separate from Grade XI MCQ Phase A and its Unit 7 continuation. [Readiness assessment](../../docs/numerical-laboratory/pages-deployment/MULTI_UNIT_READINESS.md)
+
+### 20 December 2026 — owner-directed portal renovation
+
+The next platform delivery priority is a comprehensive audit and private renovation pilot, not Unit 11 or further Numerical Laboratory expansion. Use the original Unit 1 interface as the benchmark and Units 7 and 9 as the first prototypes. Preserve the live catalogue, stable activity IDs, source/rights and approval holds, and the separate Grade XI MCQ Phase A commitments. Outstanding Units 1–4 coverage is tracked; 112 published activities do not establish syllabus completeness.
+
+Make independent visual review, educational usefulness, scientific visualization, responsive/projector and keyboard accessibility, and observed student journeys formal release evidence alongside academic, functional, rights and security gates. Recover the existing master strategy and classify what is already implemented, approved in principle, backlog, or newly proposed. Student engagement proposals do not authorize scoring, production student records, public leaderboards, certificate issuance or security-policy changes.
