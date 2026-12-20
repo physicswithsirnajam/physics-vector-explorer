@@ -10,3 +10,8 @@ body.cohort-u8 {--psn-au:#123358}
 .cohort-u8.cohort-projector figure svg{max-height:42vh}
 @media(max-width:650px){.cohort-u8.cohort-projector .panels{grid-template-columns:1fr}}
 @media print{.cohort-u8 nav,.cohort-u8 .cohort-toolbar,.cohort-u8 #controls,.cohort-u8 #error{display:none!important}.cohort-u8 main{color:#000;background:white}.cohort-u8 figure,.cohort-u8 table{break-inside:avoid}.cohort-u8 header.cohort-band::after{content:"Physics with Sir Najam · Grade XI · Ungraded Learn and Explore";display:block;margin:.4rem 0;font-size:.9rem}}
+/* Projection uses readable labels without depending on each browser's intrinsic number-input size. */
+.cohort-u8.cohort-projector .inputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.cohort-u8.cohort-projector .inputs label{min-inline-size:0;overflow-wrap:break-word;line-height:1.25;font-size:clamp(16px,1.45vw,18px)}
+.cohort-u8.cohort-projector .inputs input{inline-size:100%;min-inline-size:0;max-inline-size:100%;font-size:clamp(17px,1.6vw,21px)}
+.cohort-u8.cohort-projector .panels figcaption{font-size:clamp(16px,1.45vw,18px)}
