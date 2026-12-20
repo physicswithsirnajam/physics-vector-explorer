@@ -38,3 +38,6 @@ Use the catalogue-driven discovery projection for the scope of the current prote
 
 ## Stable owner handoff
 Follow the [protected owner launcher standard](OWNER_RELEASE_LAUNCHER_STANDARD.md). Unit 9 demonstrated exact package verification and local build/restore preflights on the owner machine, coordinator-operated ciphertext transfer and an independently rebuilt fresh restore. The existing exact approval, offline transport signature, independent recovery and two protected deployment gates remain mandatory.
+
+## Worked Learn and scientifically accurate visuals
+Apply the [worked-solution and visual acceptance standard](NUMERICAL_LAB_PEDAGOGY_QC.md) to every new or materially revised numerical activity and linked Learn variant. This is a mandatory pedagogical and technical acceptance requirement; it does not change signing, rights, independent recovery, or the two protected publication approvals.
