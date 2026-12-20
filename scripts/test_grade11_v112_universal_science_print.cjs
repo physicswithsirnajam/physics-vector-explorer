@@ -39,6 +39,14 @@ function staticCoverage(){
    'V325 offline teacher page cannot load remote or same-site dependencies');
  assert.ok(!pages.includes(unit8OfflineTeacherDraft),'Offline V325 draft is not a public watermark route');
  assert.ok(!pages.some(p=>p.startsWith('scripts/fixtures/')),'Private fixture included in public watermark coverage');
+ const labTemplate='local-dev/math-foundation/workbench-pilot/shell.template';
+ if(fs.existsSync(path.join(root,labTemplate))){
+  assert.ok(!pages.includes(labTemplate),'Unrendered workbench source cannot be counted as a public route');
+  assert.equal((read(labTemplate).match(/src="\.\.\/shared\/sitewide-science-print-v112\.js"/g)||[]).length,1,
+   'The rendered canonical workbench must load the official print layer exactly once');
+  assert.ok(read(labTemplate).includes('data-psn-no-unit-format'),'Native workbench equations must not be reformatted by legacy unit replacement');
+ }
+
  const nav=read('shared/navigation.js');
  assert.ok(nav.includes("attachPrintWatermark();"),'Established V102 global print stamp lost');
  assert.ok(nav.includes("shared/sitewide-science-print-v112.js?v=112"),'Existing navigation-backed routes omit science formatter');
