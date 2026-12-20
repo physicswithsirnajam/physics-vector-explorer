@@ -4,7 +4,29 @@ from pathlib import Path
 import unittest
 
 import unit9_stage as u
+import lab_discovery as nav
 
+
+def discovery_fixture():
+    links=[dict(id=f"numerical-lab-unit{n}",href="../numerical-laboratory/interface/"+(f"?unit={n}" if n>1 else ""),
+          title=f"Unit {n} Numerical Laboratory",public=True,external=False,access="public-link",
+          category="EXPLORE",kind="numerical-laboratory") for n in range(1,6)]
+    catalogue={"schemaVersion":1,"grades":[{"grade":11,
+        "units":[{"unit":n,"landingHref":"./"+p.removeprefix("portal/"),
+                  "resourceIds":[f"numerical-lab-unit{n}"] if n<=5 else []}
+                 for n,p in u.LAB_DESKS.items()]}],"resources":links}
+    public='<p class="privacy-inline-note"><a data-unit1-lab href="../numerical-laboratory/interface/">Unit 1 Numerical Laboratory</a> · Public Learn and Explore activities</p>'
+    dashboard=''.join(f'<p class="hub-explanation" data-workspace-panel="overview"><a data-lab-unit="{i}" href="../numerical-laboratory/interface/?unit={i}">Unit {i} Numerical Laboratory</a></p>' for i in range(2,6))
+    sim=''.join(f'<p><a data-lab-unit="{i}" href="../numerical-laboratory/interface/?unit={i}">Unit {i} Numerical Laboratory</a> · Interactive worked numericals</p>' for i in range(2,6))
+    return {nav.CATALOGUE:json.dumps(catalogue).encode(),
+            nav.DASHBOARD:(public+dashboard).encode(),
+            nav.SIMULATION:('<h1>Interactive Physics Simulations</h1>'+sim).encode(),
+            nav.EXAM:''.join(f'<details class="unit" data-unit="{i}"><div class="unit-body"></div></details>' for i in range(1,11)).encode(),
+            nav.GUIDE:(''.join(f'<article class="unit" data-unit="{i}">Unit {i}</article>' for i in range(1,9))+
+                       '<section class="section" aria-labelledby="common-title">FAQ</section>').encode(),
+            nav.UNIT7_HUB:b"<main>Hub</main>",
+            nav.UNIT8_HUB:b'<a href="../numerical-laboratory/interface/?unit=8">All Numerical Laboratory activities</a>',
+            **{name:b'<h1>Source finder</h1><ol id="results"></ol>' for name in nav.FINDERS}}
 
 class Unit9StageTests(unittest.TestCase):
     def setUp(self):
@@ -35,15 +57,19 @@ function selectActivity(item, focus = false) {
             "portal/retained.html": b"do not change",
         }
         self.assets = {p: p.encode() for p in u.ALLOWED_ROUTES}
+        self.discovery = discovery_fixture()
+        self.public = {**self.discovery, **{p:b"" for p in u.LAB_DESKS.values()},
+                       "numerical-laboratory/interface/index.html":b"",
+                       "portal/unit-06-numerical-laboratory.html":b""}
         self.anchors = {
             "cards": self.cards, "reviewSelectionSha256": u.REVIEW_SELECTION,
-            "retainedInventorySha256": "1" * 64, "retainedFiles": {u.LANDING: u.sha(self.landing)},
+            "retainedInventorySha256": "1" * 64, "retainedFiles": {p:u.sha(v) for p,v in self.public.items()} | {u.LANDING: u.sha(self.landing)},
         }
 
     def derive(self, **kw):
         return u.derive_overlay(**{
             "a": self.anchors, "retained": self.retained, "assets": self.assets, "landing": self.landing,
-            "release_source": "b" * 40, "unit1_pin": "c" * 64, **kw,
+            "discovery_inputs":self.discovery, "release_source": "b" * 40, "unit1_pin": "c" * 64, **kw,
         })
 
     def test_exact_102_prefix_and_six_ungraded_additions(self):
@@ -59,7 +85,7 @@ function selectActivity(item, focus = false) {
 
     def test_overlay_and_statement_exact_scope(self):
         out, statement = self.derive()
-        self.assertEqual(set(out), set(self.retained) | u.ALLOWED_ROUTES | {u.LANDING})
+        self.assertEqual(set(out), set(self.retained) | u.ALLOWED_ROUTES | {u.LANDING} | nav.INPUT_PATHS)
         self.assertEqual(out["portal/retained.html"], self.retained["portal/retained.html"])
         self.assertIn(b"originalCard", out[u.INTERFACE])
         self.assertIn(b"originalSelect", out[u.INTERFACE])
@@ -70,6 +96,42 @@ function selectActivity(item, focus = false) {
         self.assertEqual(statement["assetSha256"], {p: u.sha(out[p]) for p in u.TOUCHED | u.ALLOWED_ROUTES})
         self.assertEqual(statement["orderedRuntime"][:102], [[r["id"], u.sha(u.dump(r))] for r in self.rows])
         self.assertEqual(len(statement["orderedRuntime"]), 108)
+
+    def test_shared_catalogue_and_marked_surfaces_can_regenerate(self):
+        out, _ = self.derive()
+        published=set(self.public)|set(self.assets)
+        updated={p:out[p] for p in nav.INPUT_PATHS}
+        repeated=nav.derive_discovery(updated,verified_destinations=u.VERIFIED_LAB_DESTINATIONS,
+            final_paths=published,desk_pages=u.LAB_DESKS,discovery_units=u.LAB_DESKS.keys())
+        self.assertEqual(updated,repeated)
+        for name in nav.FINDERS:
+            self.assertIn(b'<ol id="results"></ol>',out[name])
+            for unit in range(1,10):
+                self.assertIn(f'data-psn-lab-unit="{unit}"'.encode(),out[name])
+        self.assertNotIn(b'data-psn-lab-unit="10"',out[nav.DASHBOARD])
+        self.assertIn(b'unit-07-learning-desk-v320.html',out[nav.UNIT7_HUB])
+        self.assertNotIn(b'interface/?unit=8',out[nav.UNIT8_HUB])
+        with self.assertRaisesRegex(ValueError,"do not match the signed predecessor"):
+            self.derive(discovery_inputs={**self.discovery,nav.GUIDE:b"replaced"})
+
+    def test_registered_discovery_fails_on_wrong_or_unpublished_targets(self):
+        published=set(self.public)|set(self.assets)
+        for bad in ("./not-live.html","https://other.invalid/path","./unit-07-numerical-laboratory.html",
+                    "../numerical-laboratory/interface/?unit=2"):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                nav.build_catalogue(self.discovery[nav.CATALOGUE],verified_destinations={6:bad},final_paths=published)
+
+    def test_next_registered_unit_propagates_without_separate_page_links(self):
+        previous={p:self.derive()[0][p] for p in nav.INPUT_PATHS}
+        cat=json.loads(previous[nav.CATALOGUE])
+        cat["grades"][0]["units"].append(dict(unit=10,landingHref="./unit-10.html",resourceIds=[]))
+        previous[nav.CATALOGUE]=json.dumps(cat).encode()
+        nextdesk={**u.LAB_DESKS,10:"portal/unit-10.html"}
+        nextpaths=set(self.public)|set(self.assets)|{"portal/unit-10.html","portal/unit-10-numerical-laboratory.html"}
+        out=nav.derive_discovery(previous,verified_destinations={10:"./unit-10-numerical-laboratory.html"},
+             final_paths=nextpaths,desk_pages=nextdesk,discovery_units=nextdesk)
+        for p in (nav.DASHBOARD,nav.SIMULATION,nav.GUIDE,nav.EXAM,*nav.FINDERS):
+            self.assertIn(b'data-psn-lab-unit="10"',out[p])
 
     def test_reject_wrong_predecessor_or_patch_target(self):
         for raw in (b"", self.runtime + b"other", self.runtime.replace(b"retained-101", b"retained-0")):

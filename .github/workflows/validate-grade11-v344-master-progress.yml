@@ -5,6 +5,12 @@ on:
       - "quality/master-progress/**"
       - "question-bank/manifest.json"
       - "portal/learning-catalog.json"
+      - "docs/numerical-laboratory/pages-deployment/lab_discovery.py"
+      - "docs/numerical-laboratory/pages-deployment/unit9_stage.py"
+      - "scripts/make-lab-discoverability-fixture.py"
+      - "scripts/test-lab-discoverability.cjs"
+      - "shared/navigation.js"
+      - "portal/learning-hub.js"
       - "scripts/test_grade11_v344_master_progress_static.cjs"
       - "scripts/test_grade11_v344_master_progress_browser.cjs"
       - ".github/workflows/validate-grade11-v344-master-progress.yml"
@@ -14,6 +20,12 @@ on:
       - "quality/master-progress/**"
       - "question-bank/manifest.json"
       - "portal/learning-catalog.json"
+      - "docs/numerical-laboratory/pages-deployment/lab_discovery.py"
+      - "docs/numerical-laboratory/pages-deployment/unit9_stage.py"
+      - "scripts/make-lab-discoverability-fixture.py"
+      - "scripts/test-lab-discoverability.cjs"
+      - "shared/navigation.js"
+      - "portal/learning-hub.js"
       - "scripts/test_grade11_v344_master_progress_static.cjs"
       - "scripts/test_grade11_v344_master_progress_browser.cjs"
 permissions:
@@ -44,3 +56,8 @@ jobs:
       - name: Interactive master dashboard reads live manifest and grade filters at desktop/mobile
         run: |
           node scripts/test_grade11_v344_master_progress_browser.cjs
+
+      - name: Student Laboratory discovery on narrow and desktop viewports (synthetic, no credentials)
+        run: |
+          python3 -B scripts/make-lab-discoverability-fixture.py "${RUNNER_TEMP}/lab-discoverability-fixture"
+          node scripts/test-lab-discoverability.cjs "${RUNNER_TEMP}/lab-discoverability-fixture"

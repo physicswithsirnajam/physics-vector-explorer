@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 from package_pages import pack
+from lab_discovery import INPUT_PATHS as DISCOVERY_INPUTS
 from unit9_stage import (ALLOWED_ROUTES, LANDING, SCHEMA, TOUCHED, derive_overlay,
                          digest_map, dump, enc, load_anchors, require_raw_retained, sha)
 
@@ -91,7 +92,7 @@ def prepare(repo, source, parent, additions, unit1_pin, output):
     pinned["portal/unit-09-numerical-laboratory.html"]=enc(hub_bytes(a["cards"]))
     assets=digest_map(pinned,a["assetDigests"])
     generated, statement=derive_overlay(a=a,retained=retained,assets=assets,landing=before[LANDING],
-                                         release_source=source,unit1_pin=unit1_pin)
+                                         discovery_inputs={p:before[p] for p in DISCOVERY_INPUTS}, release_source=source,unit1_pin=unit1_pin)
     files={**before,**generated}
     if ({p for p in before if before[p]!=files[p]} != TOUCHED or set(files)-set(before) != ALLOWED_ROUTES):
         raise ValueError("Review candidate would change paths outside the exact closed scope")

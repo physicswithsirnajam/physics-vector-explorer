@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from compose import CUMULATIVE_EXPANSION_LIMIT, RESTRICTED, decode
+from lab_discovery import INPUT_PATHS as DISCOVERY_INPUTS, derive_discovery
 from compose_unit6_inner import clean_b64, exact, is_pin
 from unit6_stage import OVERLAY_ADDITIONS as OLD_ADDITIONS
 from unit6_stage import list_records
@@ -19,7 +20,18 @@ RUNTIME = "numerical-laboratory/interface/approved-activities.js"
 CAT = "numerical-laboratory/interface/catalogue.js"
 INTERFACE = "numerical-laboratory/interface/interface.js"
 LANDING = "portal/unit-09-learning-desk-v387.html"
-TOUCHED = {RUNTIME, CAT, INTERFACE, LANDING}
+BRIDGE_TOUCHED = {RUNTIME, CAT, INTERFACE, LANDING}
+TOUCHED = BRIDGE_TOUCHED | DISCOVERY_INPUTS
+LAB_DESKS = dict(enumerate([
+    *[f"portal/unit-{n:02d}.html" for n in range(1, 6)],
+    "portal/unit-06-learning-desk-v95a.html",
+    "portal/unit-07-learning-desk-v320.html",
+    "portal/unit-08-learning-desk-v320.html",
+    LANDING,
+], 1))
+VERIFIED_LAB_DESTINATIONS = {
+    n: f"./unit-{n:02d}-numerical-laboratory.html" for n in range(6, 10)
+}
 PREFIX = "globalThis.PSNApprovedActivities = "
 BASE = "c3c52b468ca1114083050066c4a61c76217c645b"
 REVIEW_SELECTION = "4eceeb95eb23fe41a3696a2ea7e3badc1165c76fd80b614ab22c5eac927a85cf"
@@ -70,7 +82,7 @@ def load_anchors(repo, source, register=None):
             or sha(dump(a["retainedRawGitBlobs"])) != RETAINED_RAW_GIT_MAP
             or len(a["retainedOverlayPaths"]) != 59 or len(set(a["retainedOverlayPaths"])) != 59
             or not set(a["retainedOverlayPaths"]) <= a["retainedFiles"].keys()
-            or not (TOUCHED - {LANDING}) <= set(a["retainedOverlayPaths"])
+            or not (BRIDGE_TOUCHED - {LANDING}) <= set(a["retainedOverlayPaths"])
             or not (PRIOR_ROUTES | {PRIOR_LANDING}) <= set(a["retainedOverlayPaths"])
             or PRIOR_LANDING not in a["retainedRawGitBlobs"]
             or not set(a["retainedRawGitBlobs"]) <= set(a["retainedOverlayPaths"])
@@ -149,12 +161,17 @@ def render_records(parent, cards):
     return payload, rows, new
 
 
-def derive_overlay(*, a, retained, assets, landing, release_source, unit1_pin):
+def derive_overlay(*, a, retained, assets, landing, discovery_inputs, release_source, unit1_pin):
     """Pure private rehearsal derivation. Does not authenticate or authorize."""
     if not HEX40.fullmatch(release_source) or release_source == BASE or not is_pin(unit1_pin):
         raise ValueError("Missing exact successor revision and projection pin")
     if sha(landing)!=a["retainedFiles"][LANDING]:
         raise ValueError("The source Unit 9 desk differs from the verified live predecessor")
+    if set(discovery_inputs) != DISCOVERY_INPUTS or any(sha(v)!=a["retainedFiles"][k]
+                                                       for k,v in discovery_inputs.items()):
+        raise ValueError("Discovery inputs do not match the signed predecessor")
+    discovery=derive_discovery(discovery_inputs,verified_destinations=VERIFIED_LAB_DESTINATIONS,
+        final_paths=set(a["retainedFiles"])|ALLOWED_ROUTES,desk_pages=LAB_DESKS,discovery_units=LAB_DESKS.keys())
     payload,prior,new=render_records(retained[RUNTIME],a["cards"])
     route_map={card["id"]:[card["href"],"supplementary" if card["classification"]=="supplementary" else "independent"] for card in a["cards"]}
     cat=retained[CAT].decode()
@@ -194,7 +211,7 @@ def derive_overlay(*, a, retained, assets, landing, release_source, unit1_pin):
     if (item.model === 'unit8-route'""")
     landing=replace_once(landing.decode(),'<main>',
         '<main>\n<p><a href="unit-09-numerical-laboratory.html">Unit 9 Numerical Laboratory · Ungraded Learn and Explore</a></p>').encode()
-    generated={**retained,**assets,RUNTIME:payload,CAT:cat.encode(),INTERFACE:ui.encode(),LANDING:landing}
+    generated={**retained,**assets,**discovery,RUNTIME:payload,CAT:cat.encode(),INTERFACE:ui.encode(),LANDING:landing}
     statement=dict(schema="psn-owner-exact-release-decision-v1",decision="approve_exact_release",
         repository="physicswithsirnajam/physics-vector-explorer",profile=SCHEMA,
         intent="public_ungraded_learn_and_explore_only",
@@ -244,7 +261,8 @@ process.stdout.write(JSON.stringify(require(reader).readApprovedProjection(fs.re
     rows=list_records(retained[RUNTIME])
     if len(rows)!=102 or decode(verified)!=rows[:15]:
         raise ValueError("The authentic revised Unit 1 projection must equal its retained records")
+    discovery={p:retained[p] if p in retained else (site/p).read_bytes() for p in DISCOVERY_INPUTS}
     generated,statement=derive_overlay(a=a,retained=retained,assets=assets,landing=(site/LANDING).read_bytes(),
-                                       release_source=source,unit1_pin=unit1_pin)
+                                       discovery_inputs=discovery,release_source=source,unit1_pin=unit1_pin)
     verify_owner(source_tree,statement,envelope["proof"])
     return generated, OLD_ADDITIONS|UNIT7_ROUTES|PRIOR_ROUTES|ALLOWED_ROUTES
