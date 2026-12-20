@@ -46,7 +46,7 @@ def compose(data, scope="workbench-only"):
     if any(by_id[i].get("route") != route or by_id[i]["source"]["strictSummativeEligible"]
            for i, route in IDS.items()):
         raise ValueError("Wrong activity identity, route or assessment scope")
-    shell = (HERE / "shell.html").read_text()
+    shell = (HERE / "shell.template").read_text()
     generated = dict(r1)
     for p, (title, desk) in ROOTS.items():
         # The direct canonical document does not redirect. Its classic sibling

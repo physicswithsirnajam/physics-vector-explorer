@@ -57,6 +57,10 @@ class WorkbenchPilotContractTests(unittest.TestCase):
             content = replacements[path].lower()
             self.assertNotIn(b"location.replace", content)
             self.assertIn(b"lab-workbench.js", content)
+            self.assertEqual(content.count(b"../shared/sitewide-science-print-v112.js"), 1)
+            self.assertIn(b"../shared/print-watermark-v70.css", content)
+            self.assertIn(b"</head>", content)
+            self.assertIn(b"</body>", content)
             classic = path.removesuffix(".html") + "-classic.html"
             self.assertEqual(replacements[classic], original[path])
         for disabled in (
