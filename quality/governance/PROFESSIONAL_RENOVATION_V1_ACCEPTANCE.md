@@ -115,3 +115,33 @@ accepted page geometry and watermark evidence for unchanged content, but
 inspect affected new print states; do not force a denser page by reducing
 legibility. Record AI technical readiness, qualified-teacher review, and
 provider/release decisions independently.
+
+### Navigation order and actual-surface evidence
+
+Within the enrolled workspace, put Dashboard, Learning Hub, My Progress,
+Simulations, Numerical Laboratory, Build a Test, and Revision and Challenges
+first, in a compact primary group. Put Browse Units beneath them in a closed
+disclosure, then group exam, guide and account actions. Do not duplicate the
+Laboratory catalogue in the primary header or advertise a synthetic feature
+as available to actual learners. Test native portal code on a separate local
+stage with synthetic presentation state, distinct from real enrollment and
+from the private review application's fixture. Track each actual surface not
+yet covered, including contextual returns and linked variants. Keep existing
+access rules and previously authorized routes; do not use navigation as a
+grant or remove transitional static resources.
+
+### Evidence ledger and human handoff
+
+Use the existing 112-activity register for identity, scope and change history.
+The companion technical matrix emitted by
+`local-dev/math-foundation/v1-review/acceptance_ledger.py` tracks six explicit
+per-activity work gates rather than duplicating the register. An unreviewed
+gate is not a failed check, but neither can it establish readiness. A pass
+needs a specific finding, exact candidate, distinct reviewer and verified
+evidence bytes. A justified not-applicable decision carries the same proof.
+The tool cannot grant qualified-teacher review, physical classroom or assistive
+technology acceptance, rights, provider approval or publication. Preserve
+these separate decisions, including the exact activity and authorized use
+recorded by a qualified reviewer. Escalate them together at the end of an
+independently executable cohort, not as a prerequisite to doing browser and
+science work.

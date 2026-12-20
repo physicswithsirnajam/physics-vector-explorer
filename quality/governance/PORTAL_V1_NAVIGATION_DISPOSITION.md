@@ -29,3 +29,27 @@ tests remain outside this checkpoint.
   student-facing release, reconcile the complete legacy drawer and contextual
   links under a real authorized staged account, keyboard/assistive technology,
   physical classroom hardware and all signed release gates.
+
+## Primary order on the actual portal (draft)
+
+The actual portal entry opts into the same primary hierarchy after its
+existing enrollment gate: Dashboard, Learning Hub, My Progress, Simulations,
+Numerical Laboratory, Build a Test, and Revision and Challenges. Browse Units
+is collapsed beneath these; assessment, help and account actions are grouped.
+Revision and Challenges reaches the existing revision area in My Progress;
+new synthetic challenges and recognition are not activated. No authorizations,
+record storage, eligible grade scope, publishing workflows, or login forms
+were changed. Existing stand-alone routes keep their legacy contextual
+navigation during this bounded integration, including the active quiz's
+unsaved-answer guard. They therefore still need a retrofit before portal-wide
+parity can be claimed. Do not propagate the enrollment presentation flag to
+static pages as an access-control substitute.
+
+The exact Run #14 artifact plus only the three reviewed navigation files was
+exercised with real portal modules and hermetic, synthetic Firebase SDK
+responses. Chromium passed signed-out, no enrollment and active Grade XI
+cases at 320 and 1280 pixels, including keyboard disclosures, exit, revision
+focus, Lab and Unit 6 Desk with Back, and sign-out. No real account or Firestore
+write was used. The runnable synthetic review package mirrors the hierarchy
+and stays an explicitly separate reference experience. Provider enforcement
+and existing direct-static-URL exposure remain separate.

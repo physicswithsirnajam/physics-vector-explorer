@@ -14,7 +14,7 @@
   if(!Array.isArray(ix)||!ix.length)return;
   const heading=document.querySelector('#heading'), active=nav.contains(document.activeElement);
   const group=make('details');group.className='v1-unit-menu';
-  group.append(make('summary','Grade XI units'));
+  group.append(make('summary','Browse Units'));
   const rows=make('ul');
   for(const u of ix){
    const li=make('li'), sub=make('details');sub.dataset.unit=String(u.n);sub.setAttribute('name','v1-unit-resources');
@@ -32,24 +32,33 @@
   if(planned?.length) group.append(make('p','Planned units: '+planned.join(', ')+'. No published resources in this workspace.'));
   const desk=nav.querySelector('a[href^="#desk/"]');
   if(desk&&desk.getAttribute('aria-current')!=='page')desk.remove();
-  const groups=[['Study',['dashboard','hub','labs','simulations','practice']],['Revise and review',['revision','builder','progress','v1challenge']],['Help',['guide']]];
   const links=[...nav.querySelectorAll(':scope > a')];
+  const primary=make('div');primary.className='v1-menu-groups';
+  const primaryList=make('ul');
+  const keyOf=link=>link.hash.slice(1).split('/')[0];
+  for(const [key,label] of [['dashboard','Dashboard'],['hub','Learning Hub'],['progress','My Progress'],['simulations','Simulations'],['labs','Numerical Laboratory'],['builder','Build a Test'],['revision','Revision and Challenges']]){
+   const link=links.find(link=>keyOf(link)===key);
+   if(!link)continue;
+   link.textContent=label;
+   const li=make('li');li.append(link);primaryList.append(li);
+  }
+  primary.append(primaryList);
   const shortcuts=make('div');shortcuts.className='v1-menu-groups';
-  for(const [label,keys] of groups){
-   const section=make('div'), list=make('ul');section.append(make('strong',label));
+  for(const [label,keys] of [['Additional practice',['practice','v1challenge']],['Help',['guide']],['Current unit',['desk']]]){
+   const section=make('details'), list=make('ul');section.append(make('summary',label));
    for(const link of links){
-    if(!keys.includes(link.hash.slice(1).split('/')[0]))continue;
+    if(!keys.includes(keyOf(link))||!nav.contains(link))continue;
     const li=make('li');li.append(link);list.append(li);
    }
    if(list.children.length){section.append(list);shortcuts.append(section);}
   }
   const overview=globalThis.PsnV1NavOverview;
   if(overview?.length){
-   const section=make('div'), list=make('ul');section.append(make('strong','Assessment and resource tools'));
+   const section=make('details'), list=make('ul');section.append(make('summary','Assessment and resource tools'));
    for(const item of overview){const li=make('li'), a=make('a',item.label);a.href=item.href;li.append(a);list.append(li);}
    section.append(list);shortcuts.append(section);
   }
-  nav.append(group,shortcuts);
+  nav.append(primary,group,shortcuts);
   const current=document.querySelector('#v1-menu-context');
   if(current)current.textContent=' · '+(nav.querySelector('[aria-current=page]')?.textContent||'Workspace');
   if(active&&heading)heading.focus();

@@ -86,6 +86,31 @@
     'ΔTₕ = '+p(r.hotK,'K')+' − '+p(s.hotK,'K')+' = '+f(r.deltaHotK,'K')+'. W = '+N(r.eta)+' × '+p(s.heatInJ,'J')+' = '+f(r.workJ,'J')+'; rejected heat = '+p(s.heatInJ,'J')+' − '+p(r.workJ,'J')+' = '+f(r.rejectJ,'J')+'.'
    ],
  };
+ // Text equivalent describes the plotted quantity, actual point/transfer values,
+ // and essential interpretation, without depending on hue or a hover tooltip.
+ const graphText={
+   gas:(s,r)=>'At '+f(s.T,'K')+', the marker is '+f(r.p/1000,'kPa')+'. The line rises at fixed amount and volume.',
+   particles:(s,r)=>'The marker is '+f(r.n,'mol')+' at '+f(s.v,'L')+'; pressure and temperature stay fixed.',
+   cylinder:(s,r)=>'At radius '+f(s.r,'cm')+', the marker is '+f(r.p/1000,'kPa')+'. Pressure falls as radius increases.',
+   compression:(s,r)=>'Initial: '+f(s.v1,'L')+' at '+f(s.p1,'kPa')+'. Final: '+f(r.v2,'L')+' at '+f(s.p2,'kPa')+'. '+(r.v2<s.v1?'The path moves left.':r.v2>s.v1?'The path moves right.':'The markers coincide.'),
+   isobaric:(s,r)=>'Volume falls from '+f(r.v1,'L')+' to '+f(r.v2,'L')+' at '+f(s.p,'kPa')+'. The shaded area gives '+f(s.workOn,'J')+' of work on the gas.',
+   volume:(s,r)=>'Initial: '+f(s.T1,'K')+' and '+f(s.v1,'L')+'. Final: '+f(r.T2,'K')+' and '+f(r.v2,'L')+'. '+(s.dT<0?'Both decrease.':s.dT>0?'Both increase.':'The markers coincide.'),
+   stir:(s,r)=>'Signed bars: Q = '+f(r.Q,'J')+'; −W = '+f(-r.W,'J')+'; ΔU = '+f(r.dU,'J')+'. '+(r.dU<0?'ΔU lies below zero.':r.dU>0?'ΔU lies above zero.':'ΔU lies at zero.'),
+   heater:(s,r)=>'The target marker is '+f(s.deltaT,'K')+' after '+f(r.time,'s')+'. The slope is the rate of temperature rise.',
+   refrigerator:(s,r)=>'Transfer magnitudes: cold heat removed '+f(r.coldHeatJ,'J')+'; work in '+f(s.workInJ,'J')+'; hot heat delivered '+f(r.hotHeatJ,'J')+'.',
+   phase:(s,r)=>'Sample entropy changes from zero to '+f(r.deltaSystemEntropyJPerK,'J/K')+' during '+(s.direction==='freeze'?'freezing':'melting')+'.',
+   isothermal:(s,r)=>'Sample entropy changes from zero to '+f(r.deltaSystemEntropyJPerK,'J/K')+' at fixed '+f(s.temperatureK,'K')+'.',
+   sensible:(s,r)=>'At '+f(s.finalK,'K')+', the final plotted entropy change is '+f(r.deltaSystemEntropyJPerK,'J/K')+'. This is not elapsed time.',
+ };
+ const engineGraph=(s,r)=>'Transfer magnitudes: heat absorbed '+f(s.heatInJ,'J')+'; work out '+f(r.workJ,'J')+'; heat rejected '+f(r.rejectJ,'J')+'.';
+ const graphCaption=document.querySelector('#graph-caption,#graph-note');
+ const plot=document.querySelector('#graph');
+ const equivalent=document.createElement('p');
+ equivalent.id='psn-u8-graph-values';equivalent.className='psn-u8-graph-values';
+ if(graphCaption&&plot){
+  graphCaption.after(equivalent);
+  plot.setAttribute('aria-describedby',[plot.getAttribute('aria-describedby'),equivalent.id].filter(Boolean).join(' '));
+ }
  const root=document.documentElement;
  const original=document.getElementById('relation')||document.getElementById('steps');
  if(!original)return;
@@ -107,6 +132,7 @@
    if(!root.dataset.psnWorked)return;
    const {mode,s,r}=JSON.parse(root.dataset.psnWorked);
    if(!Object.hasOwn(lines,mode))return;
+   if(graphCaption&&plot)equivalent.textContent=(graphText[mode]||engineGraph)(s,r);
    list.replaceChildren(...lines[mode](s,r).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
  }
  new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-psn-worked']});render();

@@ -18,6 +18,27 @@ const cases=[
  ['thermal','isothermal',/−480 J.*320 K.*−1\.5 J\/K/s,'#f-heatIntoSystemJ',480,/480 J.*320 K.*1\.5 J\/K/s],
  ['thermal','sensible',/−4,500 J.*−13\.674 J\/K/s,'#f-finalK',360,/0 J.*0 J\/K/s],
 ];
+const chartCases={
+ gas:/310 K.*149\.223 kPa/s, particles:/0\.285 mol at 6\.4 L/, cylinder:/8 cm.*136\.981 kPa/,
+ compression:/4\.2 L at 105 kPa.*2\.52 L at 175 kPa.*left/s, isobaric:/1\.579 L to 0\.71 L.*167 kPa.*145 J/s,
+ volume:/295 K and 3\.6 L.*313 K and 3\.82 L.*increase/s,
+ stir:/Q = −980 J; −W = 300 J; ΔU = −680 J.*below zero/s,
+ heater:/12 K after 211\.889 s/, engine:/875 J.*350 J.*525 J/s,
+ 'engine/actual':/920 J.*276 J.*644 J/s, 'engine/target':/920 J.*552 J.*368 J/s,
+ refrigerator:/368 J.*92 J.*460 J/s, phase:/120 J\/K during melting/,
+ isothermal:/−1\.5 J\/K at fixed 320 K/, sensible:/300 K.*−13\.674 J\/K.*not elapsed time/s,
+};
+const chartsChanged={stir:/Q = −980 J; −W = 1,200 J; ΔU = 220 J.*above zero/s, phase:/−120 J\/K during freezing/,
+ compression:/markers coincide/, sensible:/360 K.*0 J\/K/s, volume:/280 K and 3\.417 L.*decrease/s};
+async function pdf(p,mode,width,state,math,chart){
+ const filename=out+'/'+mode.replace('/','-')+'-'+state+'-'+width+'.pdf';
+ await p.pdf({path:filename,preferCSSPageSize:true,printBackground:true});
+ const info=execFileSync('pdfinfo',[filename],{encoding:'utf8'}),txt=execFileSync('pdftotext',['-raw',filename,'-'],{encoding:'utf8'});
+ a.match(info,/Page size:.*\(A4\)/);a.match(info,/Pages:\s+1\b/,mode+' '+state+' '+width);
+ a.match(txt,math);if(chart)a.match(txt.replace(/\s+/g,' '),chart);
+ a.match(txt,/PHYSICS WITH SIR NAJAM/);a.match(txt,/Numerical substitution/);
+ if(mode==='stir')a.match(txt,/Assumptions and limits.*Closed well-mixed liquid/s);
+}
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.PSN_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
 try{for(const width of [320,1280]){
@@ -29,11 +50,18 @@ try{for(const width of [320,1280]){
   await p.goto(base+'/portal/unit-08-lab-'+file+'.html?review='+encodeURIComponent(mode)+'#'+mode);
   const detail=p.locator('#psn-u8-worked');a.match(await detail.innerText(),init,mode+' baseline');
   const start=await detail.innerText();
+  const equivalent=p.locator('#psn-u8-graph-values');
+  a.match(await equivalent.innerText(),chartCases[mode],mode+' readable graph marker');
+  a.match(await p.locator('#graph').getAttribute('aria-describedby'),/psn-u8-graph-values/);
+  const originalGraph=await equivalent.innerText();
   if(field){
    await p.getByRole('button',{name:'Explore',exact:true}).click();
    const control=p.locator(field);
    if(typeof val==='string')await control.selectOption(val);else await control.fill(String(val));
    a.match(await detail.innerText(),live,mode+' Explore');
+   a.notEqual(await equivalent.innerText(),originalGraph);
+   if(chartsChanged[mode])a.match(await equivalent.innerText(),chartsChanged[mode]);
+   await pdf(p,mode,width,'explore',live,chartsChanged[mode]);
    if(mode==='stir'){
     const explorePdf=out+'/stir-explore-'+width+'.pdf';
     await p.pdf({path:explorePdf,preferCSSPageSize:true,printBackground:true});
@@ -52,14 +80,11 @@ try{for(const width of [320,1280]){
    a.equal(await detail.innerText(),start);
   }
   a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
-  if(['stir','engine/target','sensible'].includes(mode)){
+  {
     const print=p.getByRole('button',{name:'Print model and solution',exact:true});
     await p.evaluate(()=>window.print=()=>{window.psnPressed=true;});await print.press('Enter');a.equal(await p.evaluate(()=>window.psnPressed),true);
-    const f=out+'/'+mode.replace('/','-')+'-'+width+'.pdf';await p.pdf({path:f,preferCSSPageSize:true,printBackground:true});
-    const info=execFileSync('pdfinfo',[f],{encoding:'utf8'}),txt=execFileSync('pdftotext',['-raw',f,'-'],{encoding:'utf8'});
-    a.match(info,/Page size:.*\(A4\)/);a.match(info,/Pages:\s+1\b/);
-    a.match(txt,init);a.match(txt,/PHYSICS WITH SIR NAJAM/);a.match(txt,/Numerical substitution/);
-    if(mode==='stir')a.match(txt,/Assumptions and limits.*Closed well-mixed liquid/s);
+    await pdf(p,mode,width,'learn',init,chartCases[mode]);
+
   }
   console.log(width+'px '+mode+' PASS: worked baseline'+(field?' and model-linked Explore':''));
  }

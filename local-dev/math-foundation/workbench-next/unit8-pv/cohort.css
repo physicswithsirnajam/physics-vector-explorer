@@ -9,7 +9,32 @@ body.cohort-u8 {--psn-au:#123358}
 .cohort-u8.cohort-projector .cohort-nonessential{display:none!important}
 .cohort-u8.cohort-projector figure svg{max-height:42vh}
 @media(max-width:650px){.cohort-u8.cohort-projector .panels{grid-template-columns:1fr}}
-@media print{.cohort-u8 nav,.cohort-u8 .cohort-toolbar,.cohort-u8 #controls,.cohort-u8 #error{display:none!important}.cohort-u8 main{color:#000;background:white}.cohort-u8 figure,.cohort-u8 table{break-inside:avoid}.cohort-u8 header.cohort-band::after{content:"Physics with Sir Najam · Grade XI · Ungraded Learn and Explore";display:block;margin:.4rem 0;font-size:.9rem}}
+.cohort-print-brand{display:none}
+@media print{
+ @page{size:A4;margin:10mm 12mm}
+ body.cohort-u8{background:#fff;color:#152a43;font:10pt/1.25 system-ui,sans-serif}
+ .cohort-u8 nav,.cohort-u8 .cohort-toolbar,.cohort-u8 #controls,.cohort-u8 #error,
+ .cohort-u8 aside.cohort-nonessential,.cohort-u8 main>p:has(>a:only-child[href="unit-08-numerical-laboratory.html"]){display:none!important}
+ .cohort-u8 main{color:#152a43;background:white;max-width:none;margin:0;padding:0}
+ .cohort-u8 .cohort-print-brand{display:flex;align-items:center;gap:3mm;margin:0 0 2mm;padding:0 0 2mm;border-bottom:1pt solid #ad740f;font-weight:700}
+ .cohort-u8 .cohort-print-brand img{width:10mm;height:10mm;object-fit:contain}
+ .cohort-u8 header,.cohort-u8 section,.cohort-u8 figure,.cohort-u8 details{margin:1.5mm 0;padding:1.5mm 2mm}
+ .cohort-u8 section#model-output{border:0;padding:0}
+ .cohort-u8 section{break-inside:auto}
+ /* Learn already prints the fuller five-step SI worked example. Keep the native steps in Explore. */
+ .cohort-u8 main:has(#cohort-worked:not([hidden])) #steps{display:none}
+ .cohort-u8 figure,.cohort-u8 table,.cohort-u8 main>details{break-inside:avoid}
+ .cohort-u8 h1,.cohort-u8 h2,.cohort-u8 summary{break-after:avoid}
+ .cohort-u8 h1{font-size:17pt}.cohort-u8 h2{font-size:12pt}
+ .cohort-u8 header>p:first-child,.cohort-u8 #learning p:nth-of-type(2){display:none}
+ .cohort-u8 h1,.cohort-u8 h2{margin:0 0 1mm}
+ .cohort-u8 .panels{gap:2mm}
+ .cohort-u8 p,.cohort-u8 ol{margin:1mm 0}
+ .cohort-u8 li+li{margin:.3mm 0 0}
+ .cohort-u8 .panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2mm}
+ .cohort-u8 .panels svg{max-height:35mm}
+ .cohort-u8 td,.cohort-u8 th{padding:.55mm 1.4mm}
+}
 /* Projection uses readable labels without depending on each browser's intrinsic number-input size. */
 .cohort-u8.cohort-projector .inputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
 .cohort-u8.cohort-projector .inputs label{min-inline-size:0;overflow-wrap:break-word;line-height:1.25;font-size:clamp(16px,1.45vw,18px)}

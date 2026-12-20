@@ -17,6 +17,7 @@ const base=o.origin;
   assert.equal(await menu.isVisible(),false);
   await button.press('Enter');
   assert.equal(await page.locator('header nav:visible').count(),1);
+  assert.deepEqual(await menu.locator(':scope > .v1-menu-groups:first-child a').allTextContents(),['Dashboard','Learning Hub','My Progress','Simulations','Numerical Laboratory','Build a Test','Revision and Challenges']);
   const units=menu.locator('.v1-unit-menu');
   await units.locator(':scope > summary').press('Enter');
   assert.equal(await units.locator('details').count(),10);

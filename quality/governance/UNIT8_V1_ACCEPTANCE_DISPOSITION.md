@@ -54,3 +54,19 @@ AI technical status: the worked-substitution hold is closed for the checked
 cases; whole-activity full acceptance remains pending for each named item.
 Qualified-teacher approval, rights, actual assistive technology/classroom
 hardware, provider entitlement and production publication are separate gates.
+
+## Sampled variant print and graph cohort
+
+Closed the sampled graph-text and print-variant hold across all seven records:
+16 modes, fixed Learn and one changed Explore state at each of 320 and 1280 px,
+produced 64 standard A4 PDFs. Reused the earlier signed-model and calculation
+evidence. The visible graph explanations name actual coordinates and signed
+quantities, distinguish direction from magnitude, and accompany the SVG for
+nonvisual access. P–V preserves both native routes and includes the full
+model assumptions, inputs and signed energy comparison; browser printing in
+Explore uses current inputs, while Print worked example deliberately uses
+the fixed baseline and restores the live state. Visually inspected the
+16-mode Learn contact sheet and selected additional rendered specimens.
+This is bounded browser/print QC; worksheet readability on physical printers,
+screen-reader speech, live projector and unsampled extremes remain open.
+No new qualified-teacher, rights, provider or publication decision.
