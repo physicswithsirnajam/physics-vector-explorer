@@ -21,7 +21,7 @@ const cases=[
    await p.goBack();assert(p.url().endsWith(route));
    if(width===1280&&(i===0||i===3)){
     await p.locator('#explore').click();await p.locator('#project').click();
-    const boxes=await p.evaluate(()=>['controls','substitution','results','diagram','graph'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[r.top,r.bottom,innerHeight]}));
+    const boxes=await p.evaluate(()=>['name','controls','substitution','results','diagram','graph'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[r.top,r.bottom,innerHeight]}));
     assert(boxes.every(([t,b,h])=>t>=0&&b<=h),JSON.stringify(boxes));
     await p.screenshot({path:evidence+'/canonical-projector-'+i+'.png'});
     await p.keyboard.press('Escape');await p.locator('#learn').click();await p.emulateMedia({media:'print'});
