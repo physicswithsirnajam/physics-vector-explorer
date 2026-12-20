@@ -7,3 +7,12 @@
 #transfer-work output {display:block; margin-block:.6rem}
 #journey-reading {max-inline-size: min(100% - 2rem,1088px);margin-inline:auto;color:var(--ink)}
 #transfer-work label {min-block-size:44px;padding-block:.4rem}
+
+/* Integrated reviewer lanes share the current branding, typography and focus rules. */
+#cohort-lab-search,#cohort-unit{display:inline-block;max-inline-size:100%;min-block-size:44px;padding:.4rem .55rem;color:var(--ink);background:white;border:1px solid #61798d;border-radius:.35rem;font:inherit}
+#cohort-lab-search:focus-visible,#cohort-unit:focus-visible{outline:3px solid #a43b0a;outline-offset:4px}
+.cohort-lab-list{padding-inline-start:1.15rem}
+.cohort-lab-list li{margin-block:.45rem}
+.cohort-lab-list small{display:block;color:#425468}
+#cohort-builder-actions[hidden]{display:none}
+@media print{#cohort-lab-search,label[for=cohort-lab-search],#fixture-signout{display:none!important}.cohort-lab-list li{break-inside:avoid}}

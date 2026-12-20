@@ -8,11 +8,15 @@
  if(!workspace||!setup||!plot||!modes)return;
  const origin=document.createComment('original plot position');
  plot.before(origin);
+ const reviewedActivities=new Set([
+  '#lab-phys11-u06-pr03-d1','#lab-phys11-u06-pr04-d1','#lab-phys11-u06-pr05-d1',
+  '#lab-phys11-u06-pr06-d1','#lab-phys11-u06-pr07-d1',
+ ]);
  let printing=false;
  const update=()=>{
   const mode=modes.querySelector('[data-mode="explore"][aria-pressed="true"]');
   const active=!printing&&document.documentElement.dataset.psnPrivateEnrolledGrade==='11'
-    &&location.hash==='#lab-phys11-u06-pr03-d1'&&Boolean(mode);
+    &&reviewedActivities.has(location.hash)&&Boolean(mode);
   if(active&&plot.parentElement!==setup){setup.append(plot);plot.classList.add('unit6-near-setup');}
   if(!active&&plot.parentElement===setup){origin.after(plot);plot.classList.remove('unit6-near-setup');}
  };

@@ -1,0 +1,14 @@
+# Cohort 4 · Private portal renovation review
+Verified production baseline: [protected run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709), protected main `1b6cff27759cdc8961fc8315e044cf988079bd1f`. All 112 Laboratory IDs and 3,206 provisional MCQs remain as published. Sign-in-first and enrollment-scoped discovery continue to be mandatory. Existing public direct URLs remain an explicit transitional exception, not a security boundary.
+
+## Implementation reviewed in this cohort
+- Extend the existing Grade XI Journey rather than add another standalone entry: Dashboard, Learning Hub, Unit Learning Desk, My Progress, Revision, Test Builder preview, Student Guide and Numerical Laboratory share unit context and a neutral account entry. The integrated practice planner selects only a synthetic Grade XI unit; it cannot submit, score or save a test.
+- My Progress explains the fictional or in-tab evidence; separate explanation and transfer examples demonstrate an optional badge and completion note without storing student data. No competitive scoring, credential issuance, or persistent features are in scope.
+- The Thermodynamics catalogue links to all seven exact Unit 8 records and preserves the supplementary classification. The existing linked P–V paths companion is the next later-unit shell pilot: exact same engine, complete reference solution, two progressive hints, keyboard projector mode and print preparation. This does not claim the remaining canonical Unit 8/10 activity shells are migrated.
+- Unit 6 PR04–PR07 graph placement is implemented in the same excluded workbench preview as PR03. All five original activity identities, calculations, graph data, print/Learn layouts and sibling fallbacks remain.
+- Entitlement review is separate: local synthetic provider evidence is not production IAM, authorization, cache invalidation or origin migration. Keep provider setup outside the draft and do not place held payloads in Pages.
+
+## Remaining backlog and release gates
+Migrate remaining later-unit shells in small academically coherent groups. Preserve the Unit 1 benchmark (catalogue/search, mathematical visual QC, projectile/graph interaction, print and classroom view) before replacing any classic route. For each group compare original model output and domain limits; require individual scientific, mathematical and diagram review, accessibility and mobile regression, print/projector visual inspection, and signed navigation/availability checks. Optional recognitions describe observed practice, not course mastery. Scoring, persistence and real provider cutover require separate owner decisions.
+
+This entire cohort is excluded from Pages. Draft #589 is not authorization to merge, sign, publish, change Firebase/security controls, or start Unit 11.

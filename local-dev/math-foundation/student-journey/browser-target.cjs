@@ -7,6 +7,7 @@ const origin='http://127.0.0.1:43219';
 const source={
  [sourcePath+'index.html']:['index.template','text/html; charset=utf-8'],
  [sourcePath+'journey.css']:['journey.css','text/css; charset=utf-8'],
+ [sourcePath+'portal-cohort.js']:['portal-cohort.js','text/javascript; charset=utf-8'],
  [sourcePath+'journey-ui.js']:['journey-ui.js','text/javascript; charset=utf-8'],
  [sourcePath+'catalogue-fixture.js']:['catalogue-fixture.js','text/javascript; charset=utf-8'],
  [sourcePath+'catalogue-bridge.js']:['catalogue-bridge.js','text/javascript; charset=utf-8'],

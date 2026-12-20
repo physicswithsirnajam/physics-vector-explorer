@@ -1,0 +1,12 @@
+body.cohort-u8 {--psn-au:#123358}
+.cohort-u8 header.cohort-band{border-bottom:4px solid #b98924;padding-bottom:.6rem}
+.cohort-u8 .cohort-toolbar{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.cohort-u8 :focus-visible{outline:3px solid #a23c0a;outline-offset:3px}
+.cohort-u8 .cohort-toolbar button{min-height:44px}
+.cohort-u8.cohort-projector main{max-width:min(95vw,86rem);font-size:clamp(17px,2vw,23px)}
+.cohort-u8.cohort-projector .panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cohort-u8.cohort-projector h1{font-size:clamp(24px,3vw,42px)}
+.cohort-u8.cohort-projector .cohort-nonessential{display:none!important}
+.cohort-u8.cohort-projector figure svg{max-height:42vh}
+@media(max-width:650px){.cohort-u8.cohort-projector .panels{grid-template-columns:1fr}}
+@media print{.cohort-u8 nav,.cohort-u8 .cohort-toolbar,.cohort-u8 #controls,.cohort-u8 #error{display:none!important}.cohort-u8 main{color:#000;background:white}.cohort-u8 figure,.cohort-u8 table{break-inside:avoid}.cohort-u8 header.cohort-band::after{content:"Physics with Sir Najam · Grade XI · Ungraded Learn and Explore";display:block;margin:.4rem 0;font-size:.9rem}}

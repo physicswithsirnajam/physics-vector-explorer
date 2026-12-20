@@ -5,9 +5,9 @@ try{for(const width of [320,1280]){
  const c=await b.newContext({viewport:{width,height:900},offline:true,reducedMotion:'reduce'}),p=await c.newPage(),errors=[],net=[];
  const noUnexpectedRequests=await target.setup(c,p);
  p.on('pageerror',e=>errors.push(e.message));
- const base=target.url(), h=p.locator('h1'), link=n=>p.getByRole('link',{name:n,exact:true}), button=n=>p.getByRole('button',{name:n,exact:true});
- const screen=async(str)=>{await h.getByText(str,{exact:false}).count();await p.waitForFunction(t=>document.querySelector('h1').textContent.includes(t),str);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)};
- await p.goto(base);await screen('Your next physics step');assert(await p.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
+ const base=target.url(), h=p.locator('main h1'), link=n=>p.getByRole('link',{name:n,exact:true}), button=n=>p.getByRole('button',{name:n,exact:true});
+ const screen=async(str)=>{await h.getByText(str,{exact:false}).count();await p.waitForFunction(t=>document.querySelector('main h1').textContent.includes(t),str);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)};
+ await p.goto(base);await screen('Your next physics step');assert(await p.locator('#fixture-workspace .brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
  await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Skip to content');
  await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.id),'heading');
  await link('See why and choose revision').focus();await p.keyboard.press('Enter');await screen('Choose what to revise');assert.match(await p.locator('main').innerText(),/Review suggested · 0 correct of 2 distinct prompts/);assert.match(await p.locator('main').innerText(),/Insufficient evidence · 1 correct of 1 distinct prompts/);await p.getByText('See why',{exact:true}).first().click();assert.match(await p.locator('main').innerText(),/fictional history/);
