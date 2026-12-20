@@ -254,7 +254,12 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                         schema = declared.get("schema")
                 except (UnicodeError, ValueError):
                     pass
-            if schema == "psn-lab-expansion-unit6-with-retained-v2":
+            if schema == "psn-lab-signin-shell-retained-v1":
+                from signin_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
                     source=commit, packet=expansion, transport_pin=expansion_pin, staged_unit1=staged_input,
@@ -308,6 +313,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         if approved is not None and require_clean_signin:
             verify_html((site / "portal/index.html").read_bytes())
         files, archive = pack(site, artifact, final_paths)
+        if lab and schema == "psn-lab-signin-shell-retained-v1":
+            from signin_successor_stage import CANDIDATE
+            if archive["sha256"] != CANDIDATE:
+                raise ValueError("Portal successor archive differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
