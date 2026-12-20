@@ -447,3 +447,7 @@ The next platform delivery priority is a comprehensive audit and private renovat
 Make independent visual review, educational usefulness, scientific visualization, responsive/projector and keyboard accessibility, and observed student journeys formal release evidence alongside academic, functional, rights and security gates. Recover the existing master strategy and classify what is already implemented, approved in principle, backlog, or newly proposed. Student engagement proposals do not authorize scoring, production student records, public leaderboards, certificate issuance or security-policy changes.
 
 [Audit findings and prioritized renovation roadmap](PORTAL_RENOVATION_ROADMAP.md), review-only. See [Unit 10 retrospective](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7880194749).
+
+### Portal renovation implementation checkpoint (20 December 2026)
+
+The owner approved the R3 baseline for protected implementation only. Use the [revised renovation roadmap](PORTAL_RENOVATION_ROADMAP.md) and Rule 31 in the [interactive standard](../../docs/INTERACTIVE_LEARNING_DEVELOPMENT_STANDARD.md). Keep the catalogue correction independently reviewable. The scoped Unit 7/9 shell and 24 presentation corrections require genuine visual, scientific, instructional and route evidence; five existing Unit 6 plot placements remain explicit backlog. Wider migration, signing, publication, new student data and Unit 11 remain unauthorized. Preserve the exact Unit 10 closeout and Grade XI Phase A priorities.
