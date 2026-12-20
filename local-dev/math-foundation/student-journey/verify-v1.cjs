@@ -62,7 +62,7 @@ const path=require('node:path');
   assert.equal(await p.locator('#v1-celebration').evaluate(x=>getComputedStyle(x).animationName),'none');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   if(process.env.PSN_V1_EVIDENCE)await p.screenshot({path:path.join(process.env.PSN_V1_EVIDENCE,'challenge-'+width+'.png'),fullPage:true});
-  const goNav=async(name)=>{if(width===320&&await nav.isHidden())await press(mobile);await press(nav.getByRole('link',{name,exact:true}));};
+  const goNav=async(name)=>{if(await nav.isHidden())await press(mobile);await press(nav.getByRole('link',{name,exact:true}));};
   await press(b('View printable sample in My Progress'));await wait('My Progress');assert.match(await p.locator('main').innerText(),/3 of 3 evidence steps demonstrated.*Evidence complete in this tab/s);
   await press(b('Show sample completion note'));assert.match(await p.locator('#progress-recognition-sheet').innerText(),/Not a grade, official certificate/);
   await goNav('Revision');await wait('Choose what to revise');await press(p.getByRole('link',{name:'Open Waves challenge'}));await wait('Predict, Explore, Solve, Explain');assert.equal(await score(),'6 of 6');
