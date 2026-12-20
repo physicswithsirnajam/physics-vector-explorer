@@ -13,3 +13,23 @@ addition and magnitude at doubled pair spacing. Print browser CSS and button
 behavior are reviewed; physical printed/projector/screen-reader testing is
 not claimed. The 22 other late-unit activities are unchanged and not browser
 certified by this cohort, even where prior evidence exists.
+
+## Whole Unit 7 private cohort
+
+The same source-pin adapter also covers the five formerly classic Unit 7
+activities: pedestal, axial stress/strain with load-sharing, series springs,
+circular rod stress, and forward/inverse simple shear. The archived HTML bodies
+and validated engines are preserved whether the page has an explicit or
+browser-implied head. The two previously modernized records (rod stress-energy
+and unequal-load wires) stay byte-identical; their native controls and print
+markup are replayed, not replaced. Published routes, prior authorization,
+data and ungraded or supplementary classifications are unchanged.
+
+Run `node verify-unit7.cjs` with the same variables. All seven activity IDs are
+checked at 320/1280 px, including actual Keyboard Explore inputs, independent
+signed results, negative/zero cases, variants, exact A/B graph markup where the
+adapter attaches, hints, focus/Escape, and return. Optional `PSN_EVIDENCE`
+writes graph screenshots at both sizes and desktop A4 PDF checks (requires
+`pdftotext`); it does not certify physical devices. The 24-row cross-unit
+inventory still marks untouched files, and these browser replays only cover
+the IDs listed in the evidence logs.

@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
+import json
 import mimetypes
 from pathlib import Path
 import tarfile
@@ -32,18 +33,38 @@ def load(packet, preview=None):
             raise ValueError('Review preview changed the established model.')
         exact[ORIGINAL]=chosen
     return exact
+def mount_later_review(exact, root):
+    adapter=HERE.parent/'workbench-next/later-lab-shell'
+    routes=json.loads((adapter/'routes.json').read_text())
+    allowed={'unit-09-lab-air-column.html','unit-10-lab-force.html',
+             'unit-07-lab-pedestal.html','unit-07-lab-pr01.html','unit-07-lab-pr02.html',
+             'unit-07-lab-axial-stress.html','unit-07-lab-simple-shear.html'}
+    if set(routes)!=allowed: raise ValueError('Private preview route allowlist was not reviewed.')
+    include=b'<link rel="stylesheet" href="psn-private-later-shell.css"><script src="psn-private-later-shell.js" defer></script>'
+    verified={}
+    for file,entry in routes.items():
+        route='/portal/'+file
+        raw=exact[route]
+        if sha256(raw).hexdigest()!=entry['pageSHA256']: raise ValueError('Private overlay original did not match its pin.')
+        implicit=entry.get('implicitHead') is True
+        marker=b'</style>' if implicit else b'</head>'
+        if raw.count(marker)!=1: raise ValueError('Unexpected private overlay markup anchor.')
+        at=raw.index(marker)+(len(marker) if implicit else 0)
+        expected=raw[:at]+include+raw[at:]
+        if (root/'portal'/file).read_bytes()!=expected: raise ValueError('Private overlay changed more than the reviewed includes.')
+        verified[route]=expected
+    verified['/portal/psn-private-later-shell.css']=(adapter/'shell.css').read_bytes()
+    verified['/portal/psn-private-later-shell.js']=('globalThis.PsnPrivateLaterLab='+json.dumps(routes,ensure_ascii=False)+';\n'+(adapter/'shell.js').read_text()).encode()
+    for name in ('psn-private-later-shell.css','psn-private-later-shell.js'):
+        if (root/'portal'/name).read_bytes()!=verified['/portal/'+name]: raise ValueError('Private overlay tool bytes did not match reviewed source.')
+    exact.update(verified)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
-    review_paths=('/portal/unit-09-lab-air-column.html','/portal/unit-10-lab-force.html')
-    for name in review_paths:
-        overlay=a.mounted_review/name.removeprefix('/') if a.mounted_review else None
-        if overlay and overlay.exists() and name in exact: exact[name]=overlay.read_bytes()
-    if a.mounted_review:
-        for n in ('psn-private-later-shell.css','psn-private-later-shell.js'):
-            exact['/portal/'+n]=(a.mounted_review/'portal'/n).read_bytes()
+    if a.mounted_review: mount_later_review(exact,a.mounted_review)
     u6=HERE.parent/'workbench-next/unit6-pr03'
     class Review(BaseHTTPRequestHandler):
         def log_message(self,*args): pass

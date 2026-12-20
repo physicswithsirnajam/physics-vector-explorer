@@ -11,10 +11,15 @@ proof=[]
 for n,r in routes.items():
  raw=(base/n).read_bytes()
  assert hashlib.sha256(raw).hexdigest()==r['pageSHA256'],f'Wrong source bytes: {n}'
- s=raw.decode('utf8'); end=s.lower().rfind('</head>'); assert end>0 and '</head>' not in s[end+7:].lower()
- s=s[:end]+'<link rel="stylesheet" href="psn-private-later-shell.css"><script src="psn-private-later-shell.js" defer></script>'+s[end:]
- # Preserve the exact pre-existing HTML body, including all embedded scientific engine code.
- assert s[s.index('<body'):]==raw[raw.find(b'<body'):].decode('utf8')
+ s=raw.decode('utf8')
+ marker='</style>' if r.get('implicitHead') is True else '</head>'
+ assert s.count(marker)==1,f'Invalid expected HTML entry structure: {n}'
+ end=s.index(marker)+(len(marker) if r.get('implicitHead') is True else 0)
+ include='<link rel="stylesheet" href="psn-private-later-shell.css"><script src="psn-private-later-shell.js" defer></script>'
+ updated=s[:end]+include+s[end:]
+ # Verify the sole byte change is inserting the new local presentation files.
+ assert (updated[:end]+updated[end+len(include):]).encode('utf8')==raw
+ s=updated
  proof.append((n,s))
 register=here.parents[3]/'quality/governance/LAB_RENOVATION_ACTIVITY_REGISTER.csv'
 rows=list(csv.DictReader(register.open(encoding='utf8')))
@@ -32,4 +37,4 @@ with (a.fresh_overlay/'PRIVATE_ROUTE_AUDIT.csv').open('x',encoding='utf8') as f:
   path=urlsplit(r['canonical_path']).path
   assert path.startswith('portal/') and (a.signed_public_site/path).is_file()
   w.writerow((r['id'],r['unit'],r['canonical_path'],True,r['renovation_state'],'mounted_private' if r['id'] in targets else 'retained_unchanged_not_retested'))
-print('24 later activity paths audited; 2 private adapter pages generated, 22 untouched.')
+print(f'24 later activity paths audited; {len(proof)} private adapter pages generated, {24-len(proof)} untouched.')

@@ -7,8 +7,18 @@
     "worked": "#result section:first-child",
     "model": "#result section:nth-child(2)",
     "coach": {
-      "measurement": ["Hold the tube opening and fork fixed; compare adjacent resonances, not arbitrary water levels.", "Subtract L₁ from L₂. This cancels a common open-end correction; the spacing is λ/2, not λ/4.", "Use λ = 2(L₂ − L₁), then multiply by f. At 0.152 m and 0.488 m with 500 Hz, ΔL = 0.336 m, λ = 0.672 m, and v = 336 m/s.", "The surface is an air-displacement node, not a pressure node."],
-      "design": ["Use the approximate speed law for ordinary air. It does not model humidity or end correction.", "At 24 °C, v ≈ 331 + 0.60 × 24 = 345.4 m/s. Divide by 425 Hz for λ ≈ 0.8127 m.", "The second allowed resonance is the third harmonic of a closed–open tube, so the ideal length is 3λ/4 ≈ 0.6095 m.", "Do not use λ/2 as the second resonant length. Adjacent resonances differ by λ/2."]
+      "measurement": [
+        "Hold the tube opening and fork fixed; compare adjacent resonances, not arbitrary water levels.",
+        "Subtract L₁ from L₂. This cancels a common open-end correction; the spacing is λ/2, not λ/4.",
+        "Use λ = 2(L₂ − L₁), then multiply by f. At 0.152 m and 0.488 m with 500 Hz, ΔL = 0.336 m, λ = 0.672 m, and v = 336 m/s.",
+        "The surface is an air-displacement node, not a pressure node."
+      ],
+      "design": [
+        "Use the approximate speed law for ordinary air. It does not model humidity or end correction.",
+        "At 24 °C, v ≈ 331 + 0.60 × 24 = 345.4 m/s. Divide by 425 Hz for λ ≈ 0.8127 m.",
+        "The second allowed resonance is the third harmonic of a closed–open tube, so the ideal length is 3λ/4 ≈ 0.6095 m.",
+        "Do not use λ/2 as the second resonant length. Adjacent resonances differ by λ/2."
+      ]
     }
   },
   "unit-10-lab-force.html": {
@@ -18,8 +28,112 @@
     "worked": "#worked",
     "model": "#output",
     "coach": {
-      "planar": ["Read the coordinates and charge signs first. Convert centimetres to metres and nanocoulombs to coulombs.", "For each source draw the displacement from source to marker. A negative product Qq reverses that direction.", "Add signed x components and signed y components separately, then use them to find net magnitude and angle. For the actual numbers and rounding, use the original worked solution below.", "Do not add the two magnitudes; those vectors need not point in the same direction."],
-      "pair": ["Supplementary ideal point-charge approximation, not binding inside a real atom.", "Convert both multiples of e to coulombs and use the centre-to-centre separation in metres.", "The sign of q₁q₂ determines attraction/repulsion. For the magnitude use k|q₁q₂|/r²; doubling r at fixed charges divides it by four.", "Do not interpret the magnitude graph as a signed force plot. The table identifies the signed force on the right charge."]
+      "planar": [
+        "Read the coordinates and charge signs first. Convert centimetres to metres and nanocoulombs to coulombs.",
+        "For each source draw the displacement from source to marker. A negative product Qq reverses that direction.",
+        "Add signed x components and signed y components separately, then use them to find net magnitude and angle. For the actual numbers and rounding, use the original worked solution below.",
+        "Do not add the two magnitudes; those vectors need not point in the same direction."
+      ],
+      "pair": [
+        "Supplementary ideal point-charge approximation, not binding inside a real atom.",
+        "Convert both multiples of e to coulombs and use the centre-to-centre separation in metres.",
+        "The sign of q₁q₂ determines attraction/repulsion. For the magnitude use k|q₁q₂|/r²; doubling r at fixed charges divides it by four.",
+        "Do not interpret the magnitude graph as a signed force plot. The table identifies the signed force on the right charge."
+      ]
     }
+  },
+  "unit-07-lab-pedestal.html": {
+    "id": "lab-phys11-u07-pedestal",
+    "pageSHA256": "50ea952da1fcb23519129a7891b03f1e507265915ec2cda592c7e43e124fda2e",
+    "engine": "classic-unit7",
+    "implicitHead": true,
+    "worked": "#lesson",
+    "model": "#graphs",
+    "coach": {
+      "base": [
+        "A uniform pedestal is guided against buckling. The selected depth changes the readout, not the whole specimen.",
+        "At a cut x below the top, the section carries the applied top load plus the weight of the material above that cut.",
+        "Divide by area and by Young modulus for strain. Use the mean of top and base stress to calculate total shortening. For the 120 cm² baseline (0.012 m²), compare ≈2.730 µm with ≈2.284 µm if self-weight is omitted.",
+        "The 0.002 cutoff is a classroom assumption, not a structural safety test."
+      ]
+    }
+  },
+  "unit-07-lab-pr01.html": {
+    "id": "lab-phys11-u07-pr01",
+    "pageSHA256": "4d3cb643538b7d0144785bb32641670c9bb4b9f376f45d30c28025d606fbb47a",
+    "engine": "classic-unit7",
+    "implicitHead": true,
+    "worked": "#method",
+    "model": "#graphs",
+    "coach": {
+      "base": [
+        "Use the original area and retain the sign of the axial load. Supports prevent buckling in the simplified compression case.",
+        "Convert 1.4 kN → 1,400 N and 100 mm² → 1.00 × 10⁻⁴ m². Then σ = 14 MPa.",
+        "At E = 70 GPa, ε = 0.00020 and ΔL = ε × 1.4 m = 0.28 mm. Zero load does not determine a unique comparison diameter.",
+        "This stress–strain graph describes the material response, not work read directly from force–extension axes."
+      ],
+      "variant": [
+        "Resolve the force balance and moment balance on the plate before using strain.",
+        "At 65% of span, the right reaction is 0.65 × 800 = 520 N; the left reaction is 280 N.",
+        "At midspan both reactions would be 400 N. The corresponding compression strains come from R/(AE), not simply the positions.",
+        "Off-centre load does not imply equal reactions. The more distant support carries less in this ideal setup."
+      ]
+    },
+    "modeSource": "#variant"
+  },
+  "unit-07-lab-pr02.html": {
+    "id": "lab-phys11-u07-pr02",
+    "pageSHA256": "67aef81675a94febde0eecfc1dd450b21fab1b02e87daa75cedc2f954d8e722b",
+    "engine": "classic-unit7",
+    "implicitHead": true,
+    "worked": "#method",
+    "model": "#graphs",
+    "coach": {
+      "base": [
+        "Assume two light linear springs in series without a separately applied junction load.",
+        "The tension is 6 N in each spring. Extensions are 6/120 = 0.050 m and 6/240 = 0.025 m.",
+        "Add extensions to get 0.075 m. The triangular force–total-extension area is ½ × 6 × 0.075 = 0.225 J.",
+        "Equal tension does not mean equal extension. Do not add the spring stiffnesses for these series springs."
+      ]
+    }
+  },
+  "unit-07-lab-axial-stress.html": {
+    "id": "lab-phys11-u07-axial-stress",
+    "pageSHA256": "4cf78393f27198a4b1c12e7802ba4ddb92d5b12afd9ad5710e099b0930e5ede0",
+    "engine": "classic-unit7",
+    "implicitHead": true,
+    "worked": "#method",
+    "model": "#graphs",
+    "coach": {
+      "base": [
+        "Use the original circular cross-section perpendicular to the axial force.",
+        "Convert d = 2 cm to 0.020 m. Then A = π(0.010 m)² ≈ 3.142 × 10⁻⁴ m².",
+        "Divide 600 N by this area to get ≈1.910 MPa. At fixed diameter, force and stress are proportional.",
+        "Use radius in the area formula. The stress result alone does not determine strain or failure."
+      ]
+    }
+  },
+  "unit-07-lab-simple-shear.html": {
+    "id": "lab-phys11-u07-simple-shear",
+    "pageSHA256": "ed2a3eb57c9cc1f5042be53426531b7205fb28a8662a7e2c668c6f9facf767fd",
+    "engine": "classic-unit7",
+    "implicitHead": true,
+    "worked": "#method",
+    "model": "#graphs",
+    "coach": {
+      "base": [
+        "Optional supplementary practice: the layer is bonded to the base and the guided top plate translates, rather than a cantilever bending.",
+        "Convert 2.0 cm² to 2.0 × 10⁻⁴ m². Then τ = 1,600 N / A = 8.0 MPa.",
+        "With G = 80 GPa, γ = τ/G = 0.00010; through 5.0 mm this gives a lateral shift of 0.50 µm.",
+        "Use the shear modulus G, not Young modulus E. The 0.002 classroom cutoff is not a measured material limit."
+      ],
+      "variant": [
+        "Supplementary inverse practice uses the same ideal shear setup.",
+        "Use the same units for shift and thickness: γ = (0.50 × 10⁻⁶ m)/(5.0 × 10⁻³ m) = 0.00010.",
+        "Multiply by G to obtain 8.0 MPa and by area to obtain the required 1,600 N sideways force.",
+        "A measured shift of a beam in bending is not evidence of the same simple shear force."
+      ]
+    },
+    "modeSource": "#variant"
   }
 }
