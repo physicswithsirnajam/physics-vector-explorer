@@ -37,5 +37,40 @@ class Unit10Tests(unittest.TestCase):
                 u.verify_owner(Path(__file__).resolve().parents[3], expected, proof)
 
 
+class WorkbenchPilotContractTests(unittest.TestCase):
+    """Hosted runner uses fictional data only; no signed assets, keys or production access."""
+    def test_native_routes_classic_fallback_scope_and_integrity(self):
+        import workbench_pilot_stage as w
+        logic = w.compiler(Path(__file__).resolve().parents[3])
+        rows = [dict(id=i, route=p, source={"strictSummativeEligible": False})
+                for i, p in logic.IDS.items()]
+        rows += [dict(id=f"synthetic-{n}") for n in range(108)]
+        runtime = lambda xs: (logic.PREFIX + json.dumps(xs) + ";").encode()
+        original = dict.fromkeys(logic.ROOTS, b"An existing classic document")
+        original["portal/unit-09-lab-beats-and-analyzer.html"] = b"const bounded=0;const $=id"
+        original[logic.RUNTIME] = runtime(rows)
+        replacements, additions = logic.compose(original)
+        self.assertEqual(set(replacements) - additions, set(logic.ROOTS))
+        self.assertEqual(len(additions), 6)
+        self.assertNotIn(logic.RUNTIME, replacements)
+        for path in logic.ROOTS:
+            content = replacements[path].lower()
+            self.assertNotIn(b"location.replace", content)
+            self.assertIn(b"lab-workbench.js", content)
+            classic = path.removesuffix(".html") + "-classic.html"
+            self.assertEqual(replacements[classic], original[path])
+        for disabled in (
+            {**original, logic.RUNTIME:runtime(rows[:-1] + rows[:1])},
+            {**original, logic.RUNTIME:runtime([{**rows[0], "source":{"strictSummativeEligible": True}}, *rows[1:]])},
+            {**original, "portal/lab-workbench.css":b"collision"},
+        ):
+            with self.assertRaises(ValueError):
+                logic.compose(disabled)
+        with self.assertRaisesRegex(ValueError, "input pin mismatch"):
+            logic.compose(original, "r1-and-workbench")
+        with self.assertRaisesRegex(ValueError, "exact signed 452-file predecessor"):
+            w.derive(Path(__file__).resolve().parents[3], "1"*40, "2"*64, original)
+
+
 if __name__ == "__main__":
     unittest.main()

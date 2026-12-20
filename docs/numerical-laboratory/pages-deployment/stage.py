@@ -259,6 +259,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                     source=commit, packet=expansion, transport_pin=expansion_pin, staged_unit1=staged_input,
                     unit1_pin=lab_pin, register=register)
                 additions = OVERLAY_ADDITIONS
+            elif schema == "psn-lab-workbench-pilot-retained-v1":
+                from workbench_pilot_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo, source_tree=review, site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths)
             elif schema == "psn-lab-expansion-unit10-retained-v1":
                 from unit10_stage import approved_overlay
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
