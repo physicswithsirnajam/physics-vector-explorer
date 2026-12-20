@@ -25,7 +25,7 @@ const cases=[
     assert(boxes.every(([t,b,h])=>t>=0&&b<=h),JSON.stringify(boxes));
     await p.screenshot({path:evidence+'/canonical-projector-'+i+'.png'});
     await p.keyboard.press('Escape');await p.locator('#learn').click();await p.emulateMedia({media:'print'});
-    await p.pdf({path:evidence+'/canonical-print-'+i+'.pdf',preferCSSPageSize:true,printBackground:true});
+    assert.equal(await p.locator('.psn-print-watermark').evaluate(e=>getComputedStyle(e).display),'flex');await p.pdf({path:evidence+'/canonical-print-'+i+'.pdf',preferCSSPageSize:true,printBackground:true});
     await p.emulateMedia({media:'screen'});
    }
    if(width===320&&i===3)await p.locator('#substitution').screenshot({path:evidence+'/canonical-radical-mobile.png'});
