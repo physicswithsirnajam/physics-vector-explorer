@@ -165,3 +165,16 @@ They are ready for subsequent human review, not formally V1-approved. A
 qualified teacher, actual classroom/projector and printer, assistive
 technology, rights, hosted enforcement and protected publication decisions
 remain separate. The other 104 retain their previous targeted statuses.
+
+### Private evidence delivery gate
+
+Verify the checksum inventory of a finished review ZIP **and every checksum
+manifest it encloses**, using the archive itself, before delivery. Each checked
+manifest must resolve all listed paths within its own archive directory; an
+external evidence reference belongs in a clearly labeled readme, not an
+unfulfilled checksum manifest. Use
+`local-dev/math-foundation/v1-review/verify_zip_evidence.py`. The Unit 8
+closeout reconciliation illustrates why: the ZIP's top-level 240 paths
+verified, but its nested closeout inventory referenced four missing PDFs.
+The original PDFs are retained byte-for-byte in a companion archive; do not
+rerender and overwrite their established evidence.

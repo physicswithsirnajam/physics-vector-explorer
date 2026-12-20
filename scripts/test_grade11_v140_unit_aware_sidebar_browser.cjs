@@ -98,6 +98,15 @@ function contracts(){
 }
 async function openMenu(page){
  await page.getByRole('button',{name:'Open unit resources menu'}).click();
+ const browser = page.locator('#psn-resource-drawer .psn-workspace-unit-browser');
+ if(await browser.count() && await browser.getAttribute('open')===null){
+  // Context menus intentionally start compact. Open the real keyboard-accessible
+  // disclosure; do not assert hidden catalogue text or bypass its loading event.
+  const summary=browser.locator(':scope > summary');
+  assert.equal(await summary.innerText(),'Browse Units');
+  await summary.press('Enter');
+  assert.equal(await browser.getAttribute('open'),'');
+ }
  await page.locator('.psn-drawer-loading').waitFor({state:'visible',timeout:12000});
  await page.waitForFunction(()=>{
   const p=document.querySelector('.psn-drawer-loading')?.textContent||'';
@@ -107,6 +116,14 @@ async function openMenu(page){
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),10,'Unit10 early-access practice menu complements nine earlier unit menus');
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),1);
+}
+async function closeMenu(page){
+ const drawer=page.locator('#psn-resource-drawer');
+ // Each Escape closes the focused disclosure (stage, unit or Browse Units)
+ // before the surrounding dialog, preserving an actual keyboard exit.
+ for(let count=0;count<5&&await drawer.isVisible();count++)await page.keyboard.press('Escape');
+ assert.equal(await drawer.isVisible(),false);
+ assert.ok(await page.getByRole('button',{name:'Open unit resources menu'}).evaluate(el=>document.activeElement===el));
 }
 async function assertStages(page,unitNumber){
  const unit=page.locator('.psn-drawer-unit[data-psn-unit="'+unitNumber+'"]');
@@ -160,8 +177,7 @@ async function main(){
    assert.equal(await page.locator('#psn-resource-drawer a[href*="protected-lesson.html"]').count(),0,
     'Internal access-test page should not be in learner menu');
    await assertNoDrawerOverflow(page,width);
-   await page.keyboard.press('Escape');
-   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
+   await closeMenu(page);
    assert.deepEqual(errors.filter(e=>/navigation|drawer/i.test(e)),[]);
    results.push({width,scenario:'existing public guide',stages:5,availableUnits:10,plannedUnits:4,
     supplementalLinksPresent:true,privateSourceNotUsed:true});
@@ -198,7 +214,7 @@ async function main(){
     await sim.screenshot({path:path.join(output,png),fullPage:false});
     screenshots.push({width,png,context:'Unit6 provisional Explore stage'});
    }
-   await sim.keyboard.press('Escape');
+   await closeMenu(sim);
    await sim.locator('#unit').selectOption('3');
    await sim.waitForFunction(()=>new URL(location.href).searchParams.get('unit')==='3');
    await openMenu(sim);
