@@ -1,0 +1,10 @@
+:root{color-scheme:light;--navy:#122847;--gold:#ffe0a3;--blue:#184e82;--ink:#17283d;--line:#bac8d9;font:100%/1.6 system-ui,sans-serif;color:var(--ink);background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:76rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
+header{background:var(--navy);color:white;padding:.7rem 0;border-bottom:.22rem solid var(--gold)}
+header .wrap{display:flex;gap:.9rem;align-items:center}header img{object-fit:contain}header span{display:block;color:#ecf2fa;font-size:.86rem}
+main{padding-bottom:3rem!important}nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;padding:1rem 0;border-bottom:1px solid var(--line)}a{color:var(--blue);text-underline-offset:.15em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #81530a;outline-offset:3px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.16rem 0 .5rem}.eyebrow{font-size:.85rem;letter-spacing:.08em;font-weight:750;margin:1.2rem 0 .2rem}
+label{font-weight:700}.controls{display:flex;gap:.5rem;max-width:39rem}input,button{font:inherit;border:1px solid #687e98;border-radius:.45rem;padding:.4rem .65rem}input{min-width:0;flex:1}button{background:white;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));list-style:none;margin:0;padding:0;gap:.7rem}.grid li{border:1px solid var(--line);background:white;border-radius:.6rem;padding:.85rem 1rem}.grid h2{font-size:1.17rem;line-height:1.38;margin:.18rem 0}.badge{font-size:.81rem;margin:0;color:#334b67;font-weight:700}
+[hidden]{display:none!important}.skip{position:absolute;background:white;left:.5rem;top:-8rem;padding:.45rem}.skip:focus{top:.5rem}
+@media print{body,header,.grid li{background:white;color:black}header span{color:black}#filter,nav,.skip{display:none!important}[data-card][hidden]{display:list-item!important}#results{display:none}.grid{display:block}.grid li{border:0;border-bottom:1px solid #777;border-radius:0;break-inside:avoid;padding:.25rem 0}h1{font-size:24pt}a{color:black}}

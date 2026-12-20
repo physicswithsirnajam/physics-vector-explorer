@@ -1,0 +1,38 @@
+const target=require('./browser-target.cjs');
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),{resolve}=require('node:path');
+(async()=>{const b=await chromium.launch({executablePath:process.env.PSN_CHROME,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+try{for(const width of [320,1280]){
+ const c=await b.newContext({viewport:{width,height:900},reducedMotion:'reduce',offline:true}),p=await c.newPage(),net=[],err=[];
+ const noUnexpectedRequests=await target.setup(c,p);
+ p.on('pageerror',e=>err.push(e.message));
+ const url=target.url(),pick=(role,n)=>p.getByRole(role,{name:n,exact:true});
+ const key=async(l,k='Enter')=>{await l.focus();await p.keyboard.press(k);},id=x=>p.locator('#'+x);
+ const match=async (l,r)=> assert.match(await l.innerText(),r);
+ const title=async val=>{await p.waitForFunction(s=>document.querySelector('h1').textContent.includes(s),val);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);};
+ await p.goto(url);await title('Your next physics step');await match(p.locator('main'),/Recommended: Use the squared speed relationship/);
+ await key(pick('link','See why and choose revision'));await title('Choose what to revise');assert.equal(await p.evaluate(()=>document.activeElement.id),'heading');
+ const energy=p.locator('.revision-root article').filter({hasText:'Work and Energy'}),waves=p.locator('.revision-root article').filter({hasText:'Unit 09'});
+ await match(energy,/Review suggested · 0 correct of 2 distinct prompts/);await match(waves,/Insufficient evidence · 1 correct of 1 distinct prompts/);await match(waves,/not show that this is a strength or a weakness/);
+ const details=energy.locator('summary');await key(details,'Space');await match(energy,/fictional history/);assert.equal(await energy.locator('details li').count(),2);
+ await key(pick('button','Dismiss suggestion'),'Space');await match(id('suggested-label'),/Choose any skill/);assert.equal(await p.evaluate(()=>document.activeElement.id),'suggested-label');assert.equal(await pick('button','Dismiss suggestion').count(),0);await match(energy,/0 correct of 2/);
+ await key(pick('link','Dashboard'));await title('Your next physics step');assert.doesNotMatch(await p.locator('main').innerText(),/Recommended:/);
+ await key(pick('link','See why and choose revision'));await title('Choose what to revise');await key(pick('button','Restore suggestions'),'Space');await match(id('suggested-label'),/Use the squared speed/);
+ await key(pick('link','Review the worked example'));await title('Unit 05 · Work and Energy');assert.match(p.url(),/#desk\/energy$/);
+ await key(pick('link','Revision'));await title('Choose what to revise');
+ await key(pick('link','Practice Waves'));await title('Practice · Waves');assert.match(p.url(),/#practice\/waves$/);await match(p.locator('legend'),/frequency doubles/);
+ await key(pick('radio','Halves'),'Space');await key(pick('button','Check answer'));await key(pick('button','Check answer'));await key(pick('link','See revision evidence'));await title('Choose what to revise');
+ await match(waves,/2 correct of 2 distinct prompts/);await key(waves.locator('summary'),'Space');assert.equal(await waves.locator('details li').count(),2);await match(waves,/this session/);
+ assert.equal(await p.locator('.badge-list [data-earned=true]').count(),0);
+ if(width===320)await p.screenshot({path:'R3_Revision_320.png',fullPage:true});
+ await key(pick('link','Open Waves challenge'));await title('Predict, explore, explain');
+ await key(pick('button','Halves'),'Space');await key(pick('link','Open model and compare'));await title('Explore');await id('slider').focus();for(const k of ['Home','ArrowRight','ArrowRight','ArrowRight'])await p.keyboard.press(k);
+ await key(pick('link','Return to challenge'));await title('Predict, explore, explain');await key(pick('button','Wavelength is inversely proportional to frequency'),'Space');await match(id('points'),/^4$/);
+ await key(pick('link','Revision'));await title('Choose what to revise');assert.equal(await p.locator('.badge-list [data-earned=true]').count(),1);await match(p.locator('.badge-list [data-earned=true]'),/Model explanation/);
+ await key(pick('link','Open Waves challenge'));await title('Predict, explore, explain');await key(pick('radio','2 m'),'Space');await key(pick('button','Check new case'));await key(pick('button','Check new case'));await match(id('points'),/^6$/);
+ await key(pick('link','Revision'));await title('Choose what to revise');assert.equal(await p.locator('.badge-list [data-earned=true]').count(),2);await match(p.locator('.badge-panel'),/separate from practice recommendations, school grades, completion notes and course mastery/);await match(waves,/2 correct of 2 distinct prompts/);
+ if(width===1280)await p.screenshot({path:'R3_Achievement_1280.png',fullPage:true});
+ await key(pick('button','Dismiss suggestion'),'Space');await p.reload();await title('Choose what to revise');await match(waves,/Insufficient evidence · 1 correct of 1 distinct prompts/);assert.equal(await p.locator('.badge-list [data-earned=true]').count(),0);await match(id('suggested-label'),/Use the squared speed/);
+ noUnexpectedRequests();assert.deepEqual(err,[]);
+ console.log(width+'px PASS: keyboard rationale, alternate practice, dismiss/restore w focus and dashboard sync, linked worked route, insufficient evidence safeguards, distinct practice not farmed, challenge thresholds and honest recognitions, refresh resets, 0 unexpected requests/errors');
+ await c.close();
+}}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

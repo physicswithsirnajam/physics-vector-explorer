@@ -45,3 +45,9 @@ Use a catalogue-driven shell with shared tokens for type, spacing, color contras
 ## Engagement guardrails
 
 First demonstrate value without identity or durable records: a voluntary predict–test–explain challenge with a low-distraction completion acknowledgment. Later, distinguish habit, completion, independent practice and mastery; normalize for accessibility and avoid streak punishment. Only after explicit approval and measured learning benefit consider an opt-in learner dashboard, points, badges, spaced recommendations, limited-duration challenges, and nonofficial completion recognition. Never make clicks or screen time the success measure. Measure task completion, explanations and voluntary return at appropriate intervals, without adding tracking unless independently authorized.
+
+## Current status after verified protected Run #13
+
+P0 catalogue correction and P1 four-activity pilot are live in the exact 459-file baseline. The former eight-unit/2,817 Guide finding above is historical, not a current status claim. The Guide, Dashboard and Hub derive current counts from the same catalogue; verification of enrolled view used only a local test fixture. See the [surface register](PORTAL_RENOVATION_SURFACE_REGISTER.md) and [activity register](LAB_RENOVATION_ACTIVITY_REGISTER.csv) for explicit statuses and what remains gated.
+
+The next Units 7 and 9 cohort keeps stable landing and activity routes, all existing models and variants, and the ungraded optional shear classification. A good landing page is not sufficient to declare nine activity workbenches modernized. Record each route's Learn/Explore, accessibility, print, projector and scientific edge-case evidence independently; record what stays classic. Treat student preferences and session plans as temporary and visibly disclose what reload clears. No production checkout/approval, credit, scoring, credential or persistent profile is unlocked by private UI work.
