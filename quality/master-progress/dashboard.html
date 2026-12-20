@@ -129,8 +129,8 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
  $('labDeploymentEvidence').href='https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/'+d.deploymentRun;
  $('labDeploymentEvidence').textContent=d.approvedActivities+'-activity deployment evidence';
  if(counts.reduce((a,b)=>a+b,0)!==d.approvedActivities)throw Error('Deployment totals disagree');
- const direct=source.units.filter(u=>u.inventoryScope.startsWith('direct_print')).length;
- $('labMetrics').replaceChildren(labMetric(d.approvedActivities,'Activities deployed'),labMetric(counts.filter(n=>n>0).length+'/10','Units with deployed activities'),labMetric(source.units.reduce((n,u)=>n+u.numberedPositions.length,0),'Recorded textbook positions'),labMetric(direct+'/10','Direct printed-position reconciliations'));
+ const direct=source.units.filter(u=>u.inventoryScope.startsWith('direct_print')||u.heldPrintPositionCountsByKind).length;
+ $('labMetrics').replaceChildren(labMetric(d.approvedActivities,'Activities deployed'),labMetric(counts.filter(n=>n>0).length+'/10','Units with deployed activities'),labMetric(source.units.reduce((n,u)=>n+(u.heldPrintPositionCountsByKind?u.heldPrintPositionCount:u.numberedPositions.length),0),'Recorded textbook positions'),labMetric(direct+'/10','Direct printed-position reconciliations'));
  const selection=w.nextMilestone.selectionReview;
  if(selection && Number.isSafeInteger(selection.retainedActivities) &&
     Number.isSafeInteger(selection.coreOnlyRehearsalActivities) && Number.isSafeInteger(selection.ownerSelectedActivities) &&
@@ -177,8 +177,9 @@ Promise.all([loadJson('../governance/PHASE_PROGRESS_REGISTER.json'),loadJson('..
  }
  for(const u of source.units){
   const tr=document.createElement('tr'),p=u.numberedPositions,complete=u.inventoryScope.startsWith('direct_print'),known=u.inventoryScope.startsWith('retained_live')||complete;
-  const count=(k)=>p.filter(x=>k.includes(x.kind)).length;
-  const display=(n)=>n>0?String(n)+(known?'':' (indexed)'):known?'0':'Unknown';
+  const held=u.heldPrintPositionCountsByKind;
+  const count=(k)=>held?k.reduce((n,key)=>n+(held[key]||0),0):p.filter(x=>k.includes(x.kind)).length;
+  const display=(n)=>held?String(n)+' (private)':n>0?String(n)+(known?'':' (indexed)'):known?'0':'Unknown';
   const numbered=p.filter(x=>x.status==='live').length,total=d.activitiesByUnit[String(u.unit)]||0;
   if(numbered>total)throw Error('Numbered count exceeds deployed activities');
   [String(u.unit)+' — '+(phase.units.find(x=>x.unit===u.unit)?.title||''),display(count(['example'])),display(count(['assignment'])),display(count(['exercise','end_of_unit'])),u.inventoryScope.replaceAll('_',' '),String(numbered),String(total-numbered),String(total),u.nextEvidence].forEach(v=>addCell(tr,v));$('labRows').append(tr);

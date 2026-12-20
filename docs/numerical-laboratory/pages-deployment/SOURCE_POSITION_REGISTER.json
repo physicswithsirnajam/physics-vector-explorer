@@ -2068,7 +2068,7 @@
     },
     {
       "unit": 10,
-      "inventoryScope": "incomplete_print_reconciliation",
+      "inventoryScope": "reconciled_private_print_metadata_only",
       "numberedPositions": [],
       "liveIndependentOriginalIds": [],
       "liveCount": 0,
@@ -2077,8 +2077,19 @@
         "lab-phys11-u10-pr02"
       ],
       "completion": "not_certified_full_unit",
-      "nextEvidence": "Unit 10 private work authorized after verified Unit 9 closeout. Compare exact NBF Chapter 10 and earlier held working sources before proposing independent practice; zero Unit 10 Lab activities are published.",
-      "selectedIndependentOriginalIds": []
+      "nextEvidence": "Exact print reconciliation complete: 11 direct original method matches and two qualified; all 13 exact records held. Four original groups and nine modes selected for protected preparation only; charge-pair mode separately supplementary. No Unit 10 activity is live.",
+      "selectedIndependentOriginalIds": [
+        "lab-phys11-u10-original-voltage",
+        "lab-phys11-u10-original-force",
+        "lab-phys11-u10-original-radial",
+        "lab-phys11-u10-original-uniform"
+      ],
+      "heldPrintPositionCount": 13,
+      "heldPrintPositionCountsByKind": {
+        "example": 3,
+        "assignment": 3,
+        "exercise": 7
+      }
     }
   ]
 }

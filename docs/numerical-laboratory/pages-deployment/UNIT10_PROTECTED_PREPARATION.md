@@ -1,0 +1,12 @@
+# Unit 10 protected preparation — Electrostatics
+
+The owner approved the exact R3 student scope on 20 December 2026 for preparation only: four independently authored ungraded Learn and Explore groups and nine linked modes. R3 selection SHA-256 `1bcca5f007102fe5ade27c0a1730475ac16116afa8efebeedd9cfe7d8e624289`. The charge-pair mode is supplementary, not a fifth activity. The 13 exact textbook records remain private, with 11 direct and two qualified original-method matches; this is not textbook equivalence, rights clearance for the source or an assessed mapping.
+
+[PR #585](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/585) includes the already verified Unit 9 closeout. Unit 9 is the only live baseline: 108 activities, 439 independently checked files. The Unit 10 candidate adds four activity records and 13 approved assets; navigation and runtime changes are limited to eleven previously published files. All 108 earlier activity records remain unchanged. The unsigned rehearsal has 112 activities and 452 files. Student assets and exact review evidence stay outside the public repository until protected publication; Git contains guards, public-file hashes, and approved original scope metadata only.
+
+## Review and protected handoff
+
+- Check the exact review revision, private rehearsal inventory and archive, Unit 1–10 desktop and mobile navigation, all nine Learn/Explore modes, and the no-removal and 108-record prefix evidence. [Worked-solution and diagram standard](NUMERICAL_LAB_PEDAGOGY_QC.md) applies to every new or materially revised variant.
+- Review and merge are separate from approval to sign or publish. After a separately authorized owner merge, independently confirm exact protected main and rebuild against that revision. The existing owner signature must bind the exact release statement, including final main, approved Unit 1 projection and asset hashes. A rehearsal fingerprint is never a dispatch pin.
+- Use the [owner release launcher standard](OWNER_RELEASE_LAUNCHER_STANDARD.md), [cloud-first release procedure](CLOUD_FIRST_RELEASE.md) and existing independent encrypted recovery and both protected reviewer gates. No key, publication workflow, settings, credentials or authority changes are needed for preparation.
+- Retain the last verified release as recovery baseline and do not recognize a new live count until exact external file identity, route/variant behavior, exclusions and release-switch cleanup are independently verified. Units 1–4 coverage reconciliation remains separate.
