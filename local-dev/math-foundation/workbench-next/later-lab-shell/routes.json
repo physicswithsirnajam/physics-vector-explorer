@@ -1,0 +1,25 @@
+{
+  "unit-09-lab-air-column.html": {
+    "id": "lab-phys11-u09-original-air-resonance",
+    "pageSHA256": "3de1a1e2418690dd3c7bf4a2c72892e0a56fb2b809e3b69adcf7c54fa89f9116",
+    "engine": "classic-air-column",
+    "modeSource": "#scenario",
+    "worked": "#result section:first-child",
+    "model": "#result section:nth-child(2)",
+    "coach": {
+      "measurement": ["Hold the tube opening and fork fixed; compare adjacent resonances, not arbitrary water levels.", "Subtract L₁ from L₂. This cancels a common open-end correction; the spacing is λ/2, not λ/4.", "Use λ = 2(L₂ − L₁), then multiply by f. At 0.152 m and 0.488 m with 500 Hz, ΔL = 0.336 m, λ = 0.672 m, and v = 336 m/s.", "The surface is an air-displacement node, not a pressure node."],
+      "design": ["Use the approximate speed law for ordinary air. It does not model humidity or end correction.", "At 24 °C, v ≈ 331 + 0.60 × 24 = 345.4 m/s. Divide by 425 Hz for λ ≈ 0.8127 m.", "The second allowed resonance is the third harmonic of a closed–open tube, so the ideal length is 3λ/4 ≈ 0.6095 m.", "Do not use λ/2 as the second resonant length. Adjacent resonances differ by λ/2."]
+    }
+  },
+  "unit-10-lab-force.html": {
+    "id": "lab-phys11-u10-original-force",
+    "pageSHA256": "eccc4f4d4b6699422d12eafe41f08004d5da8f38c91856868227fdcc5da7619b",
+    "engine": "classic-psn-electrostatics",
+    "worked": "#worked",
+    "model": "#output",
+    "coach": {
+      "planar": ["Read the coordinates and charge signs first. Convert centimetres to metres and nanocoulombs to coulombs.", "For each source draw the displacement from source to marker. A negative product Qq reverses that direction.", "Add signed x components and signed y components separately, then use them to find net magnitude and angle. For the actual numbers and rounding, use the original worked solution below.", "Do not add the two magnitudes; those vectors need not point in the same direction."],
+      "pair": ["Supplementary ideal point-charge approximation, not binding inside a real atom.", "Convert both multiples of e to coulombs and use the centre-to-centre separation in metres.", "The sign of q₁q₂ determines attraction/repulsion. For the magnitude use k|q₁q₂|/r²; doubling r at fixed charges divides it by four.", "Do not interpret the magnitude graph as a signed force plot. The table identifies the signed force on the right charge."]
+    }
+  }
+}

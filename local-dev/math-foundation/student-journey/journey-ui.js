@@ -56,7 +56,7 @@ document.querySelector('#fixture-signout').onclick=()=>location.reload();
 function render(){
  if(workspace.hidden)return;
  let [page,unit,extra]=location.hash.slice(1).split('/');if(page==='content'){main.querySelector('h1')?.focus();return}let invalid=!Object.hasOwn(nav,page)&&!['challenge','recognition'].includes(page)||Boolean(unit&&!Object.hasOwn(units,unit))||Boolean(extra);if(invalid&&page){page='guide';unit='';}page=page||'dashboard';if(Object.hasOwn(units,unit))lastCtx=unit;const u=lastCtx, t=units[u];routeName=page;
- menu.innerHTML=Object.entries(nav).map(([key,label])=>'<a '+(key===page?'aria-current="page" ':'')+'href="#'+key+(['desk','simulations','practice','labs','builder','progress'].includes(key)?'/'+u:'')+'">'+label+'</a>').join('');
+ menu.innerHTML=Object.entries(nav).map(([key,label])=>'<a '+(key===page?'aria-current="page" ':'')+'href="#'+key+(['desk','simulations','practice','labs','builder','progress','v1challenge'].includes(key)?'/'+u:'')+'">'+label+'</a>').join('');
  let title=nav[page],body='';
  const extraView=cohort?.view(page,u,{units,link,card,status,achievementRows,history});
  if(extraView)({title,body}=extraView);
