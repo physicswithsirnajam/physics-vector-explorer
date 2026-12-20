@@ -21,6 +21,21 @@ for (const page of paths) {
   assert.ok(release.get(page).includes('href="' + url), page);
   assert.ok(!read(page).includes(url), 'Portal scope advertises an unavailable Lab: ' + page);
 }
+const portalPage = 'portal/index.html';
+const enrolled = release.get(portalPage).indexOf('id="enrolled-learner-content"');
+assert.ok(enrolled>0);
+assert.equal(release.get(portalPage).substring(0,enrolled).includes(url),false,
+  'fresh stage must not inject Lab discovery on the sign-in page');
+const restored = filename => filename === portalPage ? read(filename)
+  .replaceAll('data-enrolled-navigation ', '')
+  .replace('<div class="welcome-panel">', '<div class="welcome-panel"><div class="public-demo"></div>') : read(filename);
+const history = createOverlay(fixture, restored, {review:false}).get(portalPage);
+assert.ok(history.includes('<p class="privacy-inline-note"><a data-unit1-lab href="' + url +
+  '">Unit 1 Numerical Laboratory</a> · Public Learn and Explore activities</p><div class="public-demo">'),
+  'old authoring inputs retain their exact legacy insertion for historical rebuild');
+const mixed = filename => filename === portalPage ? read(filename)
+  .replace('<div class="welcome-panel">', '<div class="welcome-panel"><div class="public-demo"></div>') : read(filename);
+assert.throws(()=>createOverlay(fixture, mixed, {review:false}),/stale guest learning anchor/);
 assert.ok(release.get('student-guide.html').includes('href="numerical-laboratory/interface/"'));
 assert.ok(!release.get('portal/simulations.html').includes('or enhanced learning lab is currently mapped to Unit 1'));
 const filename = 'portal/learning-catalog.json';

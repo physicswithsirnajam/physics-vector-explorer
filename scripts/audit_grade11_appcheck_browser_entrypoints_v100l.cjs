@@ -18,7 +18,7 @@ const ENTRIES=Object.freeze([
  Object.freeze({
   page:'portal/index.html',
   module:'portal/app.js',
-  script:'./app.js?v=74',
+  script:'./app.js?v=20261220-signin',
   initializer:'const firebase=initializeApp(firebaseConfig);',
   use:'student sign-in, profiles, enrollment and progress'
  }),

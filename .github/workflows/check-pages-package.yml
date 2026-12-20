@@ -6,6 +6,8 @@ on:
       - '.github/workflows/**pages*.yml'
       - 'docs/numerical-laboratory/pages-deployment/package_pages.py'
       - 'docs/numerical-laboratory/pages-deployment/stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/signin_shell_gate.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_signin_shell_gate.py'
       - 'docs/numerical-laboratory/pages-deployment/unit7_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/unit8_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/unit9_stage.py'
@@ -57,6 +59,7 @@ jobs:
           persist-credentials: false
       - name: Verify deterministic packaging with a synthetic site
         run: |
+          python3 -B docs/numerical-laboratory/pages-deployment/test_signin_shell_gate.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_package_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py

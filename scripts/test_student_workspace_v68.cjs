@@ -113,6 +113,7 @@ async function main(){
    document.getElementById('auth-screen').hidden=true;
    document.getElementById('dashboard-screen').hidden=false;
    document.getElementById('enrolled-learner-content').hidden=false;
+   document.body.classList.add('psn-portal-access-approved','psn-portal-enrollment-approved');
    document.getElementById('enrollment-gate').hidden=true;
    document.getElementById('student-name').textContent='Example Student';
    document.getElementById('student-email').textContent='student@example.invalid';

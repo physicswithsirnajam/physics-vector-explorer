@@ -49,7 +49,8 @@ for(const page of ['portal/unit-07-learning-intro-v145.html','portal/unit-07-top
 const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
 assert.ok(dashboard.includes('Explore available Grade XI resources'),'Units7–10 are discoverable as ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
-assert.ok(dashboard.includes('./release-check-v338.html'));
+assert.ok(!dashboard.includes('href="./release-check-v338.html"'),
+ 'Keep the standalone release diagnostic out of signed-out portal navigation');
 assert.match(hub,/countLabel\(practiceCount\(u\)\)/);
 assert.ok(hub.includes('Number(u.partialTestBuilderMcqCount)>0'),'Public provisional resource access gate preserved');
 assert.equal(json('question-bank/manifest.json').grades.find(g=>g.grade===11).totalPublicBrowserPracticeMcqCount,u8Live.subtotal);

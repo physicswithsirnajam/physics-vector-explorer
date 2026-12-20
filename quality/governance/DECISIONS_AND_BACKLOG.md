@@ -12,6 +12,7 @@
 | D-005 | Keep school scoring, cloud result saves and sensitive student records behind explicit academic/security authorization | V387/V390 release safeguards, project instructions |
 | D-006 | For academic QC, report **amendment candidates first**, label compulsory vs optional and state whether original may remain; do not silently overwrite held history | [V390 review](../master-progress/v390-u9-science-qc-handoff.md) |
 | D-007 | Maintain ChatGPT Project instructions, conversations and curated sources, but back them with GitHub version-controlled status, decisions and handoffs | Project setup; these governance documents |
+| D-008 | Main portal is authentication and privacy only before active enrollment; grade/course navigation never grants authorizations. Preserve free Grade XI pilot and classify already public material as transitional; no new paid, scoring, role or data activation. | Owner reaffirmation, 20 December 2026; [access architecture and regression gates](PORTAL_ACCESS_ARCHITECTURE.md) |
 
 ## Open decisions and approvals — **not yet granted**
 - V390's 16 additional original Unit9 questions: teacher disposition for **each** item, particularly mandatory Q32 and Q39 corrections; individual SLO/cognitive review.

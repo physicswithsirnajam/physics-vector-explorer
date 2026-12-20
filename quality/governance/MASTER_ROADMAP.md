@@ -1,5 +1,9 @@
 # Master roadmap — Physics with Sir Najam learning platform
 
+## Current access-architecture decision · 20 December 2026
+
+Owner-approved direction: a clean signed-out authentication portal; enrolled grade/course workspaces for discovery; backend authorization for protected resource bytes. Correct the login source and protected successor first, then validate the phased migration without withdrawing the existing free Grade XI pilot or expanding public exceptions. [Decision, exposure audit and migration gates](PORTAL_ACCESS_ARCHITECTURE.md).
+
 **Baseline date:** 3 December 2026. **This is a planning/state register, not proof of current deployment.** Status values below are taken from inspected repository records or explicitly labelled unverified ideas; update after checking the real branch and site.
 
 | Workstream | Verified baseline / remaining need | State at baseline | Next gate |

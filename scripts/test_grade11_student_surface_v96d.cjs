@@ -33,7 +33,8 @@ function staticAudit(){
   assert.equal(/https?:\/\/sites\.google\.com/.test(read(name)),false,'No direct URL may appear '+name);
  }
  assert.ok(read('shared/navigation.js').includes("link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')"));
- assert.ok(read('portal/index.html').includes('href="./legacy-hssc-resources.html"'));
+ assert.ok(!read('portal/index.html').includes('href="./legacy-hssc-resources.html"'),
+  'the sign-in shell must not reintroduce the historical notes shortcut');
  assert.ok(read('portal/simulations.html').includes('href="./unit-06-learning-desk-v95a.html"'));
  assert.ok(!read('portal/learning-hub.js').includes('officialSite'));
  assert.ok(!read('shared/navigation.js').includes('verifiedSite'));
@@ -108,7 +109,7 @@ async function browserAudit(){
  assert.equal(await page.locator('a[href="./legacy-hssc-resources.html"]').count(),1);
  await page.goto(base+'portal/index.html',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('a[href*="sites.google.com"]').count(),0);
-  assert.equal(await page.locator('.public-demo a[href="./legacy-hssc-resources.html"]').count(),1);
+  assert.equal(await page.locator('#auth-screen a[href="./legacy-hssc-resources.html"]').count(),0,'no educational entry on signed-out portal');
   await page.goto(base+'portal/simulations.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('a[href*="sites.google.com"]').count(),0);
   assert.equal(await page.locator('header a[href="./unit-06-learning-desk-v95a.html"]').count(),1);
