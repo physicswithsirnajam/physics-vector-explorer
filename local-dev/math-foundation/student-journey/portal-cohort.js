@@ -19,15 +19,63 @@ globalThis.PsnPortalCohort = (() => {
   const href=globalThis.PsnJourneyCatalogue?.routes?.[u]?.laboratory;
   return href==='/numerical-laboratory/interface/?unit=5'||href==='/portal/unit-09-numerical-laboratory.html' ? href:null;
  };
+ const progressStages=[
+  ['solve','Complete the calculation','Get a numerical result with the right unit.'],
+  ['explain','Explain the relationship','Identify the condition that makes the method valid.'],
+  ['transfer','Apply it to a new case','Use the method and justify the condition in a different situation.']
+ ];
+ function progressSnapshot(unit){
+  const snap=globalThis.PsnV1Challenges?.progress?.(unit);
+  if(!snap?.available||!snap.milestones)return null;
+  return Object.fromEntries(progressStages.map(([id])=>[id,snap.milestones[id]===true]));
+ }
+ function progressView(u,{units,link,status}){
+  const unit=units[u], latest=status(u);
+  const records=Object.entries(units).map(([id,data])=>({id,data,steps:progressSnapshot(id)}));
+  const selected=records.find(item=>item.id===u);
+  const steps=selected.steps;
+  const completed=steps?progressStages.filter(([id])=>steps[id]).length:0;
+  const earned=item=>Boolean(item.steps&&progressStages.every(([id])=>item.steps[id]));
+  const emblem=key=>'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none"><path d="M24 4 41 11v13c0 9-8 16-17 20C15 40 7 33 7 24V11z" fill="#142b45" stroke="#aa7820" stroke-width="2.5"/>'+
+   (key==='energy'?'<path d="M14 33h6v-6h5v-6h6v-6m-5 0h5v5" stroke="#ffe5a9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M12 25q4-11 8 0t8 0 8 0" stroke="#ffe5a9" stroke-width="2.8" stroke-linecap="round"/>')+'</svg>';
+  const collection=records.map(item=>'<li class="progress-badge" '+(earned(item)?'data-evidence-complete':'')+'>'+
+    '<span class="progress-emblem" aria-hidden="true">'+emblem(item.id)+'</span>'+
+    '<div><p class="progress-kicker">Unit '+item.data.num+' · '+item.data.title+'</p><h3>Transfer practice</h3>'+
+    '<p class="progress-tag">'+(item.steps?(earned(item)?'Evidence complete in this tab':'Not yet demonstrated'):'Evidence not available')+'</p>'+
+    link('v1challenge','Open '+item.data.title+' challenge',item.id)+'</div></li>').join('');
+  const sample=earned(selected)?
+    '<button type="button" id="progress-sample-toggle" aria-expanded="false" aria-controls="progress-recognition-sheet">Show sample completion note</button>'+
+    '<article class="progress-sheet" id="progress-recognition-sheet" aria-labelledby="progress-sheet-title" hidden>'+
+    '<div class="progress-sheet-brand"><img src="../../../assets/branding/physics-with-sir-najam-logo.png" width="52" height="52" alt="">Physics with Sir Najam</div>'+
+    '<p class="progress-kicker">Private preview · Sample only</p>'+
+    '<h3 id="progress-sheet-title" tabindex="-1">Practice completion note</h3>'+
+    '<p class="progress-sheet-topic">Unit '+unit.num+' · '+unit.title+'</p>'+
+    '<p>In this fictional session, the practice evidence shows a completed calculation, an explanation of the relationship, and application to one new example.</p>'+
+    '<p class="progress-sheet-disclaimer">Not a grade, official certificate, or claim of course mastery. No personal details are included.</p>'+
+    '<button id="progress-print-sample" type="button">Print sample note</button></article>':
+    '<p>The optional sample note becomes available when the selected unit shows all three kinds of practice evidence.</p>';
+  const reviewed=latest.rows.filter(row=>!row.seed).length;
+  return {title:'My Progress',body:breadcrumbs(link,u)+
+    '<div class="progress-review"><p class="notice">Private simulation only. No student record is kept. Starter examples are fictional, and this tab’s activity is cleared on reload or sign-out. Nothing here affects grades or access.</p>'+
+    '<nav aria-label="Progress unit" class="progress-units">'+records.map(item=>'<a href="#progress/'+item.id+'"'+(item.id===u?' aria-current="location"':'')+'>'+item.data.title+'</a>').join('')+'</nav>'+
+    '<section class="card progress-focus" aria-labelledby="progress-focus-heading"><p class="progress-kicker">Unit '+unit.num+' · '+unit.title+'</p>'+
+    '<h2 id="progress-focus-heading">What you demonstrated</h2>'+
+    '<p>'+ (steps?'<span class="progress-ticks" aria-hidden="true">'+progressStages.map(([id])=>'<span '+(steps[id]?'data-done':'')+'></span>').join('')+'</span><strong>'+completed+' of 3 evidence steps demonstrated</strong>':'<strong>Challenge evidence is not available in this view.</strong>')+'</p>'+
+    '<ul class="progress-evidence">'+progressStages.map(([id,label,why])=>'<li><div><strong>'+label+'</strong><span>'+why+'</span></div>'+
+       '<span class="progress-tag" '+(steps?.[id]?'data-done':'')+'>'+(steps?(steps[id]?'Demonstrated':'Not yet demonstrated'):'Unavailable')+'</span></li>').join('')+'</ul>'+
+    '<p class="actions">'+link('v1challenge','Continue the optional challenge',u,true)+'</p></section>'+
+    '<section class="card" aria-labelledby="progress-practice-heading"><h2 id="progress-practice-heading">Evidence for revision</h2>'+
+    '<p>'+reviewed+' distinct practice prompts checked in this tab for this unit. Fictional starter results and regular practice inform revision; only optional challenge evidence earns a badge.</p>'+
+    '<p>'+link('revision','See what informed the revision suggestion',u)+'</p></section>'+
+    '<section class="card progress-collection" aria-labelledby="progress-collection-heading"><h2 id="progress-collection-heading">Badge collection</h2>'+
+    '<p>A transfer badge requires a correct calculation, an explanation and application in a new case. Badges are optional and carry no ranking or school credit.</p><ul class="progress-badge-grid">'+collection+'</ul></section>'+
+    '<section class="card progress-recognition" aria-labelledby="progress-recognition-heading"><h2 id="progress-recognition-heading">Optional printable recognition</h2>'+
+    '<p>This sample describes the practice you demonstrated. It is not a downloadable learner credential.</p>'+sample+'</section></div>'};
+ }
  function view(page,u,{units,link,card,status,achievementRows}) {
   const data=units[u];
   if(page==='v1challenge')return PsnV1Challenges.view(u,{link,title:data.title});
-  if(page==='progress'){
-   const e=status(u);
-   return {title:'My Progress',body:breadcrumbs(link,u)+note('Fictional practice and work from this tab only. This is neither a grade nor an official measure of mastery.')+
-    '<div class="grid">'+card('Unit '+data.num+' · '+data.title,e.c+' out of '+e.n+' distinct prompts answered correctly. Open Revision to see which evidence was used.',link('revision','Explain my revision suggestion','',true))+
-    '<section class="card"><h2>Evidence from the challenge</h2>'+achievementRows(u)+'<p>'+link('challenge','Continue the optional challenge',u)+'</p></section></div>'};
-  }
+  if(page==='progress')return progressView(u,{units,link,status});
   if(page==='builder'){
    return {title:'Test Builder preview',body:breadcrumbs(link,u)+note('This preview builds an ungraded practice plan. No test is submitted, scored, or stored.')+
      '<form class="card" id="cohort-builder"><fieldset><legend>What would you like to practise?</legend><label for="cohort-unit">Grade XI unit</label><select id="cohort-unit"><option value="energy" '+(u==='energy'?'selected':'')+'>Unit 5 · Work and Energy</option><option value="waves" '+(u==='waves'?'selected':'')+'>Unit 9 · Waves</option></select></fieldset><button type="submit">Preview practice plan</button><p id="cohort-builder-result" role="status"></p><div id="cohort-builder-actions" class="actions" hidden></div></form>'+
@@ -51,6 +99,23 @@ globalThis.PsnPortalCohort = (() => {
  const guide=(link,u)=>'<section class="card"><h2>Finding the right kind of practice</h2><p>Use the Unit Desk for worked examples, the Laboratory for experimenting and Test Builder when you want a practice plan.</p><p class="actions">'+link('labs','See the Laboratory catalogue',u)+link('builder','See the ungraded practice planner',u)+portalLink('/student-guide.html','Read the current portal Student Guide')+'</p></section>';
  function bind(page,u){
   globalThis.PsnV1Challenges?.bind(page,u);
+  if(page==='progress'){
+   const preview=document.querySelector('#progress-sample-toggle');
+   const sheet=document.querySelector('#progress-recognition-sheet');
+   if(preview&&sheet){
+    preview.onclick=()=>{
+     sheet.hidden=!sheet.hidden;
+     preview.setAttribute('aria-expanded',String(!sheet.hidden));
+     preview.textContent=sheet.hidden?'Show sample completion note':'Hide sample completion note';
+    };
+    document.querySelector('#progress-print-sample').onclick=()=>{
+     if(sheet.hidden)return;
+     document.body.classList.add('progress-printing');
+     try{window.print();}
+     finally{document.body.classList.remove('progress-printing');}
+    };
+   }
+  }
   if(page==='builder'){
    const form=document.querySelector('#cohort-builder');
    const result=document.querySelector('#cohort-builder-result');

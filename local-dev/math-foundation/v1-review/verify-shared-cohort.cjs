@@ -7,8 +7,10 @@ const fs=require('node:fs'),path=require('node:path');
  assert.equal(origin.hostname,'127.0.0.1','Synthetic loopback only');
  const root=new URL('/numerical-laboratory/interface/',origin);
  const data=(await (await fetch(new URL('approved-activities.js',root))).text()).replace(/^.*? = /,'');
- const records=JSON.parse(data.split(';globalThis.PSNAcademicOnly')[0]).filter(x=>['Unit 1','Unit 2'].includes(x.unit));
- assert.equal(records.length,26);
+ const selection=(process.env.PSN_UNITS||'1,2').split(',').map(k=>'Unit '+k);
+ const records=JSON.parse(data.split(';globalThis.PSNAcademicOnly')[0]).filter(x=>selection.includes(x.unit)&&!x.route);
+ assert.ok(records.length>0&&records.length===new Set(records.map(x=>x.id)).size);
+ if(!process.env.PSN_UNITS)assert.equal(records.length,26);
  const browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
  const result=[];
  try {
@@ -45,7 +47,7 @@ const fs=require('node:fs'),path=require('node:path');
      check(usesTable?'Dimensional model and readable data table':'Model and accessible graph',await p.locator('#diagram').isVisible()&&(usesTable
        ? await p.locator('#data table').isVisible()&&(await p.locator('#rows tr').count())>0
        : await p.locator('#graph[role="img"]').isVisible()&&Boolean(await p.locator('#graph').getAttribute('aria-labelledby'))));
-     check('Unit-specific return',new URL(await p.locator('.lab-desk-return').getAttribute('href'),route).pathname.endsWith('/unit-'+r.unit.slice(5).padStart(2,'0')+'.html'));
+     check('Unit-specific return',new URL(await p.locator('.lab-desk-return').getAttribute('href'),route).pathname.endsWith('/unit-'+r.unit.slice(5).padStart(2,'0')+(r.unit==='Unit 6'?'-numerical-laboratory':'')+'.html'));
      await button('#hint');
      check('Progressive first hint',(await p.locator('#hints li').count())===1&&(await val('#hints li'))===r.hints[0]);
      await button('#modes [data-mode="explore"]');
@@ -94,8 +96,9 @@ const fs=require('node:fs'),path=require('node:path');
    await ctx.close();
   }
  } finally{await browser.close();}
- const report={widths:[320,1280],classification:'Targeted shared-interface baselines and interaction, not full V1 signoff',results:result};
+ const report={selection,widths:[320,1280],classification:'Targeted shared-interface baselines and interaction, not full V1 signoff',results:result};
  fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  for(const a of result.filter(x=>x.issues.length))console.log(a.width,a.id,a.issues);
+ if(result.some(x=>x.issues.length))process.exitCode=1;
  console.log('Targeted unit/width journeys:',result.length,'without issues:',result.filter(r=>!r.issues.length).length);
 })().catch(e=>{console.error(e);process.exitCode=1;});

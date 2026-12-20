@@ -39,6 +39,39 @@
   document.querySelector('#reset')?.addEventListener('click',()=>queueMicrotask(coach));
  }
  addEventListener('hashchange',coach);coach();
+ if(entry.readableGraph){
+  const svg=document.querySelector(entry.readableGraph);
+  if(svg){
+   const figure=svg.closest('figure');
+   const plot=e('div','');plot.className='psn-private-plot-scroll';plot.id='psn-private-zoom-plot';
+   svg.before(plot);plot.append(svg);
+   const hint=e('p','Swipe the graph or use the arrow keys to see both axes.');
+   hint.className='psn-private-plot-hint';hint.hidden=true;
+   const zoom=button('Enlarge graph labels',()=>{
+    const enlarged=plot.classList.toggle('plot-zoomed');
+    zoom.setAttribute('aria-pressed',String(enlarged));
+    zoom.textContent=enlarged?'Fit graph to width':'Enlarge graph labels';
+    hint.hidden=!enlarged;
+    if(enlarged){
+     plot.tabIndex=0;plot.setAttribute('role','region');
+     plot.setAttribute('aria-label','Enlarged graph; use horizontal arrow keys to inspect the axis');
+     plot.focus();
+    }else{
+     plot.removeAttribute('tabindex');plot.removeAttribute('role');plot.removeAttribute('aria-label');
+     plot.scrollLeft=0;zoom.focus();
+    }
+   });
+   zoom.className='psn-private-plot-control';
+   zoom.setAttribute('aria-controls',plot.id);zoom.setAttribute('aria-pressed','false');
+   plot.addEventListener('keydown',event=>{
+    if(!plot.classList.contains('plot-zoomed')||event.altKey||event.ctrlKey||event.metaKey)return;
+    const delta=event.key==='ArrowLeft'?-90:event.key==='ArrowRight'?90:0;
+    if(delta){event.preventDefault();plot.scrollLeft+=delta;}
+    if(event.key==='Escape'){event.stopPropagation();zoom.click();}
+   });
+   if(figure)plot.before(zoom,hint);
+  }
+ }
  const stamp=e('p','Physics with Sir Najam · Private ungraded review');stamp.className='psn-private-print';
  strip.append(heading,controls,details);(entry.toolsBefore?document.querySelector(entry.toolsBefore)||worked:worked).before(strip);model.before(stamp);model.classList.add('psn-private-model');
 })();

@@ -3,7 +3,7 @@ import argparse,csv,hashlib,json,re
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for key in ('site','prior_register','evidence','output'): p.add_argument(key,type=Path)
-p.add_argument('--benchmark',type=Path,help='Exact shared-workbench targeted two-width report')
+p.add_argument('--benchmark',type=Path,action='append',default=[],help='Exact shared-workbench targeted two-width report (repeatable)')
 a=p.parse_args()
 catalogue=a.site/'numerical-laboratory/interface/approved-activities.js'
 raw=catalogue.read_bytes()
@@ -14,13 +14,14 @@ assert len(active)==len(prior)==112 and {r['id'] for r in active}==prior.keys()
 tested=json.loads(a.evidence.read_text())
 assert set(tested)<=prior.keys()
 benchmark=set()
-if a.benchmark:
-    report=json.loads(a.benchmark.read_text())
+for evidence in a.benchmark:
+    report=json.loads(evidence.read_text())
     attempts=report['results']
     pairs={(r['id'],r['width']) for r in attempts if not r['issues']}
     assert len(pairs)==len(attempts) and report['widths']==[320,1280]
-    benchmark={key for key,width in pairs if (key,320) in pairs and (key,1280) in pairs}
-    assert len(benchmark)*2==len(pairs) and benchmark.isdisjoint(tested) and benchmark <= prior.keys()
+    complete={key for key,width in pairs if (key,320) in pairs and (key,1280) in pairs}
+    assert len(complete)*2==len(pairs) and complete <= prior.keys()
+    benchmark.update(complete - tested.keys())
 rows=[]
 for r in active:
     aid=r['id'];route=r.get('route') or 'numerical-laboratory/interface/#'+aid
@@ -44,10 +45,10 @@ for r in active:
     interactions=lane.get('interaction','Pending per-activity desktop/mobile/keyboard and print check')
     if aid in benchmark:
         scope='Retained shared shell benchmark, targeted regression only; no migration'
-        academic='Retained 26/26 independent per-ID numerical or dimensional baseline checks; no new academic approvals'
+        academic='Established per-record numerical or dimensional baseline evidence retained; no new academic approvals'
         interactions='320/1280 exact route, worked result, variant entry, invalid input, reset, hint, model, classroom and print-mode regression; separate full visual and assistive-technology review pending'
         variant='Exploration sample rechecked; exhaustive mode/input boundaries pending'
-    level='targeted_private_change' if aid in tested else 'targeted_retained_benchmark' if aid in benchmark else 'baseline_route_inventory_only'
+    level=lane.get('level','targeted_private_change') if aid in tested else 'targeted_retained_benchmark' if aid in benchmark else 'baseline_route_inventory_only'
     rows.append(dict(id=aid,unit=r['unit'],title=r['title'],canonical_route=route,source_type=source.get('type'),
         academic_alignment=source.get('alignment') or source.get('assessment') or 'Not specified in public record',
         baseline='Run14 pinned catalogue and canonical file present',baseline_file_sha256=hashlib.sha256(payload).hexdigest(),
