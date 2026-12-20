@@ -1,8 +1,10 @@
 # Current project state and handoff
 
-## Highest-priority next gate · 20 December 2026
+## Current gate · 20 December 2026
 
-Prepare and review a separately scoped login remediation before more student-facing renovation: the verified protected run 13 composite puts ten Grade XI Lab links inside the signed-out portal. Authoring HTML also exposes learning links. Preserve the exact run 13 predecessor and its 112 activities/3,206 provisional MCQs, and retest the reviewed successor at the true output. Direct public URLs remain transitional, not authenticated. See [verified reproduction, permanent policy and staged authorization migration](PORTAL_ACCESS_ARCHITECTURE.md). PR #589 remains private staging work and is not authorized to merge.
+Keep [protected Run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709) unchanged: 459 signed public files, 112 retained activities and 3,206 provisional MCQs. Sign-in-first and enrolled-grade discovery remain mandatory; old static URLs are transitional, not authenticated. [Draft PR #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) is the private V1 modernization review. Use the V1 acceptance checklist and exact activity register. Hosted enforcing-origin validation and remaining per-activity checks are not deployment approval.
+
+## Historical repository snapshot
 
 **Snapshot prepared:** 3 December 2026 (Pakistan time)  
 **Repository:** [physicswithsirnajam/physics-vector-explorer](https://github.com/physicswithsirnajam/physics-vector-explorer)  

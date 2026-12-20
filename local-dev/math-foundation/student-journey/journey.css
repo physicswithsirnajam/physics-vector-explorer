@@ -34,3 +34,4 @@ main h1:focus{outline:2px solid var(--blue);outline-offset:4px;border-radius:.2r
 .v1-stage{max-width:56rem}
 .v1-stage output{display:block;margin-block:.55rem}
 @media print{#v1-recognition{break-inside:avoid}.v1-stage form{display:none}.v1-stage{max-width:none}}
+@media print {body.v1-print-note .v1-stage>:not(.card:has(#v1-recognition)),body.v1-print-note .v1-stage .card:has(#v1-recognition)>:not(#v1-recognition),body.v1-print-note #v1-print,body.v1-print-note #fixture-signout,body.v1-print-note #content>.label,body.v1-print-note #heading{display:none!important}}
