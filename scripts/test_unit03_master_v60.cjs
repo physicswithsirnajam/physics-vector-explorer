@@ -139,7 +139,8 @@ async function browserAudit(){
   await page.waitForFunction(()=>document.getElementById('availabilityCount').textContent.includes('844 eligible MCQ'));
   assert.equal(await page.locator('input[name="unit"]:checked').count(),3);
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(n=>document.getElementById('question-total').textContent===String(n),u8Live.subtotal);
+  await page.waitForFunction(n=>Number(document.getElementById('question-total')?.textContent.replace(/,/g,''))===n,
+    require('../question-bank/manifest.json').grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
   assert.match(await page.locator('[data-unit="3"] .count').textContent(),/220 MCQs/);
   await page.setViewportSize({width:390,height:844});
   const width=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);

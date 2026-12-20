@@ -30,9 +30,10 @@ function staticReview(){
  assert.ok(nav.includes("group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');"),'Original unit-group data attribute must be preserved');
  assert.match(nav,/Future units · 11–14/); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
- assert.match(guide,/Explore Grade XI Units 1–8/);
- assert.match(guide,/for\(let n=1;n<=6;n\+\+\)/);
- assert.match(guide,new RegExp('question-total">'+u8Live.subtotal));
+ assert.match(guide,/Explore Grade XI study and practice/);
+ assert.ok(guide.includes("from './portal/practice-availability.js'"));
+ assert.equal(require('../portal/practice-availability.js').describeGradePractice(catalog).total,
+  manifest.grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
  assert.match(builder,/id="unit7-8-study-access"/);
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);

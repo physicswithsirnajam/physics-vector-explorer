@@ -128,7 +128,7 @@ async function verifyBrowser(){
   await page.screenshot({path:path.join(qa,'03-student-guide-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[],'new guide must not throw browser JS exceptions');
   assert.deepEqual(missing,[],'all local guide and Test Builder assets must load');
-  console.log('PASS V57+V236 browser: original five learning desks, Unit6 practice, Unit7–8 unscored study, 2250 available MCQs, mixed-unit Test Builder, official logo and 390px mobile.');
+  console.log('PASS V57+V236 browser: original five learning desks, Unit6 practice, Unit7–8 unscored study, current catalogue availability, mixed-unit Test Builder, official logo and 390px mobile.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 (async()=>{validateCatalog();await verifyBrowser()})().catch(e=>{console.error('FAIL V57',e);server.close();process.exitCode=1});

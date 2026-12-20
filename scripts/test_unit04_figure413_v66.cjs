@@ -167,7 +167,8 @@ async function browserCheck(){
   assert.match(await page.locator('#unitStats').textContent(),/Unit 4/);
   assert.equal(await page.locator('#save-result').isDisabled(),true);
   await page.goto(base+'student-guide.html',{waitUntil:'networkidle'});
-  await page.waitForFunction(n=>document.getElementById('question-total')?.textContent===String(n),u8Live.subtotal);
+  await page.waitForFunction(n=>Number(document.getElementById('question-total')?.textContent.replace(/,/g,''))===n,
+    require('../question-bank/manifest.json').grades.find(g=>g.grade===11).currentLiveBrowserPracticeMcqCount);
   assert.match(await page.locator('[data-unit="4"] .count').textContent(),/640 MCQs/);
   assert.deepEqual(errors,[]);
   console.log('PASS V66 Chromium: exact source Q38, full Q69–72 figure scenario, loaded SVG, mobile, 640 U4, 860 mixed and 1690 guide; no saved scores');
