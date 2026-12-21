@@ -299,3 +299,8 @@ compact drawer coverage of the 20 catalogue entry surfaces, and a
 separate Unit 7 Phase A source recovery. Hosted validation, qualified
 teacher, physical accessibility/print and protected publication are
 explicitly open. Run #14 and syllabus-wide live counts are unchanged.
+
+
+## 21 December cohort update
+
+The [programme register](V1_PROGRAMME_PROGRESS.json) and [cohort receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md) track 81 of 112 technically ready in the canonical private Laboratory, seven ungraded tab-only challenges, standalone navigation coverage, local entitlement fixtures and exact hosted evidence separately. Grade XI Unit 7 Phase A is open: V447-R1 screened against 240 exact prior originals and the recovered guide; 102 live Unit 7 items and 3,206 Grade XI items remain unchanged. No approval or deployment follows.

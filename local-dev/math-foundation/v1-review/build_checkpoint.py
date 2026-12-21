@@ -9,14 +9,14 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 PIN=re.compile(r"[a-f0-9]{64}")
 REV=re.compile(r"[a-f0-9]{40}")
 MAXIMUM=20*1024*1024
-DENIED={".env",".git",".aws",".ssh","credentials.json","firebase-debug.log","node_modules"}
+DENIED={".env",".git",".aws",".ssh","credentials.json","firebase-debug.log","node_modules","__pycache__",".pytest_cache",".mypy_cache"}
 
 
 def check_path(name):
     if (not name or name!=PurePosixPath(name).as_posix() or name.startswith("/")
             or any(p in {".","..",""} or p.casefold() in DENIED for p in name.split("/"))
             or "\\" in name or any(ord(c)<32 or ord(c)==127 for c in name)
-            or PurePosixPath(name).suffix.casefold() in {".pem",".key",".pfx",".p12",".secrets"}):
+            or PurePosixPath(name).suffix.casefold() in {".pem",".key",".pfx",".p12",".secrets",".pyc",".pyo",".tmp",".swp",".bak"}):
         raise ValueError("Unapproved checkpoint path: "+name)
 
 

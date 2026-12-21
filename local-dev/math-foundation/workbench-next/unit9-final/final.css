@@ -1,0 +1,58 @@
+body.u09-air-v1{max-width:76rem}
+.u09-print-brand,.u09-state{display:none}
+.u09-air-v1 header .u09-screen-brand{display:flex;align-items:center;gap:.6rem;color:#233952;font-weight:750}
+.u09-screen-brand img{width:40px;height:40px;object-fit:contain}
+.u09-air-v1 .u09-math{white-space:normal;font:600 1.05em/1.4 Georgia,serif}
+.u09-math math{display:inline math}
+.u09-air-v1 #conclusions{font-weight:600}
+.u09-air-v1 .u09-project-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:.65rem;margin-block:.6rem}
+.u09-air-v1 .u09-project-summary{grid-column:1/-1;background:#fbf1d7;padding:.5rem .7rem;margin:0}
+.u09-air-v1 .u09-project-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.u09-air-v1 .u09-project-figures>*{min-width:0}
+.u09-air-v1.u09-air-project header{margin:.25rem 0;padding:.35rem .65rem}
+.u09-air-v1.u09-air-project header h1{font-size:clamp(1.4rem,3vw,2rem);margin:.2rem 0}
+.u09-air-v1.u09-air-project .u09-screen-brand img{width:30px;height:30px}
+.u09-air-v1.u09-air-project header>p:not(.u09-state){display:none}
+.u09-air-v1.u09-air-project nav[aria-label="Learning modes"]{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem}
+.u09-air-v1.u09-air-project nav label{font-size:.84rem}
+.u09-air-v1.u09-air-project :is(nav select,nav button){min-height:40px}
+.u09-air-v1.u09-air-project .u09-project-board fieldset{margin:.35rem 0;padding:.45rem}
+.u09-air-v1.u09-air-project .controls{gap:.35rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.u09-air-v1.u09-air-project label{font-size:.85rem}
+.u09-air-v1.u09-air-project .u09-project-figures svg{max-height:210px}
+.u09-air-v1.u09-air-project .u09-project-figures h3{margin:.5rem 0;font-size:1em}
+.u09-air-v1.u09-air-project figcaption{font-size:.8rem}
+.u09-air-v1.u09-air-project #hint{display:none}
+@media(max-width:700px){
+ .u09-air-v1 .u09-project-board,.u09-air-v1 .u09-project-figures{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (min-width:960px) and (min-height:680px){
+ .u09-native-v1.projector #lesson>.tools{margin-block:.28rem}
+ .u09-native-v1.projector #lesson .grid{gap:.55rem}
+ .u09-native-v1.projector #methodTitle{font-size:1.15rem}
+ .u09-native-v1.projector #diagram svg,.u09-native-v1.projector #graph svg{max-height:218px}
+ .u09-native-v1.projector #model-panel{min-width:0}
+ .u09-native-v1.projector #results .readouts{gap:.25rem}
+ .u09-native-v1.projector #results dd{font-size:1.05rem}
+ .u09-native-v1.projector #diagramText{font-size:.82rem}
+ .u09-native-v1.projector .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.u09-air-v1{max-width:none;margin:0;padding:0;background:#fff;color:#172b43;font:10pt/1.32 system-ui}
+ .u09-air-v1 .u09-screen-brand{display:none!important}
+ .u09-air-v1 .u09-print-brand{display:flex;align-items:center;gap:2mm;font-weight:650;border-bottom:1pt solid #997129;padding-block-end:1mm}
+ .u09-print-brand img{width:8mm;height:8mm;object-fit:contain}
+ .u09-air-v1 .u09-state{display:block;font-weight:700}
+ .u09-air-v1 header{border:none;margin:0;padding:0}
+ .u09-air-v1 header h1{font-size:16pt;margin:2mm 0}
+ .u09-air-v1 :is(nav,button,#inputs,#u09-more-hints,.u09-project-board){display:none!important}
+ .u09-air-v1 section{margin:1.5mm 0;padding:1.5mm 2mm;break-inside:auto}
+ .u09-air-v1 :is(h2,h3){margin:1mm 0;font-size:11.5pt;break-after:avoid}
+ .u09-air-v1 p{max-width:none;margin:1.25mm 0}
+ .u09-air-v1 #result>section:nth-of-type(2){break-before:page}
+ .u09-air-v1 .pair{grid-template-columns:1fr 1.4fr}
+ .u09-air-v1 figure{break-inside:avoid}
+ .u09-air-v1 svg{max-height:58mm;width:100%;height:auto}
+ .u09-native-v1 #lesson .label{max-width:100%;overflow-wrap:anywhere}
+}

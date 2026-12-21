@@ -325,3 +325,8 @@ compact drawer coverage of the 20 catalogue entry surfaces, and a
 separate Unit 7 Phase A source recovery. Hosted validation, qualified
 teacher, physical accessibility/print and protected publication are
 explicitly open. Run #14 and syllabus-wide live counts are unchanged.
+
+
+## Private review checkpoint: 81 of 112
+
+See the [exact receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md). The remaining activities, qualified teacher decisions, physical classroom/printer/screen-reader review, hosted security and protected publication gates remain separate.

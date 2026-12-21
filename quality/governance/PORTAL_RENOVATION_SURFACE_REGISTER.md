@@ -95,3 +95,8 @@ compact drawer coverage of the 20 catalogue entry surfaces, and a
 separate Unit 7 Phase A source recovery. Hosted validation, qualified
 teacher, physical accessibility/print and protected publication are
 explicitly open. Run #14 and syllabus-wide live counts are unchanged.
+
+
+### Standalone navigation inventory
+
+All 16 distinct standalone canonical Laboratory activity paths plus seven practice/reference pages in this increment passed 320/390/1280 drawer checks. The full 124-path static inventory keeps 80 unresolved legacy/no-loader contexts visible. See the [cohort receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md).

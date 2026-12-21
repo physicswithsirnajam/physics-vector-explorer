@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 import mimetypes
+import re
 from pathlib import Path
 import tarfile
 from urllib.parse import unquote, urlsplit, urljoin
@@ -317,6 +318,31 @@ UNIT9_WAVE_ROUTES={
         'f0a2bb0a353c3054f02b74880c548b1615b0a1c77d83acf9ff35e97203971342',
         '31e436844368a4670b9c64c701d17d50cf1f190b210b5fb26fd761c3a878bc19'),
 }
+
+def mount_unit9_final(exact):
+    """Reviewed Unit 9 paths and motion-free variants; signed solvers unchanged."""
+    folder=HERE.parent/'workbench-next/unit9-final'
+    pins=json.loads((folder/'PINS.json').read_text())
+    expected={'/portal/unit-09-lab-air-column.html','/portal/unit-09-lab-beats-and-analyzer.html'}
+    if set(pins['sources'])!=expected or set(pins['assets'])!={'/_u9-final/final.css','/_u9-final/final.js'}:
+        raise ValueError('Unexpected Unit 9 final scope.')
+    if any(sha256(exact[route]).hexdigest()!=pin for route,pin in pins['unchanged'].items()):
+        raise ValueError('Unit 9 immutable workbench source mismatch.')
+    change={}
+    for route,pin in pins['sources'].items():
+        raw=exact[route]
+        replacement=(folder/(Path(route).stem+'.template')).read_bytes()
+        if sha256(raw).hexdigest()!=pin['before'] or sha256(replacement).hexdigest()!=pin['after']:
+            raise ValueError('Unit 9 final route pin mismatch: '+route)
+        if route.endswith('air-column.html') and raw.split(b'<script>',1)[1].split(b'</script>',1)[0]!=replacement.split(b'<script>',1)[1].split(b'</script>',1)[0]:
+            raise ValueError('Unit 9 air column signed inline engine changed.')
+        change[route]=replacement
+    for route,pin in pins['assets'].items():
+        asset=(folder/Path(route).name).read_bytes()
+        if route in exact or sha256(asset).hexdigest()!=pin:
+            raise ValueError('Unexpected Unit 9 final presentation asset: '+route)
+        change[route]=asset
+    exact.update(change)
 
 def mount_unit9_waves(exact):
     """Use the audited review-only Waves routes, never the production origin."""
@@ -647,6 +673,112 @@ def mount_unit3_gravity(exact):
         raise ValueError('Expected one canonical Unit 3 projector controller.')
     exact.update({key:joined,route:panel.replace(marker,b"['03','04','05','07','09','10','11','12','13','15','16']",1)})
 
+def mount_unit3_final(exact):
+    """Apply the final three reviewed presentations to the existing motion component."""
+    folder=HERE.parent/'workbench-next/unit3-final'
+    data_bytes=(folder/'corrections.json').read_bytes()
+    style=(folder/'projector-add.css').read_bytes()
+    sha=lambda b:sha256(b).hexdigest()
+    if (sha(data_bytes)!='ca083af7dbd3d6f6a5e07697e184abba3aa29c992aff0e3d36a2edeaf042eb38'
+        or sha(style)!='0e8d4f3c1642ec0e6d02132b23e8a5cf5c2310cb3cbdbf569a7beac511b56830'):
+        raise ValueError('Unreviewed Unit 3 final presentation asset.')
+    data=json.loads(data_bytes)
+    key='/numerical-laboratory/motion-review.js'; original=exact[key]
+    if sha(original)!='52512923b488d73f46ae409257f22d90cd1d69e5fe30f5e8ce83e008ce2ccdb6':
+        raise ValueError('Unexpected prior Unit 3 motion display.')
+    source=original.decode()
+    for keyid,begin,end in [('recoil',"'motion-recoil-frames': {...worked","}),setup:gapSetup}"),('impulse',"'motion-impulse-rail': {...worked","}),setup:gapSetup}"),('paired',"'paired-kinematics': worked","\n    }),")]:
+        i=source.index(begin);j=source.index(end,i);before=source[i:j]
+        if keyid=='paired':
+            p=before.index('        substitution:');q=before.index('        results:',p)
+            after=before[:p]+'        substitution: '+data[keyid]['substitution']+',\n        intermediate: '+data[keyid]['intermediate']+',\n'+before[q:]
+        else:
+            p=before.index('substitution:');q=before.index(',results:',p)
+            after=before[:p]+'substitution:'+data[keyid]['substitution']+',intermediate:'+data[keyid]['intermediate']+before[q:]
+        source=source[:i]+after+source[j:]
+    # Update accessible descriptions for existing points; model and graph geometry stay untouched.
+    old="          improved?'Current '+label+"
+    if source.count(old)!=1: raise ValueError('Unexpected Unit 3 result graph anchor.')
+    source=source.replace(old,"          (improved||/^lab-phys11-u03-original-alt(?:14|17|18)$/.test(item.id))?'Current '+label+",1)
+    anchor="        if(improved){"
+    if source.count(anchor)!=1: raise ValueError('Unexpected Unit 3 caption anchor.')
+    source=source.replace(anchor,'''        if(item.id==='lab-phys11-u03-original-alt17'){
+          byId('interpretation').textContent=inputs.w===0?'There is no recoil in either trial at zero release speed. For the same positive quoted speed, trial B has smaller A recoil magnitude.':item.interpretation;
+        }
+        if(improved){''',1)
+    caption="desc.textContent='Gliders A and B separate in opposite directions; in trial A quoted speed is lab-frame, in trial B relative to glider A. Arrow lengths illustrative.';"
+    if source.count(caption)!=1:
+        raise ValueError('Unexpected recoil model-description anchor.')
+    source=source.replace(caption, "desc.textContent=p.w===0?'Both gliders remain at rest, with no separation in either trial at zero quoted release speed.':'Gliders A and B separate in opposite directions; in trial A quoted speed is lab-frame, in trial B relative to glider A. Arrow lengths illustrative.';", 1)
+    candidate=source.encode()
+    route='/private-review/unit3-collisions/projector.js'
+    old=b"['03','04','05','07','09','10','11','12','13','15','16']"
+    panel=exact[route]
+    if panel.count(old)!=1: raise ValueError('Unexpected Unit 3 projector owner.')
+    exact[route]=panel.replace(old,b"['03','04','05','07','09','10','11','12','13','14','15','16','17','18']",1)
+    if sha(candidate)!='53a727022b2325b11da1b30ea2d735e99693bc03581ba4b4bf2dbf1e16dde6f5':
+        raise ValueError('Final Unit 3 presentation differs from reviewed output.')
+    exact[key]=candidate
+    exact['/private-review/unit3-collisions/projector.css']+=style
+
+def mount_unit1_uncertainty(exact):
+    """Use the existing centre workbench and projector coordinator for five routes."""
+    folder=HERE.parent/'workbench-next/unit1-uncertainty'
+    route='/numerical-laboratory/interface/uncertainty-views.js'
+    css='/private-review/unit1-uncertainty/projector.css'
+    data=(folder/'uncertainty-views.js').read_bytes()
+    layout=(folder/'projector.css').read_bytes()
+    if (sha256(exact[route]).hexdigest()!='610cb3880327787da07324feef4ae786ef98af5ac82061484e6dc50700c9dffb'
+        or sha256(data).hexdigest()!='99311212ea4528a4c06f84ac9e7c41d7cce97b58cdef7e7dbd1abb5bb5053f56'
+        or sha256(layout).hexdigest()!='fe036d858ae45db476d7ee0997b37022045347a6c1952bf3a42bc71f17e9e1d0' or css in exact):
+        raise ValueError('Unit 1 uncertainty presentation pin changed.')
+    formula_route='/numerical-laboratory/catalog.js'
+    formula_source=exact[formula_route].decode()
+    if sha256(exact[formula_route]).hexdigest()!='70d71aa7904b9ce256c521513c011ca0e153630cdb92b6cabbf339f57c21e2e1':
+        raise ValueError('Unit 1 formula catalogue predecessor changed.')
+    formula_bytes=(folder/'relative-uncertainty-formulas.json').read_bytes()
+    if sha256(formula_bytes).hexdigest()!='8809db31e6779b566933cd1904e11b2ba8c3b6284d8686be35e23bff953ef182':
+        raise ValueError('Unreviewed relative uncertainty notation.')
+    formula_updates=json.loads(formula_bytes)
+    for name,value in formula_updates.items():
+        marker='"'+name+'":'
+        if formula_source.count(marker)!=1:
+            raise ValueError('Expected a single uncertainty template.')
+        start=formula_source.index(marker)+len(marker)
+        _,length=json.JSONDecoder().raw_decode(formula_source[start:])
+        formula_source=formula_source[:start]+json.dumps(value,ensure_ascii=True,separators=(',',':'))+formula_source[start+length:]
+    interface_logic='/numerical-laboratory/interface/interface.js'
+    logic=exact[interface_logic]
+    revision_call=b'LabMath.render(target, id, 1, values, mathsAsText.checked || !nativeMath);'
+    if sha256(logic).hexdigest()!='1973ebc6ac0ed831c94e3a17e8d4bb713b1ebdf2451a95817a8adf3278057102' or logic.count(revision_call)!=1:
+        raise ValueError('Unexpected compile-time formula revision boundary.')
+    # Keep the renderer's exact revision and slot equality checks in force.
+    logic=logic.replace(revision_call,
+        b"const revision=(id==='uncPercentage'||id==='uncPercentageSub')?2:1;\n"
+        b"  LabMath.render(target, id, revision, values, mathsAsText.checked || !nativeMath);",1)
+    controller='/private-review/unit3-collisions/projector.js'
+    panel=exact[controller]
+    markers={
+        b'  const ids=new Set(unit3);': b'''  const uncertainty = /^(?:#lab-phys11-u01-(?:ex03|ex04|as03|np03|np08))$/;
+  const collision = new Set(unit3);
+  const owner = () => collision.has(location.hash) ? 'unit3-collision' : uncertainty.test(location.hash) ? 'unit1-uncertainty' : null;''',
+        b'const selected=ids.has(location.hash), active=selected': b'const selected=owner(), active=Boolean(selected)',
+        b"document.documentElement.classList.toggle('psn-private-u3-collision',selected);":
+            b"document.documentElement.classList.toggle('psn-private-u3-collision',selected==='unit3-collision');\n      document.documentElement.classList.toggle('psn-private-u1-uncertainty',selected==='unit1-uncertainty');",
+        b"diagram.dataset.psnPositionOwner='unit3-collision';": b'diagram.dataset.psnPositionOwner=selected;',
+        b"diagram.dataset.psnPositionOwner==='unit3-collision'": b"['unit3-collision','unit1-uncertainty'].includes(diagram.dataset.psnPositionOwner)",
+        b'ids.has(location.hash)&&': b'owner()&&'
+    }
+    for old,new in markers.items():
+        if panel.count(old)!=1:
+            raise ValueError('Unexpected canonical projector owner boundary.')
+        panel=panel.replace(old,new,1)
+    index='/numerical-laboratory/interface/index.html'
+    if exact[index].count(b'</head>')!=1:
+        raise ValueError('Unexpected canonical workbench layout anchor.')
+    exact.update({route:data,css:layout,controller:panel,formula_route:formula_source.encode(),interface_logic:logic,index:exact[index].replace(
+        b'</head>',b'<link rel="stylesheet" href="/private-review/unit1-uncertainty/projector.css"></head>',1)})
+
 def mount_unit2_final(exact):
     folder=HERE.parent/'workbench-next/unit2-final'
     key='/numerical-laboratory/vectors.js'
@@ -662,6 +794,49 @@ def mount_unit2_final(exact):
     exact.update({key:runtime,href:style,page:exact[page].replace(
         b'</head>',b'<link rel="stylesheet" href="/private-review/unit2-final/layout.css"></head>',1)})
 
+def mount_standalone_navigation(exact, predecessor):
+    """Add the shared drawer to pinned standalone contexts, not to signed-out entry."""
+    pins = json.loads((HERE/'standalone-navigation-pins.json').read_text())
+    css = b'<link rel="stylesheet" href="/shared/navigation.css?v=20261220-workspace">'
+    js = b'<script src="/shared/navigation.js?v=71" data-psn-study-navigation'
+    old_js = re.compile(rb'(<script src="[^"]*shared/navigation\.js)\?v=[0-9.]+" defer>')
+    old_css = re.compile(rb'(<link rel="stylesheet" href="[^"]*shared/navigation\.css)\?v=[0-9.]+">')
+    changes = {}
+    for route, pin in pins.items():
+        raw = exact[route]
+        if sha256(predecessor[route]).hexdigest() != pin['sha256']:
+            raise ValueError('Standalone navigation predecessor mismatch: '+route)
+        if pin['kind'] == 'existing_navigation':
+            if raw != predecessor[route]:
+                raise ValueError('Unexpected other change on a practice or reference route: '+route)
+            raw, scripts = old_js.subn(rb'\1?v=71" data-psn-study-navigation defer>', raw)
+            raw, sheets = old_css.subn(rb'\1?v=20261220-workspace">', raw)
+            if scripts != 1 or sheets != 1:
+                raise ValueError('Expected one existing navigation stylesheet and loader: '+route)
+        elif pin['kind'] == 'standalone_activity':
+            if b'shared/navigation.' in raw:
+                raise ValueError('Unexpected navigation layer already present: '+route)
+            # Standalone workbenches own their scientific/print layers; do not
+            # re-run the global formatter or add a second watermark here.
+            tags = css + js + b' data-psn-keep-activity-print defer></script>'
+            marker = b'</head>' if b'</head>' in raw else b'</style>'
+            if raw.count(marker) != 1:
+                raise ValueError('Ambiguous standalone navigation mount: '+route)
+            raw = raw.replace(marker, tags+marker if marker==b'</head>' else marker+tags, 1)
+        else:
+            raise ValueError('Unknown standalone navigation scope.')
+        changes[route] = raw
+    adapter = exact['/shared/navigation.js']
+    guard = b"  attachPrintWatermark();"
+    loader = b"  if(!document.querySelector('script[data-psn-science-print-loader=\"v112\"]')){"
+    if adapter.count(guard) != 1 or adapter.count(loader) != 1:
+        raise ValueError('Shared standalone print ownership boundary changed.')
+    changes['/shared/navigation.js'] = adapter.replace(
+        guard, b"  const keepActivityPrint = script.hasAttribute('data-psn-keep-activity-print');\n"
+               b"  if(!keepActivityPrint)attachPrintWatermark();", 1).replace(
+        loader, loader.replace(b'if(!',b'if(!keepActivityPrint && !',1), 1)
+    exact.update(changes)
+
 def mount_reviewed_cohorts(exact):
     """One fail-closed, private composition. Publish nothing from this path."""
     changed=exact.copy()
@@ -672,14 +847,18 @@ def mount_reviewed_cohorts(exact):
     mount_unit3_collisions(changed)
     mount_unit3_projectiles(changed)
     mount_unit3_gravity(changed)
+    mount_unit3_final(changed)
+    mount_unit1_uncertainty(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
     mount_retained_technical_cohorts(changed)
     mount_unit9_waves(changed)
+    mount_unit9_final(changed)
     mount_unit10_voltage(changed)
     mount_unit10_forces(changed,with_voltage=True)
     mount_unit10_radial(changed)
     mount_compact_lab_entries(changed)
+    mount_standalone_navigation(changed,exact)
     exact.update(changed)
 
 def main():

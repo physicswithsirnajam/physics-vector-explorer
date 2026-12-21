@@ -24,7 +24,7 @@ class CheckpointTests(unittest.TestCase):
             root=Path(d);(root/'real').write_text('fixture')
             (root/'symbolic').symlink_to(root/'real')
             spec={'review_revision':'a'*40,'predecessor_sha256':'b'*64,'scope':'synthetic','disposition':'review'}
-            for item in ('symbolic','private.pem','../outside','x/.env'):
+            for item in ('symbolic','private.pem','../outside','x/.env','x/__pycache__/verify.data','stray.pyc','overlay.tmp'):
                 spec['files']=[{'path':item,'sha256':'b'*64}]
                 with self.subTest(item=item),self.assertRaises(ValueError):
                     bundle(root,root/'bad.zip',spec)
