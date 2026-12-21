@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radial Doppler shift · Unit 9 Waves</title><style>[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#172b45;font:16px/1.55 system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:.85rem}header,section,figure,form,details{margin:.65rem 0;padding:.85rem;border:1px solid #bfcad4;border-radius:.6rem;background:#fff}header{background:#172b45;color:#fff;border-bottom:.25rem solid #be913f}h1,h2,p{margin:.25rem 0 .55rem}h1,h2{line-height:1.2}h1{font-size:clamp(1.55rem,4vw,2.3rem)}h2{font-size:1.24rem}header p:first-child{font-size:.9rem}nav,.buttons{display:flex;gap:.45rem;flex-wrap:wrap}.buttons{margin-top:.65rem}button,input{font:inherit;padding:.4rem;border:1px solid #63758b;border-radius:.35rem;color:#172b45;background:#fff;max-width:100%}button{min-height:44px;cursor:pointer}button[aria-pressed=true]{background:#172b45;color:#fff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #936000;outline-offset:2px}.inputs,.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.65rem}.inputs label{display:grid}figure{margin:0;min-width:0;padding:.6rem}svg{display:block;width:100%;max-height:15rem;color:#182941}svg text{fill:currentColor;font:14px system-ui,sans-serif}svg .small{font-size:12px}svg .axis{stroke:currentColor;fill:none;stroke-width:1}svg .wave{stroke:currentColor;stroke-dasharray:3 4;fill:none}svg .pred{stroke:currentColor;fill:none;stroke-width:2}svg .ref{stroke:currentColor;stroke-dasharray:5 4;fill:none}svg .cart{fill:#fff;stroke:currentColor;stroke-width:2}svg .mark{fill:#fff;stroke:currentColor;stroke-width:2}figcaption{font-size:.9rem}#error{background:#fff0d7;padding:.6rem;color:#502700}dt{font-weight:650}dd{margin:0 0 .45rem;font-variant-numeric:tabular-nums}math{font-size:1.18rem;margin:.55rem 0}li{margin-bottom:.35rem;overflow-wrap:anywhere}@media print{body,header{background:#fff;color:#000}main{padding:0}nav,#controls{display:none!important}svg{max-height:11rem}figure{break-inside:avoid}}
+</style><link rel="stylesheet" href="/_u9/v1.css"><link rel="stylesheet" href="/shared/sitewide-science-print-v112.css"><script src="/shared/sitewide-science-print-v112.js" defer></script><script src="/_u9/v1.js" defer></script></head>
+<body><main>
+<header><p>Physics with Sir Najam · Grade XI · Waves · Private, ungraded practice</p><nav aria-label="Unit 9 navigation"><a href="unit-09-numerical-laboratory.html">Unit 9 Laboratory</a> · <a href="unit-09-learning-desk-v387.html">Unit 9 Learning Desk</a></nav><h1>Two moving carts and a microphone</h1><p>A tone-emitting cart is to the left of a microphone cart on a straight indoor test lane. The air is still. Does the detected pitch change if both carts roll in the same direction at exactly the same speed?</p></header>
+<nav aria-label="Learning mode"><button id="learn" aria-pressed="true">Learn</button><button id="explore" aria-pressed="false">Explore</button></nav>
+<section id="learn-guide"><h2>Predict first</h2><p>In the worked example the carts move toward one another. Separate two effects: the source sets the spacing of the wavefronts, while the moving microphone changes how fast it meets them.</p></section>
+<form id="controls" hidden novalidate><h2>Try new velocities</h2><p>Positive velocities point right for both carts. Negative velocities point left. All speeds are relative to the air.</p>
+<div class="inputs" id="fields"></div>
+<div class="buttons"><button id="reset" type="button">Reset example</button><button data-preset="listener-only" type="button">Listener only</button><button data-preset="source-only" type="button">Source only</button><button data-preset="same-motion" type="button">Equal same-direction motion</button><button data-preset="receding" type="button">Moving apart</button><button data-preset="still" type="button">Both stationary</button></div>
+</form>
+<p id="error" hidden role="alert"></p>
+<section id="results"><div class="panels">
+<figure><h2>Model Setup</h2><svg id="setup" viewBox="0 0 360 204" role="img" aria-labelledby="s-title s-desc"></svg><figcaption id="setup-caption"></figcaption></figure>
+<figure><h2>Frequency graph</h2><svg id="graph" viewBox="0 0 360 204" role="img" aria-labelledby="g-title g-desc"></svg><figcaption>Solid: predicted microphone frequency as its velocity changes. Dashed: emitted frequency. The marked point shows the current result; the frequency scale follows the inputs and does not start at zero.</figcaption></figure>
+</div>
+<section aria-label="Worked solution"><h2>Work it out</h2><p>Use the frequency as the number of wavefronts arriving each second:</p>
+<math display="block" aria-label="Observed frequency equals emitted frequency times sound speed minus listener velocity over sound speed minus source velocity">
+<msub><mi>f</mi><mi>obs</mi></msub><mo>=</mo><msub><mi>f</mi><mi>src</mi></msub><mfrac><mrow><mi>c</mi><mo>−</mo><msub><mi>u</mi><mi>o</mi></msub></mrow><mrow><mi>c</mi><mo>−</mo><msub><mi>u</mi><mi>s</mi></msub></mrow></mfrac></math>
+<ol id="steps"></ol>
+<dl><dt>Detected frequency</dt><dd id="observed"></dd><dt>Shift relative to the source</dt><dd id="shift"></dd><dt>Change in separation</dt><dd id="relation"></dd></dl>
+<p id="explanation"></p></section>
+</section>
+<details><summary>Assumptions and limits</summary><p>Sound travels through uniform, still air. The microphone stays to the right of the emitter for this snapshot; “approach” or “recede” describes their instantaneous separation change. Both velocities are collinear and subsonic. The view does not simulate a pass-by, wind, echoes, intensity, relativistic waves or shock fronts. No audio is played. The diagram is schematic: arrow lengths and wavefront spacing are not to scale.</p></details>
+<noscript><p>In the fixed scenario, (c = 344) m/s, source velocity (+16) m/s and listener velocity (−12) m/s. A 640 Hz tone is detected at 694.63 Hz. Use a JavaScript-enabled browser for Explore.</p></noscript>
+</main><script type="module">
+// Original-only preview. Velocities are relative to the still air. Source left,
+// listener right: transmitted sound toward the listener travels along +x.
+export const id='lab-phys11-u09-original-doppler-radial';
+export const baseline=Object.freeze({emitted:640,sound:344,source:16,listener:-12});
+export const fields=Object.freeze([
+ Object.freeze({key:'emitted',label:'Emitted frequency (Hz)',min:150,max:1200}),
+ Object.freeze({key:'sound',label:'Sound speed c (m/s)',min:300,max:380}),
+ Object.freeze({key:'source',label:'Source signed velocity (m/s)',min:-120,max:120}),
+ Object.freeze({key:'listener',label:'Listener signed velocity (m/s)',min:-120,max:120})
+]);
+export const presets=Object.freeze({
+ 'listener-only':Object.freeze({...baseline,source:0,listener:-20}),
+ 'same-motion':Object.freeze({...baseline,source:16,listener:16}),
+ receding:Object.freeze({...baseline,source:-16,listener:12}),
+ 'source-only':Object.freeze({...baseline,listener:0}),
+ still:Object.freeze({...baseline,source:0,listener:0})
+});
+export function doppler(input) {
+ if(!input||typeof input!=='object')throw new RangeError('Enter valid physical inputs.');
+ for(const {key,label,min,max} of fields){
+  const n=input[key];
+  if(typeof n!=='number'||!Number.isFinite(n)||n<min||n>max)throw new RangeError(label+': enter a number from '+min+' to '+max+'.');
+ }
+ const {emitted,sound,source,listener}=input;
+ if(Math.abs(source)>=sound||Math.abs(listener)>=sound)throw new RangeError('This model requires both objects to travel below the sound speed.');
+ const lambda=(sound-source)/emitted;
+ const crossing=sound-listener;
+ const observed=emitted*crossing/(sound-source);
+ const separationRate=(listener-source)||0;
+ return {lambda,crossing,observed,shift:separationRate?-emitted*separationRate/(sound-source):0,separationRate,
+  kind:separationRate<0?'approaching':separationRate>0?'receding':'steady separation',
+  curve:Array.from({length:9},(_,i)=>[-120+30*i,emitted*(sound+120-30*i)/(sound-source)])};
+}
+
+const $=id=>document.getElementById(id);
+const number=new Intl.NumberFormat('en',{maximumFractionDigits:2});
+const fmt=x=>number.format(x===0?0:x);
+const signed=x=>x>0?'+'+fmt(x):fmt(x);
+const tx=(x,y,t,c='',anchor='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${anchor}">${t}</text>`;
+let exploring=false;
+function setup(a,r){
+ const arrow=(x,y,x2,y2,cls='pred')=>`<path class="${cls}" d="M${x} ${y}L${x2} ${y2}" marker-end="url(#arrow)"/>`;
+ const cart=(x,label,v)=>`<rect class="cart" x="${x-46}" y="77" width="92" height="34" rx="6"/><circle class="cart" cx="${x-24}" cy="117" r="6"/><circle class="cart" cx="${x+24}" cy="117" r="6"/>`+tx(x,99,label)+
+  (v?arrow(x,145,x+Math.sign(v)*(25+20*Math.min(1,Math.abs(v)/120)),145):`<circle class="mark" cx="${x}" cy="145" r="3"/>`)+tx(x,170,signed(v)+' m/s','small');
+ const fronts=Array.from({length:4},(_,i)=>`<path class="wave" d="M${124+23*i} 58q17 38 0 70"/>`).join('');
+ const desc='Emitter cart at left traveling '+signed(a.source)+' m/s and microphone cart at right traveling '+signed(a.listener)+' m/s. Sound travels right, and spacing between successive fronts near the microphone is '+fmt(r.lambda)+' m in the model.';
+ $('setup').innerHTML='<title id="s-title">Sound pulse direction and the two carts</title><desc id="s-desc">'+desc+'</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#182941"/></marker></defs>'
+ +arrow(137,34,235,34)+tx(186,20,'Sound travels right','small')+
+ '<path class="axis" d="M20 124H340"/>'+fronts+cart(69,'Emitter',a.source)+cart(291,'Microphone',a.listener)+tx(180,195,'Rightward direction is positive','small');
+ $('setup-caption').textContent=desc+' Dots mark zero motion; cart arrows are schematic.';
+}
+function plot(a,r){
+ const left=58,right=330,top=24,bottom=158;
+ const vals=[a.emitted,...r.curve.map(v=>v[1])];
+ const min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*.1;
+ const lo=Math.floor((min-pad)/5)*5,hi=Math.ceil((max+pad)/5)*5;
+ const x=u=>left+(u+120)/240*(right-left), y=f=>bottom-(f-lo)/(hi-lo)*(bottom-top);
+ const rows=[lo,(lo+hi)/2,hi];
+ const ticks=rows.map(f=>`<path class="axis" d="M53 ${y(f)}h5"/>`+tx(49,y(f)+4,fmt(f),'small','end')).join('');
+ const points=r.curve.map(([u,f])=>x(u)+','+y(f)).join(' ');
+ const xx=x(a.listener),yy=y(r.observed);
+ $('graph').innerHTML='<title id="g-title">Microphone frequency versus listener velocity</title><desc id="g-desc">At listener velocity '+signed(a.listener)+' metres per second, detected frequency is '+fmt(r.observed)+' hertz. A horizontal dashed line shows '+fmt(a.emitted)+' hertz for the source.</desc>'
+  +'<path class="axis" d="M58 24V158H330"/>'+ticks+
+  `<path class="ref" d="M58 ${y(a.emitted)}H330"/><polyline class="pred" points="${points}"/><circle id="graph-reading" class="mark" cx="${xx}" cy="${yy}" r="4"/>`+
+  tx(59,16,'Frequency (Hz)','small','start')+[-120,0,120].map(u=>tx(x(u),174,signed(u),'small')).join('')+
+  tx(190,195,'Listener velocity (m/s)','small');
+}
+function render(){
+ try{
+  const a=exploring?Object.fromEntries(fields.map(({key})=>[key,$(key).valueAsNumber])):baseline;
+  const r=doppler(a);
+  setup(a,r);plot(a,r);
+  const steps=[
+   'Source motion changes the spacing: (c − uₛ)/fₛ = [('+fmt(a.sound)+' m/s) − ('+signed(a.source)+' m/s)] ÷ ('+fmt(a.emitted)+' Hz) ≈ '+fmt(r.lambda)+' m.',
+   'Listener motion changes the wavefront crossing speed: c − uₒ = ('+fmt(a.sound)+' m/s) − ('+signed(a.listener)+' m/s) = '+fmt(r.crossing)+' m/s.',
+   'Use the unrounded spacing: fₒᵦₛ = ('+fmt(a.emitted)+' Hz) × ('+fmt(r.crossing)+' m/s) ÷ ('+fmt(a.sound-a.source)+' m/s) ≈ '+fmt(r.observed)+' Hz.',
+   'Change in separation per second = uₒ − uₛ = ('+signed(a.listener)+' m/s) − ('+signed(a.source)+' m/s) = '+signed(r.separationRate)+' m/s. The detected-minus-emitted frequency shift is approximately '+signed(r.shift)+' Hz.'
+  ];
+  $('steps').replaceChildren(...steps.map(s=>Object.assign(document.createElement('li'),{textContent:s})));
+  $('observed').textContent=fmt(r.observed)+' Hz';
+  $('shift').textContent=signed(r.shift)+' Hz';
+  $('relation').textContent=r.kind+' ('+signed(r.separationRate)+' m/s)';
+  $('explanation').textContent=r.separationRate===0?'No shift: the wavefront crossing speed and the factor that sets spacing are the same. If both carts are moving, this does not mean that the wavelength equals the stationary-source wavelength.':'The microphone detects a '+(r.separationRate<0?'higher':'lower')+' frequency than the emitter produces. Sound speed in the air and emitted pitch have not changed.';
+  $('error').hidden=true;$('results').hidden=false;
+ }catch(e){$('results').hidden=true;$('error').textContent=e.message;$('error').hidden=false;}
+}
+function load(a){for(const {key} of fields)$(key).value=a[key]}
+function mode(active){
+ exploring=active;$('controls').hidden=!active;$('learn-guide').hidden=active;
+ $('learn').setAttribute('aria-pressed',String(!active));$('explore').setAttribute('aria-pressed',String(active));render();
+}
+for(const f of fields){
+ const label=document.createElement('label');
+ label.textContent=f.label+' ('+f.min+' to '+f.max+')';
+ const input=document.createElement('input');input.type='number';input.id=f.key;input.required=true;input.min=f.min;input.max=f.max;input.step='any';
+ label.append(input);$('fields').append(label);
+}
+$('learn').onclick=()=>mode(false);$('explore').onclick=()=>mode(true);
+$('reset').onclick=()=>{load(baseline);render()};
+$('controls').addEventListener('submit',e=>e.preventDefault());
+$('controls').addEventListener('input',render);
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{load(presets[b.dataset.preset]);render()};
+load(baseline);mode(false);
+
+</script></body></html>

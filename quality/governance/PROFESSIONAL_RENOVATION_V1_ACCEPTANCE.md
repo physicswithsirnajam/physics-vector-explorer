@@ -257,3 +257,17 @@ Explore A4 specimens; the guard, shared chart, cross-cohort projector
 ownership and Unit 1 baseline were retained. The newer source remains out
 of protected production selection and has no qualified-teacher or hardware
 sign-off.
+
+### Units 3 and 9 canonical milestone
+
+**44 / 112** privately technically ready in the draft. The four previously
+reviewed Unit 3 straight-line/braking activities joined the common Unit 3–5
+workbench with disjoint presentation changes composed over the original
+signed runtime. Eight new integrated width/activity journeys and one actual
+changed A4 passed; the 14 retained Unit 4–5 journeys passed after composition.
+The two prior Waves-ready dispositions and newly closed receiver now use
+their three actual Unit 9 canonical private routes. See the
+[receiver layout, contrast and evidence receipt](UNIT9_V1_WORKSHEET_RECEIPT.md).
+The old Units 6–8 review overlays remain composable; no private route is part
+of protected production selection. Physical, rights, hosted enforcement,
+qualified-teacher and release gates remain separate.

@@ -1,7 +1,9 @@
-/* Private V1 workbench fixture: four radial-force records only. */
+/* Private V1 workbench fixture: scoped straight-line and rotational review records. */
 'use strict';
 (() => {
-  const ids=new Set(['01','02','03','06','07','08','09','10'].map(x=>'#lab-phys11-u04-original-alt'+x));
+  const unit4=['01','02','03','06','07','08','09','10'].map(x=>'#lab-phys11-u04-original-alt'+x);
+  const unit3=['01','02','06','08'].map(x=>'#lab-phys11-u03-original-alt'+x);
+  const ids=new Set([...unit4,...unit3]);
   const plot=document.querySelector('.workspace .comparison');
   const diagram=document.querySelector('.setup #diagram');
   const workspace=document.querySelector('.workspace');
@@ -16,8 +18,8 @@
     document.documentElement.classList.toggle('psn-private-u4-radial',selected);
     if(active){
       if(diagram.parentElement!==plot)plot.prepend(diagram);
-      diagram.dataset.psnPositionOwner='unit4';
-    }else if(diagram.dataset.psnPositionOwner==='unit4'){
+      diagram.dataset.psnPositionOwner=unit3.includes(location.hash)?'unit3':'unit4';
+    }else if(['unit3','unit4'].includes(diagram.dataset.psnPositionOwner)){
       if(diagram.parentElement===plot)anchor.after(diagram);
       delete diagram.dataset.psnPositionOwner;
     }

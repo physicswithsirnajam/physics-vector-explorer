@@ -33,6 +33,19 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(len(self.base), 459)
         self.assertEqual(site["/numerical-laboratory/interface/index.html"].count(b'/_psn-v1-a4.js'), 1)
 
+    def test_waves_only_changes_three_signed_routes(self):
+        site = self.base.copy()
+        review.mount_unit9_waves(site)
+        self.assertEqual({key for key in self.base if site[key] != self.base[key]}, set(review.UNIT9_WAVE_ROUTES))
+        self.assertEqual(set(site) - set(self.base), {'/_u9/v1.css', '/_u9/v1.js'})
+        original = self.base.copy()
+        one = next(iter(review.UNIT9_WAVE_ROUTES))
+        original[one] += b"unreviewed"
+        before = original.copy()
+        with self.assertRaises(ValueError):
+            review.mount_unit9_waves(original)
+        self.assertEqual(before, original)
+
     def test_tampered_identity_and_existing_route_fail_without_partial_mutation(self):
         for target in ("/numerical-laboratory/interface/approved-activities.js",
                        "/private-review/approved-cohorts/unit4-layout.css"):

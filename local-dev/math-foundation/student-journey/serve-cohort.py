@@ -116,7 +116,7 @@ def catalogue_script(exact):
     return ('globalThis.PsnV1LabIndex='+json.dumps(list(units.values()),ensure_ascii=True)+';\n'
             +'globalThis.PsnV1PlannedUnits='+json.dumps(planned)+';\n'
             +'globalThis.PsnV1NavOverview='+json.dumps(overview,ensure_ascii=True)+';\n').encode()
-def mount_later_review(exact, root):
+def mount_later_review(exact, root, *, omit_routes=()):
     adapter=HERE.parent/'workbench-next/later-lab-shell'
     routes=json.loads((adapter/'routes.json').read_text())
     allowed={'unit-09-lab-air-column.html',
@@ -152,7 +152,7 @@ def mount_later_review(exact, root):
     verified['/portal/psn-private-later-shell.js']=('globalThis.PsnPrivateLaterLab='+json.dumps(routes,ensure_ascii=False)+';\n'+(adapter/'shell.js').read_text()).encode()
     for name in ('psn-private-later-shell.css','psn-private-later-shell.js'):
         if (root/'portal'/name).read_bytes()!=verified['/portal/'+name]: raise ValueError('Private overlay tool bytes did not match reviewed source.')
-    exact.update(verified)
+    exact.update({route:payload for route,payload in verified.items() if route not in omit_routes})
 
 def mount_context_navigation(exact, source):
     # The signed Run 14 predecessor is checked before the local candidate is
@@ -204,7 +204,7 @@ def mount_unit6_linked_worksheets(exact):
     exact.update(assets)
 
 def mount_unit45_worksheets(exact):
-    """One composed private canonical workbench for the reviewed Unit 4–5 cohorts."""
+    """One composed private canonical workbench for the reviewed Unit 3–5 cohorts."""
     interface='/numerical-laboratory/interface/index.html'
     predecessors={
         interface:'e984d6ca90fbe61d4fded9998c94c21a88c673ef1fb82f440f2a5fd8b4dae136',
@@ -214,16 +214,16 @@ def mount_unit45_worksheets(exact):
         '/numerical-laboratory/motion-review.js':'70a6eb24eb0bec3b593570606bb0b0af15a3b6717e57049db38c97196124dd92',
     }
     if any(sha256(exact[route]).hexdigest()!=pin for route,pin in predecessors.items()):
-        raise ValueError('Unit 4–5 composition requires the signed, unchanged predecessor.')
+        raise ValueError('Unit 3–5 composition requires the signed, unchanged predecessor.')
     folder=HERE.parent/'workbench-next/approved-cohorts'
     selection={
         '/numerical-laboratory/rotation-practice.js':('unit4-rotation-practice.js','6e004ca41933e9b57c2e47bcac6791f96a54fc3b239e37488a34e69ab2a19c90'),
         '/numerical-laboratory/motion-formulas.js':('unit5-motion-formulas.js','99a30338a7957f196bd05a4351637ad0d3f8a6834b028e2e87ac2b845ca35afe'),
-        '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','07c3498d4e0759f0e3a100b9c82dc98fb8016a9eacc816c77886453ac2c2faf7'),
+        '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','6cc495530726f4cd1b91f415e4c411bea66619092b626888660082219f18b063'),
     }
     layout={
         'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
-        'unit4-layout.js':'134c86ef44ab223a1525a214cc99e4cbbc12dc913542be8996725030e49a0ad9',
+        'unit4-layout.js':'1c05ddc6733e91530c8c5ed7e2194c3a95805156189a105ba094062201a8e4b4',
         'unit5-layout.css':'724abe28023e86fb1bbe41bb25c71f6831d0b0ae4196bd3a8a4abbc8d2d88350',
         'unit5-layout.js':'0c8460509be47aa25e0f847e94a49830e3bdafef0a8e692ce83a5b700b16306c',
     }
@@ -233,7 +233,7 @@ def mount_unit45_worksheets(exact):
     selection.update({stamp+name:(name,pin) for name,pin in layout.items()})
     payloads={route:(folder/name).read_bytes() for route,(name,_) in selection.items()}
     if any(sha256(payloads[route]).hexdigest()!=pin for route,(_,pin) in selection.items()):
-        raise ValueError('Unit 4–5 worksheet overlay differs from reviewed bytes.')
+        raise ValueError('Unit 3–5 worksheet overlay differs from reviewed bytes.')
     page=exact[interface]
     marker=b'<html lang="en">'
     if page.count(marker)!=1 or page.count(b'</head>')!=1:
@@ -246,17 +246,53 @@ def mount_unit45_worksheets(exact):
     payloads[interface]=page.replace(marker,b'<html lang="en" data-psn-private-enrolled-grade="11">',1).replace(b'</head>',b''.join(tags)+b'</head>',1)
     exact.update(payloads)
 
+UNIT9_WAVE_ROUTES={
+    '/portal/unit-09-lab-string-and-timing.html':(
+        'd6f5a967a61eed30fbe5c81b426e53a90a0649fcf591b70df8dfabfb6651bea4',
+        '5140c89ab17098912fd91698d79ca6874579cc6631a61bef9760eff2aae60675'),
+    '/portal/unit-09-lab-wave-receiver.html':(
+        '4ce49ab1877d73173997f66b681ec3c4a3a3b90a1698b3ca449d5b9895e7fc69',
+        'd3f62a9c9f4f5ae3b54b316450a31bc2645a1e585efcc05ae3c71b4fd2393ed1'),
+    '/portal/unit-09-lab-radial-doppler.html':(
+        'f0a2bb0a353c3054f02b74880c548b1615b0a1c77d83acf9ff35e97203971342',
+        '31e436844368a4670b9c64c701d17d50cf1f190b210b5fb26fd761c3a878bc19'),
+}
+
+def mount_unit9_waves(exact):
+    """Use the audited review-only Waves routes, never the production origin."""
+    folder=HERE.parent/'workbench-next/unit9-waves'
+    changes={}
+    for route,(before,after) in UNIT9_WAVE_ROUTES.items():
+        data=(folder/Path(route).name).read_bytes()
+        if sha256(exact[route]).hexdigest()!=before or sha256(data).hexdigest()!=after:
+            raise ValueError('Unit 9 Waves source or reviewed candidate fingerprint mismatch.')
+        changes[route]=data
+    assets={
+        'v1.css':'92363348b529c3a70dbd1001ccd92ea8da31f942f20181c90d355d96a5342219',
+        'v1.js':'08c10add41765935dfb8ac979d5f4567e09fe0bb2942a8e816ff1a2dd7b64085',
+    }
+    for name,pin in assets.items():
+        route='/_u9/'+name
+        data=(folder/name).read_bytes()
+        if route in exact or sha256(data).hexdigest()!=pin:
+            raise ValueError('Unit 9 Waves reviewed presentation asset mismatch.')
+        changes[route]=data
+    exact.update(changes)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
     p.add_argument('--unit6-linked-worksheets',action='store_true')
-    p.add_argument('--units45-worksheets',action='store_true')
+    p.add_argument('--unit9-waves-worksheets',action='store_true')
+    p.add_argument('--units45-worksheets','--units345-worksheets',dest='units45_worksheets',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
-    if a.mounted_review: mount_later_review(exact,a.mounted_review)
+    if a.mounted_review:
+        mount_later_review(exact,a.mounted_review,omit_routes=UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())
+    if a.unit9_waves_worksheets: mount_unit9_waves(exact)
     if a.unit6_linked_worksheets: mount_unit6_linked_worksheets(exact)
     if a.units45_worksheets: mount_unit45_worksheets(exact)
     u6=HERE.parent/'workbench-next/unit6-pr03'

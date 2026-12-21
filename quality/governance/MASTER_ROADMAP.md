@@ -238,3 +238,10 @@ real-device acceptance gates unchanged. This is separate from syllabus-wide
 academic progress. The V98-K Unit 5 historical source guard continues to
 enforce its original fingerprint while individually checking the exact two
 new compact-navigation includes and retaining its six-width regression.
+
+Prior exact draft 536186bb4b89 now has terminal hosted evidence: 148 passed
+and two expected skips across all 150 workflows, including V98-K, V121,
+V337 and V140. The following canonical private milestone integrates the
+six previously verified Units 3 and 9 and clears the receiver worksheet,
+bringing the technical register to 44. These are different from academic
+curriculum coverage, qualified-teacher approval and production publication.

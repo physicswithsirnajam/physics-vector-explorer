@@ -157,15 +157,41 @@ const stub=(name,mode)=>{
    await click(mount.getByRole('button',{name:'Check the new case'}));
    assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
    assert.match(await mount.locator('#psn-session-revision').innerText(),/fixed area/);
+   await click(mount.getByRole('link',{name:'Browse revision topics'}));
+   await hubPath.waitFor({state:'visible'});
+   assert.match(await hubPath.innerText(),/Unit 10 · Electrostatics/);
+   await click(hubPath.getByRole('link',{name:'Start an ungraded challenge'}));
+   await mount.waitFor({state:'visible'});
+   assert.equal(await picker.inputValue(),'field');
+   await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
+   await click(step(1));await slider.press('ArrowRight');
+   assert.match(await mount.locator('#psn-session-model').innerText(),/90,000 N\/C, outward/);
+   await slider.press('ArrowRight');await slider.press('ArrowRight');
+   assert.match(await mount.locator('#v1-observation').innerText(),/90,000 and 22,500 N\/C/);
+   await click(step(2));await mount.locator('#v1-solve-value').fill('4');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/0.03 m/);
+   await mount.locator('#v1-solve-value').fill('40000');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   await click(step(3));await mount.locator('input[name=why][value=correct]').check();
+   await click(mount.getByRole('button',{name:'Check my explanation'}));
+   await click(step(4));await mount.locator('#v1-transfer-value').fill('80000');
+   await mount.locator('input[name=v1-condition][value=wrong]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/number is not enough/);
+   await mount.locator('input[name=v1-condition][value=right]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
+   assert.match(await mount.getByRole('link',{name:'Open the Unit 10 Numerical Laboratory'}).getAttribute('href'),/unit-10-numerical-laboratory\.html$/);
    await click(mount.getByText('Skills demonstrated this session',{exact:true}));
    assert.deepEqual(await mount.locator('#v1-skill-map meter').evaluateAll(e=>e.map(x=>[x.getAttribute('aria-label'),x.value])),
-    [['Calculation',3],['Reasoning',3],['Application',3]]);
+    [['Calculation',4],['Reasoning',4],['Application',4]]);
    await click(mount.getByText('Skills demonstrated this session',{exact:true}));
    const shelf=mount.locator('.v1-badge-shelf:not(.v1-skill-map) summary');
    await click(shelf);
    assert.deepEqual(await mount.locator('.v1-transfer-badge.is-earned small').allTextContents(),
-    Array(3).fill('Transfer demonstrated'));
-   assert.equal(await mount.locator('.v1-transfer-badge svg[aria-hidden=true]').count(),3);
+    Array(4).fill('Transfer demonstrated'));
+   assert.equal(await mount.locator('.v1-transfer-badge svg[aria-hidden=true]').count(),4);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await mount.locator('.v1-badge-shelf:not(.v1-skill-map)').scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,`journey-session-badges-${width}.png`)});
@@ -176,7 +202,7 @@ const stub=(name,mode)=>{
    await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
    await picker.press('Home');await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
    await click(mount.getByRole('button',{name:'Clear session challenges'}));
-   for(const key of ['Home','ArrowDown','End']){
+   for(const key of ['Home','ArrowDown','ArrowDown','End']){
     await picker.press(key);
     assert.match(await mount.locator('#v1-step-status').textContent(),/Predict: not yet/);
     assert.equal(await mount.locator('.v1-transfer-badge.is-earned').count(),0);

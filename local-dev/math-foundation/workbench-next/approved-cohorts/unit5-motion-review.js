@@ -9,15 +9,24 @@ const LabMotionReview = (() => {
       [label, format(v[key]) + ' ' + unit, format(reference[key]) + ' ' + unit]), 'Original');
   };
   function constant(item, v, ref, byId, views) {
+    const reviewed=/^lab-phys11-u03-original-alt0[12]$/.test(item.id);
+    const ft=v.turnTime, split=ft===null?null:v.u*ft+.5*v.a*ft*ft;
+    const explanation=ft===null
+      ? (v.t===0?'No elapsed time: displacement and distance are both zero.':'No interior reversal. Distance = |'+format(v.s)+' m| = '+format(v.distance)+' m.')
+      : 'v reaches zero at t = −u/a = '+format(ft)+' s. Position change to that point is '+format(split)+' m; the second leg is '+format(v.s-split)+' m. Add their magnitudes: '+format(v.distance)+' m.';
+    const parts='v = ('+v.u+' m/s) + ('+v.a+' m/s²)('+v.t+' s) ≈ '+format(v.v)+' m/s; s = ('+v.u+' m/s)('+v.t+' s) + ½('+v.a+' m/s²)('+v.t+' s)² ≈ '+format(v.s)+' m.';
     render(v, ref, byId, views, {
       givens: 'u = ' + v.u + ' m/s · a = ' + v.a + ' m/s² · t = ' + v.t + ' s',
-      substitution: 'v = ' + v.u + ' + (' + v.a + ')(' + v.t + '); s = (' + v.u + ')(' + v.t + ') + ½(' + v.a + ')(' + v.t + ')²',
-      intermediate: 'Displacement is signed. Distance includes both legs if velocity reverses.',
+      substitution: reviewed?parts:'v = ' + v.u + ' + (' + v.a + ')(' + v.t + '); s = (' + v.u + ')(' + v.t + ') + ½(' + v.a + ')(' + v.t + ')²',
+      intermediate: reviewed?explanation:'Displacement is signed. Distance includes both legs if velocity reverses.',
       result: 'v = ' + format(v.v) + ' m/s · s = ' + format(v.s) + ' m · distance = ' + format(v.distance) + ' m',
       'plot-value': format(v.distance) + ' m travelled',
       'diagram-caption': 'Speed against time',
       legend: 'Solid: current · dashed: original',
-      observation: v.turnTime === null ? 'No reversal within the interval.' : 'Reversal at ' + format(v.turnTime) + ' s.'
+      observation: reviewed
+        ? (ft===null?'No interior reversal. The area of the nonnegative speed–time trace is distance; use signed velocity for displacement.'
+          :'Reversal at '+format(ft)+' s. The speed graph touches zero and its two positive areas give total distance, not signed displacement.')
+        : v.turnTime === null ? 'No reversal within the interval.' : 'Reversal at ' + format(v.turnTime) + ' s.'
     }, [['Final velocity','v','m/s'],['Displacement','s','m'],['Distance','distance','m']]);
     const speed = s => {
       const points = [[0,Math.abs(s.u)],[s.t,Math.abs(s.v)]];
@@ -73,6 +82,7 @@ const LabMotionReview = (() => {
   }
 
   function brakingRow(item, v, ref, byId, views) {
+    const reviewed=/^lab-phys11-u03-original-alt0[68]$/.test(item.id);
     const comparison = Object.hasOwn(v,'dry');
     const originalPractice = item.source.type === 'independent_original_practice';
     const firstLabel = originalPractice ? item.inputs.find(input => input.id === 'first')?.label : 'Dry braking';
@@ -83,17 +93,21 @@ const LabMotionReview = (() => {
     const result = comparison ? format(v.dry) + ' m · ' + format(v.wet) + ' m'
       : format(v.time) + ' s · ' + format(v.distance) + ' m · margin ' + format(v.margin) + ' m';
     const segment = stop => [[0,stop.speed],[stop.time,0]];
+    const parts=stop=>'t = ('+stop.speed+' m/s) / ('+stop.deceleration+' m/s²) ≈ '+format(stop.time)+' s; d = ½('+stop.speed+' m/s)('+format(stop.time)+' s) ≈ '+format(stop.distance)+' m.';
+    const margin=()=> 'Margin = ('+format(v.margin+v.distance)+' − '+format(v.distance)+') m ≈ '+format(v.margin)+' m. Positive leaves modeled spare length; negative is a shortfall; zero just meets the modeled limit.';
     render(v,ref,byId,views,{
       givens:comparison ? 'Initial speed ' + v.a.speed + ' m/s · braking magnitudes ' + v.a.deceleration + ' and ' + v.b.deceleration + ' m/s²'
         : 'Initial speed ' + v.a.speed + ' m/s · braking magnitude ' + v.a.deceleration + ' m/s² · available ' + (v.margin+v.distance) + ' m',
-      substitution: [v.a, ...(comparison ? [v.b] : [])].map(stop =>
+      substitution: reviewed ? (comparison?'A: '+parts(v.a)+' B: '+parts(v.b):parts(v.a)) : [v.a, ...(comparison ? [v.b] : [])].map(stop =>
         't = ' + stop.speed + ' ÷ ' + stop.deceleration +
         ', s = ' + stop.speed + ' × ' + format(stop.time) + ' ÷ 2').join(' · '),
-      intermediate:'The area under each speed–time line equals the braking distance.',
+      intermediate: reviewed ? (comparison?'Each distance is the area of its triangle, ½ × initial speed × stopping time. At zero initial speed both areas vanish.':margin()) : 'The area under each speed–time line equals the braking distance.',
       result,'plot-value':result,'diagram-caption':'Ideal braking',
       legend:comparison ? 'Solid: ' + firstLabel + ' · dashed: ' + secondLabel : 'Solid: current · dashed: original',
       observation:comparison ? 'Compare the stopping distances represented by the two areas.'
-        : (v.margin < 0 ? 'The required ideal braking distance exceeds the available length.' : 'The ideal braking distance fits the stated length.')
+        : (v.margin < 0 ? 'The required ideal braking distance exceeds the available length.' : reviewed&&Math.abs(v.margin)<1e-10
+           ? 'The ideal stop exactly fits the available length, with no modeled margin. This is not a safety certification.'
+           : 'The ideal braking distance fits the stated length.')
     },rows);
     const other = comparison ? v.b : ref.a;
     views.plot([[segment(v.a),'current-line'],[segment(other),'reference-line']],[],

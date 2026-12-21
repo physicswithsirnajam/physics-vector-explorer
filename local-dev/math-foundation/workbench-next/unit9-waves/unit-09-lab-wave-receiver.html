@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 9 Waves | Wave receiver</title><style>[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#172b45;font:16px/1.55 system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:.85rem}header,section,figure,form,details{margin:.65rem 0;padding:.85rem;border:1px solid #bfcad4;border-radius:.6rem;background:#fff}header{background:#172b45;color:#fff;border-bottom:.25rem solid #be913f}h1,h2,p{margin:.25rem 0 .55rem}h1,h2{line-height:1.2}h1{font-size:clamp(1.55rem,4vw,2.3rem)}h2{font-size:1.24rem}header p:first-child{font-size:.9rem}nav,.buttons{display:flex;gap:.45rem;flex-wrap:wrap}.buttons{margin-top:.65rem}button,input{font:inherit;padding:.4rem;border:1px solid #63758b;border-radius:.35rem;color:#172b45;background:#fff;max-width:100%}button{min-height:44px;cursor:pointer}button[aria-pressed=true]{background:#172b45;color:#fff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #936000;outline-offset:2px}.inputs,.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.65rem}.inputs label{display:grid}figure{margin:0;min-width:0;padding:.6rem}svg{display:block;width:100%;max-height:15rem;color:#182941}svg text{fill:currentColor;font:14px system-ui,sans-serif}svg .small{font-size:12px}svg .axis{stroke:currentColor;fill:none;stroke-width:1}svg .wave{stroke:currentColor;stroke-dasharray:3 4;fill:none}svg .pred{stroke:currentColor;fill:none;stroke-width:2}svg .ref{stroke:currentColor;stroke-dasharray:5 4;fill:none}svg .cart{fill:#fff;stroke:currentColor;stroke-width:2}svg .mark{fill:#fff;stroke:currentColor;stroke-width:2}figcaption{font-size:.9rem}#error{background:#fff0d7;padding:.6rem;color:#502700}dt{font-weight:650}dd{margin:0 0 .45rem;font-variant-numeric:tabular-nums}math{font-size:1.18rem;margin:.55rem 0}li{margin-bottom:.35rem;overflow-wrap:anywhere}@media print{body,header{background:#fff;color:#000}main{padding:0}nav,#controls{display:none!important}svg{max-height:11rem}figure{break-inside:avoid}}
+header a{color:#fff;text-decoration:underline;text-underline-offset:.15em;min-height:44px;padding:.5em;display:inline-block}header a[aria-current=true]{border:1px solid #fff;border-radius:.3rem}a:focus-visible,select:focus-visible{outline:3px solid #be913f;outline-offset:2px}select{padding:.45em;font:inherit;min-width:0;color:inherit}#reset{margin-top:.45em}figure p{min-height:4em}
+</style><link rel="stylesheet" href="/_u9/v1.css"><link rel="stylesheet" href="/shared/sitewide-science-print-v112.css"><script src="/shared/sitewide-science-print-v112.js" defer></script><script src="/_u9/v1.js" defer></script>
+<main><header><p>Physics with Sir Najam · Grade XI Unit 9 · Independent original · Ungraded Learn and Explore</p><nav aria-label="Unit 9 navigation"><a href="unit-09-numerical-laboratory.html">Unit 9 Laboratory</a> · <a href="unit-09-learning-desk-v387.html">Unit 9 Learning Desk</a></nav><h1>A rectangular receiver in a laboratory wave beam</h1><p>Original, ungraded Learn &amp; Explore. No scores or assessment mappings.</p></header>
+<section><h2>Compare what reaches the receiver with what it collects</h2><p>A rectangular sensor sits normal to a steady acoustic beam in a tank. Treat the beam as uniform over the sensor. Compare intercepted power and collected energy, then change the displacement amplitude at the same frequency and in the same medium (this bench holds the source at 2 kHz and treats the tank conditions as unchanged).</p><nav aria-label="View"><button id="learn" aria-pressed="true">Learn</button><button id="explore" aria-pressed="false">Explore</button></nav></section>
+<section id="lesson"><h2>Worked example</h2><p>Area = (0.32 m)(0.25 m) = 0.08 m². If 18 W crosses that area, I = 18 W / 0.08 m² = 225 W/m². In 3.5 s the incident energy is 63 J. The receiver collects 65% of it, or 40.95 J. The 18 W is intercepted power, not the entire source output.</p><p>Increase displacement amplitude from 0.80 μm to 1.20 μm, a factor of 1.5. Intensities and energies at the same area, efficiency and exposure time scale by (1.5)² = 2.25. Collected energy rises to 92.1375 J. Run the calculation in reverse: targeting 2.25 times the intensity requires a factor of √2.25 = 1.5 in displacement amplitude.</p><p>For the inverse power calculation, if the same sensor faces a uniform 225 W/m², it intercepts (225 W/m²)(0.08 m²) = 18 W before collection losses.</p></section>
+<form id="controls" hidden><h2>Change the calculation or setup</h2>
+<div class="inputs"><label>First calculation<select id="inverse"><option value="false">Find local intensity from intercepted power</option><option value="true">Find intercepted power from local intensity</option></select></label>
+<label id="input-label"><span></span><input id="input" type="number" step="any"></label>
+<label>Width normal to beam (m)<input id="width" type="number" min=".01" max="2" step="any"></label>
+<label>Height normal to beam (m)<input id="height" type="number" min=".01" max="2" step="any"></label>
+<label>Exposure time (s)<input id="time" type="number" min=".1" max="60" step="any"></label>
+<label>Receiver collection efficiency (%)<input id="eff" type="number" min="0" max="100" step="any"></label>
+<label>Reference wave displacement amplitude (μm)<input id="reference" type="number" min=".01" max="2" step="any"></label>
+<label>Amplitude comparison<select id="target"><option value="false">Given amplitude factor, find intensity ratio</option><option value="true">Given intensity ratio, find amplitude factor</option></select></label>
+<label id="change-label"><span></span><input id="change" type="number" step="any" min="0"></label></div>
+<div class="buttons"><button type="button" id="inverse-power">Inverse power example</button><button type="button" id="inverse-amplitude">Target 4× intensity</button><button type="button" id="zero">Zero collection</button><button type="reset" id="reset">Reset example</button></div>
+<p id="error" role="alert" hidden></p></form>
+<section class="panels" id="results"><figure><h2>Model setup</h2><div id="setup"></div><figcaption>Schematic, not to scale. The rectangular face is seen in perspective. Only power crossing the face is included; its width and height lie perpendicular to the propagation direction.</figcaption></figure><figure><h2>Relative intensity against amplitude</h2><div id="graph"></div><figcaption>The solid curve is the square law at fixed frequency and in the same medium. Dashed guides connect the selected point to its axis values.</figcaption></figure>
+<div><h2>Incident and collected readings</h2><p id="u9-receiver-live" aria-live="polite"></p><dl id="readings"></dl><p id="method"></p></div><section id="u9-receiver-work"><h2>Current worked calculations</h2><ol id="u9-receiver-steps"></ol></section></section></main>
+<script type="module">
+const requireRange=(v,min,max,label)=>{
+ if(!Number.isFinite(v)||v<min||v>max)throw RangeError(label+' must be '+min+' to '+max+'.');
+ return v;
+};
+export const original=Object.freeze({width:.32,height:.25,input:18,time:3.5,eff:65,reference:.8,change:1.5,inverse:false,target:false});
+export function receiver(s){
+ if(!s||typeof s.inverse!=='boolean'||typeof s.target!=='boolean')throw RangeError('Select both calculation directions.');
+ const A=requireRange(s.width,.01,2,'Width')*requireRange(s.height,.01,2,'Height');
+ const t=requireRange(s.time,.1,60,'Duration'),eff=requireRange(s.eff,0,100,'Efficiency')/100;
+ const input=requireRange(s.input,.001,s.inverse?400:40,s.inverse?'Incident intensity':'Intercepted power');
+ const ref=requireRange(s.reference,.01,2,'Reference amplitude');
+ const change=requireRange(s.change,0,s.target?9:3,s.target?'Intensity ratio':'Amplitude factor');
+ const incident=s.inverse?input*A:input, I=s.inverse?input:incident/A;
+ const amplitudeFactor=s.target?Math.sqrt(change):change;
+ const ratio=s.target?change:change**2;
+ return {A,I,incident,incidentEnergy:incident*t,collectedPower:eff*incident,collectedEnergy:eff*incident*t,amplitudeFactor,
+  amplitude:ref*amplitudeFactor,ratio,newIntensity:I*ratio,newCollectedEnergy:eff*incident*t*ratio,
+  measuredRatio:eff===0?null:ratio};
+}
+
+const $=id=>document.getElementById(id);
+const stateKeys=Object.keys(original);
+const fmt=(x,d=6)=>String(Number(x.toPrecision(d)));
+const svg=(label,inside)=>`<svg viewBox="0 0 360 185" role="img" aria-label="${label}">${inside}</svg>`;
+const line=(x,y,x2,y2,cls='axis')=>`<path class="${cls}" d="M${x} ${y}L${x2} ${y2}"/>`;
+const txt=(x,y,value,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="small">${value}</text>`;
+function draw(r,s){
+ const faceHeight=46+36*s.height/(s.width+s.height),faceWidth=24+44*s.width/(s.width+s.height);
+ const x=181,y=53,fx=x+faceWidth, fy=y+16,by=y+faceHeight, bfy=fy+faceHeight;
+ $('setup').innerHTML=svg('A wave source sends a beam to the normal rectangular face of a receiver',
+   `<rect class="cart" x="13" y="54" width="66" height="57" rx="4"/>`+
+   txt(46,86,'Source','middle')+
+   [65,82,99].map(y=>line(79,y,x,y,'pred')+line(x-7,y-3,x,y)+line(x-7,y+3,x,y)).join('')+
+   `<path class="cart" d="M${x} ${y}L${fx} ${fy}L${fx} ${bfy}L${x} ${by}Z"/>`+
+   line(fx,92,274,92,'ref')+`<rect class="cart" x="273" y="67" width="72" height="48" rx="4"/>`+
+   txt(310,88,'Energy','middle')+txt(310,102,'readout','middle')+txt(212,33,'Normal receiver','middle')+
+   txt(14,152,'Face: '+fmt(s.width)+' m × '+fmt(s.height)+' m')+txt(14,170,'Collection efficiency: '+fmt(s.eff)+'%'));
+ const xx=a=>44+280*a/3,yy=i=>140-105*i/9;
+ const curve=Array.from({length:91},(_,i)=>`${i?'L':'M'}${xx(i/30)} ${yy((i/30)**2)}`).join(' ');
+ const px=xx(r.amplitudeFactor),py=yy(r.ratio);
+ $('graph').innerHTML=svg('Intensity ratio versus amplitude ratio with selected point',
+   line(44,35,44,140)+line(44,140,324,140)+txt(46,22,'Intensity ratio I₂ / I₁')+
+   [0,1,2,3].map(a=>line(xx(a),140,xx(a),144)+txt(xx(a),159,a,'middle')).join('')+
+   [0,3,6,9].map(i=>line(40,yy(i),44,yy(i))+txt(37,yy(i)+4,i,'end')).join('')+
+   txt(184,178,'Displacement amplitude ratio A₂ / A₁','middle')+`<path class="pred" d="${curve}"/>`+
+   line(44,py,px,py,'ref')+line(px,py,px,140,'ref')+`<circle class="mark" cx="${px}" cy="${py}" r="4"/>`);
+ const rows=[['Normal face area',r.A,'m²'],['Local incident intensity',r.I,'W/m²'],['Intercepted power (not total source power)',r.incident,'W'],['Incident energy on face',r.incidentEnergy,'J'],
+ ['Collected power',r.collectedPower,'W'],['Collected energy',r.collectedEnergy,'J'],['Required or selected displacement amplitude factor',r.amplitudeFactor,'×'],
+ ['Changed displacement amplitude',r.amplitude,'μm'],['Changed local intensity',r.newIntensity,'W/m²'],['Changed-to-reference intensity ratio',r.ratio,'×'],
+ ['Changed collected energy',r.newCollectedEnergy,'J']];
+ $('readings').innerHTML=rows.map(([name,v,u],i)=>`<dt>${name}</dt><dd id="reading-${i}">${fmt(v)} ${u}</dd>`).join('')+`<dt>Changed-to-reference collected-energy ratio</dt><dd id="energy-ratio">${r.measuredRatio===null?'Undefined (both collected energies are zero)':fmt(r.measuredRatio)+' ×'}</dd>`;
+ const steps=[
+   'Normal face area = ('+fmt(s.width)+' m) × ('+fmt(s.height)+' m) = '+fmt(r.A)+' m².',
+   s.inverse ? 'Intercepted power = IA = ('+fmt(r.I)+' W/m²) × ('+fmt(r.A)+' m²) ≈ '+fmt(r.incident)+' W.'
+       : 'Local intensity = P/A = ('+fmt(r.incident)+' W) ÷ ('+fmt(r.A)+' m²) ≈ '+fmt(r.I)+' W/m².',
+   'Incident energy = Pt = ('+fmt(r.incident)+' W) × ('+fmt(s.time)+' s) ≈ '+fmt(r.incidentEnergy)+' J. Collection fraction η = '+fmt(s.eff)+'/100 = '+fmt(s.eff/100)+'; collected energy = '+fmt(s.eff/100)+' × '+fmt(r.incidentEnergy)+' J ≈ '+fmt(r.collectedEnergy)+' J.',
+   s.target ? 'At this frequency and in the same medium, the required amplitude factor is the nonnegative square root of '+fmt(r.ratio)+' ≈ '+fmt(r.amplitudeFactor)+'.'
+       : 'At this frequency and in the same medium, the intensity ratio = (amplitude factor)² = '+fmt(r.amplitudeFactor)+'² ≈ '+fmt(r.ratio)+'.',
+   'Changed amplitude = ('+fmt(s.reference)+' μm) × '+fmt(r.amplitudeFactor)+' ≈ '+fmt(r.amplitude)+' μm. Changed intensity = ('+fmt(r.I)+' W/m²) × '+fmt(r.ratio)+' ≈ '+fmt(r.newIntensity)+' W/m²; changed collected energy = ('+fmt(r.collectedEnergy)+' J) × '+fmt(r.ratio)+' ≈ '+fmt(r.newCollectedEnergy)+' J.',
+   r.measuredRatio===null ? 'Zero efficiency makes both collected energies zero: the ratio 0 J ÷ 0 J is undefined. The model intensity ratio remains '+fmt(r.ratio)+'.'
+    : 'At fixed collection efficiency, exposure and face area, the collected-energy ratio equals the intensity ratio '+fmt(r.ratio)+'.'
+ ];
+ $('u9-receiver-steps').replaceChildren(...steps.map(text=>Object.assign(document.createElement('li'),{textContent:text})));
+ $('u9-receiver-live').textContent='Incident '+fmt(r.I)+' W/m² · Collected '+fmt(r.collectedEnergy)+' J · Changed collected '+fmt(r.newCollectedEnergy)+' J.';
+ $('method').textContent='Intensity is power per area. Both incident energies use the same normal face and exposure. The collection model uses the same efficiency before and after the amplitude change; it does not infer total emission, range or beam spreading.';
+}
+let explore=false;
+function state(){return Object.fromEntries(stateKeys.map(id=>[id,typeof original[id]==='boolean'?$(id).value==='true':$(id).valueAsNumber]));}
+function fill(values){for(const id of stateKeys)$(id).value=String(values[id]);}
+function update(){
+ const s=explore?state():original;
+ $('controls').hidden=!explore;$('lesson').hidden=explore;
+ $('learn').setAttribute('aria-pressed',String(!explore));$('explore').setAttribute('aria-pressed',String(explore));
+ $('input-label').firstElementChild.textContent=s.inverse?'Local incident intensity (W/m²)':'Intercepted power through the face (W)';
+ $('input').min='.001';$('input').max=s.inverse?'400':'40';
+ $('change-label').firstElementChild.textContent=s.target?'Desired intensity ratio':'Displacement amplitude factor';
+ $('change').max=s.target?'9':'3';
+ try{draw(receiver(s),s);$('results').hidden=false;$('error').hidden=true;}
+ catch(e){if(!(e instanceof RangeError))throw e;$('results').hidden=true;$('error').textContent=e.message;$('error').hidden=false;}
+}
+$('learn').onclick=()=>{explore=false;update();};$('explore').onclick=()=>{explore=true;update();};
+$('controls').oninput=update;$('controls').onsubmit=e=>e.preventDefault();
+$('controls').onreset=e=>{e.preventDefault();fill(original);update();};
+$('inverse-power').onclick=()=>{fill({...original,inverse:true,input:225});update();};
+$('inverse-amplitude').onclick=()=>{fill({...original,target:true,change:4});update();};
+$('zero').onclick=()=>{fill({...original,eff:0});update();};
+fill(original);update();
+
+</script></html>

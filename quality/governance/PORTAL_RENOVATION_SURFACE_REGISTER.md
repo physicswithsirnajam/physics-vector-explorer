@@ -44,3 +44,11 @@ the correct unit, current route, keyboard exit/focus, a real simulation
 destination and the existing return link to the unit desk. That is 15 new
 route/width pairs, not new resources or access authority. The shared
 sign-in-only portal entry and enrolled workspace are unchanged.
+
+The angular-momentum, centrifuge and artificial-gravity Unit 4 study pages
+use the same seven-destination drawer as their simulations. V140 checks
+nine additional route/width cases (320, 390 and 1280 px), keyboard close
+and focus return, and actual Unit 4 simulation and desk destinations.
+The Unit 9 standalone private waves-header contrast and keyboard evidence
+is recorded separately in [the Waves worksheet receipt](UNIT9_V1_WORKSHEET_RECEIPT.md).
+No sign-in-only entry or authorized grade scope changed.

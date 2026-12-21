@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 9 Waves · Fixed string length</title>
+<style>:root{color:#192a45;background:#eef3fa;font:100%/1.55 system-ui,sans-serif}body{max-width:63rem;padding:0 1rem;margin:auto}header,section{border-radius:.7rem;border:1px solid #d5e0ef;background:white;padding:1rem;margin:1rem 0}header{border-top:.35rem solid #a87624}h1,h2,h3{line-height:1.2}button,input,select{font:inherit;box-sizing:border-box;min-height:44px}button{color:#192a45;background:white;border:2px solid #31537e;border-radius:.4rem;padding:.35rem .8rem;margin:.15rem}button[aria-pressed=true]{color:white;background:#192a45}button:focus-visible,input:focus-visible{outline:3px solid #a87624;outline-offset:2px}label{display:grid;min-width:0}input,select{width:100%;max-width:11rem;padding:.3rem;min-width:0}.panels,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}figure{margin:0}svg{width:100%;height:auto;background:#f7f9ff;border-radius:.45rem;outline:1px solid #d5e0ef}svg text{font:17px system-ui;fill:#192a45}th,td{padding:.3rem;text-align:left;border-bottom:1px solid #d5e0ef}h2{margin-top:0}#answer{font-size:1.4rem;font-weight:bold}#error{border:2px solid #932d2d;padding:.8rem;background:#fff6f6}[hidden]{display:none!important}@media(max-width:500px){svg text{font-size:22px}}@media print{nav,#form{display:none!important}section{break-inside:avoid}}</style><link rel="stylesheet" href="/_u9/v1.css"><link rel="stylesheet" href="/shared/sitewide-science-print-v112.css"><script src="/shared/sitewide-science-print-v112.js" defer></script><script src="/_u9/v1.js" defer></script></head>
+<body><header><small>Physics with Sir Najam · Grade XI Waves · Private ungraded original</small><nav aria-label="Unit 9 navigation"><a href="unit-09-numerical-laboratory.html">Unit 9 Laboratory</a> · <a href="unit-09-learning-desk-v387.html">Unit 9 Learning Desk</a></nav><h1>Infer the length of a string from its fifth mode</h1><p>A display string is held between rigid clamps. A pulse speed measurement gives 54 m/s. The driver produces five stable loops at 150 Hz. Estimate the clamp spacing and use the inferred length to predict the first three frequencies.</p></header>
+<nav aria-label="Learning modes"><button id="learn" type="button" aria-pressed="true">Learn</button><button id="explore" type="button" aria-pressed="false">Explore</button></nav>
+<section id="form" hidden><form><div class="fields"><label id="vBox">Measured wave speed (m/s)<input type="number" id="v" min="10" max="200" step=".1"></label><label>Given timing quantity<select id="given"><option value="frequency">Frequency</option><option value="period">Period</option><option value="count">Cycle count and duration</option></select></label><label id="frequencyBox">Selected resonance frequency (Hz)<input type="number" id="frequency" min="20" max="1000" step="any"></label><label id="periodBox" hidden>Oscillation period (s)<input type="number" id="period" min=".001" max=".05" step="any"></label><label id="lengthBox" hidden>Measured distance between clamps (m)<input type="number" id="measuredLength" min=".08" max="3" step="any"></label><div id="countBox" hidden><label>Complete cycles<input type="number" id="cycles" min="1" max="120000" step="1"></label><label>Elapsed duration (s)<input type="number" id="duration" min=".001" max="120" step="any"></label></div><label>Observed harmonic order<input type="number" id="n" min="1" max="9" step="1"></label></div><button id="reset" type="button">Reset original values</button></form></section>
+<p id="error" role="alert" hidden></p><div id="result"><p id="u9-string-live" aria-live="polite"></p>
+<section><h2>Worked solution</h2><p id="answer" aria-live="polite"></p><ol><li id="u9-frequency-work"></li><li><span id="step1Label"></span><strong id="step1"></strong>.</li><li><span id="step2Label"></span><strong id="step2"></strong>.</li><li>For the same string and conditions, λ<sub>n</sub> = 2L/n and f<sub>n</sub> = nv/(2L). Read the first three predictions below.</li></ol><p>Assume an ideal flexible, uniform string, small transverse oscillations, rigid clamps, and fixed tension and linear density. If the loop count is unknown, frequency alone does not determine a unique length.</p>
+<table><caption>First three allowed harmonics at the inferred length</caption><thead><tr><th scope="col">Order</th><th scope="col">Wavelength (m)</th><th scope="col">Frequency (Hz)</th></tr></thead><tbody id="table"></tbody></table></section>
+<section><h2>Physical setup and mode shape</h2><div class="panels"><figure><h3>Clamped display string</h3><svg viewBox="0 0 540 150" role="img" aria-labelledby="setup"><title id="setup">A straight string stretched between rigid clamps, with measured spacing labeled</title><g fill="#254570"><rect x="47" y="37" width="35" height="52" rx="4"/><rect x="457" y="37" width="35" height="52" rx="4"/></g><path d="M82 65 H457" stroke="#a87624" stroke-width="5"/><path d="M82 110 H457 M82 102 v16 M457 102 v16" stroke="#25364e" stroke-width="2"/><text id="length" x="219" y="132"/><text x="30" y="28">Fixed clamp</text><text x="415" y="28">Fixed clamp</text></svg><figcaption>String equilibrium and clamp spacing, schematic; the measured oscillations are shown separately.</figcaption></figure>
+<figure><h3>Normalized displacement at peak phase</h3><svg viewBox="0 0 540 220" role="img" aria-labelledby="graph"><title id="graph">Signed displacement versus position from left clamp; a circle marks every node</title><path d="M64 40 V168 H490 M64 103 H490" stroke="#6a81a0" fill="none" stroke-width="2"/><text x="26" y="58">+1</text><text x="35" y="109">0</text><text x="26" y="155">−1</text><text x="57" y="195">0</text><text x="454" y="195" id="terminal"/><text x="180" y="212">Position along string (m)</text><polyline id="wave" fill="none" stroke="#0b5688" stroke-width="4"/><g id="nodes" fill="#192a45"/></svg><figcaption id="mode"></figcaption></figure></div></section>
+<section><h2>Linked timing view: a point at an antinode</h2><p>This local point oscillates in time. Its period is <strong id="periodAnswer"></strong> and frequency <strong id="timeFrequency"></strong>. The reciprocal relation is <var>f</var> = 1/<var>T</var>. If you counted complete cycles over a measured interval, frequency is their count divided by that interval. The wave-speed check is <span id="speedCheck"></span>. Wavelength is a separate spatial interval, not the time between peaks.</p>
+<figure><svg viewBox="0 0 540 225" role="img" aria-labelledby="timeGraph"><title id="timeGraph">Normalized displacement at a fixed antinode versus elapsed time in milliseconds over two periods</title><path d="M64 40 V168 H490 M64 103 H490 M277 52 V154" stroke="#6a81a0" fill="none" stroke-width="2"/><text x="26" y="58">+1</text><text x="35" y="109">0</text><text x="26" y="155">−1</text><text x="57" y="195">0</text><text x="257" y="195" id="onePeriod"/><text x="447" y="195" id="twoPeriods"/><text x="220" y="216">Time (ms)</text><polyline id="timeWave" fill="none" stroke="#87540a" stroke-width="4"/></svg><figcaption>Two adjacent peaks are one period apart. The blue graph above compares places at one instant; this gold graph compares times at one place.</figcaption></figure></section></div>
+<noscript>Five half-wavelengths fit the baseline string: λ ≈ 0.360 m and L ≈ 0.900 m.</noscript><script>
+'use strict';
+(function(){
+ const PASS=Object.freeze({v:54,frequency:150,n:5});
+ const between=(name,value,min,max)=>{
+   if(!Number.isFinite(value)||value<min||value>max)throw new RangeError(name+' must be between '+min+' and '+max+'.');
+   return value;
+ };
+ function solve({v,frequency,n}){
+   v=between('Wave speed (m/s)',v,10,200);
+   const f=between('Frequency (Hz)',frequency,20,1000);
+   n=between('Harmonic order',n,1,9);
+   if(!Number.isInteger(n))throw new RangeError('Harmonic order must be an integer.');
+   const wavelength=v/f,rawLength=n*wavelength/2;
+   if(rawLength<.08-1e-12||rawLength>3+1e-12)throw new RangeError('Inferred length is outside the 0.08–3.0 m teaching setup.');
+   const length=Math.max(.08,Math.min(3,rawLength));
+   const nodes=Array.from({length:n+1},(_,i)=>i*length/n);
+   const firstThree=[1,2,3].map(order=>({order,wavelength:2*length/order,frequency:order*v/(2*length)}));
+   const curve=Array.from({length:20*n+1},(_,i)=>{
+      const frac=i/(20*n);
+      return [length*frac,Math.sin(n*Math.PI*frac)];
+   });
+   return {v,f,n,wavelength,length,nodes,firstThree,curve};
+ }
+ function countedFrequency(cycles,duration){
+   between('Complete cycles',cycles,1,120000);
+   between('Elapsed duration (s)',duration,.001,120);
+   if(!Number.isInteger(cycles))throw new RangeError('Count only complete cycles; use an integer.');
+   return cycles/duration;
+ }
+ function speedFromCount({length,n,cycles,duration}){
+   length=between('Measured clamp spacing (m)',length,.08,3);
+   n=between('Observed harmonic order',n,1,9);
+   if(!Number.isInteger(n))throw new RangeError('Harmonic order must be an integer.');
+   const f=countedFrequency(cycles,duration), wavelength=2*length/n;
+   const inferred=f*wavelength;
+   if(inferred<10-1e-12||inferred>200+1e-12)throw new RangeError('Inferred speed is outside the 10–200 m/s teaching setup.');
+   return solve({v:Math.max(10,Math.min(200,inferred)),frequency:f,n});
+ }
+ if(typeof module==='object'){module.exports={PASS,solve,countedFrequency,speedFromCount};return;}
+ const $=x=>document.getElementById(x);
+ let isExplore=false;
+ function usePeriod(){
+   const given=$('given').value;
+   $('frequencyBox').hidden=given!=='frequency';$('periodBox').hidden=given!=='period';$('countBox').hidden=given!=='count';$('lengthBox').hidden=given!=='count';$('vBox').hidden=given==='count';
+   return given;
+ }
+ function draw(){
+   try{
+     const given=usePeriod();
+     const chosen=!isExplore?PASS.frequency:
+       given==='period'?1/$('period').valueAsNumber:
+       given==='count'?countedFrequency($('cycles').valueAsNumber,$('duration').valueAsNumber):$('frequency').valueAsNumber;
+     const fromCount=isExplore&&given==='count';
+     const s=fromCount?speedFromCount({length:$('measuredLength').valueAsNumber,n:$('n').valueAsNumber,
+                     cycles:$('cycles').valueAsNumber,duration:$('duration').valueAsNumber})
+       :solve(isExplore?{v:$('v').valueAsNumber,frequency:chosen,n:$('n').valueAsNumber}:PASS);
+     $('error').hidden=true;$('result').hidden=false;
+     $('answer').textContent=fromCount?s.v.toFixed(1)+' m/s':s.length.toFixed(3)+' m';
+     $('step1Label').textContent=fromCount?'From the clamps and harmonic number, λ = 2L/n: ':'Find wavelength λ = v/f: ';
+     $('step2Label').textContent=fromCount?'Frequency is complete cycles divided by elapsed seconds. Then v = fλ: ':'With both ends fixed, each loop spans λ/2 and L = nλ/2: ';
+     $('step1').textContent=fromCount?'2 × '+s.length.toFixed(3)+' m ÷ '+s.n+' = '+s.wavelength.toFixed(3)+' m':
+       '('+s.v.toFixed(1)+' m/s) ÷ ('+s.f.toFixed(3)+' Hz) ≈ '+s.wavelength.toFixed(3)+' m';
+     $('step2').textContent=fromCount?s.f.toFixed(3)+' Hz × '+s.wavelength.toFixed(3)+' m = '+s.v.toFixed(1)+' m/s':
+       s.n+' × '+s.wavelength.toFixed(3)+' m ÷ 2 ≈ '+s.length.toFixed(3)+' m';
+     $('length').textContent='L = '+s.length.toFixed(3)+' m';
+     $('terminal').textContent=s.length.toFixed(3);
+     const period=1/s.f;
+     const display=x=>String(Number(x.toPrecision(9)));
+     $('u9-frequency-work').textContent=fromCount
+        ? 'Count valid complete cycles: f = N/Δt = '+display($('cycles').valueAsNumber)+' cycles ÷ '+display($('duration').valueAsNumber)+' s ≈ '+display(s.f)+' Hz.'
+        : isExplore && given==='period'
+        ? 'Convert the input period to its reciprocal: f = 1 / ('+display($('period').valueAsNumber)+' s) ≈ '+display(s.f)+' Hz.'
+        : 'Use the measured resonance f = '+display(s.f)+' Hz (cycles per second).';
+     $('u9-string-live').textContent=(fromCount?'Inferred speed: '+s.v.toFixed(1)+' m/s':'Inferred clamp spacing: '+s.length.toFixed(3)+' m')+' · Wavelength '+s.wavelength.toFixed(3)+' m · Period '+(period*1000).toFixed(3)+' ms.';
+     $('periodAnswer').textContent=(period*1000).toFixed(3)+' ms';
+     $('timeFrequency').textContent=s.f.toFixed(3)+' Hz';
+     $('speedCheck').textContent=s.wavelength.toFixed(3)+' m × '+s.f.toFixed(3)+' Hz ≈ '+s.v.toFixed(1)+' m/s';
+     $('onePeriod').textContent=(period*1000).toFixed(2);
+     $('twoPeriods').textContent=(period*2000).toFixed(2);
+     $('timeWave').setAttribute('points',Array.from({length:81},(_,i)=>{
+       const time=period*2*i/80;
+       return (64+426*time/(2*period)).toFixed(2)+','+(103-47*Math.cos(2*Math.PI*time/period)).toFixed(2);
+     }).join(' '));
+     $('mode').textContent='Harmonic '+s.n+': '+(s.n-1)+' interior node'+(s.n===2?'':'s')+' plus the two fixed endpoints.';
+     $('wave').setAttribute('points',s.curve.map(([x,y])=>[64+426*x/s.length,103-47*y].map(n=>n.toFixed(2)).join(',')).join(' '));
+     const nodes=s.nodes.map(x=>{
+       const el=document.createElementNS('http://www.w3.org/2000/svg','circle');
+       el.setAttribute('cx',64+426*x/s.length);el.setAttribute('cy',103);el.setAttribute('r','4');return el;
+     });
+     $('nodes').replaceChildren(...nodes);
+     const rows=s.firstThree.map(p=>{
+       const tr=document.createElement('tr');
+       for(const n of [p.order,p.wavelength.toFixed(3),p.frequency.toFixed(2)]){
+         const td=document.createElement('td');td.textContent=n;tr.append(td);
+       }
+       return tr;
+     });$('table').replaceChildren(...rows);
+   }catch(e){$('result').hidden=true;$('error').hidden=false;$('error').textContent=e.message;}
+ }
+ function mode(explore){isExplore=explore;$('form').hidden=!explore;
+   $('learn').setAttribute('aria-pressed',!explore);$('explore').setAttribute('aria-pressed',explore);draw();}
+ function reset(){$('given').value='frequency';$('period').value=1/PASS.frequency;$('measuredLength').value=.90;$('cycles').value=75;$('duration').value=.5;$('v').value=PASS.v;$('frequency').value=PASS.frequency;$('n').value=PASS.n;draw();}
+ $('learn').onclick=()=>mode(false);$('explore').onclick=()=>mode(true);$('reset').onclick=reset;$('form').oninput=draw;
+ $('given').onchange=draw;$('form').onsubmit=e=>e.preventDefault();reset();mode(false);
+})();
+
+</script></body></html>
