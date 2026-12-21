@@ -22,16 +22,37 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(changed, {
              "/numerical-laboratory/interface/index.html",
              "/numerical-laboratory/rotation-practice.js",
+             "/numerical-laboratory/vectors.js",
              "/numerical-laboratory/motion-formulas.js",
              "/numerical-laboratory/motion-review.js",
              "/numerical-laboratory/interface/unit6-models.js",
              "/portal/unit-06-numerical-laboratory.html",
         })
         additions = set(site) - set(self.base)
-        self.assertEqual(len(additions), 6)
+        self.assertEqual(len(additions), 8)
         self.assertTrue(all(key.startswith("/private-review/") for key in additions))
         self.assertEqual(len(self.base), 459)
         self.assertEqual(site["/numerical-laboratory/interface/index.html"].count(b'/_psn-v1-a4.js'), 1)
+
+    def test_unit2_exact_identity_and_coexistence(self):
+        from hashlib import sha256
+        site = self.base.copy()
+        review.mount_unit45_worksheets(site)
+        review.mount_unit6_linked_worksheets(site)
+        review.mount_unit9_waves(site)
+        self.assertEqual(sha256(site["/numerical-laboratory/vectors.js"]).hexdigest(),
+                         "9e36ca6ccde9dea968cb205d7c081d29a3b98e17093410c94528ae6923fb2dc4")
+        self.assertEqual(site["/numerical-laboratory/interface/approved-activities.js"],
+                         self.base["/numerical-laboratory/interface/approved-activities.js"])
+        interface = site["/numerical-laboratory/interface/index.html"]
+        for name in (b'unit2-layout.js', b'unit4-layout.js', b'unit5-layout.js', b'/_psn-v1-a4.js'):
+            self.assertEqual(interface.count(name), 1)
+        tampered = self.base.copy()
+        tampered["/numerical-laboratory/vectors.js"] += b"unexpected"
+        prior = tampered.copy()
+        with self.assertRaises(ValueError):
+            review.mount_unit45_worksheets(tampered)
+        self.assertEqual(tampered, prior)
 
     def test_waves_only_changes_three_signed_routes(self):
         site = self.base.copy()
@@ -45,6 +66,23 @@ class ComposeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.mount_unit9_waves(original)
         self.assertEqual(before, original)
+
+    def test_charge_survey_exact_routes_and_fail_closed(self):
+        voltage = self.base.copy()
+        review.mount_unit45_worksheets(voltage)
+        review.mount_unit9_waves(voltage)
+        before=voltage.copy()
+        review.mount_unit10_voltage(voltage)
+        changed={path for path,data in voltage.items() if before.get(path)!=data}
+        self.assertEqual(changed,{
+            '/portal/unit-10-lab-voltage.html','/portal/u10-lab-view.mjs','/portal/u10-worked-voltage.mjs',
+            '/_u10/voltage-v1.css','/_u10/voltage-v1.js',
+        })
+        before['/portal/u10-potential.mjs']+=b' '
+        tampered=before.copy()
+        with self.assertRaises(ValueError):
+            review.mount_unit10_voltage(tampered)
+        self.assertEqual(before,tampered)
 
     def test_tampered_identity_and_existing_route_fail_without_partial_mutation(self):
         for target in ("/numerical-laboratory/interface/approved-activities.js",

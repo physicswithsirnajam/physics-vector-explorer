@@ -127,6 +127,9 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
 
       await page.keyboard.press('Enter');
       await close.waitFor({state:'visible'});
+      // The legacy drawer fetches and inserts its unit links asynchronously.
+      // Assert both focus-wrap directions on the same fully loaded tab order.
+      await drawer.locator('[data-psn-unit="10"]').waitFor({state:'visible'});
       await assertVisibleFocus(page);
       assert.equal(await close.evaluate(node=>document.activeElement===node),true);
       await page.keyboard.press('Tab');
@@ -151,7 +154,11 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
       }
       await snapshot(page,surface,width,'drawer');
       await close.focus();
+      const last = drawer.locator('button, a[href], summary, input, select, textarea, [tabindex]:not([tabindex="-1"])')
+        .filter({visible:true}).last();
       await page.keyboard.press('Shift+Tab');
+      assert.equal(await last.evaluate(node=>node===document.activeElement),true,
+        width+' '+surface+' Shift+Tab should wrap to the actual last drawer control');
       await assertVisibleFocus(page);
       assert.ok(await drawer.evaluate(node=>node.scrollTop>0),'reverse Tab should scroll to the last drawer control');
       await page.keyboard.press('Tab');

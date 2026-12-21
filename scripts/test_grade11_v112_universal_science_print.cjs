@@ -14,10 +14,29 @@ const unit8OfflineTeacherDraft='quality/unit08/unit08-v325-five-original-mcqs-of
 const trackedHtml=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split(/\r?\n/);
 // V112 protects PUBLIC/STUDENT routes. The self-contained offline teacher reviewer is
 // intentionally audited by V316's local-only CSP + Chromium QA instead.
-const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&p!==teacherOnlyOfflineTool&&p!==unit8OfflineTeacherDraft);
+// Exact private loopback overlays, not standalone deployment outputs. Their
+// canonical public counterparts remain independently covered when present in
+// the source inventory. Do not exempt a new directory or arbitrary HTML.
+const wavesPreviewRoot='local-dev/math-foundation/workbench-next/unit9-waves/';
+const wavesPreview=new Set(['unit-09-lab-radial-doppler.html','unit-09-lab-string-and-timing.html',
+ 'unit-09-lab-wave-receiver.html'].map(p=>wavesPreviewRoot+p));
+const pages=trackedHtml.filter(p=>p&&!p.startsWith('scripts/fixtures/')&&p!==teacherOnlyOfflineTool&&p!==unit8OfflineTeacherDraft&&!wavesPreview.has(p));
 const direct='sitewide-science-print-v112.js?v=112';
 let groups=0;function pass(msg){groups++;console.log('V112 PASS:',msg)}
 function staticCoverage(){
+ const publicationPolicy=read('docs/numerical-laboratory/pages-deployment/exclude.txt').split(/\r?\n/);
+ assert.ok(publicationPolicy.includes('local-dev/math-foundation/'),'Private workbench must remain outside the Pages projection');
+ for(const p of wavesPreview){
+  if(!trackedHtml.includes(p))continue;
+  const html=read(p);
+  assert.deepEqual([...html.matchAll(/<script\b[^>]*\bsrc="([^"]*sitewide-science-print-v112\.js[^"]*)"/gi)].map(m=>m[1]),
+   ['/shared/sitewide-science-print-v112.js'],'Private mounted page must load the math/print layer exactly once: '+p);
+  assert.doesNotMatch(html,/<script\b[^>]*\bsrc="[^"]*shared\/navigation\.js/gi,
+   'Private mounted page must not also load the navigation-backed formatter: '+p);
+  assert.equal((html.match(/href="\/shared\/sitewide-science-print-v112\.css"/g)||[]).length,1,
+   'Private mounted page must have its science/print stylesheet: '+p);
+  assert.match(html,/<script\b[^>]*\bsrc="\/_u9\/v1\.js"/i,'Expected loopback-only review mount: '+p);
+ }
  assert.ok(pages.length>=110,'Public HTML route inventory unexpectedly incomplete: '+pages.length);
  assert.ok(trackedHtml.includes(teacherOnlyOfflineTool),'V316 standalone offline reviewer missing from tracked files');
  const offline=read(teacherOnlyOfflineTool);
@@ -170,7 +189,7 @@ async function browser(){
  const base='http://127.0.0.1:'+server.address().port+'/';
  const audits=[];
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({headless:true,executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
   audits.push(await proof(browser,base+'portal/unit-06-topic-64-preview.html','topic64-provisional-preview-390',{width:390}));
   audits.push(await proof(browser,base+'continuity-fluid-flow.html','continuity-standalone-simulation-390',{width:390}));
   audits.push(await proof(browser,base+'portal/unit-02-numericals.html','unit02-navigation-numericals-1280',{width:1280,minPages:2,requiredText:['Worked Numericals']}));

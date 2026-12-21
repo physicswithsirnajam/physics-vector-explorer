@@ -204,9 +204,10 @@ def mount_unit6_linked_worksheets(exact):
     exact.update(assets)
 
 def mount_unit45_worksheets(exact):
-    """One composed private canonical workbench for the reviewed Unit 3–5 cohorts."""
+    """One composed private canonical workbench for the reviewed Unit 2–5 cohorts."""
     interface='/numerical-laboratory/interface/index.html'
     predecessors={
+        '/numerical-laboratory/vectors.js':'e6ca2eb05004fad95902b388b34aae47bd65e6937409013815bac3513413b133',
         interface:'e984d6ca90fbe61d4fded9998c94c21a88c673ef1fb82f440f2a5fd8b4dae136',
         '/numerical-laboratory/interface/approved-activities.js':'66c81d111e9bb8041c268d555e4f7445f0e381a25104b27a6607ad01af4cffc1',
         '/numerical-laboratory/rotation-practice.js':'d6ebfe92d2a4033a5f263506262aacc840e5afe45a47ef68b2ea0336d4edaaf8',
@@ -214,14 +215,17 @@ def mount_unit45_worksheets(exact):
         '/numerical-laboratory/motion-review.js':'70a6eb24eb0bec3b593570606bb0b0af15a3b6717e57049db38c97196124dd92',
     }
     if any(sha256(exact[route]).hexdigest()!=pin for route,pin in predecessors.items()):
-        raise ValueError('Unit 3–5 composition requires the signed, unchanged predecessor.')
+        raise ValueError('Unit 2–5 composition requires the signed, unchanged predecessor.')
     folder=HERE.parent/'workbench-next/approved-cohorts'
     selection={
+        '/numerical-laboratory/vectors.js':('unit2-vectors.js', '9e36ca6ccde9dea968cb205d7c081d29a3b98e17093410c94528ae6923fb2dc4'),
         '/numerical-laboratory/rotation-practice.js':('unit4-rotation-practice.js','6e004ca41933e9b57c2e47bcac6791f96a54fc3b239e37488a34e69ab2a19c90'),
         '/numerical-laboratory/motion-formulas.js':('unit5-motion-formulas.js','99a30338a7957f196bd05a4351637ad0d3f8a6834b028e2e87ac2b845ca35afe'),
         '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','6cc495530726f4cd1b91f415e4c411bea66619092b626888660082219f18b063'),
     }
     layout={
+        'unit2-layout.js':'1ecfb2c8393a89c427c8f21bd247fbc6e361abfd7734ad0fcce791f45a9bb6c7',
+        'unit2-layout.css':'81c571b49be6ac61efe69fe4f8ab4fa287f3f7a9088134de2efb907e0ad3bb70',
         'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
         'unit4-layout.js':'1c05ddc6733e91530c8c5ed7e2194c3a95805156189a105ba094062201a8e4b4',
         'unit5-layout.css':'724abe28023e86fb1bbe41bb25c71f6831d0b0ae4196bd3a8a4abbc8d2d88350',
@@ -233,7 +237,7 @@ def mount_unit45_worksheets(exact):
     selection.update({stamp+name:(name,pin) for name,pin in layout.items()})
     payloads={route:(folder/name).read_bytes() for route,(name,_) in selection.items()}
     if any(sha256(payloads[route]).hexdigest()!=pin for route,(_,pin) in selection.items()):
-        raise ValueError('Unit 3–5 worksheet overlay differs from reviewed bytes.')
+        raise ValueError('Unit 2–5 worksheet overlay differs from reviewed bytes.')
     page=exact[interface]
     marker=b'<html lang="en">'
     if page.count(marker)!=1 or page.count(b'</head>')!=1:
@@ -279,12 +283,38 @@ def mount_unit9_waves(exact):
         changes[route]=data
     exact.update(changes)
 
+def mount_unit10_voltage(exact):
+    """Only the exact reviewed Charge Survey presentation and signed models."""
+    folder=HERE.parent/'workbench-next/unit10-voltage'
+    pins=json.loads((folder/'pins.json').read_text(encoding='utf-8'))
+    for name,digest in pins['unchangedModels'].items():
+        if sha256(exact['/portal/'+name]).hexdigest()!=digest:
+            raise ValueError('Unit 10 signed engine fingerprint mismatch: '+name)
+    changes={}
+    for name,pin in pins['sources'].items():
+        route='/portal/'+name
+        data=(folder/('voltage.template' if name.endswith('.html') else name)).read_bytes()
+        if sha256(exact[route]).hexdigest()!=pin['before'] or sha256(data).hexdigest()!=pin['after']:
+            raise ValueError('Unit 10 Charge Survey source or reviewed candidate mismatch: '+name)
+        changes[route]=data
+    for name,pin in {
+        'voltage-v1.css':'0b23ba4d647a487b2904e032f6fdfe416322aa66a50593dca83ba0d66d3fcdf2',
+        'voltage-v1.js':'3dc581c04a80f5580198e0e3c8415c1722eb5a6844c1306c4b875b6eae377ab3',
+    }.items():
+        route='/_u10/'+name
+        data=(folder/name).read_bytes()
+        if route in exact or sha256(data).hexdigest()!=pin:
+            raise ValueError('Unit 10 reviewed presentation asset mismatch: '+name)
+        changes[route]=data
+    exact.update(changes)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
     p.add_argument('--unit6-linked-worksheets',action='store_true')
     p.add_argument('--unit9-waves-worksheets',action='store_true')
+    p.add_argument('--unit10-voltage-worksheets',action='store_true')
     p.add_argument('--units45-worksheets','--units345-worksheets',dest='units45_worksheets',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
@@ -293,6 +323,7 @@ def main():
     if a.mounted_review:
         mount_later_review(exact,a.mounted_review,omit_routes=UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())
     if a.unit9_waves_worksheets: mount_unit9_waves(exact)
+    if a.unit10_voltage_worksheets: mount_unit10_voltage(exact)
     if a.unit6_linked_worksheets: mount_unit6_linked_worksheets(exact)
     if a.units45_worksheets: mount_unit45_worksheets(exact)
     u6=HERE.parent/'workbench-next/unit6-pr03'

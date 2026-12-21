@@ -245,3 +245,14 @@ V337 and V140. The following canonical private milestone integrates the
 six previously verified Units 3 and 9 and clears the receiver worksheet,
 bringing the technical register to 44. These are different from academic
 curriculum coverage, qualified-teacher approval and production publication.
+
+### Canonical Unit 2 and Charge Survey follow-on
+
+The private draft now records 49 of 112 independently checked technical
+dispositions, including four previously reviewed Unit 2 activities and the
+two-mode Unit 10 Charge Survey (one activity). The remaining 63 have not
+passed all private technical gates. See the [exact integration and hosted
+regression receipt](V1_UNIT2_VOLTAGE_AND_HOSTED_QC.md). These dispositions
+are not syllabus-wide completion, qualified-teacher signoff, rights
+clearance, hosted enforcement or protected release approval. Run #14
+remains the unchanged production baseline.
