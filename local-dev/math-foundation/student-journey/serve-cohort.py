@@ -116,7 +116,7 @@ def catalogue_script(exact):
     return ('globalThis.PsnV1LabIndex='+json.dumps(list(units.values()),ensure_ascii=True)+';\n'
             +'globalThis.PsnV1PlannedUnits='+json.dumps(planned)+';\n'
             +'globalThis.PsnV1NavOverview='+json.dumps(overview,ensure_ascii=True)+';\n').encode()
-def mount_later_review(exact, root, *, omit_routes=()):
+def later_review_files(exact, *, names=None):
     adapter=HERE.parent/'workbench-next/later-lab-shell'
     routes=json.loads((adapter/'routes.json').read_text())
     allowed={'unit-09-lab-air-column.html',
@@ -138,6 +138,7 @@ def mount_later_review(exact, root, *, omit_routes=()):
     include=b'<link rel="stylesheet" href="psn-private-later-shell.css"><script src="psn-private-later-shell.js" defer></script>'
     verified={}
     for file,entry in routes.items():
+        if names is not None and file not in names: continue
         route='/portal/'+file
         raw=exact[route]
         if sha256(raw).hexdigest()!=entry['pageSHA256']: raise ValueError('Private overlay original did not match its pin.')
@@ -146,19 +147,58 @@ def mount_later_review(exact, root, *, omit_routes=()):
         if raw.count(marker)!=1: raise ValueError('Unexpected private overlay markup anchor.')
         at=raw.index(marker)+(len(marker) if implicit else 0)
         expected=raw[:at]+include+raw[at:]
-        if (root/'portal'/file).read_bytes()!=expected: raise ValueError('Private overlay changed more than the reviewed includes.')
         verified[route]=expected
     verified['/portal/psn-private-later-shell.css']=(adapter/'shell.css').read_bytes()
     verified['/portal/psn-private-later-shell.js']=('globalThis.PsnPrivateLaterLab='+json.dumps(routes,ensure_ascii=False)+';\n'+(adapter/'shell.js').read_text()).encode()
-    for name in ('psn-private-later-shell.css','psn-private-later-shell.js'):
-        if (root/'portal'/name).read_bytes()!=verified['/portal/'+name]: raise ValueError('Private overlay tool bytes did not match reviewed source.')
+    return verified
+
+def mount_later_review(exact, root, *, omit_routes=()):
+    verified=later_review_files(exact)
+    for route,payload in verified.items():
+        if (root/route.lstrip('/')).read_bytes()!=payload:
+            raise ValueError('Private overlay does not match the source-pinned presentation: '+route)
     exact.update({route:payload for route,payload in verified.items() if route not in omit_routes})
+
+UNIT7_CLASSIC_NAMES=frozenset(f'unit-07-lab-{n}.html' for n in ('pedestal','pr01','pr02','axial-stress','simple-shear'))
+UNIT7_CLASSIC_ROUTES=frozenset('/portal/'+n for n in UNIT7_CLASSIC_NAMES)
+
+def mount_unit7_classic(exact):
+    """Compose the reviewed Unit 7 presentation without an external overlay ZIP."""
+    folder=HERE.parent/'workbench-next/unit7-classic'
+    changes=later_review_files(exact,names=UNIT7_CLASSIC_NAMES)
+    for route in changes.keys()-UNIT7_CLASSIC_ROUTES:
+        if route in exact and exact[route]!=changes[route]:
+            raise ValueError('Existing Unit 7 generic presentation asset does not match.')
+    tags=(b'<link rel="stylesheet" href="/_psn-v1-unit7-classic.css">'
+          b'<script src="/shared/sitewide-science-print-v112.js?v=112" defer></script>'
+          b'<script src="/_psn-v1-unit7-classic.js" defer></script>')
+    for route in UNIT7_CLASSIC_ROUTES:
+        raw=changes[route]
+        pedestal=route.endswith('pedestal.html')
+        anchor=b'const z=LabUnit7Pedestal.solve(raw);' if pedestal else b'const o=PSNUnit7Review.solve(c,values);'
+        payload=b'{id:"pedestal",values:raw,rows:[],reaction:z.reaction}' if pedestal else b'{id:c.id,values,rows:o.rows}'
+        presentation=b'<h1>' if pedestal else b'<p class="unit-context">'
+        if raw.count(anchor)!=1 or raw.count(presentation)!=1:
+            raise ValueError('Unexpected Unit 7 classic render boundary: '+route)
+        changes[route]=raw.replace(anchor,anchor+b'document.documentElement.dataset.psnU7Worked=JSON.stringify('+payload+b');',1).replace(presentation,tags+presentation,1)
+    for name,pin in {
+        'classic.css':'b688a4aaa8e1a6bfd543cc787b7b1389d2e9715959a9bede7356aff5e4f69dfa',
+        'classic.js':'84d9cdc269b9e00b7d684d80547a52cb14a06c76a0777eca73432a147774bd39',
+    }.items():
+        route='/_psn-v1-unit7-'+name
+        data=(folder/name).read_bytes()
+        if route in exact or sha256(data).hexdigest()!=pin:
+            raise ValueError('Unit 7 classic presentation asset mismatch: '+name)
+        changes[route]=data
+    exact.update(changes)
 
 def mount_context_navigation(exact, source):
     # The signed Run 14 predecessor is checked before the local candidate is
     # applied. Preserve each composed page's existing discoveries and content.
+    topics=tuple(f'unit-06-topic-6{i}-study-v95b{i}.html' for i in range(1,8))
+    changes={}
     for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html',
-                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html'):
+                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html',*topics):
         url='/portal/'+file
         original=exact[url]
         old=b'navigation.js?v=68" defer'
@@ -167,11 +207,12 @@ def mount_context_navigation(exact, source):
         old_css=[x for x in (b'navigation.css?v=58"',b'navigation.css?v=69"') if x in original]
         if len(old_css)!=1 or original.count(old_css[0])!=1:
             raise ValueError('Context stylesheet anchor mismatch: '+url)
-        exact[url]=original.replace(old,b'navigation.js?v=71" data-psn-study-navigation defer',1).replace(
+        changes[url]=original.replace(old,b'navigation.js?v=71" data-psn-study-navigation defer',1).replace(
             old_css[0],b'navigation.css?v=20261220-workspace"',1)
     # Only these two shared assets are eligible for this optional preview.
     for asset in ('navigation.js','navigation.css'):
-        exact['/shared/'+asset]=(source/'shared'/asset).read_bytes()
+        changes['/shared/'+asset]=(source/'shared'/asset).read_bytes()
+    exact.update(changes)
 
 def mount_unit6_linked_worksheets(exact):
     # Allow only the previously approved public bytes as input. This is an
@@ -308,22 +349,66 @@ def mount_unit10_voltage(exact):
         changes[route]=data
     exact.update(changes)
 
+UNIT10_FORCE_UNIFORM_ROUTES={'/portal/unit-10-lab-force.html','/portal/unit-10-lab-uniform.html'}
+
+def mount_unit10_forces(exact, *, with_voltage=False):
+    folder=HERE.parent/'workbench-next/unit10-force-uniform'
+    pins=json.loads((folder/'pins.json').read_text(encoding='utf-8'))
+    for name,digest in pins['unchangedModels'].items():
+        if sha256(exact['/portal/'+name]).hexdigest()!=digest:
+            raise ValueError('Unit 10 signed engine fingerprint mismatch: '+name)
+    changes={}
+    for name,pin in pins['sources'].items():
+        route='/portal/'+name
+        template=name.removeprefix('unit-10-lab-').removesuffix('.html')+'.template'
+        data=(folder/(template if name.endswith('.html') else name)).read_bytes()
+        if sha256(data).hexdigest()!=pin['after']:
+            raise ValueError('Unit 10 reviewed force/uniform presentation fingerprint mismatch: '+name)
+        if name=='u10-lab-view.mjs' and with_voltage:
+            current=exact[route]
+            voltage_pin='4f8931b2168389223076e67572cd44b0adf436a7a1d736fa0c73fed7be437faa'
+            force_scope=b"if(explore&&!['force','uniform'].includes(labId))"
+            if sha256(current).hexdigest()!=voltage_pin or data.count(force_scope)!=1:
+                raise ValueError('Unit 10 shared view does not match the two reviewed parents.')
+            # Only the three presentation routes expose worked steps in Explore.
+            data=data.replace(force_scope,b"if(explore&&!['force','uniform','voltage'].includes(labId))",1)
+            if data.replace(b"['force','uniform','voltage']",b"['force','uniform']",1)!=(folder/name).read_bytes():
+                raise ValueError('Unexpected change outside the reviewed shared view scope.')
+        elif sha256(exact[route]).hexdigest()!=pin['before']:
+            raise ValueError('Unit 10 force/uniform predecessor mismatch: '+name)
+        changes[route]=data
+    for name,pin in {'staged.css':'fb8874af1f73f79b7acc0290b574e7de5f0a4c46f915bc48fb668a5306ef321a','staged.js':'61d5ccfeffbc2a7123e875319ae703c348f7cb232328282eb9d38cfc27f90060'}.items():
+        route='/_u10/'+name
+        asset=(folder/name).read_bytes()
+        if route in exact or sha256(asset).hexdigest()!=pin:
+            raise ValueError('Unit 10 force/uniform stylesheet or script mismatch: '+name)
+        changes[route]=asset
+    exact.update(changes)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
     p.add_argument('--unit6-linked-worksheets',action='store_true')
+    p.add_argument('--unit7-classic-worksheets',action='store_true')
     p.add_argument('--unit9-waves-worksheets',action='store_true')
     p.add_argument('--unit10-voltage-worksheets',action='store_true')
+    p.add_argument('--unit10-force-uniform-worksheets',action='store_true')
     p.add_argument('--units45-worksheets','--units345-worksheets',dest='units45_worksheets',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review:
-        mount_later_review(exact,a.mounted_review,omit_routes=UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())
+        omit=set(UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())
+        if a.unit7_classic_worksheets: omit.update(UNIT7_CLASSIC_ROUTES)
+        if a.unit10_voltage_worksheets: omit.add('/portal/unit-10-lab-voltage.html')
+        if a.unit10_force_uniform_worksheets: omit.update(UNIT10_FORCE_UNIFORM_ROUTES)
+        mount_later_review(exact,a.mounted_review,omit_routes=omit)
+    if a.unit7_classic_worksheets: mount_unit7_classic(exact)
     if a.unit9_waves_worksheets: mount_unit9_waves(exact)
     if a.unit10_voltage_worksheets: mount_unit10_voltage(exact)
+    if a.unit10_force_uniform_worksheets: mount_unit10_forces(exact,with_voltage=a.unit10_voltage_worksheets)
     if a.unit6_linked_worksheets: mount_unit6_linked_worksheets(exact)
     if a.units45_worksheets: mount_unit45_worksheets(exact)
     u6=HERE.parent/'workbench-next/unit6-pr03'

@@ -44,3 +44,14 @@ or permission to share restricted source material.
 The Unit 5 ALT07–10 [independent review receipt](UNIT5_V1_INDEPENDENT_REVIEW.md)
 is an example of a *technical* input to this pathway. It does not stand in
 for the qualified teacher or physical verification.
+
+## Review-batch export
+
+From the exact reviewed candidate, run
+`python local-dev/math-foundation/v1-review/export_human_queue.py quality/governance/PORTAL_V1_ACTIVITY_REGISTER.csv FULL_REVIEW_HEAD NEW_QUEUE.csv`.
+It requires the full 112-record identity inventory, groups private
+technical-ready records by unit (up to ten per batch), separates canonical
+mounts from technical candidates, and creates a new file rather than
+overwriting previous decisions. Use one review session for the relevant
+unit batches. Run practical checks using the shared renderer risks above,
+not a separate approval request for each activity.

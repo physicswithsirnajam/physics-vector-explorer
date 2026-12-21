@@ -256,3 +256,15 @@ regression receipt](V1_UNIT2_VOLTAGE_AND_HOSTED_QC.md). These dispositions
 are not syllabus-wide completion, qualified-teacher signoff, rights
 clearance, hosted enforcement or protected release approval. Run #14
 remains the unchanged production baseline.
+
+### Unit 7 and Electrostatics integrated cohort
+
+The current work records **51 of 112** private technical-ready activities:
+39 on canonical private workbench surfaces and 12 separate technical
+candidates. Five Unit 7 classic records moved to the canonical private path
+without being counted again; Force and Uniform added two technical
+dispositions. The [exact technical and hosted receipt](V1_UNIT7_UNIT10_INTEGRATION_RECEIPT.md)
+preserves the protected production baseline, existing provisions for
+enrollment, independent evidence, academic and rights gates. The new
+spring challenge remains tab-only, ungraded, and review-only. Syllabus-wide
+academic coverage and provider authorization are separate.

@@ -52,3 +52,15 @@ and focus return, and actual Unit 4 simulation and desk destinations.
 The Unit 9 standalone private waves-header contrast and keyboard evidence
 is recorded separately in [the Waves worksheet receipt](UNIT9_V1_WORKSHEET_RECEIPT.md).
 No sign-in-only entry or authorized grade scope changed.
+
+### Unit 6 worked-topic navigation and Unit 7 continuation
+
+All seven existing Unit 6 worked-topic pages now use the compact shared menu
+on their actual canonical routes in the opt-in private context-navigation
+mount. Twenty-one browser cases at 320, 390 and 1280 px keep the worked
+section, Unit 6 drawer selection, no-width overflow, keyboard focus return
+and original Unit 6 Learning Desk destination. This preview does not change
+current public static publication, sign-in or enrolled-grade authority.
+The enrolled Journey adds one five-step Unit 7 springs challenge with
+reasoning and transfer, a direct canonical lab continuation link, and
+tab-only revision and badge progress. No cloud writes or scoring.

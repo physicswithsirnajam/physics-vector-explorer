@@ -6,7 +6,7 @@ portal do not load the excluded challenge package. The eligible local
 view is tied to the existing Grade XI enrollment presentation. That UI
 state is not a backend resource grant.
 
-Three original ungraded challenges reuse one five-step component. Evidence
+Five original ungraded challenges reuse one five-step component. Evidence
 records an observed relationship, a calculation, an explanation and a
 different transfer case; it is not a grade or mastery claim. The local
 evidence meter suggests a specific revision task. Completion recognition

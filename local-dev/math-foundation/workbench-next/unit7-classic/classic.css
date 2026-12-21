@@ -1,0 +1,76 @@
+.psn-u7-classic-brand,.psn-u7-classic-continuation{display:none}
+.psn-u7-classic-solution{border-inline-start:3px solid #73530a;padding-inline-start:.7em;overflow-wrap:anywhere}
+.psn-u7-classic-solution h2{font-size:1.13em;margin:.35em 0}
+.psn-u7-classic-solution ol{padding-inline-start:1.4em}
+.psn-u7-classic-grid>div{min-width:0}
+.psn-u7-classic-grid :is(figure,table){max-width:100%}
+@media screen and (min-width:65rem) {
+ .psn-u7-classic.psn-private-projection{max-width:92rem}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.8rem}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid figure svg{max-height:150px}
+ .psn-u7-classic.psn-private-projection #graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ .psn-u7-classic.psn-private-projection #graphs figure{margin:.22rem 0}.psn-u7-classic.psn-private-projection #graphs th,.psn-u7-classic.psn-private-projection #graphs td{font-size:.78rem}
+}
+@media print{
+ @page{size:A4;margin:10mm 12mm}
+ body.psn-u7-classic{width:100%;max-width:none;margin:0;padding:0;background:#fff;color:#172b3b;font:10pt/1.25 system-ui,sans-serif}
+ .psn-u7-classic nav,.psn-u7-classic button,.psn-u7-classic form,.psn-u7-classic #variant-wrap,.psn-u7-classic .psn-private-print{display:none!important}
+ .psn-u7-classic .psn-u7-classic-brand{display:flex;align-items:center;gap:3mm;margin:0 0 2mm;padding:0 0 1.5mm;border-bottom:1pt solid #ad740f;font-weight:700}
+ .psn-u7-classic .psn-u7-classic-brand img{height:8mm;width:8mm;object-fit:contain}
+ .psn-u7-classic h1,.psn-u7-classic h2,.psn-u7-classic figcaption,.psn-u7-classic-continuation{break-after:avoid}
+ .psn-u7-classic h1{font-size:18pt}.psn-u7-classic h2{font-size:12pt}
+ .psn-u7-classic p,.psn-u7-classic figure{margin:1.2mm 0}
+ .psn-u7-classic figure svg{max-height:48mm}
+ .psn-u7-classic #results dl,.psn-u7-classic dl#results{display:grid;grid-template-columns:2fr 1fr;gap:1mm 3mm}
+ .psn-u7-classic #results dd{margin:0}
+ .psn-u7-classic-grid>div:last-child{break-before:page}
+ .psn-u7-classic .psn-u7-classic-continuation{display:block;margin:2mm 0}
+ .psn-u7-classic #graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+ .psn-u7-classic #graphs figure,.psn-u7-classic #graphs table{break-inside:avoid}
+ .psn-u7-classic #graphs th,.psn-u7-classic #graphs td{font-size:9pt;padding:.65mm}
+}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-classic.psn-private-projection h1{font-size:clamp(1.45rem,2.55vw,2.1rem);margin:.2rem 0 .45rem}
+ .psn-u7-classic.psn-private-projection :is(nav,.unit-context,#scope,#method,#note,#lesson,body>aside:not(.psn-private-tools)){display:none}
+ .psn-u7-classic.psn-private-projection #variant-wrap,.psn-u7-classic.psn-private-projection #validity{margin:.35rem 0}
+ .psn-u7-classic.psn-private-projection #validity{font-size:.82rem}
+ .psn-u7-classic.psn-private-projection .psn-private-tools{margin:.35rem 0;padding:.15rem .4rem}
+ .psn-u7-classic.psn-private-projection .psn-private-tools :is(h2,details){display:none}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid>div:first-child figure svg{max-height:102px}
+ .psn-u7-classic.psn-private-projection #graphs figure svg{height:140px;max-height:140px}
+ .psn-u7-classic.psn-private-projection #graphs figure:only-child{grid-column:1/-1}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid figcaption{font-size:.88rem;line-height:1.28}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-solution{font-size:.9rem}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-solution ol{margin:.25rem 0}
+ .psn-u7-classic.psn-private-projection #results dl,.psn-u7-classic.psn-private-projection dl#results{display:grid;grid-template-columns:2fr 1fr;gap:.12rem .4rem;font-size:.88rem}
+ .psn-u7-classic.psn-private-projection #results dd{margin:0}
+}
+@media print{
+ .psn-u7-classic:not(:has(#graphs figure:nth-of-type(2))) .psn-u7-classic-grid>div:last-child{break-before:auto}
+ .psn-u7-classic:not(:has(#graphs figure:nth-of-type(2))) .psn-u7-classic-grid>div:last-child .psn-u7-classic-brand{display:none}
+ .psn-u7-classic:not(:has(#graphs figure:nth-of-type(2))) .psn-u7-classic-continuation{display:none}
+ .psn-u7-classic:not(:has(#graphs figure:nth-of-type(2))) #graphs{display:block}
+ .psn-u7-classic:not(:has(#graphs figure:nth-of-type(2))) #graphs figure svg{max-height:38mm}
+}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-classic.psn-private-projection #controls:not([hidden]),.psn-u7-classic.psn-private-projection #inputs{display:flex;flex-wrap:wrap;align-items:end;gap:.28rem}
+ .psn-u7-classic.psn-private-projection #controls label{margin:.15rem 0;max-width:10.1rem;font-size:.8rem;line-height:1.16}
+ .psn-u7-classic.psn-private-projection #controls label :is(input,select){width:100%;min-height:28px}
+ .psn-u7-classic.psn-private-projection #controls button{margin:0;min-height:34px}
+ .psn-u7-classic.psn-private-projection #status{margin:.25rem 0}
+}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-classic.psn-private-projection{padding-block:.5rem}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid>div:first-child figure{margin:.35rem 0}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid>div:first-child figure svg{max-height:90px}
+ .psn-u7-classic.psn-private-projection .psn-u7-classic-grid>div:first-child li+li{margin:.15rem 0}
+}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-classic.psn-u7-support-share.psn-private-projection .psn-u7-classic-grid{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+ .psn-u7-classic.psn-u7-support-share.psn-private-projection .psn-u7-classic-grid>div:first-child figure svg{max-height:68px}
+}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-classic.psn-u7-support-share.psn-private-projection dl#results{margin:.2rem 0;row-gap:.08rem}
+ .psn-u7-classic.psn-u7-support-share.psn-private-projection #psn-u7-classic-solution li+li{margin:0}
+ .psn-u7-classic.psn-u7-support-share.psn-private-projection .psn-u7-classic-grid>div:first-child figure{margin:.12rem 0}
+}

@@ -67,6 +67,25 @@ class ComposeTests(unittest.TestCase):
             review.mount_unit9_waves(original)
         self.assertEqual(before, original)
 
+    def test_unit7_classic_exact_five_atomic_routes(self):
+        original=self.base.copy()
+        site=original.copy()
+        review.mount_unit45_worksheets(site)
+        review.mount_unit9_waves(site)
+        review.mount_unit10_voltage(site)
+        before=site.copy()
+        review.mount_unit7_classic(site)
+        self.assertEqual({r for r in before if before[r]!=site[r]},review.UNIT7_CLASSIC_ROUTES)
+        for route in review.UNIT7_CLASSIC_ROUTES:
+            self.assertEqual(site[route].count(b'dataset.psnU7Worked='),1)
+            self.assertEqual(site[route].count(b'src="/_psn-v1-unit7-classic.js"'),1)
+            self.assertEqual(site[route].count(b'src="psn-private-later-shell.js"'),1)
+        original['/portal/unit-07-lab-pedestal.html']+=b' '
+        damaged=original.copy()
+        with self.assertRaises(ValueError):
+            review.mount_unit7_classic(damaged)
+        self.assertEqual(damaged,original)
+
     def test_charge_survey_exact_routes_and_fail_closed(self):
         voltage = self.base.copy()
         review.mount_unit45_worksheets(voltage)
@@ -83,6 +102,26 @@ class ComposeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.mount_unit10_voltage(tampered)
         self.assertEqual(before,tampered)
+
+    def test_unit10_force_uniform_and_voltage_coexist(self):
+        site=self.base.copy()
+        review.mount_unit10_voltage(site)
+        before=site.copy()
+        review.mount_unit10_forces(site,with_voltage=True)
+        changed={r for r,data in site.items() if before.get(r)!=data}
+        self.assertEqual(changed,{
+            '/portal/unit-10-lab-force.html','/portal/unit-10-lab-uniform.html',
+            '/portal/u10-lab-view.mjs','/portal/u10-worked-forces.mjs',
+            '/_u10/staged.css','/_u10/staged.js',
+        })
+        self.assertEqual(site['/portal/u10-lab-view.mjs'].count(b"['force','uniform','voltage'].includes(labId)"),1)
+        self.assertEqual(site['/portal/u10-potential.mjs'],self.base['/portal/u10-potential.mjs'])
+        bad=before.copy()
+        bad['/portal/u10-lab-view.mjs']+=b' '
+        comparison=bad.copy()
+        with self.assertRaises(ValueError):
+            review.mount_unit10_forces(bad,with_voltage=True)
+        self.assertEqual(bad,comparison)
 
     def test_tampered_identity_and_existing_route_fail_without_partial_mutation(self):
         for target in ("/numerical-laboratory/interface/approved-activities.js",
