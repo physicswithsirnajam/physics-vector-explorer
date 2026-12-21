@@ -1,7 +1,14 @@
 'use strict';
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const pins=require('./standalone-navigation-pins.json');
+const pinned=require('./standalone-navigation-pins.json');
+const triage=require('./standalone-context-triage.json');
+const additions=Object.entries(triage).filter(([,r])=>r.disposition==='compact_existing_study_loader');
+const pins=process.env.PSN_NAV_ONLY_NEW==='1'?{}:{...pinned};
+for(const [route,r] of additions){
+ assert.ok(!Object.hasOwn(pinned, route), 'Duplicated context: '+route);
+ pins[route]={kind:'existing_navigation',sha256:r.sha256};
+}
 const menuNames=['Dashboard','Learning Hub','My Progress','Simulations','Numerical Laboratory','Build a Test','Revision and Challenges'];
 (async()=>{
  const origin=new URL(process.env.PSN_V1_ORIGIN);

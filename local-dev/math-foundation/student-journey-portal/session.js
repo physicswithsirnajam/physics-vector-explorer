@@ -149,7 +149,7 @@
   '<div class="card psn-session-recognition"><h4>Recognition</h4><p id="v1-badge">'+(s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.')+'</p><label class="option"><input id="v1-celebrate-opt" type="checkbox" '+(s.celebrate?'checked':'')+'> Show an optional milestone highlight</label><p class="milestone" id="v1-celebration" hidden>New case completed. Take a moment to notice what you understood.</p><button class="secondary" type="button" id="v1-note" '+(s.transfer?'':'disabled')+'>Show my session completion note</button></div>'+
   '<details class="v1-badge-shelf v1-skill-map"><summary>Skills demonstrated this session</summary><p>Each topic contributes once to each skill. No grades, time or clicks count.</p><ul id="v1-skill-map">'+skillMap()+'</ul></details>'+
   '<details class="v1-badge-shelf"><summary>Session badge collection</summary><p>Earn one per challenge by calculating, explaining and applying the method to a new case. These badges clear when you leave.</p><ul id="v1-badge-collection">'+badgeList()+'</ul></details>'+
-  '<p class="actions">'+'<a href="'+q.simulation+'">'+q.simulationLabel+'</a> · <a href="#learning-hub">Browse revision topics</a><button type="button" id="psn-session-reset" class="secondary">Clear session challenges</button>'+'</p></section>'};
+  '<p class="actions">'+'<a data-psn-companion href="'+q.simulation+'" target="_blank" rel="noopener">'+q.simulationLabel+' (new tab)</a> · <a href="#learning-hub">Browse revision topics</a><button type="button" id="psn-session-reset" class="secondary">Clear session challenges</button>'+'</p></section>'};
  }
  function bind(page,unit){
   const q=exercise[unit],s=states[unit];if(!q)return;

@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -23,10 +24,28 @@ def is_hex(v,n):
 
 
 def clean_origin(s):
-    u=urlsplit(s)
-    return (u.scheme=="https" and u.hostname and not u.username and not u.password and
-            not u.path and not u.query and not u.fragment and u.hostname not in
-            {"localhost","127.0.0.1","fixture.invalid"} and not u.hostname.endswith(".invalid"))
+    if not isinstance(s,str):
+        return False
+    try:
+        u=urlsplit(s)
+        host=u.hostname or ''
+        # Provider evidence uses a canonical named HTTPS origin, never an IP
+        # literal, loopback or a local development domain.
+        canonical='https://'+host
+        return (u.scheme=='https' and s==canonical and len(host)<=253 and
+                bool(re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?',host)) and
+                not host.endswith(('.invalid','.localhost','.local','.test')))
+    except ValueError:
+        return False
+
+
+def safe_cache(header):
+    if not isinstance(header,str):
+        return False
+    directives=[token.strip().lower() for token in header.split(',')]
+    names={token.partition('=')[0].strip() for token in directives}
+    return directives.count('no-store')==1 and names.isdisjoint(
+        {'public','immutable','s-maxage','max-age','stale-if-error','stale-while-revalidate'})
 
 
 def validate(plan,observations,now=None):
@@ -42,7 +61,9 @@ def validate(plan,observations,now=None):
             and plan["rollback_mode"]=="paused-no-payload"):
         raise ValueError("Explicit isolation, exact source, prior approval reference and safe rollback required.")
     roles=plan["identity_roles"]
-    if set(roles)!={"owner","operator","observer","eligible_fixture","denied_fixture"} or len(set(roles.values()))!=5 or not all(roles.values()):
+    if (not isinstance(roles,dict) or set(roles)!={"owner","operator","observer","eligible_fixture","denied_fixture"}
+            or not all(isinstance(value,str) and value.strip()==value and value for value in roles.values())
+            or len(set(roles.values()))!=5):
         raise ValueError("Use distinct opaque role references, not account secrets.")
     if not isinstance(observations,list): raise ValueError("Expected observation list.")
     now=now or datetime.now(timezone.utc)
@@ -59,7 +80,7 @@ def validate(plan,observations,now=None):
         age=(now-stamp).total_seconds()
         if not (0<=age<=86400 and row["origin"]==plan["origin"] and row["project"]==plan["project"]
                 and row["evidence_revision"]==plan["evidence_revision"] and row["synthetic"] is True
-                and row["status"]==EXPECTED[k] and "no-store" in row["cache_control"].lower()
+                and row["status"]==EXPECTED[k] and safe_cache(row["cache_control"])
                 and row["payload_sha256"]==(plan["expected_blob_sha256"] if k=="eligible" else None)):
             raise ValueError("Wrong origin/revision, status, cache policy or payload fingerprint: "+k)
     return {"required":len(EXPECTED),"matched":len(seen),"remaining":sorted(set(EXPECTED)-seen),

@@ -304,3 +304,13 @@ explicitly open. Run #14 and syllabus-wide live counts are unchanged.
 ## 21 December cohort update
 
 The [programme register](V1_PROGRAMME_PROGRESS.json) and [cohort receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md) track 81 of 112 technically ready in the canonical private Laboratory, seven ungraded tab-only challenges, standalone navigation coverage, local entitlement fixtures and exact hosted evidence separately. Grade XI Unit 7 Phase A is open: V447-R1 screened against 240 exact prior originals and the recovered guide; 102 live Unit 7 items and 3,206 Grade XI items remain unchanged. No approval or deployment follows.
+
+### Independent rotation and energy integration
+
+The [91-activity evidence receipt](V1_91_ACTIVITY_INTEGRATION_RECEIPT.md) and
+[programme register](V1_PROGRAMME_PROGRESS.json) record Unit 5 at 12/12 and
+Unit 4 at 13/25 for canonical private technical evidence. Teacher and physical
+review remain separate. The same private workspace now connects tab-only
+learner progress to companion resources. Phase A remains open with a separate
+Unit 7 demand matrix and four held diagnostic drafts; no count credit, provider
+authorization or student-visible deployment is inferred.

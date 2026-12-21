@@ -40,3 +40,21 @@ class HostReceiptTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate(self.p,[*self.rows,self.rows[0]],self.now)
         bad=[{**self.rows[0],"captured_at":"2025-12-30T00:00:00Z"},*self.rows[1:]]
         with self.assertRaises(ValueError):validate(self.p,bad,self.now)
+
+    def test_named_hosted_origin_required(self):
+        for origin in ("https://127.0.0.1","https://[::1]","https://test.local",
+                       "https://preview.example.edu/","https://preview.example.edu:443"):
+            with self.subTest(origin=origin),self.assertRaises(ValueError):
+                validate({**self.p,"origin":origin},self.rows,self.now)
+
+    def test_cache_directives_are_exact_and_unambiguous(self):
+        for header in ("private, x-no-store","private, no-store, public",
+                       "private, no-store, max-age=3600","no-store, no-store"):
+            with self.subTest(header=header),self.assertRaises(ValueError):
+                validate(self.p,[{**self.rows[0],"cache_control":header},*self.rows[1:]],self.now)
+
+    def test_identity_references_are_strings_and_distinct(self):
+        for value in (None,["o"]," o"):
+            roles={**self.p["identity_roles"],"observer":value}
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                validate({**self.p,"identity_roles":roles},self.rows,self.now)

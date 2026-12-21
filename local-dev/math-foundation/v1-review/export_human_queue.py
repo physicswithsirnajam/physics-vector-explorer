@@ -8,7 +8,7 @@ import re
 READY = "ai_technical_review_ready_risk_based"
 SCOPE = "protected Run14 preserved"
 COLUMNS = ("batch", "activity_id", "title", "canonical_route", "integration",
-           "candidate_head", "teacher_decision", "classroom_printer_at_decision",
+           "candidate_head", "teacher_decision", "physical_projector", "physical_printer", "assistive_technology",
            "rights_clearance", "hosted_enforcement", "publication_authorized")
 
 
@@ -33,7 +33,7 @@ def queue(register, head):
         for i, row in enumerate(entries):
             batch = f"U{unit:02d}-{i//10+1:02d}"
             yield (batch, row["id"], row["title"], row["canonical_route"],
-                   row["v1_integration"], head, "pending", "pending",
+                   row["v1_integration"], head, "pending", "pending", "pending", "pending",
                    "separate review", "not validated", "no")
 
 

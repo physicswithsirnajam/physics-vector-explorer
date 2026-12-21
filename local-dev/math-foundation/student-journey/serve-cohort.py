@@ -721,6 +721,85 @@ def mount_unit3_final(exact):
     exact[key]=candidate
     exact['/private-review/unit3-collisions/projector.css']+=style
 
+def apply_pinned_presentation_patch(original, patch):
+    """Reuse signed calculation code; replace only exact reviewed presentation anchors."""
+    digest=lambda data:sha256(data).hexdigest()
+    if set(patch)!={'before','after','changes'} or digest(original)!=patch['before']:
+        raise ValueError('Unexpected presentation patch predecessor.')
+    output=original
+    for old,new in patch['changes']:
+        anchor=old.encode()
+        if not anchor or output.count(anchor)!=1:
+            raise ValueError('Ambiguous reviewed presentation anchor.')
+        output=output.replace(anchor,new.encode(),1)
+    if digest(output)!=patch['after']:
+        raise ValueError('Presentation output differs from exact reviewed bytes.')
+    return output
+
+
+def mount_unit4_kinematics(exact):
+    """Mount the reviewed angular graph fixes without replacing the solver catalogue."""
+    folder=HERE.parent/'workbench-next/unit4-kinematics'
+    route='/numerical-laboratory/rotation-practice.js'
+    runtime=apply_pinned_presentation_patch(exact[route],json.loads((folder/'presentation-patch.json').read_text()))
+    style=(folder/'layout-add.css').read_bytes()
+    if (
+        sha256(exact[route]).hexdigest()!='6e004ca41933e9b57c2e47bcac6791f96a54fc3b239e37488a34e69ab2a19c90'
+        or sha256(runtime).hexdigest()!='645238d27ac26ec8f2f9758fe8455fa52163f573a722af770bf392e20a069681'
+        or sha256(style).hexdigest()!='9c5cde9c3b1de4c1146ef96086798233bd466ee119f3aab51815cab87363ad17'
+    ):
+        raise ValueError('Unit 4 angular practice presentation pin mismatch.')
+    key='/private-review/approved-cohorts/unit4-layout.js'
+    anchor=b"['01','02','03','06','07','08','09','10']"
+    if exact[key].count(anchor)!=1:
+        raise ValueError('Unexpected Unit 4 existing projector ownership.')
+    exact[route]=runtime
+    exact[key]=exact[key].replace(anchor,b"['01','02','03','04','05','06','07','08','09','10','19','20','21']",1)
+    exact['/private-review/approved-cohorts/unit4-layout.css']+=style
+
+
+def mount_unit5_mechanical(exact):
+    """Compose the accepted Unit 5 cohort after the independent Unit 3 changes."""
+    folder=HERE.parent/'workbench-next/unit5-mechanical'
+    pins=json.loads((folder/'PINS.json').read_text())
+    sha=lambda b:sha256(b).hexdigest()
+    old={
+        'motion-review.js':'53a727022b2325b11da1b30ea2d735e99693bc03581ba4b4bf2dbf1e16dde6f5',
+        'motion-formulas.js':'99a30338a7957f196bd05a4351637ad0d3f8a6834b028e2e87ac2b845ca35afe',
+    }
+    if any(sha(exact['/numerical-laboratory/'+n])!=h for n,h in old.items()):
+        raise ValueError('Unexpected Unit 5 mechanical predecessor.')
+    if pins['activities']!=['lab-phys11-u05-original-alt'+n for n in ('01','02','11')]:
+        raise ValueError('Unexpected Unit 5 mechanical activity scope.')
+    data={'layout.css':(folder/'layout.css').read_bytes()}
+    if sha(data['layout.css'])!=pins['files']['layout.css']:
+        raise ValueError('Unverified Unit 5 layout asset.')
+    for name in old:
+        patch=json.loads((folder/name.replace('.js','-patch.json')).read_text())
+        if patch['after']!=pins['files'][name]:
+            raise ValueError('Unit 5 supplementary successor fingerprint mismatch.')
+        data[name]=apply_pinned_presentation_patch(exact['/numerical-laboratory/'+name],patch)
+    activities=pins['activities']+['lab-phys11-u05-original-alt05','lab-phys11-u05-original-alt12']
+    path='/private-review/approved-cohorts/unit5-layout.js'
+    layout=exact[path]
+    anchors={
+        b' const reviewedActivities=new Set();':b" const reviewedActivities=new Set();\n const mechanicalActivities=new Set("+json.dumps(['#'+x for x in activities]).encode()+b");",
+        b'  const mode=modes.querySelector':b"  const mechanical=mechanicalActivities.has(location.hash)&&document.documentElement.dataset.psnPrivateEnrolledGrade==='11';\n  document.documentElement.classList.toggle('psn-private-u5-mechanical-next',mechanical);\n  const mode=modes.querySelector",
+        b'(reviewedActivities.has(location.hash)||projectorActivities.has(location.hash));':b'(mechanical||reviewedActivities.has(location.hash)||projectorActivities.has(location.hash));',
+        b"event.key==='Escape'&&projectorActivities.has(location.hash)":b"event.key==='Escape'&&(projectorActivities.has(location.hash)||mechanicalActivities.has(location.hash))",
+    }
+    for a,b in anchors.items():
+        if layout.count(a)!=1:
+            raise ValueError('Unexpected shared Unit 5 layout ownership.')
+        layout=layout.replace(a,b,1)
+    exact[path]=layout
+    exact['/private-review/approved-cohorts/unit5-layout.css']+=data['layout.css']+(
+        b'@media screen and (min-width:960px) and (min-height:680px){'
+        b':root.psn-private-u5-mechanical-next body.presentation .steps div:has(>dd>#symbol){order:-2}}'
+    )
+    exact.update({'/numerical-laboratory/'+name:data[name] for name in old})
+
+
 def mount_unit1_uncertainty(exact):
     """Use the existing centre workbench and projector coordinator for five routes."""
     folder=HERE.parent/'workbench-next/unit1-uncertainty'
@@ -801,6 +880,14 @@ def mount_standalone_navigation(exact, predecessor):
     js = b'<script src="/shared/navigation.js?v=71" data-psn-study-navigation'
     old_js = re.compile(rb'(<script src="[^"]*shared/navigation\.js)\?v=[0-9.]+" defer>')
     old_css = re.compile(rb'(<link rel="stylesheet" href="[^"]*shared/navigation\.css)\?v=[0-9.]+">')
+    triage = json.loads((HERE/'standalone-context-triage.json').read_text())
+    for route, record in triage.items():
+        if sha256(predecessor[route]).hexdigest() != record['sha256']:
+            raise ValueError('Standalone navigation triage predecessor changed: '+route)
+        if record['disposition'] == 'compact_existing_study_loader':
+            if route in pins or not re.fullmatch(r'/portal/unit-0[13578]-[a-z0-9.-]+\.html', route):
+                raise ValueError('Unexpected standalone source-study scope: '+route)
+            pins[route] = {'kind': 'existing_navigation', 'sha256': record['sha256']}
     changes = {}
     for route, pin in pins.items():
         raw = exact[route]
@@ -842,12 +929,14 @@ def mount_reviewed_cohorts(exact):
     changed=exact.copy()
     mount_context_navigation(changed,HERE.parents[2])
     mount_unit45_worksheets(changed)
+    mount_unit4_kinematics(changed)
     mount_unit2_products(changed)
     mount_unit2_final(changed)
     mount_unit3_collisions(changed)
     mount_unit3_projectiles(changed)
     mount_unit3_gravity(changed)
     mount_unit3_final(changed)
+    mount_unit5_mechanical(changed)
     mount_unit1_uncertainty(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
@@ -861,11 +950,59 @@ def mount_reviewed_cohorts(exact):
     mount_standalone_navigation(changed,exact)
     exact.update(changed)
 
+def mount_synthetic_journey(exact, mode):
+    """Local enrolment scenarios with no real provider or writable data paths."""
+    if mode not in ('enrolled','unenrolled','signed-out'):
+        raise ValueError('Unsupported synthetic classroom scenario.')
+    portal='/portal/index.html'
+    source=HERE.parents[2]/'portal'
+    fixture=HERE.parent/'student-journey-portal'
+    page=(source/'index.html').read_bytes()
+    if sha256(exact[portal]).hexdigest()!='d2039a870284c13fa005bb19da66c99baa969cc1462a73ad27889b3436effe25':
+        raise ValueError('Unexpected signed login-page predecessor.')
+    if sha256(page).hexdigest()!='6b791ab467994cfcc8b89cb5f5444eaca8391e28ef6a3fb5014e02b9f8d97f6e':
+        raise ValueError('Unexpected reviewed enrolled workspace template.')
+    def change(old,new):
+        nonlocal page
+        if page.count(old)!=1:
+            raise ValueError('Unexpected enrolled preview insertion point.')
+        page=page.replace(old,new,1)
+    change(b'<div class="action-grid" data-workspace-panel="overview">',
+           b'<div data-workspace-panel="overview"><div data-psn-session-pathway="dashboard" hidden></div></div><div class="action-grid" data-workspace-panel="overview">')
+    change(b'<div class="hub-grade-switch" id="hub-grade-switch"',
+           b'<div data-psn-session-pathway="hub" hidden></div><div class="hub-grade-switch" id="hub-grade-switch"')
+    ending=b'          <a href="#learning-hub">Find a topic to revise</a>'
+    change(ending,ending+b'<div id="psn-journey-session" hidden></div>')
+    change(b'<section id="revision-and-challenges"',b'<div data-psn-session-progress hidden></div><section id="revision-and-challenges"')
+    change(b' New interactive challenge and recognition features are not active in this workspace.',b'')
+    change(b'<main',b'<p class="psn-preview-notice" role="note">Private review: synthetic Grade XI workspace. Do not enter real student information.</p><main')
+    change(b'</body>',b'<link rel="stylesheet" href="/_psn-journey/session.css"><script src="/_psn-journey/session.js" defer></script></body>')
+    stub=b'/_psn-journey/synthetic-firebase.mjs'
+    mounts={portal:page}
+    for file,count in [('app.js',3),('academic-enrollment.js',1)]:
+        key='/portal/'+file
+        original=exact[key]
+        # These import rewrites are exclusively on local copies and both modules
+        # must already equal the authenticated predecessor; no production edits.
+        if original!=(source/file).read_bytes():
+            raise ValueError('Reviewed application imports changed: '+file)
+        modified,n=re.subn(rb'https://www\.gstatic\.com/firebasejs/13\.1\.0/firebase-(?:app|auth|firestore)\.js',stub,original)
+        if n!=count:
+            raise ValueError('Unexpected synthetic import scope: '+file)
+        mounts[key]=modified
+    mounts['/portal/firebase-config.js']=b"export const firebaseConfig={projectId:'demo-psn-review',apiKey:'synthetic-review'};\n"
+    mounts['/_psn-journey/fixture-mode.mjs']=('export const fixtureState='+json.dumps(mode)+';\n').encode()
+    for name in ('session.css','session.js','synthetic-firebase.mjs'):
+        mounts['/_psn-journey/'+name]=(fixture/name).read_bytes()
+    exact.update(mounts)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
     p.add_argument('--reviewed-cohorts',action='store_true')
+    p.add_argument('--synthetic-journey',choices=('enrolled','unenrolled','signed-out'))
     p.add_argument('--unit6-linked-worksheets',action='store_true')
     p.add_argument('--unit7-classic-worksheets',action='store_true')
     p.add_argument('--unit9-waves-worksheets',action='store_true')
@@ -878,6 +1015,9 @@ def main():
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
     if a.reviewed_cohorts: mount_reviewed_cohorts(exact)
+    if a.synthetic_journey:
+        if not a.reviewed_cohorts: p.error('--synthetic-journey requires the canonical --reviewed-cohorts preview')
+        mount_synthetic_journey(exact,a.synthetic_journey)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review:
         omit=set(UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())

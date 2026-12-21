@@ -32,3 +32,24 @@ reload, reset, or back/forward cache restoration. It is not mixed with
 prior cloud-saved practice. The browser suite verifies Dashboard → Waves →
 Learning Hub → Explain after a demonstrated calculation on enrolled fixture
 layouts, and no next-step links for signed-out/unenrolled fixtures.
+
+## Integrated synthetic review
+
+On a machine with the exact, previously verified Run #14 archive, start one
+review origin for the canonical Laboratory and enrolled workspace together:
+
+```sh
+python local-dev/math-foundation/student-journey/serve-cohort.py /path/to/public-run14.tar --reviewed-cohorts --synthetic-journey enrolled --port 8495
+```
+
+Open `http://127.0.0.1:8495/portal/`. This is a fixture account, not a login to
+production. No passwords or student data should be entered. The review server
+binds to loopback, refuses external script/data connections, and substitutes
+read-only Firebase-shaped modules only in these served copies. Use
+`--synthetic-journey signed-out` or `unenrolled` to exercise the other states
+on separate local ports. The existing route, model, and plan remain separate
+from genuine provider authorization.
+
+The challenge's simulation/Lab companion opens in a clearly labelled new tab,
+so returning to the challenge does not erase the unsaved in-tab reasoning.
+The canonical-browser test verifies this round trip on the Waves path.

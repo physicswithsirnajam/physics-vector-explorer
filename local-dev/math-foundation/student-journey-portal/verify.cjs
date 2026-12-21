@@ -1,6 +1,9 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const site=path.resolve(process.env.PSN_BASELINE_SITE), candidate=path.resolve(process.env.PSN_CANDIDATE), out=path.resolve(process.env.PSN_REVIEW_OVERLAY);
+const fixture=process.env.PSN_CANONICAL_ORIGINS?JSON.parse(process.env.PSN_CANONICAL_ORIGINS):null;
+for(const addr of Object.values(fixture||{})){assert.equal(new URL(addr).hostname,'127.0.0.1');}
+const site=path.resolve(process.env.PSN_BASELINE_SITE||'.'), candidate=path.resolve(process.env.PSN_CANDIDATE||'.'), out=path.resolve(process.env.PSN_REVIEW_OVERLAY);
+
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');let file=u.pathname;if(file.endsWith('/'))file+='index.html';
  const tree=file==='/portal/index.html'||file.startsWith('/local-dev/math-foundation/student-journey-portal/')?out:['/shared/navigation.js','/shared/navigation.css','/portal/app.js','/portal/workspace-tabs.js','/portal/workspace-tabs.css'].includes(file)?candidate:site;
@@ -17,14 +20,16 @@ const stub=(name,mode)=>{
  return 'export const initializeAppCheck=()=>({}),ReCaptchaEnterpriseProvider=class{};';
 };
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ if(!fixture)await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
  try{for(const [mode,width] of [['signedOut',320],['unenrolled',320],['enrolled',320],['enrolled',1280],['enrolled',1024]]){
+  const base=fixture?.[mode]||'http://127.0.0.1:'+server.address().port;
   const page=await browser.newPage({viewport:{width,height:width===1024?768:840}});page.setDefaultTimeout(4500);
-  const errors=[],writes=[];page.on('pageerror',e=>errors.push(String(e)));
+  const errors=[],writes=[],external=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.route('**/*',route=>{
    const u=new URL(route.request().url());if(route.request().method()!=='GET')writes.push(u.href);
    if(u.origin===base)return route.continue();
+   if(fixture){external.push(u.origin);return route.abort();}
    const hit=/^\/firebasejs\/13\.1\.0\/firebase-([a-z-]+)\.js$/.exec(u.pathname);
    if(u.hostname==='www.gstatic.com'&&hit)return route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:stub(hit[1],mode)});
    return route.abort();
@@ -69,6 +74,21 @@ const stub=(name,mode)=>{
    await mount.waitFor({state:'visible'});
    assert.equal(await step(3).getAttribute('aria-current'),'step');
    assert.match(await mount.locator('#v1-check-count').innerText(),/^1 of 3/);
+   if(fixture){
+    const companion=mount.locator('[data-psn-companion]');
+    await companion.waitFor({state:'visible'});
+    assert.match(await companion.innerText(),/new tab/);
+    assert.equal(await companion.getAttribute('target'),'_blank');
+    const opened=page.waitForEvent('popup');
+    await click(companion);
+    const model=await opened;await model.waitForLoadState();
+    assert.equal(new URL(model.url()).origin,base);
+    assert.equal(new URL(model.url()).pathname,'/portal/simulations.html');
+    assert.equal(new URL(model.url()).searchParams.get('unit'),'9');
+    await model.getByRole('heading',{name:'Interactive Physics Simulations',exact:true}).waitFor({state:'visible'}); await model.waitForFunction(()=>document.querySelector('#unit')?.value==='9' && document.querySelectorAll('#cards a').length>0);
+    await model.close();
+    assert.match(await mount.locator('#v1-check-count').innerText(),/^1 of 3/);
+   }
    await click(step(3));await mount.locator('input[name=why][value=correct]').check();
    await click(mount.getByRole('button',{name:'Check my explanation'}));await click(step(4));
    await mount.locator('#v1-transfer-value').fill('2');
@@ -297,7 +317,7 @@ const stub=(name,mode)=>{
    assert.equal(await mount.locator('button').count(),0);
    assert.equal(await page.locator('[data-psn-session-pathway] a,[data-psn-session-progress] a').count(),0);
   }
-  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);assert.deepEqual(external,[]);
   console.log(mode,width,'passed (exact actual markup and account scripts, synthetic SDK)');
   await page.close();
  }} finally{await browser.close();server.close();}

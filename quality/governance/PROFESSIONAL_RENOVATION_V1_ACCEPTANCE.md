@@ -330,3 +330,12 @@ explicitly open. Run #14 and syllabus-wide live counts are unchanged.
 ## Private review checkpoint: 81 of 112
 
 See the [exact receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md). The remaining activities, qualified teacher decisions, physical classroom/printer/screen-reader review, hosted security and protected publication gates remain separate.
+
+## Private review checkpoint: 91 of 112
+
+The [independent evidence and scope receipt](V1_91_ACTIVITY_INTEGRATION_RECEIPT.md)
+adds ten canonical technical dispositions. Unit 5 is complete at sampled
+private technical depth, not at formal acceptance depth. Carry forward prior
+evidence and the 21 open activities without duplicate counts. Keep the
+qualified-teacher, physical projector, printer, assistive technology, rights,
+hosted enforcement and protected publication decisions separate.

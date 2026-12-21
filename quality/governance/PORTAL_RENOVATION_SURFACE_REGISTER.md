@@ -100,3 +100,11 @@ explicitly open. Run #14 and syllabus-wide live counts are unchanged.
 ### Standalone navigation inventory
 
 All 16 distinct standalone canonical Laboratory activity paths plus seven practice/reference pages in this increment passed 320/390/1280 drawer checks. The full 124-path static inventory keeps 80 unresolved legacy/no-loader contexts visible. See the [cohort receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md).
+
+### Source-study drawer cohort
+
+The [91-activity evidence receipt](V1_91_ACTIVITY_INTEGRATION_RECEIPT.md)
+records 60 compact of 124 inventoried contexts in the private preview and a
+path-level disposition for all 80 previously open. Public simulations,
+assessment/reference pages, active practice and the formula-sheet cutover have
+separate dispositions; a compact drawer never grants enrollment or hosted access.
