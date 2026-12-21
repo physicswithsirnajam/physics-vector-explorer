@@ -18,7 +18,8 @@
  const topicCount=topicOrder.length;
  const fresh=()=>({seen:new Set()});
  const states=Object.fromEntries(Object.keys(exercise).map(unit=>[unit,fresh()]));
- let selected='waves';
+ let selected='waves', revisionFocus='all';
+ const focusSkills=Object.freeze({solve:'calculation',explain:'reasoning',transfer:'application'});
  const reasonable=(input,expected)=>input.value.trim()!==''&&Number.isFinite(input.valueAsNumber)&&Math.abs(input.valueAsNumber-expected)<1e-8;
  const field=(id,label)=>'<label for="'+id+'">'+label+'</label><p><input id="'+id+'" type="number" step="any" inputmode="decimal" required></p>';
  const completed=s=>Number(Boolean(s.solve))+Number(Boolean(s.explain))+Number(Boolean(s.transfer));
@@ -90,7 +91,10 @@
   if(!progressOutlet.firstElementChild){
    const section=document.createElement('section');section.className='psn-session-pathway-card psn-session-progress-card';
    section.setAttribute('aria-labelledby','psn-session-progress-title');
-   section.innerHTML='<h3 id="psn-session-progress-title">Challenge evidence in this tab</h3><p>Calculation, reasoning and application are tracked separately. Nothing here is saved with your account.</p><ul></ul>';
+   section.innerHTML='<h3 id="psn-session-progress-title">Challenge evidence in this tab</h3><p>Calculation, reasoning and application are tracked separately. Nothing here is saved with your account.</p>'+
+    '<label for="psn-session-focus">Choose a revision focus</label><select id="psn-session-focus"><option value="all">All topics and outcomes</option><option value="solve">Calculation still to demonstrate</option><option value="explain">Reasoning still to demonstrate</option><option value="transfer">Application still to demonstrate</option></select><p id="psn-focus-result" role="status"></p><ul></ul>';
+   const filter=section.querySelector('select');filter.value=revisionFocus;
+   filter.addEventListener('change',()=>{revisionFocus=Object.hasOwn(focusSkills,filter.value)?filter.value:'all';renderProgressSummary();});
    const list=section.querySelector('ul');
    for(const unit of topicOrder){
     const item=document.createElement('li'),title=document.createElement('strong'),status=document.createElement('span'),anchor=document.createElement('a');
@@ -105,12 +109,20 @@
    }
    progressOutlet.append(section);
   }
+  let visible=0;
   for(const item of progressOutlet.querySelectorAll('[data-session-progress-topic]')){
    const unit=item.dataset.sessionProgressTopic,state=states[unit],link=item.querySelector('a');
-   item.querySelector('span').textContent=completed(state)+' of 3 demonstrated · '+(state.transfer?'Transfer demonstrated':state.predicted?'Next: '+labels[resumeStage(state)]:'Not started');
+   item.hidden=revisionFocus!=='all'&&state[revisionFocus]===true;
+   if(!item.hidden)visible++;
+   const status=state.transfer?'Transfer demonstrated':state.predicted?'Next: '+labels[resumeStage(state)]:'Not started';
+   item.querySelector('span').textContent=completed(state)+' of 3 demonstrated · '+status+
+     (revisionFocus!=='all'&&!item.hidden?' · '+focusSkills[revisionFocus]+' not yet demonstrated':'');
    link.textContent=state.transfer?'Open recognition':state.predicted?'Continue '+labels[resumeStage(state)]:'Start challenge';
    link.setAttribute('aria-label',link.textContent+' · '+exercise[unit].label);
   }
+  const result=progressOutlet.querySelector('#psn-focus-result');
+  const announcement=revisionFocus==='all'?visible+' topics in this tab.':visible===0?'No topics need this skill in this tab. This is practice evidence, not mastery.':visible+' '+(visible===1?'topic needs':'topics need')+' '+focusSkills[revisionFocus]+' evidence.';
+  if(result.textContent!==announcement)result.textContent=announcement;
   progressOutlet.hidden=false;
  }
  const renderSteps=s=>[
@@ -215,7 +227,7 @@
   refresh();
  }
  let mounted=false;
- function clear(){mount.classList.remove('psn-session-classroom');for(const unit of Object.keys(exercise))states[unit]=fresh();selected='waves';mount.replaceChildren();mount.hidden=true;for(const outlet of [...mirrors,...(progressOutlet?[progressOutlet]:[])]){outlet.replaceChildren();outlet.hidden=true;}mounted=false;}
+ function clear(){mount.classList.remove('psn-session-classroom');for(const unit of Object.keys(exercise))states[unit]=fresh();selected='waves';revisionFocus='all';mount.replaceChildren();mount.hidden=true;for(const outlet of [...mirrors,...(progressOutlet?[progressOutlet]:[])]){outlet.replaceChildren();outlet.hidden=true;}mounted=false;}
  function sync(){
   const dashboard=document.querySelector('#dashboard-screen');
   const learner=document.querySelector('#enrolled-learner-content');

@@ -85,3 +85,13 @@ compact navigation, six session-only learning journeys, the coordinated
 rehearsal of ten legacy discovery references, and durable checkpoint practice.
 This is not a syllabus-wide academic milestone, hosted enforcement, rights
 clearance or release approval.
+
+### Unit 2 canonical closure and programme checkpoint
+
+The [programme register](V1_PROGRAMME_PROGRESS.json) and
+[technical receipt](V1_UNIT2_COMPLETE_AND_PROGRAMME_RECEIPT.md) record
+70 private technical dispositions, 42 open, Unit 2 at 11/11, complete
+compact drawer coverage of the 20 catalogue entry surfaces, and a
+separate Unit 7 Phase A source recovery. Hosted validation, qualified
+teacher, physical accessibility/print and protected publication are
+explicitly open. Run #14 and syllabus-wide live counts are unchanged.

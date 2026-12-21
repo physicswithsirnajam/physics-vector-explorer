@@ -241,6 +241,14 @@ const stub=(name,mode)=>{
    await page.waitForURL(u=>u.hash==='#my-progress');
    const summary=page.getByRole('region',{name:'Challenge evidence in this tab'});
    await summary.waitFor({state:'visible'});
+   const focus=summary.getByRole('combobox',{name:'Choose a revision focus'});
+   await focus.focus();
+   await focus.selectOption('transfer');
+   assert.match(await summary.locator('#psn-focus-result').innerText(),/No topics need this skill/);
+   assert.equal(await summary.locator('[data-session-progress-topic]:visible').count(),0);
+   await focus.selectOption('all');
+   assert.equal(await summary.locator('[data-session-progress-topic]:visible').count(),6);
+   assert.ok(await focus.evaluate(n=>n===document.activeElement));
    assert.match(await summary.locator('[data-session-progress-topic=springs]').innerText(),/3 of 3 demonstrated/);
    await click(summary.getByRole('link',{name:/Open recognition.*Unit 7/}));
    await mount.locator('#psn-session-note').waitFor({state:'visible'});

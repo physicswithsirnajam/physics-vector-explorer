@@ -197,9 +197,10 @@ def mount_context_navigation(exact, source):
     # applied. Preserve each composed page's existing discoveries and content.
     topics=tuple(f'unit-06-topic-6{i}-study-v95b{i}.html' for i in range(1,8))
     changes={}
+    early_desks=tuple(f'unit-0{i}.html' for i in range(1,6))
     later_desks=('unit-07-learning-desk-v320.html','unit-08-learning-desk-v320.html','unit-09-learning-desk-v387.html')
     for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html',
-                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html',*topics,*later_desks):
+                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html',*early_desks,*topics,*later_desks):
         url='/portal/'+file
         original=exact[url]
         waves=file==later_desks[-1]
@@ -279,7 +280,7 @@ def mount_unit45_worksheets(exact):
         '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','6cc495530726f4cd1b91f415e4c411bea66619092b626888660082219f18b063'),
     }
     layout={
-        'unit2-layout.js':'c55f96580bed8dd8b9442926a81a3d7b1d51f891a047975c003be1a6ff833ace',
+        'unit2-layout.js':'661e1f313856bce5acb8289c3039bc161026aed1870f5985ac3c4dab0b3c1883',
         'unit2-layout.css':'81c571b49be6ac61efe69fe4f8ab4fa287f3f7a9088134de2efb907e0ad3bb70',
         'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
         'unit4-layout.js':'1c05ddc6733e91530c8c5ed7e2194c3a95805156189a105ba094062201a8e4b4',
@@ -556,14 +557,121 @@ def mount_unit2_products(exact):
     exact.update({route:vectors,url:stylesheet,shared:page.replace(
         b'</head>',b'<link rel="stylesheet" href="/private-review/unit2-products/layout.css"></head>',1)})
 
+def mount_compact_lab_entries(exact):
+    """Extend the private compact drawer to all ten catalogue lab entries."""
+    workbench='/numerical-laboratory/interface/index.html'
+    old=b'navigation.js?v=nav1" data-psn-unit="1" data-psn-compact-embed defer'
+    script=exact['/shared/navigation.js']
+    anchor=b"const chosen=script.dataset.psnUnit || new URLSearchParams(location.search).get('unit');"
+    if exact[workbench].count(old)!=1 or script.count(anchor)!=1:
+        raise ValueError('Unexpected shared private drawer context or interface marker.')
+    changes={workbench:exact[workbench].replace(old,
+        b'navigation.js?v=71" data-psn-unit="" data-psn-default-unit="1" data-psn-study-navigation data-psn-compact-embed defer',1),
+        '/shared/navigation.js':script.replace(anchor,
+        b"const chosen=script.dataset.psnUnit || new URLSearchParams(location.search).get('unit') || script.dataset.psnDefaultUnit;",1)}
+    exact_pins={
+        7:'73bb31e279c84e95a7f9f0380ac37ee73490f3c1d4e25c81a614482db63be6a9',
+        8:'9f1fa20cc673354c7660d5431570a4cb8c982c1f71d3205e2a14c48d6c6349e7',
+        9:'c778328de83601144c6e3d017a83b2358b7fd381b9b5c6e676dd0d9685acb4c6',
+    }
+    tags=(b'<link rel="stylesheet" href="../shared/navigation.css?v=20261220-workspace">'
+          b'<script src="../shared/navigation.js?v=71" data-psn-study-navigation defer></script>')
+    reflow=b'<style>@media screen and (max-width:480px){main{min-width:0;overflow-wrap:anywhere}main :is(header,article,li,a){min-width:0;overflow-wrap:anywhere}}</style>'
+    for unit in range(6,10):
+        route=f'/portal/unit-0{unit}-numerical-laboratory.html'
+        page=exact[route]
+        if unit==6:
+            anchor=b'</head>'
+            loader=b'sitewide-science-print-v112.js" defer'
+            if page.count(loader)!=1 or b'private-review/unit6-linked-methods/' not in page:
+                raise ValueError('Expected the linked Unit 6 view and its single print/science layer.')
+            page=page.replace(loader,b'sitewide-science-print-v112.js" data-psn-science-print-loader="v112" defer',1)
+        else:
+            anchor=b'<main>'
+            if sha256(page).hexdigest()!=exact_pins[unit]:
+                raise ValueError('Exact unit Lab landing page changed.')
+        if page.count(anchor)!=1 or b'shared/navigation.js' in page:
+            raise ValueError('Unexpected compact Lab landing anchor.')
+        changes[route]=page.replace(anchor,tags+reflow+anchor,1)
+    exact.update(changes)
+
+def gravity_display_patch(original, updates):
+    derived=original.decode('utf-8')
+    for name,fields in updates.items():
+        first=derived.index('    '+name+': worked(')
+        last=derived.index('    }),',first)
+        section=derived[first:last]
+        for field,value in fields.items():
+            start=section.index('        '+field+':')
+            end=section.index('\n',start)
+            section=section[:start]+'        '+field+': '+value+','+section[end:]
+        derived=derived[:first]+section+derived[last:]
+    anchors={
+        '        const largest = Math.max(1, Math.abs(value), Math.abs(originalValue));':
+            '''        const improved=/^lab-phys11-u03-original-alt(?:12|13|15)$/.test(item.id);
+        const magnitude=Math.max(Math.abs(value),Math.abs(originalValue));
+        const largest = improved ? magnitude || 1 : Math.max(1,magnitude);''',
+        '        const ceiling = 4 * tick * Math.ceil(largest / (4 * tick));':
+            '''        const ceiling = 4 * tick * Math.ceil(largest / (4 * tick));
+        if(improved){
+          const text=item.model==='drop'
+            ? (inputs.t===0?'Displacement and velocity are zero at release. At positive elapsed time displacement and velocity are downward.':item.interpretation)
+            : item.model==='jump'&&inputs.h===0?'Zero peak height gives no positive-duration jump.':item.interpretation;
+          byId('interpretation').textContent=text;
+        }''',
+        "          label + ' magnitude in ' + unit + '. Signed numerical results are in the adjacent table.');":
+            '''          improved?'Current '+label+' '+format(value)+' '+unit+', original '+format(originalValue)+' '+unit+'. The table retains signed results.':
+          label + ' magnitude in ' + unit + '. Signed numerical results are in the adjacent table.');''',
+    }
+    for old,new in anchors.items():
+        if derived.count(old)!=1:
+            raise ValueError('Unexpected gravity output boundary.')
+        derived=derived.replace(old,new,1)
+    return derived.encode('utf-8')
+
+def mount_unit3_gravity(exact):
+    folder=HERE.parent/'workbench-next/unit3-gravity'
+    key='/numerical-laboratory/motion-review.js'
+    data=(folder/'presentation.json').read_bytes()
+    source=exact[key]
+    if (sha256(source).hexdigest()!='1dce93ee8a9767275c46d44a89fb85f257f4f05c29acd0130fbe72de2df6571a'
+        or sha256(data).hexdigest()!='f51a1968590fba441414dbac6f4f40cfff937fa25f322c0390ba67441734731c'):
+        raise ValueError('Gravity display parents changed.')
+    joined=gravity_display_patch(source,json.loads(data))
+    if sha256(joined).hexdigest()!='52512923b488d73f46ae409257f22d90cd1d69e5fe30f5e8ce83e008ce2ccdb6':
+        raise ValueError('Gravity display composition differs from the reviewed candidate.')
+    route='/private-review/unit3-collisions/projector.js'
+    marker=b"['03','04','05','07','09','10','11','16']"
+    panel=exact[route]
+    if panel.count(marker)!=1:
+        raise ValueError('Expected one canonical Unit 3 projector controller.')
+    exact.update({key:joined,route:panel.replace(marker,b"['03','04','05','07','09','10','11','12','13','15','16']",1)})
+
+def mount_unit2_final(exact):
+    folder=HERE.parent/'workbench-next/unit2-final'
+    key='/numerical-laboratory/vectors.js'
+    page='/numerical-laboratory/interface/index.html'
+    href='/private-review/unit2-final/layout.css'
+    runtime=(folder/'unit2-vectors.js').read_bytes()
+    style=(folder/'final-layout.css').read_bytes()
+    if (sha256(exact[key]).hexdigest()!='5ad20f7610a824ec1b89eb51bf2f5c120f16ebf1e0d96c740a2eb877f95c17b9'
+        or sha256(runtime).hexdigest()!='529af53d3057c51dd2113decdcff346adce6d39d242b879d16a9e82a520a2544'
+        or sha256(style).hexdigest()!='e4678415fe0913175cbfb852b5d2383cbd47cdc9ec63004029db895ba344116f'
+        or href in exact or exact[page].count(b'</head>')!=1):
+        raise ValueError('Exact Unit 2 geometry workbench scope changed.')
+    exact.update({key:runtime,href:style,page:exact[page].replace(
+        b'</head>',b'<link rel="stylesheet" href="/private-review/unit2-final/layout.css"></head>',1)})
+
 def mount_reviewed_cohorts(exact):
     """One fail-closed, private composition. Publish nothing from this path."""
     changed=exact.copy()
     mount_context_navigation(changed,HERE.parents[2])
     mount_unit45_worksheets(changed)
     mount_unit2_products(changed)
+    mount_unit2_final(changed)
     mount_unit3_collisions(changed)
     mount_unit3_projectiles(changed)
+    mount_unit3_gravity(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
     mount_retained_technical_cohorts(changed)
@@ -571,6 +679,7 @@ def mount_reviewed_cohorts(exact):
     mount_unit10_voltage(changed)
     mount_unit10_forces(changed,with_voltage=True)
     mount_unit10_radial(changed)
+    mount_compact_lab_entries(changed)
     exact.update(changed)
 
 def main():

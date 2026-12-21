@@ -72,3 +72,7 @@
 .psn-session-progress-card li{display:grid;gap:.18rem;padding:.55rem;border:1px solid #aab6c9;border-radius:.5rem}
 .psn-session-progress-card li span{font-size:.9rem}
 .psn-session-progress-card li a:focus-visible{outline:3px solid #73530a;outline-offset:3px}
+
+.psn-session-progress-card li[hidden]{display:none}
+.psn-session-progress-card :is(label,select){display:block}
+.psn-session-progress-card select{max-width:100%;min-height:44px}

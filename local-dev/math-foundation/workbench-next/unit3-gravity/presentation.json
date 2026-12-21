@@ -1,0 +1,14 @@
+{
+  "jump":{
+    "substitution":"`u² = 2(${format(g)} m/s²)(${format(h)} m) ≈ ${format(2*g*h)} m²/s²; take the nonnegative root u ≈ ${format(speed)} m/s.`",
+    "intermediate":"h===0?'Zero peak height in this model gives zero launch speed and zero flight time. There is no positive-duration flight.':`At peak, 0 = u − gt↑, so t↑ = (${format(speed)} m/s)/(${format(g)} m/s²) ≈ ${format(riseTime)} s. Returning to the same level gives T = 2t↑ ≈ ${format(2*riseTime)} s. Displayed intermediates are rounded.`"
+  },
+  "horizontal":{
+    "substitution":"`t² = 2(${format(h)} m)/(${format(g)} m/s²) ≈ ${format(2*h/g)} s²; the positive root is t ≈ ${format(time)} s. R = (${format(u)} m/s)(${format(time)} s) ≈ ${format(u*time)} m.`",
+    "intermediate":"u===0?'Zero horizontal speed produces a vertical drop with zero range, not zero flight time.':`From zero initial vertical speed the object falls h = ½gt². Horizontal speed is constant at ${format(u)} m/s. Inputs are already SI; intermediates are rounded only for display.`"
+  },
+  "drop":{
+    "substitution":"`h = ½(${format(g)} m/s²)(${format(t)} s)² ≈ ${format(state.distance)} m; v = −(${format(g)} m/s²)(${format(t)} s) ≈ ${format(state.v)} m/s.`",
+    "intermediate":"t===0?'At t = 0 there is no displacement and no impact speed: this is the release instant.':`Choose upward positive: displacement ≈ ${format(state.s)} m, so positive drop height is its magnitude. The negative signed impact velocity means downward. Inputs already use SI units.`"
+  }
+}
