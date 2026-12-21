@@ -55,3 +55,17 @@ mounts from technical candidates, and creates a new file rather than
 overwriting previous decisions. Use one review session for the relevant
 unit batches. Run practical checks using the shared renderer risks above,
 not a separate approval request for each activity.
+
+### Durability requirement
+
+Before relying on a finished or partial cohort, preserve its exact source
+or patch, reproduction checks, reviewed specimens, technical disposition
+and predecessor fingerprint outside disposable scratch. Use a versioned
+excluded draft path for public-safe implementation and a verified private
+Library checkpoint for the curated source/evidence packet. The
+`v1-review/build_checkpoint.py` exporter uses an explicit allowlist of
+paths and expected hashes, rejects overwrite, source drift and symlinks,
+and verifies the whole written ZIP. Keep each part under 20 MiB and a
+single index for split evidence. Record the Library file, outer fingerprint,
+exact source revision and remaining gates. Re-download/check before deleting
+any ephemeral copy. Never bundle restricted source, learner data or keys.

@@ -25,6 +25,23 @@ The read-only dependency audit complements the content tripwire: use
 `python dependency_audit.py STAGED_ROOT unit2-discovery-manifest.json` from
 this folder. It checks declared HTML links and nested JSON metadata against
 the known legacy route. On Run #14 all five discovery sources still refer
-to the old public sheet (nine references), so the local migration gate
+to the old public sheet (ten references, including the SLO #traps anchor), so the local migration gate
 correctly reports remaining exposure. A no-match local outcome is not
 evidence of provider enforcement, deployed origin changes or cache removal.
+
+## Coordinated R6 local rehearsal
+
+Run `python prepare_private_cutover.py RUN14.tar NEW_OUTPUT > cutover.json`,
+then `PSN_PRIVATE_CUTOVER_ROOT=NEW_OUTPUT PSN_PRIVATE_CUTOVER_MANIFEST=cutover.json node --test test_private_cutover.mjs`.
+The builder rechecks the exact 459-file archive, keeps the sign-in bytes,
+rewrites ten references across all five known entry sources, preserves all five
+SLO bookmark fragments, removes the public legacy copy and creates a generic
+no-payload entry. It builds a second **paused** rollback state: no API
+delivery, no public payload, and unrelated learning remains available.
+The R4/R5 adapter is reused byte-for-byte (SHA-256
+`a956bd5456747b29ad24115dcbe269221a0cb867f84ffcad2a2504bab5be3b9f`).
+R6 exercises local HTTP backend authorization with disposable identity
+and storage doubles. R5 is the existing separate Firebase emulator
+evidence. Neither supplies hosted enforcement proof or production authority.
+The first inventory said nine; exact SLO input has five rather than four,
+including the already published `#traps` link. All ten are now covered.

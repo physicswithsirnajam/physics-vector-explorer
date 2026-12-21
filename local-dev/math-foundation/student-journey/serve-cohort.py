@@ -212,6 +212,17 @@ def mount_context_navigation(exact, source):
             raise ValueError('Context stylesheet anchor mismatch: '+url)
         changes[url]=original.replace(old,b'navigation.js?v=71" data-psn-study-navigation defer',1).replace(
             old_css[0],b'navigation.css?v=20261220-workspace"',1)
+    for file,pin in {
+        'unit-10-learning-desk.html':'ed593cc64b302c58f699d4acbd185ddc36918935b2aefac1871b158371f781ee',
+        'unit-10-numerical-laboratory.html':'b5a285a1e1e38fbf7b4531f6f1580c95ec0a634c34c45c1f8b06bded24c47cc7',
+    }.items():
+        route='/portal/'+file
+        original=exact[route]
+        if sha256(original).hexdigest()!=pin or original.count(b'</head>')!=1:
+            raise ValueError('Unit 10 contextual navigation predecessor mismatch.')
+        tags=(b'<link rel="stylesheet" href="../shared/navigation.css?v=20261220-workspace">'
+              b'<script src="../shared/navigation.js?v=71" data-psn-study-navigation defer></script>')
+        changes[route]=original.replace(b'</head>',tags+b'</head>',1)
     # Only these two shared assets are eligible for this optional preview.
     for asset in ('navigation.js','navigation.css'):
         changes['/shared/'+asset]=(source/'shared'/asset).read_bytes()
@@ -268,7 +279,7 @@ def mount_unit45_worksheets(exact):
         '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','6cc495530726f4cd1b91f415e4c411bea66619092b626888660082219f18b063'),
     }
     layout={
-        'unit2-layout.js':'1ecfb2c8393a89c427c8f21bd247fbc6e361abfd7734ad0fcce791f45a9bb6c7',
+        'unit2-layout.js':'c55f96580bed8dd8b9442926a81a3d7b1d51f891a047975c003be1a6ff833ace',
         'unit2-layout.css':'81c571b49be6ac61efe69fe4f8ab4fa287f3f7a9088134de2efb907e0ad3bb70',
         'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
         'unit4-layout.js':'1c05ddc6733e91530c8c5ed7e2194c3a95805156189a105ba094062201a8e4b4',
@@ -501,12 +512,58 @@ def mount_unit3_collisions(exact):
     changes[interface]=page.replace(b'</head>',tags+b'</head>',1)
     exact.update(changes)
 
+def mount_unit3_projectiles(exact):
+    """Add five projectile records without a second projector owner."""
+    folder=HERE.parent/'workbench-next/unit3-projectiles'
+    key='/numerical-laboratory/motion-review.js'
+    original=exact[key]
+    prior='598650283599381e3a3a9e8442a9267e15c2f8eb62f6399754125b8112d10bb3'
+    if sha256(original).hexdigest()!=prior:
+        raise ValueError('Expected the exact earlier canonical motion cohort.')
+    joined=original
+    for beginning,ending,name in (
+        (b'  function projectile(',b'  function collision(','equal.js'),
+        (b'  function angleRow(',b'  function cliffRow(','angle.js'),
+        (b'  function cliffRow(',b'  const additional','cliff.js'),
+    ):
+        first=joined.index(beginning)
+        last=joined.index(ending,first)
+        patch=(folder/name).read_bytes()
+        # Keep the original inter-function separator without a blank EOF in the fragment.
+        joined=joined[:first]+patch+(b'\n' if name in {'angle.js','cliff.js'} else b'')+joined[last:]
+    if sha256(joined).hexdigest()!='1dce93ee8a9767275c46d44a89fb85f257f4f05c29acd0130fbe72de2df6571a':
+        raise ValueError('Projectile presentation does not match the exact composition.')
+    script='/private-review/unit3-collisions/projector.js'
+    data=exact[script]
+    marker=b"['04','05','11']"
+    if sha256(data).hexdigest()!='c01cd344cc952d498bc6a54486a107c5a566c8a537bb2bf75feeffd9a07a1c6c' or data.count(marker)!=1:
+        raise ValueError('Canonical projector owner no longer matches.')
+    exact.update({key:joined,script:data.replace(marker,b"['03','04','05','07','09','10','11','16']",1)})
+
+def mount_unit2_products(exact):
+    folder=HERE.parent/'workbench-next/unit2-products'
+    route='/numerical-laboratory/vectors.js'
+    vectors=(folder/'unit2-vectors.js').read_bytes()
+    stylesheet=(folder/'products-layout.css').read_bytes()
+    url='/private-review/unit2-products/layout.css'
+    shared='/numerical-laboratory/interface/index.html'
+    page=exact[shared]
+    if (sha256(exact[route]).hexdigest()!='9e36ca6ccde9dea968cb205d7c081d29a3b98e17093410c94528ae6923fb2dc4'
+        or sha256(vectors).hexdigest()!='5ad20f7610a824ec1b89eb51bf2f5c120f16ebf1e0d96c740a2eb877f95c17b9'
+        or sha256(stylesheet).hexdigest()!='9fd2bab60b803ac82bd0326877a0a277b8bc2605fd6d5eb98f7b2a3c7af8bfe6'
+        or url in exact or page.count(b'</head>')!=1):
+        raise ValueError('Expected the exact two Unit 2 presentation cohorts.')
+    exact.update({route:vectors,url:stylesheet,shared:page.replace(
+        b'</head>',b'<link rel="stylesheet" href="/private-review/unit2-products/layout.css"></head>',1)})
+
 def mount_reviewed_cohorts(exact):
     """One fail-closed, private composition. Publish nothing from this path."""
     changed=exact.copy()
     mount_context_navigation(changed,HERE.parents[2])
     mount_unit45_worksheets(changed)
+    mount_unit2_products(changed)
     mount_unit3_collisions(changed)
+    mount_unit3_projectiles(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
     mount_retained_technical_cohorts(changed)

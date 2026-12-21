@@ -205,15 +205,31 @@ const stub=(name,mode)=>{
    assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
    assert.match(await mount.getByRole('link',{name:'Open the series-springs Numerical Laboratory'}).getAttribute('href'),/unit-07-lab-pr02\.html$/);
    assert.match(await mount.locator('#psn-session-revision').innerText(),/Compare series and parallel/);
+   await picker.selectOption('projectile');
+   await click(step(0));await click(mount.locator('[data-v1-predict=right]'));
+   await click(step(1));await slider.press('ArrowRight');await slider.press('ArrowRight');await slider.press('ArrowRight');
+   assert.match(await mount.locator('#v1-observation').innerText(),/2 and 4 m; both flight times are 1 s/);
+   await click(step(2));await mount.locator('#v1-solve-value').fill('3');
+   await click(mount.getByRole('button',{name:'Check this calculation'}));
+   await click(step(3));await mount.locator('input[name=why][value=correct]').check();
+   await click(mount.getByRole('button',{name:'Check my explanation'}));
+   await click(step(4));await mount.locator('#v1-transfer-value').fill('6');
+   await mount.locator('input[name=v1-condition][value=wrong]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-feedback').innerText(),/number is not enough/);
+   await mount.locator('input[name=v1-condition][value=right]').check();
+   await click(mount.getByRole('button',{name:'Check the new case'}));
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
+   assert.match(await mount.getByRole('link',{name:'Open the horizontal-launch Numerical Laboratory'}).getAttribute('href'),/#lab-phys11-u03-original-alt10$/);
    await click(mount.getByText('Skills demonstrated this session',{exact:true}));
    assert.deepEqual(await mount.locator('#v1-skill-map meter').evaluateAll(e=>e.map(x=>[x.getAttribute('aria-label'),x.value])),
-    [['Calculation',5],['Reasoning',5],['Application',5]]);
+    [['Calculation',6],['Reasoning',6],['Application',6]]);
    await click(mount.getByText('Skills demonstrated this session',{exact:true}));
    const shelf=mount.locator('.v1-badge-shelf:not(.v1-skill-map) summary');
    await click(shelf);
    assert.deepEqual(await mount.locator('.v1-transfer-badge.is-earned small').allTextContents(),
-    Array(5).fill('Transfer demonstrated'));
-   assert.equal(await mount.locator('.v1-transfer-badge svg[aria-hidden=true]').count(),5);
+    Array(6).fill('Transfer demonstrated'));
+   assert.equal(await mount.locator('.v1-transfer-badge svg[aria-hidden=true]').count(),6);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await mount.locator('.v1-badge-shelf:not(.v1-skill-map)').scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,`journey-session-badges-${width}.png`)});

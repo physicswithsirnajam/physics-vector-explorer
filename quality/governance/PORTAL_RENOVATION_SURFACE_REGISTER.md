@@ -75,3 +75,13 @@ Laboratory include three Learning Desk compact menus, the tab-only My
 Progress challenge summary, the local enrollment migration checks and
 read-only CI job evidence. No syllabus-wide academic, physical-device,
 hosted authorization, rights or deployment status is upgraded.
+
+### Vector products, projectiles and private cutover checkpoint
+
+**64 of 112** privately technically ready, all on the one canonical private
+launch. The [workstream and exact verification receipt](V1_VECTORS_PROJECTILES_AND_CUTOVER_RECEIPT.md)
+records nine new technical dispositions, retained Run #14, the Unit 10
+compact navigation, six session-only learning journeys, the coordinated
+rehearsal of ten legacy discovery references, and durable checkpoint practice.
+This is not a syllabus-wide academic milestone, hosted enforcement, rights
+clearance or release approval.

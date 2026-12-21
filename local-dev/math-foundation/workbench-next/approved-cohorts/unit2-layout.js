@@ -1,7 +1,9 @@
-/* Private V1 workbench fixture: four radial-force records only. */
+/* One private projector controller for the two Unit 2 cohorts. */
 'use strict';
 (() => {
   const ids=new Set(['ex01','ex02','as01','np05'].map(x=>'#lab-phys11-u02-'+x));
+  const products=new Set(document.querySelector('link[href="/private-review/unit2-products/layout.css"]')?
+   ['as03','np01','np03','np04'].map(x=>'#lab-phys11-u02-'+x):[]);
   const plot=document.querySelector('.workspace .comparison');
   const diagram=document.querySelector('.setup #diagram');
   const workspace=document.querySelector('.workspace');
@@ -12,10 +14,16 @@
   const media=matchMedia('(min-width:960px) and (min-height:680px)');
   let printing=false;
   const sync=()=>{
-    const selected=ids.has(location.hash), active=selected&&!printing&&media.matches&&document.body.classList.contains('presentation');
+    const selected=ids.has(location.hash), product=products.has(location.hash), active=(selected||product)&&!printing&&media.matches&&document.body.classList.contains('presentation');
     document.documentElement.classList.toggle('psn-private-u2-components',selected);
-    if(active&&diagram.parentElement!==plot)plot.prepend(diagram);
-    if(!active&&diagram.parentElement===plot)anchor.after(diagram);
+    document.documentElement.classList.toggle('psn-private-u2-products',product);
+    if(active){
+      if(diagram.parentElement!==plot)plot.prepend(diagram);
+      diagram.dataset.psnPositionOwner=product?'unit2-products':'unit2-components';
+    }else if(['unit2-components','unit2-products'].includes(diagram.dataset.psnPositionOwner)){
+      if(diagram.parentElement===plot)anchor.after(diagram);
+      delete diagram.dataset.psnPositionOwner;
+    }
   };
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
   addEventListener('hashchange',sync);
@@ -23,7 +31,7 @@
   addEventListener('beforeprint',()=>{printing=true;sync()});
   addEventListener('afterprint',()=>{printing=false;sync()});
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&ids.has(location.hash)&&document.body.classList.contains('presentation')) {
+    if(event.key==='Escape'&&(ids.has(location.hash)||products.has(location.hash))&&document.body.classList.contains('presentation')) {
       event.preventDefault();toggle.click();toggle.focus();
     }
   });

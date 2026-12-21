@@ -81,3 +81,21 @@ bytes and public Git/Pages history cannot be recalled by adding authorization.
 
 Issue #577 owner approval, offline signatures, independent recovery and
 protected publication are unchanged and are not learner access controls.
+
+### R6 local cutover and rollback rehearsal
+
+The pinned Run #14 archive contains **ten** references across the five
+known sources, not the previously counted nine. The fifth SLO index
+fragment (`#traps`) was explicitly reconciled. R6 updates only the five
+discovery documents, replaces the legacy public bytes with a generic
+account-entry route outside its old URL, preserves all five contextual
+fragments, and independently checks sign-in continuity, zero local legacy
+references/copies, wrong-grade denial, source grant revoke and provider
+unavailability via local HTTP. The paused rollback keeps those protections
+and ordinary learning, and never puts the bytes back in the public tree.
+
+R6 calls the unchanged provider-shaped R4/R5 server adapter with synthetic
+identity and storage doubles. R5's emulator suite remains the separate
+provider-shaped local proof; neither result validates a hosted origin.
+No new provider provisioning, investment or production activation. See
+`local-dev/math-foundation/entitlement-preflight/README.md`.
