@@ -48,3 +48,12 @@ job-level prerequisites, prove mergeability or grant production approval.
 
 Run `python -B -m unittest -v test_workflow_inventory.py` for the focused
 tests, including a failure after the first 100 entries.
+
+## Exact required job-step evidence
+
+`python -B job_evidence.py` accepts a GET-only snapshot on standard input
+with `head`, `run`, `job_page`, and `expected_steps`. It checks complete
+job inventory for that exact head/attempt before accepting named successful
+steps; a successful workflow label alone is insufficient. Use the
+`test_job_evidence.py` fixture to test missing, skipped, duplicated and
+stale-epoch data. This observer does not authorize any release operation.

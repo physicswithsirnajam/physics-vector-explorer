@@ -64,3 +64,14 @@ current public static publication, sign-in or enrolled-grade authority.
 The enrolled Journey adds one five-step Unit 7 springs challenge with
 reasoning and transfer, a direct canonical lab continuation link, and
 tab-only revision and badge progress. No cloud writes or scoring.
+
+### Canonical private launch and 55 technical dispositions
+
+The [integrated cohort and workstream receipt](V1_CANONICAL_55_RECEIPT.md)
+records a single loopback launch, 55 of 112 technical-ready activities
+on canonical private paths and 57 remaining. The 12 retained records
+were integrated without double counting. Functions tested outside the
+Laboratory include three Learning Desk compact menus, the tab-only My
+Progress challenge summary, the local enrollment migration checks and
+read-only CI job evidence. No syllabus-wide academic, physical-device,
+hosted authorization, rights or deployment status is upgraded.

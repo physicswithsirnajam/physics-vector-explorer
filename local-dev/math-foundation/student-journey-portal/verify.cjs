@@ -34,7 +34,7 @@ const stub=(name,mode)=>{
   if(mode!=='enrolled'){
    await page.locator(mode==='signedOut'?'#login-form':'#enrollment-gate').waitFor({state:'visible'});
    assert.equal(await mount.isVisible(),false);assert.equal(await mount.locator('button').count(),0);
-   assert.equal(await page.locator('[data-psn-session-pathway] a').count(),0);
+   assert.equal(await page.locator('[data-psn-session-pathway] a,[data-psn-session-progress] a').count(),0);
   }else{
    const click=async locator=>{await locator.waitFor({state:'visible'});await locator.press('Enter');};
    const step=n=>mount.locator(`[data-v1-stage-index="${n}"]`);
@@ -218,6 +218,18 @@ const stub=(name,mode)=>{
    await mount.locator('.v1-badge-shelf:not(.v1-skill-map)').scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,`journey-session-badges-${width}.png`)});
 
+   await click(mount.getByRole('link',{name:'Browse revision topics'}));
+   await page.waitForURL(u=>u.hash==='#learning-hub');
+   await click(page.locator('#psn-global-nav .psn-nav-menu-button'));
+   await click(page.locator('#psn-resource-drawer').getByRole('link',{name:'My Progress',exact:true}));
+   await page.waitForURL(u=>u.hash==='#my-progress');
+   const summary=page.getByRole('region',{name:'Challenge evidence in this tab'});
+   await summary.waitFor({state:'visible'});
+   assert.match(await summary.locator('[data-session-progress-topic=springs]').innerText(),/3 of 3 demonstrated/);
+   await click(summary.getByRole('link',{name:/Open recognition.*Unit 7/}));
+   await mount.locator('#psn-session-note').waitFor({state:'visible'});
+   assert.match(await mount.locator('#psn-session-note').innerText(),/not a grade, certificate or saved achievement/);
+   assert.ok(await mount.locator('#psn-session-note').evaluate(n=>document.activeElement===n));
    await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
    assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
    await picker.press('End');assert.match(await mount.locator('#v1-check-count').innerText(),/^0 of 3/);
@@ -233,7 +245,7 @@ const stub=(name,mode)=>{
    assert.deepEqual(await storage(),before);
    await page.locator('#signout').click();await page.locator('#login-form').waitFor({state:'visible'});
    assert.equal(await mount.locator('button').count(),0);
-   assert.equal(await page.locator('[data-psn-session-pathway] a').count(),0);
+   assert.equal(await page.locator('[data-psn-session-pathway] a,[data-psn-session-progress] a').count(),0);
   }
   assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
   console.log(mode,width,'passed (exact actual markup and account scripts, synthetic SDK)');

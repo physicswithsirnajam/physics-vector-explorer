@@ -20,3 +20,11 @@ result can establish removal of Git history, old artifacts, cache copies or
 public mirrors. If provider validation fails, abort cutover or return to the
 last authorized state without introducing an unauthenticated copy in the
 new enforcing origin. Keep Run #14 unchanged until the applicable decisions.
+
+The read-only dependency audit complements the content tripwire: use
+`python dependency_audit.py STAGED_ROOT unit2-discovery-manifest.json` from
+this folder. It checks declared HTML links and nested JSON metadata against
+the known legacy route. On Run #14 all five discovery sources still refer
+to the old public sheet (nine references), so the local migration gate
+correctly reports remaining exposure. A no-match local outcome is not
+evidence of provider enforcement, deployed origin changes or cache removal.

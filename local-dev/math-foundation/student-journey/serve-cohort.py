@@ -197,14 +197,17 @@ def mount_context_navigation(exact, source):
     # applied. Preserve each composed page's existing discoveries and content.
     topics=tuple(f'unit-06-topic-6{i}-study-v95b{i}.html' for i in range(1,8))
     changes={}
+    later_desks=('unit-07-learning-desk-v320.html','unit-08-learning-desk-v320.html','unit-09-learning-desk-v387.html')
     for file in ('simulations.html','unit-06-learning-desk-v95a.html','textbook-resource-finder.html',
-                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html',*topics):
+                 'slo-study-finder.html','descriptive-answer-finder.html','exam-quick-access.html',*topics,*later_desks):
         url='/portal/'+file
         original=exact[url]
-        old=b'navigation.js?v=68" defer'
+        waves=file==later_desks[-1]
+        old=b'navigation.js?v=387" defer' if waves else b'navigation.js?v=68" defer'
         if original.count(old)!=1:
             raise ValueError('Context navigation version anchor mismatch: '+url)
-        old_css=[x for x in (b'navigation.css?v=58"',b'navigation.css?v=69"') if x in original]
+        css_markers=(b'navigation.css"',) if waves else (b'navigation.css?v=58"',b'navigation.css?v=69"')
+        old_css=[x for x in css_markers if x in original]
         if len(old_css)!=1 or original.count(old_css[0])!=1:
             raise ValueError('Context stylesheet anchor mismatch: '+url)
         changes[url]=original.replace(old,b'navigation.js?v=71" data-psn-study-navigation defer',1).replace(
@@ -385,10 +388,139 @@ def mount_unit10_forces(exact, *, with_voltage=False):
         changes[route]=asset
     exact.update(changes)
 
+def mount_retained_technical_cohorts(exact):
+    """Bring reviewed Unit 1, 6, 7 and 8 views onto the one canonical fixture."""
+    wb=HERE.parent/'workbench-next'
+    native={
+        '/portal/unit-07-lab-stress-energy.html':'d6856058df1172f083bbd0eb622bf2a22caaee7a38dd26d050714c517460c150',
+        '/portal/unit-07-lab-two-wires.html':'230ac99b81c8795890bd33fd55f45187d84186f491fdae3d70619c0603292679',
+    }
+    manifest={
+        '/_psn-v1-unit7-native.css':('unit7-native-layout/layout.css','f9f3a42a769cb77786e5a967c0fcb162897c87da6afa1f51ec58d9f98f97d790'),
+        '/_psn-v1-unit7-native.js':('unit7-native-layout/layout.js','9f37354d5b97b3649e45e2b1279c6cabe5c66032f059f4c01464e8cecea0ec86'),
+        '/_psn-v1-unit8-worked.css':('unit8-worked/worked.css','f31b026ff333b51152b5536789268b30af15dcaf202511fecebc11ff9242e517'),
+        '/_psn-v1-unit8-worked.js':('unit8-worked/worked.js','d24393f73117f5b6f26e73afbd2b9a8bff82cee1e5da7abb19bd6e4236e29638'),
+        '/_psn-v1-a4.css':('a4-print/worksheet.css','6c28a5433e411a353adb986ba9894372f8e726746a6db5451d2aa45db952486b'),
+        '/_psn-v1-a4.js':('a4-print/worksheet.js','4e7228a658228af25c3520dfc13cc7f8b9ad68bc68b66e3614c06aef4a8e079b'),
+    }
+    changes={}
+    def checked(name,pin):
+        data=(wb/name).read_bytes()
+        if sha256(data).hexdigest()!=pin:
+            raise ValueError('Retained reviewed asset fingerprint mismatch: '+name)
+        return data
+    for route,(name,pin) in manifest.items():
+        if route in exact:
+            raise ValueError('Duplicate retained review asset: '+route)
+        changes[route]=checked(name,pin)
+    for route,pin in native.items():
+        raw=exact[route]
+        if sha256(raw).hexdigest()!=pin or raw.count(b'</head>')!=1:
+            raise ValueError('Unit 7 native scope fingerprint mismatch: '+route)
+        tags=b'<link rel="stylesheet" href="/_psn-v1-unit7-native.css"><script src="/_psn-v1-unit7-native.js" defer></script>'
+        changes[route]=raw.replace(b'</head>',tags+b'</head>',1)
+    thermo={'unit-08-lab-gas-energy.html','unit-08-lab-thermal-cycles.html'}
+    classic=later_review_files(exact,names=thermo)
+    for route,data in classic.items():
+        if route.endswith(('psn-private-later-shell.js','psn-private-later-shell.css')):
+            if route in exact and exact[route]!=data:
+                raise ValueError('Shared review shell does not match: '+route)
+            changes[route]=data
+            continue
+        gas=route.endswith('gas-energy.html')
+        boundary=(b"$('results').innerHTML=c.outputs(s,r);$('relation').textContent=c.relation(s);" if gas
+                  else b'renderSetup(a,r);renderGraph(a,r);worked(a,r);')
+        payload=(b'JSON.stringify({mode:active,s,r})' if gas else b'JSON.stringify({mode:variant||mode,s:a,r})')
+        anchor=b'</head>' if b'</head>' in data else b'<main>'
+        if data.count(boundary)!=1 or data.count(anchor)!=1:
+            raise ValueError('Unexpected Unit 8 reviewed output boundary: '+route)
+        tags=(b'<script src="/shared/sitewide-science-print-v112.js?v=112" defer></script>'
+              b'<link rel="stylesheet" href="/_psn-v1-a4.css">'
+              b'<script src="/_psn-v1-a4.js" defer></script>'
+              b'<link rel="stylesheet" href="/_psn-v1-unit8-worked.css">'
+              b'<script src="/_psn-v1-unit8-worked.js" defer></script>')
+        changes[route]=data.replace(boundary,boundary+b'document.documentElement.dataset.psnWorked='+payload+b';',1).replace(anchor,tags+anchor,1)
+    pv=exact[ORIGINAL]
+    if sha256(pv).hexdigest()!='5ddc5b2b854dbdd54e53081ace7cc44d3fa23e4f23edf301f969042f8c1ac47f' or pv.count(b'<main>')!=1 or pv.count(b'</script>')!=1:
+        raise ValueError('P–V predecessor does not match.')
+    style=checked('unit8-pv/cohort.css','31f1c5ce42105e42cc3b8d434238b2015d6df324dc07b98c11fcea70f06befdb')
+    js=checked('unit8-pv/cohort.js','1f11f90563b3897d04ea5586b642168699699051059418113601031b7e9cc265')
+    pv=pv.replace(b'<main>',b'<style>'+style+b'</style><main>',1).replace(b'</script>',b'</script><script>'+js+b'</script>',1)
+    if sha256(pv).hexdigest()!='9dfa4fc0d3420031180c4cff5413a22f25f23bb3defc3f7e3534d4ddaaee60cc':
+        raise ValueError('Expected the exact historically reviewed P–V presentation.')
+    changes[ORIGINAL]=pv
+    exact.update(changes)
+
+def mount_unit10_radial(exact):
+    """Apply the distinct radial review on the known combined Unit 10 view."""
+    folder=HERE.parent/'workbench-next/unit10-radial'
+    pins={
+        '/portal/unit-10-lab-radial.html':('radial.template','48ed782018c73758272a75f14ef2d292db382686ad64099745f0e6efedaa464d','3a14dde4fc6a0dd7eba09447737868962ab4e03264294e5251b83891d668ffb8'),
+        '/portal/u10-lab-view.mjs':('u10-lab-view.mjs','200a420395ebfa450937b0ce3efa9892df642d19a52a719100954deb622a53d2','5eca2b5084101d8efcf787fa846d01298138f214c49c0681bddbe48f18fca703'),
+        '/portal/u10-worked-voltage.mjs':('u10-worked-voltage.mjs','1724d735e88d876e11a1dce0d80d05ae260bc659016a11098fa79546bd25692d','c10ff12de743338fd2e747a7dc6f67e1e24f7882108d1c5d9731b5fa700586f4'),
+        '/_u10/radial-v1.css':('radial-v1.css',None,'0b23ba4d647a487b2904e032f6fdfe416322aa66a50593dca83ba0d66d3fcdf2'),
+        '/_u10/radial-v1.js':('radial-v1.js',None,'fdb86f96cf9df781882a9eac8ba3710e2906408b04c3c5fb2be18bed42623d34'),
+    }
+    changes={}
+    for route,(name,before,after) in pins.items():
+        original=exact.get(route)
+        candidate=(folder/name).read_bytes()
+        prior=sha256(original).hexdigest() if original is not None else None
+        if prior!=before or sha256(candidate).hexdigest()!=after:
+            raise ValueError('Unit 10 radial exact presentation mismatch: '+route)
+        changes[route]=candidate
+    exact.update(changes)
+
+def mount_unit3_collisions(exact):
+    folder=HERE.parent/'workbench-next/unit3-collisions'
+    route='/numerical-laboratory/motion-review.js'
+    interface='/numerical-laboratory/interface/index.html'
+    prior=exact[route]
+    if sha256(prior).hexdigest()!='6cc495530726f4cd1b91f415e4c411bea66619092b626888660082219f18b063':
+        raise ValueError('Expected the previous independent motion cohort.')
+    start=prior.index(b'  function collision(')
+    end=prior.index(b'  function brake(',start)
+    patch=(folder/'collision.js').read_bytes()
+    joined=prior[:start]+patch+prior[end:]
+    if sha256(joined).hexdigest()!='598650283599381e3a3a9e8442a9267e15c2f8eb62f6399754125b8112d10bb3':
+        raise ValueError('Exact scoped collision edit does not match.')
+    assets={'projector.css':'5b868b8f5de154f03e34bf5bc6f2aaf6301771e8cedbcb5b79e23e741e21a766',
+            'projector.js':'c01cd344cc952d498bc6a54486a107c5a566c8a537bb2bf75feeffd9a07a1c6c'}
+    prefix='/private-review/unit3-collisions/'
+    changes={route:joined}
+    for name,pin in assets.items():
+        data=(folder/name).read_bytes()
+        if prefix+name in exact or sha256(data).hexdigest()!=pin:
+            raise ValueError('Collision presentation asset mismatch.')
+        changes[prefix+name]=data
+    page=exact[interface]
+    if page.count(b'</head>')!=1 or b'/_psn-v1-a4.js' not in page:
+        raise ValueError('Expected the approved private shared interface.')
+    tags=(b'<link rel="stylesheet" href="/private-review/unit3-collisions/projector.css">'
+          b'<script src="/private-review/unit3-collisions/projector.js" defer></script>')
+    changes[interface]=page.replace(b'</head>',tags+b'</head>',1)
+    exact.update(changes)
+
+def mount_reviewed_cohorts(exact):
+    """One fail-closed, private composition. Publish nothing from this path."""
+    changed=exact.copy()
+    mount_context_navigation(changed,HERE.parents[2])
+    mount_unit45_worksheets(changed)
+    mount_unit3_collisions(changed)
+    mount_unit6_linked_worksheets(changed)
+    mount_unit7_classic(changed)
+    mount_retained_technical_cohorts(changed)
+    mount_unit9_waves(changed)
+    mount_unit10_voltage(changed)
+    mount_unit10_forces(changed,with_voltage=True)
+    mount_unit10_radial(changed)
+    exact.update(changed)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
+    p.add_argument('--reviewed-cohorts',action='store_true')
     p.add_argument('--unit6-linked-worksheets',action='store_true')
     p.add_argument('--unit7-classic-worksheets',action='store_true')
     p.add_argument('--unit9-waves-worksheets',action='store_true')
@@ -396,8 +528,11 @@ def main():
     p.add_argument('--unit10-force-uniform-worksheets',action='store_true')
     p.add_argument('--units45-worksheets','--units345-worksheets',dest='units45_worksheets',action='store_true')
     a=p.parse_args()
+    if a.reviewed_cohorts and any((a.pv_preview,a.mounted_review,a.context_navigation,a.units45_worksheets,a.unit6_linked_worksheets,a.unit7_classic_worksheets,a.unit9_waves_worksheets,a.unit10_voltage_worksheets,a.unit10_force_uniform_worksheets)):
+        p.error('--reviewed-cohorts already composes the reviewed overlays; do not stack optional layers')
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
+    if a.reviewed_cohorts: mount_reviewed_cohorts(exact)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review:
         omit=set(UNIT9_WAVE_ROUTES if a.unit9_waves_worksheets else ())
@@ -443,7 +578,9 @@ def main():
             parsed=urlsplit(self.path)
             target=unquote(parsed.path)
             if target=='/':self.send_response(302);self.send_header('Location',PREFIX+'index.html');self.end_headers();return
-            if target=='/_psn-v1-a4.css':
+            if a.reviewed_cohorts and target.startswith('/_psn-v1-') and target in exact:
+                data=exact[target]
+            elif target=='/_psn-v1-a4.css':
                 data=(worksheet/'worksheet.css').read_bytes()
             elif target=='/_psn-v1-a4.js':
                 data=(worksheet/'worksheet.js').read_bytes()

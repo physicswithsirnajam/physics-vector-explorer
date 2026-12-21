@@ -33,6 +33,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.locator('#depth').fill('2.5');
   assert.match(await result(),/134\.5/);
   assert.ok(await graph.isVisible());
-  console.log('Unit 6 signed continuity and hydrostatic pressure: independent defaults, valid reverse/zero, area-bound denial, and zero-depth/non-atmospheric surface pressure.');
+  await open('pr07-d1');
+  assert.match(await result(),/2\.7484/);
+  await p.locator('[data-mode=explore]').press('Enter');
+  await p.locator('#depth').fill('0.7');
+  assert.match(await result(),/3\.7059/);
+  assert.match(await p.locator('#observation').innerText(),/same ambient/i);
+  await p.locator('#depth').fill('0');
+  assert.match(await result(),/withheld/i);
+  await p.locator('#depth').fill('-0.1');
+  assert.match(await p.locator('#observation').innerText(),/dry/i);
+  console.log('Unit 6 signed continuity, hydrostatic pressure and ideal outlet: independent defaults, valid reverse/zero, area-bound denial, and zero-depth/non-atmospheric surface pressure.');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

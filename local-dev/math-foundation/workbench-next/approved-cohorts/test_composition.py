@@ -123,6 +123,31 @@ class ComposeTests(unittest.TestCase):
             review.mount_unit10_forces(bad,with_voltage=True)
         self.assertEqual(bad,comparison)
 
+    def test_one_launch_composes_retained_and_new_views_without_touching_catalogue(self):
+        site=self.base.copy()
+        review.mount_reviewed_cohorts(site)
+        self.assertEqual(len(site['/numerical-laboratory/interface/approved-activities.js']),
+                         len(self.base['/numerical-laboratory/interface/approved-activities.js']))
+        self.assertEqual(site['/numerical-laboratory/interface/approved-activities.js'],
+                         self.base['/numerical-laboratory/interface/approved-activities.js'])
+        self.assertEqual(site['/portal/index.html'],self.base['/portal/index.html'])
+        self.assertEqual(site['/portal/learning-catalog.json'],self.base['/portal/learning-catalog.json'])
+        self.assertEqual(site['/portal/u10-models.mjs'],self.base['/portal/u10-models.mjs'])
+        self.assertEqual(site['/numerical-laboratory/interface/index.html'].count(b'src="/_psn-v1-a4.js"'),1)
+        self.assertEqual(site['/portal/unit-07-lab-stress-energy.html'].count(b'/_psn-v1-unit7-native.js'),1)
+        self.assertEqual(site['/portal/unit-08-lab-gas-energy.html'].count(b'dataset.psnWorked='),1)
+        self.assertEqual(site['/portal/unit-08-lab-thermal-cycles.html'].count(b'/_psn-v1-unit8-worked.js'),1)
+        self.assertIn(b"'radial'].includes(labId)",site['/portal/u10-lab-view.mjs'])
+        self.assertIn(b'/private-review/unit3-collisions/projector.js',site['/numerical-laboratory/interface/index.html'])
+
+    def test_composite_does_not_partially_mount_if_a_later_route_is_wrong(self):
+        damaged=self.base.copy()
+        damaged['/portal/unit-08-lab-pv-paths.html']+=b' '
+        snapshot=damaged.copy()
+        with self.assertRaises(ValueError):
+            review.mount_reviewed_cohorts(damaged)
+        self.assertEqual(damaged,snapshot)
+
     def test_tampered_identity_and_existing_route_fail_without_partial_mutation(self):
         for target in ("/numerical-laboratory/interface/approved-activities.js",
                        "/private-review/approved-cohorts/unit4-layout.css"):
