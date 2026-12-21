@@ -37,3 +37,10 @@ reviewed versions only for node ownership and the Unit 5 Escape shortcut;
 those behaviors are covered by the cross-cohort replay. Unit 5's exact
 independent arithmetic, visual and changed-print findings are separately
 recorded in `quality/governance/UNIT5_V1_INDEPENDENT_REVIEW.md`.
+
+The next reviewed sequence adds Unit 4 ALT01/02/03/06 and Unit 5 ALT03/04/06
+to the same composition (now 15 records from the two units). Run
+`node verify-follow-on.cjs` with the same environment to check the newly
+assembled source: 14 width/activity journeys, seven baseline and changed
+cases, projector and an intentional two-page Explore worksheet. See the
+separate precise receipt in `quality/governance/UNIT4_UNIT5_V1_FOLLOWON_RECEIPTS.md`.

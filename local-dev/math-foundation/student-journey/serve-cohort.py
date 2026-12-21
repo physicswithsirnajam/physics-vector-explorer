@@ -211,19 +211,21 @@ def mount_unit45_worksheets(exact):
         '/numerical-laboratory/interface/approved-activities.js':'66c81d111e9bb8041c268d555e4f7445f0e381a25104b27a6607ad01af4cffc1',
         '/numerical-laboratory/rotation-practice.js':'d6ebfe92d2a4033a5f263506262aacc840e5afe45a47ef68b2ea0336d4edaaf8',
         '/numerical-laboratory/motion-formulas.js':'1f6379d416a4f8a100b0ed8cd69d77330f5824624088d3a71893df74f1998733',
+        '/numerical-laboratory/motion-review.js':'70a6eb24eb0bec3b593570606bb0b0af15a3b6717e57049db38c97196124dd92',
     }
     if any(sha256(exact[route]).hexdigest()!=pin for route,pin in predecessors.items()):
         raise ValueError('Unit 4–5 composition requires the signed, unchanged predecessor.')
     folder=HERE.parent/'workbench-next/approved-cohorts'
     selection={
-        '/numerical-laboratory/rotation-practice.js':('unit4-rotation-practice.js','eae763993eb1ff3d31d901e70ebbae2baddf65ec1cb395122d6ff7a6b3563253'),
+        '/numerical-laboratory/rotation-practice.js':('unit4-rotation-practice.js','6e004ca41933e9b57c2e47bcac6791f96a54fc3b239e37488a34e69ab2a19c90'),
         '/numerical-laboratory/motion-formulas.js':('unit5-motion-formulas.js','99a30338a7957f196bd05a4351637ad0d3f8a6834b028e2e87ac2b845ca35afe'),
+        '/numerical-laboratory/motion-review.js':('unit5-motion-review.js','07c3498d4e0759f0e3a100b9c82dc98fb8016a9eacc816c77886453ac2c2faf7'),
     }
     layout={
         'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
-        'unit4-layout.js':'dbb00f67a160179703e8ca57deb98e570dff4f8daa1cf492550d7d4fed9a31f0',
-        'unit5-layout.css':'d2200b714a1228aa3d5b311466b47dedff806c491de9be369d0acf319c9ab404',
-        'unit5-layout.js':'0c3b89e8f3aac87b01e0c134e3e3d902dc5cd27d7803d1486fbdd43567b477b7',
+        'unit4-layout.js':'134c86ef44ab223a1525a214cc99e4cbbc12dc913542be8996725030e49a0ad9',
+        'unit5-layout.css':'724abe28023e86fb1bbe41bb25c71f6831d0b0ae4196bd3a8a4abbc8d2d88350',
+        'unit5-layout.js':'0c8460509be47aa25e0f847e94a49830e3bdafef0a8e692ce83a5b700b16306c',
     }
     stamp='/private-review/approved-cohorts/'
     if any(stamp+name in exact for name in layout):

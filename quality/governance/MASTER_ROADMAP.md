@@ -231,3 +231,10 @@ and [human review pathway](PORTAL_V1_HUMAN_REVIEW_PATHWAY.md) separate
 modernization from syllabus-wide curriculum and examination development.
 Existing approved provider requirements, direct-public exposure, rollback and
 protected signing/recovery remain separate.
+
+The 37 private Laboratory technical dispositions are now reconciled in the
+canonical workbench draft, with evidence receipts and independent teacher /
+real-device acceptance gates unchanged. This is separate from syllabus-wide
+academic progress. The V98-K Unit 5 historical source guard continues to
+enforce its original fingerprint while individually checking the exact two
+new compact-navigation includes and retaining its six-width regression.

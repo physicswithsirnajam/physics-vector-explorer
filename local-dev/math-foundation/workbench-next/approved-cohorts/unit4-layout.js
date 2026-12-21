@@ -1,7 +1,7 @@
 /* Private V1 workbench fixture: four radial-force records only. */
 'use strict';
 (() => {
-  const ids=new Set(['07','08','09','10'].map(x=>'#lab-phys11-u04-original-alt'+x));
+  const ids=new Set(['01','02','03','06','07','08','09','10'].map(x=>'#lab-phys11-u04-original-alt'+x));
   const plot=document.querySelector('.workspace .comparison');
   const diagram=document.querySelector('.setup #diagram');
   const workspace=document.querySelector('.workspace');

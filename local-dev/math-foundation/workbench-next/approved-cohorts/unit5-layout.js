@@ -11,7 +11,7 @@
  const figure=setup.querySelector('#diagram');
  const figureHome=document.createComment('original model position');
  figure.before(figureHome);
- const projectorActivities=new Set(['#lab-phys11-u05-original-alt07','#lab-phys11-u05-original-alt08','#lab-phys11-u05-original-alt09','#lab-phys11-u05-original-alt10']);
+ const projectorActivities=new Set(['#lab-phys11-u05-original-alt03','#lab-phys11-u05-original-alt04','#lab-phys11-u05-original-alt06','#lab-phys11-u05-original-alt07','#lab-phys11-u05-original-alt08','#lab-phys11-u05-original-alt09','#lab-phys11-u05-original-alt10']);
  const reviewedActivities=new Set();
  let printing=false;
  const update=()=>{

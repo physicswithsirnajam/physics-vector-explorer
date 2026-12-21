@@ -244,3 +244,16 @@ page counts. A narrow Unit 6 precision pass leaves numeric states, guards,
 table values and curve points unchanged. No private presentation was added to
 the selected production source projection. Use the [consolidated human review
 pathway](PORTAL_V1_HUMAN_REVIEW_PATHWAY.md) for the next distinct gate.
+
+### Follow-on canonical integration (21 December)
+
+**37 of 112** are recorded technically ready in the draft. Resolve the
+seven earlier writer/acceptance phrasing differences using the
+[distinct exact receipts](UNIT4_UNIT5_V1_FOLLOWON_RECEIPTS.md). Units 4 and 5
+now share the same canonical signed-fixture compositor for 15 reviewed
+activities. Fourteen new width/activity replay cases validated the seven
+newest records in the assembled browser, with two representative actual
+Explore A4 specimens; the guard, shared chart, cross-cohort projector
+ownership and Unit 1 baseline were retained. The newer source remains out
+of protected production selection and has no qualified-teacher or hardware
+sign-off.

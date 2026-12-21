@@ -23,6 +23,7 @@ class ComposeTests(unittest.TestCase):
              "/numerical-laboratory/interface/index.html",
              "/numerical-laboratory/rotation-practice.js",
              "/numerical-laboratory/motion-formulas.js",
+             "/numerical-laboratory/motion-review.js",
              "/numerical-laboratory/interface/unit6-models.js",
              "/portal/unit-06-numerical-laboratory.html",
         })

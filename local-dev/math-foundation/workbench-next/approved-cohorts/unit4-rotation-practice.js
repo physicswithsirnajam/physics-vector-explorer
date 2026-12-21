@@ -169,6 +169,24 @@ const LabRotationPractice = (() => {
       return solve(p);
     }
     return Object.freeze({title, formula, calculate, setup, render(item,current,original,byId,views) {
+      if(item.id==='lab-phys11-u04-original-alt06'){
+        const p=current.inputs, max=item.inputs[0].max;
+        const f=x=>fmt(x)+' m/s';
+        const va=current.results[0][1],vb=current.results[1][1];
+        const cap=1.1*Math.max(p.r1,p.r2)*max;
+        for(const [id,s] of Object.entries({
+          givens:item.inputs.map(i=>i.label+' = '+p[i.id]+' '+i.unit).join(' · '),
+          substitution:current.substitution,intermediate:current.intermediate,
+          result:'Marker A ≈ '+f(va)+' · Marker B ≈ '+f(vb),
+          'plot-value':'Tangential speed (m/s)',legend:'Solid/circle: A · dashed/square: B. The curves coincide for equal radii.',
+          observation:current.observation
+        }))byId(id).textContent=s;
+        views.table('Quantity','Calculation',current.results.map(([k,n],i)=>[k,f(n),f(original.results[i][1])]),'Original');
+        views.plot([[[[0,0],[max,p.r1*max]],'current-line'],[[[0,0],[max,p.r2*max]],'reference-line']],
+          [[p.omega,vb,'reference-marker'],[p.omega,va,'nominal']],[0,max,cap],
+          'Angular speed (rad/s)','Tangential speed (m/s)','Both marks rotate at the same angular speed. The solid A and dashed B slopes are their selected radii, in metres. The markers indicate selected speeds.',112,tick);
+        return;
+      }
       const plotRow=({'lab-phys11-u04-original-alt18':1,'lab-phys11-u04-original-alt19':4,
         'lab-phys11-u04-original-alt20':2,'lab-phys11-u04-original-alt24':1})[item.id] ?? 0;
       const input=item.inputs[0], [name,value,unit]=current.results[plotRow];
@@ -190,7 +208,7 @@ const LabRotationPractice = (() => {
   const models=Object.freeze({
   "rotation-sector": worked("Turn an exhibit dial", "unit4Rotation1", p => {
     const a=p.deg*Math.PI/180;
-    return state(p, `θ = ${p.deg} × π ÷ 180`, 'Convert the angle by the exact degree-to-radian factor.', [['Angle',a,'rad']]);
+    return state(p, `|θ| = (${p.deg}°)(π rad/180°) ≈ ${fmt(a)} rad.`, p.deg===0?'No rotation: both angle magnitudes are zero.':'The degree unit cancels. The value is a magnitude; the stated turn direction is clockwise. Count the full turns before interpreting the final pointer orientation.', [['Angle',a,'rad']]);
   }),
   "rotation-arc": worked("Sweep of a lighthouse model", "unit4Rotation2", p => {
     if (Object.hasOwn(p,'length')) {
@@ -199,14 +217,14 @@ const LabRotationPractice = (() => {
       return state(p,`θ = ${p.length} ÷ ${p.r}`,'The arc and radius must use the same unit.',[['Arc length',p.length,'m'],['Angular sweep',theta,'rad']]);
     }
     const arc=p.r*p.theta;
-    return state(p,`s = ${p.r} × ${p.theta}; θ = ${fmt(arc)} ÷ ${p.r}`,
-      'Forward: multiply radius by angle in radians. Inverse: divide the resulting arc length by radius to recover the angle.',
+    return state(p,`s = (${p.r} m)(${p.theta} rad) ≈ ${fmt(arc)} m. Inverse check: (${fmt(arc)} m) / (${p.r} m) ≈ ${fmt(arc/p.r)} rad.`,
+      'Use the radius and the angle in radians. The radian represents a ratio of lengths, so the arc length keeps the metre unit. The curved arc is not the straight chord.',
       [['Arc length',arc,'m'],['Angle recovered from arc length',arc/p.r,'rad']]);
   }),
   "rotation-rim": worked("Speed at a pottery wheel rim", "unit4Rotation3", p => {
     const frequency=p.rpm/60, w=2*Math.PI*p.rpm/60;
-    return state(p,`f = ${p.rpm} ÷ 60; ω = 2π × ${fmt(frequency)}; v = ${p.r} × ${fmt(w)}`,
-      'Frequency is revolutions per second; angular speed is radians per second.',
+    return state(p,`f = (${p.rpm} rev/min) / (60 s/min) = ${fmt(frequency)} rev/s; ω = (2π rad/rev)(${fmt(frequency)} rev/s) ≈ ${fmt(w)} rad/s; v = (${p.r} m)(${fmt(w)} rad/s) ≈ ${fmt(p.r*w)} m/s.`,
+      'Frequency is revolutions per second (Hz); angular speed is radians per second. The tangential speed is the arc distance covered per second.',
       [['Angular speed',w,'rad/s'],['Tangential speed',p.r*w,'m/s'],['Frequency',frequency,'Hz']]);
   }),
   "rotation-wheel-counts": worked("Compare two revolution counters", "unit4WheelCounts", p => {
@@ -238,7 +256,9 @@ const LabRotationPractice = (() => {
         ['Stopping time in minutes',t/60,'min'], ...(Object.hasOwn(p,'r') ? [['Rolling distance without slip',p.r*angle,'m']] : [])]);
   }),
   "rotation-two-marks": worked("Two marks on a rotating disk", "unit4Rotation6", p => {
-    return state(p,`vA = ${p.r1} × ${p.omega}; vB = ${p.r2} × ${p.omega}`,'Both markers rotate through the same angle in a given time.',[['Marker A speed',p.r1*p.omega,'m/s'],['Marker B speed',p.r2*p.omega,'m/s']]);
+    const a=p.r1*p.omega,b=p.r2*p.omega;
+    const compare=p.omega===0?'At zero angular speed both are stationary.':p.r1===p.r2?'Equal radii give equal tangential speeds.':a>b?'Marker A is farther from the centre and faster.':'Marker B is farther from the centre and faster.';
+    return state(p,`v_A = (${p.r1} m)(${p.omega} rad/s) ≈ ${fmt(a)} m/s; v_B = (${p.r2} m)(${p.omega} rad/s) ≈ ${fmt(b)} m/s.`,'Both markers rotate through the same angle in a given time. '+compare,[['Marker A speed',a,'m/s'],['Marker B speed',b,'m/s']],compare);
   }),
   "rotation-tether": worked("Tension in a tabletop tether", "unit4Rotation7", p => {
     const a=p.speed**2/p.r;
