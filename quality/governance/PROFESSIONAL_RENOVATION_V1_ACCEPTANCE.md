@@ -207,3 +207,14 @@ collection recognizes solved, explained and transferred reasoning in the
 current tab alone. Wrong answers add no progress. Clear/reset, sign-out and
 browser lifecycle guards apply to all topics. No new collection, writes,
 grades or production mount.
+
+Two additional Unit 6 records, PR02 supplementary hydrostatic pressure and
+PR07 ideal tank outflow, now clear all six private technical gates. The total
+is **17/112**, including the five prior Unit 7 classic records now reconciled
+in the register as verified private-bundle-only. PR02 and PR07 are also
+private-overlay-only; their modified presentation assets are not shipped by
+this draft. The cohort retained all seven identities, verified 25 primary
+changed-state/validity cases and 11 linked methods, and corrected projector
+contrast and primary print structure. PR01/03/04/05/06 remain partial:
+linked worked explanation and variant A4/projector gates still need closure.
+No qualified-teacher or publication decision follows from the private count.

@@ -199,3 +199,17 @@ The next platform delivery priority is a comprehensive audit and private renovat
 Make independent visual review, educational usefulness, scientific visualization, responsive/projector and keyboard accessibility, and observed student journeys formal release evidence alongside academic, functional, rights and security gates. Recover the existing master strategy and classify what is already implemented, approved in principle, backlog, or newly proposed. Student engagement proposals do not authorize scoring, production student records, public leaderboards, certificate issuance or security-policy changes.
 
 [Audit findings and prioritized renovation roadmap](PORTAL_RENOVATION_ROADMAP.md), review-only. See [Unit 10 retrospective](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7880194749).
+
+### 21 December 2026 · Protected Run #14 and Renovation V1
+
+Run #14 remains the only production baseline for this milestone: 459 signed
+files, 112 Laboratory activities and 3,206 provisional MCQs. Renovation draft
+#589 extends the seven-destination navigation to three standalone Unit 2/3
+labs and corrects Unit 6 printed local review. Keep the scoped [V1 acceptance
+register](PORTAL_V1_ACTIVITY_REGISTER.csv), [renovation
+roadmap](PORTAL_RENOVATION_ROADMAP.md) and private evidence separate from
+production readiness. No data persistence, school scoring, signing or
+publication change. The one-resource formula-sheet access rehearsal is local;
+public/static exposure and hosted enforcement are separate open gates.
+Independent signing, recovery and owner authorization remain in force.
+Unit 11 is on hold.
