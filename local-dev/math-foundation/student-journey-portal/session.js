@@ -22,6 +22,12 @@
   return '<li class="v1-transfer-badge'+(earned?' is-earned':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+badgePaths[unit]+'"></path></svg><span><strong>'+exercise[unit].label+'</strong><small>'+(earned?'Transfer demonstrated':'Not yet demonstrated')+'</small></span></li>';
  }).join('');
 
+ const skillCounts=()=>[
+  ['Calculation','solve'],['Reasoning','explain'],['Application','transfer'],
+ ].map(([label,key])=>[label,Object.values(states).filter(s=>Boolean(s[key])).length]);
+ const skillMap=()=>skillCounts().map(([label,count])=>
+  '<li><span>'+label+'</span> <meter min="0" max="3" value="'+count+'" aria-label="'+label+'" aria-valuetext="'+count+' of three topics">'+count+' of 3</meter> <strong>'+count+'/3</strong></li>'
+ ).join('');
  const observation=(s,u)=>s.seen.has(2)&&s.seen.has(4)
   ? (exercise[u].observation||(u==='waves'?'At 2 and 4 Hz the wavelength was 6 and 3 m. ':'At 2 and 4 m/s the energy was 4 and 16 J. '))+(s.prediction==='right'?'The observations support your prediction.':'The observations do not support your prediction. Use them to revise the relationship.')
   : 'Compare settings 2 and 4 to see how the result changes.';
@@ -53,7 +59,11 @@
      const target=bestNext();
      if(target){selected=target;states[target].active=resumeStage(states[target]);$('#psn-session-unit').value=target;render();}
      // Preserve actual workspace routing; focus after its hash handler shows the panel.
-     setTimeout(()=>{if(mounted)$('#psn-session-title')?.focus();},0);
+     setTimeout(()=>{
+      if(!mounted)return;
+      if(!target){const shelf=$('.v1-badge-shelf:not(.v1-skill-map)');shelf.open=true;shelf.querySelector('summary').focus();}
+      else $('#psn-session-title')?.focus();
+     },0);
     });
     outlet.append(section);
    }
@@ -89,6 +99,7 @@
   panel('form',4,'v1-transfer')+'<h4 tabindex="-1">5 · Apply</h4>'+field('v1-transfer-value',q.transfer)+'<fieldset><legend>Which physical condition justifies your calculation?</legend><label class="option"><input type="radio" name="v1-condition" value="right"> '+q.condition+'</label><label class="option"><input type="radio" name="v1-condition" value="wrong"> '+q.wrongCondition+'</label></fieldset>'+hint(q.newWrong)+'<button>Check the new case</button></form>'+
   '<p id="v1-feedback" class="status-line v1-step-feedback" role="status" aria-live="polite"></p><p class="actions v1-step-actions"><button type="button" class="secondary" id="v1-back">Previous step</button><button type="button" id="v1-next">Next step</button></p>'+
   '<div class="card psn-session-recognition"><h4>Recognition</h4><p id="v1-badge">'+(s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.')+'</p><label class="option"><input id="v1-celebrate-opt" type="checkbox" '+(s.celebrate?'checked':'')+'> Show an optional milestone highlight</label><p class="milestone" id="v1-celebration" hidden>New case completed. Take a moment to notice what you understood.</p><button class="secondary" type="button" id="v1-note" '+(s.transfer?'':'disabled')+'>Show my session completion note</button></div>'+
+  '<details class="v1-badge-shelf v1-skill-map"><summary>Skills demonstrated this session</summary><p>Each topic contributes once to each skill. No grades, time or clicks count.</p><ul id="v1-skill-map">'+skillMap()+'</ul></details>'+
   '<details class="v1-badge-shelf"><summary>Session badge collection</summary><p>Earn one per challenge by calculating, explaining and applying the method to a new case. These badges clear when you leave.</p><ul id="v1-badge-collection">'+badgeList()+'</ul></details>'+
   '<p class="actions">'+'<a href="'+q.simulation+'">'+q.simulationLabel+'</a> · <a href="#learning-hub">Browse revision topics</a><button type="button" id="psn-session-reset" class="secondary">Clear session challenges</button>'+'</p></section>'};
  }
@@ -132,6 +143,7 @@
   const refresh=()=>{
    $('#v1-check-count').textContent=completed(s)+' of 3';
    $('#v1-badge-collection').innerHTML=badgeList();
+   $('#v1-skill-map').innerHTML=skillMap();
    $('#psn-session-progress').value=completed(s);
    $('.psn-session-recognition').classList.toggle('psn-session-earned',s.transfer===true);$('#v1-step-status').innerHTML=renderSteps(s);
    const evidence=Object.values(progress(unit).milestones);

@@ -37,3 +37,10 @@ Artificial Gravity, and Unit 5 Work/Energy. V140 now exercises 18 additional
 width/route combinations (320, 390 and 1280 px), current context and return,
 keyboard focus release, and a live numeric update after closing the menu.
 No scope change for public entry, course visibility or learner authorization.
+
+Five existing Unit 3–5 study guides now use the same compact menu as their
+paired simulations. Real V140 Chromium journeys at 320/390/1280 px verify
+the correct unit, current route, keyboard exit/focus, a real simulation
+destination and the existing return link to the unit desk. That is 15 new
+route/width pairs, not new resources or access authority. The shared
+sign-in-only portal entry and enrolled workspace are unchanged.

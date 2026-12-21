@@ -562,6 +562,8 @@ const LabUnit6Methods = (() => {
   const out = (equation,steps,results,graph,interpretation) => ({equation,steps,results,graph:{...graph,interpretation}});
   // Numerical display only: the accepted solvers and graph domains remain unchanged.
   const p = (x,unit) => '('+v(x,unit)+')';
+  // Keep extra digits only in the cancellation operands; no solver rounding changes.
+  const pressureOperand = x => String(Number(x.toPrecision(12)));
   const gravity = p(g,'m/s²');
   const litres = ' × (0.001 m³/L)';
   const millimetres = ' × (0.001 m/mm)';
@@ -751,8 +753,8 @@ const LabUnit6Methods = (() => {
       const from=rho*.45,to=Math.min(2500,Math.max(rho*1.6,rho+1));
       return out('ρ = (p_A,abs − p_B,abs) / [(v_B² − v_A²)/2 + g(z_B − z_A)]',
         [
-        'Apply each absolute reference separately: p_A,abs = '+p(x.pa,'kPa')+' + '+p(x.refA,'kPa')+' = '+v(A,'kPa absolute')+'; p_B,abs = '+p(x.pb,'kPa')+' + '+p(x.refB,'kPa')+' = '+v(B,'kPa absolute')+'.',
-        'Form A minus B before converting: Δp = ['+p(A,'kPa')+' − '+p(B,'kPa')+']'+kpaToPa+' ≈ '+v(d,'Pa')+'.',
+        'Apply each absolute reference separately: p_A,abs = ('+pressureOperand(x.pa)+' + '+pressureOperand(x.refA)+') kPa ≈ '+pressureOperand(A)+' kPa absolute; p_B,abs = ('+pressureOperand(x.pb)+' + '+pressureOperand(x.refB)+') kPa ≈ '+pressureOperand(B)+' kPa absolute.',
+        'Subtract before rounding: Δp = [('+pressureOperand(A)+' kPa) − ('+pressureOperand(B)+' kPa)]'+kpaToPa+' ≈ '+v(d,'Pa')+'. The result table rounds the individual pressures for display.',
         'Form the signed speed-and-height term: S = ['+p(x.vb,'m/s')+'² − '+p(x.va,'m/s')+'²]/2 + '+gravity+p(x.rise,'m')+' ≈ '+v(S,'m²/s²')+'.',
         'Infer ρ = '+p(d,'Pa')+'/'+p(S,'m²/s²')+' ≈ '+v(rho,'kg/m³')+'. Do not erase inconsistent signs by taking absolute values. Near-zero terms are held out by the teaching-model guards.'
       ],
@@ -857,7 +859,7 @@ function Unit6AppendMethodLinks(node,item){
       invalid('This method did not return a complete set of results.');
     return data;
   }
-  function graphPanel(graph, id) {
+  function graphPanel(graph, id, key) {
     const plot = [...graph.points, graph.marker];
     function bounds(values) {
       let min = Math.min(...values), max = Math.max(...values);
@@ -887,8 +889,9 @@ function Unit6AppendMethodLinks(node,item){
     else art.append(svgEl('circle',{cx:x(graph.points[0][0]),cy:y(graph.points[0][1]),r:3,fill:'#155e75'}));
     art.append(svgEl('circle', {cx:x(graph.marker[0]),cy:y(graph.marker[1]),r:5,fill:'#fff',stroke:'#8a4e13','stroke-width':2.5}));
     const tick = (a,b,text,anchor) => svgEl('text',{x:a,y:b,'text-anchor':anchor,fill:'#132b45','font-size':11},text);
+    const lowTick=key==='equal-pressure-head' && ymin>0 && ymin<=2e-7 ? '≈ 0' : number(ymin);
     art.append(tick(left,174,number(xmin),'start'),tick(right,174,number(xmax),'end'),
-      tick(left-5,top+5,number(ymax),'end'),tick(left-5,bottom,number(ymin),'end'));
+      tick(left-5,top+5,number(ymax),'end'),tick(left-5,bottom,lowTick,'end'));
     const caption = el('figcaption','Horizontal axis: '+graph.xLabel+' · Vertical axis: '+graph.yLabel);
     const table = el('table');
     const title = el('caption','Calculated graph values');
@@ -944,7 +947,7 @@ function Unit6AppendMethodLinks(node,item){
     const schematic=setup(key);
     if(schematic)section.append(el('h3','Model setup'),schematic);
     section.append(el('h3','Equation'),el('p',answer.equation),el('h3','Calculation steps'),steps,
-      el('h3','Results'),results,el('h3','Graph'),graphPanel(answer.graph,id));
+      el('h3','Results'),results,el('h3','Graph'),graphPanel(answer.graph,id,key));
     return section;
   }
   function start() {

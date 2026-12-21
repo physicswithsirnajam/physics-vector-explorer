@@ -1,0 +1,77 @@
+/* Private Unit 5 projector layout: same controls, physical visuals and numerical output. */
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .frame { width:min(1420px, calc(100% - 2rem)); }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .shell { padding-block:.4rem 2rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .activity-head { margin-block:0 .4rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .activity-head h2 { font-size:clamp(1.45rem,2.35vw,2rem); margin-block:.15rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .source { font-size:.76rem; margin-block:.2rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .mode-bar { margin:0; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .basis { margin-block:.25rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace { grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) minmax(0,1.15fr); column-gap:.55rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace .setup { grid-area:1 / 1; display:block; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace .calculation { grid-area:1 / 2; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace .comparison { grid-area:1 / 3; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace .question { grid-area:2 / 1 / 3 / 4; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace .reasoning { grid-area:3 / 1 / 4 / 4; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace :is(.box,.plot) { padding:.55rem .65rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace :is(p,.steps dd) { font-size:.88rem; line-height:1.3; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace #result { font-size:1.03rem; line-height:1.3; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace #physical-setup { max-height:174px!important; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .workspace #graph { max-height:205px; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) #inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.24rem .55rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .input-row { display:grid; grid-template-columns:minmax(0,1fr) auto; margin-block:.2rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .input-row label { grid-column:1 / -1; font-size:.78rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .input-row input[type="number"] { width:100%;min-width:0; grid-column:1 / -1; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .input-row input[type="range"] { width:100%;min-width:0; grid-column:1 / -1; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .steps { display:flex; flex-direction:column; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .steps .answer { order:-1; margin-top:0; }
+}
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison #physical-setup { max-height:132px!important; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison #graph { max-height:162px; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison .diagram { margin-block:0 .35rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison #diagram-caption {
+   position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .steps > div { padding-block:.29rem; }
+}
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison #physical-setup text { fill:#132b45; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison .section-head { row-gap:.22rem; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison .section-head > * {
+   min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+ }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .comparison #plot-value { font-size:.87rem; }
+}
+@media print{
+ .psn-a4.shared .workspace:has(.psn-unit5-print-board){display:block}
+ .psn-a4.shared .workspace:has(.psn-unit5-print-board)>.question,
+ .psn-a4.shared .workspace:has(.psn-unit5-print-board)>.calculation{margin-bottom:3mm;break-inside:auto}
+ .psn-a4.shared .psn-unit5-print-board {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2mm;
+  break-before:page;align-items:start
+ }
+ .psn-a4.shared .psn-unit5-print-continuation {
+  grid-area:1/1/2/3;display:flex;gap:2.5mm;align-items:center;
+  border-bottom:1pt solid #ad740f;padding-bottom:1mm;font-size:9pt;break-after:avoid
+ }
+ .psn-a4.shared .psn-unit5-print-continuation img {width:8.5mm;height:8.5mm;object-fit:contain}
+ .psn-a4.shared .workspace:has(#diagram) .psn-unit5-print-board .setup {grid-area:2/1/3/2}
+ .psn-a4.shared .workspace:has(#diagram) .psn-unit5-print-board .comparison {grid-area:2/2/3/3}
+ .psn-a4.shared .workspace:has(#diagram) .psn-unit5-print-board .reasoning {grid-area:3/1/4/3}
+ .psn-a4.shared .psn-unit5-print-board #physical-setup {max-height:42mm!important}
+ .psn-a4.shared .psn-unit5-print-board .comparison #graph {max-height:42mm}
+}
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) #graph rect.reference {
+   fill:#fff4cf;stroke:#6d4001;stroke-width:2px;vector-effect:non-scaling-stroke;
+ }
+}
+@media screen and (min-width:960px) and (min-height:680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup:is([data-setup-model="work-coast"],[data-setup-model="work-sled"],[data-setup-model="work-incline"],[data-setup-model="work-descent"])) .steps > div:has(#symbol) { order:-2; }
+}
+@media screen and (min-width:960px) and (min-height:680px) {
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup[data-setup-model="work-coast"]) .calculation { display:flex; flex-direction:column; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup[data-setup-model="work-coast"]) .calculation > .section-head { order:-2; }
+ :root[data-psn-private-enrolled-grade="11"] .presentation:has(#physical-setup[data-setup-model="work-coast"]) .calculation > .steps { order:-1; }
+}

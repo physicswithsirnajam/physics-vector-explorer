@@ -264,6 +264,40 @@ async function main(){
     await lab.close();
     results.push({width,scenario:route,activeUnit:unit,interactionAndReturn:true});
    }
+   for(const [route,unit,labRoute] of [
+     ['unit-03-collision-study.html',3,'unit-03-collision-lab.html'],
+     ['unit-03-study-guide.html',3,'unit-03-motion-lab.html'],
+     ['unit-04-rotation-study.html',4,'unit-04-rotation-lab.html'],
+     ['unit-04-centripetal-study.html',4,'unit-04-centripetal-lab.html'],
+     ['unit-05-work-study.html',5,'unit-05-work-energy-lab.html'],
+   ]){
+    const study=await browser.newPage({viewport:{width,height:840}});
+    await study.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    assert.equal((await study.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'})).status(),200);
+    await openMenu(study);
+    const drawer=study.locator('#psn-resource-drawer');
+    assert.equal(await drawer.getByRole('navigation',{name:'Primary learning destinations'}).getByRole('link').count(),7);
+    assert.equal(await drawer.locator('.psn-drawer-unit[open]').count(),1);
+    const active=await assertStages(study,unit);
+    assert.equal(await active.getAttribute('open'),'');
+    const current=active.locator('a[aria-current="page"]');
+    assert.equal(await current.count(),1);
+    assert.equal(await current.getAttribute('href'),base+'portal/'+route);
+    await assertNoDrawerOverflow(study,width);
+    await closeMenu(study);
+    const lab=study.locator('main a[href="./'+labRoute+'"], header:not(#psn-global-nav) a[href="./'+labRoute+'"]').first();
+    assert.ok(await lab.isVisible(),'Student-facing simulation link is present and visible');
+    await lab.click();
+    assert.equal(new URL(study.url()).pathname,'/portal/'+labRoute);
+    await study.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'});
+    const back=study.locator('header:not(#psn-global-nav) a[href="./unit-0'+unit+'.html"], main a[href="./unit-0'+unit+'.html"]').first();
+    assert.ok(await back.isVisible(),'Student-facing return link is present and visible');
+    await back.click();
+    assert.equal(new URL(study.url()).pathname,'/portal/unit-0'+unit+'.html');
+    await study.close();
+    results.push({width,scenario:route,activeUnit:unit,simulationAndReturn:true});
+   }
+
 
   }
   const builder=await browser.newPage({viewport:{width:390,height:840}});
@@ -280,7 +314,7 @@ async function main(){
   if(browser)await browser.close();
   await new Promise(ok=>server.close(ok));
  }
- assert.equal(results.length,37);
+ assert.equal(results.length,52);
  assert.equal(screenshots.length,3);
  const after=Object.fromEntries(protectedPaths.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]));
  assert.deepEqual(after,before,'Read-only browser navigation QA mutated protected sources');
@@ -290,6 +324,6 @@ async function main(){
   screenshots,liveTeacherAuthTested:false,officialVideosPublished:false,
   grade11Unit6FormalExamReleased:false,originalPublicMCQsUnchanged:true
  },null,2)+'\n');
- console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, nine standalone Lab journeys, 1280/390/320px and 3 screenshots.');
+ console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, nine standalone Lab and five linked study journeys, 1280/390/320px and 3 screenshots.');
 }
 main().catch(err=>{console.error('V140 FAILED:',err.stack||err);process.exitCode=1;try{server.close()}catch{}});

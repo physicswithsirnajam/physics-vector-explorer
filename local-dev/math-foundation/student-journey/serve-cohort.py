@@ -184,7 +184,7 @@ def mount_unit6_linked_worksheets(exact):
         raise ValueError('Unit 6 worksheet runtime differs from the signed predecessor.')
     folder=HERE.parent/'workbench-next/unit6-linked-methods'
     runtime=(folder/'unit6-models.variants.js').read_bytes()
-    if sha256(runtime).hexdigest()!='6aba0141f6e8d5e4377ae72ba7f4db98b4e067fc562aaff4ce5e3189bd4fbfc5':
+    if sha256(runtime).hexdigest()!='c8df4298639b09fb59badf9396460b56fd21c737e9ad3706db498589546fe3c6':
         raise ValueError('Unit 6 candidate worksheet runtime was not reviewed.')
     include='/private-review/unit6-linked-methods/'
     reviewed_assets={
@@ -203,17 +203,60 @@ def mount_unit6_linked_worksheets(exact):
     exact[model]=runtime
     exact.update(assets)
 
+def mount_unit45_worksheets(exact):
+    """One composed private canonical workbench for the reviewed Unit 4–5 cohorts."""
+    interface='/numerical-laboratory/interface/index.html'
+    predecessors={
+        interface:'e984d6ca90fbe61d4fded9998c94c21a88c673ef1fb82f440f2a5fd8b4dae136',
+        '/numerical-laboratory/interface/approved-activities.js':'66c81d111e9bb8041c268d555e4f7445f0e381a25104b27a6607ad01af4cffc1',
+        '/numerical-laboratory/rotation-practice.js':'d6ebfe92d2a4033a5f263506262aacc840e5afe45a47ef68b2ea0336d4edaaf8',
+        '/numerical-laboratory/motion-formulas.js':'1f6379d416a4f8a100b0ed8cd69d77330f5824624088d3a71893df74f1998733',
+    }
+    if any(sha256(exact[route]).hexdigest()!=pin for route,pin in predecessors.items()):
+        raise ValueError('Unit 4–5 composition requires the signed, unchanged predecessor.')
+    folder=HERE.parent/'workbench-next/approved-cohorts'
+    selection={
+        '/numerical-laboratory/rotation-practice.js':('unit4-rotation-practice.js','eae763993eb1ff3d31d901e70ebbae2baddf65ec1cb395122d6ff7a6b3563253'),
+        '/numerical-laboratory/motion-formulas.js':('unit5-motion-formulas.js','99a30338a7957f196bd05a4351637ad0d3f8a6834b028e2e87ac2b845ca35afe'),
+    }
+    layout={
+        'unit4-layout.css':'00dc8358d5327eeb05695c57fe4403db502c0d40324fff2cf1adb3f709a78411',
+        'unit4-layout.js':'dbb00f67a160179703e8ca57deb98e570dff4f8daa1cf492550d7d4fed9a31f0',
+        'unit5-layout.css':'d2200b714a1228aa3d5b311466b47dedff806c491de9be369d0acf319c9ab404',
+        'unit5-layout.js':'0c3b89e8f3aac87b01e0c134e3e3d902dc5cd27d7803d1486fbdd43567b477b7',
+    }
+    stamp='/private-review/approved-cohorts/'
+    if any(stamp+name in exact for name in layout):
+        raise ValueError('Private worksheet asset collision.')
+    selection.update({stamp+name:(name,pin) for name,pin in layout.items()})
+    payloads={route:(folder/name).read_bytes() for route,(name,_) in selection.items()}
+    if any(sha256(payloads[route]).hexdigest()!=pin for route,(_,pin) in selection.items()):
+        raise ValueError('Unit 4–5 worksheet overlay differs from reviewed bytes.')
+    page=exact[interface]
+    marker=b'<html lang="en">'
+    if page.count(marker)!=1 or page.count(b'</head>')!=1:
+        raise ValueError('Unexpected canonical workbench document.')
+    tags=[b'<link rel="stylesheet" href="/_psn-v1-a4.css">',b'<script src="/_psn-v1-a4.js" defer></script>']
+    for name in layout:
+        route=stamp+name
+        tags.append((f'<link rel="stylesheet" href="{route}">' if name.endswith('.css')
+                     else f'<script src="{route}" defer></script>').encode())
+    payloads[interface]=page.replace(marker,b'<html lang="en" data-psn-private-enrolled-grade="11">',1).replace(b'</head>',b''.join(tags)+b'</head>',1)
+    exact.update(payloads)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
     p.add_argument('--unit6-linked-worksheets',action='store_true')
+    p.add_argument('--units45-worksheets',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review: mount_later_review(exact,a.mounted_review)
     if a.unit6_linked_worksheets: mount_unit6_linked_worksheets(exact)
+    if a.units45_worksheets: mount_unit45_worksheets(exact)
     u6=HERE.parent/'workbench-next/unit6-pr03'
     worksheet=HERE.parent/'workbench-next/a4-print'
     u7=HERE.parent/'workbench-next/unit7-native-layout'
@@ -274,7 +317,7 @@ def main():
                     # Public Run14 exercise, mounted as presentation-only inside a local synthetic reviewer.
                     data=data.replace(b'</head>',b'<link rel="stylesheet" href="/_psn-v1-unit6.css"><script src="/_psn-v1-unit6.js" defer></script></head>',1)
                 if data is not None and a.mounted_review:
-                    if target=='/numerical-laboratory/interface/':
+                    if target=='/numerical-laboratory/interface/' and not a.units45_worksheets:
                         data=data.replace(b'</head>',worksheet_tags+b'</head>',1)
                     elif target in u7_native:
                         data=data.replace(b'</head>',b'<link rel="stylesheet" href="/_psn-v1-unit7-native.css"><script src="/_psn-v1-unit7-native.js" defer></script></head>',1)

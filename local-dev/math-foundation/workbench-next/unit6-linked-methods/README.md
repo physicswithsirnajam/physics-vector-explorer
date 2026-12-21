@@ -21,3 +21,12 @@ reviewed presentation asset hashes. Without the flag the old sheet is left
 unchanged. Use Playwright + existing Chromium and Poppler for the existing
 local evidence runner. A new signed release would need a separate explicit
 selection and protected production integration.
+
+The precision follow-up preserves every numeric result, validity decision,
+table and curve point. Display more operand digits before subtracting the two
+absolute pressures in the inverse-density worked solution; mark the equal-head
+axis floor as approximately zero only in that graph's near-zero case. Keep
+the underlying values unchanged. Reproduction first builds the previously
+reviewed renderer, then applies `build_precision.py` to the exact `6aba…`
+renderer. The newer pin is checked by the preview composer; no other models,
+print styles or protections are changed.

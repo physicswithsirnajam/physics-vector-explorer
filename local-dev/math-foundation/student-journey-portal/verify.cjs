@@ -157,13 +157,17 @@ const stub=(name,mode)=>{
    await click(mount.getByRole('button',{name:'Check the new case'}));
    assert.match(await mount.locator('#v1-check-count').innerText(),/^3 of 3/);
    assert.match(await mount.locator('#psn-session-revision').innerText(),/fixed area/);
-   const shelf=mount.locator('.v1-badge-shelf summary');
+   await click(mount.getByText('Skills demonstrated this session',{exact:true}));
+   assert.deepEqual(await mount.locator('#v1-skill-map meter').evaluateAll(e=>e.map(x=>[x.getAttribute('aria-label'),x.value])),
+    [['Calculation',3],['Reasoning',3],['Application',3]]);
+   await click(mount.getByText('Skills demonstrated this session',{exact:true}));
+   const shelf=mount.locator('.v1-badge-shelf:not(.v1-skill-map) summary');
    await click(shelf);
    assert.deepEqual(await mount.locator('.v1-transfer-badge.is-earned small').allTextContents(),
     Array(3).fill('Transfer demonstrated'));
    assert.equal(await mount.locator('.v1-transfer-badge svg[aria-hidden=true]').count(),3);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await mount.locator('.v1-badge-shelf').scrollIntoViewIfNeeded();
+   await mount.locator('.v1-badge-shelf:not(.v1-skill-map)').scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,`journey-session-badges-${width}.png`)});
 
    await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});
@@ -176,6 +180,7 @@ const stub=(name,mode)=>{
     await picker.press(key);
     assert.match(await mount.locator('#v1-step-status').textContent(),/Predict: not yet/);
     assert.equal(await mount.locator('.v1-transfer-badge.is-earned').count(),0);
+    assert.deepEqual(await mount.locator('#v1-skill-map meter').evaluateAll(e=>e.map(x=>x.value)),[0,0,0]);
    }
    assert.deepEqual(await storage(),before);
    await page.locator('#signout').click();await page.locator('#login-form').waitFor({state:'visible'});

@@ -230,3 +230,17 @@ The actual canonical linked worksheet route is composed by the existing
 loopback preview server; neither production access nor release authorization
 has changed. Teacher, physical, rights and hosted/provider gates remain
 distinct. See the per-record register and consolidated human review queue.
+
+### 21 December reconciliation and combined integration
+
+The 112-row draft register now records **30 private technical-ready activities**.
+The eight Unit 4–5 rows previously recorded only in the private package were
+integrated into one actual canonical loopback workbench and reviewed with the
+exact signed predecessor. Unit 5 ALT07–10 are backed by the distinct
+independent receipt, not just initial specialist implementation results.
+Combined browser replay covers same-document cohort switching, node ownership,
+keyboard exit, the unaffected Unit 1 benchmark and preserved intentional A4
+page counts. A narrow Unit 6 precision pass leaves numeric states, guards,
+table values and curve points unchanged. No private presentation was added to
+the selected production source projection. Use the [consolidated human review
+pathway](PORTAL_V1_HUMAN_REVIEW_PATHWAY.md) for the next distinct gate.

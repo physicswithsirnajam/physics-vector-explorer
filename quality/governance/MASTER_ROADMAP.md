@@ -221,3 +221,13 @@ or publication remains unauthorized. The private local Unit 6 worksheets run
 through the existing preview server on the canonical route; they do not
 replace Run #14. The prior exact draft b36436fac5293 had all 137 hosted workflow
 records verified (135 successful, two expected scope skips).
+
+The exact preceding renovation draft fb59d3aaa758 had 147 successful
+and two expected scope skips across 149 hosted workflow records, including
+V121, V337 and V140. The next integrated private candidate reconciles the
+Unit 4–5 evidence and runs their eight overlays through the canonical
+workbench. The [112-row technical register](PORTAL_V1_ACTIVITY_REGISTER.csv)
+and [human review pathway](PORTAL_V1_HUMAN_REVIEW_PATHWAY.md) separate
+modernization from syllabus-wide curriculum and examination development.
+Existing approved provider requirements, direct-public exposure, rollback and
+protected signing/recovery remain separate.
