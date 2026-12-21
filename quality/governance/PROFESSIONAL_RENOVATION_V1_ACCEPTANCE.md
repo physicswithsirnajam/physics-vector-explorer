@@ -346,3 +346,11 @@ See the [101-activity receipt](V1_101_ACTIVITY_INTEGRATION_RECEIPT.md).
 This technical integration does not change qualified-teacher, physical,
 rights, hosted or release gates. Four Unit 1 estimates and seven Unit 4
 activities remain outside the accepted count.
+
+### Consolidated 112-activity private readiness
+
+Use the [acceptance and release-prerequisite matrix](V1_112_PRIVATE_ACCEPTANCE.md)
+and exact 112-row activity register. All retained activities now have private
+technical readiness; this does not authorize teacher acceptance, rights,
+production entitlement migration or a protected release. No academic
+syllabus-wide completion claim follows from Laboratory technical completion.

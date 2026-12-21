@@ -1241,17 +1241,41 @@
       "privateV1Checkpoint": {
         "date": "2026-12-21",
         "priorVerifiedDraft": "fb59d3aaa758ac743b9d7181cf8947b7160486ab",
-        "priorHostedInventory": {"total": 149, "successful": 147, "expectedScopeSkips": 2, "failed": 0},
+        "priorHostedInventory": {
+          "total": 149,
+          "successful": 147,
+          "expectedScopeSkips": 2,
+          "failed": 0
+        },
         "lastReviewedDraft": "536186bb4b8915fc47fd71045ec2ab4002065c24",
-        "lastHostedInventory": {"total": 150, "successful": 148, "expectedScopeSkips": 2, "failed": 0},
-        "intermediateFailureTriage": {"head": "36c359765686fac99b142ba283b097a7cd541929", "total": 150, "successful": 144, "expectedScopeSkips": 2, "failed": 4, "pending": 0, "receipt": "quality/governance/V1_UNIT2_VOLTAGE_AND_HOSTED_QC.md"},
+        "lastHostedInventory": {
+          "total": 150,
+          "successful": 148,
+          "expectedScopeSkips": 2,
+          "failed": 0
+        },
+        "intermediateFailureTriage": {
+          "head": "36c359765686fac99b142ba283b097a7cd541929",
+          "total": 150,
+          "successful": 144,
+          "expectedScopeSkips": 2,
+          "failed": 4,
+          "pending": 0,
+          "receipt": "quality/governance/V1_UNIT2_VOLTAGE_AND_HOSTED_QC.md"
+        },
         "currentReviewRegister": "quality/governance/PORTAL_V1_ACTIVITY_REGISTER.csv",
         "programmeProgress": "quality/governance/V1_PROGRAMME_PROGRESS.json",
         "privateTechnicalReady": 101,
         "canonicalPrivateIntegratedTechnicalReady": 101,
         "draftCandidateOnlyTechnicalReady": 0,
         "lastTerminalRenovationDraft": "c0bbc748bce6d47091320e4cb2090f4fd7677840",
-        "lastTerminalRenovationInventory": {"total": 154, "successful": 152, "expectedScopeSkips": 2, "failed": 0, "pending": 0},
+        "lastTerminalRenovationInventory": {
+          "total": 154,
+          "successful": 152,
+          "expectedScopeSkips": 2,
+          "failed": 0,
+          "pending": 0
+        },
         "openActivities": 11,
         "unit6PrimaryReady": 7,
         "unit6LinkedMethodsReviewed": 11,
@@ -3173,5 +3197,17 @@
     "preserveStandingReleaseSafeguards": true,
     "phaseOrderUnchanged": true,
     "legacyFieldSemantics": "targetOriginalPerSubstantiveTopic=80 is the indicative default. targetOriginal is a planning count of actual independent originals. qualifiedCreditCount is a legacy assessment-demand metric, not unique concepts or a completion threshold. For revised targets remainingAfterVerifiedCredit is null (not applicable); use revisedTarget.remainingOriginalPlanningGap and evidence instead. Historical benchmark-credit gaps remain in immutable QC records."
+  },
+  "privateV1AndPhaseAReviewCheckpoint": {
+    "scope": "Private distinct technical and academic candidate review; no release or reclassification.",
+    "labTechnicalReady": 112,
+    "labRetained": 112,
+    "phaseAActiveUnit": 7,
+    "heldDiagnosticsScienceReviewed": 6,
+    "heldProposedOptionRepairsScienceReviewed": 3,
+    "runtimeQuestionDelta": 0,
+    "novelDemandCreditDelta": 0,
+    "draftPR": 589,
+    "rightsAndQualifiedTeacherReviewSeparate": true
   }
 }

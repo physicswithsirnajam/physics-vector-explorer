@@ -73,3 +73,10 @@ with a session badge collection. Native workspace activation remains a
 separate integration and approval decision. Keep remaining Lab technical
 reviews, qualified-teacher review, rights, hosted access and protected release
 as different gates. No change to the live Run #14 baseline or Unit 11 hold.
+
+### Consolidated V1 private acceptance
+
+The [112-activity private candidate](V1_112_PRIVATE_ACCEPTANCE.md) closes the
+AI technical cohort, not the protected release. Finish the consolidated
+teacher/physical review, exact draft verification, and separately authorized
+hosted access migration before proposing any rollout.

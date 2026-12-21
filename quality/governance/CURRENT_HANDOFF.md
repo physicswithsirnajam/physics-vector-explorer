@@ -1,5 +1,14 @@
 # Current project state and handoff
 
+## Latest private review · 21 December 2026
+
+[Draft #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589)
+now tracks the [112-activity private technical milestone](V1_112_PRIVATE_ACCEPTANCE.md).
+Live protected Run #14 is not changed. Continue exact draft verification,
+consolidated human review and the separately controlled entitlement work.
+Academic Phase A stays open; Unit 7 held review and unchanged live counts
+are recorded separately. Unit 11 Laboratory stays on hold.
+
 ## Current gate · 20 December 2026
 
 Keep [protected Run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709) unchanged: 459 signed public files, 112 retained activities and 3,206 provisional MCQs. Sign-in-first and enrolled-grade discovery remain mandatory; old static URLs are transitional, not authenticated. [Draft PR #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) is the private V1 modernization review. Use the V1 acceptance checklist and exact activity register. The local Firebase emulator remains the authorized development environment. Hosted enforcement and production migration require separate future approval. All 112 activity IDs now have targeted V1 evidence across 27 private changes, two late native replays and 83 retained shared-shell benchmarks. Full academic, visual, interaction, accessibility and protected release acceptance remain open.

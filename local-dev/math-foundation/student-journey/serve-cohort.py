@@ -795,6 +795,61 @@ def mount_unit4_radial(exact):
     exact[route]=revised
 
 
+def mount_unit4_dynamics(exact):
+    """Compose the independently reviewed dynamics views; do not alter the solver."""
+    from runpy import run_path
+    folder=HERE.parent/'workbench-next/unit4-dynamics'
+    runtime='/numerical-laboratory/rotation-practice.js'
+    before=exact[runtime]
+    anchor=b"      if(item.id==='lab-phys11-u04-original-alt06'){"
+    fragment=(folder/'enhancement.js').read_bytes()
+    setup=folder/'adapt.py'
+    if (sha256(before).hexdigest()!='9581afe5fad1f794e2153c68476b8b4fb2b11118a3a3c1c892c3b7ca28e446f5'
+            or sha256(fragment).hexdigest()!='572196dd4f60c3957e49ce67d3f62a4190accef61ed03252fa014ff76a1d8a0e'
+            or sha256(setup.read_bytes()).hexdigest()!='9ef0f153fd2634db32a194c43c49c1b530929dc719eeafb36d796881ded29d8e'
+            or before.count(anchor)!=1):
+        raise ValueError('Unexpected Unit 4 dynamics predecessor or presentation.')
+    reviewed=run_path(str(setup))['adapt'](before.replace(anchor,fragment+anchor,1))
+    if sha256(reviewed).hexdigest()!='37eb5a4c5049db59fcf2ae78291f868371b07913653bba25f81df595273c7a9a':
+        raise ValueError('Unit 4 dynamics differs from reviewed composition.')
+    layout='/private-review/approved-cohorts/unit4-layout.js'
+    needle=b"'11','17',"
+    if exact[layout].count(needle)!=1:raise ValueError('Unexpected Unit 4 dynamics layout ownership.')
+    exact[layout]=exact[layout].replace(needle,b"'11','17','12','13','14','16','23',",1)
+    exact['/private-review/approved-cohorts/unit4-layout.css']+=(folder/'layout-add.css').read_bytes()
+    exact[runtime]=reviewed
+
+
+def mount_unit4_assembly(exact):
+    """Extend presentation only; preserve the same catalogue and assembly solver."""
+    folder=HERE.parent/'workbench-next/unit4-assembly'
+    pinned={'setup.js': 'a7fd9bea5d5abba8ab5799023a6f94b57225c374a05aabe7f1455b878d55c08d', 'render.js': '4e927acffbc674438ea6b58d9d4fe231cea16682b5cd1386111b38b3abc6ef9b', 'formula.js': '642489737ecf542b6c1de04198054fc3847a79332f2108b3f65f48847e266569', 'layout.css': 'e7baea6ffb9830ca7cb3e82326f89df32775c8af4d3bf81f687f0b6193f11ed6'}
+    if any(sha256((folder/name).read_bytes()).hexdigest()!=digest for name,digest in pinned.items()):
+        raise ValueError('Unit 4 assembly assets differ from independent review.')
+    routes={
+        'setup.js':('/numerical-laboratory/rotation-practice.js',b"    switch(item.model){"),
+        'render.js':('/numerical-laboratory/rotation-practice.js',b"      if(item.id==='lab-phys11-u04-original-alt06'){"),
+    }
+    for file,(route,anchor) in routes.items():
+        if exact[route].count(anchor)!=1:
+            raise ValueError('Unexpected Unit 4 assembly presentation anchor')
+        exact[route]=exact[route].replace(anchor,(folder/file).read_bytes()+anchor,1)
+    if sha256(exact['/numerical-laboratory/rotation-practice.js']).hexdigest()!='94a8feb0f436b5d3e1aaa7cdab9fb480f6e12f1b4143cb213c029cb6ab659c39':
+        raise ValueError('Unit 4 final composition differs from independent review.')
+    formula='/numerical-laboratory/rotation-formulas.js'
+    exact[formula]+=b'\n'+(folder/'formula.js').read_bytes()
+    logic='/numerical-laboratory/interface/interface.js'
+    match=b"  typeset(byId('symbol'), extension?.formula ?? method?.expression ?? (batch ? batch[0] : model.formula));"
+    if exact[logic].count(match)!=1:
+        raise ValueError('Unexpected Unit 4 assembly formula anchor')
+    exact[logic]=exact[logic].replace(match,b"  const formula=activity.id==='lab-phys11-u04-original-alt24'?'unit4RotationUnequal':extension?.formula ?? method?.expression ?? (batch ? batch[0] : model.formula);\n  typeset(byId('symbol'),formula);",1)
+    layout='/private-review/approved-cohorts/unit4-layout.js'
+    anchor=b"'11','17',"
+    if exact[layout].count(anchor)!=1:raise ValueError('Unexpected Unit 4 assembly projector list')
+    exact[layout]=exact[layout].replace(anchor,b"'11','15','17','24',",1)
+    exact['/private-review/approved-cohorts/unit4-layout.css']+=(folder/'layout.css').read_bytes()
+
+
 def mount_unit5_mechanical(exact):
     """Compose the accepted Unit 5 cohort after the independent Unit 3 changes."""
     folder=HERE.parent/'workbench-next/unit5-mechanical'
@@ -931,6 +986,26 @@ def mount_unit1_dimensions(exact):
     exact.update({route:revised,controller:panel,path:style,page:exact[page].replace(b'</head>',b'<link rel="stylesheet" href="/private-review/unit1-dimensions/projector.css"></head>',1)})
 
 
+def mount_unit1_estimates(exact):
+    """Layer current-input estimate explanations onto previously proven solvers."""
+    folder=HERE.parent/'workbench-next/unit1-estimates'
+    route='/numerical-laboratory/interface/completion-views.js'
+    before=exact[route]
+    estimates=(folder/'estimates.js').read_bytes()
+    anchor=b"    }\n    return {render};"
+    if (sha256(before).hexdigest()!='362c76cf6a64305cf1b38b2374bd899ef9fec0bce278aba21a268b3e80fd6c9f'
+        or sha256(estimates).hexdigest()!='55fb66da1bf64eb132e868bf14b33237c2feab88aa8465595d5e55c03589192b'
+        or before.count(anchor)!=1):
+        raise ValueError('Unexpected Unit 1 estimates review boundary.')
+    result=before.replace(anchor,estimates+anchor,1)
+    if sha256(result).hexdigest()!='1ade7aa78798ad067f65d1c1fcf5072c4edf2249bafa0ad511e4e1dfd8cc1553':
+        raise ValueError('Unit 1 estimates composition does not match independent review.')
+    owner='/private-review/unit3-collisions/projector.js'
+    regex=b'ex02|as02|np02|np04|np05'
+    if exact[owner].count(regex)!=1:raise ValueError('Expected one shared Unit 1 projector matcher')
+    exact.update({route:result,owner:exact[owner].replace(regex,regex+b'|as01|np01|np06|np07',1)})
+
+
 def mount_unit2_final(exact):
     folder=HERE.parent/'workbench-next/unit2-final'
     key='/numerical-laboratory/vectors.js'
@@ -1005,6 +1080,29 @@ def mount_standalone_navigation(exact, predecessor):
         loader, loader.replace(b'if(!',b'if(!keepActivityPrint && !',1), 1)
     exact.update(changes)
 
+def mount_public_simulation_returns(exact, baseline):
+    """Standalone public resources get return links, never an enrolled drawer."""
+    triage=json.loads((HERE/'standalone-context-triage.json').read_text())
+    pins=json.loads((HERE/'public-simulation-return-pins.json').read_text())
+    names={name for name,row in triage.items() if row['disposition']=='public_standalone_no_workspace_promotion'}
+    if set(pins)!=names or len(names)!=31:
+        raise ValueError('Unexpected standalone context coverage')
+    html=(b'<nav class="psn-public-sim-return" aria-label="Simulation return">'
+          b'<a href="/portal/simulations.html">Simulation Library</a>'
+          b'<a href="/portal/">Portal entry</a></nav>')
+    css=(b'<link rel="stylesheet" href="/private-review/public-sim-return.css">')
+    for name,digest in pins.items():
+        raw=baseline[name]
+        if sha256(raw).hexdigest()!=digest or exact.get(name)!=raw:
+            raise ValueError('Standalone simulation predecessor changed: '+name)
+        if name=='/vector-explorer.html':continue # Existing portal return unchanged.
+        for needle,insert in ((rb'</head\s*>',css),(rb'</body\s*>',html)):
+            raw,n=re.subn(needle,lambda m:insert+m.group(0),raw,flags=re.I)
+            if n!=1:raise ValueError('Invalid standalone return anchor: '+name)
+        exact[name]=raw
+    exact['/private-review/public-sim-return.css']=(HERE/'public-sim-return.css').read_bytes()
+
+
 def mount_reviewed_cohorts(exact):
     """One fail-closed, private composition. Publish nothing from this path."""
     changed=exact.copy()
@@ -1021,6 +1119,9 @@ def mount_reviewed_cohorts(exact):
     mount_unit5_mechanical(changed)
     mount_unit1_uncertainty(changed)
     mount_unit1_dimensions(changed)
+    mount_unit1_estimates(changed)
+    mount_unit4_dynamics(changed)
+    mount_unit4_assembly(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
     mount_retained_technical_cohorts(changed)
@@ -1031,6 +1132,7 @@ def mount_reviewed_cohorts(exact):
     mount_unit10_radial(changed)
     mount_compact_lab_entries(changed)
     mount_standalone_navigation(changed,exact)
+    mount_public_simulation_returns(changed,exact)
     exact.update(changed)
 
 def mount_synthetic_journey(exact, mode):

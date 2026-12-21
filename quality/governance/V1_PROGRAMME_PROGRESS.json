@@ -8,7 +8,7 @@
     "provisionalMcqs": 3206
   },
   "verifiedHostedPredecessor": {
-    "draft": "c0bbc748bce6d47091320e4cb2090f4fd7677840",
+    "draft": "816ebc78900578605f98cb74d62d7258538fd6a7",
     "total": 154,
     "success": 152,
     "expectedSkips": 2,
@@ -47,17 +47,19 @@
       "textbookHeldPositions": 34,
       "guideConceptPositions": 117,
       "additionalHeldDiagnosticDrafts": 4,
-      "expandedHeldDiagnosticDrafts": 5,
-      "proposedHeldOptionRepairs": 3
+      "expandedHeldDiagnosticDrafts": 6,
+      "proposedHeldOptionRepairs": 3,
+      "proposedHeldOptionRepairsDistinctScienceReview": 3,
+      "latestHeldR4Sha256": "6d2dd9b8cf30177b5d5103c3e75c9c7d065523d171f4c1d480d5be34a5f11ab5"
     },
     "numericalLaboratory": {
-      "canonicalPrivateTechnicalReady": 101,
-      "pending": 11,
+      "canonicalPrivateTechnicalReady": 112,
+      "pending": 0,
       "total": 112,
       "units": {
         "Unit 1": {
           "retained": 15,
-          "privateTechnicalReady": 11
+          "privateTechnicalReady": 15
         },
         "Unit 2": {
           "retained": 11,
@@ -69,7 +71,7 @@
         },
         "Unit 4": {
           "retained": 25,
-          "privateTechnicalReady": 18
+          "privateTechnicalReady": 25
         },
         "Unit 5": {
           "retained": 12,
@@ -96,33 +98,36 @@
           "privateTechnicalReady": 4
         }
       },
-      "next": "Four Unit 1 estimates and five Unit 4 dynamics activities implemented but not independently counted. Two Unit 4 activities remain to implement."
+      "next": "Consolidated qualified-teacher, physical classroom, assistive technology, rights and exact release review. No technical readiness represents publication."
     },
     "portalNavigation": {
       "canonicalDeskEntries": 10,
       "canonicalLabEntries": 10,
       "routeWidthChecks": 60,
-      "stage": "86/124 compact: 23 legacy and 3 active practice contexts integrated. Public simulations, reference and formula cutover separate.",
-      "dependency": "Remaining simulation, practice and legacy route discovery/return checks, sign-in unchanged.",
+      "stage": "86 compact enrolled contexts; 31 public simulation contexts retain public return only; six reference/assessment unchanged; one protected formula-sheet migration deferred.",
+      "dependency": "Physical/accessibility and hosted cutover still separate; no expansion of sign-in audience.",
       "additionalRuntimeContexts": 23,
       "additionalWidthsPassed": 69,
       "declaredStandaloneInventory": 124,
       "newContexts": 26,
       "newWidthChecks": 78,
       "openByCategory": {
-        "publicSimulationNoWorkspacePromotion": 31,
-        "assessmentOrReference": 6,
         "entitlementCutoverHold": 1
       },
-      "practiceExitChecks": 6
+      "practiceExitChecks": 6,
+      "publicSimulationContexts": 31,
+      "assessmentReferenceUnchanged": 6,
+      "entitlementCutoverHeld": 1,
+      "publicReturnBrowserChecks": 62,
+      "canonicalActivityReplay": 112
     },
     "studentJourney": {
-      "syntheticChallenges": 8,
+      "syntheticChallenges": 9,
       "qualifiedEvidenceFilters": 3,
       "accountAndWidthCases": 5,
       "persistence": false,
       "next": "Expand topic-specific pathways and conduct qualified learner/teacher and physical-accessibility review separately.",
-      "newChallenge": "Unit 4 radial motion: vary angular speed, then transfer to radius changes; requires reasoning and explicit inward direction.",
+      "newChallenge": "Unit 1 measurement: rate × elapsed time, explicit day-to-second conversion, then application at changed rate.",
       "canonicalLearnerShell": true,
       "companionNewTabKeepsTabEvidence": true
     },
@@ -144,12 +149,19 @@
       "privateRecoveryIndex": true,
       "priorCheckpointRoundTripChecks": 3,
       "releaseAuthorized": false,
-      "next": "Reapply exact-head read-only verification on successor and keep final and pending counts separate. Signed publication/recovery controls untouched.",
+      "next": "Reconcile every exact run on successor, collect recovery receipts and retain existing publication gates.",
       "priorIndexedArchivesFingerprintVerified": 18,
-      "priorIndexedArchives": 18
+      "priorIndexedArchives": 18,
+      "verifiedExactDraft": "816ebc78900578605f98cb74d62d7258538fd6a7",
+      "latestVerifiedCounts": {
+        "passed": 152,
+        "expectedSkipped": 2,
+        "failed": 0,
+        "pending": 0
+      }
     },
     "humanReview": {
-      "technicalQueue": 101,
+      "technicalQueue": 112,
       "gradeAndRightsApprovedByThisCheckpoint": false,
       "teacherApprovalAdded": false,
       "physicalValidationAdded": false,
@@ -162,7 +174,8 @@
         "rights",
         "hosted enforcement",
         "protected publication"
-      ]
+      ],
+      "batchCount": 16
     }
   },
   "unit11": "on-hold"
