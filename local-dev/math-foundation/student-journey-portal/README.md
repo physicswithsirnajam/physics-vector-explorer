@@ -6,7 +6,7 @@ portal do not load the excluded challenge package. The eligible local
 view is tied to the existing Grade XI enrollment presentation. That UI
 state is not a backend resource grant.
 
-Seven original ungraded challenges reuse one five-step component. Evidence
+Eight original ungraded challenges reuse one five-step component. Evidence
 records an observed relationship, a calculation, an explanation and a
 different transfer case; it is not a grade or mastery claim. The local
 evidence meter suggests a specific revision task. Completion recognition
@@ -53,3 +53,5 @@ from genuine provider authorization.
 The challenge's simulation/Lab companion opens in a clearly labelled new tab,
 so returning to the challenge does not erase the unsaved in-tab reasoning.
 The canonical-browser test verifies this round trip on the Waves path.
+
+The Unit 4 challenge separates holding radius fixed from holding angular speed fixed, and keeps the calculation and inward direction distinct.

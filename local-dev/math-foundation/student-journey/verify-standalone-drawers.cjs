@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const pinned=require('./standalone-navigation-pins.json');
 const triage=require('./standalone-context-triage.json');
-const additions=Object.entries(triage).filter(([,r])=>r.disposition==='compact_existing_study_loader');
+const additions=Object.entries(triage).filter(([,r])=>(process.env.PSN_NAV_COHORT==='legacy'?['learner_legacy_next','active_practice_unsaved_guard_review']:['compact_existing_study_loader','learner_legacy_next','active_practice_unsaved_guard_review']).includes(r.disposition));
 const pins=process.env.PSN_NAV_ONLY_NEW==='1'?{}:{...pinned};
 for(const [route,r] of additions){
  assert.ok(!Object.hasOwn(pinned, route), 'Duplicated context: '+route);

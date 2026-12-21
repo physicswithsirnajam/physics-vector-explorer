@@ -108,3 +108,10 @@ records 60 compact of 124 inventoried contexts in the private preview and a
 path-level disposition for all 80 previously open. Public simulations,
 assessment/reference pages, active practice and the formula-sheet cutover have
 separate dispositions; a compact drawer never grants enrollment or hosted access.
+
+### Legacy learner and active-practice cohort
+
+23 legacy learner and three practice routes now share the compact private
+drawer. Six explicit discard and cancel checks preserve unsaved marks.
+No enrolled drawer was added to public simulations or assessment/reference
+pages; native returns and the formula-sheet cutover remain separate.

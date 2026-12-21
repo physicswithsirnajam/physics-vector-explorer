@@ -45,3 +45,10 @@ and storage doubles. R5 is the existing separate Firebase emulator
 evidence. Neither supplies hosted enforcement proof or production authority.
 The first inventory said nine; exact SLO input has five rather than four,
 including the already published `#traps` link. All ten are now covered.
+
+Verify the paired local trees with
+`python -B verify_cutover_mirror.py NEW_OUTPUT cutover.json`.
+The verifier requires the full 459-file receipt for each mode, rejects symlinks,
+and confirms that paused versus cutover differs only at the generic entry.
+This compares local artifacts and does not measure provider authorization,
+cache/certificate settings or historical exposure on the public origin.

@@ -758,6 +758,43 @@ def mount_unit4_kinematics(exact):
     exact['/private-review/approved-cohorts/unit4-layout.css']+=style
 
 
+def mount_unit4_radial(exact):
+    """Apply three independent-review radial displays to the existing rotation controller."""
+    folder=HERE.parent/'workbench-next/unit4-radial'
+    route='/numerical-laboratory/rotation-practice.js'
+    apparent=(folder/'radial-enhancement.js').read_bytes()
+    stylesheet=(folder/'layout-add.css').read_bytes()
+    anchor=b"      if(item.id==='lab-phys11-u04-original-alt06'){"
+    prior=exact[route]
+    if (sha256(prior).hexdigest()!='645238d27ac26ec8f2f9758fe8455fa52163f573a722af770bf392e20a069681'
+        or sha256(apparent).hexdigest()!='a458b8baab01a53e7a5e842bf94841c073660e52b6cba8e08385497cf6a0d206'
+        or sha256(stylesheet).hexdigest()!='489699e3afb688e4da58f991010a71c9cf48b7520c518774018df13808b7e25a'
+        or prior.count(anchor)!=1):
+        raise ValueError('Unit 4 radial review scope or prerequisite changed.')
+    revised=prior.replace(anchor,apparent+anchor,1)
+    if sha256(revised).hexdigest()!='2854635cc5567951331c3929230f7093d9bd395ba116b9e46df88b99c5b3466f':
+        raise ValueError('Unit 4 radial display differs from its exact receipt.')
+    controller='/private-review/approved-cohorts/unit4-layout.js'
+    old=b"['01','02','03','04','05','06','07','08','09','10','19','20','21']"
+    if exact[controller].count(old)!=1:
+        raise ValueError('Unit 4 radial shared layout ownership changed.')
+    exact[controller]=exact[controller].replace(old,b"['01','02','03','04','05','06','07','08','09','10','11','17','19','20','21','25']",1)
+    exact['/private-review/approved-cohorts/unit4-layout.css']+=stylesheet
+    curves=(folder/'curves.js').read_bytes()
+    curve_css=(folder/'curves.css').read_bytes()
+    if sha256(curves).hexdigest()!='10741676f15f3c8f799de4a1910798df0f7147f6cfb10e73dbb96677e5d6b832' or sha256(curve_css).hexdigest()!='06b6f2e191f9c5f72e8899e22d7197b7416daa8a0de1ebcb3a3f938ce9bea4e1' or revised.count(anchor)!=1:
+        raise ValueError('Unit 4 arc and crest layer differs from exact review.')
+    revised=revised.replace(anchor,curves+anchor,1)
+    if sha256(revised).hexdigest()!='9581afe5fad1f794e2153c68476b8b4fb2b11118a3a3c1c892c3b7ca28e446f5':
+        raise ValueError('Unit 4 arc and crest output changed.')
+    old=b"['01','02','03','04','05','06','07','08','09','10','11','17','19','20','21','25']"
+    if exact[controller].count(old)!=1:
+        raise ValueError('Unexpected Unit 4 arc and crest controller.')
+    exact[controller]=exact[controller].replace(old,b"['01','02','03','04','05','06','07','08','09','10','11','17','18','19','20','21','22','25']",1)
+    exact['/private-review/approved-cohorts/unit4-layout.css']+=curve_css
+    exact[route]=revised
+
+
 def mount_unit5_mechanical(exact):
     """Compose the accepted Unit 5 cohort after the independent Unit 3 changes."""
     folder=HERE.parent/'workbench-next/unit5-mechanical'
@@ -858,6 +895,42 @@ def mount_unit1_uncertainty(exact):
     exact.update({route:data,css:layout,controller:panel,formula_route:formula_source.encode(),interface_logic:logic,index:exact[index].replace(
         b'</head>',b'<link rel="stylesheet" href="/private-review/unit1-uncertainty/projector.css"></head>',1)})
 
+def mount_unit1_dimensions(exact):
+    """Compose five reviewed dimensional activities without adding a projector controller."""
+    folder=HERE.parent/'workbench-next/unit1-dimensions'
+    route='/numerical-laboratory/interface/completion-views.js'
+    prior=exact[route]
+    dim=(folder/'dim.js').read_bytes()
+    style=(folder/'projector.css').read_bytes()
+    digest=lambda x:sha256(x).hexdigest()
+    if (digest(dim)!='a67c963b4990392a91b658dd5585c2c6c34cc34cf2d59c0cb7c255108a3a8922'
+        or digest(style)!='d481494be3e5be346bc73181e3ca7b1437e9e88e3db2806155d89d962c95b435'):
+        raise ValueError('Unit 1 trial display differs from reviewed inputs.')
+    anchor=b"      byId('graph').replaceChildren();\n    }\n    function render"
+    if prior.count(anchor)!=1:
+        raise ValueError('Unexpected Unit 1 completion display boundary.')
+    revised=prior.replace(anchor,b"      byId('graph').replaceChildren();\n"+dim +b"    }\n    function render",1)
+    if digest(revised)!='362c76cf6a64305cf1b38b2374bd899ef9fec0bce278aba21a268b3e80fd6c9f':
+        raise ValueError('Unit 1 trial display composition differs from independent review.')
+    controller='/private-review/unit3-collisions/projector.js'
+    panel=exact[controller]
+    edits={
+        b"  const collision = new Set(unit3);":b"  const dims = /^#lab-phys11-u01-(?:ex02|as02|np02|np04|np05)$/;\n  const collision = new Set(unit3);",
+        b"? 'unit1-uncertainty' : null":b"? 'unit1-uncertainty' : dims.test(location.hash) ? 'unit1-dimensions' : null",
+        b"toggle('psn-private-u1-uncertainty',selected==='unit1-uncertainty');":b"toggle('psn-private-u1-uncertainty',selected==='unit1-uncertainty');\n      document.documentElement.classList.toggle('psn-private-u1-dimensions',selected==='unit1-dimensions');",
+        b"['unit3-collision','unit1-uncertainty'].includes": b"['unit3-collision','unit1-uncertainty','unit1-dimensions'].includes",
+    }
+    for before,after in edits.items():
+        if panel.count(before)!=1:
+            raise ValueError('Unexpected Unit 1 transition ownership.')
+        panel=panel.replace(before,after,1)
+    page='/numerical-laboratory/interface/index.html'
+    path='/private-review/unit1-dimensions/projector.css'
+    if path in exact or exact[page].count(b'</head>')!=1:
+        raise ValueError('Unexpected Unit 1 stylesheet boundary.')
+    exact.update({route:revised,controller:panel,path:style,page:exact[page].replace(b'</head>',b'<link rel="stylesheet" href="/private-review/unit1-dimensions/projector.css"></head>',1)})
+
+
 def mount_unit2_final(exact):
     folder=HERE.parent/'workbench-next/unit2-final'
     key='/numerical-laboratory/vectors.js'
@@ -884,8 +957,8 @@ def mount_standalone_navigation(exact, predecessor):
     for route, record in triage.items():
         if sha256(predecessor[route]).hexdigest() != record['sha256']:
             raise ValueError('Standalone navigation triage predecessor changed: '+route)
-        if record['disposition'] == 'compact_existing_study_loader':
-            if route in pins or not re.fullmatch(r'/portal/unit-0[13578]-[a-z0-9.-]+\.html', route):
+        if record['disposition'] in ('compact_existing_study_loader','learner_legacy_next','active_practice_unsaved_guard_review'):
+            if route in pins or not re.fullmatch(r'/portal/unit-0[1-8]-[a-z0-9.-]+\.html', route):
                 raise ValueError('Unexpected standalone source-study scope: '+route)
             pins[route] = {'kind': 'existing_navigation', 'sha256': record['sha256']}
     changes = {}
@@ -896,7 +969,9 @@ def mount_standalone_navigation(exact, predecessor):
         if pin['kind'] == 'existing_navigation':
             if raw != predecessor[route]:
                 raise ValueError('Unexpected other change on a practice or reference route: '+route)
-            raw, scripts = old_js.subn(rb'\1?v=71" data-psn-study-navigation defer>', raw)
+            practice=triage.get(route,{}).get('disposition')=='active_practice_unsaved_guard_review'
+            attrs=b' data-psn-marked-practice' if practice else b''
+            raw, scripts = old_js.subn(rb'\1?v=71" data-psn-study-navigation'+attrs+b' defer>', raw)
             raw, sheets = old_css.subn(rb'\1?v=20261220-workspace">', raw)
             if scripts != 1 or sheets != 1:
                 raise ValueError('Expected one existing navigation stylesheet and loader: '+route)
@@ -914,6 +989,12 @@ def mount_standalone_navigation(exact, predecessor):
             raise ValueError('Unknown standalone navigation scope.')
         changes[route] = raw
     adapter = exact['/shared/navigation.js']
+    quiz_guard = b"    const quiz=document.querySelector"
+    if adapter.count(quiz_guard) != 1:
+        raise ValueError('Unexpected unsaved practice callback.')
+    adapter=adapter.replace(quiz_guard,
+        b"    if(script.hasAttribute('data-psn-marked-practice') && document.querySelector('main input[type=radio]:checked, main #questionRows button.choice[aria-pressed=true]'))return true;\n"
+        +quiz_guard,1)
     guard = b"  attachPrintWatermark();"
     loader = b"  if(!document.querySelector('script[data-psn-science-print-loader=\"v112\"]')){"
     if adapter.count(guard) != 1 or adapter.count(loader) != 1:
@@ -930,6 +1011,7 @@ def mount_reviewed_cohorts(exact):
     mount_context_navigation(changed,HERE.parents[2])
     mount_unit45_worksheets(changed)
     mount_unit4_kinematics(changed)
+    mount_unit4_radial(changed)
     mount_unit2_products(changed)
     mount_unit2_final(changed)
     mount_unit3_collisions(changed)
@@ -938,6 +1020,7 @@ def mount_reviewed_cohorts(exact):
     mount_unit3_final(changed)
     mount_unit5_mechanical(changed)
     mount_unit1_uncertainty(changed)
+    mount_unit1_dimensions(changed)
     mount_unit6_linked_worksheets(changed)
     mount_unit7_classic(changed)
     mount_retained_technical_cohorts(changed)

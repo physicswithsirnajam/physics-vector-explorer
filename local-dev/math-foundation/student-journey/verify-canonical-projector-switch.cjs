@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),a=require('node:assert/strict');
   const toggle=page.locator('#presentation');
   for(const [activity,hasProjection] of [
     ['u03-original-alt10','unit3-collision'],['u02-np03','unit2-products'],['u02-ex03','unit2-final'],['u02-ex01','unit2-components'],
-    ['u03-original-alt05','unit3-collision'],['u02-np04','unit2-products'],['u03-original-alt16','unit3-collision'],['u03-original-alt15','unit3-collision'],['u01-ex03','unit1-uncertainty'],['u03-original-alt17','unit3-collision'],['u01-np08','unit1-uncertainty'],['u01-ex01',false],
+    ['u03-original-alt05','unit3-collision'],['u02-np04','unit2-products'],['u03-original-alt16','unit3-collision'],['u03-original-alt15','unit3-collision'],['u01-ex03','unit1-uncertainty'],['u01-np04','unit1-dimensions'],['u03-original-alt17','unit3-collision'],['u01-np08','unit1-uncertainty'],['u01-np05','unit1-dimensions'],['u01-ex01',false],
   ]){
    await page.evaluate(x=>{location.hash='lab-phys11-'+x},activity);
    await page.waitForFunction(x=>location.hash.endsWith(x)&&!!document.querySelector('#result').textContent.trim(),activity);

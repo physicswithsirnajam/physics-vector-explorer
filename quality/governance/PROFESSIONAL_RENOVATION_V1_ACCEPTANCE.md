@@ -339,3 +339,10 @@ private technical depth, not at formal acceptance depth. Carry forward prior
 evidence and the 21 open activities without duplicate counts. Keep the
 qualified-teacher, physical projector, printer, assistive technology, rights,
 hosted enforcement and protected publication decisions separate.
+
+## Private technical checkpoint: 101 of 112
+
+See the [101-activity receipt](V1_101_ACTIVITY_INTEGRATION_RECEIPT.md).
+This technical integration does not change qualified-teacher, physical,
+rights, hosted or release gates. Four Unit 1 estimates and seven Unit 4
+activities remain outside the accepted count.

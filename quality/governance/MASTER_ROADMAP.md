@@ -314,3 +314,10 @@ review remain separate. The same private workspace now connects tab-only
 learner progress to companion resources. Phase A remains open with a separate
 Unit 7 demand matrix and four held diagnostic drafts; no count credit, provider
 authorization or student-visible deployment is inferred.
+
+### Dimension, radial motion and curve integration
+
+The [101-activity receipt](V1_101_ACTIVITY_INTEGRATION_RECEIPT.md) records
+Unit 1 at 11/15, Unit 4 at 18/25 and 86/124 compact navigation contexts.
+Eleven technical dispositions remain. The eight-topic Student Journey and
+separate Phase A diagnostics do not change academic or release authority.
