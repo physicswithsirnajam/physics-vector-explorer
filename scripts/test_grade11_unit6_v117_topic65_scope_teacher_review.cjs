@@ -117,8 +117,21 @@ function main(){
    'portal/unit-06-balanced-mcq-v95c1.js','build-your-physics-test.html','practice-engine/index.html',
    'server/approved-practice-catalog-v99g.cjs','server/review-manifests/grade11-approved-public-review-refs-v99i.json'])
   assert.ok(!read(p).includes('V117'),'V117 teacher-only decisions leaked into student or reporting asset: '+p);
- assert.ok(read('portal/unit-06-topic-65-preview.html').includes('sitewide-science-print-v112.js'));
- assert.ok(read('portal/unit-06-balanced-mcq-v95c1.html').includes('sitewide-science-print-v112.js'));
+ // Both routes receive the same source-neutral V112 implementation, either
+ // directly or through the shared navigation boot. Require exactly one path.
+ for(const route of ['portal/unit-06-topic-65-preview.html','portal/unit-06-balanced-mcq-v95c1.html']){
+  const html=read(route);
+  const direct=html.match(/<script\s+src="\.\.\/shared\/sitewide-science-print-v112\.js(?:\?v=112)?"\s+defer><\/script>/g)||[];
+  const navigation=html.match(/<script\s+src="\.\.\/shared\/navigation\.js\?v=nav1"\s+defer><\/script>/g)||[];
+  assert.equal(direct.length+navigation.length,1,'Expected one direct or shared V112 print loader on '+route);
+  assert.equal((html.match(/(?:sitewide-science-print-v112|shared\/navigation)\.js/g)||[]).length,1,'Missing or duplicate print entry route: '+route);
+  if(navigation.length){
+   const nav=read('shared/navigation.js');
+   assert.match(nav,/const root=new URL\('\.\.\/',script\.src\)/);
+   assert.match(nav,/if\(!document\.querySelector\('script\[data-psn-science-print-loader="v112"\]'\)\)\{\s*const scienceScript=document\.createElement\('script'\);\s*scienceScript\.src=new URL\('shared\/sitewide-science-print-v112\.js\?v=112',root\)\.href;\s*scienceScript\.dataset\.psnSciencePrintLoader='v112';\s*document\.head\.appendChild\(scienceScript\);\s*\}/,
+    'Shared navigation must resolve and deduplicate the actual V112 loader');
+  }
+ }
  pass('teacher-only V117 never affects student quiz/central builders, protected report endpoints or V112 watermark/scientific notation');
  console.log('V117 COMPLETE:',tests,'review-only source/math/assessment safety gates passed');
 }

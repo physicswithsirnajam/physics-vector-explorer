@@ -1,0 +1,22 @@
+# One-resource entitlement cutover: local static projection tripwire
+
+This adds a dry-run check after the five-entry emulator rehearsal, without
+changing that guard, Firestore rules, the published formula sheet or existing
+source. The check rejects a known old URL still present in the local candidate
+output or any exact duplicate of the prior public bytes within that output.
+It is not a release script and does not mutate anything.
+
+Run `python -B -m unittest -v test_static_cutover.py` from this directory.
+Against extracted Run #14 (459 files), the Unit 2 formula sheet SHA-256 is
+`e2a8b2363a0582d49abfdf006bdde36f00091764407eed0dc464f65f9fa7d580`;
+the tripwire is expected to fail because `portal/unit-02-formula-sheet.html`
+is still public.
+
+Before real cutover, require a separately approved provider test origin,
+check authenticated and revoked/direct requests plus the five entry paths
+against actual provider responses, review CDN/alias and static history
+exposure, and ensure only the approved resource is moving. No local negative
+result can establish removal of Git history, old artifacts, cache copies or
+public mirrors. If provider validation fails, abort cutover or return to the
+last authorized state without introducing an unauthenticated copy in the
+new enforcing origin. Keep Run #14 unchanged until the applicable decisions.

@@ -61,3 +61,15 @@ P0 catalogue correction and P1 four-activity pilot were verified in the exact 45
 The next Units 7 and 9 cohort keeps stable landing and activity routes, all existing models and variants, and the ungraded optional shear classification. A good landing page is not sufficient to declare nine activity workbenches modernized. Record each route's Learn/Explore, accessibility, print, projector and scientific edge-case evidence independently; record what stays classic. Treat student preferences and session plans as temporary and visibly disclose what reload clears. No production checkout/approval, credit, scoring, credential or persistent profile is unlocked by private UI work.
 
 [Run #14 closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7885084843) has independently verified 459 signed files and the release switch reset. The [binding enrolled-grade access decision](PORTAL_ACCESS_ARCHITECTURE.md) takes precedence over Run #13 discovery assumptions: signed-out starts at the account entry, the learner workspace is enrolled-grade scoped, and existing direct public resources remain transitional rather than access-enforced. Private Student Journey or Lab review is not production authorization. Unit 11 remains on hold.
+
+### December 21 integration priorities
+
+The compact workspace drawer now extends to the standalone Unit 2 Vector
+Mastery and two Unit 3 simulation labs as a narrow opt-in cohort. Use existing
+V140 journeys for subsequent opt-ins; do not migrate the account-entry shell
+or claim server protection for a public static path. The excluded local
+Student Journey mount now covers Waves, kinetic energy and fluid continuity
+with a session badge collection. Native workspace activation remains a
+separate integration and approval decision. Keep remaining Lab technical
+reviews, qualified-teacher review, rights, hosted access and protected release
+as different gates. No change to the live Run #14 baseline or Unit 11 hold.

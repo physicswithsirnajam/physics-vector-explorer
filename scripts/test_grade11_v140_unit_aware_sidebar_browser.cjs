@@ -226,6 +226,39 @@ async function main(){
    await assertNoDrawerOverflow(sim,width);
    await sim.close();
    results.push({width,scenario:'Simulations filter changes without reload',activeUnitAfter:3,activeStage:'EXPLORE'});
+   for(const [route,unit,control,result] of [
+     ['unit-02-concept-lab.html',2,'#angleRange','#dotValue'],
+     ['unit-03-motion-lab.html',3,'#uRange','#motionV'],
+     ['unit-03-collision-lab.html',3,'#m1','#momentumValue'],
+   ]){
+    const lab=await browser.newPage({viewport:{width,height:840}});
+    // Local source fixture must not rely on production telemetry or identity.
+    await lab.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    assert.equal((await lab.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'})).status(),200);
+    await openMenu(lab);
+    const drawer=lab.locator('#psn-resource-drawer');
+    assert.equal(await drawer.getByRole('navigation',{name:'Primary learning destinations'}).getByRole('link').count(),7);
+    assert.equal(await lab.locator('#psn-global-nav [data-psn-global-destination]').count(),0);
+    const active=await assertStages(lab,unit);
+    assert.equal(await drawer.locator('.psn-drawer-unit[open]').count(),1);
+    assert.equal(await active.getAttribute('open'),'');
+    assert.equal(await active.locator('a[aria-current="page"]').count(),1);
+    assert.equal(await active.locator('a[aria-current="page"]').getAttribute('href'),base+'portal/'+route);
+    assert.equal(await drawer.locator('a[href*="protected-lesson.html"]').count(),0);
+    await assertNoDrawerOverflow(lab,width);
+    await closeMenu(lab);
+    // A real keyboard control must still update its visible calculation after exit.
+    const value=await lab.locator(result).innerText();
+    await lab.locator(control).press('Home');
+    await lab.waitForFunction(([selector,initial])=>document.querySelector(selector).textContent.trim()!==initial,[result,value.trim()]);
+    const back=lab.locator('header:not(#psn-global-nav) a[href="./unit-0'+unit+'.html"]').first();
+    assert.equal(await back.isVisible(),true);
+    await back.click();
+    assert.equal(new URL(lab.url()).pathname,'/portal/unit-0'+unit+'.html');
+    await lab.close();
+    results.push({width,scenario:route,activeUnit:unit,interactionAndReturn:true});
+   }
+
   }
   const builder=await browser.newPage({viewport:{width:390,height:840}});
   assert.equal((await builder.goto(base+'build-your-physics-test.html?unit=3',{waitUntil:'domcontentloaded'})).status(),200);
@@ -241,7 +274,7 @@ async function main(){
   if(browser)await browser.close();
   await new Promise(ok=>server.close(ok));
  }
- assert.equal(results.length,10);
+ assert.equal(results.length,19);
  assert.equal(screenshots.length,3);
  const after=Object.fromEntries(protectedPaths.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]));
  assert.deepEqual(after,before,'Read-only browser navigation QA mutated protected sources');
@@ -251,6 +284,6 @@ async function main(){
   screenshots,liveTeacherAuthTested:false,officialVideosPublished:false,
   grade11Unit6FormalExamReleased:false,originalPublicMCQsUnchanged:true
  },null,2)+'\n');
- console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, 1280/390/320px and 3 screenshots.');
+ console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, three standalone Lab journeys, 1280/390/320px and 3 screenshots.');
 }
 main().catch(err=>{console.error('V140 FAILED:',err.stack||err);process.exitCode=1;try{server.close()}catch{}});

@@ -190,3 +190,20 @@ challenges and the shared evidence/recognition and classroom UI. It is not
 loaded by the repository's public portal. The separate five-surface
 formula-sheet rehearsal extended the credential-free local emulator only;
 it does not prove hosted authorization or alter protected release policy.
+
+### December 21 private checkpoint
+
+Carry forward 15 of 112 technical-ready private dispositions without rerunning
+unchanged Unit 7, Unit 8 or COP cases. Ten rows have technical proof in the
+repository candidate; the five additional classic Unit 7 rows are in the
+verified integrated private review artifact only. Maintain one human-review
+queue; its readiness states are not qualified-teacher signoff, rights
+clearance or publication eligibility.
+
+The real-portal local mount now also exercises Unit 6 continuity: distinguish
+steady volume flow from average speed, convert L/s and dm² explicitly, and
+transfer at fixed area to a different flow rate. Its three-topic badge
+collection recognizes solved, explained and transferred reasoning in the
+current tab alone. Wrong answers add no progress. Clear/reset, sign-out and
+browser lifecycle guards apply to all topics. No new collection, writes,
+grades or production mount.

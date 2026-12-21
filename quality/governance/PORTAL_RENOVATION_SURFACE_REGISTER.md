@@ -16,3 +16,15 @@ Historical baseline: [verified protected run #13](https://github.com/physicswith
 | Release controls / Issue #577 | Existing two owner approvals were recorded; temporary switch reset/read back, both fingerprints retained. | Read-only provider checks and guarded cleanup tests; confirm real authority separation before any replacement. |
 
 [Run #14 closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7885084843) has independently verified 459 signed files and the release switch reset. The [binding enrolled-grade access decision](PORTAL_ACCESS_ARCHITECTURE.md) takes precedence over Run #13 discovery assumptions: signed-out starts at the account entry, the learner workspace is enrolled-grade scoped, and existing direct public resources remain transitional rather than access-enforced. Private Student Journey or Lab review is not production authorization. Unit 11 remains on hold.
+
+## December 21 private navigation cohort
+
+The Unit 2 Vector Mastery, Unit 3 Translatory Motion and Unit 3
+Air Resistance/Collision lab routes use the same existing seven-destination
+compact drawer. The only route edits are the shared stylesheet/script references
+and the study-context opt-in. V140 additionally checks all three routes at
+320, 390 and 1280 px: current unit and route, five unit stages, no second
+primary menu, no internal entitlement probe, keyboard exit with focus return,
+live model change, and the original link back to the unit desk. These legacy
+static study URLs remain publicly reachable during transition; their menus add
+no grant and do not change the sign-in page or enrollment policy.

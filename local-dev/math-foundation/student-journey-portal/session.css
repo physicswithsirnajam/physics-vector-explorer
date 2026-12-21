@@ -48,3 +48,12 @@
 @media(prefers-reduced-motion:reduce){#psn-journey-session *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 #psn-journey-session.psn-session-classroom .v1-step-panel{scroll-margin-top:7rem}
 #psn-journey-session.psn-session-classroom .v1-step-panel :is(p,fieldset){margin-block:.45rem}
+
+#psn-journey-session .v1-badge-shelf{border-top:1px solid #aab6c9;padding-block:.55rem}
+#psn-journey-session .v1-badge-shelf summary{cursor:pointer;font-weight:700}
+#psn-journey-session #v1-badge-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem;padding:0;list-style:none;margin:.5rem 0}
+#psn-journey-session .v1-transfer-badge{display:flex;align-items:center;gap:.55rem;padding:.4rem .55rem;border:1px solid #9aaac0;border-radius:.5rem;background:#f7f9fc;color:#14284b}
+#psn-journey-session .v1-transfer-badge.is-earned{background:#fff5d5;border-color:#8d6a13}
+#psn-journey-session .v1-transfer-badge svg{width:1.65rem;height:1.65rem;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#psn-journey-session .v1-transfer-badge small{display:block;font-size:.8rem}
+#psn-journey-session.psn-session-classroom .v1-badge-shelf{display:none}

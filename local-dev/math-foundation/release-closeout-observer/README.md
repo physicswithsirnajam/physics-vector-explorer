@@ -33,3 +33,18 @@ keep the established audit or explicitly validate an alternative; do not skip
 the check. Revert by using the original full read-only verifier as before.
 
 Run `python -B -m unittest -v test_audit_journal.py` for the disposable tests.
+
+## Draft-PR workflow inventory
+
+Save every read-only `actions/runs` response for one exact full
+`head_sha` and `event=pull_request`. Pass
+`{"head":"…","pages":[…],"expected_skip_paths":[…]}` on stdin to
+`python -B workflow_inventory.py`. Pin permissible scope skips by
+workflow path only after validating the skip conditions for this PR.
+The reporter rejects missing, duplicate, shifted and mixed-head rows;
+pending runs and unexpected conclusions block a complete result.
+Recheck after a new push or rerun. A complete result does not inspect
+job-level prerequisites, prove mergeability or grant production approval.
+
+Run `python -B -m unittest -v test_workflow_inventory.py` for the focused
+tests, including a failure after the first 100 entries.
