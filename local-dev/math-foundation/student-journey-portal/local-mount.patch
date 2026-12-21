@@ -1,6 +1,22 @@
 --- a/portal/index.html
 +++ b/portal/index.html
-@@ -287,8 +287,9 @@
+@@ -161,6 +161,7 @@
+       <div class="enrolled-learner-content" id="enrolled-learner-content" hidden>
+       <div class="enrollment-current"><span id="current-enrollment-label">Grade XI · FBISE</span> <small>Free independent learning · Grade changes require review</small></div>
+       <h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>
++      <div data-workspace-panel="overview"><div data-psn-session-pathway="dashboard" hidden></div></div>
+       <div class="action-grid" data-workspace-panel="overview">
+         <a class="action-card" href="#learning-hub"><span class="action-symbol">◉</span><span class="action-kicker">LEARN & EXPLORE</span><strong>Open My Learning Hub</strong><span>Follow a simple path from concepts to simulations, practice and revision</span><span class="card-arrow">Explore available Grade XI resources ↓</span></a>
+         <a class="action-card" href="../build-your-physics-test.html"><span class="action-symbol">✦</span><span class="action-kicker">PRACTISE</span><strong>Build Your Physics Test</strong><span id="dashboard-practice-availability">See the Test Builder for eligible provisional MCQ practice.</span><span class="card-arrow">Create a test ↗</span></a>
+@@ -173,6 +174,7 @@
+           <div><span class="eyebrow">YOUR PERSONAL LEARNING CENTRE</span><h2 id="learning-hub-title">My Physics Learning Hub</h2><p>Study concepts, explore original simulations, practise exam-style questions, and revisit your progress—all from one place.</p></div>
+           <a class="hub-back" href="#student-top">↑ Back to dashboard</a>
+         </div>
++        <div data-psn-session-pathway="hub" hidden></div>
+         <div class="hub-grade-switch" id="hub-grade-switch" role="group" aria-label="Your enrolled grade">
+           <button class="hub-grade-button" type="button" data-hub-grade="11" aria-pressed="true">Grade XI · HSSC-I</button>
+           <span class="hub-planned-label">Other grades are coming later</span>
+@@ -287,8 +289,9 @@
          <div class="progress-section-head"><div><span class="eyebrow">YOUR PRIVATE RECORDS</span><h2 id="progress-heading">My Physics Progress</h2><p>Only practice attempts you explicitly save are recorded. Each test is linked to your current account.</p></div><button id="reload-progress" class="btn btn-secondary btn-small" type="button">Refresh my progress</button></div>
          <section id="revision-and-challenges" class="psn-profile-section" tabindex="-1" aria-labelledby="workspace-revision-title">
            <h3 id="workspace-revision-title">Revision and Challenges</h3>
@@ -11,7 +27,7 @@
          </section>
          <div id="progress-status" class="progress-status" role="status" aria-live="polite">Loading your saved practice history…</div>
          <div id="progress-content" hidden>
-@@ -392,5 +393,7 @@
+@@ -392,5 +395,7 @@
    <script src="./workspace-tabs.js?v=68" defer></script>
    <script type="module" src="./app.js?v=20261220-signin"></script>
    <script src="../shared/navigation.js?v=70" data-psn-workspace-navigation defer></script>

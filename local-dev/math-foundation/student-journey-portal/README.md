@@ -23,3 +23,12 @@ directories). Set `PSN_CHROMIUM` to the installed browser. This test
 intercepts Firebase SDK calls with disposable synthetic responses; it
 does not prove hosted enforcement. Browser 320/1280 and classroom
 1024×768 do not substitute for physical-device or screen-reader review.
+
+Private-only next-step cards in Dashboard and Learning Hub now point to
+Revision and Challenges. They resume the first unmet step in a started
+challenge where possible, otherwise suggest the next unused topic. Evidence
+survives navigation within the same portal document only, not sign-out,
+reload, reset, or back/forward cache restoration. It is not mixed with
+prior cloud-saved practice. The browser suite verifies Dashboard → Waves →
+Learning Hub → Explain after a demonstrated calculation on enrolled fixture
+layouts, and no next-step links for signed-out/unenrolled fixtures.

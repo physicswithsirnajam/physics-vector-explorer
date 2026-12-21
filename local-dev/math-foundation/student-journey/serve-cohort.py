@@ -173,15 +173,47 @@ def mount_context_navigation(exact, source):
     for asset in ('navigation.js','navigation.css'):
         exact['/shared/'+asset]=(source/'shared'/asset).read_bytes()
 
+def mount_unit6_linked_worksheets(exact):
+    # Allow only the previously approved public bytes as input. This is an
+    # opt-in loopback review composition, not a deployment or an access grant.
+    route='/portal/unit-06-numerical-laboratory.html'
+    model='/numerical-laboratory/interface/unit6-models.js'
+    if sha256(exact[route]).hexdigest()!='838b761b5ded1cc3228822b96d2445677bed19d6cb30f0ab149a2da5c4521e0a':
+        raise ValueError('Unit 6 linked worksheet page differs from the signed predecessor.')
+    if sha256(exact[model]).hexdigest()!='f4571570cf5d408457a5eeee6c170cbe7059fc44b01992ca4ddb691ac4c9e1ac':
+        raise ValueError('Unit 6 worksheet runtime differs from the signed predecessor.')
+    folder=HERE.parent/'workbench-next/unit6-linked-methods'
+    runtime=(folder/'unit6-models.variants.js').read_bytes()
+    if sha256(runtime).hexdigest()!='6aba0141f6e8d5e4377ae72ba7f4db98b4e067fc562aaff4ce5e3189bd4fbfc5':
+        raise ValueError('Unit 6 candidate worksheet runtime was not reviewed.')
+    include='/private-review/unit6-linked-methods/'
+    reviewed_assets={
+        'variant-layout.css':'5cfe2f0e8ffa2000fb81a73178a019fe90d52fa3e91419098eca900a01828be5',
+        'variant-layout.js':'73dd49675efa7c9a0c4fcf0f0276f50e6d70e66062a71f091a07c53074dce589',
+    }
+    assets={include+f:(folder/f).read_bytes() for f in reviewed_assets}
+    if any(sha256(assets[include+f]).hexdigest()!=pin for f,pin in reviewed_assets.items()):
+        raise ValueError('Unit 6 worksheet presentation asset was not reviewed.')
+    page=exact[route]
+    if any(key in exact for key in assets) or page.count(b'</head>')!=1 or page.count(b'</main></body></html>')!=1:
+        raise ValueError('Ambiguous linked worksheet overlay.')
+    link=b'<link rel="stylesheet" href="../private-review/unit6-linked-methods/variant-layout.css">'
+    script=b'<script src="../private-review/unit6-linked-methods/variant-layout.js" defer></script>'
+    exact[route]=page.replace(b'</head>',link+b'</head>',1).replace(b'</main></body></html>',script+b'</main></body></html>',1)
+    exact[model]=runtime
+    exact.update(assets)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run14_owner_zip',type=Path);p.add_argument('--pv-preview',type=Path);p.add_argument('--mounted-review',type=Path);p.add_argument('--port',type=int,default=0);p.add_argument('--open',action='store_true')
     p.add_argument('--context-navigation',type=Path)
+    p.add_argument('--unit6-linked-worksheets',action='store_true')
     a=p.parse_args()
     exact=load(a.run14_owner_zip,a.pv_preview)
     catalogue=catalogue_script(exact)
     if a.context_navigation: mount_context_navigation(exact,a.context_navigation)
     if a.mounted_review: mount_later_review(exact,a.mounted_review)
+    if a.unit6_linked_worksheets: mount_unit6_linked_worksheets(exact)
     u6=HERE.parent/'workbench-next/unit6-pr03'
     worksheet=HERE.parent/'workbench-next/a4-print'
     u7=HERE.parent/'workbench-next/unit7-native-layout'

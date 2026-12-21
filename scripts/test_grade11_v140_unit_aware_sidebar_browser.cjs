@@ -230,6 +230,12 @@ async function main(){
      ['unit-02-concept-lab.html',2,'#angleRange','#dotValue'],
      ['unit-03-motion-lab.html',3,'#uRange','#motionV'],
      ['unit-03-collision-lab.html',3,'#m1','#momentumValue'],
+     ['unit-04-rotation-lab.html',4,'#arcRadius','#arcLength'],
+     ['unit-04-centripetal-lab.html',4,'#speed','#fc'],
+     ['unit-04-angular-momentum-lab.html',4,'#rotorMass','#moment'],
+     ['unit-04-centrifuge-lab.html',4,'#rpm','#ac'],
+     ['unit-04-artificial-gravity-lab.html',4,'#stationRPM','#artificialAcceleration'],
+     ['unit-05-work-energy-lab.html',5,'#graphDistance','#graphWork'],
    ]){
     const lab=await browser.newPage({viewport:{width,height:840}});
     // Local source fixture must not rely on production telemetry or identity.
@@ -274,7 +280,7 @@ async function main(){
   if(browser)await browser.close();
   await new Promise(ok=>server.close(ok));
  }
- assert.equal(results.length,19);
+ assert.equal(results.length,37);
  assert.equal(screenshots.length,3);
  const after=Object.fromEntries(protectedPaths.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]));
  assert.deepEqual(after,before,'Read-only browser navigation QA mutated protected sources');
@@ -284,6 +290,6 @@ async function main(){
   screenshots,liveTeacherAuthTested:false,officialVideosPublished:false,
   grade11Unit6FormalExamReleased:false,originalPublicMCQsUnchanged:true
  },null,2)+'\n');
- console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, three standalone Lab journeys, 1280/390/320px and 3 screenshots.');
+ console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, nine standalone Lab journeys, 1280/390/320px and 3 screenshots.');
 }
 main().catch(err=>{console.error('V140 FAILED:',err.stack||err);process.exitCode=1;try{server.close()}catch{}});

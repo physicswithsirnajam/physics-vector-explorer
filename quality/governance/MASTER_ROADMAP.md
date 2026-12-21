@@ -213,3 +213,11 @@ publication change. The one-resource formula-sheet access rehearsal is local;
 public/static exposure and hosted enforcement are separate open gates.
 Independent signing, recovery and owner authorization remain in force.
 Unit 11 is on hold.
+
+The [hosted formula-sheet acceptance plan](HOSTED_FORMULA_SHEET_PILOT_PLAN.md)
+defines a synthetic, isolated provider rehearsal and secure rollback after
+emulator validation only. No provider is provisioned, and production access
+or publication remains unauthorized. The private local Unit 6 worksheets run
+through the existing preview server on the canonical route; they do not
+replace Run #14. The prior exact draft b36436fac5293 had all 137 hosted workflow
+records verified (135 successful, two expected scope skips).

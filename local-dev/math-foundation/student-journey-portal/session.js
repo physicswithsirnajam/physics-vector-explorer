@@ -3,6 +3,7 @@
  const mount=document.querySelector('#psn-journey-session');
  if(!mount)return;
  const $=sel=>mount.querySelector(sel);
+ const mirrors=[...document.querySelectorAll('[data-psn-session-pathway]')];
  const exercise={
   energy:{label:'Unit 5 · Work and Energy',heading:'Kinetic energy: What changes when speed or mass changes?',prediction:'A 2 kg cart doubles its speed from 2 to 4 m/s. Predict how its kinetic energy changes.',pred:'It quadruples',solve:'The same 2 kg cart moves at 3 m/s. Enter its kinetic energy in joules.',answer:9,wrong:'Use Eₖ = ½mv²: multiply half the mass by the square of 3 m/s.',reason:'The mass is unchanged, so doubling speed multiplies energy by 2² = 4.',transfer:'At the same 3 m/s, replace the 2 kg cart with a 4 kg cart. Enter its kinetic energy in joules.',newAnswer:18,condition:'Speed is fixed. At fixed speed, kinetic energy is proportional to mass.',wrongCondition:'Doubling mass has the same squared effect as doubling speed.',newWrong:'Keep 3 m/s fixed: ½ × 4 kg × (3 m/s)².',inputLabel:'Cart speed (m/s)',legend:'Cart speed at fixed mass 2 kg',instruction:'Move the slider to 2 m/s and 4 m/s. Compare kinetic energy with the mass unchanged.',calculate:v=>'Kinetic energy = ½ × 2 kg × ('+v+' m/s)² = '+(v*v)+' J.',simulation:'../portal/simulations.html?unit=5',simulationLabel:'Explore more Work and Energy simulations',next:['Compare 2 m/s and 4 m/s at the same 2 kg mass.','Use Eₖ = ½mv² to solve for 3 m/s.','Explain why the speed ratio is squared and then change the mass instead.','Contrast doubling mass at fixed speed with doubling speed at fixed mass.'],recognition:'You used the squared speed relationship and transferred it to a new mass at fixed speed.'},
 
@@ -28,6 +29,46 @@
  const labels=['Predict','Explore','Solve','Explain','Apply'];
  const descriptions=['Make a prediction before comparing the model.','Observe both model settings.','Calculate with units and the original conditions.','Describe the physical relationship.','Test the same principle in a new situation.'];
  const progress=u=>{const s=states[u];return s?{available:true,milestones:{predict:!!s.predicted,explore:s.seen.has(2)&&s.seen.has(4),solve:!!s.solve,explain:!!s.explain,transfer:!!s.transfer}}:{available:false,milestones:{}};};
+ const resumeStage=s=>!s.predicted?0:!(s.seen.has(2)&&s.seen.has(4))?1:!s.solve?2:!s.explain?3:4;
+ function bestNext(){
+  const candidates=['waves','fluids','energy'];
+  return candidates.filter(unit=>states[unit].predicted&&!states[unit].transfer)
+   .sort((a,b)=>resumeStage(states[b])-resumeStage(states[a]))[0]||
+   candidates.find(unit=>!states[unit].transfer)||null;
+ }
+ function renderPathways(){
+  if(!mounted)return;
+  const unit=bestNext();
+  for(const outlet of mirrors){
+   // Reuse the anchor so a model update cannot replace a keyboard focus target.
+   let section=outlet.firstElementChild;
+   if(!section){
+    section=document.createElement('section');
+    const id='session-pathway-'+outlet.dataset.psnSessionPathway;
+    section.className='psn-session-pathway-card';section.setAttribute('aria-labelledby',id);
+    section.innerHTML='<h3 id="'+id+'">Your next learning step</h3><p></p><a href="#revision-and-challenges"></a>';
+    const anchor=section.querySelector('a');
+    anchor.addEventListener('click',event=>{
+     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+     const target=bestNext();
+     if(target){selected=target;states[target].active=resumeStage(states[target]);$('#psn-session-unit').value=target;render();}
+     // Preserve actual workspace routing; focus after its hash handler shows the panel.
+     setTimeout(()=>{if(mounted)$('#psn-session-title')?.focus();},0);
+    });
+    outlet.append(section);
+   }
+   const p=section.querySelector('p'),a=section.querySelector('a');
+   if(unit){
+    const active=states[unit].predicted;
+    p.textContent=exercise[unit].label+' · '+(active?'Continue at '+labels[resumeStage(states[unit])]+'. ':'Start by making a prediction. ')+'This suggestion uses only this tab.';
+    a.textContent=active?'Continue this challenge':'Start an ungraded challenge';
+   }else{
+    p.textContent='You solved, explained and applied all three methods in this tab. These are practice achievements, not formal mastery.';
+    a.textContent='Review session recognition';
+   }
+   outlet.hidden=false;
+  }
+ }
  const renderSteps=s=>[
   ['Predict',s.predicted],['Explore two inputs',s.seen.has(2)&&s.seen.has(4)],['Solve the numerical',s.solve],['Explain the method',s.explain],['Transfer to a new case',s.transfer],
  ].map(([label,yes])=>'<li>'+label+': '+(yes?'done':'not yet')+'</li>').join('');
@@ -97,6 +138,7 @@
    $('#psn-session-revision').textContent='Next revision: '+q.next[s.transfer?3:s.solve?2:s.seen.has(2)&&s.seen.has(4)?1:0];
    mount.querySelectorAll('[data-step-check]').forEach((mark,i)=>{mark.textContent=evidence[i]?' ✓':'';});
    $('#v1-note').disabled=!s.transfer;$('#v1-badge').textContent=s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.';
+   renderPathways();
   };
   mount.querySelectorAll('[data-v1-predict]').forEach(b=>b.onclick=()=>{s.predicted=true;s.prediction=b.dataset.v1Predict;mount.querySelectorAll('[data-v1-predict]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#v1-observation').textContent=observation(s,unit);feedback('Prediction recorded. Compare both model settings next.',b.parentNode);refresh();});
   const solve=$('#v1-solve');solve.onsubmit=e=>{e.preventDefault();
@@ -127,7 +169,7 @@
   refresh();
  }
  let mounted=false;
- function clear(){mount.classList.remove('psn-session-classroom');for(const unit of Object.keys(exercise))states[unit]=fresh();selected='waves';mount.replaceChildren();mount.hidden=true;mounted=false;}
+ function clear(){mount.classList.remove('psn-session-classroom');for(const unit of Object.keys(exercise))states[unit]=fresh();selected='waves';mount.replaceChildren();mount.hidden=true;for(const outlet of mirrors){outlet.replaceChildren();outlet.hidden=true;}mounted=false;}
  function sync(){
   const dashboard=document.querySelector('#dashboard-screen');
   const learner=document.querySelector('#enrolled-learner-content');

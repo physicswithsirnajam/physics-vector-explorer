@@ -218,3 +218,15 @@ changed-state/validity cases and 11 linked methods, and corrected projector
 contrast and primary print structure. PR01/03/04/05/06 remain partial:
 linked worked explanation and variant A4/projector gates still need closure.
 No qualified-teacher or publication decision follows from the private count.
+
+The second December 21 checkpoint closes the five prior partial Unit 6
+dispositions: **all seven Unit 6 primaries and their eleven linked methods now
+clear private risk-based AI technical review, bringing the total to 22/112**
+(90 open). The linked method suite checks 28 accepted and 12 denied model
+states, 72 numerical comparisons, 320/1280 keyboard and layout, 1280×720
+projector, 22 valid A4 sheets and two invalid-state A4 specimens with no
+stale results. Primary A4 uses a second page when it makes the work clearer.
+The actual canonical linked worksheet route is composed by the existing
+loopback preview server; neither production access nor release authorization
+has changed. Teacher, physical, rights and hosted/provider gates remain
+distinct. See the per-record register and consolidated human review queue.

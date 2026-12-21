@@ -28,3 +28,12 @@ primary menu, no internal entitlement probe, keyboard exit with focus return,
 live model change, and the original link back to the unit desk. These legacy
 static study URLs remain publicly reachable during transition; their menus add
 no grant and do not change the sign-in page or enrollment policy.
+
+### Rotational and Work/Energy simulation cohort
+
+Six more canonical public simulations use the exact same compact drawer:
+Unit 4 Rotation, Centripetal Force, Angular Momentum, Centrifuge and
+Artificial Gravity, and Unit 5 Work/Energy. V140 now exercises 18 additional
+width/route combinations (320, 390 and 1280 px), current context and return,
+keyboard focus release, and a live numeric update after closing the menu.
+No scope change for public entry, course visibility or learner authorization.

@@ -34,11 +34,13 @@ const stub=(name,mode)=>{
   if(mode!=='enrolled'){
    await page.locator(mode==='signedOut'?'#login-form':'#enrollment-gate').waitFor({state:'visible'});
    assert.equal(await mount.isVisible(),false);assert.equal(await mount.locator('button').count(),0);
+   assert.equal(await page.locator('[data-psn-session-pathway] a').count(),0);
   }else{
    const click=async locator=>{await locator.waitFor({state:'visible'});await locator.press('Enter');};
    const step=n=>mount.locator(`[data-v1-stage-index="${n}"]`);
-   await click(page.getByRole("button",{name:"Open unit resources menu"}));
-   await click(page.locator("#psn-resource-drawer").getByRole("link",{name:"Revision and Challenges",exact:true}));
+   const dashboardPath=page.locator('[data-psn-session-pathway=dashboard]');
+   const hubPath=page.locator('[data-psn-session-pathway=hub]');
+   await click(dashboardPath.getByRole('link',{name:'Start an ungraded challenge'}));
    await page.waitForURL("**/#revision-and-challenges");
    await mount.waitFor({state:'visible'});
    const storage=()=>page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]);
@@ -60,6 +62,13 @@ const stub=(name,mode)=>{
 
    await click(step(2));await click(mount.getByRole('button',{name:'Check this calculation'}));
    assert.match(await mount.locator('#v1-feedback').innerText(),/Correct/);
+   await click(mount.getByRole('link',{name:'Browse revision topics'}));
+   await hubPath.waitFor({state:'visible'});
+   assert.match(await hubPath.innerText(),/Waves · Continue at Explain/);
+   await click(hubPath.getByRole('link',{name:'Continue this challenge'}));
+   await mount.waitFor({state:'visible'});
+   assert.equal(await step(3).getAttribute('aria-current'),'step');
+   assert.match(await mount.locator('#v1-check-count').innerText(),/^1 of 3/);
    await click(step(3));await mount.locator('input[name=why][value=correct]').check();
    await click(mount.getByRole('button',{name:'Check my explanation'}));await click(step(4));
    await mount.locator('#v1-transfer-value').fill('2');
@@ -171,6 +180,7 @@ const stub=(name,mode)=>{
    assert.deepEqual(await storage(),before);
    await page.locator('#signout').click();await page.locator('#login-form').waitFor({state:'visible'});
    assert.equal(await mount.locator('button').count(),0);
+   assert.equal(await page.locator('[data-psn-session-pathway] a').count(),0);
   }
   assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
   console.log(mode,width,'passed (exact actual markup and account scripts, synthetic SDK)');

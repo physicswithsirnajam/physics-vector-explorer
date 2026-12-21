@@ -1228,7 +1228,28 @@
     },
     "renovationPriority": {
       "ownerDirectedOn": "2026-12-20",
-      "status": "combined_run13_verified_live_next_cohort_private",
+      "status": "protected_run14_live_renovation_v1_private",
+      "verifiedOperationalBaseline": {
+        "source": "1b6cff27759cdc8961fc8315e044cf988079bd1f",
+        "protectedRunNumber": 14,
+        "runId": 50613078709,
+        "publishedFiles": 459,
+        "retainedActivities": 112,
+        "provisionalMCQs": 3206,
+        "publicEntry": "sign_in_only"
+      },
+      "privateV1Checkpoint": {
+        "date": "2026-12-21",
+        "priorVerifiedDraft": "b36436fac5293affc153c6ecd1b9d7072167f24f",
+        "priorHostedInventory": {"total": 137, "successful": 135, "expectedScopeSkips": 2, "failed": 0},
+        "currentReviewRegister": "quality/governance/PORTAL_V1_ACTIVITY_REGISTER.csv",
+        "privateTechnicalReady": 22,
+        "openActivities": 90,
+        "unit6PrimaryReady": 7,
+        "unit6LinkedMethodsReviewed": 11,
+        "deploymentAuthorized": false,
+        "hostedEntitlementValidated": false
+      },
       "verifiedCombinedRelease": {
         "source": "bce0c3332d903198c3c7ce99a6386de4e63fd155",
         "runId": 50596095131,
