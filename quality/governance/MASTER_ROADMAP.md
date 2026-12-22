@@ -321,3 +321,41 @@ The [101-activity receipt](V1_101_ACTIVITY_INTEGRATION_RECEIPT.md) records
 Unit 1 at 11/15, Unit 4 at 18/25 and 86/124 compact navigation contexts.
 Eleven technical dispositions remain. The eight-topic Student Journey and
 separate Phase A diagnostics do not change academic or release authority.
+
+### 22 December: R6 consolidation and integration preparation
+The fingerprinted R6 private visual baseline is open for owner review; retain the
+separate original 112-activity/16-batch acceptance build. The local 11-path
+source integration candidate ports all ten tab-only ungraded challenges using
+the existing real enrollment presentation lifecycle, with fixtures outside
+candidate source. Complete V343 local regression passed. The separate 462-file
+unsigned compositional rehearsal against Run #14 retains exact activity records,
+banks, identity and authorization source. The full protected Lab workbench
+selection, exact successor profile, signatures and independent encrypted recovery
+remain separate gates. Hosted enrollment enforcement is not verified; legacy
+Unit 2 formula sheet exposure remains a release blocker. At that local checkpoint draft PR #589 had not changed remotely; its hosted
+152+2 result applies only to the prior exact head. See the programme and academic registers. Unit 7 Phase A has 33 private
+held repairs within unchanged 240/102/138 counts; no new scored item, distinct
+demand credit or syllabus phase completion. Retain qualified-teacher, device,
+rights and protected publication judgments separately. Unit 11 remains on hold.
+
+### Prior local integrated milestone
+
+The protected workbench presentation was adapted to neutral assets and combined
+with the R6 source candidate and exact standalone return corrections in a
+497-file unsigned local rehearsal. All 112 records retained; targeted numerical,
+route, mobile, projector and print evidence is kept separately from formal
+scientific/human/rights acceptance. V343 full local verification and 80 simulation
+route-width checks passed. Hosted enforcement and independent encrypted recovery
+remain unverified; this was not a release authorization. Unit 7 repair total
+33 at this checkpoint.
+
+### Draft integration scope
+The 44-path source candidate plus one targeted historical branding-check correction retains the original academic holdings and
+publication boundaries. The latest targeted assessment selection and enrolled
+Progress layout changes are presentation-only. Any synchronized draft revision
+requires its own exact hosted verification; production Run #14 and all signing,
+recovery, teacher, rights and hosted enrollment gates remain unchanged.
+
+The latest private Phase A cohort adds six independently reviewed repairs to
+the same held originals: 39 repaired, 99 other held, with 240 original IDs,
+102 provisional and 138 held unchanged. No credit, activation or release.

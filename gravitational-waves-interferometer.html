@@ -157,4 +157,4 @@ function setup(){document.querySelectorAll('.tab').forEach(btn=>btn.addEventList
 let last=0;function tick(ms){let dt=last?Math.min(.07,(ms-last)/1000):0;last=ms;if(!document.hidden){if(bPlay)btime+=dt*(+$('bSpeed').value);if(active==='binary')drawBinary(btime);if(active==='strain'){if(sPlay){$('sPhase').value=(+$('sPhase').value+dt*45)%360;updateS()}else drawStrain()}if(active==='interferometer'&&iPlay){$('iPhase').value=(+$('iPhase').value+dt*45)%360;updateI()}}requestAnimationFrame(tick)}setup();requestAnimationFrame(tick);
 </script>
  <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

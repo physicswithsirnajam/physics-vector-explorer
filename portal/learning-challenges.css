@@ -1,0 +1,78 @@
+#psn-journey-session [hidden]{display:none!important}
+#psn-journey-session{border-top:1px solid #9cb4cb;margin-top:1rem;padding-top:1rem;overflow-wrap:anywhere}
+#psn-journey-session .v1-step-nav,#psn-journey-session .v1-step-actions,#psn-journey-session .v1-choice-row{display:flex;flex-wrap:wrap;gap:.45rem}
+#psn-journey-session button{min-height:44px;max-width:100%;white-space:normal;cursor:pointer}
+#psn-journey-session :is(button,input,summary,a):focus-visible{outline:3px solid #134a7b;outline-offset:2px}
+#psn-journey-session [aria-current="step"],#psn-journey-session [aria-pressed="true"]{background:#123659;color:#fff}
+#psn-journey-session .v1-step-panel,#psn-session-note{background:#eef5fc;border:1px solid #9cb4cb;padding:.75rem;margin-block:.75rem}
+#psn-journey-session fieldset,#psn-journey-session input:not([type=radio]):not([type=checkbox]){min-width:0;max-width:100%}
+#psn-journey-session fieldset label{display:block;padding:.25rem 0}
+#psn-session-frequency{display:block;width:min(22rem,100%);min-height:44px}
+#psn-journey-session .v1-step-feedback{min-height:1.5em}
+#psn-journey-session #psn-session-unit{display:block;min-height:44px;max-width:100%;margin-block:.35rem .65rem;background:#fff;color:#123659}
+#psn-journey-session #psn-session-unit:focus-visible{outline:3px solid #134a7b;outline-offset:2px}
+
+/* Session-only learning panel: readable without colour or motion. */
+#psn-journey-session{--sj-ink:#142e50;--sj-accent:#245785;--sj-surface:#f4f8fc;--sj-gold:#edc65f;color:var(--sj-ink);scroll-margin-top:4rem}
+#psn-journey-session .psn-session-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.2rem .65rem;margin-bottom:.85rem}
+#psn-journey-session .psn-session-toolbar label{grid-column:1/-1;font-size:.9rem;font-weight:700}
+#psn-journey-session #psn-session-unit{margin:0;width:100%;border:1px solid #8aa2bb;border-radius:.5rem;padding:.3rem}
+#psn-journey-session button{border-radius:.5rem;border:1px solid #8aa2bb;background:#fff;color:var(--sj-ink);padding:.38rem .62rem;font:inherit;font-weight:700}
+#psn-journey-session button:is([aria-current=step],[aria-pressed=true]){background:var(--sj-ink);color:#fff}
+#psn-journey-session button:disabled{opacity:.62;cursor:not-allowed}
+#psn-journey-session .v1-step-nav button{flex:1 0 auto}
+#psn-journey-session #psn-session-title{font-size:clamp(1.22rem,3vw,1.8rem);line-height:1.23;margin:.65rem 0}
+#psn-journey-session :is(.notice,.v1-step-meta){margin:.4rem 0}
+#psn-journey-session .v1-step-evidence{margin:.5rem 0}
+#psn-journey-session #psn-session-progress{width:100%;height:.55rem;accent-color:#237062;display:block;margin:.35rem 0 .6rem}
+#psn-journey-session :is(.v1-step-panel,.psn-session-recognition,.psn-session-revision-card){border:1px solid #a8bacb;border-radius:.7rem;padding:clamp(.65rem,2.6vw,1.1rem);background:var(--sj-surface);margin:.65rem 0}
+#psn-journey-session :is(.v1-step-panel,.psn-session-recognition,.psn-session-revision-card)>h4{font-size:1.08em;margin:0 0 .45rem}
+#psn-journey-session .psn-session-earned{border-inline-start:4px solid #267065;background:#eff8f4}
+#psn-journey-session .psn-session-revision-card{border-inline-start:4px solid #285c89}
+#psn-journey-session .psn-session-revision-card p{margin:0}
+#psn-journey-session .v1-step-feedback:not(:empty){border-inline-start:3px solid #285c89;background:#eaf4ff;padding:.55rem .75rem;margin:.55rem 0}
+#psn-journey-session .v1-step-feedback:empty{min-height:0;margin:0}
+#psn-journey-session .v1-step-panel fieldset{border:1px solid #8aa2bb;border-radius:.55rem;padding:.5rem .65rem}
+#psn-journey-session .v1-step-panel fieldset label{padding:.4rem 0}
+#psn-journey-session #psn-session-model{font-weight:750}
+#psn-journey-session :is(.v1-solve,.v1-transfer) button,#psn-journey-session .v1-step-actions button:last-child{background:var(--sj-ink);color:#fff}
+#psn-journey-session .milestone{border-inline-start:3px solid #377a68;padding-inline-start:.55rem}
+#psn-journey-session.psn-session-classroom{font-size:clamp(1.15rem,2.4vw,1.65rem);background:#fff;border:2px solid var(--sj-accent);border-radius:1rem;padding:clamp(.55rem,2vw,1.25rem)}
+#psn-journey-session.psn-session-classroom :is(.v1-step-panel,.v1-step-nav){font-size:1em}
+#psn-journey-session.psn-session-classroom #psn-session-title{font-size:clamp(1.35rem,3vw,2.2rem)}
+#psn-journey-session.psn-session-classroom :is(.v1-step-evidence,.psn-session-recognition,.psn-session-revision-card,.v1-stage>.actions:not(.v1-step-actions),#psn-session-note){display:none}
+@media(max-width:440px){
+ #psn-journey-session .psn-session-toolbar{grid-template-columns:1fr}
+ #psn-journey-session .v1-step-nav button{flex-basis:29%}
+}
+@media(prefers-reduced-motion:reduce){#psn-journey-session *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+#psn-journey-session.psn-session-classroom .v1-step-panel{scroll-margin-top:7rem}
+#psn-journey-session.psn-session-classroom .v1-step-panel :is(p,fieldset){margin-block:.45rem}
+
+#psn-journey-session .v1-badge-shelf{border-top:1px solid #aab6c9;padding-block:.55rem}
+#psn-journey-session .v1-badge-shelf summary{cursor:pointer;font-weight:700}
+#psn-journey-session #v1-badge-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem;padding:0;list-style:none;margin:.5rem 0}
+#psn-journey-session .v1-transfer-badge{display:flex;align-items:center;gap:.55rem;padding:.4rem .55rem;border:1px solid #9aaac0;border-radius:.5rem;background:#f7f9fc;color:#14284b}
+#psn-journey-session .v1-transfer-badge.is-earned{background:#fff5d5;border-color:#8d6a13}
+#psn-journey-session .v1-transfer-badge svg{width:1.65rem;height:1.65rem;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#psn-journey-session .v1-transfer-badge small{display:block;font-size:.8rem}
+#psn-journey-session.psn-session-classroom .v1-badge-shelf{display:none}
+
+.psn-session-pathway-card{margin-block:.6rem 1rem;padding:.8rem 1rem;border:1px solid #879db9;border-inline-start:4px solid #17487c;border-radius:.55rem;color:#14284b;background:#eef5ff}
+.psn-session-pathway-card h3,.psn-session-pathway-card p{margin:0 0 .3rem;color:inherit}
+.psn-session-pathway-card a{color:#093e76;text-decoration:underline;font-weight:700}
+.psn-session-pathway-card a:focus-visible{outline:3px solid #093e76;outline-offset:3px}
+
+#v1-skill-map{list-style:none;margin:.45rem 0;padding:0;display:grid;gap:.3rem}
+#v1-skill-map li{display:grid;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr) auto;align-items:center;gap:.4rem}
+#v1-skill-map meter{width:100%;height:1rem;accent-color:#135f4b}
+#v1-skill-map strong{font-variant-numeric:tabular-nums;color:#14284b}
+
+.psn-session-progress-card ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem;padding:0}
+.psn-session-progress-card li{display:grid;gap:.18rem;padding:.55rem;border:1px solid #aab6c9;border-radius:.5rem}
+.psn-session-progress-card li span{font-size:.9rem}
+.psn-session-progress-card li a:focus-visible{outline:3px solid #73530a;outline-offset:3px}
+
+.psn-session-progress-card li[hidden]{display:none}
+.psn-session-progress-card :is(label,select){display:block}
+.psn-session-progress-card select{max-width:100%;min-height:44px}

@@ -81,4 +81,4 @@ function build(){N.forEach((q,i)=>{const d=document.createElement('div');d.class
 M.forEach((q,i)=>{const d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtag">Concept ${i+1} · D-11 / D-12</div><p>${q.q}</p><div class="options" id="op${i}"></div><div class="feedback" id="mf${i}" aria-live="polite"></div>`;$('mcqs').appendChild(d);q.opts.forEach((opt,j)=>{const b=document.createElement('button');b.className='option';b.textContent='ABCD'[j]+'. '+opt;b.onclick=()=>{d.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===q.right;if(ok)mOK.add(i);feedback($('mf'+i),ok,(ok?'Correct. ':'Try again. ')+q.why);score()};$('op'+i).appendChild(b)})})}
 update();build();requestAnimationFrame(tick);window.addEventListener('resize',()=>{if(state.tab==='string')drawString();if(state.tab==='pipe')drawPipe();if(state.tab==='compare')drawCompare()});
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

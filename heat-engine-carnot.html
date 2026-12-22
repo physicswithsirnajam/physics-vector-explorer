@@ -124,4 +124,4 @@ function showMcq(){const q=mcqs[mi];$('mcqSelect').value=mi;$('mcqQuestion').tex
 $('mcqSelect').onchange=()=>{mi=+$('mcqSelect').value;showMcq()};$('mcqNext').onclick=()=>{mi=(mi+1)%mcqs.length;showMcq()};$('mcqRestart').onclick=()=>{mi=0;chosen={};showMcq()};showMcq();
 function tick(ts){let dt=lastTime?Math.min(70,ts-lastTime):16;lastTime=ts;if(runningEngine)enginePhase+=dt*.002;if(selectedTab==='engine')drawEngine();if(runCycle){cycleProgress+=dt/3000;if(cycleProgress>=4)cycleProgress-=4;if(selectedTab==='carnot')drawCarnot()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

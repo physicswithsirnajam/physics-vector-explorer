@@ -1,0 +1,105 @@
+/* Shared presentation only; no visibility changes to account or eligibility gates. */
+.psn-student-disclosure > summary { cursor: pointer; font-weight: 700; padding-block: .65rem; }
+.psn-student-disclosure > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media screen {
+  #psn-global-nav ~ .psn-local-directory-header .brand,
+  #psn-global-nav ~ .psn-framework-context-header .brand img,
+  #psn-global-nav ~ .psn-framework-context-header .brand strong,
+  #psn-global-nav ~ .psn-practice-context-header .brand,
+  #psn-global-nav ~ .psn-builder-context-header .brand,
+  #psn-global-nav ~ .wrap .psn-student-guide-header .brand { display: none; }
+}
+.psn-local-directory-header nav { gap: .4rem 1rem; }
+@media (max-width: 600px) {
+  #my-progress .progress-section-head { gap: .6rem; }
+  #builderForm .panel-heading { margin-bottom: .65rem; }
+}
+@media print {
+  #progress-content .psn-student-disclosure { display: contents; }
+  #progress-content .psn-student-disclosure::details-content { content-visibility: visible; }
+}
+@media (max-width: 600px) {
+  .learning-hub .hub-resource-controls { grid-template-columns: minmax(0, 1fr); }
+  .learning-hub .hub-resource-controls > * { grid-column: 1 / -1; min-width: 0; }
+}
+
+/* Targeted R6-consolidation improvement; no display overrides on authenticated content. */
+.psn-builder-eligibility { margin: 0 0 .35rem; padding: .65rem .8rem; border: 1px solid #f2d8a2; border-radius: .65rem; background: #fff7e8; color: #63451e; font-size: .875rem; line-height: 1.45; }
+.psn-builder-support { margin: 0 0 .9rem; border: 1px solid var(--border); border-radius: .75rem; padding-inline: .8rem; background: #fff; color: #18364f; }
+.psn-builder-support .notice { margin-block: 0 .5rem; }
+.psn-builder-support > p { margin-top: .5rem !important; margin-bottom: .65rem; }
+.psn-simulation-lab-discovery { margin-block: .6rem; }
+.psn-simulation-lab-discovery details { border: 1px solid #5a7197; border-radius: .65rem; padding-inline: .8rem; }
+.psn-simulation-lab-discovery summary { color: #f2cb75; }
+.psn-simulation-lab-discovery details h2 { font-size: 1.15rem; }
+.psn-simulation-lab-discovery li a { display: inline-block; padding-block: .25rem; }
+@media screen {
+  .psn-builder-context-header ~ .wrap .hero { padding-block: 1rem .6rem; }
+  .psn-builder-context-header ~ .wrap .hero h1 { margin-block: .25rem; }
+  #builderForm .unit-option { font-size: .875rem; }
+  #builderForm .unit-status { font-size: .75rem; }
+  #builderForm .unit-toolbar .text-button { min-height: 36px; font-size: .825rem; }
+}
+@media screen and (max-width: 600px) {
+  .psn-builder-context-header .topbar-inner { padding-block: .5rem; }
+  .psn-builder-context-header ~ .wrap .hero h1 { font-size: 1.65rem; }
+  #builderForm .unit-option { min-height: 44px; }
+  #builderForm .units { max-height: 19rem; }
+  #builderForm .unit-option input { width: 18px; height: 18px; }
+  .psn-local-directory-header { padding-block: .5rem; }
+  .psn-local-directory-header nav { gap: .35rem .8rem; font-size: .875rem; }
+  .psn-local-directory-header ~ main { padding-top: 1rem; }
+  .psn-local-directory-header ~ main h1 { font-size: 1.75rem; line-height: 1.2; }
+  .psn-local-directory-header ~ main .controls { margin-block: .75rem; gap: .6rem; }
+}
+
+/* Compact signed-in presentation, gated by the existing real enrollment class.
+   Signed-out/unenrolled branding, authentication and account controls are untouched. */
+@media screen {
+  body.psn-portal-enrollment-approved #psn-global-nav ~ header.topbar .wordmark,
+  body.psn-portal-enrollment-approved #psn-global-nav ~ header.topbar .stage-label { display: none; }
+  body.psn-portal-enrollment-approved #psn-global-nav ~ header.topbar {
+    justify-content: flex-end; padding-block: .4rem;
+  }
+  body.psn-portal-enrollment-approved #dashboard-screen.dashboard { padding-top: 1.25rem; }
+  body.psn-portal-enrollment-approved #dashboard-screen.dashboard h1 {
+    font-size: clamp(1.85rem, 4vw, 2.8rem); margin-block: .5rem .35rem;
+  }
+  body.psn-portal-enrollment-approved #dashboard-screen .dashboard-subtitle { margin-block: .35rem .8rem; line-height: 1.5; }
+  body.psn-portal-enrollment-approved #dashboard-screen .enrollment-current { margin-block: .65rem; padding-block: .5rem; }
+  body.psn-portal-enrollment-approved #my-progress { margin-top: 1.25rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stats { margin-block: .85rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stat span { font-size: .75rem; }
+}
+@media screen and (max-width:600px) {
+  body.psn-portal-enrollment-approved #psn-global-nav .psn-nav-title { min-width: 0; white-space: normal; gap: 4px; }
+  body.psn-portal-enrollment-approved #psn-global-nav .psn-nav-title span {
+    display: inline; max-width: 6.2rem; line-height: 1.15; font-size: .7rem;
+  }
+  body.psn-portal-enrollment-approved #dashboard-screen .account-strip { gap: .4rem; padding: .5rem .65rem; overflow-wrap: anywhere; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stat { padding: .65rem .35rem; }
+}
+
+/* Keep the native assessment selection readable on narrow screens. Preserve values and keyboard behavior. */
+@media screen and (max-width:600px) {
+  #builderForm select#scope { min-width:0; font-size:.875rem; padding-inline:.55rem; min-height:44px; }
+}
+/* Compact the selected Progress panel without hiding identity, grade or account actions. */
+@media screen {
+  body.psn-portal-enrollment-approved #dashboard-screen:has(#my-progress:not([hidden])) > h1 { font-size:clamp(1.5rem,3.2vw,2.25rem); margin-block:.25rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-section-head h2 { font-size:clamp(1.45rem,3vw,1.8rem); margin-block:.25rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-section-head p { margin-block:.3rem .5rem; }
+  body.psn-portal-enrollment-approved #my-progress .psn-profile-actions { margin-block:.5rem; gap:.5rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-status { margin-top:.5rem; }
+}
+@media screen and (max-width:600px) {
+  body.psn-portal-enrollment-approved #dashboard-screen:has(#my-progress:not([hidden])) { padding-top:.65rem; }
+  body.psn-portal-enrollment-approved #dashboard-screen:has(#my-progress:not([hidden])) > .dashboard-subtitle { font-size:.875rem; margin-block:.2rem .45rem; }
+  body.psn-portal-enrollment-approved #my-progress { margin-top:.65rem; padding:.75rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-section-head { gap:.4rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stats { gap:.45rem; margin-block:.6rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stat { padding:.5rem .35rem; }
+  body.psn-portal-enrollment-approved #my-progress .progress-stat strong { font-size:1.35rem; }
+  body.psn-portal-enrollment-approved #my-progress .psn-profile-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  body.psn-portal-enrollment-approved #my-progress .psn-profile-actions .btn { white-space:normal; min-height:44px; padding:.45rem; margin:0; display:flex; align-items:center; }
+}

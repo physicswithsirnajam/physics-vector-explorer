@@ -54,4 +54,4 @@ function init(){practiceInit();document.querySelectorAll('.tab').forEach(b=>b.ad
 function refresh(){if(tab==='heat'){heatView();heatCanvas(performance.now());}if(tab==='entropy'){entropyView();entropyCanvas(performance.now());}if(tab==='fridge'){fridgeView();fridgeCanvas(performance.now());}}
 function loop(now){if(!heatLast)heatLast=now;const dt=Math.min(.08,Math.max(0,(now-heatLast)/1000));heatLast=now;if(tab==='heat'){if(heatRun){let v=num('hTime')+dt*8;if(v>=160){v=160;heatRun=false;$('heatPlay').textContent='▶ Play';}set('hTime',Math.min(160,Math.round(v*10)/10));heatView();}heatCanvas(now);}if(tab==='entropy')entropyCanvas(now);if(tab==='fridge')fridgeCanvas(now);requestAnimationFrame(loop);}document.addEventListener('DOMContentLoaded',init);
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

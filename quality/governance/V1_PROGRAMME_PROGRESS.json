@@ -178,5 +178,91 @@
       "batchCount": 16
     }
   },
+  "privateR6Consolidation": {
+    "date": "2026-12-22",
+    "sourceEvidenceHead": "5a645c1b515a2c346d07400e81c2a7cb6090d949",
+    "hostedPreviousExactHead": {
+      "pass": 152,
+      "expectedSkips": 2,
+      "fail": 0,
+      "pending": 0
+    },
+    "localSourceCandidate": {
+      "runtimeAndQCPaths": 11,
+      "additionalGovernancePaths": 3,
+      "v343FullRegressionPassed": true,
+      "publicBridgeChallenges": 10,
+      "syntheticFixtureFilesInRuntimeCandidate": 0,
+      "pushed": false
+    },
+    "lab": {
+      "frozen112TechnicalReview": true,
+      "localUnsignedPartialCompositionFiles": 462,
+      "localSignedParentRecoveryDigestMatches": true,
+      "independentEncryptedRecoveryComplete": false,
+      "fullProtectedSuccessorReady": false
+    },
+    "enrollment": {
+      "hostedProviderCasesExecuted": 0,
+      "legacyReferences": 10,
+      "discoverySources": 5,
+      "publicOriginExposureOpen": true
+    },
+    "humanReview": {
+      "frozenBatches": 16,
+      "formalV1Acceptance": false
+    },
+    "phaseA": {
+      "originals": 240,
+      "provisional": 102,
+      "held": 138,
+      "privateRepairs": 33,
+      "noRuntimeOrCreditDelta": true
+    },
+    "releaseAuthorized": false
+  },
+  "priorLocalIntegrationMilestone": {
+    "date": "2026-12-22",
+    "sourceScope": "44 local paths including governance and 30 exact simulation return links",
+    "unsignedReviewPaths": 497,
+    "frozenR6Unchanged": true,
+    "localOnly": true,
+    "sourcePushed": false,
+    "laboratoryRecords": 112,
+    "simulationRouteWidthChecks": 80,
+    "V343FullLocalRegression": true,
+    "studentJourneyChallenges": 10,
+    "phaseA": {
+      "existingOriginals": 240,
+      "provisional": 102,
+      "held": 138,
+      "privateRepairs": 33,
+      "otherHeld": 105,
+      "newlyActivated": 0,
+      "distinctDemandCreditGranted": 0
+    },
+    "formalV1Accepted": false,
+    "independentEncryptedRecoveryVerified": false,
+    "hostedEnrollmentVerified": false,
+    "protectedPublicationAuthorized": false,
+    "scopeNote": "Historical local checkpoint before subsequent conditional draft integration; no release"
+  },
+  "draftSourceIntegration": {
+    "scope": "44 reviewed public-safe source paths plus narrowly scoped V98-N test-contract correction (45 total)",
+    "priorSourceHead": "5a645c1b515a2c346d07400e81c2a7cb6090d949",
+    "publicationAuthorized": false,
+    "hostedVerificationRequiredForExactRevision": true,
+    "protectedRun14Preserved": true,
+    "historicalPhaseARepairsAtLocalCheckpoint": 33,
+    "currentPhaseA": {
+      "originals": 240,
+      "provisional": 102,
+      "held": 138,
+      "privateRepairs": 39,
+      "otherHeld": 99,
+      "newlyActivated": 0,
+      "distinctDemandCreditGranted": 0
+    }
+  },
   "unit11": "on-hold"
 }
