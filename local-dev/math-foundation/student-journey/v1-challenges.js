@@ -1,0 +1,105 @@
+'use strict';
+globalThis.PsnV1Challenges = (() => {
+ const exercise={
+  energy:{prediction:'With the same cart mass, predict what happens when speed doubles.',pred:'Changes by the square of the speed ratio',solve:'A 2 kg cart moves at 5 m/s. Enter its kinetic energy in joules.',answer:25,wrong:'Use half the mass times speed squared. Keep the unit J.',reason:'The same mass and squared speed give four times the energy when speed doubles.',transfer:'The same cart slows from 6 m/s to 3 m/s. Enter the fraction of the original energy as a decimal.',newAnswer:.25,condition:'The mass stays the same.',wrongCondition:'The cart’s mass must halve when its speed halves.',newWrong:'Square the speed ratio: compare 3² with 6².'},
+  waves:{prediction:'At fixed wave speed, predict what happens when frequency doubles.',pred:'Wavelength halves',solve:'A wave travels at 12 m/s at a frequency of 5 Hz. Enter its wavelength in metres.',answer:2.4,wrong:'Divide the speed by the frequency. The result is in metres.',reason:'At fixed speed, frequency times wavelength must stay constant.',transfer:'A fixed 3 Hz source sends a wave across a stationary boundary. The speed falls from 12 m/s to 6 m/s. Enter the wavelength in the second medium, in metres.',newAnswer:2,condition:'The source remains at 3 Hz. The boundary changes speed and wavelength, not frequency.',wrongCondition:'The frequency halves at the boundary because wave speed halves.',newWrong:'Use the speed in the second medium and the frequency fixed by the source.'},
+ };
+ const states={energy:{seen:new Set()},waves:{seen:new Set()}};
+ const reasonable=(input,expected)=>input.value.trim()!==''&&Number.isFinite(input.valueAsNumber)&&Math.abs(input.valueAsNumber-expected)<1e-8;
+ const field=(id,label)=>'<label for="'+id+'">'+label+'</label><p><input id="'+id+'" type="number" step="any" inputmode="decimal" required></p>';
+ const completed=s=>Number(Boolean(s.solve))*2+Number(Boolean(s.explain))*2+Number(Boolean(s.transfer))*2;
+ const observation=(s,u)=>s.seen.has(2)&&s.seen.has(4)
+  ? (u==='waves'?'At 2 and 4 Hz the wavelength was 6 and 3 m. ':'At 2 and 4 m/s the energy was 4 and 16 J. ')+(s.prediction==='right'?'The observations support your prediction.':'The observations do not support your prediction. Use them to revise the relationship.')
+  : 'Compare settings 2 and 4 to see how the result changes.';
+ const summary=u=>{const s=states[u];return '<p>'+completed(s)+' of 6 ungraded practice points · '+(s.transfer?'Transfer practice badge earned this session.':'Badge not yet earned. Solve, explain, and apply it in a new case.')+'</p>';};
+ const labels=['Predict','Explore','Solve','Explain','Apply'];
+ const descriptions=['Make a prediction before comparing the model.','Observe both model settings.','Calculate with units and the original conditions.','Describe the physical relationship.','Test the same principle in a new situation.'];
+ const progress=u=>{const s=states[u];return s?{available:true,milestones:{predict:!!s.predicted,explore:s.seen.has(2)&&s.seen.has(4),solve:!!s.solve,explain:!!s.explain,transfer:!!s.transfer}}:{available:false,milestones:{}};};
+ const renderSteps=s=>[
+  ['Predict',s.predicted],['Explore two inputs',s.seen.has(2)&&s.seen.has(4)],['Solve the numerical',s.solve],['Explain the method',s.explain],['Transfer to a new case',s.transfer],
+ ].map(([label,yes])=>'<li>'+label+': '+(yes?'done':'not yet')+'</li>').join('');
+ function view(unit,{link,title}){
+  const q=exercise[unit],s=states[unit];if(!q)return null;
+  const step=s.active??0;
+  const nav='<nav class="v1-step-nav" aria-label="Challenge steps">'+labels.map((label,index)=>'<button type="button" data-v1-stage-index="'+index+'"'+(index===step?' aria-current="step"':'')+'>'+label+'<span data-step-check="'+index+'" aria-hidden="true"></span></button>').join('')+'</nav>';
+  const panel=(tag,index,id='')=>'<'+tag+' class="card v1-step-panel" data-v1-panel="'+index+'"'+(index===step?'':' hidden')+(id?' id="'+id+'"':'')+'>';
+  const hint=t=>'<details class="v1-step-hint"><summary>Show a hint</summary><p>'+t+'</p></details>';
+  return {title:'Predict, Explore, Solve, Explain',body:'<section class="v1-stage">'+
+  '<p class="label">'+title+' · Optional ungraded challenge</p><p class="notice">Practice points aren’t grades. Nothing is saved.</p><details class="v1-step-evidence"><summary>How evidence works</summary><p>Two points each for a correct numerical, explanation and application. Predictions and button presses earn none. Evidence clears when you leave the workspace or reload.</p></details>'+
+  '<p class="v1-step-meta"><strong id="v1-points">'+completed(s)+' of 6</strong> practice points <span id="v1-step-index"> · Step '+(step+1)+' of 5</span></p>'+nav+
+  '<details class="v1-step-evidence"><summary>Review evidence so far</summary><ul id="v1-step-status">'+renderSteps(s)+'</ul></details>'+
+  panel('section',0)+'<h2 tabindex="-1">1 · Predict</h2><p>'+q.prediction+'</p><div class="v1-choice-row" role="group" aria-label="Choose a prediction"><button type="button" data-v1-predict="right" aria-pressed="'+(s.prediction==='right')+'">Record my prediction: '+q.pred+'</button><button type="button" class="secondary" data-v1-predict="retry" aria-pressed="'+(s.prediction==='retry')+'">Record my prediction: It doubles</button></div>'+hint(unit==='waves'?'Which quantity stays fixed when frequency doubles?':'Keep the cart mass fixed and compare the role of speed.')+'</section>'+
+  panel('section',1)+'<h2 tabindex="-1">2 · Explore</h2><p>Use the model to compare input values 2 and 4, then return to the challenge.</p><p id="v1-observation">'+observation(s,unit)+'</p>'+link('simulations','Open the same unit model',unit,true)+hint('On a keyboard, focus the slider and use the arrow keys to reach both settings.')+'</section>'+
+  panel('form',2,'v1-solve')+'<h2 tabindex="-1">3 · Solve</h2>'+field('v1-solve-value',q.solve)+hint(unit==='waves'?'Wavelength equals speed divided by frequency.':'Use half the mass times the square of the speed.')+'<button>Check this calculation</button></form>'+
+  panel('form',3,'v1-explain')+'<h2 tabindex="-1">4 · Explain</h2><fieldset><legend>Why does your result make sense?</legend><label class="option"><input type="radio" name="why" value="correct"> '+q.reason+'</label><label class="option"><input type="radio" name="why" value="wrong"> The result always changes by the same additive amount.</label></fieldset>'+hint('Name the quantity that stays fixed, then connect the two quantities that change.')+'<button>Check my explanation</button></form>'+
+  panel('form',4,'v1-transfer')+'<h2 tabindex="-1">5 · Apply</h2>'+field('v1-transfer-value',q.transfer)+'<fieldset><legend>Which physical condition justifies your calculation?</legend><label class="option"><input type="radio" name="v1-condition" value="right"> '+q.condition+'</label><label class="option"><input type="radio" name="v1-condition" value="wrong"> '+q.wrongCondition+'</label></fieldset>'+hint(q.newWrong)+'<button>Check the new case</button></form>'+
+  '<p id="v1-feedback" class="status-line v1-step-feedback" role="status" aria-live="polite"></p><p class="actions v1-step-actions"><button type="button" class="secondary" id="v1-back">Previous step</button><button type="button" id="v1-next">Next step</button></p>'+
+  '<div class="card"><h2>Recognition</h2><p id="v1-badge">'+(s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.')+'</p><label class="option"><input id="v1-celebrate-opt" type="checkbox" '+(s.celebrate?'checked':'')+'> Show an optional milestone highlight</label><p class="milestone" id="v1-celebration" hidden>New case completed. Take a moment to notice what you understood.</p><button class="secondary" type="button" id="v1-note" '+(s.transfer?'':'disabled')+'>View printable sample in My Progress</button></div>'+
+  '<p class="actions">'+link('revision','Return to my revision suggestions')+'</p></section>'};
+ }
+ function bind(page,unit){
+  const q=exercise[unit],s=states[unit];if(!q)return;
+  const $=sel=>document.querySelector(sel);
+  if(page==='simulations'){
+   const slider=$('#slider');
+   if(slider){
+    let el=document.createElement('a');el.href='#v1challenge/'+unit;el.className='act';el.textContent='Return to V1 challenge';
+    const ps=document.createElement('p');ps.append(el);document.querySelector('main').append(ps);
+    slider.addEventListener('input',()=>{if(s.predicted&&[2,4].includes(Number(slider.value)))s.seen.add(Number(slider.value));});
+   }
+  }
+  if(page!=='v1challenge')return;
+  const feedback=text=>{$('#v1-feedback').textContent=text;};
+  const panels=[...document.querySelectorAll('[data-v1-panel]')],stageButtons=[...document.querySelectorAll('[data-v1-stage-index]')];
+  const draft=s.draft??={};
+  for(const id of ['v1-solve-value','v1-transfer-value']){
+   const node=$('#'+id);node.value=draft[id]??'';node.addEventListener('input',()=>{draft[id]=node.value;});
+  }
+  for(const name of ['why','v1-condition']){
+   document.querySelectorAll('input[name='+name+']').forEach(x=>{
+    x.checked=draft[name]===x.value;
+    x.addEventListener('change',()=>{if(x.checked)draft[name]=x.value;});
+   });
+  }
+  function activate(index,focus=false){
+   s.active=index;panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+   stageButtons.forEach((button,i)=>{if(i===index)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
+   $('#v1-step-index').textContent=' · Step '+(index+1)+' of 5';
+   $('#v1-back').hidden=index===0;$('#v1-next').hidden=index===4;
+   if(index<4)$('#v1-next').textContent='Continue to '+labels[index+1];
+   if(focus){feedback(descriptions[index]);panels[index].querySelector('h2').focus();}
+  }
+  stageButtons.forEach((button,i)=>button.onclick=()=>activate(i,true));
+  $('#v1-back').onclick=()=>activate(s.active-1,true);
+  $('#v1-next').onclick=()=>activate(s.active+1,true);
+  activate(s.active??0);
+  const refresh=()=>{
+   $('#v1-points').textContent=completed(s)+' of 6';$('#v1-step-status').innerHTML=renderSteps(s);
+   const evidence=Object.values(progress(unit).milestones);
+   document.querySelectorAll('[data-step-check]').forEach((mark,i)=>{mark.textContent=evidence[i]?' ✓':'';});
+   $('#v1-note').disabled=!s.transfer;$('#v1-badge').textContent=s.transfer?'Transfer practice badge earned this session.':'Badge criteria: solve, explain and apply the method in a new case.';
+  };
+  document.querySelectorAll('[data-v1-predict]').forEach(b=>b.onclick=()=>{s.predicted=true;s.prediction=b.dataset.v1Predict;document.querySelectorAll('[data-v1-predict]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#v1-observation').textContent=observation(s,unit);feedback('Prediction recorded. Compare both model settings next.',b.parentNode);refresh();});
+  const solve=$('#v1-solve');solve.onsubmit=e=>{e.preventDefault();
+   if(!s.predicted||!s.seen.has(2)||!s.seen.has(4)){feedback('Compare model settings 2 and 4 before solving.',solve);return;}
+   if(!reasonable($('#v1-solve-value'),q.answer)){feedback(q.wrong+' Try again.',solve);return;}
+   s.solve=true;refresh();feedback('Correct. Now justify the relationship in words.',solve);
+  };
+  const explain=$('#v1-explain');explain.onsubmit=e=>{e.preventDefault();
+   if(!s.solve){feedback('Solve the numerical before explaining it.',explain);return;}
+   if($('input[name=why]:checked')?.value!=='correct'){feedback('Revisit the variable you kept fixed, then try again.',explain);return;}
+   s.explain=true;refresh();feedback('That reasoning fits the model. Try the new case next.',explain);
+  };
+  const transfer=$('#v1-transfer');transfer.onsubmit=e=>{e.preventDefault();
+   if(!s.explain){feedback('Explain the original case before attempting transfer.',transfer);return;}
+   if(!reasonable($('#v1-transfer-value'),q.newAnswer)){feedback(q.newWrong+' Try again.',transfer);return;}
+   if($('input[name=v1-condition]:checked')?.value!=='right'){feedback('The number is not enough. Check which physical condition still holds in the new case.',transfer);return;}
+   const first=!s.transfer;s.transfer=true;refresh();feedback('You applied the method to a new case.',transfer);
+   if(first&&s.celebrate)$('#v1-celebration').hidden=false;
+  };
+  $('#v1-celebrate-opt').onchange=e=>{s.celebrate=e.target.checked;if(!s.celebrate)$('#v1-celebration').hidden=true;};
+  $('#v1-note').onclick=()=>{if(s.transfer)location.hash='#progress/'+unit;};
+  refresh();
+ }
+ return {view,bind,summary,progress};
+})();

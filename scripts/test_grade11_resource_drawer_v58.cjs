@@ -41,7 +41,7 @@ function audit(){
  }
  for(const file of ['portal/index.html','student-guide.html','build-your-physics-test.html',
   'practice-engine/index.html','assessment-blueprint/index.html']){
-  const expectedNavVersion=file==='portal/index.html'?'69':'68';
+  const expectedNavVersion=file==='portal/index.html'?'70':'68';
   assert.ok(read(file).includes('shared/navigation.js?v='+expectedNavVersion),'student entry still using stale navigation asset '+file);
  }
  console.log('PASS V58 static: 5 available units + 1 provisional Unit6 practice preview; 59 original resource records and 3 separate preview destinations; original 51 catalogue HTML files retain shared nav.');
@@ -51,7 +51,7 @@ async function main(){
  await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',err=>err?reject(err):resolve()));
  let browser;
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({headless:true,executablePath:process.env.PSN_CHROMIUM,args:['--no-sandbox']});
   const page=await browser.newPage({viewport:{width:1320,height:900}});
   const errs=[];page.on('pageerror',e=>errs.push(e.message));
   const base='http://127.0.0.1:'+server.address().port+'/';
@@ -122,9 +122,13 @@ async function main(){
    await page.goto(base+file,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.getElementById('psn-global-nav')!==null);
    await page.locator('#psn-global-nav .psn-nav-menu-button').click();
+   const isContext=file==='portal/simulations.html';
+   if(isContext)await page.locator('.psn-workspace-unit-browser > summary').press('Enter');
    await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit').length===10);
    assert.equal(await page.locator('[data-psn-unit="1"]').count(),1,'drawer missing '+file);
+   if(isContext)await page.keyboard.press('Escape');
    await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#psn-resource-drawer').isHidden(),true);
    console.log('PASS previously missing nav: '+file);
   }
 

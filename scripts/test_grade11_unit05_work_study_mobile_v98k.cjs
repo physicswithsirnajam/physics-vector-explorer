@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* V98-K: diagnose and regress the source-local Unit 5 Work Study Guide phone overflow.
-   Only one approved responsive CSS rule may differ from the original page.
+   Keep the original page fingerprint, with exact normalization of reviewed presentation includes.
    No content, marks, formulas, answer keys, logos or personal data are edited.
 */
 const assert=require('node:assert/strict');
@@ -28,11 +28,25 @@ function checkSource(){
   'No duplicate or relocated Example 5.1 anchor is allowed');
  const withoutV214Anchor=source.replace(exampleAnchor,originalExample);
  const withoutApprovedCss=withoutV214Anchor.replace('\n'+approvedCss,'');
- assert.equal(fnv(withoutApprovedCss),originalFNV,
-  'Original Unit 5 study-guide science, values, answers and markup must remain byte-identical after removing only the one V214 anchor and the approved mobile CSS rule');
+ const prior=[
+   '<link rel="stylesheet" href="../shared/navigation.css?v=6">',
+   '<script src="../shared/navigation.js?v=6" defer></script>',
+ ];
+ const reviewed=[
+   '<link rel="stylesheet" href="../shared/navigation.css?v=20261220-workspace">',
+   '<script src="../shared/navigation.js?v=71" data-psn-study-navigation defer></script>',
+ ];
+ let normalized=withoutApprovedCss;
+ for(let i=0;i<reviewed.length;i++){
+  assert.equal(normalized.split(reviewed[i]).length-1,1,'Exactly one reviewed compact-navigation include');
+  assert.ok(!normalized.includes(prior[i]),'Do not load a duplicate legacy navigation include');
+  normalized=normalized.replace(reviewed[i],prior[i]);
+ }
+ assert.equal(fnv(normalized),originalFNV,
+  'Original Unit 5 study-guide science, values, answers and markup must remain byte-identical except the V214 anchor, the approved mobile rule and the two exact navigation includes');
  assert.ok(source.includes('./assets/physics-with-sir-najam-official-logo.png'),'original official logo reference retained');
  assert.ok(source.includes('Work and Energy — Source-Mapped Study Guide')&&source.includes('P-11-B-32'),'original student physics explanation and SLO mapping retained');
- console.log('V98-K SOURCE PASS: every original byte preserved apart from an optional scoped CSS rule.');
+ console.log('V98-K SOURCE PASS: original fingerprint retained after exact approved presentation normalizations.');
 }
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.png':'image/png','.json':'application/json; charset=utf-8','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
@@ -52,7 +66,7 @@ async function main(){
  await new Promise((ok,fail)=>server.listen(0,'127.0.0.1',e=>e?fail(e):ok()));
  let browser;
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,headless:true,args:['--no-sandbox']});
   const origin='http://127.0.0.1:'+server.address().port;
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const pageErrors=[],missing=[];
@@ -108,6 +122,18 @@ async function main(){
   assert.deepEqual(pageErrors,[],'No JavaScript runtime errors in the original lesson');
   assert.deepEqual(missing,[],'No missing local source assets in the original lesson');
   for(const state of states)assert.equal(state.overflows,false,'Unexpected horizontal page scroll at '+state.viewport+'px; inspect logged offender and archived screenshots');
+  await page.setViewportSize({width:320,height:844});
+  const toggle=page.getByRole('button',{name:'Open unit resources menu'});
+  await toggle.press('Enter');
+  const nav=page.locator('#psn-resource-drawer');
+  assert.equal(await nav.getByRole('navigation',{name:'Primary learning destinations'}).getByRole('link').count(),7);
+  await nav.getByText('Browse Units',{exact:true}).press('Enter');
+  const unit5=nav.locator('.psn-drawer-unit[data-psn-unit="5"]');
+  assert.equal(await unit5.getAttribute('open'),'');
+  assert.match(await unit5.locator('a[aria-current="page"]').getAttribute('href'),/unit-05-work-study\.html$/);
+  for(let i=0;i<4&&await nav.isVisible();i++)await page.keyboard.press('Escape');
+  assert.ok(!await nav.isVisible());
+  assert.equal(await toggle.evaluate(el=>document.activeElement===el),true);
   await page.locator('header nav a[href="./unit-05.html"]').first().click();
   await page.waitForURL(url=>url.pathname.endsWith('/portal/unit-05.html'));
   assert.ok((await page.title()).includes('Unit 5'),'student can return to Unit 5 learning desk');

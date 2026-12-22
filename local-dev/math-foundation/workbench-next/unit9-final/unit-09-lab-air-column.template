@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 9 Waves · Water-column resonance</title>
+<style>
+:root{color:#142643;background:#f2f5fa;font:100%/1.55 system-ui,sans-serif}body{margin:auto;max-width:68rem;padding:0 1rem 2rem}h1,h2,h3{line-height:1.2}header,section,fieldset{border:1px solid #d5deed;border-radius:.7rem;background:#fff;padding:1rem;margin:1rem 0}header{border-top:.35rem solid #bc8b2d}p{max-width:68ch}button,input,select{font:inherit}nav label{display:block;max-width:100%}select{width:min(100%,28rem);max-width:100%;min-width:0;box-sizing:border-box;min-height:44px;margin:.2rem 0 .4rem}button{min-height:44px;padding:.4rem .9rem;margin:.15rem;background:#fff;border:2px solid #2d4b74;border-radius:.35rem;color:#142643}button[aria-pressed=true]{background:#142643;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #99671b;outline-offset:3px}.controls,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}label{display:grid;gap:.2rem}input{min-width:0;width:100%;max-width:13rem;box-sizing:border-box;padding:.3rem;min-height:44px}.figure{max-width:100%;margin:0}svg{width:100%;height:auto;background:#f7fafe;border:1px solid #c6d4e9;border-radius:.35rem}text{font:12px system-ui;fill:#142643}figcaption{font-size:.92rem}th:first-child{min-width:3em}th,td{border-bottom:1px solid #d5deed;padding:.3rem;text-align:left;overflow-wrap:anywhere}.plot{stroke-width:3;fill:none}.line2{stroke-dasharray:6 4}@media(max-width:520px){[aria-labelledby="plot-title plot-desc"] text{font-size:19px}}.accent{color:#142643;font-size:1.35rem;font-weight:700}.hint{margin-top:0}.error{border:2px solid #952d28;background:#fff5f2;padding:1rem}[hidden]{display:none!important}@media print{nav,#inputs{display:none!important}body{background:white}section{break-inside:avoid}}
+</style><link rel="stylesheet" href="/_u9-final/final.css"><script defer src="/_u9-final/final.js"></script><link rel="stylesheet" href="../shared/print-watermark-v70.css"></head>
+<body><header><small>Physics with Sir Najam · Unit 9 Waves · Independent original · Ungraded Learn and Explore</small><nav aria-label="Unit 9 navigation"><a href="unit-09-numerical-laboratory.html">Unit 9 Laboratory</a> · <a href="unit-09-learning-desk-v387.html">Unit 9 Learning Desk</a></nav><h1>Find sound speed from two water-column resonances</h1><p id="measurementGiven">A lab team raises the air column above water in the same tube while keeping a 500 Hz tuning fork. Two consecutive resonances occur at air lengths of 0.152 m and 0.488 m. Estimate sound speed without assuming that the displacement antinode lies exactly at the tube rim.</p><p id="designGiven" hidden>A classroom demonstrator uses a uniform vertical open/closed water tube. With air at 24 °C and a fixed 425 Hz tone, where should the rim sit above the water for the second allowed resonance, ignoring end correction?</p></header>
+<nav aria-label="Learning modes"><label>Practice case<select id="scenario"><option value="measurement">Sound speed from two measurements</option><option value="design">Design: second resonance length</option></select></label><button id="learn" type="button" aria-pressed="true">Learn</button><button id="explore" type="button" aria-pressed="false">Explore</button></nav>
+<form id="inputs" hidden><fieldset><legend id="controlLegend">Change the measurements</legend><div class="controls" id="measurementControls"><label>First air length (m)<input id="first" type="number" min=".03" max="1.2" step=".001"></label><label>Second air length (m)<input id="second" type="number" min=".03" max="1.2" step=".001"></label><label>Fixed tone (Hz)<input id="hz" type="number" min="140" max="1300" step="1"></label><label>First resonance number<input id="ordinal" type="number" min="1" max="5" step="1"></label></div><div class="controls" id="designControls" hidden><label>Air temperature (°C)<input id="temperature" type="number" min="-10" max="45" step=".1"></label><label>Design tone (Hz)<input id="designHz" type="number" min="140" max="1300" step="1"></label></div><p id="hint">In the measurement case, try increasing both measured lengths by the same small amount. Predict what happens to the inferred speed.</p><button id="reset" type="button">Reset original values</button></fieldset></form>
+<p id="problem" class="error" role="alert" hidden></p>
+<div id="result"><section><h2>Worked solution</h2><p class="accent" aria-live="polite" id="answer"></p><ol id="measurementSteps"><li>Subtract the measured air lengths: <strong id="substitute"></strong>.</li><li>Adjacent resonances in an open/closed tube differ by half a wavelength: λ = 2ΔL = <strong id="wave"></strong>.</li><li>Use <var>v</var> = <var>f</var>λ = <strong id="velocity"></strong>.</li></ol><ol id="designSteps" hidden><li>Approximate the sound speed in ordinary air using <var>v</var> ≈ 331 + 0.60<var>T</var> with <var>T</var> in °C: <strong id="designSpeed"></strong>.</li><li>Find λ = <var>v</var>/<var>f</var> = <strong id="designWave"></strong>.</li><li>Second allowed resonance means third harmonic, not second harmonic. The ideal length is <strong id="designTube"></strong>.</li></ol><p id="correction"></p><p id="assumeMeasurement">The same open-end correction cancels between the two measurements. This assumes the same uniform tube and still air, adjacent resonances, and an unchanged opening. The water surface approximates a displacement node; a displacement antinode lies near the effective open end. These labels would reverse for pressure.</p><p id="assumeDesign" hidden>Temperature dependence is an approximate classroom model; humidity and tube end effects are not included. Water is a displacement node and the open rim is treated as the ideal antinode. State 1 is the fundamental; State 2 is the next allowed resonance.</p></section>
+<section><h2>Model Setup and graph</h2><div class="pair"><figure class="figure"><h3>Water-column setup</h3>
+<svg viewBox="0 0 270 218" role="img" aria-labelledby="setup-title setup-desc"><title id="setup-title">Two air lengths in the same open-ended tube above water</title><desc id="setup-desc">The water surface is marked as the displacement node. Each plain horizontal line marks the open rim. A dashed line above each rim marks the effective open end, with both states on a common vertical scale.</desc>
+<path d="M35 18 v12 q0 5 5 5 q5 0 5 -5 V18 M40 35 v9" stroke="#87540a" stroke-width="2" fill="none"/><text x="56" y="30">Same tuning fork</text><g stroke="#1c344f" stroke-width="2" fill="none"><path id="walls1"/><path id="walls2"/><line id="rim1" x1="30" x2="68"/><line id="rim2" x1="135" x2="173"/><line id="effective1" x1="29" x2="70" stroke-dasharray="4 3"/><line id="effective2" x1="134" x2="175" stroke-dasharray="4 3"/></g>
+<g fill="#447faa"><rect x="31" y="159" width="36" height="10"/><rect x="136" y="159" width="36" height="10"/></g><text x="30" y="190" id="l1"/><text x="135" y="190" id="l2"/><text x="30" y="208">State 1</text><text x="135" y="208">State 2</text></svg><figcaption>Blue surface = water and displacement node. Solid line at top = rim; dashed (measurement case only) = corrected open end. The two water surfaces use separate height datums; setup is schematic.</figcaption></figure>
+<figure class="figure"><h3>Normalized displacement at peak phase</h3><svg viewBox="0 0 568 232" role="img" aria-labelledby="plot-title plot-desc"><title id="plot-title">Normalized signed air-displacement mode shapes</title><desc id="plot-desc">The horizontal axis is distance from the water surface in metres. Both shapes begin at a water-surface node. The second mode has an internal node and uses a dashed curve.</desc><path d="M58 28 V175 H542 M58 102 H542" stroke="#5a718d" fill="none"/><text x="27" y="50">+1</text><text x="34" y="105">0</text><text x="26" y="163">−1</text><text x="53" y="195">0</text><text x="514" y="195" id="xmax"/><text x="205" y="215">Distance from water (m)</text><polyline id="curve1" class="plot" stroke="#1b5187"/><polyline id="curve2" class="plot line2" stroke="#87540a"/></svg><figcaption>State 1 is solid; state 2 is dashed. Signed value describes a chosen phase, not a permanent air displacement. No animation or audio.</figcaption></figure></div>
+<p id="modes"></p><table><caption>Numerical alternative to the setup and graph</caption><thead><tr><th scope="col">State</th><th scope="col">Effective length (m)</th><th scope="col">Air displacement at water</th></tr></thead><tbody><tr><th scope="row">1</th><td id="effectiveValue1"></td><td>Node</td></tr><tr><th scope="row">2</th><td id="effectiveValue2"></td><td>Node</td></tr></tbody></table></section></div>
+<noscript><p>Baseline: subtract 0.152 m from 0.488 m to give 0.336 m. Double it, then multiply by 500 Hz to obtain 336 m/s.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  const baseline=Object.freeze({first:0.152,second:0.488,hz:500,ordinal:1});
+  function requireRange(name,x,lo,hi){
+    if(!Number.isFinite(x)||x<lo||x>hi)throw Error(name+' must be from '+lo+' to '+hi+'.');
+    return x;
+  }
+  function derivedBound(name,x,lo,hi){
+    const eps=1e-12*Math.max(1,Math.abs(lo),Math.abs(hi));
+    if(x<lo-eps||x>hi+eps)throw Error(name+' must be from '+lo+' to '+hi+'.');
+    return Math.max(lo,Math.min(hi,x));
+  }
+  function shapesFor(ends,wavelength){
+    return ends.map(L=>Array.from({length:49},(_,i)=>[L*i/48,Math.sin(2*Math.PI*L*i/48/wavelength)]));
+  }
+  function calculate({first,second,hz,ordinal}) {
+    const a=requireRange('First air length',first,.03,1.2);
+    const b=requireRange('Second air length',second,.03,1.2);
+    const f=requireRange('Frequency',hz,140,1300);
+    if(!Number.isInteger(ordinal)||ordinal<1||ordinal>5)throw Error('Enter a resonance number from 1 to 5.');
+    if(b<=a)throw Error('The second air length must exceed the first.');
+    const spacing=b-a,wavelength=2*spacing;
+    const speed=derivedBound('Inferred speed in this teaching setup (m/s)',f*wavelength,285,390);
+    const orders=[2*ordinal-1,2*ordinal+1],ends=orders.map(n=>n*wavelength/4);
+    const endCorrection=derivedBound('Inferred open-end correction for these resonance numbers (m)',ends[0]-a,0,.045);
+    const shapes=shapesFor(ends,wavelength);
+    return {spacing,wavelength,speed,orders,ends,endCorrection,shapes};
+  }
+  const designBaseline=Object.freeze({temperature:24,hz:425});
+  function design({temperature,hz}) {
+    const t=requireRange('Air temperature (°C)',temperature,-10,45);
+    const f=requireRange('Frequency (Hz)',hz,140,1300);
+    const speed=331+.60*t, wavelength=speed/f, spacing=wavelength/2;
+    const ends=[wavelength/4,3*wavelength/4];
+    return {spacing,wavelength,speed,orders:[1,3],ends,endCorrection:0,shapes:shapesFor(ends,wavelength)};
+  }
+  if(typeof module==='object'){module.exports={baseline,designBaseline,calculate,design};return;}
+  const $=id=>document.getElementById(id);
+  let explore=false, scenario='measurement';
+  const show=(id,x)=>$(id).hidden=!x;
+  const format=(x,d=3)=>x.toFixed(d);
+  const read=()=>Object.fromEntries(Object.keys(baseline).map(k=>[k,$(k).valueAsNumber]));
+  function reset(){
+    for(const k of Object.keys(baseline))$(k).value=baseline[k];
+    $('temperature').value=designBaseline.temperature;$('designHz').value=designBaseline.hz;
+    update();
+  }
+  function choose(){
+    scenario=$('scenario').value;
+    const forward=scenario==='design';
+    show('measurementGiven',!forward);show('designGiven',forward);
+    $('setup-desc').textContent=forward
+      ? 'The water surface is a displacement node. The solid open rim of each tube is treated as its ideal displacement antinode. No end correction is assumed.'
+      : 'The water surface is a displacement node. The solid line is the geometric open rim. A dashed line above it marks the effective open end; both states use one length scale.';
+    $('controlLegend').textContent=forward?'Change the design inputs':'Change the measurements';
+    show('measurementControls',!forward);show('designControls',forward);
+    show('measurementSteps',!forward);show('designSteps',forward);
+    show('correction',!forward);show('assumeMeasurement',!forward);show('assumeDesign',forward);
+    update();
+  }
+  function mode(value){explore=value;$('learn').setAttribute('aria-pressed',!value);
+    $('explore').setAttribute('aria-pressed',value);show('inputs',value);update();}
+  function update(){
+    let s=explore?read():baseline;
+    const forward=scenario==='design';
+    try{
+      const parameters=explore?{temperature:$('temperature').valueAsNumber,hz:$('designHz').valueAsNumber}:designBaseline;
+      const a=forward?design(parameters):calculate(s);
+      if(forward)s={first:a.ends[0],second:a.ends[1],hz:parameters.hz,ordinal:1};
+      if(forward){
+        $('answer').textContent=format(a.ends[1])+' m for resonance 2';
+        $('designSpeed').textContent='331 + 0.60 × ('+format(parameters.temperature,1)+') = '+format(a.speed,1)+' m/s';
+        $('designWave').textContent=format(a.speed,1)+' m/s ÷ '+format(s.hz,1)+' Hz = '+format(a.wavelength)+' m';
+        $('designTube').textContent='3 × '+format(a.wavelength)+' m ÷ 4 = '+format(a.ends[1])+' m';
+      }
+      show('problem',false);show('result',true);
+      if(!forward)$('answer').textContent=format(a.speed,1)+' m/s';
+      $('substitute').textContent=format(s.second)+' m − '+format(s.first)+' m = '+format(a.spacing)+' m';
+      $('wave').textContent='2 × '+format(a.spacing)+' m = '+format(a.wavelength)+' m';
+      $('velocity').textContent=format(s.hz,1)+' Hz × '+format(a.wavelength)+' m = '+format(a.speed,1)+' m/s';
+      $('correction').textContent='The same inferred end correction, '+format(a.endCorrection)+' m, applies to both states in this idealised model.';
+      $('modes').textContent='Adjacent resonances '+s.ordinal+' and '+(s.ordinal+1)+' use harmonic orders '+a.orders.join(' and ')+'.';
+      const common=Math.max(...a.ends)*1.06;
+      const graphX=x=>58+484*x/common, graphY=y=>102-56*y;
+      for(let i=0;i<2;i++){
+        const id=i+1,x=105*i+30,scale=120/common,y=159;
+        const length=i?s.second:s.first, top=y-scale*length, eff=y-scale*a.ends[i];
+        $('walls'+id).setAttribute('d','M'+x+','+top+' V'+(y+9)+' M'+(x+38)+','+top+' V'+(y+9));
+        $('rim'+id).setAttribute('y1',top);$('rim'+id).setAttribute('y2',top);
+        $('effective'+id).style.display=forward?'none':''; $('effective'+id).setAttribute('y1',eff);$('effective'+id).setAttribute('y2',eff);
+        $('l'+id).textContent=format(length)+' m';
+        $('curve'+id).setAttribute('points',a.shapes[i].map(p=>graphX(p[0]).toFixed(3)+','+graphY(p[1]).toFixed(3)).join(' '));
+        $('effectiveValue'+id).textContent=format(a.ends[i])+' m';
+      }
+      $('xmax').textContent=format(common,2);
+    } catch (e) {
+      show('result',false);show('problem',true);$('problem').textContent=e.message;
+    }
+  }
+  $('learn').addEventListener('click',()=>mode(false));
+  $('explore').addEventListener('click',()=>mode(true));
+  $('reset').addEventListener('click',reset);
+  $('inputs').addEventListener('submit',e=>e.preventDefault());
+  for(const k in baseline) $(k).addEventListener('input',update);
+  $('scenario').addEventListener('input',choose);
+  $('temperature').addEventListener('input',update);
+  $('designHz').addEventListener('input',update);
+  reset();choose();mode(false);
+})();
+
+</script><div class="psn-print-watermark" aria-hidden="true"><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span><span>Physics with Sir Najam</span></div></body></html>

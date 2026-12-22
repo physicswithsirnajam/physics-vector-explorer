@@ -1,0 +1,92 @@
+.u9-v1 .u9-print-brand,.u9-v1 .u9-print-state{display:none}
+.u9-v1 main,.u9-v1 header,.u9-v1 section,.u9-v1 figure,.u9-v1 form{min-inline-size:0}
+.u9-v1 :is(input,select,button,li,dd){max-width:100%;overflow-wrap:anywhere}
+.u9-v1 :is(.u9-mode-nav,[aria-label="Learning modes"]){display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.u9-v1 .u9-mode-nav button{min-height:44px;border-radius:.35rem}
+.u9-v1 :is(#u9-string-live,#u9-receiver-live){font-weight:700}
+.u9-v1 #u9-string-live{border-left:4px solid #a87624;padding:.6rem .75rem;background:#fff}
+.u9-v1 #u9-receiver-work{grid-column:1/-1}
+.u9-v1 #u9-receiver-steps li+li{margin-top:.25rem}
+.u9-v1 :is(#controls,#form)[hidden],.u9-v1 .u9-project-visuals[hidden]{display:none!important}
+@media screen and (min-width:960px) {
+ .u9-v1.u9-projecting, .u9-v1.u9-projecting main{max-width:96rem;padding:.2rem .6rem}
+ .u9-v1.u9-projecting header{padding:.38rem .7rem;margin:.25rem 0}
+ .u9-v1.u9-projecting header h1{font-size:1.55rem;margin:.1rem 0}
+ .u9-v1.u9-projecting header>p:last-child{display:none}
+ .u9-v1.u9-projecting header nav a{min-height:0;padding:0}
+ .u9-v1.u9-projecting .u9-mode-nav{margin:.15rem 0}
+ .u9-v1.u9-projecting[data-u9route="wave-receiver"] main>section:has(.u9-mode-nav){margin:.2rem 0;padding:.15rem .5rem}
+ .u9-v1.u9-projecting[data-u9route="wave-receiver"] main>section:has(.u9-mode-nav)>:not(nav){display:none}
+ .u9-v1 .u9-project-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:.35rem .65rem;margin:.25rem 0;padding:.5rem}
+ .u9-v1 .u9-summary{grid-column:1/-1;margin:0;background:#f6eedb;color:#162949;font-weight:700;padding:.4rem .6rem}
+ .u9-v1 .u9-project-controls :is(form,section),.u9-v1 .u9-project-visuals figure{margin:0;padding:.3rem}
+ .u9-v1 .u9-project-controls :is(.inputs,.fields){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .45rem;align-items:end}
+ .u9-v1 .u9-project-controls :is(input,select){font-size:.83rem;min-height:34px;padding:.15rem .3rem;width:100%}
+ .u9-v1 .u9-project-controls h2{font-size:1.05rem;margin:0}
+ .u9-v1 .u9-project-controls label,.u9-v1 .u9-project-controls p{font-size:.77rem;margin:.12rem 0}
+ .u9-v1 .u9-project-controls button{font-size:.76rem;min-height:35px;margin:.14rem}
+ .u9-v1 .u9-project-visuals{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;align-items:start}
+ .u9-v1 .u9-project-visuals svg{max-height:215px;height:auto;display:block}
+ .u9-v1 .u9-project-visuals figcaption{font-size:.8rem;margin-top:.35rem}
+ .u9-v1 .u9-project-visuals :is(h2,h3){font-size:1rem;margin:.1rem}
+ .u9-v1.u9-projecting[data-u9route="string-and-timing"] #result>section:nth-of-type(3) figure{display:none}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ html:has(body.u9-v1),body.u9-v1{background:#fff;color:#152944;font:10pt/1.33 system-ui,sans-serif;max-width:none;margin:0;padding:0}
+ .u9-v1 main{max-width:none;margin:0;padding:0}
+ .u9-v1 .u9-print-brand{display:flex;align-items:center;gap:2mm;color:#182b48;font-weight:700;border-bottom:1pt solid #aa711e;padding-block-end:1mm}
+ .u9-v1 .u9-print-brand img{height:8mm;width:8mm;object-fit:contain}
+ .u9-v1 .u9-print-state{display:block;color:#19375a;margin:.8mm 0;font-weight:bold}
+ .u9-v1 header{background:white!important;color:#152944!important;border:0!important;border-bottom:1px solid #adc1d3!important;padding:0 0 1.6mm!important;margin:0 0 1.6mm!important}
+ .u9-v1 header h1{font-size:16pt;margin:1mm 0}
+ .u9-v1 header>:is(p,small):not(.u9-print-state){font-size:9pt}
+ .u9-v1 :is(nav,button,input,select,#u9-project-grid){display:none!important}
+ .u9-v1 :is(.inputs,.fields,.buttons){display:none!important}
+ .u9-v1 :is(form,section,figure,details){margin:1.5mm 0;padding:1.4mm 2mm;break-inside:auto}
+ .u9-v1 figure{break-inside:avoid}
+ .u9-v1 :is(h2,h3){font-size:12pt;break-after:avoid;margin:0 0 1mm}
+ .u9-v1 svg{display:block;max-height:43mm;width:100%;height:auto}
+ .u9-v1 .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
+ .u9-v1[data-u9route="radial-doppler"] #results>section{break-before:page}
+ .u9-v1[data-u9route="wave-receiver"] #u9-receiver-work{break-before:page}
+ .u9-v1[data-u9route="string-and-timing"] #result>section:nth-of-type(2){break-before:page}
+ .u9-v1[data-u9route="string-and-timing"] #result>section:nth-of-type(3) svg{max-height:48mm}
+ .u9-v1 :is(#u9-string-live,#u9-receiver-live){border:0;margin:0;background:#fff}
+}
+@media print {
+ .u9-v1[data-u9route="wave-receiver"] #results>div{grid-column:1/-1}
+ .u9-v1[data-u9route="wave-receiver"] #readings{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:.25mm 2mm;margin:1mm 0}
+ .u9-v1[data-u9route="wave-receiver"] #readings dd{margin:0;text-align:right}
+ .u9-v1[data-u9route="wave-receiver"] figure svg{max-height:35mm}
+}
+@media print{
+ .u9-v1[data-u9route="wave-receiver"] #lesson>p:not(:last-of-type){display:none}
+ .u9-v1[data-u9route="wave-receiver"] #lesson>h2::after{content:" · inverse check"}
+}
+
+/* Existing Unit 9 package: light labels only in its dark standalone headers. */
+@media screen {
+ .u9-v1:is([data-u9route="radial-doppler"],[data-u9route="wave-receiver"]) header nav a,
+ .u9-v1:is([data-u9route="radial-doppler"],[data-u9route="wave-receiver"]) header nav a:visited {
+   color:#f3d59b;text-decoration:underline;text-underline-offset:.18em
+ }
+ .u9-v1:is([data-u9route="radial-doppler"],[data-u9route="wave-receiver"]) header nav a:focus-visible {
+   outline:3px solid #f3d59b; outline-offset:3px
+ }
+ .u9-worksheet-summary,.u9-worksheet-visual{display:none}
+}
+@media print{
+ .u9-v1[data-u9route="wave-receiver"] :is(main>section:has(.u9-mode-nav),#results){display:none!important}
+ .u9-v1[data-u9route="wave-receiver"] #lesson{margin:1mm 0;padding:1mm 2mm}
+ .u9-worksheet-summary,.u9-worksheet-visual{display:block;box-sizing:border-box;margin:0!important}
+ .u9-v1[data-u9route="wave-receiver"] .u9-worksheet-summary #u9-receiver-work {break-before:auto;border:0;padding:0;margin-block:2mm}
+ .u9-print-fields{display:grid;grid-template-columns:5fr 3fr;gap:.2mm 3mm;margin:1mm 0;padding:1mm 0;border-block:1px solid #bfccd6}
+ .u9-print-fields dd{margin:0}
+ .u9-worksheet-visual{break-before:page;border:0!important;padding:0!important}
+ .u9-worksheet-figures{display:grid;grid-template-columns:1fr;gap:1mm}
+ .u9-v1[data-u9route="wave-receiver"] .u9-worksheet-figures figure{margin:0;padding:1mm 2mm;break-inside:avoid}
+ .u9-v1[data-u9route="wave-receiver"] .u9-worksheet-figures svg{max-height:49mm}
+ .u9-v1[data-u9route="wave-receiver"] .u9-worksheet-visual #readings{display:grid;grid-template-columns:3fr 1fr;gap:.2mm 2mm}
+ .u9-v1[data-u9route="wave-receiver"] .u9-worksheet-visual #method{margin:1mm 0;font-size:9pt}
+}

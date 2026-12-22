@@ -106,7 +106,8 @@ if(location.search==='?fixture=student'){
    await p.locator('#activities').waitFor({state:'attached'});
    await p.goto(base+'portal/index.html?fixture=student');
    assert.equal(await p.locator('[data-psn-lab-discovery="public-dashboard"]').isVisible(),false,'fixture shows enrolled view only');
-   await p.locator('[data-workspace-tab="learn"]').click();
+   await p.getByRole('button',{name:'Open unit resources menu'}).press('Enter');
+   await p.locator('#psn-resource-drawer').getByRole('link',{name:'Learning Hub',exact:true}).press('Enter');
    await p.locator('#hub-units .hub-unit').first().waitFor({state:'visible'});
    const hub=p.locator('#hub-units .hub-unit a.hub-sim-shortcut').filter({hasText:'Open Numerical Laboratory'});
    assert.deepEqual((await hub.evaluateAll(xs=>xs.map(x=>x.href))).sort(),nine.map(href).sort(),'real Hub lists released labs only');

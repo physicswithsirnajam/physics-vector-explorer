@@ -1,0 +1,43 @@
+.u10-voltage-v1 :is(.u10-print-brand,.u10-print-state){display:none}
+.u10-voltage-v1 .mode-actions{display:flex;flex-wrap:wrap;gap:.3rem}
+.u10-voltage-v1 .mode-actions button{min-height:44px}
+.u10-voltage-v1 .u10-projection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:.45rem}
+.u10-voltage-v1 .u10-live-summary{grid-column:1/-1;background:#f6edd6;margin:.1rem 0;padding:.45rem .65rem;font-weight:700}
+.u10-voltage-v1 .u10-projection #controls[hidden]{display:none!important}
+@media screen and (max-width:750px){.u10-voltage-v1 .u10-projection{grid-template-columns:minmax(0,1fr)}}
+@media screen and (min-width:960px){
+ .u10-voltage-v1.u10-project main{max-width:94rem;padding:.45rem .7rem}
+ .u10-voltage-v1.u10-project h1{font-size:1.65rem;margin:.18rem 0}
+ .u10-voltage-v1.u10-project :is(nav,p.tag,.card){margin:.18rem 0}
+ .u10-voltage-v1.u10-project section:has(.mode-actions){padding:.45rem}
+ .u10-voltage-v1.u10-project section:has(.mode-actions)>:is(#scenario,p.tag,p:last-child){display:none}
+ .u10-voltage-v1.u10-project section:has(.mode-actions)>h2{margin:0;font-size:1.15rem}
+ .u10-voltage-v1.u10-project .u10-projection #controls{padding:.35rem .5rem}
+ .u10-voltage-v1.u10-project .u10-projection #inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .6rem}
+ .u10-voltage-v1.u10-project .u10-projection svg{max-height:200px}
+ .u10-voltage-v1.u10-project .u10-projection figcaption{font-size:.78rem}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ html:has(.u10-voltage-v1),.u10-voltage-v1{background:white;color:#152c48;font:10pt/1.3 system-ui,sans-serif}
+ .u10-voltage-v1 main{max-width:none;margin:0;padding:0}
+ .u10-voltage-v1 :is(.u10-print-brand){display:flex;gap:2mm;align-items:center;padding-bottom:1mm;margin:0 0 1.25mm;border-bottom:1pt solid #ac711e}
+ .u10-print-brand img{height:8mm;width:8mm;object-fit:contain}
+ .u10-voltage-v1 .u10-print-state{display:block;font-weight:700;margin:0 0 .35mm}
+ .u10-voltage-v1 :is(nav,button,#controls,#live,.mode-actions){display:none!important}
+ .u10-voltage-v1 h1{font-size:16pt;margin:1mm 0}
+ .u10-voltage-v1 :is(h2,h3){font-size:12pt;margin:.55mm 0;break-after:avoid}
+ .u10-voltage-v1 :is(.card,figure,.fig){margin:1mm 0;padding:1.25mm 2mm}
+ .u10-voltage-v1 #worked-sections{display:block}
+ .u10-voltage-v1 #worked-sections section{padding:.4mm 1mm;margin:.4mm 0;break-inside:avoid}
+ .u10-voltage-v1 #worked-sections :is(ol,ul){margin:0;padding-inline-start:4mm}
+ .u10-voltage-v1 #output{break-before:page}
+ .u10-voltage-v1 #output .vgrid{display:grid;grid-template-columns:1fr;gap:1mm}
+ .u10-voltage-v1 #output .vgrid svg{max-height:50mm}
+ .u10-voltage-v1 #output :is(figure,dl){break-inside:avoid}
+ .u10-voltage-v1 #output #data{display:grid;grid-template-columns:3fr 1fr;gap:.35mm 1.2mm}
+ .u10-voltage-v1 #output #data dd{margin:0;text-align:right}
+}
+
+@media screen{ .u10-project .u10-project-formula{grid-column:1/-1;margin:0;padding:.12rem .65rem;color:#183450;font-weight:650} }
+@media print{ .u10-project-formula{display:none!important} }

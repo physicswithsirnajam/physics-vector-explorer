@@ -245,3 +245,14 @@ body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) #psn-nav-backdro
 body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) [data-enrolled-navigation] {
  display:none!important;
 }
+
+/* Opt-in only: one enrolled workspace menu, with legacy context navigation unchanged elsewhere. */
+body.psn-unified-workspace.psn-portal-enrollment-approved #psn-workspace-nav{display:none!important}
+#psn-global-nav.psn-workspace-global .psn-nav-links{display:none}
+#psn-resource-drawer.psn-workspace-drawer :is(.psn-workspace-unit-browser,.psn-workspace-secondary)>summary{
+ min-height:44px;display:list-item;cursor:pointer;padding:.6rem .75rem;font-weight:750;border-radius:.4rem;
+}
+#psn-resource-drawer.psn-workspace-drawer :is(.psn-workspace-unit-browser,.psn-workspace-secondary)>summary:focus-visible{
+ outline:3px solid #f4d886;outline-offset:-3px;
+}
+#psn-resource-drawer.psn-workspace-drawer .psn-workspace-secondary{margin-block:.5rem}

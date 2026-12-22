@@ -1,0 +1,55 @@
+/* Collision-only private 720p projector layout; no print changes. */
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root.psn-private-u3-collision .presentation .frame { width:min(1420px, calc(100% - 2rem)); }
+ :root.psn-private-u3-collision .presentation .shell { padding-block:.4rem 2rem; }
+ :root.psn-private-u3-collision .presentation .activity-head { margin-block:0 .4rem; }
+ :root.psn-private-u3-collision .presentation .activity-head h2 { font-size:clamp(1.45rem,2.35vw,2rem); margin-block:.15rem; }
+ :root.psn-private-u3-collision .presentation .source { font-size:.76rem; margin-block:.2rem; }
+ :root.psn-private-u3-collision .presentation .mode-bar { margin:0; }
+ :root.psn-private-u3-collision .presentation .basis { margin-block:.25rem; }
+ :root.psn-private-u3-collision .presentation .workspace { grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) minmax(0,1.15fr); column-gap:.55rem; }
+ :root.psn-private-u3-collision .presentation .workspace .setup { grid-area:1 / 1; display:block; }
+ :root.psn-private-u3-collision .presentation .workspace .calculation { grid-area:1 / 2; }
+ :root.psn-private-u3-collision .presentation .workspace .comparison { grid-area:1 / 3; }
+ :root.psn-private-u3-collision .presentation .workspace .question { grid-area:2 / 1 / 3 / 4; }
+ :root.psn-private-u3-collision .presentation .workspace .reasoning { grid-area:3 / 1 / 4 / 4; }
+ :root.psn-private-u3-collision .presentation .workspace :is(.box,.plot) { padding:.55rem .65rem; }
+ :root.psn-private-u3-collision .presentation .workspace :is(p,.steps dd) { font-size:.88rem; line-height:1.3; }
+ :root.psn-private-u3-collision .presentation .workspace #result { font-size:1.03rem; line-height:1.3; }
+ :root.psn-private-u3-collision .presentation .workspace #physical-setup { max-height:174px!important; }
+ :root.psn-private-u3-collision .presentation .workspace #graph { max-height:205px; }
+ :root.psn-private-u3-collision .presentation #inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.24rem .55rem; }
+ :root.psn-private-u3-collision .presentation .input-row { display:grid; grid-template-columns:minmax(0,1fr) auto; margin-block:.2rem; }
+ :root.psn-private-u3-collision .presentation .input-row label { grid-column:1 / -1; font-size:.78rem; }
+ :root.psn-private-u3-collision .presentation .input-row input[type="number"] { width:100%;min-width:0; grid-column:1 / -1; }
+ :root.psn-private-u3-collision .presentation .input-row input[type="range"] { width:100%;min-width:0; grid-column:1 / -1; }
+ :root.psn-private-u3-collision .presentation .steps { display:flex; flex-direction:column; }
+ :root.psn-private-u3-collision .presentation .steps .answer { order:-1; margin-top:0; }
+}
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root.psn-private-u3-collision .presentation .comparison #physical-setup { max-height:132px!important; }
+ :root.psn-private-u3-collision .presentation .comparison #graph { max-height:162px; }
+ :root.psn-private-u3-collision .presentation .comparison .diagram { margin-block:0 .35rem; }
+ :root.psn-private-u3-collision .presentation .comparison #diagram-caption {
+   position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ :root.psn-private-u3-collision .presentation .steps > div { padding-block:.29rem; }
+}
+@media screen and (min-width: 960px) and (min-height: 680px) {
+ :root.psn-private-u3-collision .presentation .comparison #physical-setup text { fill:#132b45; }
+ :root.psn-private-u3-collision .presentation .comparison .section-head { row-gap:.22rem; }
+ :root.psn-private-u3-collision .presentation .comparison .section-head > * {
+   min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+ }
+ :root.psn-private-u3-collision .presentation .comparison #plot-value { font-size:.87rem; }
+}
+
+@media screen and (min-width:960px) and (min-height:680px){
+ :root.psn-private-u3-collision .presentation .comparison #physical-setup{max-height:142px!important}
+ :root.psn-private-u3-collision .presentation .comparison #graph{max-height:162px}
+ :root.psn-private-u3-collision .presentation .comparison #diagram{margin:0 0 .24rem}
+ :root.psn-private-u3-collision .presentation .comparison #diagram-caption{font-size:.72rem}
+ :root.psn-private-u3-collision .presentation .comparison #physical-setup text{fill:#132b45}
+ :root.psn-private-u3-collision .presentation .workspace .setup #inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root.psn-private-u3-collision .presentation .steps :is(#substitution,#intermediate){font-size:.77rem}
+}

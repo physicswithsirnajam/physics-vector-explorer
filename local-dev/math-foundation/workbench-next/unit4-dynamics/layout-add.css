@@ -1,0 +1,11 @@
+@media screen and (min-width:960px) and (min-height:680px) {
+ :root.psn-private-u4-radial body.presentation:has(#physical-setup:is([data-setup-model="rotation-rod"],[data-setup-model="rotation-sphere"],[data-setup-model="rotation-torque"],[data-setup-model="rotation-conserve"])) .steps div:has(>dd>#symbol){order:-2}
+}
+@media print {
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-rod"],[data-setup-model="rotation-sphere"],[data-setup-model="rotation-torque"],[data-setup-model="rotation-conserve"])) .workspace {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1mm 1.8mm}
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-rod"],[data-setup-model="rotation-sphere"],[data-setup-model="rotation-torque"],[data-setup-model="rotation-conserve"])) .workspace :is(.box,.plot){padding:.8mm 2mm}
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-rod"],[data-setup-model="rotation-sphere"],[data-setup-model="rotation-torque"],[data-setup-model="rotation-conserve"])) .workspace .steps>div{padding:.8mm 1mm}
+}
+@media print{
+ html.psn-a4.shared:has(#physical-setup[data-setup-model="rotation-sphere"]) .workspace :is(.box,.plot) p{margin-block:.6mm}
+}

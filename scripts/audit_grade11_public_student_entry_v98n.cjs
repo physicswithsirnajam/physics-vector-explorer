@@ -161,23 +161,34 @@ async function main(){
    assert.equal(res.status(),200,'public entry point available '+item.path);
    const title=await page.title();
    assert.ok(title.includes('Physics with Sir Najam'),'branded title '+item.path);
-   const logo=page.locator(item.logo).first();
-   assert.equal(await logo.count(),1,'original official logo present '+item.path);
-   await logo.waitFor({state:'visible',timeout:12000});
-   const alt=await logo.getAttribute('alt');
-   assert.ok(alt&&alt.trim().length>=10,'original official logo has meaningful alt text');
-   await page.waitForFunction(sel=>{const img=document.querySelector(sel);return !!(img&&img.complete&&img.naturalWidth>0);},item.logo,{timeout:15000});
+   // Refined pages suppress duplicate local brands only when shared nav exists.
+   // Require a visible, loaded, exact canonical brand, with accessible name.
+   const refined=['simulations','guide','builder'].includes(item.kind);
+   const visibleSelector=refined?`${item.logo}:visible, #psn-global-nav .psn-nav-title img:visible`:`${item.logo}:visible`;
+   const logo=page.locator(visibleSelector);
+   await logo.first().waitFor({state:'visible',timeout:12000});
+   assert.equal(await logo.count(),1,'one visible official logo in applicable header '+item.path);
+   const alt=await logo.evaluate(img=>img.getAttribute('alt')||img.closest('a')?.getAttribute('aria-label'));
+   assert.ok(alt&&alt.trim().length>=10,'official logo has meaningful accessible name');
+   await page.waitForFunction(sel=>[...document.querySelectorAll(sel)].some(img=>img.getClientRects().length&&img.complete&&img.naturalWidth>0),refined?`${item.logo}, #psn-global-nav .psn-nav-title img`:item.logo,{timeout:15000});
+   const originalLogo=fs.readFileSync(path.join(root,'portal/assets/physics-with-sir-najam-official-logo.png'));
+   assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),'visible official logo loaded');
+   const logoResponse=await page.request.get(await logo.evaluate(img=>img.currentSrc||img.src));
+   assert.equal(logoResponse.status(),200,'official logo asset resolves');
+   assert.equal(Buffer.compare(originalLogo,await logoResponse.body()),0,'visible logo bytes equal original official logo');
    const views=[];
    for(const width of [1280,390,320]){
     await page.setViewportSize({width,height:width===1280?850:844});
     await page.waitForTimeout(100);
-    const metrics=await page.evaluate(sel=>{
-     const img=document.querySelector(sel),rect=img.getBoundingClientRect(),
+    assert.equal(await logo.count(),1,'one visible official logo at '+width+' '+item.path);
+    assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),'visible logo loaded at '+width);
+    const metrics=await logo.evaluate(img=>{
+     const rect=img.getBoundingClientRect(),
        viewport=document.documentElement.clientWidth,doc=document.documentElement.scrollWidth;
      return {viewport,documentWidth:doc,horizontalOverflow:doc>viewport+2,
        logoVisible:rect.width>0&&rect.height>0&&getComputedStyle(img).display!=='none',
        logoWidth:Math.round(rect.width),links:[...document.querySelectorAll('a[href]')].filter(x=>x.getClientRects().length>0).length};
-    },item.logo);
+    });
     assert.ok(metrics.logoVisible,'exact official brand image visible at '+width+' '+item.path);
     const name=item.path.split('?')[0].split('/').join('-').replace('.html','')+'-'+width+'px.png';
     await page.screenshot({path:path.join(out,name),fullPage:false,animations:'disabled'});

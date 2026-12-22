@@ -67,4 +67,4 @@ function buildPractice(){nums.forEach((q,i)=>{let d=document.createElement('arti
 mcqs.forEach((q,i)=>{let d=document.createElement('article');d.className='question';d.innerHTML=`<div class="qnum">Concept check ${i+1} · P-11-D-01</div><p>${q.q}</p><div class="opts" id="opts${i}"></div><div class="feedback" id="feedC${i}" aria-live="polite"></div>`;$('mcqList').appendChild(d);q.o.forEach((opt,j)=>{let b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+j)+'. '+opt;b.onclick=()=>{d.querySelectorAll('.opt').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');let ok=j===q.k;if(ok)state.correctC.add(i);feedback('feedC'+i,ok,(ok?'Correct. ':'Try again. ')+q.why);score()};$('opts'+i).appendChild(b)})})}
 window.addEventListener('resize',()=>{if(state.tab==='power')drawAreaGraph();if(state.tab==='amplitude')drawAmpGraph();if(state.tab==='distance')drawDistanceGraph()});buildPractice();selectTab('power');requestAnimationFrame(loop);
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

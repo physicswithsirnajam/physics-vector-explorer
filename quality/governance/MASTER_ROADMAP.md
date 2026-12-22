@@ -199,3 +199,163 @@ The next platform delivery priority is a comprehensive audit and private renovat
 Make independent visual review, educational usefulness, scientific visualization, responsive/projector and keyboard accessibility, and observed student journeys formal release evidence alongside academic, functional, rights and security gates. Recover the existing master strategy and classify what is already implemented, approved in principle, backlog, or newly proposed. Student engagement proposals do not authorize scoring, production student records, public leaderboards, certificate issuance or security-policy changes.
 
 [Audit findings and prioritized renovation roadmap](PORTAL_RENOVATION_ROADMAP.md), review-only. See [Unit 10 retrospective](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7880194749).
+
+### 21 December 2026 · Protected Run #14 and Renovation V1
+
+Run #14 remains the only production baseline for this milestone: 459 signed
+files, 112 Laboratory activities and 3,206 provisional MCQs. Renovation draft
+#589 extends the seven-destination navigation to three standalone Unit 2/3
+labs and corrects Unit 6 printed local review. Keep the scoped [V1 acceptance
+register](PORTAL_V1_ACTIVITY_REGISTER.csv), [renovation
+roadmap](PORTAL_RENOVATION_ROADMAP.md) and private evidence separate from
+production readiness. No data persistence, school scoring, signing or
+publication change. The one-resource formula-sheet access rehearsal is local;
+public/static exposure and hosted enforcement are separate open gates.
+Independent signing, recovery and owner authorization remain in force.
+Unit 11 is on hold.
+
+The [hosted formula-sheet acceptance plan](HOSTED_FORMULA_SHEET_PILOT_PLAN.md)
+defines a synthetic, isolated provider rehearsal and secure rollback after
+emulator validation only. No provider is provisioned, and production access
+or publication remains unauthorized. The private local Unit 6 worksheets run
+through the existing preview server on the canonical route; they do not
+replace Run #14. The prior exact draft b36436fac5293 had all 137 hosted workflow
+records verified (135 successful, two expected scope skips).
+
+The exact preceding renovation draft fb59d3aaa758 had 147 successful
+and two expected scope skips across 149 hosted workflow records, including
+V121, V337 and V140. The next integrated private candidate reconciles the
+Unit 4–5 evidence and runs their eight overlays through the canonical
+workbench. The [112-row technical register](PORTAL_V1_ACTIVITY_REGISTER.csv)
+and [human review pathway](PORTAL_V1_HUMAN_REVIEW_PATHWAY.md) separate
+modernization from syllabus-wide curriculum and examination development.
+Existing approved provider requirements, direct-public exposure, rollback and
+protected signing/recovery remain separate.
+
+The 37 private Laboratory technical dispositions are now reconciled in the
+canonical workbench draft, with evidence receipts and independent teacher /
+real-device acceptance gates unchanged. This is separate from syllabus-wide
+academic progress. The V98-K Unit 5 historical source guard continues to
+enforce its original fingerprint while individually checking the exact two
+new compact-navigation includes and retaining its six-width regression.
+
+Prior exact draft 536186bb4b89 now has terminal hosted evidence: 148 passed
+and two expected skips across all 150 workflows, including V98-K, V121,
+V337 and V140. The following canonical private milestone integrates the
+six previously verified Units 3 and 9 and clears the receiver worksheet,
+bringing the technical register to 44. These are different from academic
+curriculum coverage, qualified-teacher approval and production publication.
+
+### Canonical Unit 2 and Charge Survey follow-on
+
+The private draft now records 49 of 112 independently checked technical
+dispositions, including four previously reviewed Unit 2 activities and the
+two-mode Unit 10 Charge Survey (one activity). The remaining 63 have not
+passed all private technical gates. See the [exact integration and hosted
+regression receipt](V1_UNIT2_VOLTAGE_AND_HOSTED_QC.md). These dispositions
+are not syllabus-wide completion, qualified-teacher signoff, rights
+clearance, hosted enforcement or protected release approval. Run #14
+remains the unchanged production baseline.
+
+### Unit 7 and Electrostatics integrated cohort
+
+The current work records **51 of 112** private technical-ready activities:
+39 on canonical private workbench surfaces and 12 separate technical
+candidates. Five Unit 7 classic records moved to the canonical private path
+without being counted again; Force and Uniform added two technical
+dispositions. The [exact technical and hosted receipt](V1_UNIT7_UNIT10_INTEGRATION_RECEIPT.md)
+preserves the protected production baseline, existing provisions for
+enrollment, independent evidence, academic and rights gates. The new
+spring challenge remains tab-only, ungraded, and review-only. Syllabus-wide
+academic coverage and provider authorization are separate.
+
+### Canonical private launch and 55 technical dispositions
+
+The [integrated cohort and workstream receipt](V1_CANONICAL_55_RECEIPT.md)
+records a single loopback launch, 55 of 112 technical-ready activities
+on canonical private paths and 57 remaining. The 12 retained records
+were integrated without double counting. Functions tested outside the
+Laboratory include three Learning Desk compact menus, the tab-only My
+Progress challenge summary, the local enrollment migration checks and
+read-only CI job evidence. No syllabus-wide academic, physical-device,
+hosted authorization, rights or deployment status is upgraded.
+
+### Vector products, projectiles and private cutover checkpoint
+
+**64 of 112** privately technically ready, all on the one canonical private
+launch. The [workstream and exact verification receipt](V1_VECTORS_PROJECTILES_AND_CUTOVER_RECEIPT.md)
+records nine new technical dispositions, retained Run #14, the Unit 10
+compact navigation, six session-only learning journeys, the coordinated
+rehearsal of ten legacy discovery references, and durable checkpoint practice.
+This is not a syllabus-wide academic milestone, hosted enforcement, rights
+clearance or release approval.
+
+### Unit 2 canonical closure and programme checkpoint
+
+The [programme register](V1_PROGRAMME_PROGRESS.json) and
+[technical receipt](V1_UNIT2_COMPLETE_AND_PROGRAMME_RECEIPT.md) record
+70 private technical dispositions, 42 open, Unit 2 at 11/11, complete
+compact drawer coverage of the 20 catalogue entry surfaces, and a
+separate Unit 7 Phase A source recovery. Hosted validation, qualified
+teacher, physical accessibility/print and protected publication are
+explicitly open. Run #14 and syllabus-wide live counts are unchanged.
+
+
+## 21 December cohort update
+
+The [programme register](V1_PROGRAMME_PROGRESS.json) and [cohort receipt](V1_MECHANICS_WAVES_ACADEMIC_RECEIPT.md) track 81 of 112 technically ready in the canonical private Laboratory, seven ungraded tab-only challenges, standalone navigation coverage, local entitlement fixtures and exact hosted evidence separately. Grade XI Unit 7 Phase A is open: V447-R1 screened against 240 exact prior originals and the recovered guide; 102 live Unit 7 items and 3,206 Grade XI items remain unchanged. No approval or deployment follows.
+
+### Independent rotation and energy integration
+
+The [91-activity evidence receipt](V1_91_ACTIVITY_INTEGRATION_RECEIPT.md) and
+[programme register](V1_PROGRAMME_PROGRESS.json) record Unit 5 at 12/12 and
+Unit 4 at 13/25 for canonical private technical evidence. Teacher and physical
+review remain separate. The same private workspace now connects tab-only
+learner progress to companion resources. Phase A remains open with a separate
+Unit 7 demand matrix and four held diagnostic drafts; no count credit, provider
+authorization or student-visible deployment is inferred.
+
+### Dimension, radial motion and curve integration
+
+The [101-activity receipt](V1_101_ACTIVITY_INTEGRATION_RECEIPT.md) records
+Unit 1 at 11/15, Unit 4 at 18/25 and 86/124 compact navigation contexts.
+Eleven technical dispositions remain. The eight-topic Student Journey and
+separate Phase A diagnostics do not change academic or release authority.
+
+### 22 December: R6 consolidation and integration preparation
+The fingerprinted R6 private visual baseline is open for owner review; retain the
+separate original 112-activity/16-batch acceptance build. The local 11-path
+source integration candidate ports all ten tab-only ungraded challenges using
+the existing real enrollment presentation lifecycle, with fixtures outside
+candidate source. Complete V343 local regression passed. The separate 462-file
+unsigned compositional rehearsal against Run #14 retains exact activity records,
+banks, identity and authorization source. The full protected Lab workbench
+selection, exact successor profile, signatures and independent encrypted recovery
+remain separate gates. Hosted enrollment enforcement is not verified; legacy
+Unit 2 formula sheet exposure remains a release blocker. At that local checkpoint draft PR #589 had not changed remotely; its hosted
+152+2 result applies only to the prior exact head. See the programme and academic registers. Unit 7 Phase A has 33 private
+held repairs within unchanged 240/102/138 counts; no new scored item, distinct
+demand credit or syllabus phase completion. Retain qualified-teacher, device,
+rights and protected publication judgments separately. Unit 11 remains on hold.
+
+### Prior local integrated milestone
+
+The protected workbench presentation was adapted to neutral assets and combined
+with the R6 source candidate and exact standalone return corrections in a
+497-file unsigned local rehearsal. All 112 records retained; targeted numerical,
+route, mobile, projector and print evidence is kept separately from formal
+scientific/human/rights acceptance. V343 full local verification and 80 simulation
+route-width checks passed. Hosted enforcement and independent encrypted recovery
+remain unverified; this was not a release authorization. Unit 7 repair total
+33 at this checkpoint.
+
+### Draft integration scope
+The 44-path source candidate plus one targeted historical branding-check correction retains the original academic holdings and
+publication boundaries. The latest targeted assessment selection and enrolled
+Progress layout changes are presentation-only. Any synchronized draft revision
+requires its own exact hosted verification; production Run #14 and all signing,
+recovery, teacher, rights and hosted enrollment gates remain unchanged.
+
+The latest private Phase A cohort adds six independently reviewed repairs to
+the same held originals: 39 repaired, 99 other held, with 240 original IDs,
+102 provisional and 138 held unchanged. No credit, activation or release.

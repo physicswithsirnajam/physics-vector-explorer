@@ -9,6 +9,10 @@
   if(!script || document.getElementById('psn-global-nav'))return;
   const root=new URL('../',script.src);
   const here=location.pathname;
+  const enrolledShell=script.hasAttribute('data-psn-workspace-navigation');
+  // Context mode only rearranges existing public study links. Never grants enrollment.
+  const studyContext=script.hasAttribute('data-psn-study-navigation');
+  const workspace=enrolledShell||studyContext;
   // V140: unit awareness from explicit unit filters, then physical learning pages.
   // Do not guess a unit for mixed-unit tests or unfiltered libraries.
   function activeUnitNumber(){
@@ -71,7 +75,19 @@
     }catch{return null;}
   };
   const link=(target,label,key)=>({url:new URL(target,root).href,label,key});
-  const links=[
+  const primary=workspace?[
+    link('portal/','Dashboard','portal'),link('portal/#learning-hub','Learning Hub','learn'),
+    link('portal/#my-progress','My Progress','progress'),link('portal/simulations.html','Simulations','simulations'),
+    link('numerical-laboratory/interface/','Numerical Laboratory','laboratories'),
+    link('build-your-physics-test.html','Build a Test','builder'),
+    link('portal/#revision-and-challenges','Revision and Challenges','workspace-revision')
+  ]:null;
+  const secondary=workspace?[
+    ['Assessment and resources',[link('portal/exam-quick-access.html','Exam Quick Access','revision'),link('assessment-blueprint/','FBISE Blueprint','blueprint'),link('portal/textbook-resource-finder.html','Textbook Resource Finder','textbook'),link('portal/textbook-exercise-status-v216.html','Textbook exercises and assignments: status','exercise-status')]],
+    ['Help',[link('student-guide.html','Student Guide','guide'),link('portal/legacy-hssc-resources.html','Notes and Concept Videos','videos')]],
+    ['Account',[link('portal/#my-profile','My Profile','profile'),link('portal/#privacy-centre','Privacy and data','privacy')]]
+  ]:null;
+  const links=workspace?[...primary,...secondary.flatMap(group=>group[1])]:[
     link('portal/','Dashboard','portal'),
     link('portal/#my-progress','My Progress','progress'),
     link('build-your-physics-test.html','Build a Test','builder'),
@@ -95,13 +111,15 @@
     return true;
   }
   const nav=e('nav');nav.id='psn-global-nav';
+  if(workspace)nav.classList.add('psn-workspace-global');
+  if(enrolledShell)document.body.classList.add('psn-unified-workspace');
   nav.setAttribute('aria-label','Physics with Sir Najam main navigation');
   const inner=e('div','psn-nav-inner');
   const trigger=e('button','psn-nav-menu-button');
   trigger.type='button';trigger.setAttribute('aria-controls','psn-resource-drawer');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-label','Open unit resources menu');
-  trigger.append(e('span','psn-nav-menu-icon','☰'),e('span','psn-nav-menu-text','Units & Resources'));
+  trigger.append(e('span','psn-nav-menu-icon','☰'),e('span','psn-nav-menu-text',workspace?'Workspace menu':'Units & Resources'));
   const title=e('a','psn-nav-title');title.href=links[0].url;
   title.setAttribute('aria-label','Physics with Sir Najam dashboard');
   title.addEventListener('click',permitNavigation);
@@ -117,7 +135,7 @@
     globalAnchors.push(anchor);
     return anchor;
   }
-  for(const item of links){
+  for(const item of workspace?[]:links){
     const anchor=globalLink(item);
     anchor.addEventListener('click',permitNavigation);
     list.append(anchor);
@@ -158,15 +176,39 @@
     link('portal/textbook-exercise-status-v216.html','Textbook Exercises & Assignments · Status','exercise-status'),
     link('portal/legacy-hssc-resources.html','Notes & Concept Videos','videos')
   ];
+  // Keep legacy standalone destinations available without competing with the seven
+  // primary entries. Per-unit Laboratory routes still come from Browse Units.
+  if(studyContext){
+    const seen=new Set(links.map(item=>item.url));
+    const related=quickLinks.filter(item=>{
+      if(seen.has(item.url))return false;
+      seen.add(item.url);return true;
+    });
+    secondary.push(['Additional study links',related]);
+    links.push(...related);
+  }
   const info=e('p','psn-drawer-hint','Units 1–6 offer provisional MCQ practice. Unit 7 offers 102 owner-authorized, ungraded MCQs (including 14 enrichment items) alongside source-based lessons. Unit 8 offers 465 independently authored ungraded MCQs in forty-six scenario groups. Unit 9 Waves now offers 311 original ungraded MCQs in twenty-seven scenario groups, with 202 original guidebook sources still held. Unit 10 Electrostatics early access offers 78 original MCQs across Topics 10.1–10.4 and Faraday cage, including seven scenarios. Original exercise answers and school-scored assessments remain unreleased.');
   const unitsHeading=e('h3','psn-drawer-units-heading','Grade XI unit resources');
   unitsHeading.tabIndex=-1;
-  const content=e('nav','psn-drawer-content');content.setAttribute('aria-label','Grade XI unit-by-unit resources');
+  const content=e(workspace?'div':'nav','psn-drawer-content');if(!workspace)content.setAttribute('aria-label','Grade XI unit-by-unit resources');
   const live=e('p','psn-drawer-loading','Open the menu to browse available resources.');
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
   const access=e('p','psn-drawer-access',
     'Public links open without sign-in. Enrolled lessons and My Progress require the appropriate account access. These are provisional learning resources, not certified FBISE examinations.');
-  drawer.append(header,browse,quick,unitsHeading,info,live,content,access);
+  let unitBrowser;
+  if(workspace){
+    drawer.classList.add('psn-workspace-drawer');
+    quick.setAttribute('aria-label','Primary learning destinations');
+    unitBrowser=e('details','psn-workspace-unit-browser');
+    unitBrowser.append(e('summary',null,'Browse Units'),live,content);
+    drawer.append(header,quick,unitBrowser);
+    for(const [label] of secondary){
+      const group=e('details','psn-workspace-secondary');group.append(e('summary',null,label));
+      const destinations=e('div','psn-drawer-quick');
+      group.append(destinations);drawer.append(group);
+    }
+    drawer.append(access);
+  }else drawer.append(header,browse,quick,unitsHeading,info,live,content,access);
   document.body.append(backdrop,drawer);
   let opened=false,loaded=false,loading=false,previousFocus=null,previousOverflow='';
   const isCurrent=(url)=>{
@@ -182,7 +224,20 @@
   const setCurrent=(a)=>{
     if(isCurrent(a.href))a.setAttribute('aria-current','page');
     a.addEventListener('click',event=>{
-      if(permitNavigation(event))closeDrawer();
+      if(!permitNavigation(event))return;
+      const target=new URL(a.href);
+      const normalized=path=>path.replace(/\/(?:index\.html)?$/,'');
+      const samePage=enrolledShell&&target.hash&&normalized(target.pathname)===normalized(location.pathname);
+      closeDrawer(!samePage);
+      if(samePage&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+        event.preventDefault();
+        if(location.hash!==target.hash)location.hash=target.hash;
+        requestAnimationFrame(()=>{
+          window.PSNWorkspaceTabs?.fromHash({scroll:true});
+          const destination=document.getElementById(target.hash.slice(1));
+          if(destination){if(!destination.hasAttribute('tabindex'))destination.tabIndex=-1;destination.focus();}
+        });
+      }
     });
     return a;
   };
@@ -208,6 +263,13 @@
     }
   }
   function addQuickLinks(){
+    if(workspace){
+      for(const item of primary)quick.append(setCurrent(globalLink(item)));
+      drawer.querySelectorAll('.psn-workspace-secondary .psn-drawer-quick').forEach((list,i)=>{
+        for(const item of secondary[i][1])list.append(setCurrent(globalLink(item)));
+      });
+      return;
+    }
     for(const item of links){
       const label=item.key==='guide'?'Student Guide · Start Here':item.label;
       quick.append(setCurrent(globalLink(item,label)));
@@ -223,6 +285,7 @@
   window.addEventListener('hashchange',markGlobalCurrent);
   function closeDrawer(restore=true){
     if(!opened)return;
+    if(workspace)drawer.querySelectorAll('details[open]').forEach(detail=>detail.open=false);
     opened=false;drawer.hidden=true;backdrop.hidden=true;
     document.body.classList.remove('psn-resource-menu-open');
     document.body.style.overflow=previousOverflow;
@@ -244,11 +307,12 @@
     trigger.setAttribute('aria-expanded','true');
     trigger.setAttribute('aria-label','Close unit resources menu');
     close.focus();
-    if(!loaded&&!loading)loadResources();
+    if(!workspace&&!loaded&&!loading)loadResources();
     else if(loaded)syncActiveUnit();
   }
   trigger.addEventListener('click',()=>opened?closeDrawer():openDrawer());
   close.addEventListener('click',()=>closeDrawer());
+  unitBrowser?.addEventListener('toggle',()=>{if(unitBrowser.open&&!loaded&&!loading)loadResources();});
   browse.addEventListener('click',()=>unitsHeading.focus());
   backdrop.addEventListener('click',()=>closeDrawer());
   drawer.addEventListener('focusin',event=>{
@@ -256,7 +320,12 @@
   });
   document.addEventListener('keydown',event=>{
     if(!opened)return;
-    if(event.key==='Escape'){event.preventDefault();closeDrawer();return;}
+    if(event.key==='Escape'){event.preventDefault();
+      const disclosure=workspace&&document.activeElement.closest('details[open]');
+      if(disclosure){disclosure.open=false;disclosure.querySelector('summary').focus();}
+      else closeDrawer();
+      return;
+    }
     if(event.key!=='Tab')return;
     const focusable=[...drawer.querySelectorAll('button, a[href], summary, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
       .filter(el=>!el.hasAttribute('disabled')&&el.getClientRects().length>0);
@@ -345,6 +414,7 @@
     const records=[...(unit.resourceIds||[]).map(id=>byId.get(id)),
       ...(preview&&Array.isArray(unit.previewResources)?unit.previewResources:[])];
     records.forEach(add);
+    if(workspace&&unit.unit===8)add({id:'unit8-current-selfchecks',title:'Four ungraded independent self-check sets',category:'PRACTISE',href:'./exam-quick-access.html#unit8-unscored-study-preview',access:'public-link'});
     // V320: A dedicated desk must NOT hide existing Topic 7.1 or 8.1 links.
     // Keep all original topic paths alongside the newly linked learning desk.
     if(studyOnly && unit.landingHref && unit.landingHref!==unit.learningPreviewHref)
@@ -700,14 +770,14 @@
       // entry. Only include links from the approved public catalogue.
       const labLinks=active.flatMap(unit=>unit.resourceIds.map(id=>map.get(id)))
         .filter(record=>record?.kind==='numerical-laboratory' && record.access==='public-link');
-      for(const record of [...new Set(labLinks)].reverse()){
+      for(const record of workspace?[]:[...new Set(labLinks)].reverse()){
         const href=safeHref(record.href,portalBase);
         if(!href)continue;
         const shortcut=e('a',null,record.title);shortcut.href=href;
         quick.prepend(setCurrent(shortcut));
       }
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
+      live.textContent=workspace?active.length+' available Grade XI unit menus. Select a unit to find its resources.':active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.

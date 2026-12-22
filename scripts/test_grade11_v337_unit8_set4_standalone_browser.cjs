@@ -87,7 +87,12 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('.unit[data-unit="8"] a[href="./unit-08-v337-topic82-83-set4-selfcheck.html"]').count()>=1,'Quick Access Set4 link missing');
     await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('.unit[data-unit="8"] a[href="portal/unit-08-v337-topic82-83-set4-selfcheck.html"]').count(),1,'Student Guide Set4 missing');
-    assert.match(await page.locator('.unit[data-unit="8"]').innerText(),new RegExp('\\b'+u8Live.count+' provisional\\b'));
+    // Guide availability hydrates from the public catalogue after HTML load.
+    // Verify the rendered count itself, not the deliberately honest fallback.
+    const available=page.locator('.unit[data-unit="8"] .count');
+    const expected=new Intl.NumberFormat('en').format(u8Live.count)+' provisional MCQs';
+    await page.waitForFunction(label=>document.querySelector('.unit[data-unit="8"] .count')?.textContent.trim()===label,expected);
+    assert.equal(await available.innerText(),expected);
    }finally{await page.close();}
   }
   console.log('V337 BROWSER PASS: original 12 Set4 choices, correct/incorrect two-step feedback, negative compression work, identical four-question scenario, last-question completion, mobile 390/320, no POST/grade saving and direct student navigation.');

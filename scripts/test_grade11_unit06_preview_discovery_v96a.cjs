@@ -74,7 +74,15 @@ assert.ok(nav.includes('Units 1–6 offer provisional MCQ practice'));
 const html=read('portal/index.html');
 assert.ok(html.includes('<strong id="hub-linked-units">6</strong>'));
 assert.ok(html.includes('<strong id="hub-awaiting-units">8</strong>'));
-assert.ok(html.includes('provisional Unit 6 practice preview'));
+// R6 uses a compact disclosure rather than a top-level prose tagline.
+// Preserve the seven-topic practice-only status, restriction and direct desk route.
+const unit6Disclosure=html.match(/<details class="hub-unit6-topics" id="hub-unit6-topic-shortcuts">([\s\S]*?)<\/details>/);
+assert.ok(unit6Disclosure,'Unit 6 provisional practice disclosure must exist');
+assert.ok(unit6Disclosure[1].includes('Unit 6 topic previews <span>Seven topics · 80 MCQs each · public provisional self-practice</span>'));
+assert.ok(unit6Disclosure[1].includes('It is public, provisional and not yet a completed, teacher-approved course or official graded assessment.'));
+assert.ok(unit6Disclosure[1].includes('href="./unit-06-learning-desk-v95a.html"'),'real Unit6 learning desk route retained');
+assert.ok(unit6Disclosure[1].includes('href="../build-your-physics-test.html?unit=6"'),'real provisional Unit6 Test Builder route retained');
+assert.equal(7*80,unit.partialTestBuilderMcqCount,'seven topic previews reconcile with the exact provisional bank');
 assert.ok(read('.github/workflows/validate-grade11-navigation-v58.yml').includes('u.length!==g.currentLiveUnitCount||c.resources.length!==59'),'Unit 6 preview regression must preserve 59 source resources while allowing manifest-registered student-facing study/practice units');
 const queue=read('quality/grade11-unit06-v95c1-560-item-review-queue.csv').trimEnd().split(/\r?\n/);
 assert.equal(queue.length,561);

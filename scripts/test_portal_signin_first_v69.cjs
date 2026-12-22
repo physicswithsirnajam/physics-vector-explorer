@@ -232,10 +232,11 @@ async function main(){
    document.getElementById('enrollment-gate').hidden=true;
   });
   assert.equal(await page.locator('#psn-global-nav').isVisible(),true,'navbar should show in the signed-in workspace view');
-  assert.equal(await page.locator('#psn-workspace-nav').isVisible(),true);
+  assert.equal(await page.locator('#psn-workspace-nav').isHidden(),true,'compact enrolled menu replaces duplicate workspace tabs');
   await page.screenshot({path:path.join(output,'synthetic-signed-in-navigation.png'),fullPage:false});
   await page.locator('#psn-global-nav .psn-nav-menu-button').click();
   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),true);
+  assert.deepEqual(await page.locator('#psn-resource-drawer [aria-label="Primary learning destinations"] a').allTextContents(),['Dashboard','Learning Hub','My Progress','Simulations','Numerical Laboratory','Build a Test','Revision and Challenges']);
   const wasOpen=await page.locator('#psn-global-nav .psn-nav-menu-button').getAttribute('aria-expanded');
   assert.equal(wasOpen,'true');
   await page.evaluate(()=>{

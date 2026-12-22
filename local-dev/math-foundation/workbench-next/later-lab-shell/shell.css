@@ -1,0 +1,23 @@
+.psn-private-tools{background:#fff;border:1px solid #d5deed;border-radius:.65rem;margin:1rem 0;padding:.85rem;color:#142643}
+.psn-private-tools h2{margin:0 0 .5rem;font-size:1.15rem}
+.psn-private-buttons{display:flex;flex-wrap:wrap;gap:.4rem}
+.psn-private-tools button{min-height:44px;max-width:100%;white-space:normal}
+.psn-private-tools summary{min-height:44px;cursor:pointer;padding:.45rem 0}
+.psn-private-tools :focus-visible,.psn-private-model:focus{outline:3px solid #a74a00;outline-offset:3px}
+.psn-private-projection .psn-private-model{font-size:1.06rem}
+.psn-private-projection .psn-private-model svg{max-height:42vh}
+.psn-private-print{display:none}
+@media print {
+ .psn-private-tools{display:none!important}
+ .psn-private-print{display:block;font-size:9pt;font-weight:bold;border-bottom:1px solid}
+ .psn-private-model svg{max-height:48mm}
+}
+.psn-private-plot-scroll{max-width:100%}
+.psn-private-plot-control,.psn-private-plot-hint{display:none}
+@media screen and (max-width:580px){
+ .psn-private-plot-hint:not([hidden]){display:block;font-size:.9rem;margin:.1rem 0 .35rem}
+ .psn-private-plot-control{display:inline-block;min-height:44px;margin-block:.35rem;max-width:100%}
+ .psn-private-plot-scroll.plot-zoomed{overflow-x:auto;scrollbar-gutter:auto}
+ .psn-private-plot-scroll.plot-zoomed svg{width:480px;min-width:480px;max-width:none}
+ .psn-private-plot-scroll:focus-visible,.psn-private-plot-control:focus-visible{outline:3px solid #a74a00;outline-offset:2px}
+}

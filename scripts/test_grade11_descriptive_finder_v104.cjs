@@ -66,7 +66,7 @@ function sourceAudit(){
  assert.ok(finder.includes('verified-descriptive-index-v104.json'));
  for(const s of ['id="unit"','id="type"','id="query"','role="status"','aria-live="polite"','original-logo'])if(s!=='original-logo')assert.ok(finder.includes(s));
  for(const bad of ['localStorage','sessionStorage','indexedDB','firebaseConfig','initializeAppCheck','sendReport','FIREBASE_APPCHECK_DEBUG_TOKEN'])assert.equal(finder.includes(bad),false,'New user-data/remote features disallowed: '+bad);
- assert.ok(finder.includes('shared/navigation.js?v=68'));
+ assert.match(finder,/<script\b(?=[^>]*\bsrc="\.\.\/shared\/navigation\.js\?v=\d+")(?=[^>]*\sdata-psn-study-navigation(?:\s|>))[^>]*>/, 'Finder must use the versioned shared study-navigation component');
  assert.ok(u1.includes('.section[id]{scroll-margin-top:5.5rem}')&&u2.includes('article.problem[id]{scroll-margin-top:5.5rem}'));
  pass('Exam Quick Access link, original branding, source labels and scroll-offset CSS changed without answers, auth, progress or MCQ changes');
 }
@@ -92,6 +92,21 @@ async function browserAudit(){
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const resp=await page.goto(base+'descriptive-answer-finder.html?unit=2&type=comprehensive-response',{waitUntil:'load'});
    assert.equal(resp.status(),200);
+    const trigger=page.getByRole('button',{name:'Open unit resources menu'});
+    const drawer=page.locator('#psn-resource-drawer');
+    await trigger.press('Enter');
+    const unitBrowser=drawer.locator('.psn-workspace-unit-browser');
+    assert.equal(await unitBrowser.getAttribute('open'),null,'Context finder opens a compact menu');
+    await unitBrowser.locator(':scope > summary').press('Enter');
+    const active=unitBrowser.locator('details.psn-drawer-unit[open]');
+    await active.waitFor({state:'visible'});
+    assert.equal(await active.count(),1,'Exactly the query-filtered unit opens');
+    assert.equal(await active.getAttribute('data-psn-unit'),'2');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    assert.equal(await drawer.isVisible(),false);
+    assert.ok(await trigger.evaluate(el=>el===document.activeElement));
+
    await page.waitForFunction(()=>document.getElementById('status').textContent.includes('15 individually indexed'));
    assert.equal(await page.locator('#unit').inputValue(),'2');
    assert.equal(await page.locator('#type').inputValue(),'comprehensive-response');

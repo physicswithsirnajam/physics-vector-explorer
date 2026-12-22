@@ -67,29 +67,38 @@ async function main(){
    assert.equal(response.status(),200,item.path+' must load');
    const title=await page.title();
    assert.ok(title.includes('Physics with Sir Najam'),'correct title '+item.path);
-   const logo=page.locator(logoSelector).first();
-   assert.equal(await logo.count(),1,'official image exists '+item.path);
-   await logo.waitFor({state:'attached',timeout:8000});
-   // Do not confuse hidden lazy placeholders (alt='') with the actual branded header.
-   // Record real visibility problems and continue to capture all seven audit pages.
-   const canSee=await logo.isVisible();
-   if(!canSee)report.alerts.push({page:item.path,type:'official-logo-hidden',detail:'Branded source image exists but is not visible in initial state'});
-   const alt=await logo.getAttribute('alt');
-   assert.ok(alt&&alt.trim().length>=10,'accessible official logo text '+item.path);
-   await page.waitForFunction(()=>{
-    const img=document.querySelector('img[src*="physics-with-sir-najam-official-logo.png"][alt*="Physics with Sir Najam"]');
-    return !!(img&&img.complete&&img.naturalWidth>0);
-   },null,{timeout:15000});
+   // Refined library and guide hide duplicate local branding only when
+   // the shared navigation exists. Keep the original path/alt source gate;
+   // inspect the actual visible brand, not a hidden duplicate or placeholder.
+   const refined=['portal/simulations.html','student-guide.html'].includes(item.path);
+   const candidates=refined?`${logoSelector}, #psn-global-nav .psn-nav-title img`:logoSelector;
+   const visibleSelector=refined?`${logoSelector}:visible, #psn-global-nav .psn-nav-title img:visible`:`${logoSelector}:visible`;
+   await page.locator(logoSelector).first().waitFor({state:'attached',timeout:8000});
+   const visibleLogos=page.locator(visibleSelector);
+   await visibleLogos.first().waitFor({state:'visible',timeout:8000}).catch(()=>{});
+   if(refined&&await visibleLogos.count()>1)report.alerts.push({page:item.path,type:'official-logo-hidden',detail:'Refined header displays duplicate official brands'});
+   const canSee=await visibleLogos.first().isVisible();
+   if(!canSee)report.alerts.push({page:item.path,type:'official-logo-hidden',detail:'No visible official branded header in initial state'});
+   const logo=canSee?visibleLogos.first():page.locator(candidates).first();
+   const alt=await logo.evaluate(img=>img.getAttribute('alt')||img.closest('a')?.getAttribute('aria-label'));
+   assert.ok(alt&&alt.trim().length>=10,'accessible official logo text or branded link '+item.path);
+   await page.waitForFunction(sel=>[...document.querySelectorAll(sel)].some(img=>img.complete&&img.naturalWidth>0),candidates,{timeout:15000});
+   if(canSee)assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),'visible canonical image loaded '+item.path);
+   const logoResponse=await page.request.get(await logo.evaluate(img=>img.currentSrc||img.src));
+   assert.equal(logoResponse.status(),200,'official brand image resolves '+item.path);
+   assert.equal(Buffer.compare(fs.readFileSync(path.join(root,'portal/assets/physics-with-sir-najam-official-logo.png')),await logoResponse.body()),0,'actual visible image bytes equal canonical original logo '+item.path);
    const layouts=[];
    for(const width of [1280,390]){
     await page.setViewportSize({width,height:width===1280?850:844});
     await page.waitForTimeout(120);
-    const layout=await page.evaluate(()=>{
-     const image=document.querySelector('img[src*="physics-with-sir-najam-official-logo.png"][alt*="Physics with Sir Najam"]');
+    const count=await visibleLogos.count();
+    if(refined&&count!==1)report.alerts.push({page:item.path,width,type:'official-logo-hidden',detail:'Expected exactly one visible canonical brand in refined header'});
+    const viewportLogo=count?visibleLogos.first():page.locator(candidates).first();
+    const layout=await viewportLogo.evaluate(image=>{
      const box=image.getBoundingClientRect();
      return {viewportWidth:window.innerWidth,contentWidth:document.documentElement.scrollWidth,
       horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+2,
-      logoVisible:box.width>0&&box.height>0&&getComputedStyle(image).display!=='none'&&getComputedStyle(image).visibility!=='hidden',
+      logoVisible:box.width>0&&box.height>0&&getComputedStyle(image).display!=='none'&&getComputedStyle(image).visibility!=='hidden'&&image.complete&&image.naturalWidth>0,
       logoWidth:Math.round(box.width),logoHeight:Math.round(box.height),
       h1Count:document.querySelectorAll('h1').length,
       visibleLinks:[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length>0).length};

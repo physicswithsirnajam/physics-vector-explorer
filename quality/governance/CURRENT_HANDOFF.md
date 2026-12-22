@@ -1,8 +1,19 @@
 # Current project state and handoff
 
-## Highest-priority next gate · 20 December 2026
+## Latest private review · 21 December 2026
 
-Prepare and review a separately scoped login remediation before more student-facing renovation: the verified protected run 13 composite puts ten Grade XI Lab links inside the signed-out portal. Authoring HTML also exposes learning links. Preserve the exact run 13 predecessor and its 112 activities/3,206 provisional MCQs, and retest the reviewed successor at the true output. Direct public URLs remain transitional, not authenticated. See [verified reproduction, permanent policy and staged authorization migration](PORTAL_ACCESS_ARCHITECTURE.md). PR #589 remains private staging work and is not authorized to merge.
+[Draft #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589)
+now tracks the [112-activity private technical milestone](V1_112_PRIVATE_ACCEPTANCE.md).
+Live protected Run #14 is not changed. Continue exact draft verification,
+consolidated human review and the separately controlled entitlement work.
+Academic Phase A stays open; Unit 7 held review and unchanged live counts
+are recorded separately. Unit 11 Laboratory stays on hold.
+
+## Current gate · 20 December 2026
+
+Keep [protected Run #14](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50613078709) unchanged: 459 signed public files, 112 retained activities and 3,206 provisional MCQs. Sign-in-first and enrolled-grade discovery remain mandatory; old static URLs are transitional, not authenticated. [Draft PR #589](https://github.com/physicswithsirnajam/physics-vector-explorer/pull/589) is the private V1 modernization review. Use the V1 acceptance checklist and exact activity register. The local Firebase emulator remains the authorized development environment. Hosted enforcement and production migration require separate future approval. All 112 activity IDs now have targeted V1 evidence across 27 private changes, two late native replays and 83 retained shared-shell benchmarks. Full academic, visual, interaction, accessibility and protected release acceptance remain open.
+
+## Historical repository snapshot
 
 **Snapshot prepared:** 3 December 2026 (Pakistan time)  
 **Repository:** [physicswithsirnajam/physics-vector-explorer](https://github.com/physicswithsirnajam/physics-vector-explorer)  
@@ -455,3 +466,11 @@ Make independent visual review, educational usefulness, scientific visualization
 ### Portal renovation implementation checkpoint (20 December 2026)
 
 The owner approved the R3 baseline for protected implementation only. Use the [revised renovation roadmap](PORTAL_RENOVATION_ROADMAP.md) and Rule 31 in the [interactive standard](../../docs/INTERACTIVE_LEARNING_DEVELOPMENT_STANDARD.md). Keep the catalogue correction independently reviewable. The scoped Unit 7/9 shell and 24 presentation corrections require genuine visual, scientific, instructional and route evidence; five existing Unit 6 plot placements remain explicit backlog. Wider migration, signing, publication, new student data and Unit 11 remain unauthorized. Preserve the exact Unit 10 closeout and Grade XI Phase A priorities.
+
+## Historical Run #13 renovation evidence
+
+[Run #13](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/50596095131) published the exact #588 revision `bce0c3332d903198c3c7ce99a6386de4e63fd155` at 07:31:49 UTC, after separate `pages-content` and `github-pages` owner approvals. Independent external audit matched 459/459 signed file sizes and hashes and 13/13 strict 404s on the configured restriction probes. The signed catalogue retains all 112 ordered activities, ten Laboratory links and 3,206 provisional MCQs across ten available Grade XI units. Four modern canonical activities and classic fallbacks passed; twenty-four scoped presentation edits are live. Both signed-recovery rebuilds matched before dispatch; switch false was read back afterward. No live student-data, scoring, textbook clearance or trust changes. [Operational closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7882739006)
+
+The [112-activity register](LAB_RENOVATION_ACTIVITY_REGISTER.csv) and [portal surface register](PORTAL_RENOVATION_SURFACE_REGISTER.md) distinguish live, privately checked and pending work. Next: remaining Units 7 and 9 catalogue/workbench cohort, then other bounded Units 1–10 cohorts. Retain the five Unit 6 graph-placement items until their V&V passes. Unit 11 is on hold. Grade XI MCQ Phase A Unit 7 and Units 1–4 source equivalence follow-ups are separate.
+
+[Run #14 closeout](https://github.com/physicswithsirnajam/physics-vector-explorer/issues/577#issuecomment-7885084843) has independently verified 459 signed files and the release switch reset. The [binding enrolled-grade access decision](PORTAL_ACCESS_ARCHITECTURE.md) takes precedence over Run #13 discovery assumptions: signed-out starts at the account entry, the learner workspace is enrolled-grade scoped, and existing direct public resources remain transitional rather than access-enforced. Private Student Journey or Lab review is not production authorization. Unit 11 remains on hold.

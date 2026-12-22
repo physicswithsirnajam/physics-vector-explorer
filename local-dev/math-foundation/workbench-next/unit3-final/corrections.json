@@ -1,0 +1,14 @@
+{
+ "recoil":{
+  "substitution":"`Trial A (lab): p = Mvₐ + mw = 0, so vₐ = −(${format(m)} kg)(${format(w)} m/s)/(${format(M)} kg) ≈ ${format(a)} m/s and vᵦ = ${format(b)} m/s. Trial B (relative): vᵦ = vₐ + w; vₐ = −(${format(m)} kg)(${format(w)} m/s)/(${format(M+m)} kg) ≈ ${format(c)} m/s.`",
+  "intermediate":"w===0?'Zero release speed: all velocities and both total momenta are zero. There is no relative separation.':`Trial B: vᵦ = (${format(c)} m/s) + (${format(w)} m/s) ≈ ${format(d)} m/s. Both systems start at rest; total momentum checks to zero in each trial (within display rounding). A negative lab velocity points left.`"
+ },
+ "impulse":{
+  "substitution":"`t = 2(${format(s)} m)/[(${format(u)} + ${format(v)}) m/s] ≈ ${format(t)} s; a = [(${format(v)} − ${format(u)}) m/s]/(${format(t)} s) ≈ ${format(a)} m/s²; F = (${format(m)} kg)(${format(a)} m/s²) ≈ ${format(F)} N.`",
+  "intermediate":"`J = FΔt = (${format(F)} N)(${format(t)} s) ≈ ${format(J)} N·s. pᵢ ≈ ${format(m*u)} kg·m/s; p𝒻 ≈ ${format(m*v)} kg·m/s; their signed change agrees with J. ${F<0?'Net force opposes forward travel.':F>0?'Net force acts forward.':'Uniform forward speed gives zero net force and impulse.'} Displayed intermediates are rounded.`"
+ },
+ "paired":{
+  "substitution":"`Q1: speed decrease = (${format(u)} − ${format(v)}) km/h ÷ 3.6 ≈ ${format(speedDifference)} m/s. Divide by ${format(a)} m/s², giving ≈ ${format(speedDifference/a)} s. Q2: a = [(${format(carFinal)} m/s)² − (${format(carInitial)} m/s)²]/[2(${format(carDistance)} m)] ≈ ${format(acceleration)} m/s².`",
+  "intermediate":"`Q2: mean speed = [(${format(carInitial)} + ${format(carFinal)}) m/s]/2 ≈ ${format(mean)} m/s; dividing ${format(carDistance)} m by that speed gives ≈ ${format(carDistance/mean)} s. ${u===v?'Q1: zero speed change, zero time. ':''}${carInitial===carFinal?'Q2: constant speed, zero acceleration.':''}`"
+ }
+}

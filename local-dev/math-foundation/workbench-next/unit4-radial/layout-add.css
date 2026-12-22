@@ -1,0 +1,8 @@
+@media screen and (min-width:960px) and (min-height:680px){
+ :root.psn-private-u4-radial body.presentation:has(#physical-setup:is([data-setup-model="rotation-start"],[data-setup-model="rotation-stop"],[data-setup-model="rotation-wheel-counts"],[data-setup-model="rotation-habitat"],[data-setup-model="rotation-centrifuge"])) .steps div:has(>dd>#symbol){order:-2}
+}
+@media print{
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-start"],[data-setup-model="rotation-stop"],[data-setup-model="rotation-wheel-counts"],[data-setup-model="rotation-habitat"],[data-setup-model="rotation-centrifuge"])) .workspace{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1mm 1.8mm}
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-start"],[data-setup-model="rotation-stop"],[data-setup-model="rotation-wheel-counts"],[data-setup-model="rotation-habitat"],[data-setup-model="rotation-centrifuge"])) .workspace :is(.box,.plot){padding:.8mm 2mm}
+ html.psn-a4.shared:has(#physical-setup:is([data-setup-model="rotation-start"],[data-setup-model="rotation-stop"],[data-setup-model="rotation-wheel-counts"],[data-setup-model="rotation-habitat"],[data-setup-model="rotation-centrifuge"])) .workspace .steps>div{padding:.8mm 1mm}
+}

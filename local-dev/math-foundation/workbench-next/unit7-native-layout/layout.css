@@ -1,0 +1,33 @@
+/* A scoped private presentation overlay; no graph or equation rendering changes. */
+.psn-u7-print-brand,.psn-u7-continuation{display:none}
+.psn-u7-comparison-pair{display:contents}
+@media screen and (min-width:65rem) and (min-height:42rem){
+ .psn-u7-native--wires.projector .grid{grid-template-columns:minmax(0,.93fr) minmax(0,.97fr) minmax(0,1.17fr)}
+ .psn-u7-native--wires.projector .psn-u7-comparison-pair>.panel:last-child{order:3}
+ .psn-u7-native--wires.projector #chartTitle,.psn-u7-native--wires.projector #second-graph h3{font-size:clamp(1.08rem,1.6vw,1.35rem);margin:.2rem 0;line-height:1.12}
+ .psn-u7-native--wires.projector #graph svg,.psn-u7-native--wires.projector #second-graph svg{height:148px;max-height:none;width:100%;display:block}
+ .psn-u7-native--wires.projector #graph svg text,.psn-u7-native--wires.projector #second-graph svg text{font-size:15px}
+ .psn-u7-native--wires.projector #model-panel figure svg{max-height:140px}
+ .psn-u7-native--wires.projector #model-panel .readouts{grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem}
+ .psn-u7-native--wires.projector #model-panel .readouts dt{font-size:.69rem;line-height:1.15}
+ .psn-u7-native--wires.projector #model-panel .readouts dd{font-size:clamp(1.1rem,1.85vw,1.55rem)}
+ .psn-u7-native--wires.projector #inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:.26rem .35rem}
+ .psn-u7-native--wires.projector #inputs label{line-height:1.15}
+ .psn-u7-native--wires.projector #inputs label>input[type=number]{min-width:0;width:100%}
+ .psn-u7-native--wires.projector #graphText{margin-block:.25rem}
+}
+@media print{
+ .psn-u7-native .psn-u7-print-brand{display:flex;align-items:center;gap:3mm;margin:0 0 2mm;padding:0 0 1.5mm;border-bottom:1pt solid #ad740f;font-weight:700}
+ .psn-u7-native .psn-u7-print-brand img{width:8mm;height:8mm;object-fit:contain}
+ .psn-u7-native:not(.psn-u7-native--wires) .substitution:not(:empty){margin:1mm 0}
+ .psn-u7-native:not(.psn-u7-native--wires) .panel{padding:1.5mm}
+ .psn-u7-native--wires #lesson .grid{display:block}
+ .psn-u7-native--wires .psn-u7-comparison-pair{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2mm;
+  break-before:page;align-items:start;
+ }
+ .psn-u7-native--wires .psn-u7-continuation{display:flex;align-items:center;gap:3mm;grid-column:1/-1;margin:0 0 1.5mm;border-bottom:1pt solid #ad740f;padding-bottom:1.5mm;break-after:avoid}
+ .psn-u7-native--wires .psn-u7-continuation img{width:8mm;height:8mm;object-fit:contain}
+ .psn-u7-native--wires .psn-u7-comparison-pair .panel{break-inside:avoid}
+ .psn-u7-native--wires .psn-u7-comparison-pair figure svg{max-height:52mm}
+}

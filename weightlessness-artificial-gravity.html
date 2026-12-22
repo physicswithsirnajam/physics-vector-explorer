@@ -50,4 +50,4 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 function animate(now){if(last===null)last=now;let dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;if(orbitalPlaying){orbitPhase=(orbitPhase+dt*.43)%(2*Math.PI);drawOrbit()}if(rotPlaying){stationPhase=(stationPhase+dt*stationState().omega)%(2*Math.PI);drawStation()}requestAnimationFrame(animate)}updateOrbit();updateStation();requestAnimationFrame(animate);
 })();
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>

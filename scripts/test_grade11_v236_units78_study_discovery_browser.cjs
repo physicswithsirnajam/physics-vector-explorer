@@ -113,6 +113,13 @@ async function runPage(browser,base,width,kind){
    }else{
     assert.equal(await c7.isChecked(),false);
     assert.equal(await page.locator('#units input[name="unit"]:checked').count(),1);
+    // The coverage and study links now follow the primary test controls.
+    // Require real keyboard access before checking the original live subtotal.
+    const coverage=study.locator(':scope > summary');
+    assert.equal(await study.getAttribute('open'),null);
+    await coverage.press('Enter');
+    assert.equal(await study.getAttribute('open'),'');
+    assert.equal(await page.locator('#unit7-8-bank-hold').isVisible(),true);
     assert.match(await page.locator('#unit7-8-bank-hold').innerText(),new RegExp(u8Live.pretty+' provisional MCQs'));
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});
     assert.equal(await page.locator('#quickStartLink').isVisible(),true);

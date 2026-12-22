@@ -98,6 +98,15 @@ function contracts(){
 }
 async function openMenu(page){
  await page.getByRole('button',{name:'Open unit resources menu'}).click();
+ const browser = page.locator('#psn-resource-drawer .psn-workspace-unit-browser');
+ if(await browser.count() && await browser.getAttribute('open')===null){
+  // Context menus intentionally start compact. Open the real keyboard-accessible
+  // disclosure; do not assert hidden catalogue text or bypass its loading event.
+  const summary=browser.locator(':scope > summary');
+  assert.equal(await summary.innerText(),'Browse Units');
+  await summary.press('Enter');
+  assert.equal(await browser.getAttribute('open'),'');
+ }
  await page.locator('.psn-drawer-loading').waitFor({state:'visible',timeout:12000});
  await page.waitForFunction(()=>{
   const p=document.querySelector('.psn-drawer-loading')?.textContent||'';
@@ -107,6 +116,14 @@ async function openMenu(page){
  assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),10,'Unit10 early-access practice menu complements nine earlier unit menus');
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),1);
+}
+async function closeMenu(page){
+ const drawer=page.locator('#psn-resource-drawer');
+ // Each Escape closes the focused disclosure (stage, unit or Browse Units)
+ // before the surrounding dialog, preserving an actual keyboard exit.
+ for(let count=0;count<5&&await drawer.isVisible();count++)await page.keyboard.press('Escape');
+ assert.equal(await drawer.isVisible(),false);
+ assert.ok(await page.getByRole('button',{name:'Open unit resources menu'}).evaluate(el=>document.activeElement===el));
 }
 async function assertStages(page,unitNumber){
  const unit=page.locator('.psn-drawer-unit[data-psn-unit="'+unitNumber+'"]');
@@ -126,7 +143,7 @@ async function main(){
  const base=await listen(),results=[],screenshots=[];
  let browser;
  try{
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,headless:true});
   for(const width of [1280,390,320]){
    const page=await browser.newPage({viewport:{width,height:840},deviceScaleFactor:1});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -160,8 +177,7 @@ async function main(){
    assert.equal(await page.locator('#psn-resource-drawer a[href*="protected-lesson.html"]').count(),0,
     'Internal access-test page should not be in learner menu');
    await assertNoDrawerOverflow(page,width);
-   await page.keyboard.press('Escape');
-   assert.equal(await page.locator('#psn-resource-drawer').isVisible(),false);
+   await closeMenu(page);
    assert.deepEqual(errors.filter(e=>/navigation|drawer/i.test(e)),[]);
    results.push({width,scenario:'existing public guide',stages:5,availableUnits:10,plannedUnits:4,
     supplementalLinksPresent:true,privateSourceNotUsed:true});
@@ -198,7 +214,7 @@ async function main(){
     await sim.screenshot({path:path.join(output,png),fullPage:false});
     screenshots.push({width,png,context:'Unit6 provisional Explore stage'});
    }
-   await sim.keyboard.press('Escape');
+   await closeMenu(sim);
    await sim.locator('#unit').selectOption('3');
    await sim.waitForFunction(()=>new URL(location.href).searchParams.get('unit')==='3');
    await openMenu(sim);
@@ -210,6 +226,82 @@ async function main(){
    await assertNoDrawerOverflow(sim,width);
    await sim.close();
    results.push({width,scenario:'Simulations filter changes without reload',activeUnitAfter:3,activeStage:'EXPLORE'});
+   for(const [route,unit,control,result] of [
+     ['unit-02-concept-lab.html',2,'#angleRange','#dotValue'],
+     ['unit-03-motion-lab.html',3,'#uRange','#motionV'],
+     ['unit-03-collision-lab.html',3,'#m1','#momentumValue'],
+     ['unit-04-rotation-lab.html',4,'#arcRadius','#arcLength'],
+     ['unit-04-centripetal-lab.html',4,'#speed','#fc'],
+     ['unit-04-angular-momentum-lab.html',4,'#rotorMass','#moment'],
+     ['unit-04-centrifuge-lab.html',4,'#rpm','#ac'],
+     ['unit-04-artificial-gravity-lab.html',4,'#stationRPM','#artificialAcceleration'],
+     ['unit-05-work-energy-lab.html',5,'#graphDistance','#graphWork'],
+   ]){
+    const lab=await browser.newPage({viewport:{width,height:840}});
+    // Local source fixture must not rely on production telemetry or identity.
+    await lab.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    assert.equal((await lab.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'})).status(),200);
+    await openMenu(lab);
+    const drawer=lab.locator('#psn-resource-drawer');
+    assert.equal(await drawer.getByRole('navigation',{name:'Primary learning destinations'}).getByRole('link').count(),7);
+    assert.equal(await lab.locator('#psn-global-nav [data-psn-global-destination]').count(),0);
+    const active=await assertStages(lab,unit);
+    assert.equal(await drawer.locator('.psn-drawer-unit[open]').count(),1);
+    assert.equal(await active.getAttribute('open'),'');
+    assert.equal(await active.locator('a[aria-current="page"]').count(),1);
+    assert.equal(await active.locator('a[aria-current="page"]').getAttribute('href'),base+'portal/'+route);
+    assert.equal(await drawer.locator('a[href*="protected-lesson.html"]').count(),0);
+    await assertNoDrawerOverflow(lab,width);
+    await closeMenu(lab);
+    // A real keyboard control must still update its visible calculation after exit.
+    const value=await lab.locator(result).innerText();
+    await lab.locator(control).press('Home');
+    await lab.waitForFunction(([selector,initial])=>document.querySelector(selector).textContent.trim()!==initial,[result,value.trim()]);
+    const back=lab.locator('header:not(#psn-global-nav) a[href="./unit-0'+unit+'.html"]').first();
+    assert.equal(await back.isVisible(),true);
+    await back.click();
+    assert.equal(new URL(lab.url()).pathname,'/portal/unit-0'+unit+'.html');
+    await lab.close();
+    results.push({width,scenario:route,activeUnit:unit,interactionAndReturn:true});
+   }
+   for(const [route,unit,labRoute] of [
+     ['unit-03-collision-study.html',3,'unit-03-collision-lab.html'],
+     ['unit-03-study-guide.html',3,'unit-03-motion-lab.html'],
+     ['unit-04-rotation-study.html',4,'unit-04-rotation-lab.html'],
+     ['unit-04-centripetal-study.html',4,'unit-04-centripetal-lab.html'],
+     ['unit-04-angular-momentum-study.html',4,'unit-04-angular-momentum-lab.html'],
+     ['unit-04-centrifuge-study.html',4,'unit-04-centrifuge-lab.html'],
+     ['unit-04-artificial-gravity-study.html',4,'unit-04-artificial-gravity-lab.html'],
+     ['unit-05-work-study.html',5,'unit-05-work-energy-lab.html'],
+   ]){
+    const study=await browser.newPage({viewport:{width,height:840}});
+    await study.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    assert.equal((await study.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'})).status(),200);
+    await openMenu(study);
+    const drawer=study.locator('#psn-resource-drawer');
+    assert.equal(await drawer.getByRole('navigation',{name:'Primary learning destinations'}).getByRole('link').count(),7);
+    assert.equal(await drawer.locator('.psn-drawer-unit[open]').count(),1);
+    const active=await assertStages(study,unit);
+    assert.equal(await active.getAttribute('open'),'');
+    const current=active.locator('a[aria-current="page"]');
+    assert.equal(await current.count(),1);
+    assert.equal(await current.getAttribute('href'),base+'portal/'+route);
+    await assertNoDrawerOverflow(study,width);
+    await closeMenu(study);
+    const lab=study.locator('main a[href="./'+labRoute+'"], header:not(#psn-global-nav) a[href="./'+labRoute+'"]').first();
+    assert.ok(await lab.isVisible(),'Student-facing simulation link is present and visible');
+    await lab.click();
+    assert.equal(new URL(study.url()).pathname,'/portal/'+labRoute);
+    await study.goto(base+'portal/'+route,{waitUntil:'domcontentloaded'});
+    const back=study.locator('header:not(#psn-global-nav) a[href="./unit-0'+unit+'.html"], main a[href="./unit-0'+unit+'.html"]').first();
+    assert.ok(await back.isVisible(),'Student-facing return link is present and visible');
+    await back.click();
+    assert.equal(new URL(study.url()).pathname,'/portal/unit-0'+unit+'.html');
+    await study.close();
+    results.push({width,scenario:route,activeUnit:unit,simulationAndReturn:true});
+   }
+
+
   }
   const builder=await browser.newPage({viewport:{width:390,height:840}});
   assert.equal((await builder.goto(base+'build-your-physics-test.html?unit=3',{waitUntil:'domcontentloaded'})).status(),200);
@@ -225,7 +317,7 @@ async function main(){
   if(browser)await browser.close();
   await new Promise(ok=>server.close(ok));
  }
- assert.equal(results.length,10);
+ assert.equal(results.length,61);
  assert.equal(screenshots.length,3);
  const after=Object.fromEntries(protectedPaths.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]));
  assert.deepEqual(after,before,'Read-only browser navigation QA mutated protected sources');
@@ -235,6 +327,6 @@ async function main(){
   screenshots,liveTeacherAuthTested:false,officialVideosPublished:false,
   grade11Unit6FormalExamReleased:false,originalPublicMCQsUnchanged:true
  },null,2)+'\n');
- console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, 1280/390/320px and 3 screenshots.');
+ console.log('V140 PASS: unit-aware 5-stage drawer, 10 public/provisional units, 4 planned units, supplementary video routes, filter changes, nine standalone Lab and eight linked study journeys, 1280/390/320px and 3 screenshots.');
 }
 main().catch(err=>{console.error('V140 FAILED:',err.stack||err);process.exitCode=1;try{server.close()}catch{}});

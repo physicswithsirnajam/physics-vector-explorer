@@ -79,6 +79,15 @@ async function journey(browser,base,width,fromSidebar){
   assert.ok((await banner.innerText()).includes('not seven verified NBF textbook example numbers'));
   if(fromSidebar){
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
+   const browser = page.locator('#psn-resource-drawer .psn-workspace-unit-browser');
+   if(await browser.count() && await browser.getAttribute('open')===null){
+    // Context menus intentionally start compact. Open the real keyboard-accessible
+    // disclosure; do not assert hidden catalogue text or bypass its loading event.
+    const summary=browser.locator(':scope > summary');
+    assert.equal(await summary.innerText(),'Browse Units');
+    await summary.press('Enter');
+    assert.equal(await browser.getAttribute('open'),'');
+   }
    await page.waitForFunction(()=>(
     document.querySelector('.psn-drawer-loading')?.textContent||''
    ).includes('unit menus'),null,{timeout:18000});
@@ -125,7 +134,7 @@ async function journey(browser,base,width,fromSidebar){
  checkSource();fs.mkdirSync(out,{recursive:true});
  const base=await serve();let browser;
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  browser=await chromium.launch({executablePath:process.env.PSN_CHROMIUM,headless:true,args:['--no-sandbox']});
   const results=[];
   results.push(await journey(browser,base,1280,true));
   results.push(await journey(browser,base,390,true));
