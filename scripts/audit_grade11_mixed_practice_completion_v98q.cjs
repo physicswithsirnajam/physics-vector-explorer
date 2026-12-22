@@ -44,16 +44,27 @@ function staticGate(){
  console.log('V98-Q SOURCE PASS: Test Builder and Practice Engine unchanged; canonical image matches root brand; MCQ report is copy-only.');
 }
 async function verifyLogo(page){
- const logo=page.locator('header img[src*="physics-with-sir-najam-logo.png"], header img[src*="physics-with-sir-najam-official-logo.png"]').first();
- assert.equal(await logo.count(),1,'original Physics with Sir Najam logo visibly included');
- await logo.waitFor({state:'visible',timeout:12000});
- assert.equal(await logo.evaluate(e=>e.complete&&e.naturalWidth>0),true,'official image bytes load');
- assert.ok((await logo.getAttribute('alt')||'').trim().length>=8,'logo must have meaningful alternative text');
+ // R6 suppresses the duplicated page-local brand when the shared navigation
+ // exists. Verify the one visible official identity, not the first hidden image.
+ const selector='header img[src*="physics-with-sir-najam-logo.png"]:visible, header img[src*="physics-with-sir-najam-official-logo.png"]:visible, #psn-global-nav .psn-nav-title img:visible';
+ const logo=page.locator(selector);
+ await logo.first().waitFor({state:'visible',timeout:12000});
+ assert.equal(await logo.count(),1,'exactly one visible official Physics with Sir Najam logo');
+ const name=await logo.evaluate(img=>img.getAttribute('alt')||img.closest('a')?.getAttribute('aria-label'));
+ assert.ok(name&&name.trim().length>=8&&name.includes('Physics with Sir Najam'),'logo or containing brand link must have meaningful official accessible name');
+ await page.waitForFunction(()=>[...document.querySelectorAll('header img[src*="physics-with-sir-najam-logo.png"], header img[src*="physics-with-sir-najam-official-logo.png"], #psn-global-nav .psn-nav-title img')].some(img=>img.getClientRects().length&&img.complete&&img.naturalWidth>0),null,{timeout:15000});
+ assert.equal(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),true,'visible official image bytes load');
+ const imageURL=await logo.evaluate(img=>img.currentSrc||img.src);
+ assert.equal(new URL(imageURL).origin,new URL(page.url()).origin,'visible logo uses local source, never a remote image');
+ const response=await page.request.get(imageURL);
+ assert.equal(response.status(),200,'visible official image route resolves');
+ assert.equal(Buffer.compare(fs.readFileSync(path.join(root,'portal/assets/physics-with-sir-najam-official-logo.png')),await response.body()),0,'visible logo bytes match canonical official source');
 }
 async function snapshot(page,phase,alerts){
  for(const width of [1280,390,320]){
   await page.setViewportSize({width,height:width===1280?850:844});
   await page.waitForTimeout(100);
+  await verifyLogo(page); // check actual visible, loaded identity at each sampled width/state
   const metrics=await page.evaluate(()=>{
    const w=document.documentElement.clientWidth,sw=document.documentElement.scrollWidth;
    return {viewport:w,documentWidth:sw,horizontalOverflow:sw>w+2,logoImages:[...document.querySelectorAll('img[src*="physics-with-sir-najam-logo.png"], img[src*="physics-with-sir-najam-official-logo.png"]')].filter(i=>i.naturalWidth>0).length};

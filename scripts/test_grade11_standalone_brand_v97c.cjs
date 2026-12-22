@@ -2,7 +2,7 @@
 'use strict';
 /* V97-C: official branding integration on five more original Grade XI simulations.
  * Source fingerprints guarantee physics, tests, graphs, scripts and calculations remain byte-for-byte identical
- * after removing the two new stylesheet/script reference lines.
+ * after removing only exact additive stylesheet/script and portal-return references.
  */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -13,6 +13,8 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const cssTag='<link rel="stylesheet" href="shared/standalone-brand-v97a.css?v=97a">';
 const jsTag='<script src="shared/standalone-brand-v97a.js?v=97a"></script>';
+const returnTag='<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav>';
+const projectPrefix='/physics-vector-explorer/';
 const labs=[
  ['gravitational-waves-interferometer.html',1627750608,'#binaryCanvas'],
  ['heat-engine-carnot.html',3986182666,'#engineCanvas'],
@@ -42,8 +44,12 @@ function staticAudit(){
   assert.ok(html.indexOf(jsTag)<html.lastIndexOf('</body>'),'script before end body '+file);
   const v112Tag='<script src="shared/sitewide-science-print-v112.js?v=112" defer></script>';
   assert.equal(html.split(v112Tag).length,2,'one V112 print/math integration on '+file);
-  const original=html.replace(v112Tag+'\n','').replace(' '+cssTag+'\n','').replace(' '+jsTag+'\n','');
-  assert.equal(fnv(original),fingerprint,'Original lab science changed beyond additive V97/V112 tags '+file);
+  // Authorised navigation-only addition: remove exactly this link, once,
+  // immediately before the closing body. Preserve the historical physics pin.
+  assert.equal(html.split(returnTag).length,2,'exactly one approved portal return '+file);
+  assert.equal(html.split(returnTag+'</body>').length,2,'portal return immediately before body close '+file);
+  const original=html.replace(returnTag,'').replace(v112Tag+'\n','').replace(' '+cssTag+'\n','').replace(' '+jsTag+'\n','');
+  assert.equal(fnv(original),fingerprint,'Original lab science changed beyond exact additive V97/V112 and portal return tags '+file);
  }
  assert.ok(read('portal/simulations.html').includes('id="unit"'));
  assert.ok(read('portal/index.html').includes('id="learning-hub"'));
@@ -52,7 +58,9 @@ function staticAudit(){
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
  try{
-  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(pathname.startsWith(projectPrefix))pathname='/'+pathname.slice(projectPrefix.length);
+  if(pathname==='/portal/')pathname='/portal/index.html';
   const file=path.resolve(root,'.'+pathname);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())throw Error('Not found');
   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
@@ -93,6 +101,14 @@ async function browserAudit(){
    }
    assert.ok(await page.locator('h1').count()>0,'original experiment title preserved '+file);
    assert.ok(await page.locator(control).count()>0,'original science control/stage exists '+file);
+   const portalReturn=page.getByRole('navigation',{name:'Simulation return',exact:true}).getByRole('link',{name:'Portal sign-in',exact:true});
+   assert.equal(await portalReturn.count(),1,'exactly one student portal return '+file);
+   assert.equal(await portalReturn.getAttribute('href'),'./portal/','relative project-safe return '+file);
+   assert.equal(await portalReturn.getAttribute('target'),null,'return stays in current tab '+file);
+   assert.equal(await portalReturn.evaluate(a=>a.href),origin+'/portal/');
+   const portalResponse=await page.request.get(await portalReturn.evaluate(a=>a.href));
+   assert.equal(portalResponse.status(),200,'root return resolves actual sign-in page '+file);
+   assert.match(await portalResponse.text(),/id="auth-screen"/,'real portal sign-in shell '+file);
    if(i===0)await page.screenshot({path:path.join(out,'batch3-desktop.png'),fullPage:false});
    await page.setViewportSize({width:390,height:844});
    assert.equal(await img.isVisible(),true,'real original logo visible on phone '+file);
@@ -102,6 +118,14 @@ async function browserAudit(){
    assert.ok(width[1]<=width[0]+2,'phone overflow '+file+' '+width.join('/'));
    if(i===0||i===labs.length-1)await page.screenshot({path:path.join(out,i===0?'batch3-gravitational-mobile.png':'batch3-polarization-mobile.png'),fullPage:false});
    await page.setViewportSize({width:1280,height:820});
+   const prefixedResponse=await page.goto(origin+projectPrefix+file,{waitUntil:'domcontentloaded'});
+   assert.equal(prefixedResponse.status(),200,'project-path model route '+file);
+   const prefixedReturn=page.getByRole('navigation',{name:'Simulation return',exact:true}).getByRole('link',{name:'Portal sign-in',exact:true});
+   assert.equal(await prefixedReturn.count(),1,'project-path student portal return '+file);
+   assert.equal(await prefixedReturn.evaluate(a=>a.href),origin+projectPrefix+'portal/');
+   await prefixedReturn.click();
+   await page.waitForURL(origin+projectPrefix+'portal/');
+   await page.locator('#auth-screen').waitFor({state:'attached'});
   }
   await page.goto(origin+'/motion-graphs.html',{waitUntil:'domcontentloaded'});
   await page.locator(nav).getByRole('link',{name:'All Simulations'}).click();

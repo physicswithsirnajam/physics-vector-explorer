@@ -72,7 +72,18 @@ async function main(){
  assert.ok(builder.includes("const selected=raw===null?[/^(?:[1-9]|10)$/.test(requestedUnit)"));
  assert.ok(builder.includes("n>=1&&n<=10"));
  assert.ok(builder.includes("Number(el.value)>10"));
- assert.ok(builder.includes("Unit 7 supplies "+require('./lib/unit7-live-inventory.cjs').count+" provisional MCQs"));
+ // R6 moves detailed academic coverage into a labelled disclosure. Keep
+ // exact inventory, ungraded scope, and individual-certification holds explicit.
+ const unit7Count=require('./lib/unit7-live-inventory.cjs').count;
+ const builderNotice=builder.match(/<details class="psn-builder-support psn-student-disclosure">([\s\S]*?)<\/details>/);
+ assert.ok(builderNotice,'Detailed bank coverage must remain discoverable');
+ assert.ok(builderNotice[1].includes(unit7Count+' provisional Unit 7 MCQs'),'exact Unit 7 provisional count in coverage notice');
+ assert.ok(builderNotice[1].includes('Units 7–10 are for Learn &amp; Practise only, not Class Test or official grading.'));
+ const unit7Study=builder.match(/<article><h3>Unit 7 · Physics of Solids<\/h3>([\s\S]*?)<\/article>/);
+ assert.ok(unit7Study,'Unit 7 study and practice coverage must remain discoverable');
+ assert.ok(unit7Study[1].includes(unit7Count+' provisional MCQs in the Test Builder'));
+ assert.ok(unit7Study[1].includes('Individual official FBISE question-level SLO certification and school-scored approval remain pending.'));
+ assert.ok(builder.includes('Unit 6 is partial; Units 7–10 are ungraded Learn &amp; Practise only.'),'always-visible practice scope');
  assert.ok(engine.includes("/^(?:[1-9]|10)$/.test(params.get('unit'))"));
  assert.ok(engine.includes("if(!cfg.units.some(u=>u>=7))window.dispatchEvent(new CustomEvent('psn:practice-finished'"),'Unit7 OR Unit8 must both suppress student result-save event');
  assert.ok(engine.includes('<script type="module" src="../portal/attempt-sync.js"></script>'));

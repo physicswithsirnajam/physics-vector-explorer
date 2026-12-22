@@ -60,7 +60,14 @@ function staticAudit(){
   assert.ok(html.indexOf(jsTag)<html.indexOf('</body>'),'Script must load at end '+name);
   const v112Tag='<script src="shared/sitewide-science-print-v112.js?v=112" defer></script>';
   assert.equal(html.split(v112Tag).length,2,'new V112 print/math layer must appear once '+name);
-  const original=html.replace(v112Tag+'\n','').replace(cssTag,'').replace(jsTag,'');
+  // The reviewed R6 fallback is one exact additive, relative return link at
+  // the document end. Reverse only that literal addition before the original
+  // science fingerprint. Any other HTML/model change still fails unchanged.
+  const fallback='<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav>';
+  assert.equal(html.split(fallback).length,2,'one exact R6 relative fallback '+name);
+  assert.ok(html.includes(jsTag+fallback+'</body></html>'),'fallback is appended immediately before closing body '+name);
+  assert.equal(new URL('./portal/', 'https://example.invalid/physics-vector-explorer/'+name).pathname,'/physics-vector-explorer/portal/','fallback preserves project mount');
+  const original=html.replace(fallback,'').replace(v112Tag+'\n','').replace(cssTag,'').replace(jsTag,'');
   assert.equal(fnv(original),fingerprint,'Original lab HTML/science changed beyond the additive V96C/V112 layers '+name);
  }
  const catalog=JSON.parse(read('portal/simulation-catalog.json'));
@@ -71,7 +78,9 @@ function staticAudit(){
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
  try{
-  const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  let pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  if(pathname.startsWith('/physics-vector-explorer/'))pathname=pathname.slice('/physics-vector-explorer'.length);
+  if(pathname.endsWith('/'))pathname+='index.html';
   const dest=path.resolve(root,'.'+pathname);
   if(!dest.startsWith(root+path.sep)||!fs.existsSync(dest)||!fs.statSync(dest).isFile())throw Error('Not found');
   res.writeHead(200,{'Content-Type':MIME[path.extname(dest)]||'application/octet-stream','Cache-Control':'no-store'});
@@ -110,6 +119,11 @@ async function browserAudit(){
     assert.equal(items[k].target,null,'Links should navigate in current tab');
    }
    assert.equal(await page.locator('h1').count()>0,true,'Original simulation heading remains');
+   const fallback=page.getByRole('navigation',{name:'Simulation return'}).getByRole('link',{name:'Portal sign-in'});
+   assert.equal(await fallback.count(),1,'one actual additive fallback link');
+   assert.equal(await fallback.getAttribute('href'),'./portal/','fallback stays project-path relative');
+   assert.equal(await fallback.evaluate(a=>a.href),origin+'/portal/','fallback resolves to real portal entry');
+   assert.equal((await page.request.get(origin+'/portal/index.html')).status(),200,'fallback target is locally served');
    if(i===0)await page.screenshot({path:path.join(screenshots,'unit6-navigation-desktop.png'),fullPage:false});
    await page.setViewportSize({width:390,height:844});
    const size=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
@@ -120,6 +134,19 @@ async function browserAudit(){
    if(i===0)await page.screenshot({path:path.join(screenshots,'unit6-navigation-mobile.png'),fullPage:false});
    await page.setViewportSize({width:1280,height:820});
   }
+  // Exercise the actual additive fallback at the GitHub Pages mount,
+  // where a root-absolute link would incorrectly escape the project.
+  const mount='/physics-vector-explorer';
+  for(const [file] of labs){
+   assert.equal((await page.goto(origin+mount+'/'+file,{waitUntil:'domcontentloaded'})).status(),200);
+   const fallback=page.getByRole('navigation',{name:'Simulation return'}).getByRole('link',{name:'Portal sign-in'});
+   assert.equal(await fallback.count(),1);
+   assert.equal(await fallback.evaluate(a=>a.href),origin+mount+'/portal/','real mounted fallback stays in project '+file);
+   assert.equal((await page.request.get(await fallback.evaluate(a=>a.href))).status(),200,'mounted portal destination resolves '+file);
+  }
+  await page.getByRole('navigation',{name:'Simulation return'}).getByRole('link',{name:'Portal sign-in'}).click();
+  await page.waitForURL(url=>url.pathname===mount+'/portal/');
+  assert.equal(await page.locator('#auth-screen').count(),1,'fallback opens genuine sign-in shell, no auth bypass');
   await page.goto(origin+'/archimedes-flotation.html',{waitUntil:'domcontentloaded'});
   await page.getByRole('link',{name:'Unit 6 Learning Desk'}).click();
   await page.waitForURL(url=>url.pathname.endsWith('/portal/unit-06-learning-desk-v95a.html'));
@@ -133,7 +160,7 @@ async function browserAudit(){
   // This is a PUBLIC library. Hub/Dashboard targets intentionally go to the
   // existing portal sign-in shell; we do not bypass authentication in tests.
   assert.deepEqual(pageErrors,[],'Lab navigation must not introduce JavaScript exceptions');
-  console.log('V96-E + V96-C browser PASS: 5/5 original labs show official responsive logo, preserve four accessible links, 390px mobile no overflow, real Unit6 desk/library routes and unchanged science UIs.');
+  console.log('V96-E + V96-C browser PASS: 5/5 original labs show official responsive logo, preserve four accessible links, 390px mobile no overflow, real Unit6 desk/library routes, 5 mounted fallback routes, and unchanged science UIs.');
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
 }
 async function main(){staticAudit();await browserAudit()}
