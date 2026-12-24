@@ -25,6 +25,15 @@ const links=[
  ['Student Guide','/student-guide.html']
 ];
 function fnv(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h;}
+const reviewedPortalReturnStyle="<style id=\"psn-return-focus-style\">html:has(:focus-visible){scroll-behavior:auto!important}nav[aria-label=\"Simulation return\"]{display:block;padding:8px 8px 12px}nav[aria-label=\"Simulation return\"]>a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #d8aa53;border-radius:5px;background:#132b45;color:#fff;font:600 16px/1.35 system-ui,sans-serif;text-decoration:underline}nav[aria-label=\"Simulation return\"]>a:focus-visible{outline:3px solid #132b45;outline-offset:2px;box-shadow:0 0 0 6px #ffc857}</style>";
+const reviewedPortalReturnNav="<nav aria-label=\"Simulation return\"><a href=\"./portal/\">Portal sign-in</a></nav>";
+function stripReviewedPortalReturn(html,file){
+ assert.equal(html.split(reviewedPortalReturnStyle).length,2,'exactly one reviewed portal return style '+file);
+ assert.equal(html.split(reviewedPortalReturnNav).length,2,'exactly one reviewed portal return link '+file);
+ assert.ok(html.includes(reviewedPortalReturnStyle+'</head>'),'reviewed style must immediately precede head close '+file);
+ assert.ok(html.includes(reviewedPortalReturnNav+'</body>'),'reviewed link must immediately precede body close '+file);
+ return html.replace(reviewedPortalReturnStyle,'').replace(reviewedPortalReturnNav,'');
+}
 function staticAudit(){
  const js=read('shared/standalone-brand-v97a.js');
  const css=read('shared/standalone-brand-v97a.css');
@@ -44,7 +53,7 @@ function staticAudit(){
   assert.ok(html.indexOf(jsTag)<html.lastIndexOf('</body>'),'script at end '+file);
   const v112Tag='<script src="shared/sitewide-science-print-v112.js?v=112" defer></script>';
   assert.equal(html.split(v112Tag).length,2,'one V112 presentation-only print/notation reference '+file);
-  const original=html.replace(v112Tag+'\n','').replace(' '+cssTag+'\n','').replace(' '+jsTag+'\n','');
+  const original=stripReviewedPortalReturn(html,file).replace(v112Tag+'\n','').replace(' '+cssTag+'\n','').replace(' '+jsTag+'\n','');
   assert.equal(fnv(original),fingerprint,'Original physics HTML changed beyond additive V97/V112 presentation references '+file);
  }
  assert.ok(read('portal/index.html').includes('id="learning-hub"'));
