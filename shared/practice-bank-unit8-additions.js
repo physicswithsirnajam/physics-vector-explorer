@@ -26,6 +26,39 @@ function validate(bank,descriptor,old){
   need(bank.scenarioGroupCount===groups.size&&bank.scenarioQuestionCount===4*groups.size&&bank.standaloneQuestionCount+bank.scenarioQuestionCount===bank.questionCount,'scenario totals');
   return bank.questions;
 }
+
+// Prospective exact-ID editorial extension; preserves the immutable additive bank descriptors.
+const editorial=Object.freeze({"file":"unit-08-topic84-editorial-r1-10-existing-ungraded.json","sha256":"2a56a191c58a28e2d10779eba51351376c716a970cce79212f2b915bd80cac3b","ids":["PHYS11-U08-T8.4-PARTA-Q02","PHYS11-U08-T8.4-PARTA-Q20","PHYS11-U08-T8.4-PARTA-Q21","PHYS11-U08-T8.4-PARTA-Q49","PHYS11-U08-T8.4-PARTA-Q50","PHYS11-U08-T8.4-PARTA-Q56","PHYS11-U08-T8.4-PARTA-Q26","PHYS11-U08-T8.4-PARTA-Q33","PHYS11-U08-T8.4-PARTA-Q34","PHYS11-U08-T8.4-PARTA-Q42"]});
+async function applyEditorial(questions,basePath){
+ const keys=(o,expected)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===expected.slice().sort().join('|');
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const fields=['stem','explanation','fourOptionScientificRationales'];
+ const r=await root.fetch(basePath+editorial.file,{cache:'no-store'});
+ need(r.ok,'editorial overlay unavailable');
+ const raw=await r.text();
+ need(root.crypto?.subtle&&typeof TextEncoder==='function','editorial fingerprint unavailable');
+ const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('');
+ need(hash===editorial.sha256,'editorial fingerprint mismatch');
+ const overlay=JSON.parse(raw);
+ need(keys(overlay,['schemaVersion','grade','unit','status','changes'])&&overlay.schemaVersion===1&&overlay.grade===11&&overlay.unit===8&&overlay.status==='ungraded-existing-record-editorial-overlay'&&Array.isArray(overlay.changes)&&same(overlay.changes.map(x=>x?.id),editorial.ids),'editorial exact identity scope');
+ const byId=new Map(questions.map(q=>[q.id,q]));
+ need(byId.size===questions.length,'editorial repeated bank identity');
+ const changes=new Map();
+ for(const c of overlay.changes){
+  need(keys(c,['id','expectedKey','expectedOptions','expected','replacement'])&&keys(c.expected,fields)&&keys(c.replacement,fields)&&!changes.has(c.id),'editorial field allow-list');
+  const q=byId.get(c.id);
+  need(q&&q.grade===11&&q.unit===8&&q.stimulusSetId===null&&q.stimulusText===null&&q.stimulusHtml===null&&q.correctOptionId===c.expectedKey&&same(q.options,c.expectedOptions),'editorial original record mismatch');
+  need(fields.every(k=>same(q[k],c.expected[k])),'editorial original field mismatch');
+  const n=c.replacement;
+  need(typeof n.stem==='string'&&n.stem.trim()&&typeof n.explanation==='string'&&n.explanation.trim()&&Array.isArray(n.fourOptionScientificRationales)&&n.fourOptionScientificRationales.length===4&&n.fourOptionScientificRationales.every((o,i)=>keys(o,['optionId','rationale','provisionalCorrect'])&&o.optionId==='ABCD'[i]&&typeof o.rationale==='string'&&o.rationale.trim()&&o.provisionalCorrect===('ABCD'[i]===q.correctOptionId))&&n.explanation===n.fourOptionScientificRationales['ABCD'.indexOf(q.correctOptionId)].rationale,'editorial option review');
+  changes.set(c.id,{...q,stem:n.stem,explanation:n.explanation,fourOptionScientificRationales:n.fourOptionScientificRationales});
+ }
+ need(changes.size===editorial.ids.length,'editorial exact coverage');
+ const output=questions.map(q=>changes.get(q.id)||q);
+ need(output.length===questions.length&&new Set(output.map(q=>q.stem.trim().normalize('NFC'))).size===output.length,'editorial count or duplicate stem');
+ return output;
+}
+
 function makeOverlay(previous,descriptors){
   need(previous&&typeof previous.loadBank==='function'&&previous.expected?.[8]===60&&Number.isInteger(previous.expected?.[9]),'existing loader chain');
   const configured=descriptors.map(a=>Object.freeze({...a,ids:Object.freeze([...a.ids])}));
@@ -45,7 +78,8 @@ function makeOverlay(previous,descriptors){
       need(hash===a.sha256,'fingerprint mismatch');result.push(...validate(JSON.parse(raw),a,result));
     }
     need(result.length===expected[8],'runtime count');
-    return {...old,bankId:'PSN-XI-U08-ADD-ORIGINAL-PROVISIONAL-UNSCORED',bankVersion:'unit8-additive-reviewed-originals',title:names[8],questions:result,publicSelfPractice:true,schoolScoredEligible:false,studentScoreCloudSave:false,secureExam:false,officialPerItemSloCertified:false,independentHumanTeacherCertified:false};
+    const corrected=await applyEditorial(result,basePath);
+    return {...old,bankId:'PSN-XI-U08-ADD-ORIGINAL-PROVISIONAL-UNSCORED',bankVersion:'unit8-additive-reviewed-originals',title:names[8],questions:corrected,publicSelfPractice:true,schoolScoredEligible:false,studentScoreCloudSave:false,secureExam:false,officialPerItemSloCertified:false,independentHumanTeacherCertified:false};
   }
   return Object.freeze({...previous,expected,names,loadBank});
 }
