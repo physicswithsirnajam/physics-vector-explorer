@@ -10,7 +10,7 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 17px;scrollbar-width:thin
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style> <link rel="stylesheet" href="shared/standalone-brand-v97a.css?v=97a">
 <script src="shared/sitewide-science-print-v112.js?v=112" defer></script>
-</head>
+<style id="psn-return-focus-style">html:has(:focus-visible){scroll-behavior:auto!important}nav[aria-label="Simulation return"]{display:block;padding:8px 8px 12px}nav[aria-label="Simulation return"]>a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #d8aa53;border-radius:5px;background:#132b45;color:#fff;font:600 16px/1.35 system-ui,sans-serif;text-decoration:underline}nav[aria-label="Simulation return"]>a:focus-visible{outline:3px solid #132b45;outline-offset:2px;box-shadow:0 0 0 6px #ffc857}</style></head>
 <body><header class="wrap hero"><div class="eyebrow">Physics with Sir Najam · Interactive Laboratory 1.0</div><h1>Diffraction & Ripple Tank Explorer</h1><p class="lead">Predict what happens to waves when they meet a slit. Change the opening and wavelength, observe wavefront spreading, and connect your observations to NBF Physics XI and FBISE reasoning questions.</p><div class="meta"><span class="pill">Grade XI · Unit 9 — Waves</span><span class="pill">Textbook Section 9.3 · p. 178</span><span class="pill">P-11-D-13 · Summative</span><span class="pill">Offline-ready</span></div></header>
 <div class="wrap"><nav aria-label="Laboratory experiments"><button class="active" data-tab="tank">01 · Ripple tank</button><button data-tab="compare">02 · Predict & compare</button><button data-tab="light">03 · Light diffraction (extension)</button><button data-tab="practice">04 · FBISE practice</button><button id="projector">▣ Projector mode</button></nav></div>
 <main class="wrap">
@@ -59,4 +59,4 @@ function buildQuestions(){const n=$('numberQuestions');n.innerHTML='';numerical.
 function frame(ms){const dt=Math.min(.05,(ms-(state.last||ms))/1000);state.last=ms;if(state.play&&state.tab==='tank')state.t+=dt;if(state.tab==='tank')drawTank();requestAnimationFrame(frame)}
 updateTank();updateCompare();updateLight();buildQuestions();requestAnimationFrame(frame);
 </script> <script src="shared/standalone-brand-v97a.js?v=97a"></script>
-</body></html>
+<nav aria-label="Simulation return"><a href="./portal/">Portal sign-in</a></nav></body></html>
