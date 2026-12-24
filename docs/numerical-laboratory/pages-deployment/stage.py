@@ -259,6 +259,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-public-sim-return-retained-v1":
+                from return_only_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
@@ -317,6 +322,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from signin_successor_stage import CANDIDATE
             if archive["sha256"] != CANDIDATE:
                 raise ValueError("Portal successor archive differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-public-sim-return-retained-v1":
+            from return_only_successor_stage import CANDIDATE
+            if archive["sha256"] != CANDIDATE:
+                raise ValueError("Public simulation return successor archive differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
