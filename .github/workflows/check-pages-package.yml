@@ -48,6 +48,12 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/test_package_pages.py'
       - 'docs/numerical-laboratory/pages-deployment/wait_pages_artifact.py'
       - 'docs/numerical-laboratory/pages-deployment/test_wait_pages_artifact.py'
+      - 'docs/numerical-laboratory/pages-deployment/ordinary_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_ordinary_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/verify_published_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_verify_published_pages.py'
+      - 'docs/numerical-laboratory/pages-deployment/prepare_dispatch_receipt.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_prepare_dispatch_receipt.py'
 
 permissions: {}
 
@@ -80,6 +86,8 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_activation_candidate.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_wait_pages_artifact.py
           cd docs/numerical-laboratory/pages-deployment
+          python3 -B test_ordinary_pages.py
+          python3 -B -m unittest test_verify_published_pages test_prepare_dispatch_receipt
           python3 -B - <<'PY'
           from os import environ
           from pathlib import Path
