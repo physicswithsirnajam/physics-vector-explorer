@@ -1,5 +1,11 @@
 # Master roadmap — Physics with Sir Najam learning platform
 
+## Verified production and Phase A aggregate · 28 December 2026
+
+Protected [Run #16](https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/52238497016) is the verified student-visible baseline: all 460 canonical public files matched signed inventory and size, 458 retained predecessor files, ten Unit 8 editorial corrections, 30 simulation return-navigation improvements, 112 Numerical Laboratory activities and 3,206 provisional browser-practice MCQs. The publication switch was read back false; authenticated Run #15 remains the rollback baseline.
+
+The additive `latestVerifiedProductionAndPhaseAReconciliation` field in [the Phase Progress Register](PHASE_PROGRESS_REGISTER.json) records all 14 unit counts, linked-group inventory and the current release state without overwriting historical records. Central practice contains 2,368 non-linked records (including standalone situations) and 838 linked questions in 210 complete groups. These are not individual official assessment or teacher certifications. Phase A remains open; an indicative 80 originals per substantive topic is a planning benchmark, never a count quota. Unit 11 Electricity academic source intake may proceed within approved scope; Unit 11 Numerical Laboratory and Phase B remain held. No new rights, scoring, student-data or publication authority is granted.
+
 ## Current access-architecture decision · 20 December 2026
 
 Owner-approved direction: a clean signed-out authentication portal; enrolled grade/course workspaces for discovery; backend authorization for protected resource bytes. Correct the login source and protected successor first, then validate the phased migration without withdrawing the existing free Grade XI pilot or expanding public exceptions. [Decision, exposure audit and migration gates](PORTAL_ACCESS_ARCHITECTURE.md).
