@@ -9,6 +9,11 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/return_only_successor_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/prepare_return_only_successor.py'
       - 'docs/numerical-laboratory/pages-deployment/test_return_only_successor_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/unit8_editorial_successor_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/prepare_unit8_editorial_successor.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_unit8_editorial_successor_stage.py'
+      - 'shared/practice-bank-unit8-additions.js'
+      - 'question-bank/grade-11/unit-08-topic84-editorial-r1-10-existing-ungraded.json'
       - 'docs/numerical-laboratory/pages-deployment/signin_successor_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/test_signin_successor_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/prepare_signin_successor.py'
@@ -69,6 +74,7 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_package_pages.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_signin_successor_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_return_only_successor_stage.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_editorial_successor_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit9_stage.py

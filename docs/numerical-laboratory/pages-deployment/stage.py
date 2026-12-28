@@ -264,6 +264,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-unit8-editorial-retained-v1":
+                from unit8_editorial_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
@@ -326,6 +331,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from return_only_successor_stage import CANDIDATE
             if archive["sha256"] != CANDIDATE:
                 raise ValueError("Public simulation return successor archive differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-unit8-editorial-retained-v1":
+            from unit8_editorial_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
+            if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
+                raise ValueError("Unit 8 editorial successor differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 

@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 1,
+  "grade": 11,
+  "unit": 8,
+  "status": "ungraded-existing-record-editorial-overlay",
+  "changes": [
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q02",
+      "expectedKey": "D",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "Q = W_by − ΔU"
+        },
+        {
+          "id": "B",
+          "text": "Q = ΔU × W_by"
+        },
+        {
+          "id": "C",
+          "text": "Q = ΔU − W_by"
+        },
+        {
+          "id": "D",
+          "text": "Q = ΔU + W_by"
+        }
+      ],
+      "expected": {
+        "stem": "For a closed system with only heat and work transfers, using W_by for work done by the system, which is the first-law equation?",
+        "explanation": "Here W_by denotes work done by the gas; therefore ΔU = Q − W_by.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "The first law adds work by the system to its internal-energy change.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "The product has units of energy squared, not energy.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Subtracting W_by would use the wrong sign convention.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Here W_by denotes work done by the gas; therefore ΔU = Q − W_by.",
+            "provisionalCorrect": true
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "For a closed system with unchanged bulk kinetic and potential energies and only heat and work transfers, using W_by for work done by the system, which first-law equation applies?",
+        "explanation": "Energy entering as heat minus energy leaving as work gives ΔU = Q − W_by; therefore Q = ΔU + W_by. Correct: heat supplies internal-energy increase and work output.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Incorrect sign for ΔU.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Multiplication produces J², not energy.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Incorrect work sign for the work-by convention.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Energy entering as heat minus energy leaving as work gives ΔU = Q − W_by; therefore Q = ΔU + W_by. Correct: heat supplies internal-energy increase and work output.",
+            "provisionalCorrect": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q20",
+      "expectedKey": "C",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Always equal to Q"
+        },
+        {
+          "id": "C",
+          "text": "Negative"
+        },
+        {
+          "id": "D",
+          "text": "Positive"
+        }
+      ],
+      "expected": {
+        "stem": "For a closed system undergoing adiabatic expansion with positive work done by the gas and no other energy transfers, ΔU is:",
+        "explanation": "Since Q=0, ΔU=−W_by and decreases when W_by>0.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Positive work with no heat input reduces U.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Q is zero while ΔU is negative.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Since Q=0, ΔU=−W_by and decreases when W_by>0.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Expansion transfers energy out as work.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "For a closed gas undergoing adiabatic expansion with positive work done by the gas, unchanged bulk kinetic and potential energies, and no other energy transfers, ΔU is:",
+        "explanation": "Adiabatic implies Q = 0. With W_by > 0, ΔU = −W_by < 0. Correct: internal energy falls.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Positive output work cannot give ΔU = 0 here.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Q = 0 while W_by is positive; ΔU is negative.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Adiabatic implies Q = 0. With W_by > 0, ΔU = −W_by < 0. Correct: internal energy falls.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Positive ΔU would require net input of energy.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q21",
+      "expectedKey": "C",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "Remains necessarily constant"
+        },
+        {
+          "id": "B",
+          "text": "Falls to absolute zero"
+        },
+        {
+          "id": "C",
+          "text": "Increases"
+        },
+        {
+          "id": "D",
+          "text": "Decreases"
+        }
+      ],
+      "expected": {
+        "stem": "A fixed amount of ideal gas undergoes adiabatic compression with positive work done on it and no other energy transfer. Its temperature:",
+        "explanation": "In adiabatic compression, Q=0 and W_by<0, so ΔU>0; the internal energy of a fixed amount of ideal gas increases with absolute temperature.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Temperature increases when compression supplies work without heat exchange.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Positive work input cannot cool it to absolute zero.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "In adiabatic compression, Q=0 and W_by<0, so ΔU>0; the internal energy of a fixed amount of ideal gas increases with absolute temperature.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Work input increases internal energy rather than decreasing it.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "A fixed amount of ideal gas undergoes adiabatic compression with positive work done on it, unchanged bulk kinetic and potential energies, and no other energy transfer. Its temperature:",
+        "explanation": "Q = 0 and W_by < 0, hence ΔU > 0. Internal energy increases with absolute temperature for a fixed amount and composition of ideal gas. Correct: net adiabatic work input increases U and T.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Compression with net work input raises U and T.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Absolute zero is not implied; the gas warms.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Q = 0 and W_by < 0, hence ΔU > 0. Internal energy increases with absolute temperature for a fixed amount and composition of ideal gas. Correct: net adiabatic work input increases U and T.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Temperature decreases only if U decreases in this ideal-gas model.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q49",
+      "expectedKey": "C",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "The first law has been violated"
+        },
+        {
+          "id": "B",
+          "text": "No work occurs and Q is positive"
+        },
+        {
+          "id": "C",
+          "text": "The gas does more work than the heat it receives"
+        },
+        {
+          "id": "D",
+          "text": "Internal energy must always rise with heat input"
+        }
+      ],
+      "expected": {
+        "stem": "When heat enters a fixed amount of ideal gas but its temperature falls, assuming only heat and P–V work, which explanation is consistent with the first law?",
+        "explanation": "If W_by>Q, then ΔU=Q−W_by<0; for ideal gas, T falls.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "The first law remains satisfied.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "With zero work, positive heat increases U.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "If W_by>Q, then ΔU=Q−W_by<0; for ideal gas, T falls.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Work output can exceed incoming heat.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "When heat enters a fixed amount of ideal gas of unchanged composition but its temperature falls, assuming only heat and P–V work and unchanged bulk kinetic and potential energies, which explanation is consistent with the first law?",
+        "explanation": "Q > 0 but cooling requires ΔU < 0. Thus W_by = Q − ΔU > Q: more work leaves than heat enters. Correct: net energy output exceeds heat input.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "The energy balance is conserved.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "With W_by = 0 and Q > 0, ΔU would rise.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Q > 0 but cooling requires ΔU < 0. Thus W_by = Q − ΔU > Q: more work leaves than heat enters. Correct: net energy output exceeds heat input.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Positive heat does not by itself force ΔU to increase.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q50",
+      "expectedKey": "C",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "Its pressure being zero"
+        },
+        {
+          "id": "B",
+          "text": "Heat entering through insulated walls"
+        },
+        {
+          "id": "C",
+          "text": "Its internal energy"
+        },
+        {
+          "id": "D",
+          "text": "Creation of new energy"
+        }
+      ],
+      "expected": {
+        "stem": "When a closed thermally insulated gas expands, performs work and cools, with no other energy transfer, the energy needed for work comes from:",
+        "explanation": "With Q=0, positive work reduces internal energy.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "An expanding gas can have positive pressure.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "The insulation excludes heat input in the ideal limit.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "With Q=0, positive work reduces internal energy.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Energy is conserved.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "When a closed thermally insulated gas expands, performs positive work and cools, with unchanged bulk kinetic and potential energies and no other energy transfer, the energy needed for work comes from:",
+        "explanation": "Q = 0 and W_by > 0, so the gas loses internal energy equal to the work output. Correct: a decrease in the gas internal energy supplies work.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Zero pressure is not a source of energy.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Thermal insulation excludes heat input here.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Q = 0 and W_by > 0, so the gas loses internal energy equal to the work output. Correct: a decrease in the gas internal energy supplies work.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "D",
+            "rationale": "Energy is transferred, not created.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q56",
+      "expectedKey": "D",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "ΔU = +Q regardless of work"
+        },
+        {
+          "id": "B",
+          "text": "Q must equal the pressure"
+        },
+        {
+          "id": "C",
+          "text": "W_by = 0 necessarily"
+        },
+        {
+          "id": "D",
+          "text": "ΔU = −W_by"
+        }
+      ],
+      "expected": {
+        "stem": "For a closed system at rest undergoing an adiabatic process with no other energy transfers, using the work-by-system convention, which implication follows from the first law?",
+        "explanation": "Setting Q=0 in Q=ΔU+W_by yields ΔU=−W_by.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "The heat transfer is zero, but work need not vanish.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Heat and pressure have different dimensions.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "An adiabatic process can do or receive work.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Setting Q=0 in Q=ΔU+W_by yields ΔU=−W_by.",
+            "provisionalCorrect": true
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "For a closed system undergoing an adiabatic process with unchanged bulk kinetic and potential energies and no other energy transfers, using the work-by-system convention, which implication follows from the first law?",
+        "explanation": "Q = 0, therefore ΔU = Q − W_by = −W_by. Correct: change in internal energy equals negative work by the system.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Work cannot be ignored in general.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "Heat and pressure have different units.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Adiabatic means Q = 0, not W_by = 0.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Q = 0, therefore ΔU = Q − W_by = −W_by. Correct: change in internal energy equals negative work by the system.",
+            "provisionalCorrect": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q26",
+      "expectedKey": "B",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "P/(V_f − V_i)"
+        },
+        {
+          "id": "B",
+          "text": "P(V_f − V_i)"
+        },
+        {
+          "id": "C",
+          "text": "P(V_i + V_f)"
+        },
+        {
+          "id": "D",
+          "text": "(V_f − V_i)/P"
+        }
+      ],
+      "expected": {
+        "stem": "Against constant external pressure P, the pressure–volume work done by a gas changing from V_i to V_f is:",
+        "explanation": "For constant pressure, W_by=PΔV.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Dividing by volume does not give work.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "For constant pressure, W_by=PΔV.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "C",
+            "rationale": "The work depends on volume difference, not the sum.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Volume divided by pressure has incorrect dimensions.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "For a gas moving an ideal frictionless piston against a constant opposing boundary pressure P, with no net change in piston kinetic energy and no additional resisting load, what is the boundary work done by the gas when volume changes from V_i to V_f?",
+        "explanation": "W_by = ∫P_boundary dV = P(V_f − V_i), with constant actual opposing pressure. Correct: signed pressure times volume change.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "P/ΔV does not have energy units.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "W_by = ∫P_boundary dV = P(V_f − V_i), with constant actual opposing pressure. Correct: signed pressure times volume change.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "C",
+            "rationale": "Volumes must be subtracted, not added. A zero change does zero work.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "ΔV/P does not have energy units.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q33",
+      "expectedKey": "B",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "+800 J"
+        },
+        {
+          "id": "B",
+          "text": "−200 J"
+        },
+        {
+          "id": "C",
+          "text": "−2.0 J"
+        },
+        {
+          "id": "D",
+          "text": "+200 J"
+        }
+      ],
+      "expected": {
+        "stem": "A gas is compressed against a constant external pressure of 100 kPa from 5.0 L to 3.0 L. Boundary work done by the gas is:",
+        "explanation": "ΔV=−2.0×10⁻³ m³; W_by=10⁵×(−0.002)=−200 J.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Adding the volumes instead of taking their difference is incorrect.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "ΔV=−2.0×10⁻³ m³; W_by=10⁵×(−0.002)=−200 J.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "C",
+            "rationale": "The conversion gives −0.002 m³ and 100000 Pa, not −2 J.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Compression gives negative work by the gas.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "A gas in an ideal frictionless piston is compressed against a constant opposing boundary pressure of 100 kPa from 5.0 L to 3.0 L, with no net change in piston kinetic energy or additional resisting load. Boundary work done by the gas is:",
+        "explanation": "ΔV = (3.0 − 5.0) L = −2.0 × 10⁻³ m³. W_by = (100 × 10³ Pa)(−2.0 × 10⁻³ m³) = −200 J. Correct: by-system work is negative during compression.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "Incorrect: adding volumes gives 8 L instead of the signed volume change.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "B",
+            "rationale": "ΔV = (3.0 − 5.0) L = −2.0 × 10⁻³ m³. W_by = (100 × 10³ Pa)(−2.0 × 10⁻³ m³) = −200 J. Correct: by-system work is negative during compression.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "C",
+            "rationale": "Incorrect unit conversion: 1 kPa·L = 1 J.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "This is the positive work done ON the gas, not by it.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q34",
+      "expectedKey": "A",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "+600 J"
+        },
+        {
+          "id": "B",
+          "text": "−600 J"
+        },
+        {
+          "id": "C",
+          "text": "+1000 J"
+        },
+        {
+          "id": "D",
+          "text": "+60 J"
+        }
+      ],
+      "expected": {
+        "stem": "A gas expands against a constant external pressure of 200 kPa from 2.0 L to 5.0 L. Boundary work done by the gas is:",
+        "explanation": "ΔV=3.0×10⁻³ m³; W_by=2×10⁵×0.003=600 J.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "ΔV=3.0×10⁻³ m³; W_by=2×10⁵×0.003=600 J.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "B",
+            "rationale": "Expansion gives positive work by the gas.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "200 kPa times 3 L gives 600 J, not 1000.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "60 J is a factor of ten too small.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "A gas in an ideal frictionless piston expands against a constant opposing boundary pressure of 200 kPa from 2.0 L to 5.0 L, with no net change in piston kinetic energy or additional resisting load. Boundary work done by the gas is:",
+        "explanation": "ΔV = 3.0 L = 3.0 × 10⁻³ m³. W_by = (200 × 10³ Pa)(3.0 × 10⁻³ m³) = +600 J. Correct: positive signed expansion work.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "ΔV = 3.0 L = 3.0 × 10⁻³ m³. W_by = (200 × 10³ Pa)(3.0 × 10⁻³ m³) = +600 J. Correct: positive signed expansion work.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "B",
+            "rationale": "Incorrect work sign; gas expands.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Uses final volume instead of the volume change.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Incorrect unit conversion or factor of ten.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PHYS11-U08-T8.4-PARTA-Q42",
+      "expectedKey": "A",
+      "expectedOptions": [
+        {
+          "id": "A",
+          "text": "+3.0 L"
+        },
+        {
+          "id": "B",
+          "text": "+30 L"
+        },
+        {
+          "id": "C",
+          "text": "+0.30 L"
+        },
+        {
+          "id": "D",
+          "text": "−3.0 L"
+        }
+      ],
+      "expected": {
+        "stem": "A gas expands against a constant external pressure of 80 kPa and performs +240 J of pressure–volume work. Its volume change is:",
+        "explanation": "ΔV=W/P=240/80000=0.003 m³=3 L.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "ΔV=W/P=240/80000=0.003 m³=3 L.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "B",
+            "rationale": "240/80 gives 3 L, not 30 L.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "This is a factor of ten too small.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Positive work at positive pressure implies expansion.",
+            "provisionalCorrect": false
+          }
+        ]
+      },
+      "replacement": {
+        "stem": "A gas in an ideal frictionless piston expands against a constant opposing boundary pressure of 80 kPa, with no net change in piston kinetic energy or additional resisting load, performing +240 J of pressure–volume work. Its volume change is:",
+        "explanation": "ΔV = W_by/P = 240 J/(80 × 10³ Pa) = 3.0 × 10⁻³ m³ = +3.0 L. Correct: positive three litres.",
+        "fourOptionScientificRationales": [
+          {
+            "optionId": "A",
+            "rationale": "ΔV = W_by/P = 240 J/(80 × 10³ Pa) = 3.0 × 10⁻³ m³ = +3.0 L. Correct: positive three litres.",
+            "provisionalCorrect": true
+          },
+          {
+            "optionId": "B",
+            "rationale": "Factor-of-ten error.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "C",
+            "rationale": "Factor-of-ten error.",
+            "provisionalCorrect": false
+          },
+          {
+            "optionId": "D",
+            "rationale": "Incorrect sign; positive work at positive opposing pressure implies expansion.",
+            "provisionalCorrect": false
+          }
+        ]
+      }
+    }
+  ]
+}
