@@ -183,6 +183,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         from a05a06_projector_successor_stage import verify_current_raw_selection
         included, profile_omitted = verify_current_raw_selection(included)
         excluded.update(profile_omitted)
+    if expansion_schema == "psn-lab-h04-discovery-retained-v1":
+        from h04_discovery_successor_stage import verify_current_raw_selection
+        included, profile_omitted = verify_current_raw_selection(included)
+        excluded.update(profile_omitted)
     if output.exists():
         raise ValueError(f"Use a fresh output directory: {output}")
 
@@ -286,6 +290,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-h04-discovery-retained-v1":
+                from h04_discovery_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-expansion-unit6-with-retained-v2":
                 from unit6_stage import OVERLAY_ADDITIONS, authorized_unit6_overlay
                 generated = authorized_unit6_overlay(repo=repo, source_tree=review, site=site,
@@ -360,6 +369,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from a05a06_projector_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
                 raise ValueError("A05/A06 projector successor differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-h04-discovery-retained-v1":
+            from h04_discovery_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
+            if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
+                raise ValueError("H04 two-copy successor differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
