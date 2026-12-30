@@ -71,12 +71,27 @@ function main(){
   mustReject('active future config must require independent review',altered('shared/protected-unit11-config.mjs',
    s=>s.replace('export default null;','export default {};')));
   mustReject('provider auto-initialization guard must remain exact',altered('shared/protected-unit11-provider.mjs',
-   s=>s.replace('if(!configured)throw Error','if(false)throw Error')));
+   s=>s.replace('if(!configuredFor(resource))throw Error','if(false)throw Error')));
   mustReject('future client changed',altered('shared/protected-unit11.js',s=>s+'\n// mutation'));
   mustReject('missing future shell route link',changeFile('build-your-physics-test.html',s=>
    s.replace('src="shared/protected-unit11.js"','src="shared/changed-protected-unit11.js"')));
   mustReject('missing future config path',{...snapshot,trackedPaths:snapshot.trackedPaths.filter(p=>p!=='shared/protected-unit11-config.mjs')});
+  assert.equal(report.disabledFutureInitializer.pinnedDisabledModules,7);
+  for(const p of ['shared/protected-eight-provider.mjs','shared/protected-eight-route.mjs','shared/protected-eight-ui.mjs','shared/protected-eight.mjs']){
+   mustReject('future eight module changed '+p,altered(p,s=>s+'\n// mutation'));
+   mustReject('future eight module removed '+p,{...snapshot,trackedPaths:snapshot.trackedPaths.filter(x=>x!==p)});
+  }
+  for(const page of ['build-your-physics-test.html','practice-engine/index.html']){
+   mustReject('inert legacy source executes without guard '+page,changeFile(page,s=>s.replace('type="text/plain" id="psn-legacy-classic-source"','type="text/javascript" id="psn-legacy-classic-source"')));
+   mustReject('legacy protected-route guard removed '+page,changeFile(page,s=>s.replace('if(!new URLSearchParams(location.search).has("protected")){','if(true){')));
+   mustReject('legacy accepts non-static script text '+page,changeFile(page,s=>s.replace('legacy.textContent=source.textContent;','legacy.textContent=location.search;')));
+   mustReject('protected-entry guard removed '+page,changeFile(page,s=>s.replace('if(new URLSearchParams(location.search).has("protected")){','if(true){')));
+  }
+  mustReject('eight card exposed before authorization',changeFile('portal/index.html',s=>s.replace('id="protected-eight-card" hidden','id="protected-eight-card"')));
+  mustReject('eight card provider check removed',changeFile('portal/app.js',s=>s.replace('if(!provider.configured)return;','if(false)return;')));
+  mustReject('protected query persistence guard removed',changeFile('portal/attempt-sync.js',s=>s.replace("v306Query.has('protected')||",'')));
   pass('exact inert future initializer and null-config pins; mutations/activation rejected, four active entrypoints unchanged');
+  pass('seven exact dormant module pins and explicit protected/legacy route, enrolled discovery and persistence mutations rejected');
  }
 
  mustReject('enrollment module detached',changeFile('portal/app.js',s=>

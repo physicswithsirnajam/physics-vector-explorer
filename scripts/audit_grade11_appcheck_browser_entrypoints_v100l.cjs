@@ -81,22 +81,27 @@ function inspect(snapshot){
   .filter(([,s])=>/https:\/\/www\.gstatic\.com\/firebasejs\/[^'"]+\/firebase-app\.js/.test(s)&&
    /\binitializeApp\s*\(/.test(s))
   .map(([p])=>p).sort();
- // The separately reviewed Unit 11.1 shell may contain only this exact inert
- // future initializer. Null config is cryptographically pinned, not merely
- // advertised; any edit or additional initializer fails closed for fresh review.
+ // The separately reviewed disabled Unit 11.1 and Units 9–10 shells share
+ // this exact inert future initializer. Null config and ALL reviewed modules
+ // are cryptographically pinned; any edit, omission or extra initializer
+ // fails closed for fresh review. No provider activation is asserted.
  const disabledFuturePins=Object.freeze({
   'shared/protected-unit11-config.mjs':'f5b8e264b16d37d50b075acdfc1d1b89703d37f09e2b1f71a04e9986aa6da81d',
-  'shared/protected-unit11-provider.mjs':'0891d21f1aec21722469d6452021b3918d66eed3335dbb77286352b2b6dbba50',
-  'shared/protected-unit11.js':'e967f24ace236ca2b864e8b118df83f7139bc5080b5bfdf024576bd80f3fd661'
+  'shared/protected-unit11-provider.mjs':'d65d0ccf28b7e03a8956aabcc462671252f98ad03311a65287216c8178fd0144',
+  'shared/protected-unit11.js':'e967f24ace236ca2b864e8b118df83f7139bc5080b5bfdf024576bd80f3fd661',
+  'shared/protected-eight-provider.mjs':'c36eba0f21efef8eec3971db48899b9e4757ef2dbd97a9eb081c822b771e004b',
+  'shared/protected-eight-route.mjs':'606e4f48de9dcb65294f317364ba1f7304c31dbe6031e384d6dd3496572d26ae',
+  'shared/protected-eight-ui.mjs':'d0da572d80ce1ef99f97fbe79c16511fadb434225d7b54638ad2f56452dbaf0c',
+  'shared/protected-eight.mjs':'838fde74f802b2409116e16f3437e32daffaa6edb9f8cf7333b3df7f7fe8324e'
  });
  const future=Object.keys(disabledFuturePins),provider=future[1];
  const hasFuture=future.some(p=>tracked.has(p)||Object.hasOwn(snapshot.javascriptFiles,p));
  if(hasFuture){
   for(const p of future){
    const source=snapshot.javascriptFiles[p];
-   assert.ok(tracked.has(p)&&typeof source==='string','Incomplete disabled Unit11 shell requires review: '+p);
+   assert.ok(tracked.has(p)&&typeof source==='string','Incomplete disabled protected shell requires review: '+p);
    assert.equal(crypto.createHash('sha256').update(source,'utf8').digest('hex'),disabledFuturePins[p],
-    'Disabled Unit11 initializer or null config changed; separate security review required: '+p);
+    'Disabled protected initializer, client, route or null config changed; separate security review required: '+p);
   }
   assert.ok(snapshot.javascriptFiles[future[0]].trim().endsWith('export default null;'),
    'Unit11 production config must remain null');
@@ -106,7 +111,24 @@ function inspect(snapshot){
    ['build-your-physics-test.html','shared/protected-unit11.js']
   ])assert.ok(snapshot.checkedFiles[page]?.includes('<script src="'+link+'"></script>'),
    'Disabled Unit11 shell route changed: '+page);
-
+  // Dormant eight-resource mode may not initialize legacy globals. Run only
+  // the exact static legacy source on non-protected routes; protected mode
+  // has its own keyless/volatile controller and never loads ordinary results.
+  for(const [page,route] of [['build-your-physics-test.html','./shared/protected-eight-ui.mjs'],['practice-engine/index.html','../shared/protected-eight-ui.mjs']]){
+   const html=snapshot.checkedFiles[page]||'';
+   const legacyBoot='if(!new URLSearchParams(location.search).has("protected")){\n const source=document.getElementById("psn-legacy-classic-source");\n const legacy=document.createElement("script");\n legacy.textContent=source.textContent;\n source.after(legacy);\n}';
+   assert.ok(html.includes('<script type="text/plain" id="psn-legacy-classic-source">')&&html.includes(legacyBoot),
+    'Exact non-protected classic-script guard changed: '+page);
+   assert.ok(html.includes('if(new URLSearchParams(location.search).has("protected")){')&&html.includes('import("'+route+'")'),
+    'Explicit protected eight route guard changed: '+page);
+  }
+  const portal=snapshot.checkedFiles['portal/index.html']||'',app=snapshot.javascriptFiles['portal/app.js']||'',sync=snapshot.javascriptFiles['portal/attempt-sync.js']||'';
+  assert.ok(portal.includes('id="protected-eight-card" hidden')&&portal.includes('protected=unit09-10-approved-eight&amp;units=9%2C10'),
+   'Protected eight enrolled discovery must start hidden and use exact route');
+  for(const anchor of ['if(record.grade===11){','if(!provider.configured)return;',"adapter.protectedEight.list(9,'protected-ungraded')",'request===enrollmentToken&&auth?.currentUser?.uid===user.uid'])
+   assert.ok(app.includes(anchor),'Protected eight enrolled discovery guard changed: '+anchor);
+  assert.ok(sync.includes("const protectedUnit11=v306Query.has('protected')||!protectedRoute?.valid||protectedRoute.protectedRequest;"),
+   'Protected query must suppress ordinary attempt persistence');
  }
  assert.deepEqual(discovered,[...expected,...(hasFuture?[provider]:[])].sort(),
   'V100-L new/removed Firebase initializer requires separate entrypoint and App Check review');
@@ -180,7 +202,7 @@ function inspect(snapshot){
   version:'V100-L',
   scope:'READ-ONLY GIT SOURCE + DATED OWNER-REPORTED BASELINE, not live Firebase provider proof',
   browserEntrypointCount:ENTRIES.length,
-  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:'NULL',active:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true}):null,
+  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:'NULL',active:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true,pinnedDisabledModules:future.length}):null,
   browserEntrypoints:Object.freeze(findings),
   sharedFirebaseServiceConsumer:Object.freeze(EXTRA_CONSUMERS.map(x=>({...x}))),
   originalBrowserAppCheckSetupPresent:true,
