@@ -169,6 +169,20 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
     expansion = verified_input(expansion_path, expansion_pin, CUMULATIVE_EXPANSION_LIMIT) if expansion_path else None
     algorithm = git(repo, "rev-parse", "--show-object-format").decode().strip()
     entries, included, excluded = select(repo, commit, policy)
+    # The separately authorized narrow projector profile must keep all disabled
+    # Unit11 source changes out of the public output; do not alter global policy.
+    expansion_schema = None
+    if expansion is not None:
+        try:
+            declared = json.loads(expansion)
+            if isinstance(declared, dict):
+                expansion_schema = declared.get("schema")
+        except (UnicodeError, ValueError):
+            pass
+    if expansion_schema == "psn-lab-a05a06-projector-retained-v1":
+        from a05a06_projector_successor_stage import verify_current_raw_selection
+        included, profile_omitted = verify_current_raw_selection(included)
+        excluded.update(profile_omitted)
     if output.exists():
         raise ValueError(f"Use a fresh output directory: {output}")
 
@@ -246,14 +260,7 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 raise ValueError("Missing or incompatible Numerical Laboratory source-position register")
             # Preserve the legacy reader for every other packet. The successor
             # needs separately reviewed anchors in this same committed source.
-            schema = None
-            if expansion is not None:
-                try:
-                    declared = json.loads(expansion)
-                    if isinstance(declared,dict):
-                        schema = declared.get("schema")
-                except (UnicodeError, ValueError):
-                    pass
+            schema = expansion_schema
             if schema == "psn-lab-signin-shell-retained-v1":
                 from signin_successor_stage import approved_overlay
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
@@ -271,6 +278,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-unit8-count-copy-retained-v1":
                 from unit8_count_copy_successor_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-a05a06-projector-retained-v1":
+                from a05a06_projector_successor_stage import approved_overlay
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
@@ -344,6 +356,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from unit8_count_copy_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
                 raise ValueError("Unit 8 count copy successor differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-a05a06-projector-retained-v1":
+            from a05a06_projector_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
+            if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
+                raise ValueError("A05/A06 projector successor differs from the exact reviewed bytes")
         if artifact.stat().st_size >= 1_000_000_000:
             raise ValueError("Pages tar reaches the 1 GB site limit")
 
