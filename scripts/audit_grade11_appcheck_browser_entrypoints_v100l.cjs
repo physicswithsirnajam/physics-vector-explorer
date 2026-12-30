@@ -9,6 +9,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const child=require('node:child_process');
+const crypto=require('node:crypto');
 const v100k=require('./audit_grade11_owner_appcheck_baseline_v100k.cjs');
 const v99w=require('./audit_grade11_appcheck_origin_registration_v99w.cjs');
 const v99u=require('./audit_grade11_reporting_launch_lock_v99u.cjs');
@@ -57,6 +58,7 @@ function sourceSnapshot(){
  }).split('\0').filter(Boolean);
  const paths=new Set(ENTRIES.flatMap(x=>[x.page,x.module]));
  paths.add('portal/firebase-config.js');
+ if(trackedPaths.includes('shared/protected-unit11.js'))paths.add('build-your-physics-test.html');
  paths.add('portal/recaptcha-enterprise-v100m.mjs');
  for(const c of EXTRA_CONSUMERS)paths.add(c.module);
  const checkedFiles={};
@@ -79,7 +81,34 @@ function inspect(snapshot){
   .filter(([,s])=>/https:\/\/www\.gstatic\.com\/firebasejs\/[^'"]+\/firebase-app\.js/.test(s)&&
    /\binitializeApp\s*\(/.test(s))
   .map(([p])=>p).sort();
- assert.deepEqual(discovered,[...expected].sort(),
+ // The separately reviewed Unit 11.1 shell may contain only this exact inert
+ // future initializer. Null config is cryptographically pinned, not merely
+ // advertised; any edit or additional initializer fails closed for fresh review.
+ const disabledFuturePins=Object.freeze({
+  'shared/protected-unit11-config.mjs':'f5b8e264b16d37d50b075acdfc1d1b89703d37f09e2b1f71a04e9986aa6da81d',
+  'shared/protected-unit11-provider.mjs':'0891d21f1aec21722469d6452021b3918d66eed3335dbb77286352b2b6dbba50',
+  'shared/protected-unit11.js':'e967f24ace236ca2b864e8b118df83f7139bc5080b5bfdf024576bd80f3fd661'
+ });
+ const future=Object.keys(disabledFuturePins),provider=future[1];
+ const hasFuture=future.some(p=>tracked.has(p)||Object.hasOwn(snapshot.javascriptFiles,p));
+ if(hasFuture){
+  for(const p of future){
+   const source=snapshot.javascriptFiles[p];
+   assert.ok(tracked.has(p)&&typeof source==='string','Incomplete disabled Unit11 shell requires review: '+p);
+   assert.equal(crypto.createHash('sha256').update(source,'utf8').digest('hex'),disabledFuturePins[p],
+    'Disabled Unit11 initializer or null config changed; separate security review required: '+p);
+  }
+  assert.ok(snapshot.javascriptFiles[future[0]].trim().endsWith('export default null;'),
+   'Unit11 production config must remain null');
+  for(const [page,link] of [
+   ['portal/index.html','../shared/protected-unit11.js'],
+   ['practice-engine/index.html','../shared/protected-unit11.js'],
+   ['build-your-physics-test.html','shared/protected-unit11.js']
+  ])assert.ok(snapshot.checkedFiles[page]?.includes('<script src="'+link+'"></script>'),
+   'Disabled Unit11 shell route changed: '+page);
+
+ }
+ assert.deepEqual(discovered,[...expected,...(hasFuture?[provider]:[])].sort(),
   'V100-L new/removed Firebase initializer requires separate entrypoint and App Check review');
  const config=snapshot.checkedFiles['portal/firebase-config.js'];
  assert.ok(config.includes('projectId: "physics-with-sir-najam-portal"')&&
@@ -151,6 +180,7 @@ function inspect(snapshot){
   version:'V100-L',
   scope:'READ-ONLY GIT SOURCE + DATED OWNER-REPORTED BASELINE, not live Firebase provider proof',
   browserEntrypointCount:ENTRIES.length,
+  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:'NULL',active:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true}):null,
   browserEntrypoints:Object.freeze(findings),
   sharedFirebaseServiceConsumer:Object.freeze(EXTRA_CONSUMERS.map(x=>({...x}))),
   originalBrowserAppCheckSetupPresent:true,

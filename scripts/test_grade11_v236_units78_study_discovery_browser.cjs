@@ -38,7 +38,14 @@ function staticReview(){
  assert.match(builder,/id="unit7-8-bank-hold"/);
  assert.match(builder,/const selected=raw===null\?/);
  assert.match(builder,/liveBanks=Object\.fromEntries\(\[1,2,3,4,5,6,7,8,9,10\]/);
- assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=10\)/);
+ if(builder.includes('shared/protected-unit11.js')){
+  assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=11\)/);
+  assert.ok(builder.includes("(!p.units.includes(11)||(p.mode==='practice'&&p.scope==='all'"));
+  assert.ok(builder.includes("liveBanks[11]={status:'error',questions:[]"));
+  assert.ok(builder.includes("n===11&&liveBanks[11].status==='ready'"));
+  assert.ok(builder.includes("if(protectedCheckbox&&!full&&liveBanks[11].status==='ready')"));
+  assert.ok(read('shared/protected-unit11-config.mjs').trim().endsWith('export default null;'));
+ }else assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=10\)/);
  assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>10/);
  assert.ok(!/loadBank\((7|8),/.test(builder));
  for(const anchor of ['unit7-unscored-study-preview','unit8-unscored-study-preview']){
@@ -106,6 +113,11 @@ async function runPage(browser,base,width,kind){
    assert.equal(await c7.count(),1);assert.equal(await c8.count(),1);
    assert.equal(await c7.isDisabled(),false);
    assert.equal(await c8.isDisabled(),false);
+   for(const future of [11,12,13,14]){
+    const held=page.locator('#units input[name="unit"][value="'+future+'"]');
+    assert.equal(await held.count(),1);assert.equal(await held.isDisabled(),true,'future/protected unit remains unavailable');
+    assert.equal(await held.isChecked(),false,'future/protected unit cannot be included in active practice');
+   }
    if(unit===7){
     assert.equal(await c7.isChecked(),true);
     await page.locator('#quickStartLink').waitFor({state:'visible',timeout:20000});

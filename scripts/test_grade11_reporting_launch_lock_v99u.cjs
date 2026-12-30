@@ -32,6 +32,21 @@ assert.equal(initial.productionReportingEndpointDeployed,false);
 assert.equal(initial.checkedCriticalFiles,CRITICAL.length);
 pass('original live website and undeployed local Firebase gates pass the copy-only/disabled guard');
 
+if(fixture.sources['practice-engine/index.html'].includes('../shared/protected-unit11.js')){
+ denied('removal of protected shell link cannot silently restore unsafe legacy binding',f=>{
+  mutateFile(f,'practice-engine/index.html','src="../shared/protected-unit11.js"','src="../shared/removed-protected.js"');
+  mutateFile(f,'practice-engine/index.html',"$('copy-mcq-report').addEventListener('click',()=>{if(!protectedSession)copyMcqIssue()})",
+   "$('copy-mcq-report').addEventListener('click',copyMcqIssue)");
+ });
+ denied('protected copy action must remain blocked',f=>mutateFile(f,'practice-engine/index.html',
+  "if(!protectedSession)copyMcqIssue()","copyMcqIssue()"));
+ denied('protected download action must remain blocked',f=>mutateFile(f,'practice-engine/index.html',
+  "if(!protectedSession)downloadCurrentMcqIssue()","downloadCurrentMcqIssue()"));
+ denied('protected review reports must remain absent',f=>mutateFile(f,'practice-engine/index.html',
+  "if(!protectedSession)p.append(issueBtn,downloadBtn,issueStatus,issueFallback)",
+  "p.append(issueBtn,downloadBtn,issueStatus,issueFallback)"));
+}
+
 denied('removing student-facing copy-only delivery truth is blocked',f=>{
  mutateFile(f,'practice-engine/index.html',
   'no report has been sent automatically.',

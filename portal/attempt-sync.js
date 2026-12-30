@@ -10,6 +10,9 @@ const $=id=>document.getElementById(id);
 // V306: fail closed before any Firebase Auth/Firestore initialization for Unit 7.
 // Deep links ?unit=7 and mixed ?units=1,7 are equally prohibited.
 const v306Query=new URLSearchParams(location.search);
+const protectedRoute=window.PSNProtectedUnit11?.parseRoute(v306Query);
+const protectedUnit11=!protectedRoute?.valid||protectedRoute.protectedRequest;
+const forbiddenProtectedRecord=r=>Number(r?.unit)===11||Array.isArray(r?.units)&&r.units.some(u=>Number(u)===11)||Array.isArray(r?.questionResults)&&r.questionResults.some(q=>String(q?.id||'').startsWith('XI-U11-'));
 const v306ContainsUnit7=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('7');
 // V326: Unit8 is equally ungraded and excluded before Firebase initializes.
 const v326ContainsUnit8=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('8');
@@ -19,7 +22,7 @@ let auth=null,db=null,record=null,saved=false,uploading=false,lastSaveError='';
 function say(s){status.textContent=s;}
 function updateButton(){
  const user=auth?.currentUser;
- const supported=!v437ProvisionalUnit&&!v306ContainsUnit7&&!v326ContainsUnit8&&(!record||[1,2].includes(record.unit));
+ const supported=!protectedUnit11&&!forbiddenProtectedRecord(record)&&!v437ProvisionalUnit&&!v306ContainsUnit7&&!v326ContainsUnit8&&(!record||[1,2].includes(record.unit));
  button.disabled=!record||!supported||saved||uploading||!user||!user.emailVerified;
  if(v437ProvisionalUnit){say('Unit 9 or 10 provisional self-practice is not eligible for cloud result saving. Use Print / Save Results as PDF.');return;}
  if(v326ContainsUnit8){say('Unit 8 original provisional MCQ self-practice is not eligible for Firebase grades. Use Print / Save Results as PDF; this is not a school exam.');return;}
@@ -38,10 +41,12 @@ function updateButton(){
  if(!uploading)say('Ready to save this self-practice result to your account.');
 }
 window.addEventListener('psn:practice-finished',event=>{
+ if(protectedUnit11||forbiddenProtectedRecord(event.detail))return;
  record=event.detail;saved=false;uploading=false;lastSaveError='';updateButton();
 });
 // V100-M: optional App Check runs before saved-practice Firebase services.
 void (async()=>{
+ if(protectedUnit11){button.disabled=true;return;}
  if(v437ProvisionalUnit){updateButton();return;}
  if(v326ContainsUnit8){updateButton();return;}
  if(v306ContainsUnit7){updateButton();return;}
@@ -55,6 +60,7 @@ void (async()=>{
 })();
 button.addEventListener('click',async()=>{
  const user=auth?.currentUser;
+ if(protectedUnit11||forbiddenProtectedRecord(record))return;
  if(v437ProvisionalUnit)return;
  if(v326ContainsUnit8)return;
  if(v306ContainsUnit7||uploading||saved||!record||!user||!user.emailVerified||!db)return;

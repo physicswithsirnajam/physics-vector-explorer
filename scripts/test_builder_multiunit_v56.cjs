@@ -165,8 +165,10 @@ async function actualBrowser(){
   await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
   assert.equal(await page.locator('#start').isVisible(),false,'duplicate unit requests fail closed');
   await page.goto(base+'practice-engine/index.html?units=1%2C11&count=20',{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('Unable to load'));
-  assert.equal(await page.locator('#start').isVisible(),false,'unit 11 still unavailable: invalid direct URLs fail closed');
+  await page.waitForFunction(()=>{const message=document.getElementById('loading').textContent;return message.includes('Unable to load')||message.includes('Protected practice access unavailable or revoked. Return to your enrolled portal and recheck access.');});
+  assert.equal(await page.locator('#start').isVisible(),false,'unit 11 still unavailable: unauthorized direct URLs fail closed');
+  assert.equal(await page.locator('#quiz').isVisible(),false,'protected question payload must not appear');
+  assert.equal(await page.locator('#result').isVisible(),false,'protected results must not appear');
 
   await page.goto(base+'build-your-physics-test.html?units=1,3,5',{waitUntil:'networkidle'});
   await page.setViewportSize({width:390,height:844});

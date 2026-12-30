@@ -78,6 +78,7 @@
   <script src="../shared/practice-bank-unit7-v444.js?v=444"></script>
   <script src="../shared/practice-bank-unit7-v446.js?v=446"></script>
 <script src="../portal/unit06-figure-card-v93.js?v=93"></script>
+<script src="../shared/protected-unit11.js"></script>
 <script src="../shared/multi-unit-planner-v56.js?v=339"></script>
 <script>
 'use strict';
@@ -85,13 +86,24 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(window.location.search);
 const rawUnits=params.get('units');
 const parsedUnits=rawUnits===null?
- (params.get('unit')===null?[1]:[/^(?:[1-9]|10)$/.test(params.get('unit'))?Number(params.get('unit')):0]):
+ (params.get('unit')===null?[1]:[(/^(?:[1-9]|10)$/.test(params.get('unit'))||params.get('unit')==='11')?Number(params.get('unit')):0]):
  rawUnits.split(',').map(x=>/^\d+$/.test(x)?Number(x):0);
-const requestUnits=PSNMultiUnitV56.isValidUnits(parsedUnits)?parsedUnits.slice().sort((a,b)=>a-b):[];
+const route=PSNProtectedUnit11.parseRoute(params);
+const requestUnits=route.valid&&parsedUnits.length===route.units.length&&parsedUnits.every((u,i)=>u===route.units[i])&&PSNMultiUnitV56.isValidUnits(parsedUnits)?parsedUnits.slice().sort((a,b)=>a-b):[];
 const rawCount=params.get('count');
 const validCount=rawCount===null||(/^[1-9]\d*$/.test(rawCount)&&Number(rawCount)<=60);
 const cfg={units:requestUnits,unit:requestUnits.length===1?requestUnits[0]:null,count:rawCount===null?10:Number(rawCount),scope:['all','summative','formative'].includes(params.get('scope'))?params.get('scope'):'all',feedback:['instant','end','hints'].includes(params.get('feedback'))?params.get('feedback'):'end',timer:Math.max(0,Math.min(120,Number(params.get('timer'))||0)),shuffle:params.get('shuffle')!=='false',cognitive:(params.get('cognitive')||'').split(',').filter(Boolean),difficulty:params.get('difficulty')||'balanced',arrangement:['random','grouped','scenario'].includes(params.get('arrangement'))?params.get('arrangement'):'random',selection:params.get('selection')==='random'?'random':'balanced',preferUnseen:params.get('unseen')!=='false',slo:(params.get('slo')||'').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean)};
+const protectedSession=route.protectedRequest;
+const protectedValid=!protectedSession||(route.valid&&requestUnits.includes(11)&&cfg.scope==='all'&&!cfg.slo.length&&cfg.difficulty==='balanced'&&(!cfg.cognitive.length||cfg.cognitive.includes('Unspecified')));
+if(protectedSession){cfg.preferUnseen=false;cfg.timer=0;if(cfg.arrangement==='random')cfg.arrangement='grouped';}
 let bank,eligible=[],test=[],answers={},checked={},index=0,secondsLeft=0,timerHandle=null,submitted=false,lastReportQuestionId=null;
+let protectedCleared=false,protectedBusy=false;
+function protectedClear(){if(!protectedSession)return;protectedCleared=true;bank=null;eligible=[];test=[];answers={};checked={};submitted=true;lastReportQuestionId=null;clearInterval(timerHandle);
+ for(const id of ['question','choices','stimulusPanel','feedbackBox','review','stats','unitStats','sloStats','mixStats','qcounter','answeredCount','tags','question-reference','hintBox','setupSummary','resultMeta','mixNote'])$(id)?.replaceChildren();
+ for(const id of ['start','quiz','result'])$(id).classList.add('hidden');showError('Protected practice access unavailable or revoked. Return to your enrolled portal and recheck access.');}
+async function protectedAction(fn){if(!protectedSession)return fn();if(protectedCleared||protectedBusy)return;protectedBusy=true;try{await PSNProtectedUnit11.verify();if(!protectedCleared)fn();}catch{protectedClear();}finally{protectedBusy=false;}}
+if(protectedSession){PSNProtectedUnit11.onUnavailable(protectedClear);addEventListener('pagehide',protectedClear);addEventListener('offline',protectedClear);document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.closest('#psn-global-nav,#psn-resource-drawer')&&!submitted&&test.length&&a.href&&!a.href.startsWith('javascript:')&&!confirm('Leaving discards this unsaved protected session. Continue?')){e.preventDefault();e.stopImmediatePropagation();}},true);}
+
 const safely=(node,value)=>{node.textContent=String(value);return node};
 
 const mathNamespace='http://www.w3.org/1998/Math/MathML';
@@ -167,10 +179,12 @@ function groupedSelection(all,eligible,arrangement,count,orderGroups){
 // V8 practice-only intelligent selection. Existing bank records and keys are never altered.
 const RECENT_KEY=`psn-physics-XI-u0${cfg.units.join('-')}-recent-v8`;
 function readRecentAttempts(){
+ if(protectedSession)return [];
  try {const a=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');return Array.isArray(a)?a.filter(x=>Array.isArray(x)).slice(0,4):[]}
  catch{return []}
 }
 function storeRecentAttempt(ids){
+ if(protectedSession)return;
  try {localStorage.setItem(RECENT_KEY,JSON.stringify([ids,...readRecentAttempts()].slice(0,4)))}catch{} // Works without storage permission.
 }
 function hasIntactGroups(selected,eligible){
@@ -289,11 +303,13 @@ function setup(){
 function chip(text){return node('span','chip',text)}
 function usesProvisionalUnit4TopicSlo(q){return q?.unit===4&&q.source?.document==='Grade11_Unit4_CORRECTED_STUDENT_NOTES.docx';}
 function practiceSloTag(q){
+ if(q.unit===11)return 'No official item-level SLO credit';
  if(q.assessmentClassification==='summative-topic-provisional')
   return 'Topic SLO candidates: '+(Array.isArray(q.topicSloCodes)&&q.topicSloCodes.length?q.topicSloCodes.join(', '):'not individually mapped');
  return (usesProvisionalUnit4TopicSlo(q)?'Topic SLO candidates: ':'SLO: ')+q.sloCodes.join(', ');
 }
 function practiceScopeTag(q){
+ if(q.unit===11)return 'Independent original · protected ungraded practice';
  if(q.assessmentClassification==='formative')return 'Formative';
  if(q.assessmentClassification==='summative-theory')return 'Summative theory';
  return 'Provisional topic practice — not item-verified';
@@ -345,7 +361,7 @@ function prepare(){
     (cfg.arrangement!=='random'&&!hasIntactGroups(test,eligible))){
    showError('The multi-unit practice selection failed a consistency check. No test has started.');return;
  }
- if(cfg.preferUnseen)storeRecentAttempt(test.map(q=>q.id));
+ if(!protectedSession&&cfg.preferUnseen)storeRecentAttempt(test.map(q=>q.id));
  answers={};checked={};index=0;submitted=false;lastReportQuestionId=null;
  $('start').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
  $('timer').classList.toggle('hidden',!cfg.timer);
@@ -421,16 +437,16 @@ async function copyMcqIssue(){
  await writeIssueReport(text,status,$('mcq-report-fallback'));
 }
 function setClock(){const m=Math.floor(Math.max(0,secondsLeft)/60),s=Math.max(0,secondsLeft)%60;$('timer').textContent='Time left: '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-function render(){const q=test[index];if(lastReportQuestionId!==q.id){$('mcq-report-details').open=false;$('mcq-report-type').value='';$('mcq-report-notes').value='';$('mcq-report-status').textContent='';$('mcq-report-fallback').value='';$('mcq-report-fallback').classList.add('hidden');lastReportQuestionId=q.id;}$('question-reference').textContent='Question reference: '+q.id;$('qcounter').textContent=`Question ${index+1} of ${test.length}`+(q.groupSize?` · Scenario ${q.groupOrdinal} (${q.groupPosition}/${q.groupSize})`:'');$('answeredCount').textContent=`${Object.keys(answers).length} answered / ${test.length}`;$('progressFill').style.width=`${((index+1)/test.length)*100}%`;$('tags').replaceChildren(chip('Unit '+q.unit),chip(q.topic),chip(practiceSloTag(q)),chip(practiceScopeTag(q)),chip(q.cognitiveLevel),...(q.unit===7?[chip(q.practiceUseCategory==='enrichment'?'Enrichment · ungraded':q.practiceUseCategory==='core'?'Core provisional practice':'Earlier provisional practice'),...(q.figure714TeachingCaution?[chip('Figure 7.14 axes caution')]:[])]:[]),...((usesProvisionalUnit4TopicSlo(q)||q.assessmentClassification==='summative-topic-provisional')?[chip('Item-level SLO not independently verified')]:[]));const sp=$('stimulusPanel'),sourceAxisFigure=q.referenceFigureId==='unit4-figure413-axis-reference',sourceUnit6Figure=PSNUnit6FigureCardV93.has(q);sp.classList.toggle('hidden',!q.stimulusHtml&&!sourceAxisFigure&&!sourceUnit6Figure&&!unit9DopplerFigure(q));if(q.stimulusHtml){setRich(sp,q.stimulusHtml,q.stimulusText||'');if(q.groupSize){const marker=node('div','scenario-cue',`Scenario ${q.groupOrdinal} · question ${q.groupPosition} of ${q.groupSize} in this set`);sp.prepend(marker)}}else sp.replaceChildren();if(sourceAxisFigure)appendVerifiedFigure413(sp);if(sourceUnit6Figure)PSNUnit6FigureCardV93.append(sp,q,'../assets/illustrations/');appendUnit9DopplerFigure(sp,q);appendUnit10FieldLinesFigure(sp,q);setRich($('question'),q.stemHtml,q.stem);const items=[];q.displayOptions.forEach((opt,i)=>{let l=node('label','option');let radio=node('input');radio.type='radio';radio.name='answer';radio.value=opt.id;radio.checked=answers[q.id]===opt.id;radio.disabled=!!checked[q.id];radio.addEventListener('change',()=>{answers[q.id]=opt.id;render()});l.append(radio,node('span','option-letter',String.fromCharCode(65+i)+'.'),(()=>{const el=node('span','option-txt');setRich(el,opt.html,opt.text);return el})());if(checked[q.id]){l.classList.add('locked');if(opt.id===q.correctOptionId)l.classList.add('correct');else if(answers[q.id]===opt.id)l.classList.add('wrong')}items.push(l)});$('choices').replaceChildren(...items);
+function render(){const q=test[index];if(lastReportQuestionId!==q.id){$('mcq-report-details').open=false;$('mcq-report-type').value='';$('mcq-report-notes').value='';$('mcq-report-status').textContent='';$('mcq-report-fallback').value='';$('mcq-report-fallback').classList.add('hidden');lastReportQuestionId=q.id;}$('question-reference').textContent='Question reference: '+q.id;$('qcounter').textContent=`Question ${index+1} of ${test.length}`+(q.groupSize?` · Scenario ${q.groupOrdinal} (${q.groupPosition}/${q.groupSize})`:'');$('answeredCount').textContent=`${Object.keys(answers).length} answered / ${test.length}`;$('progressFill').style.width=`${((index+1)/test.length)*100}%`;$('tags').replaceChildren(chip('Unit '+q.unit),chip(q.topic),chip(practiceSloTag(q)),chip(practiceScopeTag(q)),chip(q.cognitiveLevel),...(q.unit===7?[chip(q.practiceUseCategory==='enrichment'?'Enrichment · ungraded':q.practiceUseCategory==='core'?'Core provisional practice':'Earlier provisional practice'),...(q.figure714TeachingCaution?[chip('Figure 7.14 axes caution')]:[])]:[]),...((usesProvisionalUnit4TopicSlo(q)||q.assessmentClassification==='summative-topic-provisional')?[chip('Item-level SLO not independently verified')]:[]));const sp=$('stimulusPanel'),sourceAxisFigure=q.referenceFigureId==='unit4-figure413-axis-reference',sourceUnit6Figure=PSNUnit6FigureCardV93.has(q);sp.classList.toggle('hidden',!q.stimulusHtml&&!sourceAxisFigure&&!sourceUnit6Figure&&!unit9DopplerFigure(q));if(q.stimulusHtml){setRich(sp,q.stimulusHtml,q.stimulusText||'');if(q.groupSize){const marker=node('div','scenario-cue',`Scenario ${q.groupOrdinal} · question ${q.groupPosition} of ${q.groupSize} in this set`);sp.prepend(marker)}}else sp.replaceChildren();if(sourceAxisFigure)appendVerifiedFigure413(sp);if(sourceUnit6Figure)PSNUnit6FigureCardV93.append(sp,q,'../assets/illustrations/');appendUnit9DopplerFigure(sp,q);appendUnit10FieldLinesFigure(sp,q);setRich($('question'),q.stemHtml,q.stem);const items=[];q.displayOptions.forEach((opt,i)=>{let l=node('label','option');let radio=node('input');radio.type='radio';radio.name='answer';radio.value=opt.id;radio.checked=answers[q.id]===opt.id;radio.disabled=!!checked[q.id];radio.addEventListener('change',()=>protectedAction(()=>{answers[q.id]=opt.id;render()}));l.append(radio,node('span','option-letter',String.fromCharCode(65+i)+'.'),(()=>{const el=node('span','option-txt');setRich(el,opt.html,opt.text);return el})());if(checked[q.id]){l.classList.add('locked');if(opt.id===q.correctOptionId)l.classList.add('correct');else if(answers[q.id]===opt.id)l.classList.add('wrong')}items.push(l)});$('choices').replaceChildren(...items);
  $('feedbackBox').classList.toggle('hidden',!checked[q.id]);if(checked[q.id]){const correct=answers[q.id]===q.correctOptionId;$('feedbackBox').classList.toggle('bad',!correct);$('feedbackBox').replaceChildren(document.createTextNode(correct?'✓ Correct. ':'✗ Not quite. '));const e=node('span');setRich(e,q.explanationHtml,q.explanation);$('feedbackBox').appendChild(e)}
  $('prev').disabled=index===0;$('next').disabled=index===test.length-1;$('showHint').classList.toggle('hidden',cfg.feedback!=='hints'||!!checked[q.id]);$('check').classList.toggle('hidden',cfg.feedback==='end'||!!checked[q.id]);$('check').disabled=!answers[q.id];$('hintBox').classList.add('hidden');$('hintBox').textContent=''}
-function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearInterval(timerHandle);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');const right=test.filter(q=>answers[q.id]===q.correctOptionId).length,skipped=test.filter(q=>!answers[q.id]).length,wrong=test.length-right-skipped;
+function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearInterval(timerHandle);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');const right=protectedSession?null:test.filter(q=>answers[q.id]===q.correctOptionId).length,skipped=protectedSession?null:test.filter(q=>!answers[q.id]).length,wrong=protectedSession?null:test.length-right-skipped;
  $('resultMeta').textContent=(msg?msg+' ':'')+'Units '+cfg.units.join(', ')+' • Self-assessment only • Not a full FBISE model paper • '+new Date().toLocaleDateString();
- const stats=[['Score',Math.round(100*right/test.length)+'%'],['Correct',right],['Incorrect',wrong],['Not answered',skipped]].map(([label,v])=>{const b=node('div','stat');b.append(node('strong','',v),node('span','',label));return b});$('stats').replaceChildren(...stats);
+ const stats=(protectedSession?[]:[['Score',Math.round(100*right/test.length)+'%'],['Correct',right],['Incorrect',wrong],['Not answered',skipped]]).map(([label,v])=>{const b=node('div','stat');b.append(node('strong','',v),node('span','',label));return b});$('stats').replaceChildren(...stats);
  const byUnit=new Map(cfg.units.map(u=>[u,{total:0,correct:0,answered:0}]));
- test.forEach(q=>{const x=byUnit.get(q.unit);x.total++;if(answers[q.id])x.answered++;if(answers[q.id]===q.correctOptionId)x.correct++;});
- $('unitStats').replaceChildren(...[...byUnit].map(([u,x])=>node('span','slo-chip','Unit '+u+': '+x.correct+'/'+x.total+' correct ('+x.answered+' answered)')));
- const provisionalTopicItems=test.filter(usesProvisionalUnit4TopicSlo);$('sloAuditNote').classList.toggle('hidden',provisionalTopicItems.length===0);const unit6ProvisionalItems=test.filter(q=>q.unit===6&&q.assessmentClassification==='summative-topic-provisional');$('unit6SloAuditNote').classList.toggle('hidden',unit6ProvisionalItems.length===0);$('unit7SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===7));$('unit8SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===8));$('unit9SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===9));$('unit10SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===10));const groups=new Map();test.forEach(q=>{for(const s of q.sloCodes){if(!groups.has(s))groups.set(s,{ok:0,total:0});const x=groups.get(s);x.total++;if(answers[q.id]===q.correctOptionId)x.ok++}});$('sloStats').replaceChildren(...Array.from(groups,([k,v])=>node('span','slo-chip',k+': '+v.ok+'/'+v.total+' correct')));
+ if(!protectedSession)test.forEach(q=>{const x=byUnit.get(q.unit);x.total++;if(answers[q.id])x.answered++;if(answers[q.id]===q.correctOptionId)x.correct++;});
+ $('unitStats').replaceChildren(...(protectedSession?[]:[...byUnit].map(([u,x])=>node('span','slo-chip','Unit '+u+': '+x.correct+'/'+x.total+' correct ('+x.answered+' answered)'))));
+ const provisionalTopicItems=test.filter(usesProvisionalUnit4TopicSlo);$('sloAuditNote').classList.toggle('hidden',provisionalTopicItems.length===0);const unit6ProvisionalItems=test.filter(q=>q.unit===6&&q.assessmentClassification==='summative-topic-provisional');$('unit6SloAuditNote').classList.toggle('hidden',unit6ProvisionalItems.length===0);$('unit7SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===7));$('unit8SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===8));$('unit9SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===9));$('unit10SloAuditNote').classList.toggle('hidden',!test.some(q=>q.unit===10));const groups=new Map();if(!protectedSession)test.forEach(q=>{for(const s of q.sloCodes){if(!groups.has(s))groups.set(s,{ok:0,total:0});const x=groups.get(s);x.total++;if(answers[q.id]===q.correctOptionId)x.ok++}});$('sloStats').replaceChildren(...Array.from(groups,([k,v])=>node('span','slo-chip',k+': '+v.ok+'/'+v.total+' correct')));
  const mix=(key)=>[...new Set(test.map(q=>key(q)))].sort().map(tag=>tag+': '+test.filter(q=>key(q)===tag).length);
  $('mixStats').replaceChildren(...[...mix(q=>q.cognitiveLevel),...mix(q=>q.difficulty)].map(s=>node('span','slo-chip',s)));
  $('mixNote').textContent=cfg.selection==='balanced'?'Adaptive balancing reflects the available questions and aims for fair coverage of all selected units; it does not guarantee FBISE cognitive percentages.':'Questions were chosen randomly within per-unit allocations, ensuring every selected unit is represented.';
@@ -441,29 +457,34 @@ function finish(msg=''){if(submitted)return;submitted=true;if(timerHandle)clearI
  const issueFallback=node('textarea','review-issue-fallback hidden no-print');issueFallback.readOnly=true;issueFallback.rows=7;issueFallback.setAttribute('aria-label','Copyable MCQ issue report');
  issueBtn.addEventListener('click',()=>writeIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),issueStatus,issueFallback));
  downloadBtn.addEventListener('click',()=>downloadMcqIssueReport(makeMcqIssueReport(q,'other','Please review this MCQ after the completed test.'),q.id,issueStatus));
- p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason,issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.some(u=>u>=7))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
+ p.append(qt,node('p','muted',`Unit ${q.unit} · Source MCQ #${q.sourceQuestionNumber} · Ref: ${q.id} · ${practiceSloTag(q)} · ${practiceScopeTag(q)} · ${q.topic}`),user,right,reason);if(!protectedSession)p.append(issueBtn,downloadBtn,issueStatus,issueFallback);return p});$('review').replaceChildren(...sections);if(!cfg.units.some(u=>u>=7))window.dispatchEvent(new CustomEvent('psn:practice-finished',{detail:{
   schemaVersion:1,kind:'self-practice',grade:11,unit:cfg.unit,units:cfg.units.slice(),
   bankVersion:String(bank.bankVersion||'unknown').slice(0,120),
   questionCount:test.length,correctCount:right,skippedCount:skipped,
   arrangement:cfg.arrangement,selection:cfg.selection,scope:cfg.scope,
   questionResults:test.map(q=>({id:q.id,sloCodes:q.sloCodes.slice(0,6),answered:!!answers[q.id],correct:answers[q.id]===q.correctOptionId}))
  }}));
+ if(protectedSession){$('resultMeta').textContent='Protected ungraded learning · feedback only; no score, saved result, downloads or certified mastery.';for(const id of ['stats','unitStats','sloStats','mixStats','mixNote','sloAuditNote','unit6SloAuditNote','unit7SloAuditNote','unit8SloAuditNote','unit9SloAuditNote','unit10SloAuditNote'])$(id).classList.add('hidden');$('unitStats').previousElementSibling.hidden=true;$('mixStats').previousElementSibling.hidden=true;$('unitStats').nextElementSibling.hidden=true;}
  window.scrollTo({top:0,behavior:'smooth'})}
-$('copy-mcq-report').addEventListener('click',copyMcqIssue);$('download-mcq-report').addEventListener('click',downloadCurrentMcqIssue);$('begin').addEventListener('click',prepare);$('prev').addEventListener('click',()=>{if(index>0){index--;render()}});$('next').addEventListener('click',()=>{if(index<test.length-1){index++;render()}});$('check').addEventListener('click',()=>{const q=test[index];if(!answers[q.id])return;checked[q.id]=true;render()});$('showHint').addEventListener('click',()=>{$('hintBox').textContent=hint(test[index]);$('hintBox').classList.remove('hidden')});$('submit').addEventListener('click',()=>{const n=test.filter(q=>!answers[q.id]).length;if(n&&!confirm(`You have ${n} unanswered question(s). Submit anyway?`))return;finish()});$('retry').addEventListener('click',()=>{$('start').classList.remove('hidden');$('result').classList.add('hidden');window.scrollTo({top:0})});$('print').addEventListener('click',()=>window.print());
-if(!validCount)showError('Unsupported question count. Return to Build Your Physics Test and choose 1–60 questions.');
+$('copy-mcq-report').addEventListener('click',()=>{if(!protectedSession)copyMcqIssue()});$('download-mcq-report').addEventListener('click',()=>{if(!protectedSession)downloadCurrentMcqIssue()});$('begin').addEventListener('click',()=>protectedAction(prepare));$('prev').addEventListener('click',()=>protectedAction(()=>{if(index>0){index--;render()}}));$('next').addEventListener('click',()=>protectedAction(()=>{if(index<test.length-1){index++;render()}}));$('check').addEventListener('click',()=>protectedAction(()=>{const q=test[index];if(!answers[q.id])return;checked[q.id]=true;render()}));$('showHint').addEventListener('click',()=>protectedAction(()=>{$('hintBox').textContent=hint(test[index]);$('hintBox').classList.remove('hidden')}));$('submit').addEventListener('click',()=>protectedAction(()=>{const n=test.filter(q=>!answers[q.id]).length;if(n&&!confirm(`You have ${n} unanswered question(s). Submit anyway?`))return;finish()}));$('retry').addEventListener('click',()=>protectedAction(()=>{$('start').classList.remove('hidden');$('result').classList.add('hidden');window.scrollTo({top:0})}));$('print').addEventListener('click',()=>{if(!protectedSession)window.print()});
+if(protectedSession){const returnURL='../build-your-physics-test.html?units='+encodeURIComponent(cfg.units.join(','));for(const a of document.querySelectorAll('a[href="../build-your-physics-test.html"]'))a.href=returnURL;$('mcq-report-details').removeAttribute('open');$('mcq-report-details').classList.add('hidden');$('save-result').disabled=true;$('save-result').closest('.save-result-box').classList.add('hidden');$('print').classList.add('hidden');$('pilotNotice').textContent='Protected ungraded feedback only. This session is volatile; no scoring, attempt saving, local history, printing or copying. Already viewed bytes/screenshots cannot be erased.';document.body.classList.add('protected-practice-session');const css=document.createElement('style');css.textContent='@media print {body.protected-practice-session{visibility:hidden!important}}';document.head.append(css);}
+
+if(protectedSession&&!protectedValid)protectedClear();
+else if(!validCount)showError('Unsupported question count. Return to Build Your Physics Test and choose 1–60 questions.');
 else Promise.all(cfg.units.map(unit=>PSNPracticeBankV55.loadBank(unit,'../question-bank/grade-11/')))
  .then(sources=>{
+   if(protectedSession&&protectedCleared)return;
    if(sources.length!==cfg.units.length||!sources.length)throw Error('Invalid selected units');
    const questions=sources.flatMap(data=>data.questions);
    if(new Set(questions.map(q=>q.id)).size!==questions.length)throw Error('Repeated MCQ identifiers across source banks');
    bank={questions,status:'practice-pilot',bankVersion:sources.map(data=>data.unit+':'+data.bankVersion).join('|')};
    const unitsLabel=cfg.units.map(n=>'Unit '+n).join(', ');
    document.title=(cfg.units.length===1?unitsLabel:'Mixed Units '+cfg.units.join(', '))+' MCQ Practice | Physics with Sir Najam';
-   $('unitEyebrow').textContent='Grade XI · NBF '+unitsLabel+' · '+questions.length+' source MCQs';
+   $('unitEyebrow').textContent=protectedSession?'Grade XI · '+unitsLabel+' · includes protected independent original practice':'Grade XI · NBF '+unitsLabel+' · '+questions.length+' source MCQs';
    $('unitTitle').textContent=cfg.units.length===1?PSNPracticeBankV55.names[cfg.unit]+' — MCQ Practice':'Mixed-Unit Physics MCQ Practice';
-   setup();
+   if(protectedSession&&protectedCleared)return;setup();
  })
- .catch(err=>showError('Unable to load the selected Grade XI question bank(s): '+err.message+' Please return to the Test Builder and choose Units 1–10 (Unit 7: 102, Unit 8: 465, Unit 9: 311, Unit 10: 78 original provisional ungraded questions).'));
+ .catch(err=>{if(protectedSession)protectedClear();else showError('Unable to load the selected Grade XI question bank(s): '+err.message+' Please return to the Test Builder and choose Units 1–10 (Unit 7: 102, Unit 8: 465, Unit 9: 311, Unit 10: 78 original provisional ungraded questions).');});
 </script>
 <script type="module" src="../portal/attempt-sync.js"></script>
   <script src="../shared/navigation.js?v=68" defer></script>

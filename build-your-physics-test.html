@@ -176,7 +176,7 @@
           </div>
           <div class="field">
             <div class="unit-toolbar"><span class="label">Choose Units 1–10 for MCQ practice (Units 7–10 provisional)</span><div class="inline-actions"><button type="button" class="text-button" id="mixU7U8">Mix Units 7 + 8</button><button type="button" class="text-button" id="allUnits">Select all ten</button><button type="button" class="text-button" id="clearUnits">Clear</button></div></div>
-            <div id="units" class="units" role="group" aria-label="Grade XI Physics units"></div><p class="help" id="unit9-live-status" role="status" aria-live="polite">Unit 9: checking current live practice count…</p><p class="help" id="unit10-live-status" role="status" aria-live="polite">Unit 10: checking current live practice count…</p>
+            <div id="units" class="units" role="group" aria-label="Grade XI Physics units"></div><div id="unit11-access" hidden><button type="button" id="unit11-access-check" class="secondary">Check protected Unit 11.1 access</button><p id="unit11-access-status" role="status" aria-live="polite">Protected practice requires a current Grade XI entitlement.</p></div><p class="help" id="unit9-live-status" role="status" aria-live="polite">Unit 9: checking current live practice count…</p><p class="help" id="unit10-live-status" role="status" aria-live="polite">Unit 10: checking current live practice count…</p>
             <small class="help">Unit 7 supplies 102 provisional MCQs; Unit 8 supplies 465 independently authored provisional MCQs, both for ungraded Learn &amp; Practise only. <strong>Use “Mix Units 7 + 8” for a balanced 20-question practice test drawing from both units.</strong> Unit 8 is selectable for ungraded Learn &amp; Practise with 465 independently authored source-anchored MCQs. Select one or several of Units 1–10. Unit 9 currently supports 311 original MCQs; Unit 10 offers 78 provisional questions across Topics 10.1–10.4 and Faraday cage and is growing; longer requests display their actual availability. Unit 6 provides Topics 6.1–6.7 only (560 selectable MCQs), not full-unit coverage. Default balanced selection shares MCQs between selected units. Each selected unit must contribute an eligible question.</small>
           </div>
           <div class="field"><label class="label" for="slo">Specific SLO code (optional)</label><input type="text" id="slo" maxlength="40" placeholder="Example: P-11-B-05" spellcheck="false"><small class="help">Leave blank for all eligible SLOs. <strong>Unit 4 caution:</strong> the additional 560 corrected MCQs currently carry topic-level SLO candidates, NOT individually verified FBISE mappings. A specific SLO filter can include related questions from the wider topic. Scores are not certified individual-SLO mastery. <strong>Unit 6 caution:</strong> its topic-level B-33/B-34 and B-41/B-42 references are verified, but per-question SLO and cognitive mappings are NOT verified. Use All learning outcomes, no specific SLO, and Unclassified in source for this partial bank. <strong>Unit 7 caution:</strong> all 102 provisional source-matched MCQs (84 preserved + 18 V446, including 14 enrichment) lack verified individual SLO/cognitive labels, and only All learning outcomes plus Unclassified can include them. Unit 7 cannot launch in Class Test mode or as a secure/scored exam.</small></div>
@@ -245,6 +245,7 @@
   <script src="shared/practice-bank-unit10-v437.js?v=443"></script>
   <script src="shared/practice-bank-unit7-v444.js?v=444"></script>
   <script src="shared/practice-bank-unit7-v446.js?v=446"></script>
+  <script src="shared/protected-unit11.js"></script>
   <script src="shared/multi-unit-planner-v56.js?v=339"></script>
   <script>
     'use strict';
@@ -267,6 +268,8 @@
     let currentPlan = null;
     let lastMode = 'practice';
     const liveBanks=Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(unit=>[unit,{status:'loading',questions:[],error:''}]));
+    liveBanks[11]={status:'error',questions:[],error:'Protected Unit 11.1 requires current authorized access.'};
+    let protectedRequested=false;
     function bankFor(p){
       if(!p.units.length||p.units.some(u=>!liveBanks[u]))return {status:'unavailable',questions:[],error:'Select Units 1–10; Units 7–10 are provisional ungraded Learn & Practise only.'};
       const banks=p.units.map(u=>liveBanks[u]);
@@ -277,7 +280,8 @@
     }
     function isPilotConfiguration(p){
       return (p.mode==='practice'||(p.mode==='class'&&!p.units.some(u=>u>=7))) &&
-        p.units.length>=1 && p.units.length<=10 && p.units.every(u=>u>=1&&u<=10) &&
+        p.units.length>=1 && p.units.length<=11 && p.units.every(u=>u>=1&&u<=11) &&
+        (!p.units.includes(11)||(p.mode==='practice'&&p.scope==='all'&&!p.slo&&p.difficulty==='balanced'&&p.cognitiveLevels.includes('Unspecified')&&!p.preferUnseen)) &&
         p.questionType==='mcq' && ['4','10','20','30','40','60'].includes(p.questionCount) && p.timeLimit!=='full';
     }
     function matchedQuestions(p){
@@ -292,6 +296,7 @@
     }
     function selectionPlan(p,bank,matched){
       const requested=Number(p.questionCount);
+      if(p.units.includes(11))return PSNMultiUnitV56.plan(bank.questions,matched,p.units,p.arrangement,requested);
       if(p.units.length===1)return groupedSelection(bank.questions,matched,p.arrangement,requested);
       return PSNMultiUnitV56.plan(bank.questions,matched,p.units,p.arrangement,requested);
     }
@@ -350,7 +355,7 @@
       const coverage=p.units.length>1
         ?'Every selected unit is represented. Planned allocation: '+p.units.map(u=>'Unit '+u+': '+plan.unitCounts[String(u)]).join(' · ')+'. '
         :'';
-      note.textContent=coverage+(p.arrangement==='random'
+      note.textContent=coverage+(p.arrangement==='random'&&!p.units.includes(11)
         ?'Ready for randomized practice. A scenario question will display its full original situation when selected.'
         :'Ready with '+(plan.groupCount||plan.chosen?.length||0)+' complete scenario set(s), kept intact alongside any eligible independent MCQs.')+
         ' This is provisional self-practice, not an official FBISE paper.';
@@ -388,7 +393,7 @@
       }
       const qs=new URLSearchParams({
         count:p.questionCount,scope:p.scope,feedback:p.feedback,
-        arrangement:p.arrangement,selection:p.selection,unseen:p.preferUnseen?'true':'false',
+        arrangement:p.units.includes(11)&&p.arrangement==='random'?'grouped':p.arrangement,selection:p.selection,unseen:p.preferUnseen&&!p.units.includes(11)?'true':'false',
         timer:p.timeLimit==='none'?'0':p.timeLimit,shuffle:String(p.shuffle),
         cognitive:p.cognitiveLevels.join(','),difficulty:p.difficulty,slo:p.slo
       });
@@ -418,18 +423,22 @@
       const params=new URLSearchParams(location.search),raw=params.get('units');
       const requestedUnit=params.get('unit')||'';
       // V326: the user may deep-link directly to Unit8 provisional browser practice.
+      const route=PSNProtectedUnit11.parseRoute(params);
       const selected=raw===null?[/^(?:[1-9]|10)$/.test(requestedUnit)?Number(requestedUnit):1]:
         raw.split(',').map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=10);
+      if(!route.valid||route.protectedRequest)selected.splice(0,selected.length,...route.units);
+      protectedRequested=route.valid&&route.protectedRequest;
+      if(!route.valid)liveBanks[11].error='Invalid selected units. Review your selection; no partial test will start.';
       const checked=new Set(selected);
       $('units').innerHTML=unitNames.map((name,i)=>{
-        const n=i+1,live=n<=10,note=n===6?'Topics 6.1–6.7 ONLY · 560 public provisional MCQs · no linked scenario groups'
+        const n=i+1,live=n<=10||(n===11&&liveBanks[11].status==='ready'),note=n===11?(live?'10 protected ungraded questions · one intact four-question scenario':'Protected Unit 11.1 not available until authorized access is verified'):n===6?'Topics 6.1–6.7 ONLY · 560 public provisional MCQs · no linked scenario groups'
           :n===7?'102 provisional MCQs (14 enrichment) · Learn & Practise only · ungraded'
           :n===8?'465 provisional MCQs (60 preserved + 405 Topics 8.1–8.10 originals; 46 complete scenario sets) · Learn & Practise only · ungraded'
           :n===9?'311 original Waves MCQs (203 standalone + 27 complete 4-question scenario sets) · Learn & Practise only · ungraded'
           :n===10?'78 original Electrostatics MCQs (Topics 10.1–10.4 and Faraday cage, 7 complete scenarios) · Learn & Practise only · ungraded'
           :live?'Available for MCQ tests'
           :'Unit in preparation';
-        return '<label class="unit-option '+(live?'':'is-unavailable')+'"><input type="checkbox" name="unit" value="'+n+'" '+(live&&checked.has(n)?'checked':'')+' '+(live?'':'disabled')+'><span><span class="unit-n">Unit '+n+'</span> — '+name+'<small class="unit-status" data-unit-live-count="'+n+'">'+note+'</small></span></label>';
+        return '<label class="unit-option '+(live?'':'is-unavailable')+'"><input type="checkbox" name="unit" value="'+n+'" '+((live||n===11)&&checked.has(n)?'checked':'')+' '+(live?'':'disabled')+'><span><span class="unit-n">Unit '+n+'</span> — '+name+'<small class="unit-status" data-unit-live-count="'+n+'">'+note+'</small></span></label>';
       }).join('');
     }
     function getMode() { return document.querySelector('input[name="mode"]:checked').value; }
@@ -453,6 +462,10 @@
       $('feedback').disabled=full || unit;
       document.querySelectorAll('input[name="cognitive"]').forEach(el=>el.disabled=full);
       document.querySelectorAll('input[name="unit"]').forEach(el=>el.disabled=full||Number(el.value)>10);
+      const protectedCheckbox=$('units').querySelector('input[value="11"]');if(protectedCheckbox&&!full&&liveBanks[11].status==='ready')protectedCheckbox.disabled=false;
+      const protectedSelected=$('units').querySelector('input[value="11"]')?.checked;
+      if(protectedSelected){$('preferUnseen').checked=false;$('preferUnseen').disabled=true;}
+      $('copy').disabled=Boolean(protectedSelected);$('download').disabled=Boolean(protectedSelected);
       $('allUnits').disabled=full; $('mixU7U8').disabled=full; $('clearUnits').disabled=full;
       if (unit) $('scope').value='summative';
       if (full) $('scope').value='summative';
@@ -499,6 +512,7 @@
       $('board-note').textContent=p.mode==='full'?'Official supplied Grade XI model: 80 MCQs (56 straight + 24 stimulus/scenario), 7 × 4-mark SRQs, and 2 × 6-mark ERQs, totalling 80 theory marks. This blueprint is not a live scored exam.':p.mode==='unit'?'FBISE-style unit practice is not a certified, full board paper; Unit 7 is not released in this mode.':'Units 1–6 retain 2,250 public MCQs. Units 7–10 add 102 + 465 + 311 + 78 original provisional ungraded questions respectively (3,206 total); individual scientific and FBISE SLO/cognitive approval remains pending.';
       const errors=[];
       if (!p.units.length) errors.push('Select at least one textbook unit.');
+      if(p.units.includes(11)&&(!isPilotConfiguration(p)||liveBanks[11].status!=='ready')) errors.push('Protected Unit 11.1 is unavailable for this selection. Check entitlement and use Learn & Practise, All outcomes, Unclassified, no SLO or difficulty filter; no saved history.');
       if (!p.cognitiveLevels.length) errors.push('Select at least one cognitive level.');
       if (p.slo && !/^P-11-[A-Z]-\d{2}(\s*,\s*P-11-[A-Z]-\d{2})*$/.test(p.slo)) errors.push('Enter an SLO code such as P-11-B-05 (or leave blank).');
       const validation=$('validation');
@@ -527,7 +541,7 @@
          update();$('plan-output').classList.remove('visible');
          $('availabilityPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
        });
-       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=10;});update();$('plan-output').classList.remove('visible');});
+       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=10||(Number(el.value)===11&&liveBanks[11].status==='ready');});update();$('plan-output').classList.remove('visible');});
       $('clearUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>el.checked=false);update();$('plan-output').classList.remove('visible');});
       $('resetButton').addEventListener('click',()=>{
         $('builderForm').reset();lastMode='practice';$('type').value='mcq';$('scope').value='all';$('quantity').value='20';$('timer').value='none';$('slo').value='';$('arrangement').value='random';$('selection').value='balanced';$('preferUnseen').checked=true;setupUnits();update();$('plan-output').classList.remove('visible');
@@ -544,19 +558,33 @@
         $('plan-output').classList.add('visible');$('summary').scrollIntoView({behavior:'smooth',block:'start'});
       });
       $('copy').addEventListener('click',async()=>{
-        const text=JSON.stringify(currentPlan,null,2);
+        if(currentPlan.units.includes(11))return;const text=JSON.stringify(currentPlan,null,2);
         try { if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);$('copy-status').textContent='Test plan copied.'; }
         catch { $('copy-status').textContent='Clipboard not available in this embedded view. Use Save plan (.json) instead.'; }
       });
       $('download').addEventListener('click',()=>{
-        const data=JSON.stringify(currentPlan,null,2);
+        if(currentPlan.units.includes(11))return;const data=JSON.stringify(currentPlan,null,2);
         const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
         const a=document.createElement('a');a.href=url;a.download='physics-test-plan.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
       });
       update();
       loadLiveBanks();
     }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initBuilder); else initBuilder();
+    async function checkProtected(){
+      const select=$('units').querySelector('input[value="11"]');
+      if(!await PSNProtectedUnit11.configured()){update();return;}
+      liveBanks[11].status='loading';update();
+      try{const b=await PSNPracticeBankV55.loadBank(11,'question-bank/grade-11/');liveBanks[11]={status:'ready',questions:b.questions,error:''};$('unit11-access-status').textContent='Protected Grade XI entitlement verified · 10 ungraded MCQs. No saved history, grading, or downloads.';}
+      catch{liveBanks[11]={status:'error',questions:[],error:'Protected access unavailable.'};$('unit11-access-status').textContent='Protected access unavailable. Sign in and verify your Grade XI enrollment and resource grant.';}
+      select.disabled=liveBanks[11].status!=='ready';update();
+    }
+    function initProtected(){
+      PSNProtectedUnit11.onUnavailable(()=>{liveBanks[11]={status:'error',questions:[],error:'Protected access unavailable or revoked.'};$('unit11-access-status').textContent='Protected access unavailable or revoked.';update();});
+      $('unit11-access-check').addEventListener('click',checkProtected);
+      PSNProtectedUnit11.configured().then(ok=>{if(ok){$('unit11-access').hidden=false;if(protectedRequested)checkProtected();}});
+    }
+    function init(){initBuilder();initProtected();}
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
   </script>
   <script src="shared/navigation.js?v=68" defer></script>
 </body>

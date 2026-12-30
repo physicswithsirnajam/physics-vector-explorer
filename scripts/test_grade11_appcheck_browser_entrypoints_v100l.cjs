@@ -61,6 +61,24 @@ function main(){
  });
  pass('fifth unreviewed Firebase browser initializer requires a new inventory update');
 
+ if(report.disabledFutureInitializer){
+  assert.equal(report.disabledFutureInitializer.module,'shared/protected-unit11-provider.mjs');
+  assert.equal(report.disabledFutureInitializer.configuration,'NULL');
+  assert.equal(report.disabledFutureInitializer.active,false);
+  assert.equal(report.disabledFutureInitializer.providerProofReceived,false);
+  assert.equal(report.disabledFutureInitializer.requiresSeparateAppCheckAndActivationReview,true);
+  const altered=(p,edit)=>({...snapshot,javascriptFiles:{...snapshot.javascriptFiles,[p]:edit(snapshot.javascriptFiles[p])}});
+  mustReject('active future config must require independent review',altered('shared/protected-unit11-config.mjs',
+   s=>s.replace('export default null;','export default {};')));
+  mustReject('provider auto-initialization guard must remain exact',altered('shared/protected-unit11-provider.mjs',
+   s=>s.replace('if(!configured)throw Error','if(false)throw Error')));
+  mustReject('future client changed',altered('shared/protected-unit11.js',s=>s+'\n// mutation'));
+  mustReject('missing future shell route link',changeFile('build-your-physics-test.html',s=>
+   s.replace('src="shared/protected-unit11.js"','src="shared/changed-protected-unit11.js"')));
+  mustReject('missing future config path',{...snapshot,trackedPaths:snapshot.trackedPaths.filter(p=>p!=='shared/protected-unit11-config.mjs')});
+  pass('exact inert future initializer and null-config pins; mutations/activation rejected, four active entrypoints unchanged');
+ }
+
  mustReject('enrollment module detached',changeFile('portal/app.js',s=>
   s.replace("from './academic-enrollment.js?v=10'","from './wrong-enrollment.js'")));
  mustReject('enrollment unexpectedly gets own Firebase application',

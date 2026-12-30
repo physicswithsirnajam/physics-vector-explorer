@@ -53,9 +53,24 @@ function auditLaunchLock({sources,trackedPaths}){
   'navigator.clipboard.writeText(text)',
   'no report has been sent automatically.',
   'async function copyMcqIssue(){',
-  "$('copy-mcq-report').addEventListener('click',copyMcqIssue)",
   "issueBtn.addEventListener('click',()=>writeIssueReport("
  ],'copy-only student MCQ issue handoff');
+ // Historical public-only binding remains required unless the disabled-by-default
+ // protected practice shell is present. For that exact case the ordinary copy
+ // action still works but protected sessions must not expose copy or download.
+ if(paths.has('shared/protected-unit11.js')||practice.includes('../shared/protected-unit11.js')){
+  hasAll(practice,[
+   'src="../shared/protected-unit11.js"',
+   "const protectedSession=route.protectedRequest;",
+   "$('copy-mcq-report').addEventListener('click',()=>{if(!protectedSession)copyMcqIssue()})",
+   "$('download-mcq-report').addEventListener('click',()=>{if(!protectedSession)downloadCurrentMcqIssue()})",
+   "if(!protectedSession)p.append(issueBtn,downloadBtn,issueStatus,issueFallback)",
+   "$('mcq-report-details').classList.add('hidden')"
+  ],'copy-only legacy handoff and protected-session reporting lock');
+ }else{
+  hasAll(practice,["$('copy-mcq-report').addEventListener('click',copyMcqIssue)"],
+   'historical copy-only student handoff binding');
+ }
  const from=practice.indexOf('function makeMcqIssueReport(q,issue,notes){');
  const to=practice.indexOf('function setClock(){',from);
  assertTruth(from>=0&&to>from&&to-from<7500,
