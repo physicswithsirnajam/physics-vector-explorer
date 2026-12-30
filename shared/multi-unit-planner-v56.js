@@ -9,8 +9,8 @@
 'use strict';
 const MAX_UNIT=root.PSNPracticeBankV55?.expected?.[10]>0?10:9; // Unit10 only when its validated release overlay is configured.
 function isValidUnits(input){
- return Array.isArray(input)&&input.length>=1&&input.length<=MAX_UNIT&&
-  input.every(Number.isInteger)&&input.every(n=>n>=1&&n<=MAX_UNIT)&&
+ return Array.isArray(input)&&input.length>=1&&input.length<=(root.PSNProtectedUnit11?11:MAX_UNIT)&&
+  input.every(Number.isInteger)&&input.every(n=>n>=1&&(n<=MAX_UNIT||(n===11&&root.PSNProtectedUnit11)))&&
   new Set(input).size===input.length;
 }
 function completeUnitGroups(all,eligible,unit,order){
@@ -67,6 +67,8 @@ function plan(all,eligible,units,arrangement,count,order){
  if(!['random','grouped','scenario'].includes(arrangement))return {possible:false,available:0,reason:'Unknown question arrangement.'};
  if(!Number.isInteger(count)||count<1||count>60)return {possible:false,available:0,reason:'Choose a supported number of questions.'};
  const chosen=[...units].sort((a,b)=>a-b);
+ // Every scenario is atomic whenever protected Unit 11 participates. Old-only random semantics remain unchanged.
+ if(chosen.includes(11)&&arrangement==='random')arrangement='grouped';
  const per=chosen.map(u=>unitOptions(all,eligible,u,arrangement,count,order));
  const available=per.reduce((n,x)=>n+x.available,0);
  const noItems=per.find(x=>x.eligible===0);

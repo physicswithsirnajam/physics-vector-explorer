@@ -46,6 +46,7 @@ function screen(name){
  document.body.classList.toggle('psn-portal-access-approved',name==='dashboard'||name==='admin');
  const wasEnrolled=document.body.classList.contains('psn-portal-enrollment-approved');
  document.body.classList.remove('psn-portal-enrollment-approved');
+ if($('protected-unit11-card'))$('protected-unit11-card').hidden=true;
  if(wasEnrolled && name!=='auth')document.dispatchEvent(new Event('psn-portal-shell-closed'));
  $('auth-screen').hidden=name!=='auth';
  $('dashboard-screen').hidden=name!=='dashboard';
@@ -101,6 +102,11 @@ async function showLearner(user,profile){
    setHubEnrollment(record.grade);
    document.body.classList.add('psn-portal-enrollment-approved');
    portalAnchorScroll();
+   if(record.grade===11&&window.PSNProtectedUnit11){
+    const card=$('protected-unit11-card');
+    if(card){window.PSNProtectedUnit11.onUnavailable(()=>card.hidden=true);
+     window.PSNProtectedUnit11.configured().then(ok=>{if(ok)return window.PSNProtectedUnit11.load()}).then(bank=>{if(bank&&request===enrollmentToken&&auth?.currentUser?.uid===user.uid&&document.body.classList.contains('psn-portal-enrollment-approved'))card.hidden=false;}).catch(()=>card.hidden=true);}
+   }
   }else{
    $('profile-enrollment').textContent='Not enrolled yet';
    enrollmentNotice('No current grade enrollment yet. Select Grade XI / FBISE to begin.');

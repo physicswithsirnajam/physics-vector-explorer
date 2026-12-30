@@ -1,0 +1,25 @@
+// Proposed isolated test rules ONLY; not deployed. No bootstrap grants or writes.
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   function eligible(resourceId) {
+     let e = get(/databases/$(database)/documents/academicEnrollments/$(request.auth.uid)).data;
+     let g = get(/databases/$(database)/documents/protectedGrade11PracticeGrants/$(request.auth.uid)).data;
+     return request.auth.token.email_verified == true
+       && request.auth.token.get('admin', false) == false
+       && request.auth.token.get('role', 'learner') == 'learner'
+       && e.uid == request.auth.uid && e.grade == 11 && e.board == 'fbise'
+       && e.status == 'active' && e.type == 'independent'
+       && g.uid == request.auth.uid && g.grade == 11 && g.board == 'fbise'
+       && g.resource == resourceId && g.role == 'learner' && g.status == 'active'
+       && g.expiresAt > request.time;
+   }
+   match /protectedGrade11Practice/{resourceId} {
+     allow get: if request.auth != null && resourceId == 'unit11-1-first10'
+       && resource.data.grade == 11 && resource.data.active == true
+       && resource.data.resource == resourceId && eligible(resourceId);
+     allow list, create, update, delete: if false;
+   }
+   match /{document=**} { allow read, write: if false; }
+ }
+}
