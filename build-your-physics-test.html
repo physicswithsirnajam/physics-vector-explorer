@@ -247,9 +247,7 @@
   <script src="shared/practice-bank-unit7-v446.js?v=446"></script>
   <script src="shared/protected-unit11.js"></script>
   <script src="shared/multi-unit-planner-v56.js?v=339"></script>
-  <script>
-"use strict";
-if(!new URLSearchParams(location.search).has("protected")){
+  <script type="text/plain" id="psn-legacy-classic-source">
     'use strict';
     const unitNames = [
       'Physical Quantities and Measurements', 'Vectors', 'Translatory Motion',
@@ -587,7 +585,14 @@ if(!new URLSearchParams(location.search).has("protected")){
     }
     function init(){initBuilder();initProtected();}
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  
+  </script>
+<script>
+"use strict";
+if(!new URLSearchParams(location.search).has("protected")){
+ const source=document.getElementById("psn-legacy-classic-source");
+ const legacy=document.createElement("script");
+ legacy.textContent=source.textContent;
+ source.after(legacy);
 }
 </script>
   <script src="shared/navigation.js?v=68" defer></script>

@@ -80,9 +80,7 @@
 <script src="../portal/unit06-figure-card-v93.js?v=93"></script>
 <script src="../shared/protected-unit11.js"></script>
 <script src="../shared/multi-unit-planner-v56.js?v=339"></script>
-<script>
-"use strict";
-if(!new URLSearchParams(location.search).has("protected")){
+<script type="text/plain" id="psn-legacy-classic-source">
 'use strict';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(window.location.search);
@@ -487,7 +485,14 @@ else Promise.all(cfg.units.map(unit=>PSNPracticeBankV55.loadBank(unit,'../questi
    if(protectedSession&&protectedCleared)return;setup();
  })
  .catch(err=>{if(protectedSession)protectedClear();else showError('Unable to load the selected Grade XI question bank(s): '+err.message+' Please return to the Test Builder and choose Units 1–10 (Unit 7: 102, Unit 8: 465, Unit 9: 311, Unit 10: 78 original provisional ungraded questions).');});
-
+</script>
+<script>
+"use strict";
+if(!new URLSearchParams(location.search).has("protected")){
+ const source=document.getElementById("psn-legacy-classic-source");
+ const legacy=document.createElement("script");
+ legacy.textContent=source.textContent;
+ source.after(legacy);
 }
 </script>
 <script type="module" src="../portal/attempt-sync.js"></script>
