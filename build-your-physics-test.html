@@ -248,6 +248,8 @@
   <script src="shared/protected-unit11.js"></script>
   <script src="shared/multi-unit-planner-v56.js?v=339"></script>
   <script>
+"use strict";
+if(!new URLSearchParams(location.search).has("protected")){
     'use strict';
     const unitNames = [
       'Physical Quantities and Measurements', 'Vectors', 'Translatory Motion',
@@ -585,7 +587,15 @@
     }
     function init(){initBuilder();initProtected();}
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  </script>
+  
+}
+</script>
   <script src="shared/navigation.js?v=68" defer></script>
+<script>if(new URLSearchParams(location.search).has("protected")){
+const f=document.getElementById("builderForm"),a=document.getElementById("quickStartLink");
+f.querySelectorAll("input,button,select").forEach(e=>e.disabled=true);
+f.addEventListener("submit",e=>e.preventDefault());a.style.display="none";
+import("./shared/protected-eight-ui.mjs").catch(()=>{document.getElementById("validation").textContent="Protected practice unavailable. Return to your enrolled portal.";});
+}</script>
 </body>
 </html>

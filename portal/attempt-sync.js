@@ -11,8 +11,8 @@ const $=id=>document.getElementById(id);
 // Deep links ?unit=7 and mixed ?units=1,7 are equally prohibited.
 const v306Query=new URLSearchParams(location.search);
 const protectedRoute=window.PSNProtectedUnit11?.parseRoute(v306Query);
-const protectedUnit11=!protectedRoute?.valid||protectedRoute.protectedRequest;
-const forbiddenProtectedRecord=r=>Number(r?.unit)===11||Array.isArray(r?.units)&&r.units.some(u=>Number(u)===11)||Array.isArray(r?.questionResults)&&r.questionResults.some(q=>String(q?.id||'').startsWith('XI-U11-'));
+const protectedUnit11=v306Query.has('protected')||!protectedRoute?.valid||protectedRoute.protectedRequest;
+const forbiddenProtectedRecord=r=>Number(r?.unit)===11||Array.isArray(r?.units)&&r.units.some(u=>Number(u)===11)||Array.isArray(r?.questionResults)&&r.questionResults.some(q=>/^(XI-U11-|XI-U09-PRIVATE-GAP-|XI-U10-PRIVATE-GAP-)/.test(String(q?.id||'')));
 const v306ContainsUnit7=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('7');
 // V326: Unit8 is equally ungraded and excluded before Firebase initializes.
 const v326ContainsUnit8=(v306Query.get('units')??v306Query.get('unit')??'').split(',').includes('8');

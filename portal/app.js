@@ -47,6 +47,7 @@ function screen(name){
  const wasEnrolled=document.body.classList.contains('psn-portal-enrollment-approved');
  document.body.classList.remove('psn-portal-enrollment-approved');
  if($('protected-unit11-card'))$('protected-unit11-card').hidden=true;
+ if($('protected-eight-card'))$('protected-eight-card').hidden=true;
  if(wasEnrolled && name!=='auth')document.dispatchEvent(new Event('psn-portal-shell-closed'));
  $('auth-screen').hidden=name!=='auth';
  $('dashboard-screen').hidden=name!=='dashboard';
@@ -102,6 +103,15 @@ async function showLearner(user,profile){
    setHubEnrollment(record.grade);
    document.body.classList.add('psn-portal-enrollment-approved');
    portalAnchorScroll();
+   if(record.grade===11){
+    const card=$('protected-eight-card');
+    if(card)Promise.all([import('../shared/protected-eight-provider.mjs'),import('../shared/protected-eight.mjs')]).then(async([provider,adapter])=>{
+      if(!provider.configured)return;
+      adapter.protectedEight.onUnavailable(()=>card.hidden=true);
+      await adapter.protectedEight.list(9,'protected-ungraded');
+      if(request===enrollmentToken&&auth?.currentUser?.uid===user.uid&&document.body.classList.contains('psn-portal-enrollment-approved'))card.hidden=false;
+    }).catch(()=>card.hidden=true);
+   }
    if(record.grade===11&&window.PSNProtectedUnit11){
     const card=$('protected-unit11-card');
     if(card){window.PSNProtectedUnit11.onUnavailable(()=>card.hidden=true);
