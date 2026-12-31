@@ -245,3 +245,12 @@ body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) #psn-nav-backdro
 body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) [data-enrolled-navigation] {
  display:none!important;
 }
+
+/* Retain visible PSN identity and the existing primary resource menu at phone widths. */
+@media screen and (max-width:32rem) {
+  #psn-global-nav .psn-nav-inner {padding:7px 8px;gap:8px;}
+  #psn-global-nav .psn-nav-title {flex:1 1 auto;min-width:0;white-space:normal;gap:6px;line-height:1.15;}
+  #psn-global-nav .psn-nav-title img {flex:none;width:27px;height:27px;}
+  #psn-global-nav .psn-nav-title span {display:block;min-width:0;font-size:11px;overflow-wrap:anywhere;}
+  #psn-global-nav .psn-nav-menu-button {min-height:44px;}
+}

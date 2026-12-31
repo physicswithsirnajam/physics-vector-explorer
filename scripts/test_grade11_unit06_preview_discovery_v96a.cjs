@@ -74,7 +74,12 @@ assert.ok(nav.includes('Units 1–6 offer provisional MCQ practice'));
 const html=read('portal/index.html');
 assert.ok(html.includes('<strong id="hub-linked-units">6</strong>'));
 assert.ok(html.includes('<strong id="hub-awaiting-units">8</strong>'));
-assert.ok(html.includes('provisional Unit 6 practice preview'));
+assert.match(html,/<p class="hub-explanation">[^<]*\bProvisional practice is not a completed course or graded assessment\.<\/p>/i,
+ 'The Learning Hub must visibly distinguish provisional practice from a completed course or graded assessment');
+assert.ok(hub.includes("current.practicePreviewStatus==='public-provisional'?' (provisional practice)':''"),
+ 'A selected public-provisional unit such as Unit 6 must retain its provisional practice label');
+assert.ok(hub.includes("u.practicePreviewStatus==='public-provisional'?'Provisional practice · Teacher approval pending'"),
+ 'Public-provisional Unit 6 must retain its visible teacher-approval warning');
 assert.ok(read('.github/workflows/validate-grade11-navigation-v58.yml').includes('u.length!==g.currentLiveUnitCount||c.resources.length!==59'),'Unit 6 preview regression must preserve 59 source resources while allowing manifest-registered student-facing study/practice units');
 const queue=read('quality/grade11-unit06-v95c1-560-item-review-queue.csv').trimEnd().split(/\r?\n/);
 assert.equal(queue.length,561);
