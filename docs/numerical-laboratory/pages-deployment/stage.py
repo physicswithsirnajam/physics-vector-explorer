@@ -183,6 +183,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         from a05a06_projector_successor_stage import verify_current_raw_selection
         included, profile_omitted = verify_current_raw_selection(included)
         excluded.update(profile_omitted)
+    if expansion_schema == "psn-lab-r6-compact-workspace-run18-retained-v1":
+        from r6_workspace_run18_stage import verify_current_raw_selection
+        included, profile_omitted = verify_current_raw_selection(included)
+        excluded.update(profile_omitted)
     if expansion_schema == "psn-lab-h04-discovery-retained-v1":
         from h04_discovery_successor_stage import verify_current_raw_selection
         included, profile_omitted = verify_current_raw_selection(included)
@@ -290,6 +294,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-r6-compact-workspace-run18-retained-v1":
+                from r6_workspace_run18_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-h04-discovery-retained-v1":
                 from h04_discovery_successor_stage import approved_overlay
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
@@ -369,6 +378,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from a05a06_projector_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
                 raise ValueError("A05/A06 projector successor differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-r6-compact-workspace-run18-retained-v1":
+            from r6_workspace_run18_stage import CANDIDATE, OUTPUT_MAP, dump, sha
+            if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
+                raise ValueError("Run18 R6 compact workspace differs from the exact reviewed bytes")
         if lab and schema == "psn-lab-h04-discovery-retained-v1":
             from h04_discovery_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
