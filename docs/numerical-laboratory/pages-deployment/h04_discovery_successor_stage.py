@@ -81,7 +81,8 @@ SOURCE_BLOBS = {
 }
 SOURCE_BYTES = {
   "student-guide.html": "981fc8ee1f0935bed4b5b96b83d2749469966e9f38e22ecb4c20c97604548158",
-  "portal/exam-quick-access.html": "1bb37cbec30499a3395e5bb43ab4c29317505b80b327265a15da7dd24464a088"
+  # Stage applies Unit 5 feedback composition before this retained-profile check.
+  "portal/exam-quick-access.html": "db427423c0ae11ded31b7b4f92435249f57901849435308eeaa98de67a50f99a"
 }
 OLD_BYTES = {
   "student-guide.html": "90f9155cd374e757bc63a14956a83e44ba76d7b2e063c7ed614342926ee55832",
@@ -141,12 +142,16 @@ def transform(path, raw):
     need(sha(output)==CHANGES[path], "Wrong exact changed output: "+path)
     return output
 
+def verify_composed_sources(site):
+    # Raw Git source identities are checked separately by verify_current_raw_selection.
+    for path,pin in SOURCE_BYTES.items():
+        need(sha((site/path).read_bytes())==pin, "Wrong exact H04 source bytes: "+path)
+
 def derive(site, final_paths, old, retained):
     expected=expected_map(old); raw_paths=set(final_paths)
     need(len(raw_paths)==398 and raw_paths<=set(old) and set(CHANGES)<=raw_paths,
          "Wrong exact selected source and feedback paths")
-    for path,pin in SOURCE_BYTES.items():
-        need(sha((site/path).read_bytes())==pin, "Wrong exact H04 source bytes: "+path)
+    verify_composed_sources(site)
     wanted={p:pin for p,pin in old.items() if p not in raw_paths or sha((site/p).read_bytes())!=pin}
     need(set(CHANGES)|RETAINED_ROUTES<=wanted.keys(), "Expected retained paths missing")
     exact(retained,wanted)
