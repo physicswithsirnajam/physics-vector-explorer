@@ -20,6 +20,9 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/test_h04_discovery_successor_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/r6_workspace_run18_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/test_r6_workspace_run18_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/unit1_q195_run19_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_unit1_q195_run19_stage.py'
+      - 'question-bank/grade-11/unit-01.json'
       - 'shared/practice-bank-unit8-additions.js'
       - 'question-bank/grade-11/unit-08-topic84-editorial-r1-10-existing-ungraded.json'
       - 'docs/numerical-laboratory/pages-deployment/signin_successor_stage.py'
@@ -87,6 +90,7 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_a05a06_projector_successor_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_h04_discovery_successor_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_r6_workspace_run18_stage.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_unit1_q195_run19_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit9_stage.py
