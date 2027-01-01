@@ -1,0 +1,16 @@
+/* Review-only facade for existing validated clients; no new pins, payloads or access logic. */
+const need=x=>{if(!x)throw Error('Protected practice unavailable')};
+const copy=q=>({id:q.id,unit:q.unit,stem:q.stem,options:q.options.map(o=>({id:o.id,text:o.text})),scenarioId:q.stimulusSetId||q.scenarioId||null});
+export function oldProtectedBridge({unit11,eight}){
+ const listeners=new Set(), releases=new Set(), maps=new Map(), figures=new Map(), urls=new Set(), images=new Set();
+ let used11=false,usedEight=false,closed=false;
+ function releaseFigures(){for(const e of images){e.removeAttribute('src');e.remove()}images.clear();for(const u of urls)URL.revokeObjectURL(u);urls.clear()}
+ function clear(){if(closed)return;closed=true;releaseFigures();maps.clear();figures.clear();for(const f of releases)f();releases.clear();if(used11)unit11.clear();if(usedEight)eight.clear();for(const f of listeners)f()}
+ async function load11(){need(!closed);const b=await unit11.load();need(b.unit===11&&b.questions.length===10&&!closed);
+ if(!used11){used11=true;releases.add(unit11.onUnavailable(clear))}const questions=[],groups=new Map();for(const q of b.questions){need(q.unit===11&&q.id&&!maps.has(q.id));const v=copy(q);questions.push(v);maps.set(q.id,{client:'11',correctOptionId:q.correctOptionId,explanation:q.explanation});if(v.scenarioId){let s=groups.get(v.scenarioId);if(!s){s={id:v.scenarioId,title:'Shared scenario',stimulus:q.stimulusText,members:[]};groups.set(s.id,s)}need(s.stimulus===q.stimulusText);s.members.push(q.id)}}need(groups.size===1&&[...groups.values()][0].members.length===4);return {unit:11,questions,scenarios:[...groups.values()]}}
+ async function loadEight(unit){need(!closed&&[9,10].includes(unit));const b=await eight.list(unit,'protected-ungraded');need(!closed&&b.length===(unit===9?2:6));if(!usedEight){usedEight=true;releases.add(eight.onUnavailable(clear))}const questions=[];for(const q of b){need(q.unit===unit&&q.id&&!maps.has(q.id)&&!q.scenarioId);questions.push(copy(q));maps.set(q.id,{client:'eight'});if(q.figure)figures.set(q.id,q.figure)}return {unit,questions,scenarios:[]}}
+ async function verifyAll(){need(!closed);if(used11)await unit11.verify();if(usedEight)await eight.verify();need(!closed)}
+ async function feedback(id,selected){need(/^[ABCD]$/.test(selected));await verifyAll();const q=maps.get(id);need(q);return q.client==='11'?{correct:q.correctOptionId===selected,explanation:q.explanation}:eight.feedback(id,selected,'protected-ungraded')}
+ async function displayFigure(id,container){await verifyAll();const f=figures.get(id);if(!f)return;const bytes=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0));const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');need(!closed&&f.mime==='image/png'&&digest===f.sha256&&bytes.slice(0,8).join(',')==='137,80,78,71,13,10,26,10');const img=container.ownerDocument.createElement('img');img.alt=f.alt;img.src=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));urls.add(img.src);images.add(img);container.append(img)}
+ return Object.freeze({load11,loadEight,verifyAll,feedback,displayFigure,releaseFigures,hasFigure:id=>figures.has(id),destroy:clear,onUnavailable:f=>{listeners.add(f);return()=>listeners.delete(f)}})
+}

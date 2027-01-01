@@ -199,6 +199,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
         from protected18_run21_stage import verify_current_raw_selection
         included, profile_omitted = verify_current_raw_selection(included)
         excluded.update(profile_omitted)
+    if expansion_schema == "psn-lab-protected82-run22-retained-v1":
+        from protected82_run22_stage import verify_current_raw_selection
+        included, profile_omitted = verify_current_raw_selection(included)
+        excluded.update(profile_omitted)
     if expansion_schema == "psn-lab-h04-discovery-retained-v1":
         from h04_discovery_successor_stage import verify_current_raw_selection
         included, profile_omitted = verify_current_raw_selection(included)
@@ -326,6 +330,11 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
                     source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
                     unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
+            elif schema == "psn-lab-protected82-run22-retained-v1":
+                from protected82_run22_stage import approved_overlay
+                generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
+                    source=commit,packet=expansion,transport_pin=expansion_pin,staged_unit1=staged_input,
+                    unit1_pin=lab_pin,register=register,final_paths=final_paths,included=included)
             elif schema == "psn-lab-h04-discovery-retained-v1":
                 from h04_discovery_successor_stage import approved_overlay
                 generated, additions = approved_overlay(repo=repo,source_tree=review,site=site,
@@ -421,6 +430,10 @@ def stage(repo, revision, policy, output, approved, feedback_path, feedback_pin,
             from protected18_run21_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
                 raise ValueError("Run21 protected18 successor differs from the exact reviewed bytes")
+        if lab and schema == "psn-lab-protected82-run22-retained-v1":
+            from protected82_run22_stage import CANDIDATE, OUTPUT_MAP, dump, sha
+            if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:
+                raise ValueError("Run22 protected82 successor differs from the exact reviewed bytes")
         if lab and schema == "psn-lab-h04-discovery-retained-v1":
             from h04_discovery_successor_stage import CANDIDATE, OUTPUT_MAP, dump, sha
             if archive["sha256"] != CANDIDATE or sha(dump(files)) != OUTPUT_MAP:

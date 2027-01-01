@@ -515,7 +515,7 @@ if(!new URLSearchParams(location.search).has("protected")){
 <script type="module" src="../portal/attempt-sync.js"></script>
   <script src="../shared/navigation.js?v=68" defer></script>
 <script>if(new URLSearchParams(location.search).has("protected")){
-import("../shared/protected-eight-ui.mjs").catch(()=>{document.getElementById("loading").textContent="Protected practice unavailable. Return to your enrolled portal.";});
+import(new URLSearchParams(location.search).get("protected")==="cohorts-v2"?"../shared/protected-cohorts-ui.mjs":"../shared/protected-eight-ui.mjs").catch(()=>{document.getElementById("loading").textContent="Protected practice unavailable. Return to your enrolled portal.";});
 }</script>
 </body>
 </html>

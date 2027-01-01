@@ -101,12 +101,25 @@ function inspect(snapshot){
   'shared/protected-unit11-config.mjs':'ae57e4e1f03934ac7af7c86a51bcf9080815fe228c657bc058a4358f1ef57fd5',
   'shared/protected-unit11-provider.mjs':'906a638e49c7e1584fbe7ffa41c75011bddbec07c04e3e244279f91aae5f3d6d'
  });
+ const protected82Pins=Object.freeze({...conditionalPins,
+  "shared/protected-unit11-config.mjs":"fd7be690e82045bee897fb9535d682d3e052ba690ed4d4637028c1b73cc85321",
+  "shared/protected-unit11-provider.mjs":"319155bc4878b53857bc897d452a431319053ee3525ed9adf6faba900cbc4f12",
+  "shared/protected-old-bridge.mjs":"d68e89698941727be9b99e911a77440fd8ad2d69edc607d2c40b1d8a0a1f3a4c",
+  "shared/protected-practice-v2.mjs":"3a78ee3fe90057e828c437c3202b0d00084f5a0072124b80013a2485866e4791",
+  "shared/protected-cohort-descriptors.mjs":"4e5db4e8f225dbc398d631b706dae03641816ed1810cc50386783bf1e0e280cb",
+  "shared/protected-cohorts-ui.mjs":"7fbba9c5524f23968b294f9eab314f4c52bf62bc9aae66854d8751712452b240",
+  "shared/protected-cohorts-route.mjs":"b1a687bc9dc5126df326ddaaf86121da0055ce4891f6beeb3b5130f52f344e09"
+ });
+ const cohortPaths=Object.keys(protected82Pins).filter(p=>!future.includes(p));
  const configHash=typeof snapshot.javascriptFiles[future[0]]==='string'?crypto.createHash('sha256').update(snapshot.javascriptFiles[future[0]],'utf8').digest('hex'):null;
- const conditional=configHash===conditionalPins[future[0]];
- const expectedFuturePins=conditional?conditionalPins:disabledFuturePins;
+ const protected82=configHash===protected82Pins[future[0]];
+ const conditional=protected82||configHash===conditionalPins[future[0]];
+ const expectedFuturePins=protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
+ const expectedPaths=Object.keys(expectedFuturePins);
+ if(!protected82)for(const p of cohortPaths)assert.ok(!tracked.has(p)&&!Object.hasOwn(snapshot.javascriptFiles,p),"Unreviewed protected cohort module: "+p);
 
  if(hasFuture){
-  for(const p of future){
+  for(const p of expectedPaths){
    const source=snapshot.javascriptFiles[p];
    assert.ok(tracked.has(p)&&typeof source==='string','Incomplete disabled protected shell requires review: '+p);
    assert.equal(crypto.createHash('sha256').update(source,'utf8').digest('hex'),expectedFuturePins[p],
@@ -128,7 +141,9 @@ function inspect(snapshot){
    const legacyBoot='if(!new URLSearchParams(location.search).has("protected")){\n const source=document.getElementById("psn-legacy-classic-source");\n const legacy=document.createElement("script");\n legacy.textContent=source.textContent;\n source.after(legacy);\n}';
    assert.ok(html.includes('<script type="text/plain" id="psn-legacy-classic-source">')&&html.includes(legacyBoot),
     'Exact non-protected classic-script guard changed: '+page);
-   assert.ok(html.includes('if(new URLSearchParams(location.search).has("protected")){')&&html.includes('import("'+route+'")'),
+   const cohortRoute=route.replace('protected-eight-ui.mjs','protected-cohorts-ui.mjs');
+   const exactRoute=protected82?'import(new URLSearchParams(location.search).get("protected")==="cohorts-v2"?"'+cohortRoute+'":"'+route+'")':'import("'+route+'")';
+   assert.ok(html.includes('if(new URLSearchParams(location.search).has("protected")){')&&html.includes(exactRoute),
     'Explicit protected eight route guard changed: '+page);
   }
   const portal=snapshot.checkedFiles['portal/index.html']||'',app=snapshot.javascriptFiles['portal/app.js']||'',sync=snapshot.javascriptFiles['portal/attempt-sync.js']||'';
@@ -136,6 +151,11 @@ function inspect(snapshot){
    'Protected eight enrolled discovery must start hidden and use exact route');
   for(const anchor of ['if(record.grade===11){','if(!provider.configured)return;',"adapter.protectedEight.list(9,'protected-ungraded')",'request===enrollmentToken&&auth?.currentUser?.uid===user.uid'])
    assert.ok(app.includes(anchor),'Protected eight enrolled discovery guard changed: '+anchor);
+  if(protected82){
+   const start=portal.indexOf('id="enrolled-learner-content" hidden'),card=portal.indexOf('id="protected-cohort-card"');
+   assert.ok(start>=0&&card>start&&card<portal.indexOf('<section class="learning-hub"',start),'Protected cohort discoverability must remain enrolled-only');
+   for(const u of [11,12,13,14])assert.ok(portal.includes('protected=cohorts-v2&amp;units='+u),'Missing exact protected access-check route '+u);
+  }
   assert.ok(sync.includes("const protectedUnit11=v306Query.has('protected')||!protectedRoute?.valid||protectedRoute.protectedRequest;"),
    'Protected query must suppress ordinary attempt persistence');
  }
@@ -211,7 +231,7 @@ function inspect(snapshot){
   version:'V100-L',
   scope:'READ-ONLY GIT SOURCE + DATED OWNER-REPORTED BASELINE, not live Firebase provider proof',
   browserEntrypointCount:ENTRIES.length,
-  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:conditional?'EXACT_CONDITIONAL_PRODUCTION_ORIGIN':'NULL',active:conditional?null:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true,pinnedDisabledModules:future.length}):null,
+  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:conditional?'EXACT_CONDITIONAL_PRODUCTION_ORIGIN':'NULL',active:conditional?null:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true,pinnedDisabledModules:expectedPaths.length}):null,
   browserEntrypoints:Object.freeze(findings),
   sharedFirebaseServiceConsumer:Object.freeze(EXTRA_CONSUMERS.map(x=>({...x}))),
   originalBrowserAppCheckSetupPresent:true,

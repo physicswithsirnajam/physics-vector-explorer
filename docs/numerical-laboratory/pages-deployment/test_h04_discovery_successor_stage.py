@@ -110,17 +110,26 @@ class ComposedSources(unittest.TestCase):
         from compose import BANK, STUDENT, unit5, decode
         import json
         repo=Path(__file__).resolve().parents[3]
-        raw={path:(repo/path).read_bytes() for path in (p.GUIDE,p.EXAM)}
+        import subprocess
+        class HistoricalComposeSite:
+            def __truediv__(self,name):
+                data=subprocess.check_output(["git","-C",str(repo),"show","ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce:"+name])
+                class Member:
+                    def read_bytes(self): return data
+                    def read_text(self): return data.decode("utf-8")
+                return Member()
+        historical=HistoricalComposeSite()
+        raw={path:(historical/path).read_bytes() for path in (p.GUIDE,p.EXAM)}
         self.assertEqual(p.sha(raw[p.EXAM]),
                          "1bb37cbec30499a3395e5bb43ab4c29317505b80b327265a15da7dd24464a088")
         revision="a"*40
         sets={}
         for label,student in zip(("A","B"),STUDENT,strict=True):
-            questions=decode((repo/(BANK+student)).read_bytes())["questions"]
+            questions=decode((historical/(BANK+student)).read_bytes())["questions"]
             sets[label]=[dict(id=q["id"],correctOptionId=q["options"][0]["id"],
                               explanation="Synthetic structural fixture only.") for q in questions]
         payload=json.dumps(dict(schema="psn-unit5-feedback-v1",revision=revision,sets=sets)).encode()
-        composed=unit5(repo,payload,revision)
+        composed=unit5(historical,payload,revision)
         self.assertEqual(len(composed),13)
         self.assertEqual(p.sha(composed[p.EXAM]),
                          "db427423c0ae11ded31b7b4f92435249f57901849435308eeaa98de67a50f99a")
