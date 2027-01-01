@@ -110,11 +110,20 @@ function inspect(snapshot){
   "shared/protected-cohorts-ui.mjs":"7fbba9c5524f23968b294f9eab314f4c52bf62bc9aae66854d8751712452b240",
   "shared/protected-cohorts-route.mjs":"b1a687bc9dc5126df326ddaaf86121da0055ce4891f6beeb3b5130f52f344e09"
  });
+ const protected121Pins=Object.freeze({...protected82Pins,
+  "shared/protected-cohort-descriptors.mjs":"39e2e6febf32624bb2c3a7d1c8d36370b7dac566b5c3ea10c31bc26e85e0f45d",
+  "shared/protected-cohorts-route.mjs":"c3109974db7ccf5540835851e7b5aaedb8eebaf6f97950ffd702021e9de3d079",
+  "shared/protected-cohorts-ui.mjs":"efed7033cda100dc533e825e6d50240a88cd43f6216ee1a6912ebbc0a8fd4952",
+  "shared/protected-practice-v2.mjs":"3f16a9ca19ac7ccb6035f342046e42318addc0ab44d63a6ede5c19362c553a25",
+  "shared/protected-unit11-config.mjs":"4c8084307c0162577e6cdace228b2d186e280e76c4e174e9aea22b76462c8faa",
+  "shared/protected-unit11-provider.mjs":"ab853feac6e7899210f98bf5496639a626dab59b773cde365a52a39da6598b04"
+ });
  const cohortPaths=Object.keys(protected82Pins).filter(p=>!future.includes(p));
  const configHash=typeof snapshot.javascriptFiles[future[0]]==='string'?crypto.createHash('sha256').update(snapshot.javascriptFiles[future[0]],'utf8').digest('hex'):null;
- const protected82=configHash===protected82Pins[future[0]];
+ const protected121=configHash===protected121Pins[future[0]];
+ const protected82=protected121||configHash===protected82Pins[future[0]];
  const conditional=protected82||configHash===conditionalPins[future[0]];
- const expectedFuturePins=protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
+ const expectedFuturePins=protected121?protected121Pins:protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
  const expectedPaths=Object.keys(expectedFuturePins);
  if(!protected82)for(const p of cohortPaths)assert.ok(!tracked.has(p)&&!Object.hasOwn(snapshot.javascriptFiles,p),"Unreviewed protected cohort module: "+p);
 
