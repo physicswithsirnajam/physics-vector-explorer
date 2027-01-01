@@ -40,7 +40,7 @@ export async function read(resource=RESOURCE){
  const token=await u.getIdToken(true);
  if(a.currentUser?.uid!==u.uid)throw Error('Session changed');
  const headers={'Authorization':'Bearer '+token};
- if(config.appCheckSiteKey)headers['X-Firebase-AppCheck']=(await checkSdk.getToken(appCheck,true)).token;
+ if(config.appCheckSiteKey)headers['X-Firebase-AppCheck']=(await checkSdk.getToken(appCheck,false)).token;
  const base='https://firestore.googleapis.com/v1/projects/'+config.firebaseConfig.projectId+'/databases/(default)/documents/protectedGrade11Practice/'+resource;
  const res=await fetch(base,{method:'GET',headers,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
  if(!res.ok||a.currentUser?.uid!==u.uid)throw Error('Protected access unavailable or revoked.');

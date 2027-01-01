@@ -63,13 +63,22 @@ function main(){
 
  if(report.disabledFutureInitializer){
   assert.equal(report.disabledFutureInitializer.module,'shared/protected-unit11-provider.mjs');
-  assert.equal(report.disabledFutureInitializer.configuration,'NULL');
-  assert.equal(report.disabledFutureInitializer.active,false);
+  const conditional=report.disabledFutureInitializer.configuration==='EXACT_CONDITIONAL_PRODUCTION_ORIGIN';
+  assert.ok(conditional||report.disabledFutureInitializer.configuration==='NULL');
+  assert.equal(report.disabledFutureInitializer.active,conditional?null:false);
   assert.equal(report.disabledFutureInitializer.providerProofReceived,false);
   assert.equal(report.disabledFutureInitializer.requiresSeparateAppCheckAndActivationReview,true);
   const altered=(p,edit)=>({...snapshot,javascriptFiles:{...snapshot.javascriptFiles,[p]:edit(snapshot.javascriptFiles[p])}});
   mustReject('active future config must require independent review',altered('shared/protected-unit11-config.mjs',
-   s=>s.replace('export default null;','export default {};')));
+   s=>s+'\n// unreviewed configuration mutation'));
+  if(conditional){
+   mustReject('mixed historical provider and conditional config',altered('shared/protected-unit11-provider.mjs',s=>s.replace('getToken(appCheck,false)','getToken(appCheck,true)')));
+   const oldNull="// HOLD: no named HTTPS owner-approved configuration or protected publication.\n// This public shell must remain null until separately authorized integration.\n// Future exact configuration: {origin, firebaseConfig} for the reviewed provider.\n// No data, answer keys, test identities, privileged credentials or static fallback.\nexport default null;\n";
+   mustReject('mixed historical null config and conditional provider',altered('shared/protected-unit11-config.mjs',()=>oldNull));
+   const old=altered('shared/protected-unit11-config.mjs',()=>oldNull);
+   old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs'].replace('getToken(appCheck,false)','getToken(appCheck,true)');
+   const historical=audit.inspect(old);assert.equal(historical.disabledFutureInitializer.configuration,'NULL');assert.equal(historical.disabledFutureInitializer.active,false);
+  }
   mustReject('provider auto-initialization guard must remain exact',altered('shared/protected-unit11-provider.mjs',
    s=>s.replace('if(!configuredFor(resource))throw Error','if(false)throw Error')));
   mustReject('future client changed',altered('shared/protected-unit11.js',s=>s+'\n// mutation'));
@@ -90,7 +99,7 @@ function main(){
   mustReject('eight card exposed before authorization',changeFile('portal/index.html',s=>s.replace('id="protected-eight-card" hidden','id="protected-eight-card"')));
   mustReject('eight card provider check removed',changeFile('portal/app.js',s=>s.replace('if(!provider.configured)return;','if(false)return;')));
   mustReject('protected query persistence guard removed',changeFile('portal/attempt-sync.js',s=>s.replace("v306Query.has('protected')||",'')));
-  pass('exact inert future initializer and null-config pins; mutations/activation rejected, four active entrypoints unchanged');
+  pass('exact historical null and conditional configuration pairs; unreviewed mutations rejected, four legacy entrypoints unchanged, no provider activation proof');
   pass('seven exact dormant module pins and explicit protected/legacy route, enrolled discovery and persistence mutations rejected');
  }
 
