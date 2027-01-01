@@ -69,7 +69,8 @@ class ExactSource(unittest.TestCase):
     def test_reviewed_raw_bytes(self):
         root=Path(__file__).resolve().parents[3]
         for path,pin in p.SOURCE_BYTES.items():
-            actual=(root/path).read_bytes()
+            import subprocess
+            actual=subprocess.check_output(["git","-C",str(root),"show","ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce:"+path])
             if path == "build-your-physics-test.html" and p.sha(actual) == "7d6694711319fca0124628d30cd5fe304fabf774cd2b2790f6a8cf6d32d9e539":
                 new=b"el.checked=Number(el.value)<=10;"
                 old=b"el.checked=Number(el.value)<=10||(Number(el.value)===11&&liveBanks[11].status==='ready');"

@@ -59,12 +59,15 @@ class Contract(unittest.TestCase):
 class ExactSource(unittest.TestCase):
     def test_current_reviewed_bytes(self):
         root=Path(__file__).resolve().parents[3]
-        for path,pin in p.SOURCE_BYTES.items():self.assertEqual(p.sha((root/path).read_bytes()),pin,path)
+        import subprocess
+        historical="ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce"
+        for path,pin in p.SOURCE_BYTES.items():
+            self.assertEqual(p.sha(subprocess.check_output(["git","-C",str(root),"show",historical+":"+path])),pin,path)
     def test_reverse_raw_guard(self):
         from stage import select
         root=Path(__file__).resolve().parents[3]
         import subprocess
-        rev=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
+        rev="ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce"
         _,included,_=select(root,rev,root/"docs/numerical-laboratory/pages-deployment/exclude.txt")
         self.assertEqual(p.verify_current_raw_selection(included),(included,set()))
         with self.assertRaises(ValueError):p.verify_current_raw_selection({**included,"x":"a"*40})

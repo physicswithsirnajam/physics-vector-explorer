@@ -77,6 +77,18 @@ function main(){
    mustReject('mixed historical null config and conditional provider',altered('shared/protected-unit11-config.mjs',()=>oldNull));
    const old=altered('shared/protected-unit11-config.mjs',()=>oldNull);
    old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs'].replace('getToken(appCheck,false)','getToken(appCheck,true)');
+   if(report.disabledFutureInitializer.pinnedDisabledModules===12){
+    // Reconstruct exact historic no-cohort fixture, not a mixed successor/null configuration.
+    old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs'].replace(/^const ALLOWED=new Set\(\[RESOURCE,EIGHT,.*\]\);$/m,'const ALLOWED=new Set([RESOURCE,EIGHT]);');
+    const cohortPaths=['shared/protected-cohort-descriptors.mjs','shared/protected-cohorts-route.mjs','shared/protected-cohorts-ui.mjs','shared/protected-old-bridge.mjs','shared/protected-practice-v2.mjs'];
+    old.trackedPaths=old.trackedPaths.filter(p=>!cohortPaths.includes(p));
+    for(const p of cohortPaths)delete old.javascriptFiles[p];
+    old.checkedFiles={...old.checkedFiles};
+    for(const [page,base] of [['build-your-physics-test.html','./shared/'],['practice-engine/index.html','../shared/']]){
+     const before='import(new URLSearchParams(location.search).get("protected")==="cohorts-v2"?"'+base+'protected-cohorts-ui.mjs":"'+base+'protected-eight-ui.mjs")';
+     old.checkedFiles[page]=old.checkedFiles[page].replace(before,'import("'+base+'protected-eight-ui.mjs")');
+    }
+   }
    const historical=audit.inspect(old);assert.equal(historical.disabledFutureInitializer.configuration,'NULL');assert.equal(historical.disabledFutureInitializer.active,false);
   }
   mustReject('provider auto-initialization guard must remain exact',altered('shared/protected-unit11-provider.mjs',
@@ -85,7 +97,13 @@ function main(){
   mustReject('missing future shell route link',changeFile('build-your-physics-test.html',s=>
    s.replace('src="shared/protected-unit11.js"','src="shared/changed-protected-unit11.js"')));
   mustReject('missing future config path',{...snapshot,trackedPaths:snapshot.trackedPaths.filter(p=>p!=='shared/protected-unit11-config.mjs')});
-  assert.equal(report.disabledFutureInitializer.pinnedDisabledModules,7);
+  const cohortPaths=['shared/protected-cohort-descriptors.mjs','shared/protected-cohorts-route.mjs','shared/protected-cohorts-ui.mjs','shared/protected-old-bridge.mjs','shared/protected-practice-v2.mjs'];
+  const protected82=snapshot.trackedPaths.includes(cohortPaths[0]);
+  assert.equal(report.disabledFutureInitializer.pinnedDisabledModules,protected82?12:7);
+  if(protected82)for(const p of cohortPaths){
+   mustReject('protected82 exact module changed '+p,altered(p,s=>s+'\n// mutation'));
+   mustReject('protected82 exact module removed '+p,{...snapshot,trackedPaths:snapshot.trackedPaths.filter(x=>x!==p)});
+  }
   for(const p of ['shared/protected-eight-provider.mjs','shared/protected-eight-route.mjs','shared/protected-eight-ui.mjs','shared/protected-eight.mjs']){
    mustReject('future eight module changed '+p,altered(p,s=>s+'\n// mutation'));
    mustReject('future eight module removed '+p,{...snapshot,trackedPaths:snapshot.trackedPaths.filter(x=>x!==p)});

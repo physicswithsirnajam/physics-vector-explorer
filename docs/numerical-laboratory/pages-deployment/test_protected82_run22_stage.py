@@ -1,0 +1,39 @@
+"""Exact protected82 successor contracts; no deployment or credentials."""
+import base64
+import subprocess
+import unittest
+from pathlib import Path
+import protected82_run22_stage as p
+from stage import select
+
+class ExactSource(unittest.TestCase):
+    root=Path(__file__).resolve().parents[3]
+    def test_current_reviewed_bytes(self):
+        for path,pin in p.SOURCE_BYTES.items():
+            self.assertEqual(p.sha((self.root/path).read_bytes()),pin,path)
+    def test_reverse_raw_guard(self):
+        revision=subprocess.check_output(["git","-C",str(self.root),"rev-parse","HEAD"],text=True).strip()
+        _,raw,_=select(self.root,revision,self.root/"docs/numerical-laboratory/pages-deployment/exclude.txt")
+        self.assertEqual(p.verify_current_raw_selection(raw),(raw,set()))
+        for name in p.SOURCE_BLOBS:
+            with self.assertRaises(ValueError):
+                p.verify_current_raw_selection({**raw,name:"a"*40})
+        with self.assertRaises(ValueError):
+            p.verify_current_raw_selection({**raw,"unreviewed-payload.json":"a"*40})
+        with self.assertRaises(ValueError):
+            p.verify_current_raw_selection({k:v for k,v in raw.items() if k!="shared/protected-cohorts-ui.mjs"})
+    def test_wrong_parent_before_signature(self):
+        enc=lambda b:base64.b64encode(b).decode()
+        with self.assertRaises(ValueError):
+            p.authenticate_parent(None,"a"*40,{"inventory":enc(b"wrong"),"manifest":enc(b"wrong"),"signature":enc(b"wrong"),"contentCommit":p.PARENT_CONTENT})
+    def test_unapproved_transform_denied(self):
+        for path in p.TRANSFORMED:
+            with self.assertRaises(ValueError):p.transform(path,b"unapproved")
+    def test_wrong_parent_map_denied(self):
+        with self.assertRaises(ValueError):p.expected_map({})
+    def test_scope(self):
+        self.assertEqual(len(p.CHANGES),11)
+        self.assertEqual(sum(v is None for v in p.PARENT_SCOPE.values()),5)
+        self.assertEqual(p.TRANSFORMED,{"portal/index.html","portal/exam-quick-access.html"})
+        self.assertTrue(all(not k.endswith(".json") for k in p.CHANGES))
+if __name__=="__main__": unittest.main()
