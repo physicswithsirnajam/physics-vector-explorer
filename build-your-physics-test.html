@@ -289,7 +289,7 @@
       'Physical Quantities and Measurements', 'Vectors', 'Translatory Motion',
       'Rotational and Circular Motion', 'Work and Energy', 'Fluid Mechanics',
       'Physics of Solids', 'Heat and Thermodynamics', 'Waves', 'Electrostatics',
-      'Electricity', 'Magnetism', 'Relativity', 'Particle Physics'
+      'Electricity', 'Electromagnetism', 'Relativity', 'Particle Physics'
     ];
     const $ = (id) => document.getElementById(id);
     const names = {
@@ -636,7 +636,8 @@ if(!new URLSearchParams(location.search).has("protected")){
 const f=document.getElementById("builderForm"),a=document.getElementById("quickStartLink");
 f.querySelectorAll("input,button,select").forEach(e=>e.disabled=true);
 f.addEventListener("submit",e=>e.preventDefault());a.style.display="none";
-import("./shared/protected-eight-ui.mjs").catch(()=>{document.getElementById("validation").textContent="Protected practice unavailable. Return to your enrolled portal.";});
+import(new URLSearchParams(location.search).get("protected")==="cohorts-v2"?"./shared/protected-cohorts-ui.mjs":"./shared/protected-eight-ui.mjs").catch(()=>{document.getElementById("validation").textContent="Protected practice unavailable. Return to your enrolled portal.";});
 }</script>
+<script type="module">if(!new URLSearchParams(location.search).has("protected"))import("./shared/protected-cohorts-ui.mjs").then(m=>m.offerEntry()).catch(()=>{});</script>
 </body>
 </html>
