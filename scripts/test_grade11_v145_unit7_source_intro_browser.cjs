@@ -90,10 +90,13 @@ async function menu(page){
  await page.getByRole('button',{name:'Open unit resources menu'}).click();
  await page.waitForFunction(()=>{
   const t=document.querySelector('.psn-drawer-loading')?.textContent||'';
-  return t.includes('unit menus')||t.includes('Unable to load');
+  return t.includes('Unable to load')||(t.includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4);
  },null,{timeout:18000});
  const status=await page.locator('.psn-drawer-loading').innerText();
- assert.ok(status.includes('unit menus'),'Global unit drawer failed: '+status);
+ assert.ok(status.includes('10 units with study or provisional practice')&&status.includes('4 not released'),'Global unit drawer failed: '+status);
+ assert.equal(await page.locator('.psn-drawer-fallback').count(),0,'catalogue fallback cannot pass readiness');
+ assert.deepEqual(await page.locator('.psn-drawer-unit[data-psn-unit]').evaluateAll(xs=>xs.map(x=>Number(x.dataset.psnUnit))),[1,2,3,4,5,6,7,8,9,10]);
+ assert.deepEqual(await page.locator('.psn-drawer-future[data-psn-unit]').evaluateAll(xs=>xs.map(x=>Number(x.dataset.psnUnit))),[11,12,13,14]);
 }
 async function main(){
  staticSafety();
