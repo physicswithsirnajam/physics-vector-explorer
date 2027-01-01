@@ -4518,6 +4518,90 @@
         }
       ],
       "boundary": "No new questions, scenario groups, activity identities, permissions or protected student activation in Run 19. Existing historical delivery exceptions remain individually tracked; only exact independently verified delivery is credited."
+    },
+    "run20VerifiedDeliveryIncrement": {
+      "asOf": "2026-12-31",
+      "recordType": "additive_verified_delivery_increment",
+      "precedence": "Run 20 is the current independently verified production baseline. Run 19 and earlier checkpoints remain historical; all outstanding continuation duties remain applicable.",
+      "verifiedProduction": {
+        "runNumber": 20,
+        "actionsRun": 52983691326,
+        "sourcePR": 607,
+        "sourceRevision": "fd6c0d4eda9afa2a1fb109e9c0987b9dc19df391",
+        "approvedPrivateTransportCommit": "6860a81befd4080da271fbbcb0ee9b7cda9a3991",
+        "workflowUrl": "https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/52983691326",
+        "completedJobs": 3,
+        "signedInventorySha256": "3abd28d5fb4d440c2a6a70dae5a8584e0a15891650c953d0f0edc505f81bce5e",
+        "signedPublicArchiveSha256": "5c99d1f6a972b28bba991879cf962e5b5fb5f582d23b43b432a83405478febc4",
+        "canonicalPublicMapSha256": "459e0fe809f1c5a1684da961f52c674d161d21ccf619435ea2127b3dae15f691",
+        "stageProofSha256": "3e626296c0f6314ef68d0428fe62668e198f9e2eecc785f1e6adad571f387d84",
+        "publicFilesSha256AndExactSizeVerified": 460,
+        "unchangedFromRun19": 459,
+        "changedPaths": [
+          "question-bank/grade-11/unit-01.json"
+        ],
+        "httpRequests": 481,
+        "denialProbe404Count": 21,
+        "publicAuditReceiptSha256": "a75a21849e790eba6e9eb99f3fa4a0d1c0afa20aa7ae576e819019bc559020f6",
+        "publicationSwitchEnabledAfterCloseout": false,
+        "bothInventoryPinsVerified": true,
+        "rollback": "Authenticated Run 19 predecessor retained.",
+        "publicCounts": {
+          "provisionalMCQs": 3206,
+          "completeLinkedScenarioGroups": 210,
+          "nonLinkedQuestions": 2368,
+          "linkedScenarioQuestions": 838,
+          "activeCentralUnits": 10,
+          "catalogueUnitEntries": 14,
+          "unit8MCQs": 465,
+          "unit8CompleteLinkedScenarios": 46,
+          "numericalLaboratoryActivities": 112,
+          "numericalLaboratoryUnitShortcuts": 10,
+          "simulationReturnPages": 30,
+          "standaloneSimulations": 31,
+          "enhancedLearningLabsRetained": 9,
+          "privateSessionChallengesActivated": 0
+        },
+        "discovery": {
+          "portal": "https://physicswithsirnajam.github.io/physics-vector-explorer/portal/",
+          "practice": "https://physicswithsirnajam.github.io/physics-vector-explorer/build-your-physics-test.html?unit=1",
+          "ordinaryJourney": "After normal authorized Grade XI access, select Unit 1 in Build Your Test. When the existing Q195 item occurs in ungraded practice, its explanation distinguishes reported fractional uncertainty from actual accuracy and accounts for systematic bias. Identity, options, key and provisional/non-assessed status unchanged.",
+          "verificationBoundary": "Exact public HTTP bytes and sizes at 460 paths and normal bank route verified; no actual enrolled learner session, official assessed credit, physical-device or protected-provider acceptance inferred."
+        }
+      },
+      "automationCloseout": {
+        "automatedPinSaveAndIndependentReadback": true,
+        "automatedSingleDispatchRegistered": true,
+        "personalEnvironmentApprovalsRetained": [
+          "pages-content",
+          "github-pages"
+        ],
+        "terminalSwitchFalseReadback": true,
+        "remainingManualExceptions": [
+          "Personal GitHub sudo identity verification when prompted",
+          "Native exact private transport file selection when browser file access unavailable"
+        ],
+        "permissionsExpanded": false,
+        "boundary": "Observed exact workflow automation, not broad reliability proof; verify persisted values and run registration, stop safely on failure."
+      },
+      "deliveryContinuation": [
+        {
+          "scope": "Unit 1 approved explanation correction",
+          "state": "exact_live_verified_existing_provisional_item",
+          "next": "Close only the approved correction, retain academic holds."
+        },
+        {
+          "scope": "Coherent five-path navigation and ordinary Builder/Engine presentation",
+          "state": "review_only_private_candidate",
+          "next": "Reconcile exact prior candidate against authenticated Run 20, preserving Q195; repository review and protected release separate."
+        },
+        {
+          "scope": "Wider academic, rights, physical and protected access work",
+          "state": "prior_open_gates_retained",
+          "next": "Continue all authorized source-grounded Phase A and independent release preparation; no student activation, formal scoring, new persistence or Unit 11 Laboratory development."
+        }
+      ],
+      "boundary": "No new questions, scenarios, activities, permissions, protected student activation or comprehensive Phase A completion. All historical component identities, approvals and holds preserved."
     }
   }
 }
