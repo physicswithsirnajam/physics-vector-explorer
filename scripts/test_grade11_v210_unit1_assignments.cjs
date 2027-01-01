@@ -100,7 +100,7 @@ async function scenario(browser,root,width){
   await page.getByRole('button',{name:'Open unit resources menu'}).click();
   await page.waitForFunction(()=>{
    const t=document.querySelector('.psn-drawer-loading')?.textContent||'';
-   return t.includes('unit menus');
+   return t.includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4;
   },null,{timeout:18000});
   const unit=page.locator('.psn-drawer-unit[data-psn-unit="1"]');
   assert.equal(await unit.getAttribute('open'),'');

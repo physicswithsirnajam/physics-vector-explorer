@@ -28,7 +28,7 @@ function staticReview(){
  assert.match(nav,/Unit 7 · Study lessons \(unscored\)/);
  assert.match(nav,/Unit 8 · 10 study lessons \(unscored\)/);
  assert.ok(nav.includes("group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');"),'Original unit-group data attribute must be preserved');
- assert.match(nav,/Future units · 11–14/); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
+ assert.ok(nav.includes("for(const unit of later)fragment.append(comingSoon([unit],'Unit '")); assert.match(nav,/Unit 9 · Waves Learning Desk/,'Live Unit9 is no longer in Coming Soon');
  assert.match(nav,/Ten unscored topic lessons \(8\.1–8\.10\)/);
  assert.match(guide,/Explore Grade XI study and practice/);
  assert.ok(guide.includes("from './portal/practice-availability.js'"));
@@ -71,7 +71,7 @@ async function runPage(browser,base,width,kind){
   if(kind==='sidebar'){
    assert.equal((await page.goto(base+'student-guide.html',{waitUntil:'domcontentloaded'})).status(),200);
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
-   await page.waitForFunction(()=>(document.querySelector('.psn-drawer-loading')?.textContent||'').includes('unit menus'),null,{timeout:20000});
+   await page.waitForFunction(()=>(document.querySelector('.psn-drawer-loading')?.textContent||'').includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4,null,{timeout:20000});
    const quick=page.locator('#psn-resource-drawer .psn-drawer-quick');
    assert.equal(await quick.locator('a[href*="#unit7-unscored-study-preview"]').count(),1);
    assert.equal(await quick.locator('a[href*="#unit8-unscored-study-preview"]').count(),1);
@@ -88,7 +88,8 @@ async function runPage(browser,base,width,kind){
    await eight.locator('[data-psn-stage="LEARN"] > summary').click();
    assert.equal(await eight.locator('a[href*="unit-08-topic8"]').count(),10);
    assert.equal(await eight.locator('a[href*="build-your-physics-test.html?unit=8"]').count(),1);
-   // The previously hidden lessons can be reached from a prominent link.
+   // The reviewed tools disclosure retains the original shortcut.
+   await page.locator('#psn-resource-drawer .psn-drawer-tools > summary').click();
    await quick.locator('a[href*="#unit8-unscored-study-preview"]').click();
    await page.waitForURL(u=>u.pathname==='/portal/exam-quick-access.html'&&u.hash==='#unit8-unscored-study-preview');
    assert.equal(await page.locator('#unit8-unscored-study-preview a[href*="unit-08-topic8"]').count(),10);

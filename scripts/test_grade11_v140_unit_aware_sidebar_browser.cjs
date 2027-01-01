@@ -101,12 +101,12 @@ async function openMenu(page){
  await page.locator('.psn-drawer-loading').waitFor({state:'visible',timeout:12000});
  await page.waitForFunction(()=>{
   const p=document.querySelector('.psn-drawer-loading')?.textContent||'';
-  return p.includes('unit menus')||p.includes('Unable to load');
+  return (p.includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4)||p.includes('Unable to load');
  },null,{timeout:18000});
  const label=await page.locator('.psn-drawer-loading').innerText();
- assert.ok(label.includes('unit menus'),'Catalog failed to load: '+label);
+ assert.ok(label.includes('units with study or provisional practice'),'Catalog failed to load: '+label);
  assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-unit').count(),10,'Unit10 early-access practice menu complements nine earlier unit menus');
- assert.equal(await page.locator('#psn-resource-drawer .psn-drawer-future').count(),1);
+ assert.deepEqual(await page.locator('#psn-resource-drawer .psn-drawer-future[data-psn-unit]').evaluateAll(x=>x.map(n=>Number(n.dataset.psnUnit))),[11,12,13,14]);
 }
 async function assertStages(page,unitNumber){
  const unit=page.locator('.psn-drawer-unit[data-psn-unit="'+unitNumber+'"]');
@@ -139,17 +139,32 @@ async function main(){
       const study=page.locator('.psn-drawer-unit[data-psn-unit="'+n+'"]');
       assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),1,'Unit7 54 and Unit8 36 provisional browser self-practice; original textbook and school-scored banks still held');
       assert.ok((await study.locator('a[href*="unit-0'+n+'-topic"]').count())>0,'Existing unscored topic study must be accessible');
+      const expectedCount=require('./lib/grade11-live-inventory.cjs').counts.get(n);
+      assert.match(await study.locator('summary.psn-drawer-unit-summary').innerText(),new RegExp(expectedCount+' provisional MCQs'));
+      assert.match(await study.locator('.psn-drawer-unit-notice').textContent(),/individual teacher signoffs/);
+      assert.equal(await study.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').getAttribute('data-psn-access'),'public-link');
     }
    const u6=units.nth(5);
    assert.ok((await u6.textContent()).includes('individual teacher signoffs'));
    const future=page.locator('.psn-drawer-future');
-   assert.ok((await future.first().innerText()).includes('11'));
-   await future.first().locator('summary').click();
-   assert.ok(!(await future.first().innerText()).includes('Unit 9'),'Unit9 now belongs in the playable provisional unit menu');
-   assert.ok(!(await future.first().innerText()).includes('Unit 10'),'Unit10 belongs in the live provisional menu');
-   assert.ok((await future.first().innerText()).includes('Unit 11'));
-   assert.equal(await future.first().getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
-    'Planned unit cannot show an unpublished MCQ bank');
+   for(const n of [11,12,13,14]){
+    const row=page.locator('.psn-drawer-future[data-psn-unit="'+n+'"]');
+    assert.equal(await row.count(),1,'One independently mapped planned unit');
+    await row.locator('summary').click();
+    assert.match(await row.innerText(),new RegExp('Unit '+n));
+    assert.match(await row.innerText(),/Not released/i);
+    assert.equal(await row.locator('a[href*="build-your-physics-test"],a[href*="practice-engine"],a[href*="learning-desk"],a[href*="simulations.html"]').count(),0);
+    // V140 original guard applies to the drawer, not to the separate Learning Hub.
+    // Preserve the explicit no-unpublished-bank guard and truthful pending status.
+    assert.equal(await row.getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
+      'Planned unit cannot show an unpublished MCQ bank');
+    assert.match(await row.locator('.psn-drawer-future-rows').innerText(),/No student learning desk or MCQ bank is linked yet; full release remains pending/);
+    const academicUnit=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===n);
+    assert.equal(academicUnit.status,'planned');assert.equal(academicUnit.questionBankCount,0);
+    assert.equal(academicUnit.originalReferenceHref,'./legacy-hssc-resources.html?unit='+n,
+      'Keep the historical source-reference route in the catalogue; V96B independently asserts its actual Learning Hub link');
+    assert.ok(fs.existsSync(path.join(root,'portal','legacy-hssc-resources.html')));
+   }
    assert.ok((await page.locator('.psn-drawer-unit[data-psn-unit="8"] a[href*="simulations.html?unit=8"]').count())>=1,
      'Existing Unit8 simulations remain accessible as study enrichment');
    const u1=await assertStages(page,1);

@@ -257,6 +257,16 @@
     const panel=event.target;
     if(panel instanceof HTMLDetailsElement&&panel.open&&panel.getAttribute('name')==='psn-unit-workspace'){
       for(const other of content.querySelectorAll('details[name="psn-unit-workspace"][open]'))if(other!==panel)other.open=false;
+      // Native accordion collapse above the focused summary can shift it out
+      // of the scroller without another focusin event. Reveal keyboard focus
+      // only when clipped, preserving the current page and mouse scroll.
+      const summary=panel.querySelector(':scope > summary');
+      if(opened&&summary===document.activeElement&&summary.matches(':focus-visible')){
+        const bounds=drawer.getBoundingClientRect(),rect=summary.getBoundingClientRect();
+        const top=Math.max(0,bounds.top),bottom=Math.min(innerHeight,bounds.bottom);
+        if(rect.top<top)drawer.scrollTop+=rect.top-top-12;
+        else if(rect.bottom>bottom)drawer.scrollTop+=rect.bottom-bottom+12;
+      }
     }
   },true);
   drawer.addEventListener('focusin',event=>{

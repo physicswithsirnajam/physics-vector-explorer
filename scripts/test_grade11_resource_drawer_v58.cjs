@@ -69,7 +69,7 @@ async function main(){
    for(const n of [7,8,10]){const section=page.locator('#psn-resource-drawer .psn-drawer-unit[data-psn-unit="'+n+'"]');assert.equal(await section.count(),1);assert.equal(await section.locator('a[href*="build-your-physics-test.html?unit='+n+'"]').count(),1,'Unit7 and Unit8 provisional ungraded practice; school scoring still held');}
   assert.equal(await page.locator('#psn-nav-backdrop').isVisible(),true);
   assert.ok((await page.locator('#psn-resource-drawer .psn-drawer-stage-links a').count())>=62,'all original catalogue resources plus existing video and unit links must remain in drawer');
-  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/10 available or provisional Grade XI unit menus/);
+  assert.match(await page.locator('#psn-resource-drawer .psn-drawer-loading').textContent(),/10 units with study or provisional practice · 4 not released/);
   await page.locator('[data-psn-unit="4"] > summary').click();
   assert.equal(await page.locator('[data-psn-unit="4"]').evaluate(x=>x.open),true);
   assert.deepEqual(await page.locator('[data-psn-unit="4"] [data-psn-stage]').evaluateAll(els=>els.map(e=>e.dataset.psnStage)),['LEARN','EXPLORE','PRACTISE','PREPARE','TRACK'],'five-stage sidebar order must be consistent');
@@ -137,6 +137,7 @@ async function main(){
   await page.locator('#begin').click();
   await page.waitForFunction(()=>!document.getElementById('quiz').classList.contains('hidden'));
   await page.locator('#psn-global-nav .psn-nav-menu-button').click();
+  await page.locator('#psn-resource-drawer .psn-drawer-tools > summary').click();
   let warning=false;
   page.once('dialog',dialog=>{warning=true;dialog.dismiss()});
   await page.locator('#psn-resource-drawer .psn-drawer-quick a').filter({hasText:'Start Here'}).click();

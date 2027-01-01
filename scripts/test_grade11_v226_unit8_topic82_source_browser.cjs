@@ -187,7 +187,7 @@ async function studentBrowser(browser,base,width,entry){
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
    await page.waitForFunction(()=>(
     document.querySelector('.psn-drawer-loading')?.textContent||''
-   ).includes('unit menus'),null,{timeout:20000});
+   ).includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4,null,{timeout:20000});
    const future=page.locator('.psn-drawer-unit[data-psn-unit="8"]');
    assert.equal(await future.count(),1);
    await future.locator('summary.psn-drawer-unit-summary').click(); await future.locator('[data-psn-stage="LEARN"] > summary').click();

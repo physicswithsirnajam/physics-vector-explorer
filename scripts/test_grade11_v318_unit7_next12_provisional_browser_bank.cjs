@@ -112,7 +112,10 @@ function checks(){
  assert.match(builder,new RegExp(u8Live.pretty));
  assert.match(builder,new RegExp('all '+ require('./lib/unit7-live-inventory.cjs').count +' provisional source-matched MCQs'));
  assert.match(guide,/import \{updateGuide\} from '\.\/portal\/practice-availability\.js'/);
- assert.match(nav,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' provisional ungraded Test Builder MCQs'));
+ const navCountMarkers=["unit.questionBankCount||unit.partialTestBuilderMcqCount||0", "count+' provisional MCQs'", "'psn-drawer-unit-status'", "name.append(status)", "summary.append(name,indicator)", "individual teacher signoffs", "unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54"];
+ const navCountContract=s=>navCountMarkers.every(m=>s.includes(m));
+ assert.ok(navCountContract(nav),"Unit7 native summary derives catalogue count and keeps provisional teacher hold");
+ for(const marker of navCountMarkers)assert.equal(navCountContract(nav.split(marker).join("REMOVED_CONTRACT")),false,"negative mutation must fail: "+marker);
  assert.match(framework,new RegExp(require('./lib/unit7-live-inventory.cjs').count+' original-source'));
  assert.match(framework,/same fixed applied load/i);
  for(const page of [builder,engine]){

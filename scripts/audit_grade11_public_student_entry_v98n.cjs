@@ -161,12 +161,18 @@ async function main(){
    assert.equal(res.status(),200,'public entry point available '+item.path);
    const title=await page.title();
    assert.ok(title.includes('Physics with Sir Najam'),'branded title '+item.path);
-   const logo=page.locator(item.logo).first();
-   assert.equal(await logo.count(),1,'original official logo present '+item.path);
-   await logo.waitFor({state:'visible',timeout:12000});
-   const alt=await logo.getAttribute('alt');
+   const originalLogo=page.locator(item.logo).first();
+   assert.equal(await originalLogo.count(),1,'original official logo present '+item.path);
+   const alt=await originalLogo.getAttribute('alt');
    assert.ok(alt&&alt.trim().length>=10,'original official logo has meaningful alt text');
-   await page.waitForFunction(sel=>{const img=document.querySelector(sel);return !!(img&&img.complete&&img.naturalWidth>0);},item.logo,{timeout:15000});
+   const logoSelector=item.kind==='builder'?'#psn-global-nav img[src*="physics-with-sir-najam-official-logo.png"]':item.logo;
+   const logo=page.locator(logoSelector).first();
+   await logo.waitFor({state:'visible',timeout:12000});
+   if(item.kind==='builder'){
+    assert.equal(await originalLogo.isVisible(),false,'No duplicate brand header');
+    assert.match(await logo.evaluate(e=>e.closest('a')?.textContent||''),/Physics with Sir Najam/);
+   }
+   await page.waitForFunction(sel=>{const img=document.querySelector(sel);return !!(img&&img.complete&&img.naturalWidth>0);},logoSelector,{timeout:15000});
    const views=[];
    for(const width of [1280,390,320]){
     await page.setViewportSize({width,height:width===1280?850:844});
@@ -177,7 +183,7 @@ async function main(){
      return {viewport,documentWidth:doc,horizontalOverflow:doc>viewport+2,
        logoVisible:rect.width>0&&rect.height>0&&getComputedStyle(img).display!=='none',
        logoWidth:Math.round(rect.width),links:[...document.querySelectorAll('a[href]')].filter(x=>x.getClientRects().length>0).length};
-    },item.logo);
+    },logoSelector);
     assert.ok(metrics.logoVisible,'exact official brand image visible at '+width+' '+item.path);
     const name=item.path.split('?')[0].split('/').join('-').replace('.html','')+'-'+width+'px.png';
     await page.screenshot({path:path.join(out,name),fullPage:false,animations:'disabled'});

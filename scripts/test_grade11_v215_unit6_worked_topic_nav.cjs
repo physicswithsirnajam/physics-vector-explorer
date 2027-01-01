@@ -81,7 +81,7 @@ async function journey(browser,base,width,fromSidebar){
    await page.getByRole('button',{name:'Open unit resources menu'}).click();
    await page.waitForFunction(()=>(
     document.querySelector('.psn-drawer-loading')?.textContent||''
-   ).includes('unit menus'),null,{timeout:18000});
+   ).includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4,null,{timeout:18000});
    const unit=page.locator('.psn-drawer-unit[data-psn-unit="6"]');
    assert.equal(await unit.count(),1,'Unit 6 provisional menu available');
    const practise=unit.locator('.psn-drawer-stage[data-psn-stage="PRACTISE"]');
