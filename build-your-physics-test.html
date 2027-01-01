@@ -577,7 +577,7 @@
          update();$('plan-output').classList.remove('visible');
          $('availabilityPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
        });
-       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=10||(Number(el.value)===11&&liveBanks[11].status==='ready');});update();$('plan-output').classList.remove('visible');});
+       $('allUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>{el.checked=Number(el.value)<=10;});update();$('plan-output').classList.remove('visible');});
       $('clearUnits').addEventListener('click',()=>{document.querySelectorAll('input[name="unit"]').forEach(el=>el.checked=false);update();$('plan-output').classList.remove('visible');});
       $('resetButton').addEventListener('click',()=>{
         $('builderForm').reset();lastMode='practice';$('type').value='mcq';$('scope').value='all';$('quantity').value='20';$('timer').value='none';$('slo').value='';$('arrangement').value='random';$('selection').value='balanced';$('preferUnseen').checked=true;setupUnits();update();$('plan-output').classList.remove('visible');

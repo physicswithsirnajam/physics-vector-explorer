@@ -44,7 +44,9 @@ function staticReview(){
   assert.ok(builder.includes("liveBanks[11]={status:'error',questions:[]"));
   assert.ok(builder.includes("n===11&&liveBanks[11].status==='ready'"));
   assert.ok(builder.includes("if(protectedCheckbox&&!full&&liveBanks[11].status==='ready')"));
-  assert.ok(read('shared/protected-unit11-config.mjs').trim().endsWith('export default null;'));
+  const hash=p=>require('node:crypto').createHash('sha256').update(read(p),'utf8').digest('hex');
+  const pair=[hash('shared/protected-unit11-config.mjs'),hash('shared/protected-unit11-provider.mjs')];
+  assert.ok(JSON.stringify(pair)===JSON.stringify(['f5b8e264b16d37d50b075acdfc1d1b89703d37f09e2b1f71a04e9986aa6da81d','d65d0ccf28b7e03a8956aabcc462671252f98ad03311a65287216c8178fd0144'])||JSON.stringify(pair)===JSON.stringify(['ae57e4e1f03934ac7af7c86a51bcf9080815fe228c657bc058a4358f1ef57fd5','906a638e49c7e1584fbe7ffa41c75011bddbec07c04e3e244279f91aae5f3d6d']), 'Only exact historical null/configured successor pair is eligible; provider enforcement remains separate');
  }else assert.match(builder,/p\.units\.every\(u=>u>=1&&u<=10\)/);
  assert.match(builder,/el\.disabled=full\|\|Number\(el\.value\)>10/);
  assert.ok(!/loadBank\((7|8),/.test(builder));

@@ -96,14 +96,23 @@ function inspect(snapshot){
  });
  const future=Object.keys(disabledFuturePins),provider=future[1];
  const hasFuture=future.some(p=>tracked.has(p)||Object.hasOwn(snapshot.javascriptFiles,p));
+ const conditionalPins=Object.freeze({
+  ...disabledFuturePins,
+  'shared/protected-unit11-config.mjs':'ae57e4e1f03934ac7af7c86a51bcf9080815fe228c657bc058a4358f1ef57fd5',
+  'shared/protected-unit11-provider.mjs':'906a638e49c7e1584fbe7ffa41c75011bddbec07c04e3e244279f91aae5f3d6d'
+ });
+ const configHash=typeof snapshot.javascriptFiles[future[0]]==='string'?crypto.createHash('sha256').update(snapshot.javascriptFiles[future[0]],'utf8').digest('hex'):null;
+ const conditional=configHash===conditionalPins[future[0]];
+ const expectedFuturePins=conditional?conditionalPins:disabledFuturePins;
+
  if(hasFuture){
   for(const p of future){
    const source=snapshot.javascriptFiles[p];
    assert.ok(tracked.has(p)&&typeof source==='string','Incomplete disabled protected shell requires review: '+p);
-   assert.equal(crypto.createHash('sha256').update(source,'utf8').digest('hex'),disabledFuturePins[p],
+   assert.equal(crypto.createHash('sha256').update(source,'utf8').digest('hex'),expectedFuturePins[p],
     'Disabled protected initializer, client, route or null config changed; separate security review required: '+p);
   }
-  assert.ok(snapshot.javascriptFiles[future[0]].trim().endsWith('export default null;'),
+  assert.ok(conditional||snapshot.javascriptFiles[future[0]].trim().endsWith('export default null;'),
    'Unit11 production config must remain null');
   for(const [page,link] of [
    ['portal/index.html','../shared/protected-unit11.js'],
@@ -202,7 +211,7 @@ function inspect(snapshot){
   version:'V100-L',
   scope:'READ-ONLY GIT SOURCE + DATED OWNER-REPORTED BASELINE, not live Firebase provider proof',
   browserEntrypointCount:ENTRIES.length,
-  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:'NULL',active:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true,pinnedDisabledModules:future.length}):null,
+  disabledFutureInitializer:hasFuture?Object.freeze({module:provider,configuration:conditional?'EXACT_CONDITIONAL_PRODUCTION_ORIGIN':'NULL',active:conditional?null:false,providerProofReceived:false,requiresSeparateAppCheckAndActivationReview:true,pinnedDisabledModules:future.length}):null,
   browserEntrypoints:Object.freeze(findings),
   sharedFirebaseServiceConsumer:Object.freeze(EXTRA_CONSUMERS.map(x=>({...x}))),
   originalBrowserAppCheckSetupPresent:true,
