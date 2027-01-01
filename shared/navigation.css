@@ -254,3 +254,30 @@ body.psn-portal-auth-gated:not(.psn-portal-enrollment-approved) [data-enrolled-n
   #psn-global-nav .psn-nav-title span {display:block;min-width:0;font-size:11px;overflow-wrap:anywhere;}
   #psn-global-nav .psn-nav-menu-button {min-height:44px;}
 }
+
+/* Compact unit-first drawer: native details, no new destinations or access grants. */
+#psn-resource-drawer .psn-drawer-tools{border:1px solid #55718e;border-radius:10px;background:#142d49;margin:8px 0;}
+#psn-resource-drawer .psn-drawer-tools>summary{cursor:pointer;min-height:44px;padding:11px 10px;color:#f3d58c;font-weight:750;}
+#psn-resource-drawer .psn-drawer-tools>summary::before{content:"▸";margin-right:8px;}
+#psn-resource-drawer .psn-drawer-tools[open]>summary::before{content:"▾";}
+#psn-resource-drawer .psn-drawer-tools>.psn-drawer-quick{padding:0 8px;margin-block:6px;}
+#psn-resource-drawer .psn-drawer-tools>.psn-drawer-hint{padding:0 10px;}
+#psn-resource-drawer .psn-drawer-tools>.psn-drawer-browse{width:calc(100% - 16px);margin:8px;}
+#psn-resource-drawer .psn-drawer-units-heading{margin:9px 0 2px;padding:3px 2px;}
+#psn-resource-drawer .psn-drawer-loading{margin:4px 2px 8px;line-height:1.45;}
+#psn-resource-drawer .psn-drawer-unit,#psn-resource-drawer .psn-drawer-future{margin:3px 0;min-width:0;}
+#psn-resource-drawer .psn-drawer-unit-summary{min-height:44px;padding:8px 9px;gap:7px;}
+#psn-resource-drawer .psn-drawer-future>summary{min-height:44px;padding:8px 9px;line-height:1.35;}
+#psn-resource-drawer .psn-drawer-future>summary::before{content:"▸";margin-right:5px;}
+#psn-resource-drawer .psn-drawer-future[open]>summary::before{content:"▾";}
+#psn-resource-drawer .psn-drawer-unit-status{display:block;color:#c7d9ed;font-weight:600;font-size:11px;line-height:1.25;margin-top:2px;}
+#psn-resource-drawer .psn-drawer-future .psn-drawer-unit-status{color:#ebcd90;}
+@media(min-width:600px){
+ #psn-resource-drawer{width:min(560px,94vw);padding:14px 16px 20px;}
+ #psn-resource-drawer .psn-drawer-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+ #psn-resource-drawer .psn-drawer-unit[open],#psn-resource-drawer .psn-drawer-future[open],#psn-resource-drawer .psn-drawer-fallback{grid-column:1/-1;}
+}
+@media(max-width:599px){
+ #psn-resource-drawer{padding:10px 11px 18px;}
+ #psn-resource-drawer .psn-drawer-header{padding-block:3px 8px;}
+}

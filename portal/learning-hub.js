@@ -82,12 +82,25 @@ function renderResourceList(grade,active){
   byId('hub-resource-feedback').textContent='Choose a unit above to see its resources, or search, filter or show all resources.';
   return;
  }
+ const requested=grade.units.find(u=>String(u.unit)===selectedUnit);
+ if(requested&&!active.includes(requested)){
+  byId('hub-resource-feedback').textContent='Unit '+requested.unit+' is mapped but not released for student practice. No MCQ test or learning desk is linked.';
+  return;
+ }
+ const canonicalActions=new Set();
+ // On a focused, unfiltered unit the existing primary actions are already directly above.
+ if(selectedUnit!=='all'&&filter==='all'&&!term)
+  for(const a of byId('hub-units').querySelectorAll('a[href]'))canonicalActions.add(a.href);
+ const shown=new Set();
  let found=0;
  for(const r of records){
   if(!r)continue;
   if(filter!=='all'&&r.category!==filter)continue;
   if(term&&![r.title,r.description,r.category,r.accessDescription].join(' ').toLowerCase().includes(term))continue;
   const href=safeHref(r.href);if(!href)continue;
+  const access=r.access||'public-link',key=href+'|'+access;
+  if(shown.has(key)||(access==='public-link'&&canonicalActions.has(href)))continue;
+  shown.add(key);
   const link=document.createElement('a');link.className='hub-resource';link.href=href;
   if(r.external){link.target='_blank';link.rel='noopener noreferrer';}
   const kind=document.createElement('span');kind.textContent=r.category||'RESOURCE';
@@ -101,6 +114,7 @@ function renderResourceList(grade,active){
  }
  byId('hub-resource-feedback').textContent=found
    ? `${found} resource${found===1?'':'s'} shown · Access labels describe how each resource is currently delivered.`
+   : canonicalActions.size?'Existing primary actions above cover the linked resources. Choose a resource filter or search for a specific item.'
    : 'No matching resources are currently linked for this unit. Clear the filter or search to see available items.';
 }
 function appendSourceReferences(card,unit){
@@ -142,8 +156,8 @@ function renderGrade(){
    const old=selectedUnit;
    unitFilter.replaceChildren();
    const all=document.createElement('option');all.value='all';all.textContent='All units with study or practice resources';unitFilter.append(all);
-   for(const u of active){const option=document.createElement('option');option.value=String(u.unit);option.textContent=`Unit ${u.unit} — ${u.title}${u.practicePreviewStatus==='public-provisional'?' (practice preview)':''}`;unitFilter.append(option);}
-   selectedUnit=active.some(u=>String(u.unit)===old)?old:'all';unitFilter.value=selectedUnit;
+   for(const u of [...grade.units].sort((a,b)=>a.unit-b.unit)){const option=document.createElement('option');option.value=String(u.unit);option.textContent=`Unit ${u.unit} — ${u.title}${!active.includes(u)?' (not released)':u.practicePreviewStatus==='public-provisional'?' (practice preview)':''}`;unitFilter.append(option);}
+   selectedUnit=grade.units.some(u=>String(u.unit)===old)?old:'all';unitFilter.value=selectedUnit;
  }
  byId('hub-total-units').textContent=String(total);
  byId('hub-linked-units').textContent=String(active.length);
@@ -154,11 +168,17 @@ function renderGrade(){
  const summary=byId('dashboard-practice-availability');if(summary)summary.textContent=availability.plain;
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
- const current=active.find(u=>String(u.unit)===selectedUnit);
+ const current=grade.units.find(u=>String(u.unit)===selectedUnit);
+ const currentActive=Boolean(current&&active.includes(current));
+ // Overview cards retain their original course-map area. A focused unit
+ // places its existing workspace before the resource filter and cards.
+ if(current)byId('hub-unit-filter').closest('.hub-unit-chooser').after(list);
+ else byId('hub-total-units').closest('.hub-readiness').after(list);
  const selectionStatus=byId('hub-selection-status');
  if(selectionStatus)selectionStatus.textContent=current
-   ? `Showing Unit ${current.unit} — ${current.title}${current.practicePreviewStatus==='public-provisional'?' (provisional practice)':''}. Choose another unit to switch resources.`
-   : `Browse ${active.length} units below or select one unit to focus on its resources.`;
+   ? currentActive?`Showing Unit ${current.unit} — ${current.title}${current.practicePreviewStatus==='public-provisional'?' (provisional practice)':''}. Choose another unit to switch resources.`
+     :`Unit ${current.unit} — ${current.title} is mapped but not released. No student desk or MCQ test is linked.`
+   : `Select any of ${total} mapped units. ${active.length} have study or provisional practice resources; ${planned.length} are not released.`;
  const unit6Topics=byId('hub-unit6-topic-shortcuts');
  if(unit6Topics)unit6Topics.hidden=selectedUnit!=='all'&&selectedUnit!=='6';
  for(const u of active){
@@ -200,13 +220,16 @@ function renderGrade(){
   list.append(card);
  }
  const upcoming=resetChildren('hub-planned-units');
+ // Mapped future entries are individually selectable, not active banks.
+ upcoming.parentElement.hidden=selectedUnit!=='all';
  for(const u of planned){
+  if(current&&u!==current)continue;
   const card=document.createElement('div');card.className='hub-planned-unit';
   const label=document.createElement('span');label.textContent='Unit '+u.unit+' · '+(u.title||'Physics');
   const note=document.createElement('small');
   note.textContent=u.simulationCount>0
     ?'Full unit notes and MCQs in preparation; original interactive labs can already be explored.'
-    :'Unit lessons and MCQs in preparation';
+    :'Mapped unit · student learning desk and MCQ bank not released';
   card.append(label,note);
   if(u.simulationCount>0&&u.simulationHref){
     const link=safeHref(u.simulationHref);
@@ -214,7 +237,7 @@ function renderGrade(){
       explore.className='hub-sim-shortcut';explore.textContent='Explore '+u.simulationCount+' original lab'+(u.simulationCount===1?'':'s')+' ↗';card.append(explore);}
   }
   appendSourceReferences(card,u);
-  upcoming.append(card);
+  if(current&&!currentActive)list.append(card);else upcoming.append(card);
  }
  renderResourceList(grade,active);
 }

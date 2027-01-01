@@ -140,7 +140,7 @@
   const close=e('button','psn-drawer-close','×');close.type='button';
   close.setAttribute('aria-label','Close unit resources menu');
   header.append(headingWrap,close);
-  const browse=e('button','psn-drawer-browse','Browse Grade XI units ↓');
+  const browse=e('button','psn-drawer-browse','Back to unit list ↑');
   browse.type='button';
   const quick=e('nav','psn-drawer-quick');
   quick.setAttribute('aria-label','Quick physics learning links');
@@ -166,7 +166,9 @@
   live.setAttribute('role','status');live.setAttribute('aria-live','polite');
   const access=e('p','psn-drawer-access',
     'Public links open without sign-in. Enrolled lessons and My Progress require the appropriate account access. These are provisional learning resources, not certified FBISE examinations.');
-  drawer.append(header,browse,quick,unitsHeading,info,live,content,access);
+  const tools=e('details','psn-drawer-tools');
+  tools.append(e('summary',null,'Portal tools and study links'),quick,info,browse);
+  drawer.append(header,tools,unitsHeading,live,content,access);
   document.body.append(backdrop,drawer);
   let opened=false,loaded=false,loading=false,previousFocus=null,previousOverflow='';
   const isCurrent=(url)=>{
@@ -249,8 +251,14 @@
   }
   trigger.addEventListener('click',()=>opened?closeDrawer():openDrawer());
   close.addEventListener('click',()=>closeDrawer());
-  browse.addEventListener('click',()=>unitsHeading.focus());
+  browse.addEventListener('click',()=>{tools.open=false;unitsHeading.focus();});
   backdrop.addEventListener('click',()=>closeDrawer());
+  content.addEventListener('toggle',event=>{
+    const panel=event.target;
+    if(panel instanceof HTMLDetailsElement&&panel.open&&panel.getAttribute('name')==='psn-unit-workspace'){
+      for(const other of content.querySelectorAll('details[name="psn-unit-workspace"][open]'))if(other!==panel)other.open=false;
+    }
+  },true);
   drawer.addEventListener('focusin',event=>{
     event.target.scrollIntoView({block:'nearest',inline:'nearest'});
   });
@@ -268,6 +276,7 @@
   function makeLink(href,label,accessCode){
     const a=e('a','psn-drawer-resource-link');
     a.href=href;
+    a.dataset.psnAccess=accessCode||'public-link';
     const text=e('span',null,label);a.append(text);
     if(accessCode==='enrolled-protected'||accessCode==='account-private'){
       a.append(e('small',null,accessCode==='account-private'?'Private account':'Enrollment required'));
@@ -313,10 +322,14 @@
   function renderUnit(unit,byId,portalBase){
     const panel=e('details','psn-drawer-unit');
     panel.dataset.psnUnit=String(unit.unit);
+    panel.setAttribute('name','psn-unit-workspace');
     const summary=e('summary','psn-drawer-unit-summary');
     const preview=unit.practicePreviewStatus==='public-provisional';
     const studyOnly=isPublicStudyOnly(unit);
-    const name=e('strong',null,'Unit '+unit.unit+' — '+unit.title+(preview?' · Practice preview':studyOnly?' · Study lessons':''));
+    const name=e('strong',null,'Unit '+unit.unit+' — '+unit.title);
+    const count=unit.questionBankCount||unit.partialTestBuilderMcqCount||0;
+    const status=e('small','psn-drawer-unit-status',count>0?count+' provisional MCQs':studyOnly?'Study lessons':'Study resources');
+    name.append(status);
     const indicator=e('span','psn-drawer-chevron','Expand');
     summary.append(name,indicator);panel.append(summary);
     const body=e('div','psn-drawer-unit-body');
@@ -552,21 +565,22 @@
     }
     panel.append(body);
     panel.open=unit.unit===activeUnit;
-    if(panel.open && !body.querySelector('.psn-drawer-stage[open]')){
-      const first=body.querySelector('.psn-drawer-stage');
-      if(first)first.open=true;
-    }
+
     return panel;
   }
   function comingSoon(units,label){
     const group=e('details','psn-drawer-future');
     group.dataset.psnFutureUnits=units.map(unit=>unit.unit).join(',');
-    const summary=e('summary',null,label+' ('+units.length+')');
+    group.setAttribute('name','psn-unit-workspace');
+    if(units.length===1)group.dataset.psnUnit=String(units[0].unit);
+    const summary=e('summary',null,label+(units.length>1?' ('+units.length+')':''));
+    if(units.length===1&&units[0].unit>=11)summary.append(e('small','psn-drawer-unit-status','Not released'));
     group.append(summary);
     const rows=e('div','psn-drawer-future-rows');
     for(const unit of units){
-      const item=e('p',null,'Unit '+unit.unit+' · '+unit.title+' · '+
-        (unit.unit===7?'3 unscored lessons available':unit.unit===8?'10 unscored lessons available':'Coming soon'));
+      const item=e('p',null,unit.unit>=11
+        ?'Unit mapped in Grade XI. No student learning desk or MCQ bank is linked yet; full release remains pending.'
+        :'Unit '+unit.unit+' · '+unit.title+' · '+(unit.unit===7?'3 unscored lessons available':unit.unit===8?'10 unscored lessons available':'Coming soon'));
       rows.append(item);
       // V145: a separately verified introductory topic may be offered while
       // the rest of this NBF unit, original MCQ bank and graded exam remain
@@ -655,15 +669,8 @@
       const match=Number(unit.dataset.psnUnit)===selected;
       unit.open=match;
       if(!match)continue;
-      let chosen=false;
       for(const stage of unit.querySelectorAll('.psn-drawer-stage')){
-        const current=[...stage.querySelectorAll('a[href]')].some(a=>isCurrent(a.href));
-        stage.open=current;
-        if(current)chosen=true;
-      }
-      if(!chosen){
-        const first=unit.querySelector('.psn-drawer-stage');
-        if(first)first.open=true;
+        stage.open=[...stage.querySelectorAll('a[href]')].some(a=>isCurrent(a.href));
       }
     }
     for(const future of content.querySelectorAll('.psn-drawer-future[data-psn-future-units]')){
@@ -694,7 +701,7 @@
         Number.isInteger(u.unit) && u.unit>=7 && u.unit<=14);
       const next=coming.filter(u=>u.unit<=10),later=coming.filter(u=>u.unit>=11);
       if(next.length)fragment.append(comingSoon(next,'Remaining Unit 10 · Planned learning'));
-      if(later.length)fragment.append(comingSoon(later,'Future units · 11–14'));
+      for(const unit of later)fragment.append(comingSoon([unit],'Unit '+unit.unit+' — '+unit.title));
       content.replaceChildren(fragment);
       // Give published numerical labs a visible shortcut as well as their unit
       // entry. Only include links from the approved public catalogue.
@@ -706,8 +713,17 @@
         const shortcut=e('a',null,record.title);shortcut.href=href;
         quick.prepend(setCurrent(shortcut));
       }
+      // Deduplicate only exact PUBLIC unit-resource destinations. Core portal
+      // routes remain in the collapsed tools group for narrow screens.
+      const unitPublic=new Set([...content.querySelectorAll('a[data-psn-access="public-link"]')].map(a=>a.href));
+      const seenQuick=new Set();
+      for(const a of quick.querySelectorAll('a[href]')){
+        if(a.dataset.psnGlobalDestination)continue;
+        if(unitPublic.has(a.href)||seenQuick.has(a.href))a.remove();
+        else seenQuick.add(a.href);
+      }
       syncActiveUnit();
-      live.textContent=active.length+' available or provisional Grade XI unit menus, in five learning stages. Unit 7 and 8 lessons remain available; Unit 9 Waves Learning Desk is now live. Unit 7 has 102 provisional ungraded Test Builder MCQs; Unit 8 has 465 independently authored provisional ungraded MCQs (including 184 grouped scenario questions); Unit 9 has 311 original provisional ungraded Test Builder MCQs (twenty-seven complete four-question scenarios). Unit 10 has 78 original provisional MCQs across Topics 10.1–10.4 and Faraday cage (seven complete scenarios). No school-scored bank is released.';
+      live.textContent=active.length+' units with study or provisional practice · '+coming.length+' not released. Choose a unit to view its learning stages.';
       loaded=true;
     }catch(error){
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
