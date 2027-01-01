@@ -24,6 +24,8 @@ INDEX = 'portal/index.html'
 INSERTIONS = [(b'<div data-workspace-panel="overview"><div id="protected-eight-card"', b'<div data-workspace-panel="overview"><div id="protected-cohort-card" aria-label="Check protected Grade XI practice"><p>Protected ungraded practice \xc2\xb7 check eligible access for Units 11\xe2\x80\x9314 and supporting Units 9\xe2\x80\x9310.</p><a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=11">Check Unit 11 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=12">Check Unit 12 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=13">Check Unit 13 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=14">Check Unit 14 access</a></div><div id="protected-eight-card"')]
 
 EXAM = 'portal/exam-quick-access.html'
+# Unit5 composition runs before successor derive; the raw source remains separately pinned.
+COMPOSED_EXAM_SHA = '99766bb64dd2d4d224a4c3bf1ca38559217b706ad5458b9df2f0392e81614996'
 TRANSFORMED = {INDEX, EXAM}
 EXAM_REPLACEMENTS = [
     (b'also in the central 60', b'also in the central bank'),
@@ -68,7 +70,8 @@ def derive(site, final_paths, old, retained):
     raw = set(final_paths)
     need(len(raw) == 410 and raw <= set(expected) and set(CHANGES) <= raw, "Wrong exact raw paths")
     for path,pin in SOURCE_BYTES.items():
-        need(sha((site/path).read_bytes()) == pin, "Wrong reviewed raw source bytes: " + path)
+        expected_pin = COMPOSED_EXAM_SHA if path == EXAM else pin
+        need(sha((site/path).read_bytes()) == expected_pin, "Wrong reviewed source/composed bytes: " + path)
     for path,pin in Q195_CHANGES.items():
         need(sha((site/path).read_bytes()) == pin, "Changed Q195 bank")
     source_changes = set(CHANGES)-TRANSFORMED
