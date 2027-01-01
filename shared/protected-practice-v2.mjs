@@ -7,11 +7,42 @@ const utf=s=>new TextEncoder().encode(s);
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const exact=(o,keys)=>o&&Object.keys(o).sort().join('|')===keys.slice().sort().join('|');
 const descriptorKeys=['resource','unit','topic','prefix','count','groups','pin','assets'];
+const OPTIONAL_RESOURCE='units03-06-11to14-reviewed-thirty-nine';
+const bundleKeys=['resource','units','count','groups','pin','assets','identities','figureless'];
 const descriptor=(d)=>{
+ if(d?.resource===OPTIONAL_RESOURCE){
+  need(exact(d,bundleKeys)&&d.units?.join(',')==='3,6,11,12,13,14'&&d.count===39&&d.groups===5&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===4&&new Set(d.assets).size===4&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x))&&Array.isArray(d.figureless)&&d.figureless.length===1&&d.figureless[0]==='U06-PRIVATE-LINKED-VENTURI-R1'&&exact(d.identities,d.units.map(String)));
+  const counts=[4,4,10,8,8,5],ids=d.units.flatMap((u,i)=>{const a=d.identities[u];need(Array.isArray(a)&&a.length===counts[i]&&a.every(text));return a});need(new Set(ids).size===d.count);
+  return Object.freeze({...d,units:Object.freeze([...d.units]),assets:Object.freeze([...d.assets]),figureless:Object.freeze([...d.figureless]),identities:Object.freeze(Object.fromEntries(d.units.map(u=>[u,Object.freeze([...d.identities[u]])])))});
+ }
  need(exact(d,descriptorKeys)&&/^unit1[1-4]-[123]-reviewed-(ten|eight|three|sixteen|six)$/.test(d.resource)&&[11,12,13,14].includes(d.unit)&&typeof d.topic==='string'&&/^XI-U1[1-4]-T1[1-4][123]-PRIVATE-$/.test(d.prefix)&&Number.isInteger(d.count)&&d.count>0&&d.count<=16&&[0,1,2].includes(d.groups)&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===d.groups&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x)));
  return Object.freeze({...d,assets:Object.freeze([...d.assets])});
 };
+async function inspectBundle(raw,d){
+ need(typeof raw==='string'&&utf(raw).length<250000&&await hex(utf(raw))===d.pin);
+ const x=JSON.parse(raw);need(exact(x,['schemaVersion','grade','units','resource','scope','questions','scenarios'])&&x.schemaVersion===2&&x.grade===11&&x.units?.join(',')===d.units.join(',')&&x.resource===d.resource&&x.scope==='ungraded-protected-learning'&&Array.isArray(x.questions)&&x.questions.length===d.count&&Array.isArray(x.scenarios)&&x.scenarios.length===d.groups);
+ const qmap=new Map(),groups=[],figures=new Map(),seen=new Set(),groupIds=new Set(),assets=new Set(),figureless=new Set();
+ for(const q of x.questions){
+  need(exact(q,['id','grade','unit','topic','type','stem','options','scenarioId','correctOptionId','explanation','fourOptionScientificRationales'])&&d.units.includes(q.unit)&&d.identities[q.unit].includes(q.id)&&!qmap.has(q.id)&&q.grade===11&&typeof q.topic==='string'&&q.topic.startsWith(q.unit+'.')&&q.type==='single_choice'&&text(q.stem)&&Array.isArray(q.options)&&q.options.length===4&&q.options.every((o,j)=>exact(o,['id','text'])&&o.id==='ABCD'[j]&&text(o.text))&&q.options.some(o=>o.id===q.correctOptionId)&&text(q.explanation)&&Array.isArray(q.fourOptionScientificRationales)&&q.fourOptionScientificRationales.length===4&&q.fourOptionScientificRationales.every((r,j)=>exact(r,['optionId','provisionalCorrect','rationale'])&&r.optionId==='ABCD'[j]&&r.provisionalCorrect===(r.optionId===q.correctOptionId)&&text(r.rationale)));
+  qmap.set(q.id,q);
+ }
+ for(const u of d.units)need([...qmap.values()].filter(q=>q.unit===u).map(q=>q.id).join('|')===d.identities[u].join('|'));
+ for(const s of x.scenarios){
+  need(exact(s,['id','title','stimulus','members','figure'])&&text(s.id)&&!groupIds.has(s.id)&&text(s.title)&&text(s.stimulus)&&Array.isArray(s.members)&&s.members.length===4&&new Set(s.members).size===4);groupIds.add(s.id);
+  const u=qmap.get(s.members[0])?.unit;need(d.units.includes(u));
+  for(const id of s.members){need(qmap.has(id)&&!seen.has(id)&&qmap.get(id).unit===u&&qmap.get(id).scenarioId===s.id);seen.add(id)}
+  if(s.figure===null){need(d.figureless.includes(s.id)&&!figureless.has(s.id));figureless.add(s.id)}else{
+   const f=s.figure;need(exact(f,['mimeType','sha256','alt','bytesBase64'])&&f.mimeType==='image/png'&&text(f.alt)&&typeof f.bytesBase64==='string'&&d.assets.includes(f.sha256)&&!assets.has(f.sha256));
+   const bytes=Uint8Array.from(atob(f.bytesBase64),c=>c.charCodeAt(0));need(bytes.length>=8&&bytes.slice(0,8).join(',')==='137,80,78,71,13,10,26,10'&&await hex(bytes)===f.sha256);assets.add(f.sha256);figures.set(s.id,{bytes,alt:f.alt});
+  }
+  groups.push({id:s.id,title:s.title,stimulus:s.stimulus,members:[...s.members]});
+ }
+ need(assets.size===d.assets.length&&figureless.size===d.figureless.length);
+ for(const q of qmap.values())need((q.scenarioId===null&&!seen.has(q.id))||(seen.has(q.id)&&groupIds.has(q.scenarioId)));
+ return {qmap,groups,figures};
+}
 async function inspect(raw,d){
+ if(d.units)return inspectBundle(raw,d);
  need(typeof raw==='string'&&utf(raw).length<250000&&await hex(utf(raw))===d.pin);
  const x=JSON.parse(raw);need(exact(x,['schemaVersion','grade','unit','resource','scope','questions','scenarios'])&&x.schemaVersion===2&&x.grade===11&&x.unit===d.unit&&x.resource===d.resource&&x.scope==='ungraded-protected-learning'&&Array.isArray(x.questions)&&x.questions.length===d.count&&Array.isArray(x.scenarios)&&x.scenarios.length===d.groups);
  const qmap=new Map(),groups=[],figures=new Map(),seen=new Set();
@@ -63,12 +94,12 @@ export function createProtectedPracticeV2({provider=null,descriptors=[],urlAPI=g
    const bank=await inspect(response.payload,d);need(at===revision&&(!uid||uid===response.uid));uid=response.uid;
    if(!subscriptions.has(resource)){const stop=await provider.observe(next=>{if(next!==uid)clear()},resource);need(typeof stop==='function');if(at!==revision){stop();throw Error('Session changed')}if(subscriptions.has(resource))stop();else subscriptions.set(resource,stop);}
    need(at===revision&&uid===response.uid);loaded.set(resource,bank);if(!interval)interval=setInterval(()=>verifyAll().catch(()=>{}),15000);
-   return {resource,unit:d.unit,questions:[...bank.qmap.values()].map(q=>({id:q.id,grade:q.grade,unit:q.unit,topic:q.topic,type:q.type,stem:q.stem,options:q.options.map(o=>({...o})),scenarioId:q.scenarioId})),scenarios:bank.groups.map(s=>({...s,members:[...s.members]})),scope:'ungraded-protected-learning'};
-  }catch{if(at===revision)clear();throw Error('Protected practice unavailable')}
+   return {resource,...(d.units?{units:[...d.units]}:{unit:d.unit}),questions:[...bank.qmap.values()].map(q=>({id:q.id,grade:q.grade,unit:q.unit,topic:q.topic,type:q.type,stem:q.stem,options:q.options.map(o=>({...o})),scenarioId:q.scenarioId})),scenarios:bank.groups.map(s=>({...s,members:[...s.members]})),scope:'ungraded-protected-learning'};
+  }catch(e){const absent=d?.resource===OPTIONAL_RESOURCE&&!loaded.has(resource)&&e?.code==='PSN_OPTIONAL_UNAVAILABLE';if(at===revision)clear();if(absent){const out=Error('Optional protected resource unavailable');out.code='PSN_OPTIONAL_UNAVAILABLE';throw out}throw Error('Protected practice unavailable')}
  }
  async function verifyAll(){const at=revision;for(const resource of [...loaded.keys()]){need(at===revision);await load(resource);}need(at===revision);return true}
  async function feedback(resource,id,selected){need(loaded.has(resource)&&typeof selected==='string'&&'ABCD'.includes(selected)&&selected.length===1);await load(resource);const q=loaded.get(resource)?.qmap.get(id);need(q);return {correctOptionId:q.correctOptionId,explanation:q.explanation,selected,correct:selected===q.correctOptionId};}
  async function displayFigure(resource,scenarioId,container){need(loaded.has(resource));await load(resource);const f=loaded.get(resource)?.figures.get(scenarioId);need(f&&container?.ownerDocument);const img=container.ownerDocument.createElement('img');img.alt=f.alt;const src=urlAPI.createObjectURL(new Blob([f.bytes],{type:'image/png'}));objects.add(src);images.add(img);img.src=src;container.append(img);return img;}
  function destroy(){clear();for(const [t,e,f] of events)t.removeEventListener(e,f);events.length=0;listeners.clear();}
- return Object.freeze({load,feedback,displayFigure,releaseFigures,clear,destroy,verifyAll,onUnavailable(fn){listeners.add(fn);return()=>listeners.delete(fn)}});
+ return Object.freeze({load,feedback,displayFigure,hasFigure(resource,scenarioId){return loaded.get(resource)?.figures.has(scenarioId)===true},releaseFigures,clear,destroy,verifyAll,onUnavailable(fn){listeners.add(fn);return()=>listeners.delete(fn)}});
 }

@@ -3,7 +3,8 @@
 import config from './protected-unit11-config.mjs';
 const RESOURCE='unit11-1-first10';
 const EIGHT='unit09-10-approved-eight';
-const ALLOWED=new Set([RESOURCE,EIGHT,"unit11-2-reviewed-ten","unit12-1-reviewed-ten","unit13-1-reviewed-eight","unit14-1-reviewed-three","unit12-2-reviewed-eight","unit13-2-reviewed-six","unit14-2-reviewed-three","unit11-3-reviewed-sixteen"]);
+const OPTIONAL='units03-06-11to14-reviewed-thirty-nine';
+const ALLOWED=new Set([RESOURCE,EIGHT,"unit11-2-reviewed-ten","unit12-1-reviewed-ten","unit13-1-reviewed-eight","unit14-1-reviewed-three","unit12-2-reviewed-eight","unit13-2-reviewed-six","unit14-2-reviewed-three","unit11-3-reviewed-sixteen",OPTIONAL]);
 const originConfigured=Boolean(config&&config.origin===location.origin&&
  location.protocol==='https:'&&
  /^[a-z0-9-]+$/.test(config.firebaseConfig?.projectId||''));
@@ -43,7 +44,8 @@ export async function read(resource=RESOURCE){
  if(config.appCheckSiteKey)headers['X-Firebase-AppCheck']=(await checkSdk.getToken(appCheck,false)).token;
  const base='https://firestore.googleapis.com/v1/projects/'+config.firebaseConfig.projectId+'/databases/(default)/documents/protectedGrade11Practice/'+resource;
  const res=await fetch(base,{method:'GET',headers,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
- if(!res.ok||a.currentUser?.uid!==u.uid)throw Error('Protected access unavailable or revoked.');
+ if(a.currentUser?.uid!==u.uid)throw Error('Protected access unavailable or revoked.');
+ if(!res.ok){const e=Error('Protected access unavailable or revoked.');if(resource===OPTIONAL&&(res.status===403||res.status===404))e.code='PSN_OPTIONAL_UNAVAILABLE';throw e}
  const doc=await res.json();
  // Response parsing may yield after a sign-out or identity change. Recheck before returning bytes.
  if(a.currentUser!==u||a.currentUser?.uid!==u.uid||!a.currentUser?.emailVerified)throw Error('Session changed');

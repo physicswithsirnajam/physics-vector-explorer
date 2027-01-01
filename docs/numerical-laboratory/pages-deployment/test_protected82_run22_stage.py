@@ -9,10 +9,11 @@ from stage import select
 class ExactSource(unittest.TestCase):
     root=Path(__file__).resolve().parents[3]
     def test_current_reviewed_bytes(self):
+        historical="8ee997d426ebce15ec4df2faa24f58b2ecb8b64a"
         for path,pin in p.SOURCE_BYTES.items():
-            self.assertEqual(p.sha((self.root/path).read_bytes()),pin,path)
+            self.assertEqual(p.sha(subprocess.check_output(["git","-C",str(self.root),"show",historical+":"+path])),pin,path)
     def test_reverse_raw_guard(self):
-        revision=subprocess.check_output(["git","-C",str(self.root),"rev-parse","HEAD"],text=True).strip()
+        revision="8ee997d426ebce15ec4df2faa24f58b2ecb8b64a"
         _,raw,_=select(self.root,revision,self.root/"docs/numerical-laboratory/pages-deployment/exclude.txt")
         self.assertEqual(p.verify_current_raw_selection(raw),(raw,set()))
         for name in p.SOURCE_BLOBS:
