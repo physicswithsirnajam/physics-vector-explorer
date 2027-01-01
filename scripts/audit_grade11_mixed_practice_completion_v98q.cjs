@@ -46,9 +46,13 @@ function staticGate(){
 async function verifyLogo(page){
  const logo=page.locator('header img[src*="physics-with-sir-najam-logo.png"], header img[src*="physics-with-sir-najam-official-logo.png"]').first();
  assert.equal(await logo.count(),1,'original Physics with Sir Najam logo visibly included');
- await logo.waitFor({state:'visible',timeout:12000});
- assert.equal(await logo.evaluate(e=>e.complete&&e.naturalWidth>0),true,'official image bytes load');
- assert.ok((await logo.getAttribute('alt')||'').trim().length>=8,'logo must have meaningful alternative text');
+ assert.ok((await logo.getAttribute('alt')||'').trim().length>=8,'retained original logo has meaningful alternative text');
+ const canonical=page.locator('#psn-global-nav img[src*="physics-with-sir-najam-official-logo.png"]');
+ await canonical.waitFor({state:'visible',timeout:12000});
+ assert.equal(await canonical.count(),1);
+ await page.waitForFunction(()=>{const e=document.querySelector('#psn-global-nav img[src*="physics-with-sir-najam-official-logo.png"]');return e?.complete&&e.naturalWidth>0;});
+ assert.match(await canonical.evaluate(e=>e.closest('a')?.textContent||''),/Physics with Sir Najam/,'Canonical decorative brand image has accessible adjacent brand text');
+ assert.equal(await logo.isVisible(),false,'No duplicate header logo while canonical nav shown');
 }
 async function snapshot(page,phase,alerts){
  for(const width of [1280,390,320]){

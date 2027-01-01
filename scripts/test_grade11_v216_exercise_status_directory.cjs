@@ -156,7 +156,7 @@ async function testView(browser,base,width,unitValue){
   await page.getByRole('button',{name:'Open unit resources menu'}).click();
   await page.waitForFunction(()=>(
    document.querySelector('.psn-drawer-loading')?.textContent||''
-  ).includes('unit menus'),null,{timeout:18000});
+  ).includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('.psn-drawer-future[data-psn-unit]').length===4,null,{timeout:18000});
   if(unitValue!=='all'&&unitValue!=='7'){
    const u=page.locator('.psn-drawer-unit[data-psn-unit="'+unitValue+'"]');
    assert.equal(await u.count(),1);

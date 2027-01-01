@@ -85,6 +85,50 @@ const server=http.createServer((req,res)=>{
   fs.createReadStream(loc).pipe(res);
  }catch{res.writeHead(404);res.end('Not found')}
 });
+// Independent resource/access oracle for the retained catalogue and explicit
+// existing Unit 7/8 lesson/practice routes. Counts of duplicate DOM cards are
+// not a proxy for access or loss of a destination.
+const activeUnits=grade.units.filter(u=>u.unit>=1&&u.unit<=10);
+function expectedResourceRows(units){
+ const rows=[...new Set(units.flatMap(u=>u.resourceIds||[]))].map(id=>catalog.resources.find(x=>x.id===id));
+ for(const u of units){
+  if(u.practicePreviewStatus==='public-provisional')rows.push(...(u.previewResources||[]));
+  if(u.unit===7||u.unit===8){
+   rows.push({href:u.learningPreviewHref,access:'public-link'},...u.additionalLearningPreviews.map(t=>({href:t.href,access:'public-link'})));
+   rows.push({href:u.practiceHref||'../build-your-physics-test.html?unit='+u.unit,access:'public-link'});
+  }
+  if(u.unit===8)rows.push({href:'./unit-08-v332-guide-set3-selfcheck.html',access:'public-link'},{href:'./unit-08-v337-topic82-83-set4-selfcheck.html',access:'public-link'});
+ }
+ for(const u of units.filter(u=>u.unit>=7)){
+  const href=u.practiceHref||'../build-your-physics-test.html?unit='+u.unit;
+  if(!rows.some(x=>x?.href===href))rows.push({href,access:'public-link'});
+ }
+ return rows.filter(Boolean);
+}
+function resourceKey(row,base){const url=new URL(row.href,base);assert.equal(url.origin,new URL(base).origin);return url.href+'|'+(row.access||'public-link');}
+function requireSameKeys(actual,expected){assert.deepEqual([...new Set(actual)].sort(),[...new Set(expected)].sort());assert.equal(new Set(actual).size,actual.length,'Resource list must not retain duplicate destination/access pairs');}
+function expectedCardKeys(u,base){
+ const hrefs=[];
+ if(u.landingHref||u.learningPreviewHref)hrefs.push(u.landingHref||u.learningPreviewHref);
+ if(u.questionBankCount||u.partialTestBuilderMcqCount)hrefs.push('../build-your-physics-test.html?unit='+u.unit);
+ const lab=catalog.resources.find(r=>r.kind==='numerical-laboratory'&&r.access==='public-link'&&u.resourceIds?.includes(r.id));
+ if(lab)hrefs.push(lab.href);
+ if(u.simulationCount>0&&u.simulationHref)hrefs.push(u.simulationHref);
+ if((u.directYouTubeCount||0)+(u.legacyVideoPageCount||0)+(u.originalPdfCount||0)+(u.originalExternalReadingCount||0)&&u.originalReferenceHref)hrefs.push(u.originalReferenceHref);
+ return hrefs.map(href=>resourceKey({href,access:'public-link'},base));
+}
+async function assertFocusedResources(page,n,legacyRows){
+ const u=activeUnits.find(u=>u.unit===n),base=page.url();
+ const rows=expectedResourceRows([u]);assert.equal(rows.length,legacyRows,'Retain the original resource records');
+ const cardExpected=expectedCardKeys(u,base);
+ const actualCard=await page.locator('#hub-units article a[href]').evaluateAll(xs=>xs.map(a=>a.href+'|public-link'));
+ requireSameKeys(actualCard,cardExpected);
+ const expected=rows.map(r=>resourceKey(r,base)).filter(k=>!cardExpected.includes(k));
+ const actual=await page.locator('#hub-resources .hub-resource').evaluateAll(xs=>xs.map(a=>a.href+'|'+a.querySelector('.hub-access-pill').dataset.access));
+ requireSameKeys(actual,expected);
+ assert.deepEqual([...new Set([...actual,...actualCard])].sort(),[...new Set([...rows.map(r=>resourceKey(r,base)),...cardExpected])].sort());
+ if(expected.length){const uniq=[...new Set(expected)];assert.throws(()=>requireSameKeys(uniq.slice(1),uniq),'Missing route negative control');assert.throws(()=>requireSameKeys([...uniq,uniq[0]],uniq),'Duplicate route negative control');assert.throws(()=>requireSameKeys(uniq.map((k,i)=>i===0?k.replace(/\|[^|]+$/,'|unauthorized-mutation'):k),uniq),'Access-label mutation negative control');}
+}
 async function browserChecks(){
  await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',err=>err?reject(err):resolve()));
  let browser;
@@ -94,29 +138,28 @@ async function browserChecks(){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/portal/__v96b_test__.html',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('hub-linked-units')?.textContent==='10');
-  assert.equal(await page.locator('#hub-unit-filter option').count(),11,'All plus ten study/practice units');
+  assert.deepEqual(await page.locator('#hub-unit-filter option').evaluateAll(xs=>xs.map(x=>x.value)),['all',...Array.from({length:14},(_,i)=>String(i+1))],'All plus 14 individually mapped units');
   assert.equal(await page.locator('#hub-units article').count(),10);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0,'Do not eagerly list 62 links');
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').getAttribute('open'),null,'Advanced links collapsed initially');
   assert.equal(await page.locator('.hub-optional-guide').getAttribute('open'),null,'Learning path collapsed initially');
   await page.locator('#hub-unit-filter').selectOption('8');
-   assert.equal(await page.locator('#hub-resources .hub-resource').count(),13,'Unit8 should include 10 lessons + central ungraded builder + Set3 + new standalone Set4');
+   await assertFocusedResources(page,8,13);
     assert.equal(await page.locator('#hub-resources a[href*="unit-08-v337-topic82-83-set4-selfcheck.html"]').count(),1,'Unit8 Set4 must appear exactly once in Learning Hub');
    assert.equal(await page.locator('#hub-units article').count(),1);
    await page.locator('#hub-unit-filter').selectOption('7');
    assert.equal(await page.locator('#hub-units article').count(),1);
-   assert.equal(await page.locator('#hub-resources .hub-resource').count(),4,
-     'Unit7 resource list must contain 3 original study lessons plus the live 54-MCQ ungraded practice');
-   const unit7Hrefs=await page.locator('#hub-resources .hub-resource').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+   await assertFocusedResources(page,7,4);
+   const unit7Hrefs=await page.locator('#hub-resources .hub-resource,#hub-units article a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
    assert.equal(unit7Hrefs.filter(x=>x.includes('build-your-physics-test.html?unit=7')).length,1,
      'Unit7 ungraded Test Builder route must be visible exactly once');
    assert.ok((await page.locator('#hub-units').innerText()).includes(require('./lib/grade11-live-inventory.cjs').counts.get(7)+' provisional MCQs'));
    await page.locator('#hub-unit-filter').selectOption('6');
   assert.equal(await page.locator('#hub-units article').count(),1);
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),3);
+  await assertFocusedResources(page,6,3);
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),false);
   assert.match(await page.locator('#hub-selection-status').textContent(),/Unit 6.*provisional practice/i);
-  const unit6Hrefs=await page.locator('#hub-resources .hub-resource').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+  const unit6Hrefs=await page.locator('#hub-resources .hub-resource,#hub-units article a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
   assert.ok(unit6Hrefs.some(x=>x.includes('unit-06-learning-desk-v95a.html')));
   assert.ok(unit6Hrefs.some(x=>x.includes('build-your-physics-test.html?unit=6')));
   assert.ok(unit6Hrefs.some(x=>x.includes('simulations.html?unit=6')));
@@ -124,13 +167,25 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts a[href*="unit-06-topic-6"][href$="-preview.html"]').count(),7);
   await page.locator('#hub-unit-filter').selectOption('2');
   assert.equal(await page.locator('#hub-units article').count(),1);
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),8);
+  await assertFocusedResources(page,2,8);
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),true,'Unit6 extras hidden for other unit');
+  for(const n of [11,12,13,14]){
+   const u=grade.units.find(x=>x.unit===n);
+   assert.match(await page.locator('#hub-unit-filter option[value="'+n+'"]').textContent(),/not released/i);
+   await page.locator('#hub-unit-filter').selectOption(String(n));
+   assert.match(await page.locator('#hub-selection-status').textContent(),/not released/i);
+   assert.equal(await page.locator('#hub-units article').count(),0);
+   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
+   const links=await page.locator('#hub-units .hub-planned-unit a[href]').evaluateAll(xs=>xs.map(a=>a.href));
+   assert.deepEqual(links,[new URL(u.originalReferenceHref,page.url()).href],'Exact legacy reference only; no learning desk, bank or simulation activation');
+  }
   await page.locator('#hub-unit-filter').selectOption('all');
   assert.equal(await page.locator('#hub-units article').count(),10);
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
   await page.locator('#hub-browse-all').click();
-  assert.equal(await page.locator('#hub-resources .hub-resource').count(),86,'Retain 83 earlier resources and add three Unit10 study/practice routes');
+  const allRows=expectedResourceRows(activeUnits);
+  assert.equal(allRows.length,86,'Retain all historical 86 source resource records');
+  requireSameKeys(await page.locator('#hub-resources .hub-resource').evaluateAll(xs=>xs.map(a=>a.href+'|'+a.querySelector('.hub-access-pill').dataset.access)),allRows.map(r=>resourceKey(r,page.url())));
   assert.equal(await page.locator('#hub-browse-all').getAttribute('aria-expanded'),'true');
   await page.locator('#hub-browse-all').click();
   assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);

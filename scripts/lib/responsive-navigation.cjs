@@ -79,31 +79,75 @@ async function verifyResponsiveNavigation(page, base, surfaces, snapshot=async()
       await close.waitFor({state:'visible'});
       await assertVisibleFocus(page);
       assert.equal(await close.evaluate(node=>document.activeElement===node),true);
+      const tools=drawer.locator('.psn-drawer-tools');
+      const toolsSummary=tools.locator(':scope > summary');
+      await page.waitForFunction(()=>document.querySelectorAll('#psn-resource-drawer .psn-drawer-unit[data-psn-unit]').length===10&&document.querySelectorAll('#psn-resource-drawer .psn-drawer-future[data-psn-unit]').length===4);
+      assert.equal(await tools.getAttribute('open'),null,'Tools initially collapsed');
       await page.keyboard.press('Tab');
-      const browse = drawer.getByRole('button',{name:'Browse Grade XI units ↓'});
+      assert.equal(await toolsSummary.evaluate(node=>document.activeElement===node),true);
+      await assertVisibleFocus(page);
+      await page.keyboard.press('Tab');
+      const units=drawer.locator('.psn-drawer-unit[data-psn-unit]');
+      assert.equal(await units.first().locator(':scope > summary').evaluate(node=>document.activeElement===node),true,'Unit list directly follows collapsed tools');
+      await assertVisibleFocus(page);
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await toolsSummary.evaluate(node=>document.activeElement===node),true);
+      await page.keyboard.press('Enter');
+      assert.notEqual(await tools.getAttribute('open'),null);
+      const quick=tools.locator('.psn-drawer-quick a[href]');
+      assert.deepEqual(await readLinks(drawerLinks),expected);
+      for(let i=0;i<await quick.count();i++){
+        await page.keyboard.press('Tab');
+        assert.equal(await quick.nth(i).evaluate(node=>document.activeElement===node),true);
+        await assertVisibleFocus(page);
+      }
+      const browse=tools.getByRole('button',{name:'Back to unit list ↑'});
+      await page.keyboard.press('Tab');
       assert.equal(await browse.evaluate(node=>document.activeElement===node),true);
       await assertVisibleFocus(page);
       await page.keyboard.press('Enter');
-      const units = drawer.getByRole('heading',{name:'Grade XI unit resources',exact:true});
-      assert.equal(await units.evaluate(node=>document.activeElement===node),true);
+      const heading=drawer.getByRole('heading',{name:'Grade XI unit resources',exact:true});
+      assert.equal(await heading.evaluate(node=>document.activeElement===node),true);
+      assert.equal(await tools.getAttribute('open'),null,'Return closes tools');
       await assertVisibleFocus(page);
-      assert.ok(await drawer.evaluate(node=>node.scrollTop>0));
-      await browse.focus();
-      for (let i=0;i<expected.length;i++) {
-        // A released Laboratory shortcut may precede the global links.
-        await page.keyboard.press('Tab');
-        if (i===0 && await page.evaluate(()=>document.activeElement.textContent==='Unit 1 Numerical Laboratory')) {
-          await assertVisibleFocus(page);
-          await page.keyboard.press('Tab');
-        }
-        assert.equal(await drawerLinks.nth(i).evaluate(node=>document.activeElement===node),true);
-        await assertVisibleFocus(page);
+      await page.keyboard.press('Tab');
+      assert.equal(await units.first().locator(':scope > summary').evaluate(node=>document.activeElement===node),true);
+      // The lab route can legitimately auto-open its active Unit 1.
+      // Native Enter must toggle in either starting state, not blindly open.
+      const firstWasOpen=await units.first().getAttribute('open')!==null;
+      await page.keyboard.press('Enter');
+      assert.equal(await units.first().getAttribute('open')!==null,!firstWasOpen,'Native Enter toggles an initially open or closed unit');
+      if(firstWasOpen){
+        await page.keyboard.press('Enter');
+        assert.notEqual(await units.first().getAttribute('open'),null,'Second Enter reopens the active unit');
       }
+      await units.nth(1).locator(':scope > summary').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await units.first().getAttribute('open'),null);
+      assert.notEqual(await units.nth(1).getAttribute('open'),null);
+      // Native toggle dispatch is asynchronous. Require the actual focus to be
+      // fully revealed by the next bounded layout opportunity; do not replace
+      // the geometry/focus-visible assertion or move focus in the test.
+      await page.waitForFunction(()=>{
+        const focus=document.activeElement,rect=focus.getBoundingClientRect();
+        const drawer=document.getElementById('psn-resource-drawer'),view=drawer.getBoundingClientRect();
+        return focus.closest('[data-psn-unit]')?.dataset.psnUnit==='2'&&rect.top>=Math.max(0,view.top)-1&&rect.bottom<=Math.min(innerHeight,view.bottom)+1;
+      },null,{timeout:500});
+      await assertVisibleFocus(page);
+      await page.keyboard.press('Enter');
       await snapshot(page,surface,width,'drawer');
       await close.focus();
+      const last=drawer.locator('.psn-drawer-future[data-psn-unit="14"] > summary');
+      const beforeLast=await last.evaluate(node=>{
+        const d=node.closest('#psn-resource-drawer'),r=node.getBoundingClientRect(),v=d.getBoundingClientRect();
+        return {scroll:d.scrollTop,below:r.bottom>Math.min(innerHeight,v.bottom)+1,above:r.top<Math.max(0,v.top)-1};
+      });
       await page.keyboard.press('Shift+Tab');
+      assert.equal(await last.evaluate(node=>document.activeElement===node),true,'Reverse Tab wraps to the exact last drawer control');
       await assertVisibleFocus(page);
-      assert.ok(await drawer.evaluate(node=>node.scrollTop>0),'reverse Tab should scroll to the last drawer control');
+      const afterScroll=await drawer.evaluate(node=>node.scrollTop);
+      if(beforeLast.below)assert.ok(afterScroll>beforeLast.scroll,'Reverse Tab must reveal a last control clipped below the drawer');
+      if(beforeLast.above)assert.ok(afterScroll<beforeLast.scroll,'Reverse Tab must reveal a last control clipped above the drawer');
       await page.keyboard.press('Tab');
       assert.equal(await close.evaluate(node=>document.activeElement===node),true);
       await assertVisibleFocus(page);

@@ -83,16 +83,30 @@ if(location.search==='?fixture=student'){
    await p.goto(base+desk(1));
    const toggle=p.getByRole('button',{name:'Open unit resources menu'});
    await toggle.press('Enter');
-   const quick=p.getByRole('navigation',{name:'Quick physics learning links'});
-   await linkAt(quick,9).waitFor({state:'visible'});
-   assert.equal(await quick.getByRole('link',{name:/^Unit \d+ Numerical Laboratory$/}).count(),9,'quick lab scope');
+   const drawer=p.locator('#psn-resource-drawer');
+   await p.waitForFunction(()=>{
+    const t=document.querySelector('.psn-drawer-loading')?.textContent||'';
+    return t.includes('Unable to load')||(t.includes('units with study or provisional practice')&&document.querySelectorAll('.psn-drawer-unit[data-psn-unit]').length===10);
+   });
+   // The isolated synthetic fixture has ten available units, nine Lab routes,
+   // and deliberately no planned future rows. A fallback does not pass.
+   assert.equal(await drawer.locator('.psn-drawer-fallback').count(),0,'drawer must load complete catalogue');
+   assert.deepEqual(await drawer.locator('.psn-drawer-unit[data-psn-unit]').evaluateAll(xs=>xs.map(x=>Number(x.dataset.psnUnit))),[...nine,10]);
+   assert.equal(await drawer.locator('.psn-drawer-future').count(),0,'fixture contains no future units');
+   const quick=drawer.locator('.psn-drawer-quick');
+   assert.equal(await quick.getAttribute('aria-label'),'Quick physics learning links');
+   assert.equal(await quick.locator('a').filter({hasText:/^Unit \d+ Numerical Laboratory$/}).count(),0,'canonical public Lab links must not be repeated in tools');
+   const canonical=drawer.locator('.psn-drawer-unit [data-psn-stage="EXPLORE"] a').filter({hasText:/^Unit \d+ Numerical Laboratory$/});
+   assert.equal(await canonical.count(),nine.length,'exactly nine canonical Lab entries');
+   assert.deepEqual((await canonical.evaluateAll(xs=>xs.map(a=>[a.href,a.dataset.psnAccess]))).sort(),nine.map(n=>[href(n),'public-link']).sort(),'all nine exact public Lab destinations, no duplicates or access changes');
    for(const n of nine){
-    await checkLink(linkAt(quick,n),n,'quick');
+    await checkLink(linkAt(drawer,n),n,'canonical drawer',false);
     const unit=p.locator('#psn-resource-drawer [data-psn-unit="'+n+'"]');
     if(!(await unit.evaluate(x=>x.open)))await unit.locator('summary').first().press('Enter');
     const stage=unit.locator('[data-psn-stage="EXPLORE"]');
     if(!(await stage.evaluate(x=>x.open)))await stage.locator('summary').press('Enter');
     await checkLink(linkAt(unit,n),n,'drawer');
+    assert.equal(await linkAt(unit,n).getAttribute('data-psn-access'),'public-link','canonical Lab stays public-link');
    }
    assert.equal(await p.locator('#psn-resource-drawer [data-psn-unit="10"]').getByRole('link',{name:/Numerical Laboratory/i}).count(),0);
    await p.locator(".psn-drawer-close").press("Enter");

@@ -122,8 +122,10 @@ assert.ok(builder.includes('all '+expectedUnit+' provisional source-matched MCQs
  'Builder provisional science/SLO notice stale');
 assert.ok(nav.includes('unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54'),
  'Unit7 practice must remain discoverable in the navigation resource drawer');
-assert.ok(nav.includes('Unit 7 has '+expectedUnit+' provisional ungraded Test Builder MCQs'),
- 'Sidebar accessibility summary stale');
+const navCountMarkers=["unit.questionBankCount||unit.partialTestBuilderMcqCount||0", "count+' provisional MCQs'", "'psn-drawer-unit-status'", "name.append(status)", "summary.append(name,indicator)", "individual teacher signoffs", "unit.unit===7&&preview&&unit.partialTestBuilderMcqCount>=54"];
+ const navCountContract=s=>navCountMarkers.every(m=>s.includes(m));
+ assert.ok(navCountContract(nav),"Unit7 native summary derives catalogue count and keeps provisional teacher hold");
+ for(const marker of navCountMarkers)assert.equal(navCountContract(nav.split(marker).join("REMOVED_CONTRACT")),false,"negative mutation must fail: "+marker);
 assert.ok(engine.includes('Unit 7 provisional practice caution:</strong> '+expectedUnit),
  'Critical: student question-report academic warning must use current Unit7 count');
 assert.ok(engine.includes('unit7SloAuditNote'),

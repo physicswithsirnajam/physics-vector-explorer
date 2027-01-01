@@ -50,6 +50,7 @@ async function main() {
     for (const [key, destination] of destinations) {
       await page.goto(lab);
       await page.getByRole('button', {name:'Open unit resources menu'}).click();
+      await page.locator('#psn-resource-drawer .psn-drawer-tools > summary').click();
       const link = page.locator('#psn-resource-drawer [data-psn-global-destination="'+key+'"]');
       await link.focus();
       await page.keyboard.press('Enter');
@@ -77,13 +78,18 @@ async function main() {
     }
     await page.goto(base + 'portal/exam-quick-access.html');
     await snapshot('exam-quick-access');
-    await page.locator('#unit-list [data-unit="1"] [data-kind="numericals"] [data-unit1-lab]').click();
+    const examLab=page.locator('#unit-list [data-unit="1"]').getByRole('link',{name:'Unit 1 Numerical Laboratory',exact:true});
+    await expect(examLab).toHaveCount(1);
+    await expect(examLab).toHaveAttribute('href','../numerical-laboratory/interface/');
+    await examLab.click();
     await expect(page).toHaveURL(lab);
     assert.equal(context.pages().length, 1);
     await page.goto(activity);
     await expect(page.locator('#source-line')).toContainText('PHYS11-U01-EX01');
     await expect(page.getByRole('navigation', {name:'Breadcrumb'})).toBeVisible();
-    await expect(page.getByRole('link', {name:'Return to Unit Learning Desk'})).toHaveAttribute('href', '../../portal/unit-01.html');
+    const deskReturn=page.getByRole('link', {name:'Return to Unit Learning Desk'});
+    await expect(deskReturn).toBeVisible();
+    assert.deepEqual(await deskReturn.evaluate(a=>[a.href,a.target]),[desk,''],'Exact same-tab Unit 1 desk destination, regardless of relative or absolute href serialization');
     await snapshot('laboratory-desktop');
     const drawer = page.locator('#psn-resource-drawer');
     const trigger = page.getByRole('button', {name:'Open unit resources menu'});
@@ -94,7 +100,8 @@ async function main() {
     assert.notEqual(focus, 'none');
     await expect(drawer.locator('details[data-psn-unit="1"]')).toHaveAttribute('open', '');
     await expect(drawer.locator('[data-psn-unit="1"] a[aria-current="page"]')).toHaveText('Unit 1 Numerical Laboratory');
-    await expect(drawer.locator('.psn-drawer-quick a').first()).toHaveText('Unit 1 Numerical Laboratory');
+    const unit1LabLinks=await drawer.locator('a[href]').evaluateAll((links,destination)=>links.filter(a=>a.href===destination).map(a=>a.textContent),lab);
+    assert.deepEqual(unit1LabLinks,['Unit 1 Numerical Laboratory'],'Exactly one canonical Unit 1 destination, without affecting other unit-specific Lab routes');
     await snapshot('laboratory-units-menu');
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
@@ -173,6 +180,7 @@ async function main() {
 
     await page.goto(base + 'portal/unit-06-topic-61-preview.html');
     await page.getByRole('button', {name:'Open unit resources menu'}).click();
+    await drawer.locator('.psn-drawer-tools > summary').click();
     await drawer.locator('[data-psn-global-destination="revision"]').click();
     await expect(page).toHaveURL(base + 'portal/exam-quick-access.html');
 
@@ -193,7 +201,14 @@ async function main() {
     await expect(page.locator('#choices input:checked')).toHaveCount(1);
     await expect(page.locator('#quiz')).toBeVisible();
     await page.getByRole('button', {name:'Open unit resources menu'}).click();
-    const labShortcut = drawer.locator('.psn-drawer-quick').getByRole('link', {name:'Unit 1 Numerical Laboratory'});
+    await expect(drawer.locator('.psn-drawer-unit[data-psn-unit="1"]')).toHaveCount(1);
+    const labUnit=drawer.locator('.psn-drawer-unit[data-psn-unit="1"]');
+    if(await labUnit.getAttribute('open')===null)await labUnit.locator(':scope > summary').click();
+    const labShortcut = labUnit.locator('a[href*="numerical-laboratory/interface/"]').filter({hasText:'Unit 1 Numerical Laboratory'});
+    const labStage=labUnit.locator('.psn-drawer-stage').filter({has:page.locator('a[href*="numerical-laboratory/interface/"]').filter({hasText:'Unit 1 Numerical Laboratory'})});
+    await expect(labStage).toHaveCount(1);
+    if(await labStage.getAttribute('open')===null)await labStage.locator(':scope > summary').click();
+    await expect(labShortcut).toHaveCount(1);
     await expect(labShortcut).toBeVisible();
     const confirm = page.waitForEvent('dialog').then(dialog => dialog.accept());
     await labShortcut.click();
