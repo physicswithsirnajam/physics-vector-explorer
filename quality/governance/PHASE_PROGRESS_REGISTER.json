@@ -4602,6 +4602,114 @@
         }
       ],
       "boundary": "No new questions, scenarios, activities, permissions, protected student activation or comprehensive Phase A completion. All historical component identities, approvals and holds preserved."
+    },
+    "run21VerifiedDeliveryIncrement": {
+      "asOf": "2027-01-01",
+      "recordType": "additive_verified_delivery_increment",
+      "precedence": "Run 21 is the current independently verified production baseline. Run 20 and earlier checkpoints remain historical; all outstanding continuation duties remain applicable.",
+      "verifiedProduction": {
+        "runNumber": 21,
+        "actionsRun": 53093222762,
+        "sourcePR": 609,
+        "sourceRevision": "7193049c1761cb7bf1e6b64a9bfcd5fb89199118",
+        "approvedPrivateTransportCommit": "63cce23f9717f58373cd0a000d74f363f6fc99ee",
+        "workflowUrl": "https://github.com/physicswithsirnajam/physics-vector-explorer/actions/runs/53093222762",
+        "completedJobs": 3,
+        "completedJobIds": [
+          164409339024,
+          164409392981,
+          164418904858
+        ],
+        "exactPostMergeCIWorkflowsPassed": 101,
+        "signedInventorySha256": "afe4da01bb0706003d485d9fb2e7130334d45f7915bf60e219a2f869544e54d9",
+        "signedPublicArchiveSha256": "6e8083fae8bd221b7be5b9ef9e44f8283adc2a0deb9895045a790e4c970b8e01",
+        "canonicalPublicMapSha256": "e1f06ca2a297343d56ead548a7e0e90b30c98090329dd11d675c011070ed1941",
+        "stageProofSha256": "b541b641c755f1607508352c1f509cf30785a22e1a8c4b7b2fc008fdf21b3087",
+        "reviewedStageArtifact": {
+          "id": 18383304513,
+          "bytes": 10066101,
+          "sha256": "ace8cb27ea7ab65bf6ca15141a47ecb4e6c5f793bb151755e07943ad8c014d75"
+        },
+        "publicFilesSha256AndExactSizeVerified": 460,
+        "unchangedFromRun20": 455,
+        "changedPaths": [
+          "build-your-physics-test.html",
+          "portal/learning-hub.js",
+          "practice-engine/index.html",
+          "shared/navigation.css",
+          "shared/navigation.js"
+        ],
+        "exactChangedPathHashesVerified": 5,
+        "httpRequests": 481,
+        "denialProbe404Count": 21,
+        "publicAuditReceiptSha256": "9dc52565e15faf420049b53d6a51233add9cd74193f25c9d9908a8e14a73413a",
+        "publicationSwitchEnabledAfterCloseout": false,
+        "bothInventoryPinsVerified": true,
+        "rollback": "Authenticated Run 20 predecessor retained.",
+        "publicCounts": {
+          "provisionalMCQs": 3206,
+          "completeLinkedScenarioGroups": 210,
+          "nonLinkedQuestions": 2368,
+          "linkedScenarioQuestions": 838,
+          "activeCentralUnits": 10,
+          "catalogueUnitEntries": 14,
+          "unit8MCQs": 465,
+          "unit8CompleteLinkedScenarios": 46,
+          "numericalLaboratoryActivities": 112,
+          "numericalLaboratoryUnitShortcuts": 10,
+          "simulationReturnPages": 30,
+          "standaloneSimulations": 31,
+          "enhancedLearningLabsRetained": 9,
+          "privateSessionChallengesActivated": 0
+        },
+        "discovery": {
+          "portal": "https://physicswithsirnajam.github.io/physics-vector-explorer/portal/",
+          "practice": "https://physicswithsirnajam.github.io/physics-vector-explorer/build-your-physics-test.html?unit=1",
+          "practiceEngine": "https://physicswithsirnajam.github.io/physics-vector-explorer/practice-engine/index.html?unit=9",
+          "ordinaryJourney": "Open Build a Test, then Units & Resources. The drawer shows ten active provisional units and four not released, with Learn, Explore, Practise, Prepare and Track groups. Unit 1 shows 275 eligible questions; Unit 9 practice loads 311 eligible questions with ungraded readiness. Escape closes the drawer and restores trigger focus. The private portal still requires normal sign-in/enrollment.",
+          "verificationBoundary": "Five exact actual public presentation bytes and signed-out desktop browser journey verified. Earlier scoped mobile/tablet/projector viewport and synthetic enrolled Hub navigation checks remain separate; no genuine enrolled production learner or physical-device acceptance inferred."
+        }
+      },
+      "automationCloseout": {
+        "automatedPinSaveAndIndependentReadback": false,
+        "bothManualPinSavesIndependentlyVerified": true,
+        "automatedSingleDispatchRegistered": true,
+        "personalEnvironmentApprovalsRetained": [
+          "pages-content",
+          "github-pages"
+        ],
+        "terminalSwitchResetAutomated": true,
+        "terminalSwitchFalseReadback": true,
+        "remainingManualExceptions": [
+          "Exact long inventory pin owner save after interrupted automation",
+          "Personal GitHub identity verification when prompted"
+        ],
+        "mandatoryOwnerOperations": [
+          "Personal signing",
+          "Personal recovery verification",
+          "Both protected-environment approvals"
+        ],
+        "permissionsExpanded": false,
+        "boundary": "Exact long-pin manual fallback retained; short switch and single dispatch succeeded automatically, terminal switch false independently read back with both inventory pins on fresh variable list. This is not broad automation reliability proof; continue bounded verified save/readback and stop safely on failure."
+      },
+      "deliveryContinuation": [
+        {
+          "scope": "Coherent five-path navigation and ordinary Builder/Engine presentation",
+          "state": "exact_live_verified_presentation",
+          "next": "Close only the scoped presentation increment after exact live verification. Preserve previous Q195, compact R6 and H04, all existing access boundaries and distinct wider V1/physical decisions."
+        },
+        {
+          "scope": "Protected eligible academic practice",
+          "state": "private_existing_approved_and_rights_cleared_not_activated",
+          "next": "Continue exact first eligible protected practice tranche, production entitlement, App Check, narrowly scoped rules, integration and separate publication/actual learner visibility gates; no public access exception or new approval."
+        },
+        {
+          "scope": "Wider academic and physical acceptance",
+          "state": "prior_open_gates_retained",
+          "next": "Retain all 14 units, 364 component identities, pending projector/print/assistive-technology acceptance, Phase A and existing academic/rights holds. Unit 11 Laboratory and Phase B remain held."
+        }
+      ],
+      "boundary": "No new MCQs, linked groups, Laboratory identities, protected student activation, permissions or scoring. No comprehensive Phase A completion or transfer of frozen/successor teaching approval."
     }
   }
 }
