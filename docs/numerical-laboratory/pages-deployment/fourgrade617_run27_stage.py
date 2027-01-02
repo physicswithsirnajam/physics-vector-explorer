@@ -47,12 +47,17 @@ def expected_map(old):
 
 OVERLAY_PINS = {'portal/index.html': '4b6f151fa3b2b49ceee4adcd3e1b1a41ef4c1a218b2c0e265247067dde5e92eb', 'portal/learning-catalog.json': 'e46e1b92ff307aae3cbf252e72935dd8c3a7cac7280c1626c60af6ff3551a209'}
 
+# Unit5 composition runs before this profile; the raw source remains pinned by
+# SOURCE_BLOBS/SOURCE_BYTES and the exact Git selection. This one intermediate
+# catalogue digest is independently measured from the actual reviewed composition.
+POST_COMPOSE_BYTES = {"portal/learning-catalog.json": "8f0f3cf96255652156e65076c31b5a0b1df1f99595a6a0ce0f6743762e5ff187"}
+
 def derive(site, final_paths, old, retained, reviewed_overlay):
     expected = expected_map(old)
     raw = set(final_paths)
     need(len(raw) == 411 and raw <= set(expected) and set(CHANGES) <= raw, "Wrong exact raw paths")
     for path,pin in SOURCE_BYTES.items():
-        need(sha((site/path).read_bytes()) == pin, "Wrong reviewed raw source bytes: " + path)
+        need(sha((site/path).read_bytes()) == POST_COMPOSE_BYTES.get(path, pin), "Wrong exact reviewed post-composition source bytes: " + path)
     for path,pin in Q195_CHANGES.items():
         need(sha((site/path).read_bytes()) == pin, "Changed Q195 bank")
     wanted = {p:pin for p,pin in old.items() if p not in CHANGES and (p not in raw or sha((site/p).read_bytes()) != pin)}
