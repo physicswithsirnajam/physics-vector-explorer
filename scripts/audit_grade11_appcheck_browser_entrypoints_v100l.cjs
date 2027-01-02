@@ -131,14 +131,22 @@ function inspect(snapshot){
   "shared/protected-unit11-config.mjs":"36dda8114ed6fc56b674efcb4114fea61c9b01b9f6b9a93419f8798cad062cb3",
   "shared/protected-unit11-provider.mjs":"7640218cc52bd8d306472ff7cd0edf4c71ca82d3acd97149ca03c6d49f03b21a"
  });
+ const protected342Pins=Object.freeze({...protected209Pins,
+  "shared/protected-cohort-descriptors.mjs":"8961d8458f187b4aff28cdd598aa9994bee63daec151bfc16eee3c2396a41950",
+  "shared/protected-practice-v2.mjs":"08d2022e8a60e48053b6c5b8e7bb091e452193beaaa5658647e7346fe7b844fb",
+  "shared/protected-unit11-config.mjs":"be961ab136d2a51733cd8c882df4d6f44b37755c0456fb490c19dda138f73b98",
+  "shared/protected-unit11-provider.mjs":"409eb0135ccc585ea196bb82010c0afc3c12ea0fd9bd64c2ad8560386800d9be",
+  "shared/protected-cohorts-ui.mjs":"94725d7b4379917703b2a006094a9c2256ed57f4c1837bbcb044cff2b7dfd6eb"
+ });
  const cohortPaths=Object.keys(protected82Pins).filter(p=>!future.includes(p));
  const configHash=typeof snapshot.javascriptFiles[future[0]]==='string'?crypto.createHash('sha256').update(snapshot.javascriptFiles[future[0]],'utf8').digest('hex'):null;
- const protected209=configHash===protected209Pins[future[0]];
+ const protected342=configHash===protected342Pins[future[0]];
+ const protected209=protected342||configHash===protected209Pins[future[0]];
  const protected155=protected209||configHash===protected155Pins[future[0]];
  const protected121=protected155||configHash===protected121Pins[future[0]];
  const protected82=protected121||configHash===protected82Pins[future[0]];
  const conditional=protected82||configHash===conditionalPins[future[0]];
- const expectedFuturePins=protected209?protected209Pins:protected155?protected155Pins:protected121?protected121Pins:protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
+ const expectedFuturePins=protected342?protected342Pins:protected209?protected209Pins:protected155?protected155Pins:protected121?protected121Pins:protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
  const expectedPaths=Object.keys(expectedFuturePins);
  if(!protected82)for(const p of cohortPaths)assert.ok(!tracked.has(p)&&!Object.hasOwn(snapshot.javascriptFiles,p),"Unreviewed protected cohort module: "+p);
 
