@@ -141,12 +141,12 @@ async function main() {
     // The page still receives no Firebase session, protected data or network writes.
     await page.route('**/portal/app.js?*', route => route.fulfill({
       contentType:'text/javascript',
-      body:`import {initLearningHub} from './learning-hub.js';
+      body:`import {initLearningHub,setHubEnrollment} from './learning-hub.js';
         for (const id of ['dashboard-screen','enrolled-learner-content','learning-hub']) {
           const node = document.getElementById(id);
           if (node) node.hidden = false;
         }
-        initLearningHub();`
+        document.body.dataset.psnEnrolledGrade='11'; initLearningHub(); setHubEnrollment(11);`
     }));
     await page.goto(base + 'portal/');
     const hub = page.locator('#learning-hub');

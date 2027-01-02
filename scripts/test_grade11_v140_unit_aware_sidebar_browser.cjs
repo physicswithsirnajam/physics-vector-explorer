@@ -152,13 +152,13 @@ async function main(){
     assert.equal(await row.count(),1,'One independently mapped planned unit');
     await row.locator('summary').click();
     assert.match(await row.innerText(),new RegExp('Unit '+n));
-    assert.match(await row.innerText(),/Not released/i);
+    assert.match(await row.innerText(),/Protected practice available/i);
     assert.equal(await row.locator('a[href*="build-your-physics-test"],a[href*="practice-engine"],a[href*="learning-desk"],a[href*="simulations.html"]').count(),0);
     // V140 original guard applies to the drawer, not to the separate Learning Hub.
     // Preserve the explicit no-unpublished-bank guard and truthful pending status.
     assert.equal(await row.getByRole('link',{name:/Build an MCQ Practice Test/}).count(),0,
       'Planned unit cannot show an unpublished MCQ bank');
-    assert.match(await row.locator('.psn-drawer-future-rows').innerText(),/No student learning desk or MCQ bank is linked yet; full release remains pending/);
+    assert.match(await row.locator('.psn-drawer-future-rows').innerText(),/Protected supporting practice is available for eligible enrolled learners; native learning resources remain in preparation/);
     const academicUnit=catalog.grades.find(g=>g.grade===11).units.find(u=>u.unit===n);
     assert.equal(academicUnit.status,'planned');assert.equal(academicUnit.questionBankCount,0);
     assert.equal(academicUnit.originalReferenceHref,'./legacy-hssc-resources.html?unit='+n,

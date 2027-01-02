@@ -47,7 +47,7 @@ for(const [page,id] of links){
 }
 for(const page of ['portal/unit-07-learning-intro-v145.html','portal/unit-07-topic73-elastic-energy-v163.html','portal/unit-08-topic83-gas-laws-v227.html','portal/unit-08-topic85-heat-engine-v229.html','portal/unit-08-topic86-reversible-processes-v230.html','portal/unit-08-topic87-second-law-v231.html','portal/unit-08-learning-desk-v320.html','portal/textbook-exercise-status-v216.html'])assert.ok(fs.existsSync(path.join(root,page)));
 const dashboard=read('portal/index.html'),hub=read('portal/learning-hub.js');
-assert.ok(dashboard.includes('Explore available Grade XI resources'),'Units7–10 are discoverable as ungraded practice');
+assert.ok(dashboard.includes('id="hub-main" data-grade11-only')&&dashboard.includes('My Grade XI course map')&&dashboard.includes('Provisional practice is not a completed course or graded assessment.'),'Units7–10 are discoverable as enrolled Grade XI ungraded practice');
 assert.ok(dashboard.includes('Browse all units with study or practice resources'));
 assert.ok(!dashboard.includes('href="./release-check-v338.html"'),
  'Keep the standalone release diagnostic out of signed-out portal navigation');

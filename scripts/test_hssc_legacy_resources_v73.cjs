@@ -110,9 +110,9 @@ function staticAudit(){
  assert.equal(mapped.size,31);
  const hub=read('portal/learning-hub.js'),index=read('portal/index.html'),page=read('portal/legacy-hssc-resources.html');
  assert.ok(hub.includes('appendSourceReferences(card,u)'));
- assert.ok(hub.includes("learning-catalog.json?v=74"));
- assert.ok(read('portal/app.js').includes("learning-hub.js?v=74"));
- assert.ok(index.includes('app.js?v=20261220-signin'));
+ assert.ok(hub.includes("learning-catalog.json?v=617"));
+ assert.ok(read('portal/app.js').includes("learning-hub.js?v=617"));
+ assert.ok(index.includes('app.js?v=617'));
  assert.ok(page.includes('id="pdf-cards"')&&page.includes('id="video-cards"')&&page.includes('id="extra-cards"'));
  assert.ok(page.includes('not secure student-only downloads')&&page.includes('original YouTube hosts'));
  assert.ok(page.includes("link.rel='noopener noreferrer'"));

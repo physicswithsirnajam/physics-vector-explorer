@@ -71,8 +71,8 @@ assert.ok(from>0&&close>from,'Cannot extract source Learning Hub markup');
 const markup=html.slice(from,close+'</section>'.length)
   .replace(/(<section class="learning-hub"[^>]*?) hidden>/,'$1>'); // show learner fixture without impersonating Firebase enrollment
 const fixture='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/portal/styles.css"></head><body>'+markup+
- '<script type="module">import {initLearningHub} from "/portal/learning-hub.js"; initLearningHub();</script></body></html>';
-const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+ '<script type="module">import {initLearningHub,setHubEnrollment} from "/portal/learning-hub.js"; document.body.dataset.psnEnrolledGrade="11"; initLearningHub();setHubEnrollment(11);</script></body></html>';
+const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 const server=http.createServer((req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
@@ -171,13 +171,13 @@ async function browserChecks(){
   assert.equal(await page.locator('#hub-unit6-topic-shortcuts').isHidden(),true,'Unit6 extras hidden for other unit');
   for(const n of [11,12,13,14]){
    const u=grade.units.find(x=>x.unit===n);
-   assert.match(await page.locator('#hub-unit-filter option[value="'+n+'"]').textContent(),/not released/i);
+   assert.match(await page.locator('#hub-unit-filter option[value="'+n+'"]').textContent(),/protected practice/i);
    await page.locator('#hub-unit-filter').selectOption(String(n));
-   assert.match(await page.locator('#hub-selection-status').textContent(),/not released/i);
+   assert.match(await page.locator('#hub-selection-status').textContent(),/does not have a legacy public learning desk/i);
    assert.equal(await page.locator('#hub-units article').count(),0);
    assert.equal(await page.locator('#hub-resources .hub-resource').count(),0);
    const links=await page.locator('#hub-units .hub-planned-unit a[href]').evaluateAll(xs=>xs.map(a=>a.href));
-   assert.deepEqual(links,[new URL(u.originalReferenceHref,page.url()).href],'Exact legacy reference only; no learning desk, bank or simulation activation');
+   assert.deepEqual(links.sort(),[new URL(u.originalReferenceHref,page.url()).href,new URL('../build-your-physics-test.html?protected=cohorts-v2&units='+n,page.url()).href].sort(),'Exact legacy reference plus verified protected practice access check; no public bank or learning desk activation');
   }
   await page.locator('#hub-unit-filter').selectOption('all');
   assert.equal(await page.locator('#hub-units article').count(),10);

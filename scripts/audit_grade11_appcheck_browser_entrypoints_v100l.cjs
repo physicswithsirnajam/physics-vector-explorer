@@ -19,7 +19,7 @@ const ENTRIES=Object.freeze([
  Object.freeze({
   page:'portal/index.html',
   module:'portal/app.js',
-  script:'./app.js?v=20261220-signin',
+  script:'./app.js?v=617',
   initializer:'const firebase=initializeApp(firebaseConfig);',
   use:'student sign-in, profiles, enrollment and progress'
  }),
@@ -246,7 +246,7 @@ function inspect(snapshot){
   enrollment.includes('export async function readEnrollment(db,user)')&&
   enrollment.includes('export async function createPilotEnrollment(db,user,'),
   'Enrollment consumer requires separate validation');
- assert.ok(snapshot.checkedFiles['portal/app.js'].includes("from './academic-enrollment.js?v=10'"),
+ assert.ok(snapshot.checkedFiles['portal/app.js'].includes("from './academic-enrollment.js?v=617'"),
   'Existing account portal import to academic enrollment changed');
  assert.ok(!/\binitializeApp\s*\(/.test(enrollment),
   'An extra Firebase initializer needs explicit inventory');
