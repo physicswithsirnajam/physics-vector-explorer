@@ -32,6 +32,8 @@ on:
       - 'docs/numerical-laboratory/pages-deployment/protected121_run23_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/test_protected155_run24_stage.py'
       - 'docs/numerical-laboratory/pages-deployment/protected155_run24_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/test_protected209_run25_stage.py'
+      - 'docs/numerical-laboratory/pages-deployment/protected209_run25_stage.py'
       - 'scripts/test_protected121_cohort_adapter.mjs'
       - 'question-bank/grade-11/unit-01.json'
       - 'shared/practice-bank-unit8-additions.js'
@@ -94,6 +96,8 @@ jobs:
         run: git cat-file -e ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce^{commit} || git fetch --no-tags --depth=1 origin ad5e7cedfa8b9fc1547138445bbd226a72c6c0ce
       - name: Fetch immutable Run23 historical regression anchor only
         run: git cat-file -e 8ee997d426ebce15ec4df2faa24f58b2ecb8b64a^{commit} || git fetch --no-tags --depth=1 origin 8ee997d426ebce15ec4df2faa24f58b2ecb8b64a
+      - name: Fetch immutable Run25 historical regression anchor only
+        run: git cat-file -e bae06df67e210d091d145ab1f174ccf8d563912a^{commit} || git fetch --no-tags --depth=1 origin bae06df67e210d091d145ab1f174ccf8d563912a
       - name: Fetch immutable Run24 historical regression anchor only
         run: git cat-file -e d4f72a30b7003813f6bce2a18de356bb918f51bb^{commit} || git fetch --no-tags --depth=1 origin d4f72a30b7003813f6bce2a18de356bb918f51bb
       - name: Verify deterministic packaging with a synthetic site
@@ -113,6 +117,7 @@ jobs:
           python3 -B docs/numerical-laboratory/pages-deployment/test_protected82_run22_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_protected121_run23_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_protected155_run24_stage.py
+          python3 -B docs/numerical-laboratory/pages-deployment/test_protected209_run25_stage.py
           node scripts/test_protected121_cohort_adapter.mjs
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit7_stage.py
           python3 -B docs/numerical-laboratory/pages-deployment/test_unit8_stage.py
