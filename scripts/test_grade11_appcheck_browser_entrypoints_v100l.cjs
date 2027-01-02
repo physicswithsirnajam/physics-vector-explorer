@@ -130,7 +130,7 @@ function main(){
  }
 
  mustReject('enrollment module detached',changeFile('portal/app.js',s=>
-  s.replace("from './academic-enrollment.js?v=10'","from './wrong-enrollment.js'")));
+  s.replace("from './academic-enrollment.js?v=617'","from './wrong-enrollment.js'")));
  mustReject('enrollment unexpectedly gets own Firebase application',
   changeFile('portal/academic-enrollment.js',s=>
    s+'\nconst app=initializeApp(firebaseConfig);\n'));
