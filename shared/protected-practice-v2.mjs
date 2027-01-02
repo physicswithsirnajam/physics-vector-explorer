@@ -10,19 +10,30 @@ const descriptorKeys=['resource','unit','topic','prefix','count','groups','pin',
 const BUNDLE_SPECS=Object.freeze({
  'units03-06-11to14-reviewed-thirty-nine':Object.freeze({units:'3,6,11,12,13,14',counts:Object.freeze([4,4,10,8,8,5]),count:39,groups:5,figureCount:4,figureless:'U06-PRIVATE-LINKED-VENTURI-R1'}),
  'units11to14-reviewed-thirty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([10,10,4,10]),count:34,groups:3,figureCount:3,figureless:''}),
- 'units11to14-reviewed-fifty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([20,12,7,15]),count:54,groups:5,figureCount:4,figureless:'XI-U14-T145-PRIVATE-S01'})
+ 'units11to14-reviewed-fifty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([20,12,7,15]),count:54,groups:5,figureCount:4,figureless:'XI-U14-T145-PRIVATE-S01'}),
+ "unit11-reviewed-seventy-one-a":Object.freeze({units:"11",counts:Object.freeze([26]),count:26,groups:3,figureCount:3,figureless:""}),
+ "unit11-reviewed-seventy-one-b":Object.freeze({units:"11",counts:Object.freeze([20]),count:20,groups:3,figureCount:3,figureless:""}),
+ "unit11-reviewed-seventy-one-c":Object.freeze({units:"11",counts:Object.freeze([25]),count:25,groups:6,figureCount:5,figureless:"XI-U11-T118-R3-PRIVATE-S03"}),
+ "units12-14-reviewed-sixty-two":Object.freeze({units:"12,14",counts:Object.freeze([25,37]),count:62,groups:5,figureCount:2,figureless:"XI-U14-T147-PRIVATE-S01,XI-U14-T141-R3-PRIVATE-S01,XI-U14-T142-R4-PRIVATE-S01"})
 });
 const bundleKeys=['resource','units','count','groups','pin','assets','identities','figureless'];
 const descriptor=(d)=>{
  if(d&&Object.hasOwn(BUNDLE_SPECS,d.resource)){
   const spec=BUNDLE_SPECS[d.resource];
-  need(exact(d,bundleKeys)&&Array.isArray(d.units)&&d.units.join(',')===spec.units&&d.count===spec.count&&d.groups===spec.groups&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===spec.figureCount&&new Set(d.assets).size===spec.figureCount&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x))&&Array.isArray(d.figureless)&&d.figureless.length===(spec.figureless?1:0)&&d.figureless.join(',')===spec.figureless&&exact(d.identities,d.units.map(String)));
+  need(exact(d,bundleKeys)&&Array.isArray(d.units)&&d.units.join(',')===spec.units&&d.count===spec.count&&d.groups===spec.groups&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===spec.figureCount&&new Set(d.assets).size===spec.figureCount&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x))&&Array.isArray(d.figureless)&&d.figureless.length===(spec.figureless?spec.figureless.split(',').length:0)&&d.figureless.join(',')===spec.figureless&&exact(d.identities,d.units.map(String)));
   const counts=spec.counts,ids=d.units.flatMap((u,i)=>{const a=d.identities[u];need(Array.isArray(a)&&a.length===counts[i]&&a.every(text));return a});need(new Set(ids).size===d.count);
   return Object.freeze({...d,units:Object.freeze([...d.units]),assets:Object.freeze([...d.assets]),figureless:Object.freeze([...d.figureless]),identities:Object.freeze(Object.fromEntries(d.units.map(u=>[u,Object.freeze([...d.identities[u]])])))});
  }
  need(exact(d,descriptorKeys)&&/^unit1[1-4]-[123]-reviewed-(ten|eight|three|sixteen|six)$/.test(d.resource)&&[11,12,13,14].includes(d.unit)&&typeof d.topic==='string'&&/^XI-U1[1-4]-T1[1-4][123]-PRIVATE-$/.test(d.prefix)&&Number.isInteger(d.count)&&d.count>0&&d.count<=16&&[0,1,2].includes(d.groups)&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===d.groups&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x)));
  return Object.freeze({...d,assets:Object.freeze([...d.assets])});
 };
+const TABLE_GROUP='XI-U14-T142-R4-PRIVATE-S01';
+function exactScenarioTable(stimulus){
+ const lines=stimulus.split('\n');need(lines.length===2&&text(lines[0]));
+ const rows=lines[1].split('; ').map(row=>row.split(' | '));
+ need(rows.length===6&&rows.every(row=>row.length===3&&row.every(text))&&new Set(rows[0]).size===3&&new Set(rows.slice(1).map(row=>row[0])).size===5&&rows.slice(1).every(row=>/^\d+$/.test(row[1])&&/^\d+$/.test(row[2])));
+ return Object.freeze({preamble:lines[0],headers:Object.freeze(rows[0]),rows:Object.freeze(rows.slice(1).map(Object.freeze))});
+}
 async function inspectBundle(raw,d){
  need(typeof raw==='string'&&utf(raw).length<250000&&await hex(utf(raw))===d.pin);
  const x=JSON.parse(raw);need(exact(x,['schemaVersion','grade','units','resource','scope','questions','scenarios'])&&x.schemaVersion===2&&x.grade===11&&x.units?.join(',')===d.units.join(',')&&x.resource===d.resource&&x.scope==='ungraded-protected-learning'&&Array.isArray(x.questions)&&x.questions.length===d.count&&Array.isArray(x.scenarios)&&x.scenarios.length===d.groups);
@@ -40,7 +51,8 @@ async function inspectBundle(raw,d){
    const f=s.figure;need(exact(f,['mimeType','sha256','alt','bytesBase64'])&&f.mimeType==='image/png'&&text(f.alt)&&typeof f.bytesBase64==='string'&&d.assets.includes(f.sha256)&&!assets.has(f.sha256));
    const bytes=Uint8Array.from(atob(f.bytesBase64),c=>c.charCodeAt(0));need(bytes.length>=8&&bytes.slice(0,8).join(',')==='137,80,78,71,13,10,26,10'&&await hex(bytes)===f.sha256);assets.add(f.sha256);figures.set(s.id,{bytes,alt:f.alt});
   }
-  groups.push({id:s.id,title:s.title,stimulus:s.stimulus,members:[...s.members]});
+  const table=d.resource==='units12-14-reviewed-sixty-two'&&s.id===TABLE_GROUP?exactScenarioTable(s.stimulus):null;
+  groups.push({id:s.id,title:s.title,stimulus:s.stimulus,members:[...s.members],...(table?{table}:{})});
  }
  need(assets.size===d.assets.length&&figureless.size===d.figureless.length);
  for(const q of qmap.values())need((q.scenarioId===null&&!seen.has(q.id))||(seen.has(q.id)&&groupIds.has(q.scenarioId)));

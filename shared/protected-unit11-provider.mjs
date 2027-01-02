@@ -3,7 +3,7 @@
 import config from './protected-unit11-config.mjs';
 const RESOURCE='unit11-1-first10';
 const EIGHT='unit09-10-approved-eight';
-const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four','units11to14-reviewed-fifty-four']);
+const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four','units11to14-reviewed-fifty-four','unit11-reviewed-seventy-one-a','unit11-reviewed-seventy-one-b','unit11-reviewed-seventy-one-c','units12-14-reviewed-sixty-two']);
 const ALLOWED=new Set([RESOURCE,EIGHT,"unit11-2-reviewed-ten","unit12-1-reviewed-ten","unit13-1-reviewed-eight","unit14-1-reviewed-three","unit12-2-reviewed-eight","unit13-2-reviewed-six","unit14-2-reviewed-three","unit11-3-reviewed-sixteen",...OPTIONAL]);
 const originConfigured=Boolean(config&&config.origin===location.origin&&
  location.protocol==='https:'&&

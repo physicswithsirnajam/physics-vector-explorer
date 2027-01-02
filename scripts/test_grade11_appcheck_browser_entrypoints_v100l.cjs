@@ -81,6 +81,7 @@ function main(){
     // Reconstruct exact historic no-cohort fixture, not a mixed successor/null configuration.
     // For the exact protected121 successor, reconstruct its immutable historic provider only for this historical fixture.
     old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs']
+      .replace("const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four','units11to14-reviewed-fifty-four','unit11-reviewed-seventy-one-a','unit11-reviewed-seventy-one-b','unit11-reviewed-seventy-one-c','units12-14-reviewed-sixty-two']);\n",'')
       .replace("const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four','units11to14-reviewed-fifty-four']);\n",'')
       .replace("const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four']);\n",'')
       .replace("OPTIONAL.has(resource)&&","resource===OPTIONAL&&")
