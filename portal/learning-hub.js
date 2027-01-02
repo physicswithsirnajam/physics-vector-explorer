@@ -5,11 +5,12 @@
    Never infer paid access, board verification, or teacher permissions from this data. */
 import {SLO_TOPICS,targetedPracticeUrl} from './learning-analytics.js';
 import {countLabel,describeGradePractice,practiceCount} from './practice-availability.js';
+import {renderGradeUnitFramework,clearGradeUnitFramework} from './grade-unit-framework.mjs?v=617';
 
 const byId=id=>document.getElementById(id);
-const catalogUrl=new URL('./learning-catalog.json?v=74',import.meta.url);
+const catalogUrl=new URL('./learning-catalog.json?v=617',import.meta.url);
 const gradeButtons=[...document.querySelectorAll('[data-hub-grade]')];
-let selectedGrade='11'; // displayed only after the Firestore enrollment gate
+let selectedGrade=null; // displayed only after the Firestore enrollment gate
 let selectedUnit='all'; // filter within the learner's Grade XI course; does not grant access
 let showAllResources=false; // user-controlled expansion; not an access grant
 let catalogue=null;
@@ -84,7 +85,7 @@ function renderResourceList(grade,active){
  }
  const requested=grade.units.find(u=>String(u.unit)===selectedUnit);
  if(requested&&!active.includes(requested)){
-  byId('hub-resource-feedback').textContent='Unit '+requested.unit+' is mapped but not released for student practice. No MCQ test or learning desk is linked.';
+  byId('hub-resource-feedback').textContent='Unit '+requested.unit+' is mapped but not released for student practice. No public MCQ test or dedicated legacy learning desk is linked here. Use the five-section workspace to check protected practice.';
   return;
  }
  const canonicalActions=new Set();
@@ -136,10 +137,13 @@ function appendSourceReferences(card,unit){
 function renderGrade(){
  const xi=selectedGrade==='11';
  byId('hub-main').hidden=!xi;
- byId('hub-upcoming').hidden=xi;
+ byId('hub-upcoming').hidden=true;
+ const enrolled=catalogue?.grades.find(g=>String(g.grade)===selectedGrade);
+ byId('hub-enrolled-grade').textContent=enrolled?.name||'Checking enrollment…';
+ if(catalogue&&enrolled)renderGradeUnitFramework(catalogue,enrolled);else clearGradeUnitFramework();
  for(const button of gradeButtons)button.setAttribute('aria-pressed',String(button.dataset.hubGrade===selectedGrade));
  const line=byId('hub-availability');
- if(!xi){line.textContent='No course resources are linked for this enrollment yet';return;}
+ if(!xi){line.textContent=enrolled?enrolled.name+' / FBISE · '+(enrolled.units.length?enrolled.units.length+' verified curriculum units. Unpublished resources are Coming Soon.':'Curriculum roster awaiting authoritative source. Resources Coming Soon.'):'Checking the enrolled grade catalogue…';return;}
  if(!catalogue){line.textContent='Catalogue temporarily unavailable. Existing links in the dashboard may still work.';return;}
  const grade=catalogue.grades.find(g=>g.grade===11);
  if(!grade){line.textContent='Grade XI catalogue is not available.';return;}
@@ -156,7 +160,7 @@ function renderGrade(){
    const old=selectedUnit;
    unitFilter.replaceChildren();
    const all=document.createElement('option');all.value='all';all.textContent='All units with study or practice resources';unitFilter.append(all);
-   for(const u of [...grade.units].sort((a,b)=>a.unit-b.unit)){const option=document.createElement('option');option.value=String(u.unit);option.textContent=`Unit ${u.unit} — ${u.title}${!active.includes(u)?' (not released)':u.practicePreviewStatus==='public-provisional'?' (practice preview)':''}`;unitFilter.append(option);}
+   for(const u of [...grade.units].sort((a,b)=>a.unit-b.unit)){const option=document.createElement('option');option.value=String(u.unit);option.textContent=`Unit ${u.unit} — ${u.title}${u.protectedPracticeAvailable?' (protected practice)':!active.includes(u)?' (not released)':u.practicePreviewStatus==='public-provisional'?' (practice preview)':''}`;unitFilter.append(option);}
    selectedUnit=grade.units.some(u=>String(u.unit)===old)?old:'all';unitFilter.value=selectedUnit;
  }
  byId('hub-total-units').textContent=String(total);
@@ -165,7 +169,7 @@ function renderGrade(){
  byId('hub-upcoming-count').textContent=`(${planned.length})`;
  const availability=describeGradePractice(catalogue);
  line.textContent=`Grade XI / FBISE · ${active.length} units with public study or provisional practice · ${availability.plain}. School-scored banks remain held.`;
- const summary=byId('dashboard-practice-availability');if(summary)summary.textContent=availability.plain;
+ const summary=byId('dashboard-practice-availability');if(summary)summary.textContent=availability.plain+' · plus 342 protected supporting MCQs for eligible enrolled learners, verified in Run #27 (check access below).';
  const list=resetChildren('hub-units');
  list.dataset.view=selectedUnit==='all'?'overview':'focused';
  const current=grade.units.find(u=>String(u.unit)===selectedUnit);
@@ -177,8 +181,8 @@ function renderGrade(){
  const selectionStatus=byId('hub-selection-status');
  if(selectionStatus)selectionStatus.textContent=current
    ? currentActive?`Showing Unit ${current.unit} — ${current.title}${current.practicePreviewStatus==='public-provisional'?' (provisional practice)':''}. Choose another unit to switch resources.`
-     :`Unit ${current.unit} — ${current.title} is mapped but not released. No student desk or MCQ test is linked.`
-   : `Select any of ${total} mapped units. ${active.length} have study or provisional practice resources; ${planned.length} are not released.`;
+     :`Unit ${current.unit} — ${current.title} does not have a legacy public learning desk or public MCQ test linked. Check the five-section workspace for eligible protected practice.`
+   : `Select any of ${total} mapped units. ${active.length} have study or provisional practice resources; ${planned.length} lack a legacy public desk or public MCQ bank.`;
  const unit6Topics=byId('hub-unit6-topic-shortcuts');
  if(unit6Topics)unit6Topics.hidden=selectedUnit!=='all'&&selectedUnit!=='6';
  for(const u of active){
@@ -227,9 +231,10 @@ function renderGrade(){
   const card=document.createElement('div');card.className='hub-planned-unit';
   const label=document.createElement('span');label.textContent='Unit '+u.unit+' · '+(u.title||'Physics');
   const note=document.createElement('small');
-  note.textContent=u.simulationCount>0
+  note.textContent=u.protectedPracticeAvailable?'Protected supporting practice is available to eligible enrolled learners; full unit learning resources remain in preparation.':u.simulationCount>0
     ?'Full unit notes and MCQs in preparation; original interactive labs can already be explored.'
     :'Mapped unit · student learning desk and MCQ bank not released';
+  if(u.protectedPracticeAvailable){const practice=document.createElement('a');practice.href='../build-your-physics-test.html?protected=cohorts-v2&units='+u.unit;practice.textContent='Check protected Unit '+u.unit+' practice access';practice.className='btn btn-secondary btn-small';card.append(practice);}
   card.append(label,note);
   if(u.simulationCount>0&&u.simulationHref){
     const link=safeHref(u.simulationHref);
@@ -306,4 +311,4 @@ export function updateLearningHubInsight(analytics,hasOlder){
 }
 export function clearLearningHubInsight(){updateLearningHubInsight(null,true);}
 
-export function setHubEnrollment(grade){selectedGrade=String(grade);renderGrade();}
+export function setHubEnrollment(grade){const next=[9,10,11,12].includes(grade)?String(grade):null;if(selectedGrade!==next){selectedUnit='all';showAllResources=false;}selectedGrade=next;renderGrade();}

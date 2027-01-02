@@ -9,6 +9,8 @@
   if(!script || document.getElementById('psn-global-nav'))return;
   const root=new URL('../',script.src);
   const here=location.pathname;
+  const enrolledPortal=document.body.classList.contains('psn-portal-auth-gated');
+  const currentGrade=()=>enrolledPortal?Number(document.body.dataset.psnEnrolledGrade||0):11;
   // V140: unit awareness from explicit unit filters, then physical learning pages.
   // Do not guess a unit for mixed-unit tests or unfiltered libraries.
   function activeUnitNumber(){
@@ -235,8 +237,19 @@
   // Close any open drawer immediately when a portal session returns to sign-in.
   // This resets body scrolling even when CSS hides the navigation shell.
   document.addEventListener('psn-portal-shell-closed',()=>closeDrawer(false));
+  function scopePortalNav(){
+    if(!enrolledPortal)return;
+    closeDrawer(false);loaded=false;content.replaceChildren();
+    const grade=currentGrade();
+    for(const anchor of globalAnchors)anchor.hidden=grade!==11&&!['portal','learn'].includes(anchor.dataset.psnGlobalDestination);
+    tools.hidden=grade!==11;
+    unitsHeading.textContent=grade===11?'Grade XI unit resources':'Your enrolled grade unit resources';
+    content.setAttribute('aria-label',grade===11?'Grade XI unit-by-unit resources':'Enrolled grade unit-by-unit resources');
+  }
+  document.addEventListener('psn-grade-workspace-changed',scopePortalNav);
+  scopePortalNav();
   function openDrawer(){
-    if(opened)return;
+    if(opened||enrolledPortal&&!currentGrade())return;
     previousFocus=document.activeElement;
     previousOverflow=document.body.style.overflow;
     opened=true;drawer.hidden=false;backdrop.hidden=false;
@@ -343,6 +356,7 @@
     const indicator=e('span','psn-drawer-chevron','Expand');
     summary.append(name,indicator);panel.append(summary);
     const body=e('div','psn-drawer-unit-body');
+    if(enrolledPortal&&currentGrade()===11)body.append(makeLink(new URL('portal/?grade=11&unit='+unit.unit+'#learning-hub',root).href,'Open five-section unit workspace','enrolled-protected'));
     if(preview)body.append(e('p','psn-drawer-unit-notice',
       'Provisional self-practice only · Unit '+unit.unit+' individual teacher signoffs and graded assessment remain pending.'));
     const groups=new Map(stageDefs.map(s=>[s.key,[]]));
@@ -584,12 +598,14 @@
     group.setAttribute('name','psn-unit-workspace');
     if(units.length===1)group.dataset.psnUnit=String(units[0].unit);
     const summary=e('summary',null,label+(units.length>1?' ('+units.length+')':''));
-    if(units.length===1&&units[0].unit>=11)summary.append(e('small','psn-drawer-unit-status','Not released'));
+    if(units.length===1&&units[0].unit>=11)summary.append(e('small','psn-drawer-unit-status',units[0].protectedPracticeAvailable?'Protected practice available':'Not released'));
     group.append(summary);
     const rows=e('div','psn-drawer-future-rows');
     for(const unit of units){
+      if(enrolledPortal&&currentGrade()===11)rows.append(makeLink(new URL('portal/?grade=11&unit='+unit.unit+'#learning-hub',root).href,'Open five-section unit workspace','enrolled-protected'));
+      if(enrolledPortal&&currentGrade()===11&&unit.protectedPracticeAvailable){rows.append(makeLink(new URL('build-your-physics-test.html?protected=cohorts-v2&units='+unit.unit,root).href,'Check protected Unit '+unit.unit+' practice access','enrolled-protected'));}
       const item=e('p',null,unit.unit>=11
-        ?'Unit mapped in Grade XI. No student learning desk or MCQ bank is linked yet; full release remains pending.'
+        ?(unit.protectedPracticeAvailable?'Protected supporting practice is available for eligible enrolled learners; native learning resources remain in preparation.':'Unit mapped in Grade XI. No student learning desk or MCQ bank is linked yet; full release remains pending.')
         :'Unit '+unit.unit+' · '+unit.title+' · '+(unit.unit===7?'3 unscored lessons available':unit.unit===8?'10 unscored lessons available':'Coming soon'));
       rows.append(item);
       // V145: a separately verified introductory topic may be offered while
@@ -692,14 +708,21 @@
     }
   }
   async function loadResources(){
-    loading=true;live.textContent='Loading available Grade XI unit resources and provisional practice previews…';
+    const expectedGrade=currentGrade();
+    loading=true;live.textContent='Loading verified enrolled-grade resources…';
     try{
       const url=new URL('portal/learning-catalog.json',root);
       const response=await fetch(url,{cache:'no-store'});
       if(!response.ok)throw Error('Resource catalogue unavailable (HTTP '+response.status+')');
       const catalog=await response.json();
-      const grade=catalog.grades?.find(g=>g.grade===11);
+      if(currentGrade()!==expectedGrade){loading=false;return;}
+      const grade=catalog.grades?.find(g=>g.grade===expectedGrade);
       if(!grade||!Array.isArray(grade.units)||!Array.isArray(catalog.resources))throw Error('Invalid learning catalogue');
+      if(expectedGrade!==11){
+        const part=document.createDocumentFragment();
+        for(const unit of grade.units){const panel=e('div','psn-drawer-unit');panel.dataset.psnUnit=String(unit.unit);panel.append(makeLink(new URL('portal/?grade='+expectedGrade+'&unit='+unit.unit+'#learning-hub',root).href,'Unit '+unit.unit+' — '+unit.title,'enrolled-protected'));part.append(panel);}
+        content.replaceChildren(part);live.textContent=grade.units.length?'Choose a verified unit. Unpublished resources are Coming Soon.':'Curriculum roster awaiting authoritative source.';loaded=true;loading=false;return;
+      }
       const active=grade.units.filter(u=>(u.status==='available'||u.practicePreviewStatus==='public-provisional'||isPublicStudyOnly(u))&&
         Number.isInteger(u.unit)&&u.unit>=1&&u.unit<=14&&Array.isArray(u.resourceIds));
       const map=new Map(catalog.resources.filter(r=>typeof r.id==='string').map(r=>[r.id,r]));
@@ -736,6 +759,7 @@
       live.textContent=active.length+' units with study or provisional practice · '+coming.length+' not released. Choose a unit to view its learning stages.';
       loaded=true;
     }catch(error){
+      if(enrolledPortal&&currentGrade()!==11){content.replaceChildren();live.textContent='Unable to load the enrolled grade catalogue.';loaded=false;loading=false;return;}
       // Five original published desks plus the Unit 6 public study preview remain reachable if catalogue fetch fails.
       const fallback=e('div','psn-drawer-fallback');
       fallback.append(e('p',null,'Resource categories are temporarily unavailable. Open a published Unit Learning Desk instead.'));

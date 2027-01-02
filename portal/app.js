@@ -8,8 +8,9 @@ import {createSessionMenu} from './session-menu-v141.js';
 import {initializeAppCheckBeforeServices} from './recaptcha-enterprise-v100m.mjs';
 import {analyzeAttempts,SLO_TOPICS,targetedPracticeUrl} from './learning-analytics.js';
 import {openProgressPdfReport} from './pdf-report.js';
-import {initLearningHub,updateLearningHubInsight,clearLearningHubInsight,setHubEnrollment} from './learning-hub.js?v=74';
-import {readEnrollment,createPilotEnrollment} from './academic-enrollment.js?v=10';
+import {initLearningHub,updateLearningHubInsight,clearLearningHubInsight,setHubEnrollment} from './learning-hub.js?v=617';
+import {readEnrollment,createPilotEnrollment} from './academic-enrollment.js?v=617';
+const GRADE_LABELS=Object.freeze({9:'IX',10:'X',11:'XI',12:'XII'});
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
 import {
  getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
@@ -46,6 +47,9 @@ function screen(name){
  document.body.classList.toggle('psn-portal-access-approved',name==='dashboard'||name==='admin');
  const wasEnrolled=document.body.classList.contains('psn-portal-enrollment-approved');
  document.body.classList.remove('psn-portal-enrollment-approved');
+ delete document.body.dataset.psnEnrolledGrade;
+ setHubEnrollment(null);
+ document.dispatchEvent(new Event('psn-grade-workspace-changed'));
  if($('protected-unit11-card'))$('protected-unit11-card').hidden=true;
  if($('protected-eight-card'))$('protected-eight-card').hidden=true;
  if(wasEnrolled && name!=='auth')document.dispatchEvent(new Event('psn-portal-shell-closed'));
@@ -79,6 +83,7 @@ async function showLearner(user,profile){
  $('profile-enrollment').textContent='Checking current enrollment…';
  $('enrolled-learner-content').hidden=true;
  $('enrollment-gate').hidden=false;
+ $('enrollment-submit').disabled=true;
  enrollmentNotice('Checking your academic enrollment…');
  screen('dashboard');
  sessionMenu.show(user,displayName);
@@ -92,8 +97,10 @@ async function showLearner(user,profile){
   if(record){
    $('enrollment-gate').hidden=true;
    $('enrolled-learner-content').hidden=false;
-   $('current-enrollment-label').textContent='Grade XI · FBISE';
-   $('profile-enrollment').textContent='Grade XI · HSSC-I · FBISE';
+   $('current-enrollment-label').textContent='Grade '+GRADE_LABELS[record.grade]+' · FBISE';
+   $('profile-enrollment').textContent='Grade '+GRADE_LABELS[record.grade]+' · '+({9:'SSC-I',10:'SSC-II',11:'HSSC-I',12:'HSSC-II'}[record.grade])+' · FBISE';
+   document.body.dataset.psnEnrolledGrade=String(record.grade);
+   document.dispatchEvent(new Event('psn-grade-workspace-changed'));
    // Navigation visibility only: the existing server enrollment read above
    // does not change the access rules for independently public files.
    if(!hubInitialized){
@@ -119,7 +126,8 @@ async function showLearner(user,profile){
    }
   }else{
    $('profile-enrollment').textContent='Not enrolled yet';
-   enrollmentNotice('No current grade enrollment yet. Select Grade XI / FBISE to begin.');
+   enrollmentNotice('No current grade enrollment yet. Select one FBISE Physics grade to begin.');
+   $('enrollment-submit').disabled=false;
   }
  }catch(error){
   if(request!==enrollmentToken||auth?.currentUser?.uid!==user.uid)return;
@@ -431,8 +439,12 @@ $('enrollment-form').addEventListener('submit',async event=>{
  const user=auth?.currentUser;
  if(!user||!user.emailVerified||!db)return;
  const button=$('enrollment-submit');button.disabled=true;
- enrollmentNotice('Activating your free Grade XI enrollment…');
+ enrollmentNotice('Activating your selected free Physics grade enrollment…');
  try{
+  const currentClaims=(await user.getIdTokenResult()).claims;
+  if(currentClaims.admin===true||(currentClaims.role!==undefined&&currentClaims.role!=='learner'))throw new Error('Only ordinary learners may self-enroll');
+  if(await readEnrollment(db,user))throw new Error('Existing enrollment requires administrator review');
+  if(auth?.currentUser?.uid!==user.uid)return;
   await createPilotEnrollment(db,user,{
    grade:$('enrollment-grade').value,board:$('enrollment-board').value,
    institution:$('enrollment-institution').value
@@ -446,7 +458,7 @@ $('enrollment-form').addEventListener('submit',async event=>{
  }catch(error){
   if(auth?.currentUser?.uid===user.uid)
    enrollmentNotice('Enrollment could not be created. If you already enrolled, select Refresh account permissions. '+authError(error),true);
- }finally{button.disabled=false;}
+ }finally{button.disabled=$('enrollment-gate').hidden||auth?.currentUser?.uid!==user.uid;}
 });
 
 for(const button of document.querySelectorAll('[data-show]')){

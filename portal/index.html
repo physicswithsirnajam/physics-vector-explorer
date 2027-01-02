@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101e37">
   <meta name="description" content="Physics with Sir Najam — your personalized Physics learning portal.">
   <title>Learning Portal | Physics with Sir Najam</title>
-  <link rel="stylesheet" href="./styles.css?v=141">
+  <link rel="stylesheet" href="./styles.css?v=617">
   <link rel="stylesheet" href="./workspace-tabs.css?v=68">
   <link rel="stylesheet" href="../shared/navigation.css?v=20261220-signin">
 </head>
@@ -30,7 +30,7 @@
             <span class="psn-account-eyebrow">Signed in as</span>
             <span id="psn-account-email" class="psn-account-email"></span>
             <a href="./#my-profile" class="psn-account-option">My Profile</a>
-            <a href="./#my-progress" class="psn-account-option">My Progress</a>
+            <a href="./#my-progress" class="psn-account-option" data-grade11-only>My Progress</a>
             <button type="button" id="psn-account-signout" class="psn-account-option psn-account-signout">Sign Out</button>
           </div>
         </details>
@@ -42,9 +42,9 @@
     <section id="auth-screen" class="auth-layout">
       <div class="welcome-panel">
         <img class="official-banner" src="./assets/physics-with-sir-najam-official-banner.png" alt="Physics with Sir Najam official banner" width="2048" height="757">
-        <span class="eyebrow">LEARN · EXPLORE · PRACTISE</span>
+        <span class="eyebrow">LEARN · SOLVE · EXPLORE · PRACTISE · REVISE</span>
         <h1>Your Physics journey,<br><em>all in one place.</em></h1>
-        <p class="welcome-copy">Sign in or create a free account to open your learning workspace. Your course and enrollment determine what appears there.</p>
+        <p class="welcome-copy">Sign in or create a free account to open your learning workspace. Your course and enrollment determine what appears there.</p><p class="muted">Physics · Grade IX (SSC-I) · Grade X (SSC-II) · Grade XI (HSSC-I) · Grade XII (HSSC-II) · FBISE</p>
       </div>
 
       <div class="auth-card">
@@ -132,8 +132,8 @@
       <nav class="psn-workspace-tabs" id="psn-workspace-nav" aria-label="Student workspace sections">
         <a class="psn-workspace-tab" data-workspace-tab="overview" href="#student-top" aria-current="page">⌂ <span>Overview</span></a>
         <a class="psn-workspace-tab" data-enrolled-navigation data-workspace-tab="learn" href="#learning-hub">◉ <span>Learning Hub</span></a>
-        <a class="psn-workspace-tab" data-enrolled-navigation href="./simulations.html">◎ <span>Simulations</span></a>
-        <a class="psn-workspace-tab" data-workspace-tab="progress" href="#my-progress">▤ <span>My Progress</span></a>
+        <a class="psn-workspace-tab" data-enrolled-navigation data-grade11-only href="./simulations.html">◎ <span>Simulations</span></a>
+        <a class="psn-workspace-tab" data-grade11-only data-workspace-tab="progress" href="#my-progress">▤ <span>My Progress</span></a>
         <a class="psn-workspace-tab" data-workspace-tab="profile" href="#my-profile">♙ <span>My Profile</span></a>
         <a class="psn-workspace-tab" data-workspace-tab="privacy" href="#privacy-centre">◇ <span>Privacy</span></a>
       </nav>
@@ -142,10 +142,11 @@
         <form id="enrollment-form" class="enrollment-form">
           <label for="enrollment-grade">Grade / class</label>
           <select id="enrollment-grade" required>
-            <option value="11">Grade XI — HSSC-I (available)</option>
-            <option value="9" disabled>Grade IX — coming later</option>
-            <option value="10" disabled>Grade X — coming later</option>
-            <option value="12" disabled>Grade XII — coming later</option>
+            <option value="" disabled selected>Choose your grade</option>
+            <option value="9">Grade IX — SSC-I</option>
+            <option value="10">Grade X — SSC-II</option>
+            <option value="11">Grade XI — HSSC-I</option>
+            <option value="12">Grade XII — HSSC-II</option>
           </select>
           <label for="enrollment-board">Board / curriculum</label>
           <select id="enrollment-board" required>
@@ -153,33 +154,33 @@
           </select>
           <label for="enrollment-institution">School / college / institute (optional)</label>
           <input id="enrollment-institution" type="text" maxlength="120" autocomplete="organization" placeholder="Optional — independent learners can leave this blank">
-          <div class="enrollment-note">Registration and current Grade XI practice access are <strong>free</strong>. No payment or code is needed. This does not enroll you in a teacher's class. Grade changes and promotions will use a separate administrator-controlled process.</div>
-          <button id="enrollment-submit" class="btn btn-primary" type="submit">Activate my Grade XI Learning Hub</button>
+          <div class="enrollment-note">Registration and eligible published practice access are <strong>free</strong>. No payment or code is needed. This does not enroll you in a teacher's class. Grade changes and promotions will use a separate administrator-controlled process.</div>
+          <button id="enrollment-submit" class="btn btn-primary" type="submit" disabled>Activate my Physics Learning Hub</button>
           <p id="enrollment-status" class="enrollment-status" role="status" aria-live="polite">Checking academic enrollment…</p>
         </form>
       </section>
       <div class="enrolled-learner-content" id="enrolled-learner-content" hidden>
-      <div class="enrollment-current"><span id="current-enrollment-label">Grade XI · FBISE</span> <small>Free independent learning · Grade changes require review</small></div>
+      <div class="enrollment-current"><span id="current-enrollment-label">Your enrolled grade</span> <small>Free independent learning · Grade changes require review</small></div>
       <h2 class="section-title" id="student-top" data-workspace-panel="overview">Your learning home</h2>
       <div class="action-grid" data-workspace-panel="overview">
-        <a class="action-card" href="#learning-hub"><span class="action-symbol">◉</span><span class="action-kicker">LEARN & EXPLORE</span><strong>Open My Learning Hub</strong><span>Follow a simple path from concepts to simulations, practice and revision</span><span class="card-arrow">Explore available Grade XI resources ↓</span></a>
-        <a class="action-card" href="../build-your-physics-test.html"><span class="action-symbol">✦</span><span class="action-kicker">PRACTISE</span><strong>Build Your Physics Test</strong><span id="dashboard-practice-availability">See the Test Builder for eligible provisional MCQ practice.</span><span class="card-arrow">Create a test ↗</span></a>
-                <a class="action-card" href="./simulations.html"><span class="action-symbol">◎</span><span class="action-kicker">INTERACTIVE SIMULATIONS</span><strong>Explore Physics Simulations</strong><span>Search 31 original interactive physics models by topic</span><span class="card-arrow">Open simulation library ↗</span></a>
-        <a class="action-card" href="#my-progress"><span class="action-symbol">▤</span><span class="action-kicker">MY PROGRESS</span><strong>Saved MCQ Practice</strong><span>See your results, revision priorities and PDF reports</span><span class="card-arrow">Review my progress ↓</span></a>
+        <a class="action-card" href="#learning-hub"><span class="action-symbol">◉</span><span class="action-kicker">LEARN & EXPLORE</span><strong>Open My Learning Hub</strong><span>Follow a simple path from concepts to simulations, practice and revision</span><span class="card-arrow">Explore resources in your enrolled grade ↓</span></a>
+        <a class="action-card" data-grade11-only href="../build-your-physics-test.html"><span class="action-symbol">✦</span><span class="action-kicker">PRACTISE</span><strong>Build Your Physics Test</strong><span id="dashboard-practice-availability">See the Test Builder for eligible provisional MCQ practice.</span><span class="card-arrow">Create a test ↗</span></a>
+                <a class="action-card" data-grade11-only href="./simulations.html"><span class="action-symbol">◎</span><span class="action-kicker">INTERACTIVE SIMULATIONS</span><strong>Explore Physics Simulations</strong><span>Search 31 original interactive physics models by topic</span><span class="card-arrow">Open simulation library ↗</span></a>
+        <a class="action-card" data-grade11-only href="#my-progress"><span class="action-symbol">▤</span><span class="action-kicker">MY PROGRESS</span><strong>Saved MCQ Practice</strong><span>See your results, revision priorities and PDF reports</span><span class="card-arrow">Review my progress ↓</span></a>
       </div>
-      <div data-workspace-panel="overview"><div id="protected-cohort-card" aria-label="Check protected Grade XI practice"><p>Protected ungraded practice · check eligible access for Units 11–14 and supporting Units 9–10.</p><a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=11">Check Unit 11 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=12">Check Unit 12 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=13">Check Unit 13 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=14">Check Unit 14 access</a></div><div id="protected-eight-card" hidden aria-label="Protected Grade XI supporting practice"><a href="../build-your-physics-test.html?protected=unit09-10-approved-eight&amp;units=9%2C10" class="btn btn-secondary">Units 9 and 10 · Protected ungraded practice</a><p>8 supporting questions; no saved results or scores.</p></div><div id="protected-unit11-card" hidden aria-label="Protected Grade XI practice"><a href="../build-your-physics-test.html?unit=11" class="btn btn-secondary">Unit 11.1 · Protected ungraded practice</a><p>10 authorized questions; no saved results or scores.</p></div></div>
-      <p class="hub-explanation" data-workspace-panel="overview">First time using the portal? <a href="../student-guide.html"><strong>Open the Grade XI Student Start Guide</strong></a> to find the linked Learning Desks and learn how to build a single-unit or combined-unit test. Public tests are ungraded self-practice; cloud saving currently supports individual Unit 1 or Unit 2 tests only.</p>
+      <div data-workspace-panel="overview" data-grade11-only><div id="protected-cohort-card" aria-label="Check protected Grade XI practice"><p>Protected ungraded practice · check eligible access for Units 11–14 and supporting Units 9–10.</p><a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=11">Check Unit 11 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=12">Check Unit 12 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=13">Check Unit 13 access</a> <a class="btn btn-secondary" href="../build-your-physics-test.html?protected=cohorts-v2&amp;units=14">Check Unit 14 access</a></div><div id="protected-eight-card" hidden aria-label="Protected Grade XI supporting practice"><a href="../build-your-physics-test.html?protected=unit09-10-approved-eight&amp;units=9%2C10" class="btn btn-secondary">Units 9 and 10 · Protected ungraded practice</a><p>8 supporting questions; no saved results or scores.</p></div><div id="protected-unit11-card" hidden aria-label="Protected Grade XI practice"><a href="../build-your-physics-test.html?unit=11" class="btn btn-secondary">Unit 11.1 · Protected ungraded practice</a><p>10 authorized questions; no saved results or scores.</p></div></div>
+      <p class="hub-explanation" data-workspace-panel="overview" data-grade11-only>First time using the portal? <a href="../student-guide.html"><strong>Open the Grade XI Student Start Guide</strong></a> to find the linked Learning Desks and learn how to build a single-unit or combined-unit test. Public tests are ungraded self-practice; cloud saving currently supports individual Unit 1 or Unit 2 tests only.</p>
       <section class="learning-hub" id="learning-hub" data-workspace-panel="learn" aria-labelledby="learning-hub-title" hidden>
         <div class="hub-head">
           <div><span class="eyebrow">YOUR PERSONAL LEARNING CENTRE</span><h2 id="learning-hub-title">My Physics Learning Hub</h2><p>Choose a unit to find lessons, simulations and practice.</p></div>
           <a class="hub-back" href="#student-top">↑ Back to dashboard</a>
         </div>
         <div class="hub-grade-switch" id="hub-grade-switch" role="group" aria-label="Your enrolled grade">
-          <button class="hub-grade-button" type="button" data-hub-grade="11" aria-pressed="true">Grade XI · HSSC-I</button>
-          <span class="hub-planned-label">Other grades are coming later</span>
+          <span class="hub-grade-button" id="hub-enrolled-grade">Checking enrollment…</span>
         </div>
         <div class="hub-availability" id="hub-availability" role="status">Loading the learning catalogue…</div>
-        <div id="hub-main">
+        <div id="grade-unit-framework" aria-label="Grade unit learning desks" hidden></div>
+        <div id="hub-main" data-grade11-only>
           <div class="hub-unit-chooser" aria-label="Choose your learning unit">
             <label for="hub-unit-filter">Choose a Grade XI unit</label>
             <select id="hub-unit-filter" aria-controls="hub-units hub-resources"><option value="all">Browse all units with study or practice resources</option></select>
@@ -218,7 +219,7 @@
           <div class="hub-readiness" aria-label="Grade XI course availability">
             <div class="hub-readiness-stat"><strong id="hub-total-units">14</strong><span>Course units mapped</span></div>
             <div class="hub-readiness-stat"><strong id="hub-linked-units">6</strong><span>Units with study or practice resources</span></div>
-            <div class="hub-readiness-stat"><strong id="hub-awaiting-units">8</strong><span>Units without linked resources</span></div>
+            <div class="hub-readiness-stat"><strong id="hub-awaiting-units">8</strong><span>Units without a legacy public desk or public MCQ bank</span></div>
           </div>
           <div id="hub-units" class="hub-units" aria-live="polite"></div>
           <details class="hub-unit6-topics" id="hub-unit6-topic-shortcuts">
@@ -250,7 +251,7 @@
           </section>
             </div>
           </details>
-          <details class="hub-upcoming-list"><summary>View upcoming Grade XI units <span id="hub-upcoming-count">(8)</span></summary><div id="hub-planned-units" class="hub-planned-units"></div></details>
+          <details class="hub-upcoming-list"><summary>View later Grade XI units (check protected practice) <span id="hub-upcoming-count">(8)</span></summary><div id="hub-planned-units" class="hub-planned-units"></div></details>
           <p class="hub-access-legend"><strong>Access labels:</strong> <span>Public link</span> can be opened without login · <span>Enrolled learner</span> is checked by Firestore · <span>My private progress</span> is visible only to its account owner. Public links are not paywalled.</p>
           <div class="hub-focus" aria-labelledby="hub-focus-heading">
             <div class="hub-focus-copy"><span class="eyebrow">ACROSS YOUR COURSE</span><h3 id="hub-focus-heading">Broader revision suggestion</h3><p id="hub-focus-message">When you save your first MCQ practice attempt, we can suggest an SLO for further practice.</p><small id="hub-focus-evidence">Practice suggestions are provisional and are based only on the attempts currently loaded.</small></div>
@@ -261,7 +262,7 @@
           <div id="hub-slo-links" class="hub-slo-links"></div>
           <p class="hub-public-note"><strong>Access note:</strong> This learning hub appears inside your signed-in dashboard, but some linked simulations and assessment pages are currently hosted publicly on Google Sites or GitHub Pages. They are <em>not yet restricted</em> by portal login. Protected content migration is planned before a wider launch.</p>
         </div>
-        <div id="hub-upcoming" class="hub-upcoming" hidden><h3>Grade IX resources are planned</h3><p>We're preparing an organized Grade IX library. No Grade IX practice bank is connected to this portal yet, so there is no active Grade IX test link here.</p><a class="btn btn-secondary btn-small" href="#learning-hub" id="hub-back-to-xi">Explore available Grade XI resources</a></div>
+        <div id="hub-upcoming" class="hub-upcoming" hidden><h3>Resources are being prepared</h3><p>Choose a verified unit above. Only published resources for your enrolled grade are linked.</p></div>
       </section>
       </div><!-- end enrolled-learner-content -->
       <section class="psn-profile-section" id="my-profile" data-workspace-panel="profile" aria-labelledby="my-profile-title" hidden>
@@ -329,7 +330,7 @@
           <div><span class="eyebrow">ACCOUNT &amp; DATA CONTROL</span><h2 id="privacy-centre-title">My Privacy &amp; Account Data</h2></div>
           <a href="./privacy.html" target="_blank" rel="noopener" class="btn btn-secondary btn-small">Read privacy information ↗</a>
         </div>
-        <p>Your profile, current Grade XI academic enrollment, and saved self-practice attempts are stored under your Firebase account. The PDF and archive exports above include <strong>only currently loaded attempts</strong>; use “Load 25 older attempts” until the archive says complete before making a full copy.</p>
+        <p>Your profile, current Physics grade academic enrollment, and saved self-practice attempts are stored under your Firebase account. The PDF and archive exports above include <strong>only currently loaded attempts</strong>; use “Load 25 older attempts” until the archive says complete before making a full copy.</p>
         <div class="privacy-options">
           <div class="privacy-option"><h3>Keep a copy</h3><p>Return to <a href="#my-progress">My Physics Progress</a> to download the PDF report, or open Advanced export options for your detailed JSON records.</p></div>
           <div class="privacy-option"><h3>Request account &amp; record deletion</h3><p>Submit a private request for administrator review. <strong>This does not delete your account immediately.</strong> We'll only mark the request as submitted; a verified administrator must process the associated Authentication and Firestore records.</p>
@@ -389,7 +390,7 @@
   <footer><span>© Physics with Sir Najam</span><span>Learn to understand. Practise to improve.</span><span>Learning portal pilot · <a href="./privacy.html">Student privacy</a></span></footer>
   <script src="./workspace-tabs.js?v=68" defer></script>
   <script src="../shared/protected-unit11.js"></script>
-  <script type="module" src="./app.js?v=20261220-signin"></script>
-  <script src="../shared/navigation.js?v=69" defer></script>
+  <script type="module" src="./app.js?v=617"></script>
+  <script src="../shared/navigation.js?v=617" defer></script>
 </body>
 </html>

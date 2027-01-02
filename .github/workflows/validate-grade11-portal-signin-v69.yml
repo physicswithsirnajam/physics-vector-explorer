@@ -4,6 +4,12 @@ on:
     paths:
       - "portal/index.html"
       - "portal/app.js"
+      - "portal/academic-enrollment.js"
+      - "portal/grade-unit-framework.mjs"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "scripts/test_four_grade_foundation_issue617.cjs"
+      - "scripts/test_four_grade_foundation_contract_issue617.mjs"
       - "shared/navigation.css"
       - "shared/navigation.js"
       - "scripts/test_portal_signin_first_v69.cjs"
@@ -14,6 +20,12 @@ on:
     paths:
       - "portal/index.html"
       - "portal/app.js"
+      - "portal/academic-enrollment.js"
+      - "portal/grade-unit-framework.mjs"
+      - "portal/learning-catalog.json"
+      - "portal/learning-hub.js"
+      - "scripts/test_four_grade_foundation_issue617.cjs"
+      - "scripts/test_four_grade_foundation_contract_issue617.mjs"
       - "shared/navigation.css"
       - "shared/navigation.js"
       - "scripts/test_portal_signin_first_v69.cjs"
@@ -44,6 +56,10 @@ jobs:
           npx playwright install chromium
       - name: Verify sign-in-only anonymous shell, signed-in navigation, logout cleanup, and direct-public-URL limitation
         run: node scripts/test_portal_signin_first_v69.cjs
+      - name: Verify four-grade foundation on actual portal entrypoint with synthetic SDK
+        run: |
+          node scripts/test_four_grade_foundation_contract_issue617.mjs
+          node scripts/test_four_grade_foundation_issue617.cjs
       - name: Regression — V68 all 31 simulations and dashboard views
         run: node scripts/test_student_workspace_v68.cjs
       - name: Regression — 59 resource drawer links and in-progress quiz warning

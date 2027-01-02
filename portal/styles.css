@@ -349,3 +349,27 @@
   }
   body.psn-portal-enrollment-approved #dashboard-screen [data-workspace-panel] {scroll-margin-top:180px;}
 }
+
+/* Issue #617: the provider-verified enrolled grade drives navigation visibility,
+   not permissions. Preserve all independently public Grade XI routes. */
+body[data-psn-enrolled-grade]:not([data-psn-enrolled-grade="11"]) #my-progress a[data-enrolled-navigation],
+body[data-psn-enrolled-grade]:not([data-psn-enrolled-grade="11"]) #dashboard-screen [data-grade11-only],
+body[data-psn-enrolled-grade]:not([data-psn-enrolled-grade="11"]) #psn-account-holder [data-grade11-only],
+body[data-psn-enrolled-grade]:not([data-psn-enrolled-grade="11"]) #dashboard-screen [data-psn-lab-discovery="student-dashboard"],
+body[data-psn-enrolled-grade]:not([data-psn-enrolled-grade="11"]) #dashboard-screen [data-unit1-lab]{display:none!important}
+#grade-unit-framework{margin:1rem 0 1.5rem;padding:1rem;border:1px solid #d8e2ec;border-radius:14px;min-width:0}
+#grade-unit-framework h3,#grade-unit-framework h4{color:#142e50}
+.psn-grade-unit-picker{display:grid;gap:.55rem;max-width:100%}
+.psn-grade-unit-picker select{width:100%;min-height:44px;padding:.5rem;border:1px solid #a6b8cc;border-radius:8px;background:#fff;color:#132239}
+.psn-grade-unit-section{margin:.7rem 0;border:1px solid #d8e2ec;border-radius:10px;padding:.6rem;background:#fff}
+.psn-grade-unit-section summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem;font-weight:700;gap:.5rem;padding:.35rem}
+.psn-grade-slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.4rem;border-top:1px solid #e8edf2;padding:.7rem .25rem;overflow-wrap:anywhere}
+.psn-grade-slot h5{margin:0;color:#132239;font-size:.95rem}
+.psn-grade-slot-list{grid-column:1/-1;display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
+.psn-grade-slot-list a{color:#234b75;text-decoration:underline;display:inline-block;min-height:34px;line-height:1.4;padding:.35rem 0}
+.psn-grade-state{font-weight:650;font-size:.75rem;border-radius:5px;padding:.3rem .5rem;white-space:normal}
+.psn-grade-state[data-status="available"]{background:#e0f5e9;color:#174f34}
+.psn-grade-state[data-status="coming-soon"]{background:#f0f2f6;color:#435169}
+#grade-unit-framework :focus-visible{outline:3px solid #b3832f;outline-offset:2px}
+@media (max-width:540px){#grade-unit-framework{padding:.6rem}.psn-grade-slot{grid-template-columns:1fr}.psn-grade-state{justify-self:start}}
+@media print{#grade-unit-framework .psn-grade-unit-picker{display:none}.psn-grade-slot{break-inside:avoid}}

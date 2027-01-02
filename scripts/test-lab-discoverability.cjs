@@ -29,6 +29,8 @@ const fixture=`
 import {initLearningHub,setHubEnrollment} from './learning-hub.js';
 if(location.search==='?fixture=student'){
  document.body.classList.add('psn-portal-access-approved','psn-portal-enrollment-approved');
+ document.body.dataset.psnEnrolledGrade='11';
+ document.dispatchEvent(new Event('psn-grade-workspace-changed'));
  document.querySelector('#auth-screen').hidden=true;
  document.querySelector('#dashboard-screen').hidden=false;
  document.querySelector('#enrolled-learner-content').hidden=false;

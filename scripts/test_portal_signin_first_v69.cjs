@@ -153,7 +153,8 @@ async function testRealAccountHandlers(browser,base){
   assert.equal(await page.locator('#download-practice-json').isEnabled(),true,'own history export remains available');
   await page.evaluate(()=>location.hash='#learning-hub');
   await page.waitForFunction(()=>window.PSNWorkspaceTabs.current()==='learn');
-  await page.getByRole('button',{name:'Activate my Grade XI Learning Hub'}).click();
+  await page.locator('#enrollment-grade').selectOption('11');
+  await page.getByRole('button',{name:'Activate my Physics Learning Hub'}).click();
   await page.locator('#hub-units .hub-unit').first().waitFor();
   assert.equal(await page.locator('#psn-global-nav').isVisible(),true);
   assert.equal(await page.locator('#learning-hub').isVisible(),true,'enrollment releases the requested deep link');
@@ -229,6 +230,8 @@ async function main(){
   await page.evaluate(()=>{
    document.getElementById('enrolled-learner-content').hidden=false;
    document.body.classList.add('psn-portal-enrollment-approved');
+ document.body.dataset.psnEnrolledGrade='11';
+ document.dispatchEvent(new Event('psn-grade-workspace-changed'));
    document.getElementById('enrollment-gate').hidden=true;
   });
   assert.equal(await page.locator('#psn-global-nav').isVisible(),true,'navbar should show in the signed-in workspace view');
@@ -240,6 +243,8 @@ async function main(){
   assert.equal(wasOpen,'true');
   await page.evaluate(()=>{
    document.body.classList.remove('psn-portal-access-approved','psn-portal-enrollment-approved');
+ delete document.body.dataset.psnEnrolledGrade;
+ document.dispatchEvent(new Event('psn-grade-workspace-changed'));
    document.getElementById('dashboard-screen').hidden=true;
    document.getElementById('auth-screen').hidden=false;
    document.dispatchEvent(new Event('psn-portal-shell-closed'));

@@ -114,6 +114,8 @@ async function main(){
    document.getElementById('dashboard-screen').hidden=false;
    document.getElementById('enrolled-learner-content').hidden=false;
    document.body.classList.add('psn-portal-access-approved','psn-portal-enrollment-approved');
+ document.body.dataset.psnEnrolledGrade='11';
+ document.dispatchEvent(new Event('psn-grade-workspace-changed'));
    document.getElementById('enrollment-gate').hidden=true;
    document.getElementById('student-name').textContent='Example Student';
    document.getElementById('student-email').textContent='student@example.invalid';

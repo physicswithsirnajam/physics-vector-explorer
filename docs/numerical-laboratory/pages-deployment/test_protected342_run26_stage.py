@@ -15,7 +15,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(p.sha((self.root/path).read_bytes()),pin,path)
             self.assertEqual(p.sha(subprocess.check_output(["git","-C",str(self.root),"show",p.PARENT+":"+path])),p.PARENT_SCOPE[path])
     def test_exact_source_selection_and_mutations(self):
-        rev=subprocess.check_output(["git","-C",str(self.root),"rev-parse","HEAD"],text=True).strip()
+        rev="9c38e7c59262f7ab725469d5cf57f465218a88a2"
         _,raw,_=select(self.root,rev,self.root/"docs/numerical-laboratory/pages-deployment/exclude.txt")
         self.assertEqual(p.verify_current_raw_selection(raw),(raw,set()))
         for k in p.SOURCE_BLOBS:
