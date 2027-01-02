@@ -9,7 +9,8 @@ const exact=(o,keys)=>o&&Object.keys(o).sort().join('|')===keys.slice().sort().j
 const descriptorKeys=['resource','unit','topic','prefix','count','groups','pin','assets'];
 const BUNDLE_SPECS=Object.freeze({
  'units03-06-11to14-reviewed-thirty-nine':Object.freeze({units:'3,6,11,12,13,14',counts:Object.freeze([4,4,10,8,8,5]),count:39,groups:5,figureCount:4,figureless:'U06-PRIVATE-LINKED-VENTURI-R1'}),
- 'units11to14-reviewed-thirty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([10,10,4,10]),count:34,groups:3,figureCount:3,figureless:''})
+ 'units11to14-reviewed-thirty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([10,10,4,10]),count:34,groups:3,figureCount:3,figureless:''}),
+ 'units11to14-reviewed-fifty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([20,12,7,15]),count:54,groups:5,figureCount:4,figureless:'XI-U14-T145-PRIVATE-S01'})
 });
 const bundleKeys=['resource','units','count','groups','pin','assets','identities','figureless'];
 const descriptor=(d)=>{
