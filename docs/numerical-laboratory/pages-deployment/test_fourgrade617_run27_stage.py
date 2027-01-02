@@ -35,11 +35,14 @@ class Tests(unittest.TestCase):
         raw["new-module"]=b"new-module"
         direct={k:raw[k] for k in [*(f"raw-{i}" for i in range(8)),"new-module"]}
         overlay={"raw-0":b"approved-overlay-0","raw-1":b"approved-overlay-1"}
+        # The raw source bytes and pre-overlay composed bytes differ for one path.
+        composed={"raw-1": b"post-unit5-composed-catalogue"}
+        raw.update(composed)
         changed={**direct,**overlay}
         parent={k:p.sha(v) for k,v in old.items()}; current={**parent,**{k:p.sha(v) for k,v in changed.items()}}
         retained={k:base64.b64encode(v).decode() for k,v in old.items() if k not in raw}
         reviewed={k:base64.b64encode(v).decode() for k,v in overlay.items()}
-        with patch.multiple(p,PARENT_MAP=p.sha(p.dump(parent)),OUTPUT_MAP=p.sha(p.dump(current)),RUNTIME_PIN=parent[p.RUNTIME],PARENT_SCOPE={k:parent[k]for k in changed if k in parent},CHANGES={k:p.sha(v)for k,v in changed.items()},SOURCE_BYTES={k:p.sha(v) for k,v in direct.items()},OVERLAY_PINS={k:p.sha(v)for k,v in overlay.items()},Q195_CHANGES={}):
+        with patch.multiple(p,PARENT_MAP=p.sha(p.dump(parent)),OUTPUT_MAP=p.sha(p.dump(current)),RUNTIME_PIN=parent[p.RUNTIME],PARENT_SCOPE={k:parent[k]for k in changed if k in parent},CHANGES={k:p.sha(v)for k,v in changed.items()},SOURCE_BYTES={k:p.sha(v) for k,v in direct.items()},OVERLAY_PINS={k:p.sha(v)for k,v in overlay.items()},POST_COMPOSE_BYTES={k:p.sha(v)for k,v in composed.items()},Q195_CHANGES={}):
             out,add=p.derive(Memory(raw),set(raw),parent,retained,reviewed)
             self.assertEqual(len(add),62); self.assertEqual(len(current),473)
             self.assertEqual({k:p.sha(out[k]if k in out else raw[k])for k in current},current)
@@ -48,6 +51,8 @@ class Tests(unittest.TestCase):
             for bad in ({**retained,p.RUNTIME:"AA=="},{**retained,"unreviewed":"AA=="},{k:v for k,v in retained.items() if k!=p.RUNTIME}):
                 with self.assertRaises(ValueError): p.derive(Memory(raw),set(raw),parent,bad,reviewed)
             with self.assertRaises(ValueError): p.derive(Memory({**raw,"new-module":b"tamper"}),set(raw),parent,retained,reviewed)
+            for bad_catalogue in (direct["raw-1"], b"unreviewed composition"):
+                with self.assertRaises(ValueError): p.derive(Memory({**raw,"raw-1":bad_catalogue}),set(raw),parent,retained,reviewed)
             with self.assertRaises(ValueError): p.expected_map({**parent,"raw-0":"a"*64})
     def test_wrong_historical_inventory_rejected(self):
         enc=lambda b:base64.b64encode(b).decode()
