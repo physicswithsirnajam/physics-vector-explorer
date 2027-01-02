@@ -7,12 +7,16 @@ const utf=s=>new TextEncoder().encode(s);
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const exact=(o,keys)=>o&&Object.keys(o).sort().join('|')===keys.slice().sort().join('|');
 const descriptorKeys=['resource','unit','topic','prefix','count','groups','pin','assets'];
-const OPTIONAL_RESOURCE='units03-06-11to14-reviewed-thirty-nine';
+const BUNDLE_SPECS=Object.freeze({
+ 'units03-06-11to14-reviewed-thirty-nine':Object.freeze({units:'3,6,11,12,13,14',counts:Object.freeze([4,4,10,8,8,5]),count:39,groups:5,figureCount:4,figureless:'U06-PRIVATE-LINKED-VENTURI-R1'}),
+ 'units11to14-reviewed-thirty-four':Object.freeze({units:'11,12,13,14',counts:Object.freeze([10,10,4,10]),count:34,groups:3,figureCount:3,figureless:''})
+});
 const bundleKeys=['resource','units','count','groups','pin','assets','identities','figureless'];
 const descriptor=(d)=>{
- if(d?.resource===OPTIONAL_RESOURCE){
-  need(exact(d,bundleKeys)&&d.units?.join(',')==='3,6,11,12,13,14'&&d.count===39&&d.groups===5&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===4&&new Set(d.assets).size===4&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x))&&Array.isArray(d.figureless)&&d.figureless.length===1&&d.figureless[0]==='U06-PRIVATE-LINKED-VENTURI-R1'&&exact(d.identities,d.units.map(String)));
-  const counts=[4,4,10,8,8,5],ids=d.units.flatMap((u,i)=>{const a=d.identities[u];need(Array.isArray(a)&&a.length===counts[i]&&a.every(text));return a});need(new Set(ids).size===d.count);
+ if(d&&Object.hasOwn(BUNDLE_SPECS,d.resource)){
+  const spec=BUNDLE_SPECS[d.resource];
+  need(exact(d,bundleKeys)&&Array.isArray(d.units)&&d.units.join(',')===spec.units&&d.count===spec.count&&d.groups===spec.groups&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===spec.figureCount&&new Set(d.assets).size===spec.figureCount&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x))&&Array.isArray(d.figureless)&&d.figureless.length===(spec.figureless?1:0)&&d.figureless.join(',')===spec.figureless&&exact(d.identities,d.units.map(String)));
+  const counts=spec.counts,ids=d.units.flatMap((u,i)=>{const a=d.identities[u];need(Array.isArray(a)&&a.length===counts[i]&&a.every(text));return a});need(new Set(ids).size===d.count);
   return Object.freeze({...d,units:Object.freeze([...d.units]),assets:Object.freeze([...d.assets]),figureless:Object.freeze([...d.figureless]),identities:Object.freeze(Object.fromEntries(d.units.map(u=>[u,Object.freeze([...d.identities[u]])])))});
  }
  need(exact(d,descriptorKeys)&&/^unit1[1-4]-[123]-reviewed-(ten|eight|three|sixteen|six)$/.test(d.resource)&&[11,12,13,14].includes(d.unit)&&typeof d.topic==='string'&&/^XI-U1[1-4]-T1[1-4][123]-PRIVATE-$/.test(d.prefix)&&Number.isInteger(d.count)&&d.count>0&&d.count<=16&&[0,1,2].includes(d.groups)&&/^[a-f0-9]{64}$/.test(d.pin)&&Array.isArray(d.assets)&&d.assets.length===d.groups&&d.assets.every(x=>/^[a-f0-9]{64}$/.test(x)));
@@ -95,7 +99,7 @@ export function createProtectedPracticeV2({provider=null,descriptors=[],urlAPI=g
    if(!subscriptions.has(resource)){const stop=await provider.observe(next=>{if(next!==uid)clear()},resource);need(typeof stop==='function');if(at!==revision){stop();throw Error('Session changed')}if(subscriptions.has(resource))stop();else subscriptions.set(resource,stop);}
    need(at===revision&&uid===response.uid);loaded.set(resource,bank);if(!interval)interval=setInterval(()=>verifyAll().catch(()=>{}),15000);
    return {resource,...(d.units?{units:[...d.units]}:{unit:d.unit}),questions:[...bank.qmap.values()].map(q=>({id:q.id,grade:q.grade,unit:q.unit,topic:q.topic,type:q.type,stem:q.stem,options:q.options.map(o=>({...o})),scenarioId:q.scenarioId})),scenarios:bank.groups.map(s=>({...s,members:[...s.members]})),scope:'ungraded-protected-learning'};
-  }catch(e){const absent=d?.resource===OPTIONAL_RESOURCE&&!loaded.has(resource)&&e?.code==='PSN_OPTIONAL_UNAVAILABLE';if(at===revision)clear();if(absent){const out=Error('Optional protected resource unavailable');out.code='PSN_OPTIONAL_UNAVAILABLE';throw out}throw Error('Protected practice unavailable')}
+  }catch(e){const absent=d&&Object.hasOwn(BUNDLE_SPECS,d.resource)&&!loaded.has(resource)&&e?.code==='PSN_OPTIONAL_UNAVAILABLE';if(at===revision)clear();if(absent){const out=Error('Optional protected resource unavailable');out.code='PSN_OPTIONAL_UNAVAILABLE';throw out}throw Error('Protected practice unavailable')}
  }
  async function verifyAll(){const at=revision;for(const resource of [...loaded.keys()]){need(at===revision);await load(resource);}need(at===revision);return true}
  async function feedback(resource,id,selected){need(loaded.has(resource)&&typeof selected==='string'&&'ABCD'.includes(selected)&&selected.length===1);await load(resource);const q=loaded.get(resource)?.qmap.get(id);need(q);return {correctOptionId:q.correctOptionId,explanation:q.explanation,selected,correct:selected===q.correctOptionId};}

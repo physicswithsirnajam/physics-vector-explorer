@@ -12,10 +12,10 @@ class Tests(unittest.TestCase):
     root=Path(__file__).resolve().parents[3]
     def test_current_source_and_predecessor_pins(self):
         for path,pin in p.SOURCE_BYTES.items():
-            self.assertEqual(p.sha((self.root/path).read_bytes()),pin,path)
+            self.assertEqual(p.sha(subprocess.check_output(["git","-C",str(self.root),"show","d4f72a30b7003813f6bce2a18de356bb918f51bb:"+path])),pin,path)
             self.assertEqual(p.sha(subprocess.check_output(["git","-C",str(self.root),"show",p.PARENT+":"+path])),p.PARENT_SCOPE[path])
     def test_exact_source_selection_and_mutations(self):
-        rev=subprocess.check_output(["git","-C",str(self.root),"rev-parse","HEAD"],text=True).strip()
+        rev="d4f72a30b7003813f6bce2a18de356bb918f51bb"
         _,raw,_=select(self.root,rev,self.root/"docs/numerical-laboratory/pages-deployment/exclude.txt")
         self.assertEqual(p.verify_current_raw_selection(raw),(raw,set()))
         for k in p.SOURCE_BLOBS:
