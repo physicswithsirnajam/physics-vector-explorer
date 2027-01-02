@@ -81,6 +81,8 @@ function main(){
     // Reconstruct exact historic no-cohort fixture, not a mixed successor/null configuration.
     // For the exact protected121 successor, reconstruct its immutable historic provider only for this historical fixture.
     old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs']
+      .replace("const OPTIONAL=new Set(['units03-06-11to14-reviewed-thirty-nine','units11to14-reviewed-thirty-four']);\n",'')
+      .replace("OPTIONAL.has(resource)&&","resource===OPTIONAL&&")
       .replace("const OPTIONAL='units03-06-11to14-reviewed-thirty-nine';\n",'')
       .replace(" if(a.currentUser?.uid!==u.uid)throw Error('Protected access unavailable or revoked.');\n if(!res.ok){const e=Error('Protected access unavailable or revoked.');if(resource===OPTIONAL&&(res.status===403||res.status===404))e.code='PSN_OPTIONAL_UNAVAILABLE';throw e}"," if(!res.ok||a.currentUser?.uid!==u.uid)throw Error('Protected access unavailable or revoked.');");
     old.javascriptFiles['shared/protected-unit11-provider.mjs']=old.javascriptFiles['shared/protected-unit11-provider.mjs'].replace(/^const ALLOWED=new Set\(\[RESOURCE,EIGHT,.*\]\);$/m,'const ALLOWED=new Set([RESOURCE,EIGHT]);');

@@ -118,12 +118,20 @@ function inspect(snapshot){
   "shared/protected-unit11-config.mjs":"4c8084307c0162577e6cdace228b2d186e280e76c4e174e9aea22b76462c8faa",
   "shared/protected-unit11-provider.mjs":"ab853feac6e7899210f98bf5496639a626dab59b773cde365a52a39da6598b04"
  });
+ const protected155Pins=Object.freeze({...protected121Pins,
+  "shared/protected-cohort-descriptors.mjs":"fd7a31be5c0a54247b561650504865bd1cfd477b7e20696de0e00f546a7bfb38",
+  "shared/protected-cohorts-ui.mjs":"f9ecd0b4a71f90a945a1bb4168552fdcef0894b08a786dd261cbb61f4279c0d0",
+  "shared/protected-practice-v2.mjs":"f67c2bbefd2725b3ce94a3a19087d89ec36e0747b20b1743243338ea76fd6c9e",
+  "shared/protected-unit11-config.mjs":"1a3817c3b0d99d0e49eeeaf8e91a2ecd80e0bb7a855e58e9469e3a37870001f7",
+  "shared/protected-unit11-provider.mjs":"81b9cbce5b7e239962511547cb73928d9d9bb7166bfeae99244804f6672eac7a"
+ });
  const cohortPaths=Object.keys(protected82Pins).filter(p=>!future.includes(p));
  const configHash=typeof snapshot.javascriptFiles[future[0]]==='string'?crypto.createHash('sha256').update(snapshot.javascriptFiles[future[0]],'utf8').digest('hex'):null;
- const protected121=configHash===protected121Pins[future[0]];
+ const protected155=configHash===protected155Pins[future[0]];
+ const protected121=protected155||configHash===protected121Pins[future[0]];
  const protected82=protected121||configHash===protected82Pins[future[0]];
  const conditional=protected82||configHash===conditionalPins[future[0]];
- const expectedFuturePins=protected121?protected121Pins:protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
+ const expectedFuturePins=protected155?protected155Pins:protected121?protected121Pins:protected82?protected82Pins:conditional?conditionalPins:disabledFuturePins;
  const expectedPaths=Object.keys(expectedFuturePins);
  if(!protected82)for(const p of cohortPaths)assert.ok(!tracked.has(p)&&!Object.hasOwn(snapshot.javascriptFiles,p),"Unreviewed protected cohort module: "+p);
 
